@@ -152,18 +152,18 @@ const (
 	WhyMax      = "already at the maximum level"
 )
 
-// CanAdd says whether one more hard point may go into s now, with the reason when not. Rules (V: the same three tests as
-// d2d's can_learn, fork components/rules/rules.hpp, which is the decompiled game.exe icon check FUN_004ac200; no cap by
-// character level exists there): the hero has an unspent point, the skill is under its maxlvl, the character level reaches
-// reqlevel, and every reqskill has at least one hard point. Stat
+// CanAdd says whether one more hard point may go into s now, with the reason when not. Rules (V run: game.exe 1.14d
+// FUN_0054bd90 -> FUN_006447d0 + FUN_00644920, and d2d's can_learn equal it on 2,169 cases, decomp71): the hero has an
+// unspent point, the skill is under its maxlvl, the character level reaches reqlevel plus the hard points already held
+// (one more point per level past reqlevel), and every reqskill has at least one hard point. Stat
 // requirements (reqstr and so on) are not checked: the 1.14d tables hold none for class skills (U for other tables).
 func CanAdd(s *data.Skill, h Hero, byKey map[string]*data.Skill) (bool, string) {
 	base := h.Points[s.ID].Base
 	if s.MaxLevel > 0 && base >= s.MaxLevel {
 		return false, WhyMax
 	}
-	if h.Level < s.ReqLevel {
-		return false, fmt.Sprintf("needs character level %d", s.ReqLevel)
+	if need := s.ReqLevel + base; h.Level < need {
+		return false, fmt.Sprintf("needs character level %d", need)
 	}
 	for _, k := range s.ReqSkills {
 		if k == "" {
@@ -316,7 +316,7 @@ func links(nodes []Node) []Link {
 }
 
 func lockedBy(s *data.Skill, h Hero, byKey map[string]*data.Skill) bool {
-	if h.Level < s.ReqLevel {
+	if h.Level < s.ReqLevel+h.Points[s.ID].Base {
 		return true
 	}
 	for _, k := range s.ReqSkills {
