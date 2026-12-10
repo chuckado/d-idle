@@ -20,21 +20,45 @@
     },
     {
       "skill": "Blessed Hammer",
-      "to": 8,
-      "when": {
-        "clvl": 18
-      }
-    },
-    {
-      "skill": "Concentration",
-      "to": 4,
+      "to": 1,
       "when": {
         "clvl": 18
       }
     },
     {
       "skill": "Blessed Hammer",
-      "to": 14
+      "to": 2,
+      "when": {
+        "clvl": 19
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 3,
+      "when": {
+        "clvl": 20
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 4,
+      "when": {
+        "clvl": 21
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 5,
+      "when": {
+        "clvl": 22
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 6,
+      "when": {
+        "clvl": 23
+      }
     },
     {
       "skill": "Holy Shield",
@@ -44,24 +68,382 @@
       }
     },
     {
-      "skill": "Concentration",
-      "to": 8
+      "skill": "Blessed Hammer",
+      "to": 7,
+      "when": {
+        "clvl": 24
+      }
     },
     {
       "skill": "Blessed Hammer",
-      "to": 20
-    },
-    {
-      "skill": "Vigor",
-      "to": 5
+      "to": 8,
+      "when": {
+        "clvl": 25
+      }
     },
     {
       "skill": "Concentration",
-      "to": 20
+      "to": 1,
+      "when": {
+        "clvl": 18
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 2,
+      "when": {
+        "clvl": 19
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 3,
+      "when": {
+        "clvl": 20
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 4,
+      "when": {
+        "clvl": 21
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 9,
+      "when": {
+        "clvl": 26
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 10,
+      "when": {
+        "clvl": 27
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 11,
+      "when": {
+        "clvl": 28
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 12,
+      "when": {
+        "clvl": 29
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 13,
+      "when": {
+        "clvl": 30
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 14,
+      "when": {
+        "clvl": 31
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 5,
+      "when": {
+        "clvl": 22
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 6,
+      "when": {
+        "clvl": 23
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 7,
+      "when": {
+        "clvl": 24
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 8,
+      "when": {
+        "clvl": 25
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 15,
+      "when": {
+        "clvl": 32
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 16,
+      "when": {
+        "clvl": 33
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 17,
+      "when": {
+        "clvl": 34
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 18,
+      "when": {
+        "clvl": 35
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 19,
+      "when": {
+        "clvl": 36
+      }
+    },
+    {
+      "skill": "Blessed Hammer",
+      "to": 20,
+      "when": {
+        "clvl": 37
+      }
     },
     {
       "skill": "Vigor",
-      "to": 20
+      "to": 1,
+      "when": {
+        "clvl": 18
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 2,
+      "when": {
+        "clvl": 19
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 3,
+      "when": {
+        "clvl": 20
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 4,
+      "when": {
+        "clvl": 21
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 5,
+      "when": {
+        "clvl": 22
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 9,
+      "when": {
+        "clvl": 26
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 10,
+      "when": {
+        "clvl": 27
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 11,
+      "when": {
+        "clvl": 28
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 12,
+      "when": {
+        "clvl": 29
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 13,
+      "when": {
+        "clvl": 30
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 14,
+      "when": {
+        "clvl": 31
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 15,
+      "when": {
+        "clvl": 32
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 16,
+      "when": {
+        "clvl": 33
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 17,
+      "when": {
+        "clvl": 34
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 18,
+      "when": {
+        "clvl": 35
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 19,
+      "when": {
+        "clvl": 36
+      }
+    },
+    {
+      "skill": "Concentration",
+      "to": 20,
+      "when": {
+        "clvl": 37
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 6,
+      "when": {
+        "clvl": 23
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 7,
+      "when": {
+        "clvl": 24
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 8,
+      "when": {
+        "clvl": 25
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 9,
+      "when": {
+        "clvl": 26
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 10,
+      "when": {
+        "clvl": 27
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 11,
+      "when": {
+        "clvl": 28
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 12,
+      "when": {
+        "clvl": 29
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 13,
+      "when": {
+        "clvl": 30
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 14,
+      "when": {
+        "clvl": 31
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 15,
+      "when": {
+        "clvl": 32
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 16,
+      "when": {
+        "clvl": 33
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 17,
+      "when": {
+        "clvl": 34
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 18,
+      "when": {
+        "clvl": 35
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 19,
+      "when": {
+        "clvl": 36
+      }
+    },
+    {
+      "skill": "Vigor",
+      "to": 20,
+      "when": {
+        "clvl": 37
+      }
     }
   ],
   "stats": [

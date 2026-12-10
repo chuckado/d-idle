@@ -76,12 +76,12 @@ func TestLadderTagsOnEndgameTables(t *testing.T) {
 	}
 }
 
-// TestHammerdinTableBreaksThePerLevelCap pins the one fact the build-file prototype found: the hammerdin table banks its
-// hammer points and spends 11 of them at clvl 18, where a skill that needs level 18 takes one (kolbot AutoSkill rule). The
+// TestHammerdinTableKeepsThePerLevelCap: the hammerdin table used to bank its hammer points and spend 11 of them at clvl
+// 18, which game.exe refuses (decomp71 V; capdata moved the overspend to the first legal levels). It once spent 11 at clvl 18, where a skill that needs level 18 takes one (kolbot AutoSkill rule). The
 // required level 18 is V (the table's own tags: "reqlevel 18, V skills.txt"). d2d does not enforce the rule (V: fork
 // components/rules/rules.hpp can_learn), so the table stays as it is; the real-data sweep of every table is
 // TestPerLevelCapOnShippedTablesReal. The rule is no longer a knob (retired); only the table checker keeps it.
-func TestHammerdinTableBreaksThePerLevelCap(t *testing.T) {
+func TestHammerdinTableKeepsThePerLevelCap(t *testing.T) {
 	tb := shippedTables(t)["build-paladin_hammerdin_endgame90.json"]
 	var rows []TableRow
 	for _, r := range tb.Rows {
@@ -92,7 +92,7 @@ func TestHammerdinTableBreaksThePerLevelCap(t *testing.T) {
 		rows = append(rows, tr)
 	}
 	v := TableViolations(rows, func(s string) (int, bool) { return 18, s == "Blessed Hammer" })
-	if len(v) != 1 || !strings.Contains(v[0], "clvl 18: Blessed Hammer has 11 points, the cap is 1") {
+	if len(v) != 0 {
 		t.Errorf("%v", v)
 	}
 }

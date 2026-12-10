@@ -149,6 +149,22 @@
     {
      "skill": "Concentration",
      "points": 1
+    },
+    {
+     "skill": "Prayer",
+     "points": 1
+    },
+    {
+     "skill": "Cleansing",
+     "points": 1
+    },
+    {
+     "skill": "Defiance",
+     "points": 1
+    },
+    {
+     "skill": "Vigor",
+     "points": 1
     }
    ]
   },
@@ -163,8 +179,11 @@
     },
     {
      "skill": "Concentration",
-     "points": 1,
-     "quest": "radament"
+     "points": 1
+    },
+    {
+     "skill": "Vigor",
+     "points": 1
     }
    ]
   },
@@ -180,6 +199,11 @@
     {
      "skill": "Concentration",
      "points": 1
+    },
+    {
+     "skill": "Vigor",
+     "points": 1,
+     "quest": "radament"
     }
    ]
   },
@@ -190,10 +214,6 @@
    "skills": [
     {
      "skill": "Blessed Hammer",
-     "points": 1
-    },
-    {
-     "skill": "Concentration",
      "points": 1
     }
    ]
@@ -226,7 +246,7 @@
    "vitality": 3,
    "skills": [
     {
-     "skill": "Blessed Hammer",
+     "skill": "Charge",
      "points": 1
     }
    ]
@@ -237,7 +257,7 @@
    "vitality": 3,
    "skills": [
     {
-     "skill": "Blessed Hammer",
+     "skill": "Holy Shield",
      "points": 1
     }
    ]
@@ -252,12 +272,12 @@
      "points": 1
     },
     {
-     "skill": "Charge",
+     "skill": "Blessed Hammer",
      "points": 1,
      "quest": "izual"
     },
     {
-     "skill": "Holy Shield",
+     "skill": "Concentration",
      "points": 1,
      "quest": "izual"
     }
@@ -270,10 +290,6 @@
     {
      "skill": "Blessed Hammer",
      "points": 1
-    },
-    {
-     "skill": "Concentration",
-     "points": 1
     }
    ]
   },
@@ -283,10 +299,6 @@
    "skills": [
     {
      "skill": "Blessed Hammer",
-     "points": 1
-    },
-    {
-     "skill": "Concentration",
      "points": 1
     }
    ]
@@ -298,10 +310,6 @@
     {
      "skill": "Blessed Hammer",
      "points": 1
-    },
-    {
-     "skill": "Concentration",
-     "points": 1
     }
    ]
   },
@@ -311,10 +319,6 @@
    "skills": [
     {
      "skill": "Blessed Hammer",
-     "points": 1
-    },
-    {
-     "skill": "Concentration",
      "points": 1
     }
    ]
@@ -344,7 +348,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Blessed Hammer",
+     "skill": "Concentration",
      "points": 1
     }
    ]
@@ -354,7 +358,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Blessed Hammer",
+     "skill": "Concentration",
      "points": 1
     }
    ]
@@ -364,7 +368,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Blessed Hammer",
+     "skill": "Concentration",
      "points": 1
     }
    ]
@@ -374,7 +378,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Blessed Hammer",
+     "skill": "Concentration",
      "points": 1
     }
    ]
@@ -386,10 +390,6 @@
     {
      "skill": "Blessed Hammer",
      "points": 1
-    },
-    {
-     "skill": "Prayer",
-     "points": 1
     }
    ]
   },
@@ -398,11 +398,11 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Cleansing",
+     "skill": "Blessed Hammer",
      "points": 1
     },
     {
-     "skill": "Defiance",
+     "skill": "Blessed Hammer",
      "points": 1,
      "quest": "den_of_evil"
     }
@@ -413,7 +413,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Vigor",
+     "skill": "Blessed Hammer",
      "points": 1
     }
    ]
@@ -423,7 +423,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Vigor",
+     "skill": "Blessed Hammer",
      "points": 1
     }
    ]
@@ -433,7 +433,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Vigor",
+     "skill": "Blessed Hammer",
      "points": 1
     }
    ]

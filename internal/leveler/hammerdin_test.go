@@ -24,8 +24,9 @@ func TestPaladinHammerdinBuildSelectableAndDefaultsUnchanged(t *testing.T) {
 			got[s.Skill] += s.Points
 		}
 	}
+	// Blessed Hammer 12 and Concentration 4 at clvl 30 (was 14 and 8): each takes at most one point per level above its required level 18 (decomp71 V); the surplus went to the Vigor prerequisites (U choice).
 	// Holy Bolt, Charge and Blessed Aim are the prerequisite points of Blessed Hammer, Holy Shield and Concentration.
-	want := map[string]int{"Might": 1, "Smite": 6, "Holy Bolt": 1, "Blessed Hammer": 14, "Blessed Aim": 1, "Concentration": 8, "Charge": 1, "Holy Shield": 1}
+	want := map[string]int{"Might": 1, "Smite": 6, "Holy Bolt": 1, "Blessed Hammer": 12, "Blessed Aim": 1, "Concentration": 4, "Charge": 1, "Holy Shield": 1, "Prayer": 1, "Cleansing": 1, "Defiance": 1, "Vigor": 3}
 	for k, v := range want {
 		if got[k] != v {
 			t.Errorf("%s: %d points at clvl 30, want %d", k, got[k], v)
