@@ -140,7 +140,7 @@
    "skills": [
     {
      "skill": "Blessed Hammer",
-     "points": 8
+     "points": 1
     },
     {
      "skill": "Blessed Aim",
@@ -148,6 +148,17 @@
     },
     {
      "skill": "Concentration",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 19,
+   "dexterity": 2,
+   "vitality": 3,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
      "points": 1
     },
     {
@@ -158,21 +169,14 @@
    ]
   },
   {
-   "clvl": 19,
-   "dexterity": 2,
-   "vitality": 3,
-   "skills": [
-    {
-     "skill": "Concentration",
-     "points": 1
-    }
-   ]
-  },
-  {
    "clvl": 20,
    "dexterity": 2,
    "vitality": 3,
    "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
     {
      "skill": "Concentration",
      "points": 1
@@ -186,6 +190,10 @@
    "skills": [
     {
      "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
+     "skill": "Concentration",
      "points": 1
     }
    ]
@@ -260,6 +268,10 @@
    "vitality": 5,
    "skills": [
     {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
      "skill": "Concentration",
      "points": 1
     }
@@ -269,6 +281,10 @@
    "clvl": 28,
    "vitality": 5,
    "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
     {
      "skill": "Concentration",
      "points": 1
@@ -280,6 +296,10 @@
    "vitality": 5,
    "skills": [
     {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
      "skill": "Concentration",
      "points": 1
     }
@@ -289,6 +309,10 @@
    "clvl": 30,
    "vitality": 5,
    "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
     {
      "skill": "Concentration",
      "points": 1
@@ -359,6 +383,10 @@
    "clvl": 37,
    "vitality": 5,
    "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
     {
      "skill": "Prayer",
      "points": 1

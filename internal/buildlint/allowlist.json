@@ -261,13 +261,6 @@
   },
   {
    "build": "paladin_hammerdin_endgame90",
-   "rule": "B8",
-   "key": "Blessed Hammer",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "paladin_hammerdin_endgame90",
    "rule": "B10",
    "key": "Smite",
    "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
@@ -292,27 +285,6 @@
    "rule": "B10",
    "key": "Vigor",
    "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "paladin_hammerdin_guide",
-   "rule": "B8",
-   "key": "Blessed Hammer",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "paladin_hammerdin_guide",
-   "rule": "B8",
-   "key": "Concentration",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "paladin_hammerdin_zeal_endgame90",
-   "rule": "B8",
-   "key": "Zeal",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
    "card": "TASK-40711"
   },
   {
@@ -397,13 +369,6 @@
    "rule": "B10",
    "key": "Ice Bolt",
    "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "sorceress_normal30_atk",
-   "rule": "B8",
-   "key": "Fire Ball",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
    "card": "TASK-40711"
   }
  ]

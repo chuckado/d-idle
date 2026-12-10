@@ -257,11 +257,6 @@
     {
      "skill": "Fire Ball",
      "points": 1
-    },
-    {
-     "skill": "Fire Ball",
-     "points": 1,
-     "quest": "radament"
     }
    ]
   },
@@ -274,7 +269,8 @@
    "skills": [
     {
      "skill": "Fire Ball",
-     "points": 1
+     "points": 1,
+     "quest": "radament"
     }
    ]
   },
@@ -298,6 +294,10 @@
    "vitality": 5,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    },
     {
      "skill": "Telekinesis",
      "points": 1

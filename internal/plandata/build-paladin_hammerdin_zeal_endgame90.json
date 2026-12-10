@@ -254,11 +254,6 @@
     {
      "skill": "Zeal",
      "points": 1
-    },
-    {
-     "skill": "Zeal",
-     "points": 1,
-     "quest": "radament"
     }
    ]
   },
@@ -269,6 +264,11 @@
    "vitality": 5,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Zeal",
+     "points": 1,
+     "quest": "radament"
+    },
     {
      "skill": "Might",
      "points": 1
