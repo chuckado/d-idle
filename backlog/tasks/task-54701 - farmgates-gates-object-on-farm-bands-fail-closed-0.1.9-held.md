@@ -13,14 +13,19 @@ priority: medium
 ordinal: 36904000
 card: "farmgates"
 no_milestone: "0.1.9 held, never queue before the 0.1.8 cut"
-branch: agent/w-farmgates
+branch: agent/w-farmgates2
 lane: later
 verified: U
-result: "Band.Gates + PickWith, fail closed; no shipped band uses gates; effcfg hash a8b1369c3e0e unchanged. Not verified live. HELD for 0.1.9. Runtime-red on old code (origin/main): TestFarmBandGatesFromJSONLowResistNotTaken fails with: gates object not accepted: farmband.json: json: unknown field \"gates\" (old loader rejects unknown fields)."
+result: "Band.Gates + PickWith, fail closed; no shipped band uses gates; effcfg hash bfaf8094fdc6 unchanged (a8b1369c3e0e was stale; same on the old tip). Runtime wiring: Plan.Gated + PickOptions.Hero (farmHero from the snapshot Resist and MaxLife), tests in internal/bot/plan_farmgates_test.go. Not verified live. HELD for 0.1.9. Runtime-red on old code (origin/main): TestFarmBandGatesFromJSONLowResistNotTaken fails with: gates object not accepted: farmband.json: json: unknown field \"gates\" (old loader rejects unknown fields)."
 owns:
   - "internal/plandata/farmband.go"
   - "internal/plandata/farmband_gates_test.go"
   - "internal/bot/plan_farmband.go"
+  - "internal/bot/plan.go"
+  - "internal/bot/goal.go"
+  - "internal/bot/leveling.go"
+  - "internal/bot/resource.go"
+  - "internal/bot/plan_farmgates_test.go"
 exclusive: []
 contracts: []
 ---
