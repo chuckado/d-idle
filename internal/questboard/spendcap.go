@@ -125,3 +125,42 @@ func (e *Exec) SpendCapped() bool {
 	}
 	return false
 }
+
+// GaveUp lists the optional quests the bot gave up on now in the current difficulty (cap on, not lifted by levels): the
+// source of the Needs-you row quest:gaveup:<id>. A finished quest is dropped by the caller (Desk.needs).
+func (e *Exec) GaveUp() []SpendRec {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if !e.o.Enabled || e.o.Auto.SpendCap <= 0 || e.boardLegacy() {
+		return nil
+	}
+	plan, _, err := e.st.Load()
+	if err != nil {
+		return nil
+	}
+	d := Difficulties[e.env.Diff()]
+	e.ax.am.Lock()
+	level := e.ax.lastIn.Level
+	e.ax.am.Unlock()
+	var out []SpendRec
+	for _, r := range plan.Spend {
+		if r.Diff == d && r.Level != 0 && !spendLifted(e.o.Auto, r, level) {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
+// LiftSpend is the player's Try again on a quest the bot gave up on (the one route: POST /api/quests/<id>/retry). It
+// reports whether a cap stood; a quest that never failed is left alone.
+func (e *Exec) LiftSpend(quest string) bool {
+	for _, r := range e.GaveUp() {
+		if r.Quest == quest {
+			e.mu.Lock()
+			e.clearSpend(quest)
+			e.mu.Unlock()
+			return true
+		}
+	}
+	return false
+}

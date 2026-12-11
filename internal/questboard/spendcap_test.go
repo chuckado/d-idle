@@ -87,3 +87,45 @@ func TestSpendCapIgnoresStoryQuestsAndZero(t *testing.T) {
 		})
 	}
 }
+
+func gaveUpRow(v View) *NeedRow {
+	for i := range v.Needs {
+		if v.Needs[i].ID == "quest:gaveup:"+den {
+			return &v.Needs[i]
+		}
+	}
+	return nil
+}
+
+// A capped optional quest raises one Needs-you row whose Try again is the ordinary retry route; the route lifts the cap.
+func TestGaveUpNeedsRowAndTryAgain(t *testing.T) {
+	for _, class := range smClasses {
+		t.Run(class, func(t *testing.T) {
+			r := capRig(t, class, 2)
+			d := r.desk(nil)
+			if gaveUpRow(d.View()) != nil {
+				t.Fatal("row before any failure")
+			}
+			r.f.Script = []StepResult{{StepFailed, "kit short", ""}, {StepFailed, "kit short 2", ""}}
+			r.tick(2)
+			if err := r.x.Cancel(den, clr); err != nil { // the cap survives a Stop and the quest is no longer blocked
+				t.Fatal(err)
+			}
+			d.invalidate()
+			row := gaveUpRow(d.View())
+			if row == nil {
+				t.Fatalf("no gave-up row: %+v", d.View().Needs)
+			}
+			if !strings.Contains(row.Text, "Gave up on") || !strings.Contains(row.Text, "after 2 tries") ||
+				len(row.Actions) != 1 || row.Actions[0].Label != "Try again" || row.Actions[0].Post != QuestRoute(den, "retry") {
+				t.Fatalf("row: %+v", row)
+			}
+			if rp := d.Retry(den, ""); !rp.OK {
+				t.Fatalf("Try again refused: %+v", rp)
+			}
+			if gaveUpRow(d.View()) != nil || r.x.SpendCapped() {
+				t.Fatal("Try again left the row or the cap")
+			}
+		})
+	}
+}

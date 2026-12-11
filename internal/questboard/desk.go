@@ -166,6 +166,7 @@ type View struct {
 	Extra     []string     `json:"extra,omitempty"`     // further accepted chunks in the plan file, each waits for the running one
 	WhileAway *AwayCard    `json:"whileAway,omitempty"` // what the board did by itself while the player was away (slice S8)
 	Generated time.Time    `json:"generated"`
+	gaveUp    []SpendRec   // optional quests under the gold cap, for the Needs-you rows (spendcap.go)
 }
 
 // AutoView is the auto-start block (slice S8). Available is true while the board is on; the per-quest flag is
@@ -612,6 +613,15 @@ func (d *Desk) build() View {
 		last = &l
 	}
 	v.HandIn = last
+	for _, g := range x.GaveUp() {
+		done := false
+		for _, qv := range status.Views {
+			done = done || qv.ID == g.Quest && qv.State == Done
+		}
+		if !done {
+			v.gaveUp = append(v.gaveUp, g)
+		}
+	}
 	v.Needs = d.needs(v)
 	v.Stopped = d.stopped(st, v)
 	return v
@@ -754,6 +764,11 @@ func (d *Desk) needs(v View) []NeedRow {
 		}
 		out = append(out, NeedRow{ID: "quest:blocked:" + b.Quest + "/" + b.Chunk, Kind: "quest_blocked", Sev: "warn",
 			Text: text, Sub: sub, Actions: acts})
+	}
+	for _, g := range v.gaveUp {
+		out = append(out, NeedRow{ID: "quest:gaveup:" + g.Quest, Kind: "quest_gaveup", Sev: "warn",
+			Text:    fmt.Sprintf("Gave up on %s after %d tries. Try again to retry, or leave it.", d.title(g.Quest), g.Fails),
+			Actions: []Verb{{Label: "Try again", Post: QuestRoute(g.Quest, "retry")}}})
 	}
 	if w := v.WhileAway; w != nil && len(w.Events) > 0 {
 		text := "While you were away: " + strings.ToLower(w.Events[0].Text[:1]) + w.Events[0].Text[1:]
@@ -1129,6 +1144,11 @@ func (d *Desk) Retry(quest, chunk string) Reply {
 	}
 	base := Reply{Quest: quest, Chunk: chunk, State: string(state)}
 	if state != Blocked {
+		if x.LiftSpend(quest) { // the bot gave up on this optional quest: the same Try again lifts the gold cap
+			d.invalidate()
+			base.OK, base.Status, base.Reason = true, http.StatusOK, d.title(quest)+": trying again."
+			return base
+		}
 		base.OK, base.Already, base.Status, base.Reason = true, true, http.StatusOK, d.title(quest)+" is not stuck."
 		return base
 	}
