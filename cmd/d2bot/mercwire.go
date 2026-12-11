@@ -221,6 +221,7 @@ type mercWire struct {
 	waitNeed     int             // need of the last logged `merc: gold wait`; 0 = none pending
 
 	pr       *merc.PlayerRevive  // the player's Revive mercenary request (mercplayer.go)
+	order    atomic.Bool         // a player order (Revive button) is being carried out: the bot's own caps do not apply
 	lastSnap *d2.Snapshot        // newest snapshot the runner's trip poll showed us (mu)
 	snapSrc  func() *d2.Snapshot // the runner's own newest snapshot, set by mercGear (mu)
 }
@@ -428,12 +429,19 @@ func (w *mercWire) kitFull(s *d2.Snapshot) bool {
 // spendCappedFn is the quest board's gold cap (bot.Runner.SpendCapped), set by the quest wiring.
 var spendCappedFn atomic.Pointer[func() bool]
 
+// auto says whether the bot may act for the mercenary by itself (merc.auto, read live: the earned automation lays it
+// while the hero plays). False: only the player's orders claim, hire or revive.
+func (w *mercWire) auto() bool { return w.e == nil || w.e.Tune == nil || w.e.Tune.Merc.Auto != 0 }
+
 func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	now := w.now()
 	w.mu.Lock()
 	w.deaths, w.revives = within(w.deaths, now), within(w.revives, now)
 	c := merc.Ctx{RevivesLastHour: len(w.revives), DeathsLastHour: len(w.deaths), Knobs: w.knobs}
 	w.mu.Unlock()
+	if w.e != nil && w.e.Tune != nil {
+		c.Knobs.Auto, c.Knobs.RevivePursePct = w.e.Tune.Merc.Auto != 0, w.e.Tune.Merc.RevivePursePct
+	}
 	c.Gold, c.Difficulty = s.Player.Gold+s.Player.StashGold, merc.Difficulty(s.Player.Difficulty)
 	c.Act = s.Player.Act + 1
 	c.PlayerClass = s.Player.Class.String()
@@ -444,6 +452,9 @@ func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	c.Level = s.Player.Level
 	if f := spendCappedFn.Load(); f != nil {
 		c.SpendCapped = (*f)()
+	}
+	if w.order.Load() {
+		c.SpendCapped, c.Knobs.RevivePursePct = false, 0 // the player's own order: the same rule as merc.PlayerRevive's button
 	}
 	return c
 }
@@ -458,7 +469,7 @@ func kitRefill(e *env.Env) int {
 // character is below merc.goldFarmMaxLevel. The price is the real quote once one was read (quoteFor), else the formula estimate, or the Normal hire quote.
 // Logs `merc: gold farm on|off` once per change.
 func (w *mercWire) GoldFarm(s *d2.Snapshot) bool {
-	if s == nil || s.Player == nil {
+	if s == nil || s.Player == nil || !w.auto() { // the bot must not change its route to earn gold the player has not asked for
 		return false
 	}
 	st, err := w.State()
@@ -575,7 +586,7 @@ func (w *mercWire) lutMark(name string, d merc.Difficulty) {
 // first (the hire destroys it), pay the read price. A decline for gold or an unreadable window keeps the visit open;
 // any other decision is final. "" = nothing to do (no hirer, not in Lut Gholein, merc state unknown).
 func (w *mercWire) HireStep(ctx context.Context, s *d2.Snapshot) string {
-	if w.hirer == nil || s == nil || s.Player == nil || !s.Player.InTown() || s.Player.Area != areaLutGholein {
+	if !w.auto() || w.hirer == nil || s == nil || s.Player == nil || !s.Player.InTown() || s.Player.Area != areaLutGholein {
 		return ""
 	}
 	st, err := w.State()
@@ -738,6 +749,9 @@ func (w *mercWire) WaitForMerc(ctx context.Context, why string) {
 // as one short string for the chore report ("" nothing to do). Revive is U on every game (docs/merc-wire.md): a
 // failed attempt is logged and costs nothing but time; the revive cap counts attempts that paid.
 func (w *mercWire) ReviveStep(ctx context.Context, s *d2.Snapshot) string {
+	if !w.auto() {
+		return ""
+	}
 	return w.reviveStep(ctx, s, false)
 }
 
@@ -747,6 +761,9 @@ func (w *mercWire) ReviveStep(ctx context.Context, s *d2.Snapshot) string {
 // is all that stays back, and the stash covers a shortfall through fundRevive. A refusal here is
 // silent: the normal step after the chores decides and logs.
 func (w *mercWire) ReviveFirst(ctx context.Context, s *d2.Snapshot) string {
+	if !w.auto() {
+		return ""
+	}
 	return w.reviveStep(ctx, s, true)
 }
 
@@ -848,7 +865,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 // path: the rule is off, no row qualifies, or the window could not be read (nothing was paid). done=true: the hire was
 // tried; the next town visit decides again.
 func (w *mercWire) rehireStep(ctx context.Context, s *d2.Snapshot, st merc.MercState) (string, bool) {
-	if w.rehirer == nil || w.knobs.RehireRatio <= 0 || !st.Known || !st.Owned || st.Alive || merc.GearBlocksReplace(st) {
+	if w.rehirer == nil || !w.auto() || w.knobs.RehireRatio <= 0 || !st.Known || !st.Owned || st.Alive || merc.GearBlocksReplace(st) {
 		return "", false
 	}
 	w.mu.Lock()
@@ -1038,7 +1055,7 @@ func (t *mercTown) Chores(ctx context.Context, plan bot.ChorePlan) (bot.ChoreRep
 type mercReviveHook struct{ w *mercWire }
 
 func (h mercReviveHook) ReviveDue(s *d2.Snapshot) bool {
-	if s == nil || s.Player == nil || !s.Player.InTown() || h.w.rev == nil {
+	if s == nil || s.Player == nil || !s.Player.InTown() || h.w.rev == nil || !h.w.auto() {
 		return false
 	}
 	st, err := h.w.State()

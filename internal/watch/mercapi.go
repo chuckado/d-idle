@@ -12,7 +12,7 @@ import (
 
 var (
 	MercRoutes     = []string{"/api/merc"}
-	MercPostRoutes = []string{"/api/merc/revive", "/api/merc/cancel"}
+	MercPostRoutes = []string{"/api/merc/revive", "/api/merc/cancel", "/api/merc/claim"}
 )
 
 // MercDesk is what the routes need from the bot side (merc.PlayerRevive through mercAPIAdapter in cmd/d2bot).
@@ -20,6 +20,12 @@ type MercDesk interface {
 	View() any
 	Request() (any, error)
 	Cancel() error
+}
+
+// MercClaimDesk is the optional part of the desk behind POST /api/merc/claim (the player's order to take the free Rogue,
+// card mercplayer): a desk without it answers 404.
+type MercClaimDesk interface {
+	Claim() (any, error)
 }
 
 // MercAPI holds the desk once it exists.
@@ -70,6 +76,13 @@ func (a *MercAPI) PostHandler(o AnswerOptions) http.Handler {
 			res, err = d.Request()
 		case "/api/merc/cancel":
 			err = d.Cancel()
+		case "/api/merc/claim":
+			cd, ok := d.(MercClaimDesk)
+			if !ok {
+				http.NotFound(w, r)
+				return
+			}
+			res, err = cd.Claim()
 		default:
 			http.NotFound(w, r)
 			return

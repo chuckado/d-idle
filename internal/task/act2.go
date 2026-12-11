@@ -433,7 +433,9 @@ func act2HopNodes() []Node {
 func mercNodes() []Node {
 	q := QMercAct2
 	hire := Step{ID: id(q, "hire"), Title: "Hire the Desert Mercenary", Phase: "chore", Budget: 3 * time.Minute, Est: 30 * time.Second,
-		Need: func(w World) (bool, Evidence) { return w.Items[ItemMercenary] == 0 && w.Act >= 2, EvMemory },
+		Need: func(w World) (bool, Evidence) {
+			return w.Items[ItemMercenary] == 0 && w.Act >= 2 && !w.MercManual, EvMemory
+		},
 		Ready: func(w World) *Fault {
 			switch {
 			case !w.InTown:

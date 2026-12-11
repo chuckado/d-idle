@@ -25,6 +25,7 @@ const (
 	ReasonGold          = "gold"
 	ReasonCap           = "revive cap"
 	ReasonSpendCap      = "gold cap on a failing quest"
+	ReasonPurse         = "price over the purse share"
 	ReasonStopped       = "stopped by deaths"
 	ReasonNotFirstVisit = "not first visit"
 	ReasonNotAct2       = "not act 2"
@@ -264,6 +265,8 @@ func ShouldRevive(s MercState, c Ctx, price int) (Decision, int) {
 		return no(ReasonCap), price
 	case c.SpendCapped:
 		return no(ReasonSpendCap), price
+	case c.Knobs.RevivePursePct > 0 && price*100 > c.Gold*c.Knobs.RevivePursePct:
+		return no(ReasonPurse), price
 	}
 	why := ReasonGold
 	if c.DeathsLastHour > c.Knobs.StopDeathsPerHour {

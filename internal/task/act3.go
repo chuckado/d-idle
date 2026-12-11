@@ -321,7 +321,9 @@ func lamEsenNodes() []Node {
 func merc3Nodes() []Node {
 	q := QMercAct3
 	hire := Step{ID: id(q, "hire"), Title: "Hire the Iron Wolf", Phase: "chore", Budget: 3 * time.Minute, Est: 30 * time.Second,
-		Need: func(w World) (bool, Evidence) { return w.Items[ItemMercenary] == 0 && w.Act >= 3, EvMemory },
+		Need: func(w World) (bool, Evidence) {
+			return w.Items[ItemMercenary] == 0 && w.Act >= 3 && !w.MercManual, EvMemory
+		},
 		Ready: func(w World) *Fault {
 			switch {
 			case !w.InTown:

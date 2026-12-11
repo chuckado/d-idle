@@ -29,6 +29,9 @@ func ClaimNeeded(w World) bool {
 	if w.Quest(QBurial).Stage < StageCleared || w.Act > 1 || !normalDiff(w) {
 		return false
 	}
+	if w.MercManual && !w.MercClaimAsked {
+		return false // the claim is the player's (merc.auto 0): an order, not the bot's own errand
+	}
 	// MercKnown is set only for an employed merc (merc.AliveHook): a claimed Rogue that died is revived, never claimed
 	// again (the live play hero walked home to claim every half hour, 2026-11-11, "claim skipped (merc owned)").
 	return !w.HasMerc && !w.MercKnown

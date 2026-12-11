@@ -367,6 +367,8 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 	if task.MercAlive != nil {
 		w.MercAlive, w.MercKnown = task.MercAlive()
 	}
+	w.MercManual = r.mercManual()
+	w.MercClaimAsked = MercClaimOrder.Load()
 	w.Caster = p.Class.Caster()
 	w.BoardSM = r.questBoardOn()
 	bt := r.e.Tune.Boss
@@ -1005,6 +1007,7 @@ func (a taskActs) ClaimFreeMerc(ctx context.Context) error {
 	if err := td.ClaimMerc(ctx); err != nil && !errors.Is(err, task.ErrClaimUnsupported) {
 		return a.tag(err)
 	}
+	MercClaimOrder.Store(false) // done, or nothing to claim: the player's order is spent
 	return nil
 }
 

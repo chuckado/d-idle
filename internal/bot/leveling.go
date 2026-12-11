@@ -496,6 +496,9 @@ func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c contro
 	if td == nil || td.ClaimMerc == nil || r.e.Tune == nil || r.e.Tune.Merc.Enabled == 0 {
 		return false
 	}
+	if r.mercManual() && !MercClaimOrder.Load() {
+		return false // merc.auto 0: the claim waits for the player's order (the Claim row)
+	}
 	p := snap.Player
 	if p == nil || p.Difficulty != 0 || p.Area != areaRogueEncampment || r.e.Clock.Now().Before(r.loop.rogueClaimUntil) {
 		return false
@@ -511,7 +514,13 @@ func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c contro
 	}
 	r.loop.rogueClaimUntil = r.e.Clock.Now().Add(claimBackoff)
 	r.e.Log.Info("merc: claiming the free rogue", "clvl", p.Level, "class", p.Class.String())
-	r.do(ctx, c, StateInTown, "Claiming the free Rogue", sec(r.cfg.TownTimeoutSec), "claim merc", td.ClaimMerc)
+	r.do(ctx, c, StateInTown, "Claiming the free Rogue", sec(r.cfg.TownTimeoutSec), "claim merc", func(ctx context.Context) error {
+		err := td.ClaimMerc(ctx)
+		if err == nil {
+			MercClaimOrder.Store(false)
+		}
+		return err
+	})
 	return true
 }
 
