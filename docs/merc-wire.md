@@ -6,6 +6,7 @@ Tags: V verified (how), S secondary source, U unverified.
 ## What is wired (d2d backend only)
 
 Switch: knob `merc.enabled` (group `merc.*`, default 1 since the 2026-11-02 merc decision (card mercpolicy), NoHandicap; `PUT .../knobs {"overrides":{"merc.enabled":1}}` or config.json `"tuning": {"merc.enabled": 1}`).
+`merc.auto` (card mercplayer): 0 keeps the reader, hook and status but stops every action of the bot's own (claim, hire, rehire, revive, gold-farm detour); the app preset lays 0 until the Andariel unlock (docs/automation-unlocks.md). Read live from the tuning (`mercWire.auto`).
 OFF (`merc.enabled` 0): no seam is wrapped, `task.MercAlive` stays nil, no goroutine, no log line, no API body but `{"enabled":false}`. V by test `TestKnobOffLeavesSeamsAndHookAlone` (cmd/d2bot) that a seam built with the knob off returns the inner Townsman object itself and leaves the hook nil. Game.exe (`--backend mem`, live.go) is not touched at all: nothing in this change is reachable from it.
 
 ON (d2d, `runD2D`):
