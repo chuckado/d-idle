@@ -89,10 +89,6 @@
    "skills": [
     {
      "skill": "Poison Javelin",
-     "points": 5
-    },
-    {
-     "skill": "Poison Javelin",
      "points": 1,
      "quest": "den_of_evil"
     }
@@ -197,6 +193,10 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Poison Javelin",
+     "points": 1
+    },
+    {
      "skill": "Lightning Bolt",
      "points": 1
     }
@@ -210,13 +210,17 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Lightning Bolt",
+     "skill": "Poison Javelin",
      "points": 1
     },
     {
      "skill": "Lightning Bolt",
      "points": 1,
      "quest": "radament"
+    },
+    {
+     "skill": "Lightning Bolt",
+     "points": 1
     }
    ]
   },
@@ -227,6 +231,10 @@
    "vitality": 0,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Poison Javelin",
+     "points": 1
+    },
     {
      "skill": "Lightning Bolt",
      "points": 1
@@ -241,6 +249,10 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Poison Javelin",
+     "points": 1
+    },
+    {
      "skill": "Lightning Bolt",
      "points": 1
     }
@@ -253,6 +265,10 @@
    "vitality": 5,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Poison Javelin",
+     "points": 1
+    },
     {
      "skill": "Lightning Bolt",
      "points": 1
@@ -319,13 +335,13 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Lightning Bolt",
-     "points": 1
-    },
-    {
      "skill": "Poison Javelin",
      "points": 2,
      "quest": "izual"
+    },
+    {
+     "skill": "Lightning Bolt",
+     "points": 1
     }
    ]
   },

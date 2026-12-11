@@ -1,13 +1,6 @@
 {
  "entries": [
   {
-   "build": "amazon_javelin_normal30",
-   "rule": "B8",
-   "key": "Poison Javelin",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
    "build": "amazon_multishot_endgame90",
    "rule": "B8",
    "key": "Multiple Shot",
