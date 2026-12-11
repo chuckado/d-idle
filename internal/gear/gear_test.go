@@ -333,6 +333,9 @@ func TestBuildsMatchWeapons(t *testing.T) {
 				e = Equipped{Weapon: "jav", WeaponQty: 50}
 			default:
 				e = Equipped{Weapon: "wnd"}
+				if r, ok := skillReq(m.Skill); ok && len(r.ItypeB) > 0 {
+					e.Offhand = "wnd" // Frenzy and Double Swing need a melee item in both hands (V run decomp80)
+				}
 				if m.Skill == "Smite" {
 					e = Equipped{Weapon: "ssd", Offhand: "buc"} // the Paladin start kit; Smite needs a shield
 				}

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -20,7 +21,7 @@ import (
 // repo: d2tables extracts them from the user's own MPQ files into a cache dir (THIRD_PARTY.md). Extraction is a port of
 // the former gen.py / gen_armor.py (V: output proven equal to the old committed JSON, docs/gear.md).
 
-const tablesSchema = 1
+const tablesSchema = 2 // 2: skills carry itypeb/etypeb (re-extract with cmd/d2tables)
 
 var archiveOrder = []string{"patch_d2.mpq", "d2exp.mpq", "d2data.mpq"} // highest priority first
 
@@ -327,6 +328,7 @@ func generate(read func(string) ([]byte, error)) (*table, map[string]Armor, erro
 		t.Skills[k] = skillRow{Class: r["charclass"], ReqLevel: num(r["reqlevel"]),
 			Req:    nonEmpty(r["reqskill1"], r["reqskill2"], r["reqskill3"]),
 			ItypeA: nonEmpty(r["itypea1"], r["itypea2"], r["itypea3"]), EtypeA: nonEmpty(r["etypea1"], r["etypea2"]),
+			ItypeB: nonEmpty(r["itypeb1"], r["itypeb2"], r["itypeb3"]), EtypeB: nonEmpty(r["etypeb1"], r["etypeb2"]),
 			Left: r["leftskill"] == "1", Passive: r["passive"] == "1", ID: num(r["Id"])}
 	}
 
@@ -433,7 +435,33 @@ func loadTables(dataDir, cacheDir string) error {
 		return fmt.Errorf("gear: armor.json: %w", err)
 	}
 	armorTab = f.Armor
+	if cacheSchema(cacheDir) < 2 {
+		applyLegacyPairs(&tab)
+		log.Printf("gear tables schema 1: using the built-in dual-wield fallback; run d2tables --force")
+	}
 	return nil
+}
+
+// legacyPairIDs are the skills.txt ids whose itypeb equals itypea (V run decomp80: Double Swing 133, Double Throw 140,
+// Frenzy 147), for a schema-1 cache that has no itypeb column, so the gate is never weaker than before schema 2.
+var legacyPairIDs = map[int]bool{133: true, 140: true, 147: true}
+
+func applyLegacyPairs(t *table) {
+	for n, r := range t.Skills {
+		if legacyPairIDs[r.ID] && len(r.ItypeB) == 0 {
+			r.ItypeB, r.EtypeB = append([]string(nil), r.ItypeA...), append([]string(nil), r.EtypeA...)
+			t.Skills[n] = r
+		}
+	}
+}
+
+// cacheSchema is the schema of the extracted cache; a missing or unreadable stamp counts as 1.
+func cacheSchema(cacheDir string) int {
+	var st TablesStamp
+	if b, err := os.ReadFile(filepath.Join(cacheDir, "stamp.json")); err != nil || json.Unmarshal(b, &st) != nil || st.Schema < 1 {
+		return 1
+	}
+	return st.Schema
 }
 
 func load() *table {

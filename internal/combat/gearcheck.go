@@ -66,17 +66,6 @@ func (f *Fighter) WeaponProblem() string { return f.weaponProblem }
 // AmmoLow reports that the last noted quiver or thrown stack is at or below gear.LowAmmo.
 func (f *Fighter) AmmoLow() bool { return f.eq != nil && gear.AmmoIsLow(*f.eq) }
 
-// dualWield are skills the bot only casts with a melee weapon in each hand (U: skills.txt itypea says only "mele", the
-// pair requirement is the bot's rule from docs/classes/barbarian.md, so Frenzy is not wasted on a lone weapon or a shield).
-var dualWield = map[string]bool{"Frenzy": true}
-
-func dualWieldOK(skill string, e gear.Equipped) bool {
-	if !dualWield[skill] {
-		return true
-	}
-	return e.Offhand != "" && gear.IsA(gear.TypeOf(e.Offhand), "mele")
-}
-
 // gearFilter drops skills the equipped weapon cannot use and promotes the build's main attack. With a weapon problem
 // or unknown gear: problem returns nil, unknown leaves the list unchanged.
 func (f *Fighter) gearFilter(p *d2.Player, in []SkillSpec) []SkillSpec {
@@ -88,7 +77,7 @@ func (f *Fighter) gearFilter(p *d2.Player, in []SkillSpec) []SkillSpec {
 	}
 	out := in[:0:0]
 	for _, sp := range in {
-		if ok, _ := gear.SkillUsable(sp.Name, *f.eq); ok && dualWieldOK(sp.Name, *f.eq) {
+		if ok, _ := gear.SkillUsable(sp.Name, *f.eq); ok {
 			out = append(out, sp)
 		}
 	}

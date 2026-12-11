@@ -41,10 +41,10 @@ func fixtureRead(name string) ([]byte, error) {
 			"Ultra Plate\tthng\ta03\ta01\ta02\ta03\t12\t22\t32\t24\t25\t6\t0\t40\t0\t4\t100\t0\t2\t3\t13\t97",
 			"Wall\tgzmo\tg01\tg01\t\t\t5\t6\t7\t8\t9\t0\t55\t12\t0\t1\t\t\t2\t2\t30\t31")
 	case "skills":
-		return tsv("skill\tcharclass\tId\treqlevel\treqskill1\treqskill2\treqskill3\titypea1\titypea2\titypea3\tetypea1\tetypea2\tleftskill\tpassive",
-			"Fakebolt\tzzz\t7\t1\t\t\t\t\t\t\t\t\t1\t0",
-			"Fakenova\tzzz\t8\t6\tFakebolt\t\t\tslng\tgzmo\t\tfoo\t\t0\t1",
-			"Throw\t\t9\t1\t\t\t\t\t\t\t\t\t0\t0")
+		return tsv("skill\tcharclass\tId\treqlevel\treqskill1\treqskill2\treqskill3\titypea1\titypea2\titypea3\tetypea1\tetypea2\titypeb1\tetypeb1\tleftskill\tpassive",
+			"Fakebolt\tzzz\t7\t1\t\t\t\t\t\t\t\t\t\t\t1\t0",
+			"Fakenova\tzzz\t8\t6\tFakebolt\t\t\tslng\tgzmo\t\tfoo\t\tgzmo\tfoo\t0\t1",
+			"Throw\t\t9\t1\t\t\t\t\t\t\t\t\t\t\t0\t0")
 	case "charstats":
 		return tsv("class\tstr\tdex\tvit\tint\tStartSkill\titem1\titem1loc\titem1count\titem2\titem2loc\titem2count",
 			"Testmage\t10\t11\t12\t13\tFakebolt\ts01\trarm\t\tm01\tbelt\t4",
@@ -82,7 +82,8 @@ func TestGenerateFixture(t *testing.T) {
 		t.Errorf("armor %+v", ar)
 	}
 	if sk := tb.Skills["Fakenova"]; sk.ReqLevel != 6 || !sk.Passive || sk.Left || sk.ID != 8 ||
-		!reflect.DeepEqual(sk.Req, []string{"Fakebolt"}) || !reflect.DeepEqual(sk.ItypeA, []string{"slng", "gzmo"}) || !reflect.DeepEqual(sk.EtypeA, []string{"foo"}) {
+		!reflect.DeepEqual(sk.Req, []string{"Fakebolt"}) || !reflect.DeepEqual(sk.ItypeA, []string{"slng", "gzmo"}) || !reflect.DeepEqual(sk.EtypeA, []string{"foo"}) ||
+		!reflect.DeepEqual(sk.ItypeB, []string{"gzmo"}) || !reflect.DeepEqual(sk.EtypeB, []string{"foo"}) {
 		t.Errorf("skill %+v", sk)
 	}
 	if _, ok := tb.Skills["Throw"]; ok || len(tb.Skills) != 2 {
