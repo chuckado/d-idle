@@ -142,3 +142,22 @@ func TestMercClaimOrderTakesTheHeroHomeLikeAnErrand(t *testing.T) {
 		})
 	}
 }
+
+// merc.autoHire 0 (the default) silences the legacy hire chore, merc.autoHire 1 brings it back, for two classes.
+func TestLegacyHireChoreFollowsAutoHire(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		rg := newRig(t)
+		rg.r.d.Town = &mercTownFake{fakeTown: rg.town, hireOK: true}
+		s := townSnap(areaLutGholein, 1000)
+		s.Player.Class = class
+		rg.r.resInput(s)
+		rg.r.e.Clock.Sleep(mercGoneAfter)
+		if got := rg.r.mercWanted(s); got != "" {
+			t.Fatalf("%v: hire wanted with merc.autoHire 0: %q", class, got)
+		}
+		rg.r.e.Tune.Merc.AutoHire = 1
+		if got := rg.r.mercWanted(s); got != "hire" {
+			t.Fatalf("%v: no hire with merc.autoHire 1: %q", class, got)
+		}
+	}
+}

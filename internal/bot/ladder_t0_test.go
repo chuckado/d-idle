@@ -68,6 +68,7 @@ func TestLadderTooHardTower(t *testing.T) {
 func TestLadderMercenary(t *testing.T) {
 	setup := func() (*rig, *d2.Snapshot) {
 		rg := newRig(t)
+		rg.r.e.Tune.Merc.AutoHire = 1
 		mt := &mercTownFake{fakeTown: rg.town, hireOK: true}
 		rg.r.d.Town = mt
 		s := townSnap(areaLutGholein, 1000)

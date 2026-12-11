@@ -25,6 +25,7 @@ func townSnap(area, gold int, mons ...d2.Unit) *d2.Snapshot {
 
 func TestMercHireChore(t *testing.T) {
 	rg := newRig(t)
+	rg.r.e.Tune.Merc.AutoHire = 1 // the legacy hire chore runs only with merc.autoHire 1
 	mt := &mercTownFake{fakeTown: rg.town, hireOK: true}
 	rg.r.d.Town = mt
 	s := townSnap(areaLutGholein, 1000)
