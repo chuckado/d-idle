@@ -26,13 +26,14 @@ type MercTuning struct {
 	LeaveGapSec          int // a merc-down leave (portal or retreat step) is offered at most once per this many seconds; 0 = every tick
 	Enabled              int // 1: the bot runs the merc policy (revive, guard input, status); 0: Game.exe and d2d behave as before
 	Auto                 int // 1: the bot claims, hires and revives the mercenary by itself; 0: only the player's orders act (card mercplayer)
+	AutoHire             int // 1: the bot hires and rehires the mercenary by itself (a later unlock); 0: hiring stays the player's
 	RevivePursePct       int // an automatic revive may take at most this % of the gold held; 0 = no share limit
 }
 
 func DefaultMercTuning() MercTuning {
 	return MercTuning{ReviveMaxPerHour: 2, ReviveGoldMult: 1, StopDeathsPerHour: 3, StopGoldMult: 5, HireGoldMult: 1,
 		FreeRogueOnly: 0, ReplaceAtAct2: 1, SwapGainPct: 10, ReqStrDex: 1, PotionLifePct: 75, KitReservePct: 100, GoldFarmMaxLevel: 17,
-		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1, Auto: 1, RevivePursePct: 0}
+		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1, Auto: 1, AutoHire: 0, RevivePursePct: 0}
 }
 
 func mercKnobs() []Knob {
@@ -81,6 +82,8 @@ func mercKnobs() []Knob {
 			Desc: "With the merc down in a crowd the fighter leaves (town portal or a retreat step) at most once per this many seconds (Kolbot: one merc trip per 5 s); the boss scripts that switch the merc watch off (Andariel) never leave for the merc. 0 = every safety tick."},
 		{Key: "merc.auto", Label: "Merc automatic care", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: the bot claims the free Rogue, hires and revives the mercenary by itself (lab and measured runs, and the packaged app once Andariel is dead on Normal: the earned automation auto_merc). 0: the packaged app's start state, the mercenary is the player's: the bot does not claim, hire, rehire or revive, and does not detour to earn gold for it; the Revive button and the Claim row act on the player's order only. The reader and the status stay on (merc.enabled). A hero that already employs a mercenary keeps him; nothing dismisses him (the game has no dismiss). Owner decision 2026-12-10; docs/research/merc-player-managed-spec-2026-12-10.md."},
+		{Key: "merc.autoHire", Label: "Merc automatic hire", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "1: the bot hires and rehires the mercenary by itself (the Act 2 hire, the rehire rule and the legacy hire chore). 0 (default): hiring stays the player's, whatever merc.auto says; revive and the free Rogue claim follow merc.auto. Owner decision 2026-12-10: an automated buy-best hire is a later unlock at the Duriel kill (not built yet; nothing lays this knob today)."},
 		{Key: "merc.revivePursePct", Label: "Merc revive share of purse", Unit: "%", Default: 0, Min: 0, Max: 100, NoHandicap: true,
 			Desc: "An AUTOMATIC revive (merc.auto 1) is refused while its price is more than this percent of the gold held (pack plus stash): the 22 revives for 19.4k gold of docs/research/earned-hero-broke-2026-12-10.md passed every other limit. The player's own Revive order ignores it. 0 (default, lab and measured runs: unchanged) = no share limit; the earned automation auto_merc lays 50. U: 50 is a first value, the spec leaves the number to the owner (Q3)."},
 		{Key: "merc.enabled", Label: "Merc policy on", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,

@@ -14,9 +14,17 @@ import (
 // MercClaimOrder is the player's order to take Kashya's free Rogue. One hero per process, like MercGoldFarm.
 var MercClaimOrder atomic.Bool
 
+// MercManual is mercManual for the needs rows.
+func (r *Runner) MercManual() bool { return r.mercManual() }
+
 // mercManual says merc.auto is 0. A nil tuning (bare test runners) keeps the old, automatic behaviour.
 func (r *Runner) mercManual() bool {
 	return r.e != nil && r.e.Tune != nil && r.e.Tune.Merc.Auto == 0
+}
+
+// mercNoHire says merc.autoHire is 0: hiring and rehiring stay the player's. A nil tuning keeps the old behaviour.
+func (r *Runner) mercNoHire() bool {
+	return r.e != nil && r.e.Tune != nil && r.e.Tune.Merc.AutoHire == 0
 }
 
 // MercClaimOffer says the Claim row should be shown: the bot waits for the player (merc.auto 0), Blood Raven is dead on

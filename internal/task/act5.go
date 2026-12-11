@@ -266,7 +266,7 @@ func merc5Nodes() []Node {
 	q := QMercAct5
 	hire := Step{ID: id(q, "hire"), Title: "Hire a Barbarian", Phase: "chore", Budget: 3 * time.Minute, Est: 30 * time.Second,
 		Need: func(w World) (bool, Evidence) {
-			return w.Items[ItemMercenary] == 0 && !w.HasMerc && w.Act >= 5 && !w.MercManual, EvMemory
+			return w.Items[ItemMercenary] == 0 && !w.HasMerc && w.Act >= 5 && !w.MercNoHire, EvMemory
 		},
 		Ready: func(w World) *Fault {
 			switch {

@@ -397,7 +397,7 @@ func (r *Runner) mercWanted(s *d2.Snapshot) string {
 
 // mercLegacy is the legacy merc verdict, under the merc lock.
 func (r *Runner) mercLegacy(s *d2.Snapshot) string {
-	if _, ok := r.d.Town.(MercTown); !ok || s.Player == nil || !s.Player.InTown() || r.mercManual() {
+	if _, ok := r.d.Town.(MercTown); !ok || s.Player == nil || !s.Player.InTown() || r.mercNoHire() { // the legacy chore only hires
 		return ""
 	}
 	t := r.e.Tune.Bot

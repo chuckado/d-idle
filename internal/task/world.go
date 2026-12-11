@@ -178,9 +178,11 @@ type World struct {
 	Antidotes    int // antidote potions in belt and pack
 	// MercKnown and MercAlive come from the optional MercAlive hook (gate.go); MercKnown false = no reader, the gate passes.
 	MercKnown, MercAlive bool
-	// MercManual: merc.auto is 0 (the packaged app before the Andariel unlock): the bot neither claims nor hires by itself.
+	// MercManual: merc.auto is 0 (the packaged app before the Andariel unlock): the bot does not claim by itself.
 	// MercClaimAsked: the player ordered the free Rogue claim. Zero values keep the old behaviour (tests, lab).
 	MercManual, MercClaimAsked bool
+	// MercNoHire: merc.autoHire is 0, the bot's act hire steps do not run (hiring is the player's).
+	MercNoHire bool
 
 	// Route guard and imbue knobs (route.go); zero = rule off. RouteMinLevel: clvl that opens the Monastery road without a
 	// merc. ImbueMinLevel: clvl floor of the optional Imbue quest; ImbueUseful: the class is melee; ImbueNeedsMerc: also

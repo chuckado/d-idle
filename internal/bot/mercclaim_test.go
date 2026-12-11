@@ -99,3 +99,46 @@ func TestMercClaimOfferNeedsBloodRavenAndNoMerc(t *testing.T) {
 		}
 	}
 }
+
+// The claim order is a town errand like the player's other orders: in the field the hero goes home at a safe moment (the
+// errand trip, Town.ToTown), and not before the order, nor with merc.auto 1 (the claim step walks itself then).
+func TestMercClaimOrderTakesTheHeroHomeLikeAnErrand(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String(), func(t *testing.T) {
+			MercClaimOrder.Store(false)
+			t.Cleanup(func() { MercClaimOrder.Store(false) })
+			q := &fakeQuests{}
+			q.set(task.QBurial, task.QuestState{Stage: task.StageCleared, Ev: task.EvMemory})
+			g := newRig(t)
+			if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.auto": 0}); err != nil {
+				t.Fatal(err)
+			}
+			g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true, ClaimMerc: func(context.Context) error { return nil }}
+			g.w.set(func(w *world) { w.class, w.diff, w.area, w.level = class, 0, 2, 12 })
+			s, _ := g.w.snapshot()
+			g.r.obMu.Lock()
+			g.r.ob.lastSnap = s
+			g.r.obMu.Unlock()
+			toTown := func() int {
+				g.w.mu.Lock()
+				defer g.w.mu.Unlock()
+				n := 0
+				for _, c := range g.w.calls {
+					if c == "totown" {
+						n++
+					}
+				}
+				return n
+			}
+			if g.r.errandTripStep(t.Context(), s, control{}) || toTown() != 0 {
+				t.Fatal("a trip home without an order")
+			}
+			if !g.r.OrderMercClaim() {
+				t.Fatal("order refused")
+			}
+			if !g.r.errandTripStep(t.Context(), s, control{}) || toTown() != 1 {
+				t.Fatalf("the order did not take the hero home (%d)", toTown())
+			}
+		})
+	}
+}

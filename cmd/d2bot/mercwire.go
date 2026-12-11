@@ -433,6 +433,11 @@ var spendCappedFn atomic.Pointer[func() bool]
 // while the hero plays). False: only the player's orders claim, hire or revive.
 func (w *mercWire) auto() bool { return w.e == nil || w.e.Tune == nil || w.e.Tune.Merc.Auto != 0 }
 
+// autoHire says the bot may hire or rehire by itself (merc.autoHire, read live).
+func (w *mercWire) autoHire() bool {
+	return w.e == nil || w.e.Tune == nil || w.e.Tune.Merc.AutoHire != 0
+}
+
 func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	now := w.now()
 	w.mu.Lock()
@@ -586,7 +591,7 @@ func (w *mercWire) lutMark(name string, d merc.Difficulty) {
 // first (the hire destroys it), pay the read price. A decline for gold or an unreadable window keeps the visit open;
 // any other decision is final. "" = nothing to do (no hirer, not in Lut Gholein, merc state unknown).
 func (w *mercWire) HireStep(ctx context.Context, s *d2.Snapshot) string {
-	if !w.auto() || w.hirer == nil || s == nil || s.Player == nil || !s.Player.InTown() || s.Player.Area != areaLutGholein {
+	if !w.autoHire() || w.hirer == nil || s == nil || s.Player == nil || !s.Player.InTown() || s.Player.Area != areaLutGholein {
 		return ""
 	}
 	st, err := w.State()
@@ -865,7 +870,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 // path: the rule is off, no row qualifies, or the window could not be read (nothing was paid). done=true: the hire was
 // tried; the next town visit decides again.
 func (w *mercWire) rehireStep(ctx context.Context, s *d2.Snapshot, st merc.MercState) (string, bool) {
-	if w.rehirer == nil || !w.auto() || w.knobs.RehireRatio <= 0 || !st.Known || !st.Owned || st.Alive || merc.GearBlocksReplace(st) {
+	if w.rehirer == nil || !w.autoHire() || w.knobs.RehireRatio <= 0 || !st.Known || !st.Owned || st.Alive || merc.GearBlocksReplace(st) {
 		return "", false
 	}
 	w.mu.Lock()

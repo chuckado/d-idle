@@ -367,7 +367,7 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 	if task.MercAlive != nil {
 		w.MercAlive, w.MercKnown = task.MercAlive()
 	}
-	w.MercManual = r.mercManual()
+	w.MercManual, w.MercNoHire = r.mercManual(), r.mercNoHire()
 	w.MercClaimAsked = MercClaimOrder.Load()
 	w.Caster = p.Class.Caster()
 	w.BoardSM = r.questBoardOn()

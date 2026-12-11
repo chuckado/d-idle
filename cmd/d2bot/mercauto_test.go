@@ -64,16 +64,86 @@ func TestMercAutoOffNoHireByItself(t *testing.T) {
 		w, _, _ := testWire(t, &fakeReader{st: merc.MercState{Known: true}}, nil)
 		h := &fakeHirer{rows: desertRows, paid: 400}
 		w.hirer = h
-		setMercAuto(t, w, 0)
 		s := lutSnap(5000)
 		s.Player.Class = cls
-		if got := w.HireStep(context.Background(), s); got != "" || len(h.hired) != 0 {
-			t.Fatalf("%v: hired by itself: %q %v", cls, got, h.hired)
+		// merc.autoHire 0 (the default): neither merc.auto 0 nor merc.auto 1 hires; hiring stays the player's.
+		for _, auto := range []float64{0, 1} {
+			setMercAuto(t, w, auto, "merc.autoHire", 0.0)
+			if got := w.HireStep(context.Background(), s); got != "" || len(h.hired) != 0 {
+				t.Fatalf("%v: hired by itself with merc.auto %v and merc.autoHire 0: %q %v", cls, auto, got, h.hired)
+			}
 		}
-		setMercAuto(t, w, 1)
+		setMercAuto(t, w, 1, "merc.autoHire", 1.0)
 		if got := w.HireStep(context.Background(), s); got != "merc hired" {
-			t.Fatalf("%v: merc.auto 1 did not hire: %q", cls, got)
+			t.Fatalf("%v: merc.autoHire 1 did not hire: %q", cls, got)
 		}
+	}
+}
+
+// merc.autoHire gates the rehire the same way, and leaves revive to merc.auto.
+func TestMercAutoHireGatesRehireNotRevive(t *testing.T) {
+	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		rd := &fakeReader{st: merc.MercState{Known: true, Owned: true, Level: 10}}
+		rev := &fakeReviver{paid: 750}
+		w, _, _ := testWire(t, rd, rev)
+		s := townSnap(9000, true)
+		s.Player.Class = cls
+		w.e.Read = snapOnly{s: s}
+		setMercAuto(t, w, 1, "merc.autoHire", 0.0)
+		if got := w.ReviveFirst(context.Background(), s); got != "merc revived" {
+			t.Fatalf("%v: merc.auto 1 with merc.autoHire 0 did not revive: %q", cls, got)
+		}
+		w.rehirer = &fakeHirer{rows: desertRows, paid: 400}
+		w.knobs.RehireRatio = 1
+		if got, _ := w.rehireStep(context.Background(), s, rd.st); got != "" {
+			t.Fatalf("%v: rehired by itself with merc.autoHire 0: %q", cls, got)
+		}
+	}
+}
+
+// The dead merc's row: only while the bot leaves him to the player, one Revive verb on the desk's own route, no row for
+// a merc that lives, none while a request runs; no hire row exists (no route to post).
+func TestDeadRow(t *testing.T) {
+	view := func(v merc.PlayerView) func() (merc.PlayerView, *mercWire) {
+		return func() (merc.PlayerView, *mercWire) { return v, &mercWire{} }
+	}
+	yes, no := func() bool { return true }, func() bool { return false }
+	dead := merc.PlayerView{State: "dead", Price: 750, Gold: 900, Need: 750, Button: merc.Button{Action: merc.ActionRequest, Enabled: true}}
+	if _, ok := mercDeadNeed(no, view(dead)); ok {
+		t.Error("a row after the unlock (merc.auto 1)")
+	}
+	if _, ok := mercDeadNeed(nil, view(dead)); ok {
+		t.Error("a row without a source")
+	}
+	if _, ok := mercDeadNeed(yes, func() (merc.PlayerView, *mercWire) { return dead, nil }); ok {
+		t.Error("a row while the desk is off")
+	}
+	n, ok := mercDeadNeed(yes, view(dead))
+	if !ok || n.ID != "merc:dead" || len(n.Actions) != 1 || n.Actions[0].Post != "/api/merc/revive" || !strings.Contains(n.Text, "750") {
+		t.Fatalf("row %+v", n)
+	}
+	for _, p := range watch.MercPostRoutes {
+		if p == n.Actions[0].Post {
+			goto mounted
+		}
+	}
+	t.Errorf("%s is not a mounted merc route", n.Actions[0].Post)
+mounted:
+	alive := dead
+	alive.State = "alive"
+	if _, ok := mercDeadNeed(yes, view(alive)); ok {
+		t.Error("a row for a living merc")
+	}
+	busy := dead
+	busy.Request = &merc.PlayerRequest{State: merc.ReqQueued}
+	if _, ok := mercDeadNeed(yes, view(busy)); ok {
+		t.Error("a row while a request is queued")
+	}
+	poor := dead
+	poor.Gold, poor.Button = 300, merc.Button{Action: merc.ActionNone, Reason: "not enough gold"}
+	n, ok = mercDeadNeed(yes, view(poor))
+	if !ok || len(n.Actions) != 0 || !strings.Contains(n.Sub, "450 more gold") {
+		t.Fatalf("poor row %+v", n)
 	}
 }
 
