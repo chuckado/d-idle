@@ -80,23 +80,23 @@ func TestMercAutoOffNoHireByItself(t *testing.T) {
 	}
 }
 
-// merc.autoHire gates the rehire the same way, and leaves revive to merc.auto.
+// merc.autoHire gates the rehire the same way (the ratio-3 rehire fixture of mercrehire_test.go), and leaves revive to merc.auto.
 func TestMercAutoHireGatesRehireNotRevive(t *testing.T) {
 	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
-		rd := &fakeReader{st: merc.MercState{Known: true, Owned: true, Level: 10}}
-		rev := &fakeReviver{paid: 750}
-		w, _, _ := testWire(t, rd, rev)
-		s := townSnap(9000, true)
-		s.Player.Class = cls
-		w.e.Read = snapOnly{s: s}
+		w, _, _ := testWire(t, &fakeReader{st: deadBare()}, &fakeReviver{paid: 1080})
+		w.knobs.RehireRatio = 3
+		h := &fakeHirer{rows: rehireRows, paid: 350}
+		w.rehirer = h
 		setMercAuto(t, w, 1, "merc.autoHire", 0.0)
-		if got := w.ReviveFirst(context.Background(), s); got != "merc revived" {
-			t.Fatalf("%v: merc.auto 1 with merc.autoHire 0 did not revive: %q", cls, got)
+		if got := w.ReviveStep(context.Background(), rehireSnap(cls, 3000)); got != "merc revived" || len(h.hired) != 0 {
+			t.Fatalf("%v: rehired by itself with merc.autoHire 0: %q %v", cls, got, h.hired)
 		}
-		w.rehirer = &fakeHirer{rows: desertRows, paid: 400}
-		w.knobs.RehireRatio = 1
-		if got, _ := w.rehireStep(context.Background(), s, rd.st); got != "" {
-			t.Fatalf("%v: rehired by itself with merc.autoHire 0: %q", cls, got)
+		w, _, _ = testWire(t, &fakeReader{st: deadBare()}, &fakeReviver{paid: 1080})
+		w.knobs.RehireRatio = 3
+		w.rehirer = &fakeHirer{rows: rehireRows, paid: 350}
+		setMercAuto(t, w, 1, "merc.autoHire", 1.0)
+		if got := w.ReviveStep(context.Background(), rehireSnap(cls, 3000)); got != "merc rehired" {
+			t.Fatalf("%v: merc.autoHire 1 did not rehire: %q", cls, got)
 		}
 	}
 }
