@@ -84,3 +84,42 @@ func TestFarmBandValidator(t *testing.T) {
 		}
 	}
 }
+
+// The Barbarian has its own family: the picker must never hand it the martial rows (0.1.9 spec D1 option B). The held band per
+// clvl is the behaviour (later row wins), so it is pinned for the Barbarian, and Paladin and Sorceress are pinned unchanged.
+func TestFarmBandBarbarianOwnFamily(t *testing.T) {
+	f, err := LoadFarmBand()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fam, err := f.Family("barbarian"); err != nil || fam != "barbarian" {
+		t.Fatalf("barbarian family = %q, %v; want its own family, not martial", fam, err)
+	}
+	if fam, _ := f.Family("paladin"); fam != "martial" {
+		t.Fatalf("paladin family = %q, want martial", fam)
+	}
+	want := map[int]string{1: "blood_moor", 3: "blood_moor", 4: "cold_plains", 5: "cold_plains", 6: "caves", 7: "stony_field", 8: "stony_field",
+		9: "dark_wood", 10: "tamoe", 12: "tamoe", 13: "jail", 14: "catacombs", 15: "catacombs"}
+	for l, id := range want {
+		b, ok, err := f.Pick("normal", "barbarian", l, nil, false)
+		if err != nil || !ok || b.ID != id {
+			t.Errorf("barbarian clvl %d: band %q ok=%v err=%v, want %s", l, b.ID, ok, err, id)
+		}
+	}
+	// the other classes keep their rows: Paladin holds stony_field at clvl 5 (the shipped row), Sorceress the caster rows.
+	if b, _, _ := f.Pick("normal", "paladin", 5, nil, false); b.ID != "stony_field" {
+		t.Errorf("paladin clvl 5: %s, want stony_field unchanged", b.ID)
+	}
+	if b, _, _ := f.Pick("normal", "paladin", 7, nil, false); b.ID != "black_marsh" {
+		t.Errorf("paladin clvl 7: %s, want black_marsh unchanged", b.ID)
+	}
+	if b, _, _ := f.Pick("normal", "sorceress", 8, nil, false); b.ID != "stony_field" {
+		t.Errorf("sorceress clvl 8: %s, want stony_field unchanged", b.ID)
+	}
+	// no fallback: the barbarian bands are not the martial bands.
+	bb, _ := f.Bands("normal", "barbarian")
+	mb, _ := f.Bands("normal", "paladin")
+	if len(bb) == 0 || len(bb) != 16 || (len(mb) > 0 && bb[3].ID == mb[3].ID && bb[3].MinLevel == mb[3].MinLevel) {
+		t.Errorf("barbarian rows: %d, same as martial at index 3", len(bb))
+	}
+}

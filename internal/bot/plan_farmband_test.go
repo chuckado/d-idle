@@ -52,3 +52,36 @@ func TestApplyFarmBandTwoClasses(t *testing.T) {
 		t.Fatalf("sorceress clvl 24: %+v ok=%v", got, ok)
 	}
 }
+
+// The Barbarian schedule comes from its own family (stony_field at clvl 7, not black_marsh) and keeps the Act 2 rows; the
+// Sorceress and Paladin steps are not the Barbarian's.
+func TestApplyFarmBandBarbarianOwnRows(t *testing.T) {
+	on, err := LoadPlan("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := on.ApplyFarmBand(); err != nil {
+		t.Fatal(err)
+	}
+	steps := on.ClassSteps["normal"]["barbarian"]
+	if len(steps) == 0 {
+		t.Fatal("no barbarian steps applied")
+	}
+	act2 := 0
+	for _, s := range steps {
+		if on.Areas[s.Area].Act > 1 {
+			act2++
+		}
+	}
+	if act2 == 0 {
+		t.Fatal("barbarian lost the Act 2 rows")
+	}
+	o := PickOptions{Class: "barbarian", FullKit: true, Merc: true}
+	if got, ok := on.Pick("normal", 7, o); !ok || got.Area != 4 {
+		t.Fatalf("barbarian clvl 7: %+v ok=%v, want Stony Field (area 4)", got, ok)
+	}
+	pal := PickOptions{Class: "paladin", FullKit: true, Merc: true}
+	if got, ok := on.Pick("normal", 7, pal); !ok || got.Area == 4 {
+		t.Fatalf("paladin clvl 7: %+v ok=%v, want the shipped row (not Stony Field)", got, ok)
+	}
+}
