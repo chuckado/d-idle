@@ -16,7 +16,7 @@ no_milestone: "0.1.9 held, never queue before the 0.1.8 cut"
 branch: agent/w-farmgates2
 lane: later
 verified: U
-result: "Band.Gates + PickWith, fail closed; no shipped band uses gates; effcfg hash bfaf8094fdc6 unchanged (a8b1369c3e0e was stale; same on the old tip). Runtime wiring: Plan.Gated + PickOptions.Hero (farmHero from the snapshot Resist and MaxLife), tests in internal/bot/plan_farmgates_test.go. Not verified live. HELD for 0.1.9. Runtime-red on old code (origin/main): TestFarmBandGatesFromJSONLowResistNotTaken fails with: gates object not accepted: farmband.json: json: unknown field \"gates\" (old loader rejects unknown fields)."
+result: "Band.Gates + PickWith, fail closed; no shipped band uses gates; effcfg hash bfaf8094fdc6 unchanged (a8b1369c3e0e was stale; same on the old tip). Runtime wiring: Plan.Gated + PickOptions.Hero (farmHero from the snapshot Resist and MaxLife), tests in internal/bot/plan_farmgates_test.go. Not verified live. HELD for 0.1.9. Runtime-red on old code (origin/main): TestFarmBandGatesFromJSONLowResistNotTaken fails with: gates object not accepted: farmband.json: json: unknown field \"gates\" (old loader rejects unknown fields). Runtime-red wiring test: TestFarmGatesRuntimeTakenOnlyWhenMet in internal/bot/plan_farmgates_runtime_test.go, run on the old tip 12b2ea7ef plus only the plandata.FarmBandOverride seam: FAIL 'sorceress meeting the gate: got Throne of Destruction, want the gated band (area 2)'."
 owns:
   - "internal/plandata/farmband.go"
   - "internal/plandata/farmband_gates_test.go"
@@ -26,6 +26,7 @@ owns:
   - "internal/bot/leveling.go"
   - "internal/bot/resource.go"
   - "internal/bot/plan_farmgates_test.go"
+  - "internal/bot/plan_farmgates_runtime_test.go"
 exclusive: []
 contracts: []
 ---

@@ -78,11 +78,17 @@ type FarmBand struct {
 	} `json:"keepShipped"`
 }
 
+// FarmBandOverride replaces the embedded farmband.json in LoadFarmBand; tests in other packages set it (never set in production).
+var FarmBandOverride []byte
+
 // LoadFarmBand reads the embedded farmband.json and validates it.
 func LoadFarmBand() (*FarmBand, error) {
 	b, err := FS.ReadFile("farmband.json")
 	if err != nil {
 		return nil, err
+	}
+	if FarmBandOverride != nil {
+		b = FarmBandOverride
 	}
 	return ParseFarmBand(b, func(id int) bool { _, ok := areaIDs()[id]; return ok })
 }
