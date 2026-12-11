@@ -17,8 +17,37 @@ type Band struct {
 	KitLevel int      `json:"kitLevel,omitempty"` // below this clvl only with a full kit
 	LowGold  bool     `json:"lowGold,omitempty"`  // a gold errand: only while gold is short
 	Needs    []string `json:"needs,omitempty"`    // flags the caller must hold (summoner_done)
+	Gates    *Gates   `json:"gates,omitempty"`    // hero stats the band needs; unmet or unknown skips the band
 	Tag      string   `json:"tag"`                // V, S or U
 	Why      string   `json:"why"`
+}
+
+// Gates are the minimum hero stats a band needs (zero or absent means no minimum on that stat; a minimum is always
+// positive). They apply at every clvl of the band's own window. Resists are the raw values the leveler compares.
+type Gates struct {
+	MinFire      int `json:"minFire,omitempty"`
+	MinCold      int `json:"minCold,omitempty"`
+	MinLightning int `json:"minLightning,omitempty"`
+	MinPoison    int `json:"minPoison,omitempty"`
+	MinLife      int `json:"minLife,omitempty"`
+}
+
+// HeroStats is what the picker reads for the gates; the caller passes nil when it has no reading.
+type HeroStats struct {
+	Fire, Cold, Lightning, Poison int
+	MaxLife                       int
+}
+
+// met is false when g has a minimum and the stats are missing (fail closed) or below it.
+func (g *Gates) met(h *HeroStats) bool {
+	if g == nil {
+		return true
+	}
+	if h == nil {
+		return false
+	}
+	return h.Fire >= g.MinFire && h.Cold >= g.MinCold && h.Lightning >= g.MinLightning && h.Poison >= g.MinPoison &&
+		h.MaxLife >= g.MinLife
 }
 
 // QuestReward is a quest worth doing in a level window for what it pays (data only; the journey owns the order).
@@ -125,6 +154,9 @@ func (b Band) validate(knownArea func(int) bool) error {
 		return fmt.Errorf("band %s: tag %q is not V, S or U", b.ID, b.Tag)
 	case b.Why == "":
 		return fmt.Errorf("band %s: no why", b.ID)
+	case b.Gates != nil && (*b.Gates == Gates{} || b.Gates.MinFire < 0 || b.Gates.MinCold < 0 || b.Gates.MinLightning < 0 ||
+		b.Gates.MinPoison < 0 || b.Gates.MinLife < 0):
+		return fmt.Errorf("band %s: gates must be non-empty and non-negative", b.ID)
 	}
 	for _, a := range b.Areas {
 		if knownArea != nil && !knownArea(a) {
@@ -169,6 +201,12 @@ func (f *FarmBand) Bands(diff, class string) ([]Band, error) {
 // band; a band whose needs are not all held is skipped. When two plain bands hold the level the later row wins (the
 // later row is the one that pays more at that level, as in levelplan Pick). ok is false when no band holds clvl.
 func (f *FarmBand) Pick(diff, class string, clvl int, have map[string]bool, lowGold bool) (Band, bool, error) {
+	return f.PickWith(diff, class, clvl, have, lowGold, nil)
+}
+
+// PickWith is Pick plus the hero stats for band gates. A gated band whose gates are unmet, or whose stats are nil, is
+// skipped, so the pick falls back to the other band that holds clvl (the earlier row); never to another class.
+func (f *FarmBand) PickWith(diff, class string, clvl int, have map[string]bool, lowGold bool, hero *HeroStats) (Band, bool, error) {
 	bs, err := f.Bands(diff, class)
 	if err != nil {
 		return Band{}, false, err
@@ -176,7 +214,7 @@ func (f *FarmBand) Pick(diff, class string, clvl int, have map[string]bool, lowG
 	var best Band
 	found := false
 	for _, b := range bs {
-		if clvl < b.MinLevel || clvl > b.MaxLevel || (b.LowGold && !lowGold) || !holds(b.Needs, have) {
+		if clvl < b.MinLevel || clvl > b.MaxLevel || (b.LowGold && !lowGold) || !holds(b.Needs, have) || !b.Gates.met(hero) {
 			continue
 		}
 		if !found || b.LowGold || !best.LowGold {

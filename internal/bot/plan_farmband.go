@@ -8,7 +8,7 @@ import (
 
 // ApplyFarmBand gives every class that has no active level plan v3 steps in a difficulty the steps of the level banded
 // schedule (plandata/farmband.json, knob leveler.farmSchedule) for Act 1 and keeps the shipped rows of Act 2 and later. A class with v3 steps keeps them. A band that needs a flag
-// the picker cannot see (summoner_done) is left out, and so is a lowGold band; both stay in the table for its own reader.
+// the picker cannot see (summoner_done) or carries stat gates (no hero stats at plan load: fail closed) is left out, and so is a lowGold band; both stay in the table for its own reader.
 func (p *Plan) ApplyFarmBand() error {
 	fb, err := plandata.LoadFarmBand()
 	if err != nil {
@@ -33,7 +33,7 @@ func (p *Plan) ApplyFarmBand() error {
 					keep[a] = true
 				}
 				for _, b := range bands {
-					if b.LowGold || len(b.Needs) > 0 {
+					if b.LowGold || len(b.Needs) > 0 || b.Gates != nil {
 						continue
 					}
 					for _, a := range b.Areas {

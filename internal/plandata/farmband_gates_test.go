@@ -1,0 +1,67 @@
+package plandata
+
+import "testing"
+
+func gatedFile(t *testing.T) *FarmBand {
+	t.Helper()
+	f := &FarmBand{Families: map[string][]string{"caster": {"sorceress"}, "melee": {"paladin"}},
+		Difficulties: map[string]map[string]familyBands{"normal": {
+			"caster": {Bands: gatedBands()}, "melee": {Bands: gatedBands()}}}}
+	return f
+}
+
+func gatedBands() []Band {
+	return []Band{
+		{ID: "base", Areas: []int{1}, MinLevel: 31, MaxLevel: 45, Tag: "U", Why: "x"},
+		{ID: "gated", Areas: []int{2}, MinLevel: 31, MaxLevel: 45, Tag: "U", Why: "x", Gates: &Gates{MinFire: 50, MinLife: 300}},
+	}
+}
+
+func TestFarmBandGatesTwoClasses(t *testing.T) {
+	f := gatedFile(t)
+	for _, class := range []string{"sorceress", "paladin"} {
+		pick := func(h *HeroStats) string {
+			b, ok, err := f.PickWith("normal", class, 35, nil, false, h)
+			if err != nil || !ok {
+				t.Fatalf("%s: ok=%v err=%v", class, ok, err)
+			}
+			return b.ID
+		}
+		if got := pick(&HeroStats{Fire: 49, MaxLife: 400}); got != "base" {
+			t.Errorf("%s fire 49 < 50: picked %s, want base", class, got)
+		}
+		if got := pick(&HeroStats{Fire: 50, MaxLife: 299}); got != "base" {
+			t.Errorf("%s life 299 < 300: picked %s, want base", class, got)
+		}
+		if got := pick(&HeroStats{Fire: 50, MaxLife: 300}); got != "gated" {
+			t.Errorf("%s gates met: picked %s, want gated", class, got)
+		}
+		if got := pick(nil); got != "base" {
+			t.Errorf("%s unknown stats: picked %s, want base (fail closed)", class, got)
+		}
+		if b, _, _ := f.Pick("normal", class, 35, nil, false); b.ID != "base" {
+			t.Errorf("%s Pick without stats picked %s, want base", class, b.ID)
+		}
+	}
+}
+
+func TestFarmBandNoGatesUnchanged(t *testing.T) {
+	f := gatedFile(t)
+	f.Difficulties["normal"]["caster"] = familyBands{Bands: gatedBands()[:1]}
+	for _, h := range []*HeroStats{nil, {}} {
+		if b, ok, _ := f.PickWith("normal", "sorceress", 35, nil, false, h); !ok || b.ID != "base" {
+			t.Errorf("ungated band with stats %v: %v %v", h, b.ID, ok)
+		}
+	}
+}
+
+func TestFarmBandGatesValidate(t *testing.T) {
+	b := Band{ID: "g", Areas: []int{1}, MinLevel: 1, MaxLevel: 9, Tag: "U", Why: "x", Gates: &Gates{}}
+	if err := b.validate(nil); err == nil {
+		t.Error("empty gates accepted")
+	}
+	b.Gates = &Gates{MinCold: -1}
+	if err := b.validate(nil); err == nil {
+		t.Error("negative gate accepted")
+	}
+}
