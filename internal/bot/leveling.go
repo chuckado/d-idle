@@ -244,7 +244,7 @@ func (r *Runner) starveArea(s *d2.Snapshot) (int, bool) {
 		}
 		r.guardedAreas(s, ex)
 		t := r.e.Tune.Bot
-		if st, ok := r.d.Plan.Pick(diff, s.Player.Level-r.e.Tune.Resource.PovertyLevels, PickOptions{Margin: t.LevelMargin, Slack: t.LeaveSlack, Acts: r.allowedActs(s), Exclude: ex, FullKit: r.fullKit(s), Melee: MeleeTank(s.Player.Class)}); ok {
+		if st, ok := r.d.Plan.Pick(diff, s.Player.Level-r.e.Tune.Resource.PovertyLevels, PickOptions{Margin: t.LevelMargin, Slack: t.LeaveSlack, Acts: r.allowedActs(s), Exclude: ex, FullKit: r.fullKit(s), Hero: farmHero(s), Melee: MeleeTank(s.Player.Class)}); ok {
 			return st.Area, true
 		}
 	}

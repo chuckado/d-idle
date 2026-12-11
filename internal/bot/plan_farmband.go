@@ -2,13 +2,16 @@ package bot
 
 import (
 	"fmt"
+	"log/slog"
+	"sync"
 
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/plandata"
 )
 
 // ApplyFarmBand gives every class that has no active level plan v3 steps in a difficulty the steps of the level banded
 // schedule (plandata/farmband.json, knob leveler.farmSchedule) for Act 1 and keeps the shipped rows of Act 2 and later. A class with v3 steps keeps them. A band that needs a flag
-// the picker cannot see (summoner_done) or carries stat gates (no hero stats at plan load: fail closed) is left out, and so is a lowGold band; both stay in the table for its own reader.
+// the picker cannot see (summoner_done) is left out; a gated band is kept in Plan.Gated and joins the steps at pick time (stepsOpt) when PickOptions.Hero meets it, and so is a lowGold band; both stay in the table for its own reader.
 func (p *Plan) ApplyFarmBand() error {
 	fb, err := plandata.LoadFarmBand()
 	if err != nil {
@@ -33,10 +36,22 @@ func (p *Plan) ApplyFarmBand() error {
 					keep[a] = true
 				}
 				for _, b := range bands {
-					if b.LowGold || len(b.Needs) > 0 || b.Gates != nil {
+					if b.LowGold || len(b.Needs) > 0 {
 						continue
 					}
 					for _, a := range b.Areas {
+						if b.Gates != nil {
+							if p.Gated == nil {
+								p.Gated = map[string]map[string][]gatedStep{}
+							}
+							if p.Gated[diff] == nil {
+								p.Gated[diff] = map[string][]gatedStep{}
+							}
+							p.Gated[diff][class] = append(p.Gated[diff][class], gatedStep{ID: b.ID, Gates: *b.Gates,
+								Step: Step{Area: a, Name: p.Areas[a].Name, EnterLvl: b.MinLevel, LeaveLvl: b.MaxLevel,
+									KitLvl: b.KitLevel, Farm: true, Purpose: fmt.Sprintf("farm band %s: %s", b.ID, b.Why)}})
+							continue
+						}
 						steps = append(steps, Step{Area: a, Name: p.Areas[a].Name, EnterLvl: b.MinLevel, LeaveLvl: b.MaxLevel,
 							KitLvl: b.KitLevel, Farm: true, Purpose: fmt.Sprintf("farm band %s: %s", b.ID, b.Why)})
 					}
@@ -52,4 +67,55 @@ func (p *Plan) ApplyFarmBand() error {
 		}
 	}
 	return nil
+}
+
+// gatedStep is a farm band step with the hero stats it needs.
+type gatedStep struct {
+	Step
+	ID    string
+	Gates plandata.Gates
+}
+
+var warnedGate sync.Map // band id -> struct{}: the missing-reading line is logged once per band
+
+// stepsOpt is stepsFor plus the gated bands of the class whose gates o.Hero meets, each placed after the last step
+// that enters at or below its level (a later row wins in Pick). Without a reading (o.Hero nil) the gated bands stay
+// out, so the pick falls back to the previous band, and one line names each gate.
+func (p *Plan) stepsOpt(diff string, o PickOptions) []Step {
+	base := p.stepsFor(diff, o.Class)
+	gs := p.Gated[diff][o.Class]
+	if len(gs) == 0 {
+		return base
+	}
+	out := append([]Step(nil), base...)
+	for _, g := range gs {
+		if o.Hero == nil {
+			if _, seen := warnedGate.LoadOrStore(g.ID, struct{}{}); !seen {
+				slog.Warn("farm band gate: no hero stats, band skipped", "band", g.ID, "gates", fmt.Sprintf("%+v", g.Gates))
+			}
+			continue
+		}
+		if !g.Gates.Met(o.Hero) {
+			continue
+		}
+		at := len(out)
+		for i, s := range out {
+			if s.EnterLvl > g.EnterLvl {
+				at = i
+				break
+			}
+		}
+		out = append(out[:at], append([]Step{g.Step}, out[at:]...)...)
+	}
+	return out
+}
+
+// farmHero is the stat reading for PickOptions.Hero from the snapshot the bot already reads (Player.Resist, MaxLife);
+// nil while the player or the life reading is missing.
+func farmHero(s *d2.Snapshot) *plandata.HeroStats {
+	if s == nil || s.Player == nil || s.Player.MaxLife <= 0 {
+		return nil
+	}
+	p := s.Player
+	return &plandata.HeroStats{Fire: p.Resist.Fire, Cold: p.Resist.Cold, Lightning: p.Resist.Lightning, Poison: p.Resist.Poison, MaxLife: p.MaxLife}
 }

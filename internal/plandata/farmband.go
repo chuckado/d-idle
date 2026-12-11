@@ -38,8 +38,8 @@ type HeroStats struct {
 	MaxLife                       int
 }
 
-// met is false when g has a minimum and the stats are missing (fail closed) or below it.
-func (g *Gates) met(h *HeroStats) bool {
+// Met is false when g has a minimum and the stats are missing (fail closed) or below it.
+func (g *Gates) Met(h *HeroStats) bool {
 	if g == nil {
 		return true
 	}
@@ -214,7 +214,7 @@ func (f *FarmBand) PickWith(diff, class string, clvl int, have map[string]bool, 
 	var best Band
 	found := false
 	for _, b := range bs {
-		if clvl < b.MinLevel || clvl > b.MaxLevel || (b.LowGold && !lowGold) || !holds(b.Needs, have) || !b.Gates.met(hero) {
+		if clvl < b.MinLevel || clvl > b.MaxLevel || (b.LowGold && !lowGold) || !holds(b.Needs, have) || !b.Gates.Met(hero) {
 			continue
 		}
 		if !found || b.LowGold || !best.LowGold {

@@ -142,6 +142,9 @@ type Plan struct {
 	Towns     map[int]int    // act (1-based) -> town area id
 	Warnings  []string       // entries that were skipped or odd
 	byName    map[string]int
+	// Gated are the farm bands with stat gates (plandata Gates), by difficulty and class; Pick adds one only while
+	// PickOptions.Hero meets its gates. Set by ApplyFarmBand.
+	Gated map[string]map[string][]gatedStep
 }
 
 // LoadPlan reads areas.json, runs.json and progression-<difficulty>.json from dir, falling back per file to the
@@ -509,6 +512,8 @@ type PickOptions struct {
 	FullKit bool
 	// Melee: the character is a Barbarian or Paladin (steps with a MeleeEnter level open earlier).
 	Melee bool
+	// Hero is the stat reading the gated farm bands are checked against; nil (no reading) leaves them out.
+	Hero *plandata.HeroStats
 	// Class (lowercased d2.Class name) selects the class's level plan v3 steps when it has an active one.
 	Class string
 	// Merc: a living merc; without one a step's NoMercAdd raises its entry level.
@@ -585,7 +590,7 @@ func (p *Plan) Pick(diff string, level int, o PickOptions) (Step, bool) {
 // act allowed (the first filter of Pick).
 func (p *Plan) eligible(diff string, level int, o PickOptions, xpFallback bool) []Step {
 	var out []Step
-	for _, s := range p.stepsFor(diff, o.Class) {
+	for _, s := range p.stepsOpt(diff, o) {
 		if p.IsTown(s.Area) || o.Exclude[s.Area] {
 			continue
 		}
@@ -605,7 +610,7 @@ func (p *Plan) eligible(diff string, level int, o PickOptions, xpFallback bool) 
 // Floor rule of Pick still applies to a step past its window.
 func (p *Plan) pickByXP(diff string, level int, o PickOptions) (st Step, ok, refused bool) {
 	var inWin, entered []Step
-	for _, s := range p.stepsFor(diff, o.Class) {
+	for _, s := range p.stepsOpt(diff, o) {
 		if p.IsTown(s.Area) || o.Exclude[s.Area] || (s.KitLvl > level && !o.FullKit) || (s.FallbackKit && !o.FullKit) || (o.Acts != nil && !o.Acts[p.Act(s.Area)]) || s.entry(o)+o.Margin > level {
 			continue
 		}
@@ -649,7 +654,7 @@ func (p *Plan) freshBeatsFallback(diff string, level int, o PickOptions, bestXP 
 		return false
 	}
 	ref := 0.0
-	for _, s := range p.stepsFor(diff, o.Class) {
+	for _, s := range p.stepsOpt(diff, o) {
 		if !o.Cleared[s.Area] || p.IsTown(s.Area) || o.Acts != nil && !o.Acts[p.Act(s.Area)] ||
 			s.entry(o)+o.Margin > level || level > s.LeaveLvl+max(o.Slack, o.Floor) {
 			continue
@@ -670,7 +675,7 @@ func (p *Plan) windowExcluded(diff string, level int, o PickOptions) bool {
 	if o.Cleared != nil {
 		excl = o.Cleared // an area that is only avoided for a while or held back (Den rule) is not a cleared one
 	}
-	for _, s := range p.stepsFor(diff, o.Class) {
+	for _, s := range p.stepsOpt(diff, o) {
 		if !excl[s.Area] || p.IsTown(s.Area) || o.Acts != nil && !o.Acts[p.Act(s.Area)] {
 			continue
 		}
