@@ -16,7 +16,7 @@ no_milestone: "0.1.9 held, never queue before the 0.1.8 cut"
 branch: agent/w-farmgates
 lane: later
 verified: U
-result: "Band.Gates + PickWith, fail closed; no shipped band uses gates; effcfg hash a8b1369c3e0e unchanged. Not verified live. HELD for 0.1.9."
+result: "Band.Gates + PickWith, fail closed; no shipped band uses gates; effcfg hash a8b1369c3e0e unchanged. Not verified live. HELD for 0.1.9. Runtime-red on old code (origin/main): TestFarmBandGatesFromJSONLowResistNotTaken fails with: gates object not accepted: farmband.json: json: unknown field \"gates\" (old loader rejects unknown fields)."
 owns:
   - "internal/plandata/farmband.go"
   - "internal/plandata/farmband_gates_test.go"

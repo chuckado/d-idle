@@ -65,3 +65,19 @@ func TestFarmBandGatesValidate(t *testing.T) {
 		t.Error("negative gate accepted")
 	}
 }
+
+// Compiles on code without gates: the old loader rejects the unknown field, the new one parses it and Pick (no hero
+// stats) skips the gated band.
+func TestFarmBandGatesFromJSONLowResistNotTaken(t *testing.T) {
+	const js = `{"schema":"farmband/1","families":{"caster":["sorceress"]},"difficulties":{"normal":{"caster":{"bands":[
+	{"id":"base","areas":[1],"minLevel":31,"maxLevel":45,"tag":"U","why":"x"},
+	{"id":"gated","areas":[2],"minLevel":31,"maxLevel":45,"tag":"U","why":"x","gates":{"minFire":75}}]}}}}`
+	f, err := ParseFarmBand([]byte(js), nil)
+	if err != nil {
+		t.Fatalf("gates object not accepted: %v", err)
+	}
+	b, ok, err := f.Pick("normal", "sorceress", 35, nil, false)
+	if err != nil || !ok || b.ID != "base" {
+		t.Fatalf("hero without 75 fire res got band %q ok=%v err=%v, want base", b.ID, ok, err)
+	}
+}
