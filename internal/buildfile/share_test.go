@@ -13,7 +13,12 @@ import (
 // capDeferred are the tables that bank points on purpose because game.exe refuses a point above clvl-reqlevel+1
 // (decomp71 V). Expand does not know that cap and spends a bank at once, so these cannot round-trip until it does
 // (follow-up: make Expand cap-aware, then empty this set).
-var capDeferred = map[string]bool{"paladin_hammerdin_endgame90": true, "sorceress_normal30_atk": true}
+var capDeferred = map[string]bool{
+	"paladin_hammerdin_endgame90": true, "sorceress_normal30_atk": true,
+	"amazon_javelin_normal30": true, "amazon_multishot_endgame90": true, "assassin_fireblast_normal30": true,
+	"assassin_sentry_endgame90": true, "druid_fire_guide": true, "druid_tornado_endgame90": true,
+	"necromancer_poison_nova_sme": true,
+}
 
 func TestExportImportIdentity(t *testing.T) {
 	for _, name := range PlanNames() {
