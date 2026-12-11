@@ -69,8 +69,7 @@ func TestNecromancerSMEBuildsMatchTables(t *testing.T) {
 			var a, g bytes.Buffer
 			_ = json.Compact(&a, have["rows"])
 			_ = json.Compact(&g, want["rows"])
-			// capdata2: poison nova banks points for the game.exe cap (decomp71 V); Expand is not cap-aware yet.
-			if a.String() != g.String() && nb.table != "necromancer_poison_nova_sme" {
+			if a.String() != g.String() {
 				t.Errorf("%s: rows differ from the goal file's expansion", path)
 			}
 		}

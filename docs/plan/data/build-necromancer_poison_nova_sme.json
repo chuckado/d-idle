@@ -86,8 +86,7 @@
    "skills": [
     {
      "skill": "Poison Dagger",
-     "points": 1,
-     "quest": "den_of_evil"
+     "points": 1
     }
    ]
   },
@@ -98,7 +97,8 @@
    "skills": [
     {
      "skill": "Poison Dagger",
-     "points": 1
+     "points": 1,
+     "quest": "den_of_evil"
     }
    ]
   },
@@ -168,8 +168,7 @@
    "skills": [
     {
      "skill": "Poison Dagger",
-     "points": 1,
-     "quest": "radament"
+     "points": 1
     }
    ]
   },
@@ -180,7 +179,8 @@
    "skills": [
     {
      "skill": "Poison Dagger",
-     "points": 1
+     "points": 1,
+     "quest": "radament"
     }
    ]
   },
@@ -424,8 +424,7 @@
    "skills": [
     {
      "skill": "Poison Nova",
-     "points": 1,
-     "quest": "den_of_evil"
+     "points": 1
     }
    ]
   },
@@ -436,7 +435,8 @@
    "skills": [
     {
      "skill": "Poison Nova",
-     "points": 1
+     "points": 1,
+     "quest": "den_of_evil"
     },
     {
      "skill": "Life Tap",
@@ -495,12 +495,12 @@
    "skills": [
     {
      "skill": "Poison Nova",
-     "points": 1,
-     "quest": "radament"
+     "points": 1
     },
     {
      "skill": "Poison Nova",
-     "points": 1
+     "points": 1,
+     "quest": "radament"
     }
    ]
   },
@@ -632,12 +632,12 @@
    "skills": [
     {
      "skill": "Bone Spear",
-     "points": 1,
-     "quest": "izual"
+     "points": 1
     },
     {
      "skill": "Bone Spear",
-     "points": 1
+     "points": 1,
+     "quest": "izual"
     }
    ]
   },

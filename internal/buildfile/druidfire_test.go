@@ -12,8 +12,6 @@ import (
 	"d2lod-bot/internal/plandata"
 )
 
-const capRowsDeferred = true
-
 const (
 	fireGoals = "testdata/druid-fire-guide.json"
 	fireTable = "druid_fire_guide"
@@ -61,9 +59,7 @@ func TestDruidFireGoalFileMatchesTable(t *testing.T) {
 		var a, g bytes.Buffer
 		_ = json.Compact(&a, have["rows"])
 		_ = json.Compact(&g, want.Rows)
-		// capdata2: the table banks points on purpose (game.exe cap, decomp71 V) and Expand is not cap-aware yet, so its
-		// expansion is the illegal spend. Follow-up: make Expand cap-aware, then restore this check.
-		if a.String() != g.String() && !capRowsDeferred {
+		if a.String() != g.String() {
 			t.Errorf("%s: rows differ from the goal file's expansion (UPDATE=1 go test ./internal/buildfile -run DruidDruidFireGoalFile)", path)
 		}
 	}
