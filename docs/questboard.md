@@ -481,6 +481,16 @@ Job 20261206-200220-173a4b-f1fcec: Tools of the Trade gave up (route guard: 180 
 - **The player.** A player-paused bot releases and retries nothing. The player's Stop writes a `player` record: the board never retries it, and an opted-in auto-start of that chunk waits out the same back-off. The player's own Start clears the record. Rows carry `cooling` (why the board does not start the part by itself now); the in-bot scripted tapper (`internal/scenario/taps.go`) leaves a cooling row alone, the HTTP campaign tapper of cmd/d2scenario has its own Stop and skip (card parkedhead).
 - **Return screen.** The "while you were away" card shows `Parked X (why). Moved on to Y.` V by `internal/questboard/release_test.go` (Paladin and Sorceress); live U. `0` keeps the old rule (a park holds the board until the player acts).
 
+## Spend cap on a failing optional quest (card bosscap, 2026-12-10; offline only, U live)
+
+Evidence: `docs/research/earned-hero-broke-2026-12-10.md` (V in two lab logs: 51 Tools of the Trade attempts, 22 merc revives for 19.4k, 15k boss purse; the hero reached Andariel broke).
+
+- **Count.** Every counted failed or died slice of a quest whose data `kind` is `optional` (`data/questboard`, no quest id in Go) adds one to `Plan.Spend` in the plan file (`internal/questboard/spendcap.go`). A park, a release, a Stop or a restart does not reset it. At `quests.spendCapFails` (12, 0 = off) the cap is on.
+- **Effect while a run of that quest is live** (`Exec.SpendCapped`, `Runner.SpendCapped`): `bossPurse()` returns 0 (no stash draw for the boss kit) and `merc.ShouldRevive` says `gold cap on a failing quest` (the log line `merc: revive skipped (gold cap on a failing quest)`). The board never starts or retries the quest by itself (`spendHold` in the auto-start and park-retry paths). The player's Start, Try anyway and the merc revive button still work: the cap stops the bot's spending, not the player's choice.
+- **Lift.** The player's Try again (`Exec.Unblock`) clears the count; the hero gaining `quests.spendCapLevels` (2) levels lifts it and the next failure restarts the count.
+- **Not built (U).** A dedicated needs-you row "Gave up on X: tap to retry": the quest row stays parked with its reason and the hold text says `gave up after N failed tries; Try again lifts it`.
+- Tests (Paladin and Sorceress): `internal/questboard/spendcap_test.go`, `internal/bot/spendcap_test.go`, `internal/merc/policy_test.go` `TestReviveStopsAtTheSpendCap`.
+
 ## Fixes after fable review 2 (card fix2, 2026-11-27; offline only, U live)
 
 Source: `docs/design/fable-review-2026-11-28/02-quest-board.md`, findings 1 to 7 and 10. All V by the fakes named, none run live.

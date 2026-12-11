@@ -568,7 +568,7 @@ func (r *Runner) andarielKitOn(s *d2.Snapshot) bool {
 // bossPurse is the gold a town visit leaves with when the stash has it: the boss profile's gold_carry, 0 outside the boss kit.
 func (r *Runner) bossPurse() int {
 	s := r.latest()
-	if s == nil || !r.andarielKitOn(s) {
+	if s == nil || !r.andarielKitOn(s) || r.SpendCapped() {
 		return 0
 	}
 	if k := r.kitPlanOf(s); k != nil {

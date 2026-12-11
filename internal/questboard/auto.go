@@ -32,10 +32,13 @@ type AutoOptions struct {
 	// retried by the board at most ReleaseRetries times on a doubling wait, then only after the hero changed.
 	ReleaseMin     int  // quests.parkReleaseMin
 	ReleaseRetries int  // quests.parkReleaseRetries
+	SpendCap       int  // quests.spendCapFails: failed slices on an optional quest before the gold cap (spendcap.go); 0 off
+	SpendRelevel   int  // quests.spendCapLevels
 	All            bool // quests.autoAll: every autoStart allowed quest counts as opted in; the board hands in its own chunks at any time
 }
 
 // DefaultAutoOptions are the values of the knobs.
+// The spend cap is off here: its default lives in the knob quests.spendCapFails (internal/env), read by the bot.
 func DefaultAutoOptions() AutoOptions {
 	return AutoOptions{DelaySec: 20, AwayMin: 10, HoldMin: 15, GapMin: 30, DayCap: 6, ReleaseMin: 10, ReleaseRetries: 3}
 }
@@ -319,7 +322,11 @@ func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int, in AutoInput) 
 				}
 				continue
 			}
-			if why := releaseHold(e.o.Auto, plan.releaseOf(Difficulties[diff], v.ID, cv.ID), in, e.o.Now()); why != "" {
+			why := plan.spendHold(e.o.Auto, Difficulties[diff], v.ID, in.Level)
+			if why == "" {
+				why = releaseHold(e.o.Auto, plan.releaseOf(Difficulties[diff], v.ID, cv.ID), in, e.o.Now())
+			}
+			if why != "" {
 				if held == "" {
 					held = v.Title + ": " + why
 				}

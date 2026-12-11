@@ -24,6 +24,7 @@ const (
 	ReasonGearWorn      = "merc wears gear: unequip your merc first"
 	ReasonGold          = "gold"
 	ReasonCap           = "revive cap"
+	ReasonSpendCap      = "gold cap on a failing quest"
 	ReasonStopped       = "stopped by deaths"
 	ReasonNotFirstVisit = "not first visit"
 	ReasonNotAct2       = "not act 2"
@@ -55,6 +56,9 @@ type Ctx struct {
 	// Revives and merc deaths in the last 60 minutes.
 	RevivesLastHour, DeathsLastHour int
 	Knobs                           Knobs
+	// SpendCapped: a live optional quest hit the gold cap (quests.spendCapFails): ShouldRevive says no (ReasonSpendCap). The
+	// player's own revive (playerrevive.go) ignores it.
+	SpendCapped bool
 }
 
 // need is the gold a merc payment takes: price x mult, plus KitReservePct of the full kit refill (Kit). Potions come
@@ -258,6 +262,8 @@ func ShouldRevive(s MercState, c Ctx, price int) (Decision, int) {
 	switch {
 	case c.RevivesLastHour >= c.Knobs.ReviveMaxPerHour:
 		return no(ReasonCap), price
+	case c.SpendCapped:
+		return no(ReasonSpendCap), price
 	}
 	why := ReasonGold
 	if c.DeathsLastHour > c.Knobs.StopDeathsPerHour {

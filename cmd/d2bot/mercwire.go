@@ -425,6 +425,9 @@ func (w *mercWire) kitFull(s *d2.Snapshot) bool {
 	return tp && hp >= minHP && mp >= rt.KitMinMP
 }
 
+// spendCappedFn is the quest board's gold cap (bot.Runner.SpendCapped), set by the quest wiring.
+var spendCappedFn atomic.Pointer[func() bool]
+
 func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	now := w.now()
 	w.mu.Lock()
@@ -439,6 +442,9 @@ func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	c.Kit = kitRefill(w.e)
 	c.KitFull = w.kitFull(s)
 	c.Level = s.Player.Level
+	if f := spendCappedFn.Load(); f != nil {
+		c.SpendCapped = (*f)()
+	}
 	return c
 }
 

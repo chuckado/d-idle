@@ -61,6 +61,8 @@ func wireQuestBoard(stateDir string, ref *runnerRef, r *bot.Runner, logf func(ms
 		return b, st, err
 	})
 	r.SetQuestMargin(questMargin)
+	spendCapped := r.SpendCapped
+	spendCappedFn.Store(&spendCapped)
 	r.SetQuestLedger(questLedger(currencyDirFor(stateDir)))
 	d := questboard.NewDesk(b, questboard.DeskConfig{
 		Exec:      r.QuestBoard,

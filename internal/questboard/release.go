@@ -273,7 +273,7 @@ func (e *Exec) parkRetryLocked(vs []QuestView, plan Plan, diff int, in AutoInput
 	}
 	d := Difficulties[diff]
 	for _, r := range plan.Released {
-		if r.Diff != d || r.By != ReleaseByBoard || releaseHold(o, &r, in, now) != "" {
+		if r.Diff != d || r.By != ReleaseByBoard || releaseHold(o, &r, in, now) != "" || plan.spendHold(o, d, r.Quest, in.Level) != "" {
 			continue
 		}
 		if q, err := e.b.Quest(r.Quest); err != nil || q.AutoStart == "ready" {

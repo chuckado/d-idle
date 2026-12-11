@@ -103,6 +103,7 @@ type Plan struct {
 	// Choices holds, per chunk whose hand-in is an item choice, whether the one first-appearance notification went out and
 	// whether the player deferred it (Skip, "Decide later"). Additive inside file version 1; the game's own reward state
 	// stays the truth about the reward, nothing here counts uses (choice.go).
+	Spend   []SpendRec  `json:"spend,omitempty"` // failed-slice counts of optional quests (spendcap.go; additive in v1)
 	Choices []ChoiceRec `json:"choices,omitempty"`
 	// Legacy is LegacySchema once the retired Journey's decisions were imported (ImportLegacy).
 	Legacy string `json:"legacy,omitempty"`
