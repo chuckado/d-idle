@@ -23,13 +23,6 @@
   },
   {
    "build": "assassin_fireblast_normal30",
-   "rule": "B8",
-   "key": "Wake of Fire Sentry",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "assassin_fireblast_normal30",
    "rule": "B10",
    "key": "Fire Trauma",
    "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
