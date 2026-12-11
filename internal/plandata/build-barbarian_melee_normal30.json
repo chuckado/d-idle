@@ -11,23 +11,23 @@
  "main_attack": [
   {
    "from_clvl": 1,
-   "until_clvl": 5,
+   "until_clvl": 11,
    "skill": "Bash",
    "weapon": "any"
   },
   {
-   "from_clvl": 6,
-   "until_clvl": 24,
+   "from_clvl": 12,
+   "until_clvl": 23,
    "skill": "Double Swing",
    "weapon": "any",
    "note": "Bash is the fallback"
   },
   {
-   "from_clvl": 25,
+   "from_clvl": 24,
    "until_clvl": 30,
    "skill": "Frenzy",
    "weapon": "any",
-   "note": "Double Swing is the fallback"
+   "note": "needs a melee item in both hands (decomp80); Double Swing is the fallback"
   }
  ],
  "rows": [
@@ -340,7 +340,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Battle Orders",
+     "skill": "Frenzy",
      "points": 1
     }
    ]
@@ -418,7 +418,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Frenzy",
+     "skill": "Battle Orders",
      "points": 1
     }
    ]

@@ -31,3 +31,42 @@ func TestBuildsOfOneClassCarryTheirOwnStance(t *testing.T) {
 		t.Errorf("druid builds lead with the same attack at clvl 24: fire %v, tornado %v", f, w)
 	}
 }
+
+// 0.1.9 Barbarian default: Bash alone until clvl 11, Double Swing from 12 once learned, Frenzy from 24 once learned. The
+// Sorceress and the Paladin keep their own lists (build flexibility: two classes).
+func TestBarbarianDefaultAttackBands(t *testing.T) {
+	has := func(names ...string) func(string) bool {
+		return func(n string) bool {
+			for _, x := range names {
+				if x == n {
+					return true
+				}
+			}
+			return false
+		}
+	}
+	b := ProfileFor(d2.Barbarian, BuildBlizzard)
+	if o := b.AttackNames(11, has("Bash", "Double Swing")); len(o) == 0 || o[0] != "Bash" {
+		t.Errorf("barbarian clvl 11: %v, want Bash first", o)
+	}
+	for _, n := range b.AttackNames(11, has("Bash", "Double Swing")) {
+		if n == "Double Swing" {
+			t.Errorf("barbarian clvl 11 ranks Double Swing: %v", b.AttackNames(11, has("Bash", "Double Swing")))
+		}
+	}
+	if o := b.AttackNames(12, has("Bash", "Double Swing")); len(o) == 0 || o[0] != "Double Swing" {
+		t.Errorf("barbarian clvl 12: %v, want Double Swing first", o)
+	}
+	if o := b.AttackNames(24, has("Bash", "Double Swing", "Frenzy")); len(o) == 0 || o[0] != "Frenzy" {
+		t.Errorf("barbarian clvl 24: %v, want Frenzy first", o)
+	}
+	if o := b.AttackNames(24, has("Bash", "Double Swing")); len(o) == 0 || o[0] != "Double Swing" {
+		t.Errorf("barbarian clvl 24 without Frenzy: %v, want Double Swing first", o)
+	}
+	if o := ProfileFor(d2.Sorceress, BuildBlizzard).AttackNames(30, has("Blizzard")); len(o) == 0 || o[0] != "Blizzard" {
+		t.Errorf("sorceress %v", o)
+	}
+	if o := ProfileFor(d2.Paladin, BuildBlizzard); o == nil || o.Class != "paladin" {
+		t.Errorf("paladin profile %v", o)
+	}
+}
