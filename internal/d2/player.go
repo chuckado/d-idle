@@ -76,6 +76,7 @@ type Player struct {
 	StatPoints          int // unspent
 	SkillPoints         int // unspent
 	Resist              Resists
+	ResistShown         bool    // Resist holds the char panel value (difficulty penalty and cap applied): the d2d backend; false = raw stat sum (memory)
 	MaxResist           Resists // max-resist bonus per element (added to the 75 cap, ResistTable); stats 40/42/44/46/38
 	Absorb              Absorb
 	Stats               Stats

@@ -16,7 +16,7 @@ no_milestone: "bot-side basis bug, held for the owner decision"
 branch: agent/w-resistpen
 lane: later
 verified: U
-result: "RED TESTS ONLY (see the commit log for the fix state)."
+result: "Fixed: d2.Player.ResistShown (set by the d2d reader, V-d2d fixture) makes leveler.RawResists undo the penalty once and ReadinessHero use ResistWithPenalty; the memory backend is unchanged. Tests red at runtime on eb4734b5d, green after. effcfg bfaf8094fdc6 unchanged. B3 (geargate/actgate/power floors vs the shown value) not touched. Not verified live."
 owns:
   - "internal/d2dsrc/resistbasis_test.go"
   - "internal/bot/resistbasis_test.go"
@@ -37,5 +37,5 @@ docs/research/player-resist-raw-vs-displayed-2026-12-11.md B1, B2: the d2d reade
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 runtime-red tests on main: d2dsrc fixture through leveler.RawResists/ResistGate, ReadinessHero for Sorceress and Paladin at Nightmare
-- [ ] #2 fix (small, local, hash-neutral) makes them green
+- [x] #2 fix (small, local, hash-neutral) makes them green
 <!-- AC:END -->
