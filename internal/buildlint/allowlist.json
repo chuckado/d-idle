@@ -107,13 +107,6 @@
   },
   {
    "build": "druid_fire_guide",
-   "rule": "B8",
-   "key": "Eruption",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "druid_fire_guide",
    "rule": "B10",
    "key": "Molten Boulder",
    "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",

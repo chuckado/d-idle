@@ -194,10 +194,6 @@
    "skills": [
     {
      "skill": "Eruption",
-     "points": 1
-    },
-    {
-     "skill": "Eruption",
      "points": 1,
      "quest": "radament"
     }
@@ -207,6 +203,10 @@
    "clvl": 16,
    "vitality": 5,
    "skills": [
+    {
+     "skill": "Eruption",
+     "points": 1
+    },
     {
      "skill": "Oak Sage",
      "points": 1
@@ -309,12 +309,12 @@
    "skills": [
     {
      "skill": "Molten Boulder",
-     "points": 1
+     "points": 2,
+     "quest": "izual"
     },
     {
      "skill": "Molten Boulder",
-     "points": 2,
-     "quest": "izual"
+     "points": 1
     }
    ]
   },
@@ -434,12 +434,12 @@
    "skills": [
     {
      "skill": "Eruption",
-     "points": 1
+     "points": 1,
+     "quest": "den_of_evil"
     },
     {
      "skill": "Eruption",
-     "points": 1,
-     "quest": "den_of_evil"
+     "points": 1
     }
    ]
   },
