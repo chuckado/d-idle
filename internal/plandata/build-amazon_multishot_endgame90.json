@@ -151,10 +151,6 @@
    "skills": [
     {
      "skill": "Multiple Shot",
-     "points": 1
-    },
-    {
-     "skill": "Multiple Shot",
      "points": 1,
      "quest": "den_of_evil"
     }
@@ -248,11 +244,6 @@
     {
      "skill": "Multiple Shot",
      "points": 1
-    },
-    {
-     "skill": "Multiple Shot",
-     "points": 1,
-     "quest": "radament"
     }
    ]
   },
@@ -263,6 +254,11 @@
    "vitality": 0,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Multiple Shot",
+     "points": 1,
+     "quest": "radament"
+    },
     {
      "skill": "Dodge",
      "points": 1
@@ -276,6 +272,10 @@
    "vitality": 0,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Multiple Shot",
+     "points": 1
+    },
     {
      "skill": "Avoid",
      "points": 1
@@ -395,12 +395,12 @@
    "skills": [
     {
      "skill": "Guided Arrow",
-     "points": 1
+     "points": 2,
+     "quest": "izual"
     },
     {
      "skill": "Guided Arrow",
-     "points": 2,
-     "quest": "izual"
+     "points": 1
     }
    ]
   },
@@ -556,12 +556,12 @@
    "skills": [
     {
      "skill": "Pierce",
-     "points": 1
+     "points": 1,
+     "quest": "den_of_evil"
     },
     {
      "skill": "Pierce",
-     "points": 1,
-     "quest": "den_of_evil"
+     "points": 1
     }
    ]
   },
@@ -639,12 +639,12 @@
    "skills": [
     {
      "skill": "Multiple Shot",
-     "points": 1
+     "points": 1,
+     "quest": "radament"
     },
     {
      "skill": "Multiple Shot",
-     "points": 1,
-     "quest": "radament"
+     "points": 1
     }
    ]
   },
@@ -800,12 +800,12 @@
    "skills": [
     {
      "skill": "Critical Strike",
-     "points": 1
+     "points": 2,
+     "quest": "izual"
     },
     {
      "skill": "Critical Strike",
-     "points": 2,
-     "quest": "izual"
+     "points": 1
     }
    ]
   },
@@ -960,13 +960,13 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Penetrate",
-     "points": 1
-    },
-    {
      "skill": "Guided Arrow",
      "points": 1,
      "quest": "den_of_evil"
+    },
+    {
+     "skill": "Penetrate",
+     "points": 1
     }
    ]
   },
@@ -1018,12 +1018,12 @@
    "skills": [
     {
      "skill": "Guided Arrow",
-     "points": 1
+     "points": 1,
+     "quest": "radament"
     },
     {
      "skill": "Guided Arrow",
-     "points": 1,
-     "quest": "radament"
+     "points": 1
     }
    ]
   },
@@ -1153,10 +1153,6 @@
    "skills": [
     {
      "skill": "Magic Arrow",
-     "points": 1
-    },
-    {
-     "skill": "Magic Arrow",
      "points": 1,
      "quest": "izual"
     },
@@ -1164,6 +1160,10 @@
      "skill": "Pierce",
      "points": 1,
      "quest": "izual"
+    },
+    {
+     "skill": "Magic Arrow",
+     "points": 1
     }
    ]
   },

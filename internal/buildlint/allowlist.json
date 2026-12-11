@@ -2,13 +2,6 @@
  "entries": [
   {
    "build": "amazon_multishot_endgame90",
-   "rule": "B8",
-   "key": "Multiple Shot",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "amazon_multishot_endgame90",
    "rule": "B10",
    "key": "Guided Arrow",
    "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
