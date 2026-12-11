@@ -52,7 +52,7 @@
    "skills": [
     {
      "skill": "Poison Dagger",
-     "points": 2
+     "points": 1
     }
    ]
   },
@@ -76,11 +76,6 @@
     {
      "skill": "Poison Dagger",
      "points": 1
-    },
-    {
-     "skill": "Poison Dagger",
-     "points": 1,
-     "quest": "den_of_evil"
     }
    ]
   },
@@ -91,7 +86,8 @@
    "skills": [
     {
      "skill": "Poison Dagger",
-     "points": 1
+     "points": 1,
+     "quest": "den_of_evil"
     }
    ]
   },
@@ -145,6 +141,10 @@
    "energy": 2,
    "skills": [
     {
+     "skill": "Poison Dagger",
+     "points": 1
+    },
+    {
      "skill": "Corpse Explosion",
      "points": 1
     }
@@ -158,11 +158,6 @@
     {
      "skill": "Poison Dagger",
      "points": 1
-    },
-    {
-     "skill": "Poison Dagger",
-     "points": 1,
-     "quest": "radament"
     }
    ]
   },
@@ -173,7 +168,8 @@
    "skills": [
     {
      "skill": "Poison Dagger",
-     "points": 1
+     "points": 1,
+     "quest": "radament"
     }
    ]
   },
@@ -194,6 +190,10 @@
    "energy": 2,
    "skills": [
     {
+     "skill": "Poison Dagger",
+     "points": 1
+    },
+    {
      "skill": "Poison Explosion",
      "points": 1
     }
@@ -204,6 +204,10 @@
    "vitality": 3,
    "energy": 2,
    "skills": [
+    {
+     "skill": "Poison Dagger",
+     "points": 1
+    },
     {
      "skill": "Bone Spear",
      "points": 1
@@ -420,10 +424,6 @@
    "skills": [
     {
      "skill": "Poison Nova",
-     "points": 1
-    },
-    {
-     "skill": "Poison Nova",
      "points": 1,
      "quest": "den_of_evil"
     }
@@ -434,6 +434,10 @@
    "vitality": 3,
    "energy": 2,
    "skills": [
+    {
+     "skill": "Poison Nova",
+     "points": 1
+    },
     {
      "skill": "Life Tap",
      "points": 1
@@ -491,12 +495,12 @@
    "skills": [
     {
      "skill": "Poison Nova",
-     "points": 1
+     "points": 1,
+     "quest": "radament"
     },
     {
      "skill": "Poison Nova",
-     "points": 1,
-     "quest": "radament"
+     "points": 1
     }
    ]
   },
@@ -628,12 +632,12 @@
    "skills": [
     {
      "skill": "Bone Spear",
-     "points": 1
+     "points": 1,
+     "quest": "izual"
     },
     {
      "skill": "Bone Spear",
-     "points": 1,
-     "quest": "izual"
+     "points": 1
     }
    ]
   },

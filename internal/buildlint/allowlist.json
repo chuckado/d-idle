@@ -162,20 +162,6 @@
    "card": "TASK-40711"
   },
   {
-   "build": "necromancer_poison_nova_sme",
-   "rule": "B8",
-   "key": "Poison Dagger",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "necromancer_poison_nova_sme",
-   "rule": "B8",
-   "key": "Poison Nova",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
    "build": "necromancer_summoner_ce1",
    "rule": "B10",
    "key": "Teeth",
