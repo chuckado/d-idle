@@ -62,14 +62,22 @@ func mainSkill(t *testing.T, class, tier string) string {
 	return m.Skill
 }
 
-// A Barbarian kit with a shield or one weapon under a two-hand main attack is a named error; two one-handers pass; the
+// The shipped Barbarian kits cast their main attack (two one-handers, no shield); a shield kit is refused; the
 // Sorceress kits (not dual wield) are unaffected.
 func TestCheckTierMainAttackNamedError(t *testing.T) {
 	geartest.Need(t)
-	for _, tier := range []string{"T24", "T30"} {
-		err := CheckTierMainAttack("Barbarian", tier)
-		if !errors.Is(err, ErrTierCannotCast) {
-			t.Errorf("Barbarian/%s: %v, want ErrTierCannotCast", tier, err)
+	// the 0.1.9 kit rows hold two one-handers (no shield) from the Double Swing level on
+	for _, tier := range []string{"T10", "T18", "T24", "T30"} {
+		if err := CheckTierMainAttack("Barbarian", tier); err != nil {
+			t.Errorf("Barbarian/%s: %v, want a castable kit", tier, err)
+		}
+	}
+	for _, sk := range []string{"Double Swing", "Frenzy"} {
+		if ok, _ := gear.SkillHandsOK(sk, gear.Equipped{Weapon: "2ax", Offhand: "lrg"}); ok {
+			t.Errorf("%s with an axe and a shield must be refused", sk)
+		}
+		if ok, why := gear.SkillHandsOK(sk, gear.Equipped{Weapon: "mpi", Offhand: "mpi"}); !ok {
+			t.Errorf("%s with two one-handers refused: %s", sk, why)
 		}
 	}
 	for _, tier := range []string{"T14", "T18"} { // not a dual-wield class: unaffected
