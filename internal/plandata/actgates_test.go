@@ -132,6 +132,25 @@ func TestActGatePaladin18AndMeleeArchetypeUnchanged(t *testing.T) {
 	if bar.Level != 15 || bar.LevelMerc != 14 || bar.RequiresRetreat {
 		t.Errorf("melee archetype (barbarian) %+v", bar)
 	}
+	// an archetype class without a row of its own still reads the archetype (the Amazon, two classes)
+	if ama, _ := ActGateFor(GateAndariel, "normal", "melee", "amazon"); ama.Provisional || ama.Level != 15 || ama.LevelMerc != 14 {
+		t.Errorf("amazon %+v", ama)
+	}
+}
+
+// 0.1.9 Barbarian card: its own PROVISIONAL class row (15 / 14 with a merc, SME answer d), distinct from the archetype.
+func TestActGateBarbarianOwnRow(t *testing.T) {
+	bar, err := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
+	if err != nil {
+		t.Fatal(err)
+	}
+	arch, _ := ActGateFor(GateAndariel, "normal", "melee", "x")
+	if !bar.Provisional || arch.Provisional {
+		t.Errorf("barbarian %+v archetype %+v: want a provisional class row over an unflagged archetype", bar, arch)
+	}
+	if bar.Level != 15 || bar.LevelMerc != 14 || bar.Potions != 6 || !bar.Torso || bar.RequiresRetreat {
+		t.Errorf("barbarian %+v", bar)
+	}
 }
 
 func TestActGateWithLevel(t *testing.T) {

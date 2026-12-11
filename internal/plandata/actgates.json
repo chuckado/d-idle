@@ -12,7 +12,8 @@
         "classes": {
           "paladin":   {"level": 18, "levelMerc": 18, "potions": 6, "torso": true, "minResist": 0, "requiresRetreat": true, "noRetreatLevel": 21, "noRetreatLevelMerc": 21},
           "sorceress": {"level": 18, "levelMerc": 18, "potions": 6, "torso": true, "minResist": 0},
-          "necromancer": {"level": 18, "levelMerc": 18, "potions": 6, "torso": true, "minResist": 0, "provisional": true}
+          "necromancer": {"level": 18, "levelMerc": 18, "potions": 6, "torso": true, "minResist": 0, "provisional": true},
+          "barbarian": {"level": 15, "levelMerc": 14, "potions": 6, "torso": true, "minResist": 0, "provisional": true}
         }
       }
     }
@@ -27,6 +28,7 @@
     "requiresRetreat": "V docs/probes/bossarena-sweep-2026-12-03.md section 4.3: Paladin with the staged retreat on killed clean at clvl 15 (merc on) in 5 of 5; with it off the hero died at 15, 17 and 19 and only clvl 21 was clean (4 of 5). noRetreatLevel and noRetreatLevelMerc 21 are U for the Paladin since the clvl 18 gate (not measured in the 2026-12-05 round, kept as they were); they were the lowest level tested clean with it off (no levelNoMerc cell was run: U, taken equal). CHEATED arena kit, mechanics only",
     "sorceress": "OWNER DECISION 2026-12-04 (card sorcfireball): 18 with or without a merc, for the default Fire Ball table (sorceress_normal30_atk); evidence docs/research/act1-leveling-curve-2026-12-04.md section 5 (clean kills 3 of 3 at clvl 18, 20, 22 and 2 of 3 at 16; CHEATED arena kit, mechanics only; merc value 17 untested, so 18 for both). Retreat stays off for the caster (inert, boss.retreat rules unchanged). Earlier: V docs/probes/sorceress-atk-arena-2026-12-03.md (branch andy2, now main): with the Fire Ball atk table the first level with clean kills in 3 of 3 seeds is 20 with a merc (arena merc on); the no-merc number 21 is I (one above, as the other rows), U: no no-merc cell was run. Retreat is inert for the caster, so the row does not require it. Before: caster 16/15 (default table sweep, 0 of 3 seeds at 16 and 18)",
     "necromancer": "PROVISIONAL, U (card necroandy, 2026-12-05): 18 is the hypothesis H1 of docs/research/necromancer-readiness-2026-12.md section 5 (a Teeth and Bone Spear hero with Clay Golem and Iron Maiden, merc on), NOT a measurement; it replaces the untested summoner archetype 15/14 for this class and stays provisional until the arena card necroarena (docs/probes/necromancer-compare-2026-12-05.md) measures it. potions, torso and minResist are the archetype values. No retreat requirement is written: the class row in internal/boss/encounters.json is off by default",
+    "barbarian": "PROVISIONAL, U (0.1.9 Barbarian card, SME answer d): its own class row at the melee archetype values, clvl 15 and 14 with a merc, so the Barbarian has a G1 row of its own; NOT a measurement (the arena runs of card barbarianfull killed 0 of 6 at clvl 14 and 2 of 8 at 18 with a shield kit that could not cast its main attack, docs/probes/barbarian-andariel-2026-12-05.md; the two-one-hander kit is unmeasured). Veteran wants Iron Skin, Vitality and two belt rows; Andariel poison is the usual killer. No retreat requirement is written",
     "retry": "the retry rule is the quest's autoRetry in data/questboard/act1.json, not here"
   }
 }
