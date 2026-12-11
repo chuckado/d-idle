@@ -28,6 +28,14 @@
       "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
       "knobs": {"loot.vaultTidyAuto": 1},
       "note": "TBD: PLACEHOLDER rung (owner decision 2026-12-09: the unlock ladder is parked for a later grill); the feat above is a stand-in, not the final one."
+    },
+    {
+      "id": "auto_merc",
+      "title": "Mercenary care",
+      "text": "The hero claims the free Rogue and revives his mercenary by himself, within a share of the gold he holds.",
+      "unlock_text": "Kill Andariel to unlock mercenary care",
+      "feat": {"kind": "boss_killed", "boss": "andariel", "difficulty": 0},
+      "knobs": {"merc.auto": 1, "merc.revivePursePct": 50}
     }
   ]
 }

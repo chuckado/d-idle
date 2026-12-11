@@ -1,0 +1,101 @@
+package bot
+
+import (
+	"context"
+	"testing"
+
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/task"
+)
+
+// Card mercplayer: with merc.auto 0 the free Rogue is the player's order. No claim by itself, one claim after the order, the
+// order is spent by it; merc.auto 1 claims as before. Both a caster and a melee hero.
+func TestRogueClaimIsThePlayersOrderWhenMercAutoIsOff(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String(), func(t *testing.T) {
+			MercClaimOrder.Store(false)
+			t.Cleanup(func() { MercClaimOrder.Store(false) })
+			q := &fakeQuests{}
+			q.set(task.QBurial, task.QuestState{Stage: task.StageCleared, Ev: task.EvMemory})
+			g := newRig(t)
+			if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.auto": 0}); err != nil {
+				t.Fatal(err)
+			}
+			calls := 0
+			g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true, ClaimMerc: func(context.Context) error { calls++; return nil }}
+			g.w.set(func(w *world) { w.class, w.diff, w.area, w.level = class, 0, 1, 12 })
+			s, _ := g.w.snapshot()
+			g.r.obMu.Lock()
+			g.r.ob.lastSnap = s
+			g.r.obMu.Unlock()
+
+			if g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 0 {
+				t.Fatalf("claimed by itself with merc.auto 0 (%d)", calls)
+			}
+			if !g.r.MercClaimOffer() {
+				t.Fatal("no offer: Blood Raven is dead, no merc was seen")
+			}
+			if !g.r.OrderMercClaim() || g.r.MercClaimOffer() {
+				t.Fatal("the order was not taken, or the row stays after it")
+			}
+			if !g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 1 {
+				t.Fatalf("the order did not claim (%d)", calls)
+			}
+			if MercClaimOrder.Load() {
+				t.Error("the order is not spent after the claim")
+			}
+			g.clock.Sleep(claimBackoff * 2)
+			if g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 1 {
+				t.Fatalf("claimed again without a new order (%d)", calls)
+			}
+			// the unlock: merc.auto 1 is the old behaviour
+			if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.auto": 1}); err != nil {
+				t.Fatal(err)
+			}
+			if !g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 2 {
+				t.Fatalf("merc.auto 1 did not claim (%d)", calls)
+			}
+		})
+	}
+}
+
+func TestMercClaimOfferNeedsBloodRavenAndNoMerc(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, tc := range []struct {
+			name  string
+			stage task.Stage
+			diff  d2.Difficulty
+			known bool
+			want  bool
+		}{
+			{"cleared", task.StageCleared, 0, false, true},
+			{"blood raven alive", task.StageStarted, 0, false, false},
+			{"nightmare", task.StageCleared, 1, false, false},
+			{"merc known", task.StageCleared, 0, true, false},
+		} {
+			t.Run(class.String()+"/"+tc.name, func(t *testing.T) {
+				MercClaimOrder.Store(false)
+				q := &fakeQuests{}
+				q.set(task.QBurial, task.QuestState{Stage: tc.stage, Ev: task.EvMemory})
+				g := newRig(t)
+				if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.auto": 0}); err != nil {
+					t.Fatal(err)
+				}
+				g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true, ClaimMerc: func(context.Context) error { return nil }}
+				g.w.set(func(w *world) { w.class, w.diff, w.area, w.level = class, tc.diff, 1, 12 })
+				g.r.merc.known = tc.known
+				s, _ := g.w.snapshot()
+				g.r.obMu.Lock()
+				g.r.ob.lastSnap = s
+				g.r.obMu.Unlock()
+				if got := g.r.MercClaimOffer(); got != tc.want {
+					t.Fatalf("offer %v, want %v", got, tc.want)
+				}
+				if got := g.r.OrderMercClaim(); got != tc.want {
+					t.Fatalf("order %v, want %v", got, tc.want)
+				}
+				MercClaimOrder.Store(false)
+			})
+		}
+	}
+}

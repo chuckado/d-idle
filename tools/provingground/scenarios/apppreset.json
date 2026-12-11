@@ -46,7 +46,9 @@
      "quests.autoAll": 1,
      "quests.autoGapMin": 10,
      "quests.autoDayCap": 24,
-     "loot.vaultTidyAuto": 1
+     "loot.vaultTidyAuto": 1,
+     "merc.auto": 1,
+     "merc.revivePursePct": 50
     }
    },
    "budget": {

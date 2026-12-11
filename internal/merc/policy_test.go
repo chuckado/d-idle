@@ -339,3 +339,26 @@ func TestReviveStopsAtTheSpendCap(t *testing.T) {
 		}
 	}
 }
+
+// Card mercplayer: an automatic revive may not take more than merc.revivePursePct of the gold held; 0 is no limit.
+func TestShouldRevivePurseShare(t *testing.T) {
+	st := MercState{Known: true, Owned: true, Level: 10} // price 750
+	for _, cls := range []string{"Sorceress", "Paladin"} {
+		c := Ctx{Gold: 1000, PlayerClass: cls, Knobs: DefaultKnobs()}
+		if d, _ := ShouldRevive(st, c, 0); !d.Do {
+			t.Fatalf("%s: no limit by default: %+v", cls, d)
+		}
+		c.Knobs.RevivePursePct = 50
+		if d, _ := ShouldRevive(st, c, 0); d.Do || d.Reason != ReasonPurse {
+			t.Fatalf("%s: 750 of 1000 over half: %+v", cls, d)
+		}
+		c.Gold = 1500
+		if d, _ := ShouldRevive(st, c, 0); !d.Do {
+			t.Fatalf("%s: 750 of 1500 is half: %+v", cls, d)
+		}
+		c.Gold = 1000
+		if ok, _, _, why := verdict(Inputs{State: st, Ctx: c}); !ok {
+			t.Fatalf("%s: the player's button obeys the purse share: %s", cls, why)
+		}
+	}
+}

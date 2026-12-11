@@ -31,3 +31,38 @@ func BaalDead(r Reader, diff int) (BaalState, error) {
 	}
 	return BaalState{Dead: in.Status == Done, Known: true, Evidence: in.Evidence, Raw: in.Raw}, nil
 }
+
+// AndarielQuest is the quest id whose word means "Andariel is dead in this difficulty" (Sisters to the Slaughter).
+const AndarielQuest = "sisters_to_the_slaughter"
+
+// BossQuest names the quest word that says a feat boss is dead, "" for a boss with no word (the catalog validator uses it).
+func BossQuest(boss string) string {
+	switch boss {
+	case "baal":
+		return BaalQuest
+	case "andariel":
+		return AndarielQuest
+	}
+	return ""
+}
+
+// BossDead is BaalDead for any boss of BossQuest. Andariel counts as dead when her word is Done or its reward is pending
+// (the kill sets the pending bit before Warriv's talk sets bit 0, as Radament's does, state.go Interpret). U: not read
+// against a character that killed her (docs/automation-unlocks.md); the same live check as the Baal word.
+func BossDead(r Reader, boss string, diff int) (BaalState, error) {
+	q := BossQuest(boss)
+	if q == "" {
+		return BaalState{}, fmt.Errorf("quest: no kill word for boss %q", boss)
+	}
+	if boss == "baal" {
+		return BaalDead(r, diff)
+	}
+	if diff < 0 || diff > 2 {
+		return BaalState{}, fmt.Errorf("quest: no difficulty %d (want 0 normal, 1 nightmare, 2 hell)", diff)
+	}
+	in := r.Quest(diff, q)
+	if in.Evidence == EvNone {
+		return BaalState{}, nil
+	}
+	return BaalState{Dead: in.Status == Done || in.Pending, Known: true, Evidence: in.Evidence, Raw: in.Raw}, nil
+}
