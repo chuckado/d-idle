@@ -390,7 +390,7 @@ func rogueWithGear() merc.MercState {
 func TestHireStepSwapsRogueForDefiance(t *testing.T) {
 	rd := &fakeReader{st: rogueWithGear()}
 	w, buf, _ := testWire(t, rd, nil)
-	h := &fakeHirer{rows: desertRows, paid: 400}
+	h := &fakeHirer{rows: desertRows, paid: 402}
 	w.hirer = h
 	if got := w.HireStep(context.Background(), lutSnap(5000)); got != "merc hired" {
 		t.Fatalf("got %q\n%s", got, buf)
@@ -402,7 +402,7 @@ func TestHireStepSwapsRogueForDefiance(t *testing.T) {
 		t.Errorf("strip before the hire: %v", h.stripped)
 	}
 	out := buf.String()
-	for _, want := range []string{"merc: hire window row=1 name=Han class=338 level=9 aura=Defiance price=400 gold=5000 clvl=10", "merc: strip slot=weapon", "merc: hired class=338 aura=Defiance price=400"} {
+	for _, want := range []string{"merc: hire window row=1 name=Han class=338 level=10 aura=Defiance price=402 gold=5000 clvl=10", "merc: strip slot=weapon", "merc: hired class=338 aura=Defiance price=402"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in\n%s", want, out)
 		}
@@ -419,16 +419,16 @@ func TestHireStepSwapsRogueForDefiance(t *testing.T) {
 func TestHireStepPoorKeepsRogueAndVisitOpen(t *testing.T) {
 	rd := &fakeReader{st: rogueWithGear()}
 	w, buf, _ := testWire(t, rd, nil)
-	h := &fakeHirer{rows: desertRows, paid: 400}
+	h := &fakeHirer{rows: desertRows, paid: 402}
 	w.hirer = h
-	// price 400 + 100% of the 310 kit = 710 (reserve was 150%, 865; card mercrevive)
-	if got := w.HireStep(context.Background(), lutSnap(709)); !strings.Contains(got, "gold") || len(h.hired) != 0 || len(h.stripped) != 0 {
+	// price 402 + 100% of the 310 kit = 712 (reserve was 150%, 865; card mercrevive)
+	if got := w.HireStep(context.Background(), lutSnap(711)); !strings.Contains(got, "gold") || len(h.hired) != 0 || len(h.stripped) != 0 {
 		t.Fatalf("poor: %q hired %v stripped %v", got, h.hired, h.stripped)
 	}
 	if h.closed != 1 {
 		t.Error("window left open")
 	}
-	if got := w.HireStep(context.Background(), lutSnap(710)); got != "merc hired" {
+	if got := w.HireStep(context.Background(), lutSnap(712)); got != "merc hired" {
 		t.Fatalf("affordable later: %q\n%s", got, buf)
 	}
 	if n := strings.Count(buf.String(), "merc: hire window row="); n != 3 {
@@ -461,7 +461,7 @@ func TestHireStepGuards(t *testing.T) {
 func TestHireStepNoMercHires(t *testing.T) {
 	rd := &fakeReader{st: merc.MercState{Known: true}}
 	w, _, _ := testWire(t, rd, nil)
-	h := &fakeHirer{rows: desertRows, paid: 400}
+	h := &fakeHirer{rows: desertRows, paid: 402}
 	w.hirer = h
 	if got := w.HireStep(context.Background(), lutSnap(5000)); got != "merc hired" || len(h.stripped) != 0 {
 		t.Errorf("%q stripped %v", got, h.stripped)
@@ -653,14 +653,14 @@ func TestFirstVisitFlagSurvivesRestart(t *testing.T) {
 
 	rd := &fakeReader{st: rogueWithGear()}
 	w, _, _ := testWire(t, rd, nil)
-	h := &fakeHirer{rows: desertRows, paid: 400}
+	h := &fakeHirer{rows: desertRows, paid: 402}
 	w.hirer = h
 	if got := w.HireStep(context.Background(), snap("Fresha")); got != "merc hired" {
 		t.Fatalf("first visit: %q", got)
 	}
 	// a new bot process: new wiring, same file
 	w2, _, _ := testWire(t, &fakeReader{st: rogueWithGear()}, nil)
-	h2 := &fakeHirer{rows: desertRows, paid: 400}
+	h2 := &fakeHirer{rows: desertRows, paid: 402}
 	w2.hirer = h2
 	if got := w2.HireStep(context.Background(), snap("Fresha")); got != "" || h2.closed != 0 || len(h2.hired) != 0 {
 		t.Errorf("after a restart the visit was repeated: %q hired %v", got, h2.hired)
@@ -687,7 +687,7 @@ func TestFirstVisitDeclineIsPersistedButGoldDeclineIsNot(t *testing.T) {
 	mercStatePath = path
 	defer func() { mercStatePath = old }()
 	w, _, _ := testWire(t, &fakeReader{st: rogueWithGear()}, nil)
-	h := &fakeHirer{rows: desertRows, paid: 400}
+	h := &fakeHirer{rows: desertRows, paid: 402}
 	w.hirer = h
 	poor := lutSnap(100)
 	poor.Player.Name = "Fresha"
@@ -698,7 +698,7 @@ func TestFirstVisitDeclineIsPersistedButGoldDeclineIsNot(t *testing.T) {
 	// a corrupt file is no reason to stop
 	os.WriteFile(path, []byte("{nope"), 0o644)
 	w2, _, _ := testWire(t, &fakeReader{st: rogueWithGear()}, nil)
-	w2.hirer = &fakeHirer{rows: desertRows, paid: 400}
+	w2.hirer = &fakeHirer{rows: desertRows, paid: 402}
 	rich := lutSnap(5000)
 	rich.Player.Name = "Fresha"
 	if got := w2.HireStep(context.Background(), rich); got != "merc hired" {
@@ -1186,7 +1186,7 @@ func TestHireStepRefusesWhileMercWearsGear(t *testing.T) {
 			rd := &fakeReader{st: st}
 			w, buf, _ := testWire(t, rd, nil)
 			w.e.Tune.Resource.GearDecisions = 0 // the default: the player decides
-			h := &fakeHirer{rows: desertRows, paid: 400}
+			h := &fakeHirer{rows: desertRows, paid: 402}
 			w.hirer = h
 			s := lutSnap(5000)
 			s.Player.Class = class
@@ -1246,7 +1246,7 @@ func TestEmptyBeltShopsBeforeTheRevive(t *testing.T) {
 func TestHiredAuraIsKept(t *testing.T) {
 	rd := &fakeReader{st: merc.MercState{Known: true}}
 	w, _, _ := testWire(t, rd, nil)
-	h := &fakeHirer{rows: desertRows, paid: 400}
+	h := &fakeHirer{rows: desertRows, paid: 402}
 	w.hirer = h
 	if got := w.HireStep(context.Background(), lutSnap(5000)); got != "merc hired" || len(h.hired) != 1 {
 		t.Fatalf("%q %v", got, h.hired)
