@@ -258,10 +258,6 @@
    "skills": [
     {
      "skill": "Charged Bolt Sentry",
-     "points": 1
-    },
-    {
-     "skill": "Charged Bolt Sentry",
      "points": 1,
      "quest": "radament"
     }
@@ -313,6 +309,10 @@
    "vitality": 5,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    },
     {
      "skill": "Cloak of Shadows",
      "points": 1
@@ -406,11 +406,7 @@
    "skills": [
     {
      "skill": "Lightning Sentry",
-     "points": 1
-    },
-    {
-     "skill": "Lightning Sentry",
-     "points": 2,
+     "points": 1,
      "quest": "izual"
     }
    ]
@@ -424,7 +420,8 @@
    "skills": [
     {
      "skill": "Lightning Sentry",
-     "points": 1
+     "points": 1,
+     "quest": "izual"
     }
    ]
   },
@@ -568,11 +565,6 @@
     {
      "skill": "Lightning Sentry",
      "points": 1
-    },
-    {
-     "skill": "Lightning Sentry",
-     "points": 1,
-     "quest": "den_of_evil"
     }
    ]
   },
@@ -585,7 +577,8 @@
    "skills": [
     {
      "skill": "Lightning Sentry",
-     "points": 1
+     "points": 1,
+     "quest": "den_of_evil"
     }
    ]
   },
@@ -610,6 +603,10 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Lightning Sentry",
+     "points": 1
+    },
+    {
      "skill": "Mind Blast",
      "points": 1
     }
@@ -623,6 +620,10 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Lightning Sentry",
+     "points": 1
+    },
+    {
      "skill": "Shock Field",
      "points": 1
     }
@@ -635,6 +636,10 @@
    "vitality": 1,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    },
     {
      "skill": "Shock Field",
      "points": 1
@@ -650,12 +655,12 @@
    "skills": [
     {
      "skill": "Shock Field",
-     "points": 1
+     "points": 1,
+     "quest": "radament"
     },
     {
      "skill": "Shock Field",
-     "points": 1,
-     "quest": "radament"
+     "points": 1
     }
    ]
   },
@@ -972,12 +977,12 @@
    "skills": [
     {
      "skill": "Death Sentry",
-     "points": 1
+     "points": 1,
+     "quest": "den_of_evil"
     },
     {
      "skill": "Death Sentry",
-     "points": 1,
-     "quest": "den_of_evil"
+     "points": 1
     }
    ]
   },
@@ -1029,12 +1034,12 @@
    "skills": [
     {
      "skill": "Death Sentry",
-     "points": 1
+     "points": 1,
+     "quest": "radament"
     },
     {
      "skill": "Death Sentry",
-     "points": 1,
-     "quest": "radament"
+     "points": 1
     }
    ]
   },
@@ -1164,12 +1169,12 @@
    "skills": [
     {
      "skill": "Charged Bolt Sentry",
-     "points": 1
+     "points": 2,
+     "quest": "izual"
     },
     {
      "skill": "Charged Bolt Sentry",
-     "points": 2,
-     "quest": "izual"
+     "points": 1
     }
    ]
   },

@@ -30,20 +30,6 @@
   },
   {
    "build": "assassin_sentry_endgame90",
-   "rule": "B8",
-   "key": "Charged Bolt Sentry",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "assassin_sentry_endgame90",
-   "rule": "B8",
-   "key": "Lightning Sentry",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "assassin_sentry_endgame90",
    "rule": "B10",
    "key": "Quickness",
    "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
