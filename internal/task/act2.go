@@ -440,8 +440,8 @@ func mercNodes() []Node {
 			switch {
 			case !w.InTown:
 				return &Fault{Kind: KindPrereq, Why: "Greiz is in town", Insert: []Step{StepGoHome(id(q, "hire/home"))}}
-			case w.Gold < hireGold(w, 0, 1000):
-				return &Fault{Kind: KindResource, Why: "not enough gold to hire (U: about 360 at merc level 9, more with levels)"}
+			case w.Gold < hireGold(w, 0):
+				return &Fault{Kind: KindResource, Why: "not enough gold to hire (Normal Desert price 350 at clvl 11 and below, up to 875 at clvl 20: plandata.HirePriceRange)"}
 			}
 			return nil
 		},

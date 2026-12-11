@@ -429,6 +429,6 @@ func botKnobs() []Knob {
 		{Key: "bot.mercRetryMin", Label: "Merc chore retry", Unit: "min", Default: 10, Min: 1, Max: 60, NoHandicap: true,
 			Desc: "Minutes between merc chore attempts; a failed hire or revive is not retried sooner."},
 		{Key: "bot.mercHireMinGold", Label: "Merc hire gold", Unit: "gold", Default: 400, Min: 0, Max: 2000, NoHandicap: true,
-			Desc: "Gold in Act 2 town below which no hire is attempted."},
+			Desc: "Gold in Act 2 town below which no hire is attempted: a floor. The bot waits for the larger of this and the dearest Desert Mercenary row at the hero's level and difficulty (internal/plandata/hireprice.json, V: docs/research/merc-hire-price-correction-2026-12-11.md; 350 to 455 at clvl 12, 875 at clvl 20)."},
 	}
 }

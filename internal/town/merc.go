@@ -29,7 +29,7 @@ import (
 //     per game and the type is not in memory (U: no reader), so the aura of a row is only known from the screen.
 //     A single hover over a row's text at x 250 did not highlight or select it; two hover moves at x 400/402 (2 px apart)
 //     highlighted the row (blue) and ONE click hired it at once, with no confirmation: gold fell 20000 -> 19650 (the row
-//     said 360), the portrait "Pratham" appeared top left and a spear-armed Desert Mercenary stood beside the player.
+//     was misread as 360; the real Normal floor is 350, docs/research/merc-hire-price-correction-2026-12-11.md), the portrait "Pratham" appeared top left and a spear-armed Desert Mercenary stood beside the player.
 //     Row text lines were at y 136 + 33 i (i = 0..6, seven visible, a scrollbar for more: U); only row 4 was clicked.
 //
 // What is NOT known (U): which row carries which aura without reading the screen (hence MercWant.Row or a RowPicker),
@@ -173,7 +173,7 @@ func HirePolicy(class d2.Class, diff data.Difficulty, merc d2.Merc, gold int) (M
 		return MercWant{}, false, err
 	}
 	w := MercWant{Act: 2, Diff: diff, Aura: def, Row: -1}
-	floor := 400 // Normal: factor 350 read 360 at merc level 9 (V docs/town.md)
+	floor := 400 // Normal: a floor above the 350 Desert price; the real price rises to 455 at clvl 12 and 875 at clvl 20 (plandata.HirePriceRange); callers with the level use it
 	switch diff {
 	case data.Nightmare:
 		floor = 8000 // U: scaled from factor 7900

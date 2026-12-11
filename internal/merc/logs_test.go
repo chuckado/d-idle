@@ -5,10 +5,10 @@ import "testing"
 func TestLogLines(t *testing.T) {
 	m := MercState{Class: 271, Alive: true, LifePct: 87, Level: 9}
 	for _, c := range []struct{ got, want, kind string }{
-		{LogHired(338, "Holy Freeze", 360, 1500, 1140), "merc: hired class=338 aura=Holy_Freeze price=360 gold_before=1500 gold_after=1140", LineHired},
+		{LogHired(338, "Holy Freeze", 350, 1500, 1150), "merc: hired class=338 aura=Holy_Freeze price=350 gold_before=1500 gold_after=1150", LineHired},
 		{LogSeen(m), "merc: seen class=271 alive=true life=87 level=9 aura=-", LineSeen},
 		{LogRevived(600, 9, 675), "merc: revived price=600 level=9 estimate=675", LineRevived},
-		{LogHireWindow(HireOffer{Row: 2, Name: "Greiz Aide", Class: 338, Level: 9, Aura: "Defiance", Price: 360}, 1500, 12), "merc: hire window row=2 name=Greiz_Aide class=338 level=9 aura=Defiance price=360 gold=1500 clvl=12", LineHireWindow},
+		{LogHireWindow(HireOffer{Row: 2, Name: "Greiz Aide", Class: 338, Level: 9, Aura: "Defiance", Price: 350}, 1500, 12), "merc: hire window row=2 name=Greiz_Aide class=338 level=9 aura=Defiance price=350 gold=1500 clvl=12", LineHireWindow},
 		{LogGoldFarm(true, 1200, 300, 11), "merc: gold farm on need=1200 gold=300 clvl=11", LineGoldFarm},
 		{LogGoldFarmReason(false, 1200, 1300, 11, "gold-reached"), "merc: gold farm off need=1200 gold=1300 clvl=11 reason=gold-reached", LineGoldFarm},
 		{LogGoldFarmReason(true, 1200, 300, 11, "x"), "merc: gold farm on need=1200 gold=300 clvl=11", LineGoldFarm},

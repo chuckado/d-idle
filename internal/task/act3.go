@@ -328,7 +328,7 @@ func merc3Nodes() []Node {
 			switch {
 			case !w.InTown:
 				return &Fault{Kind: KindPrereq, Why: "Asheara is in town", Insert: []Step{StepGoHome(id(q, "hire/home"))}}
-			case w.Gold < hireGold(w, 1, 1500):
+			case w.Gold < hireGold(w, 1):
 				return &Fault{Kind: KindResource, Why: "not enough gold to hire (U)"}
 			}
 			return nil

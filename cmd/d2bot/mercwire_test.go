@@ -377,9 +377,9 @@ func lutSnap(gold int) *d2.Snapshot {
 }
 
 var desertRows = []merc.HireOffer{
-	{Row: 0, Name: "Pol", Class: merc.ClassDesert, Level: 9, Aura: "Prayer", Price: 360},
-	{Row: 1, Name: "Han", Class: merc.ClassDesert, Level: 9, Aura: "Defiance", Price: 400},
-	{Row: 2, Name: "Ash", Class: merc.ClassDesert, Level: 9, Aura: "Blessed Aim", Price: 300},
+	{Row: 0, Name: "Pol", Class: merc.ClassDesert, Level: 9, Aura: "Prayer", Price: 350},
+	{Row: 1, Name: "Han", Class: merc.ClassDesert, Level: 10, Aura: "Defiance", Price: 402},
+	{Row: 2, Name: "Ash", Class: merc.ClassDesert, Level: 11, Aura: "Blessed Aim", Price: 455},
 }
 
 func rogueWithGear() merc.MercState {

@@ -12,6 +12,7 @@ import (
 	"d2lod-bot/internal/ladder"
 	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/merc"
+	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/supply"
 )
@@ -414,7 +415,7 @@ func (r *Runner) mercLegacy(s *d2.Snapshot) string {
 	}
 	gone := !mc.Present && !m.goneSince.IsZero() && now.Sub(m.goneSince) >= mercGoneAfter
 	if !m.known {
-		if gone && s.Player.Area == areaLutGholein && s.Player.Gold >= t.MercHireMinGold {
+		if gone && s.Player.Area == areaLutGholein && s.Player.Gold >= mercHireGate(t.MercHireMinGold, s.Player) {
 			return "hire"
 		}
 		return ""
@@ -524,4 +525,14 @@ func (r *Runner) mercReserve(s *d2.Snapshot) int {
 		lvl = merc.OfferedLevel(s.Player.Level, 0)
 	}
 	return merc.ReviveCost(lvl)
+}
+
+// mercHireGate is the Act 2 purse the legacy hire chore waits for: the larger of the knob (a floor) and the dearest
+// Desert Mercenary row at the hero's level and difficulty (the flat 400 was short from clvl 12).
+func mercHireGate(knob int, p *d2.Player) int {
+	_, hi, err := plandata.HirePriceRange(2, difficultyName(p.Difficulty), p.Level)
+	if err != nil {
+		return 1 << 30
+	}
+	return max(knob, hi)
 }
