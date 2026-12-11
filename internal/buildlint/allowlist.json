@@ -128,13 +128,6 @@
   },
   {
    "build": "druid_tornado_endgame90",
-   "rule": "B8",
-   "key": "Cyclone Armor",
-   "reason": "game.exe refuses a point above clvl-reqlevel+1 (decomp71 V run); table row buys it early, fix = reorder rows",
-   "card": "TASK-40711"
-  },
-  {
-   "build": "druid_tornado_endgame90",
    "rule": "B10",
    "key": "Twister",
    "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
