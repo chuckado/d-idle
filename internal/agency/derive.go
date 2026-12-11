@@ -330,6 +330,9 @@ func (d *deriver) run() Plan {
 		if i := d.priorIndex(pl.Candidates); i > 0 && best.DPS < pl.Candidates[i].DPS*d.env.Caps.Planner.PriorMargin {
 			pr := pl.Candidates[i]
 			pr.Why = fmt.Sprintf("the combat profile's pick; %s estimates %.1f dps against %.1f, under the %.1fx margin that overrules it", best.Skill, best.DPS, pr.DPS, d.env.Caps.Planner.PriorMargin)
+			if len(skipped) > 0 {
+				pr.Why += "; skipped unsupported: " + strings.Join(skipped, ", ")
+			}
 			pl.Candidates = append([]Choice{pr}, append(pl.Candidates[:i:i], pl.Candidates[i+1:]...)...)
 			best = pr
 		}

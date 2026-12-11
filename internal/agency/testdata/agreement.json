@@ -287,8 +287,8 @@
   "table": "barbarian_melee_normal30",
   "class": "barbarian",
   "clvl": 12,
-  "profile": "Bash",
-  "plan": "Bash",
+  "profile": "Double Swing",
+  "plan": "Double Swing",
   "best": "Bash",
   "agree": true
  },
@@ -296,8 +296,8 @@
   "table": "barbarian_melee_normal30",
   "class": "barbarian",
   "clvl": 18,
-  "profile": "Bash",
-  "plan": "Bash",
+  "profile": "Double Swing",
+  "plan": "Double Swing",
   "best": "Bash",
   "agree": true
  },
@@ -305,9 +305,9 @@
   "table": "barbarian_melee_normal30",
   "class": "barbarian",
   "clvl": 24,
-  "profile": "Bash",
-  "plan": "Bash",
-  "best": "Bash",
+  "profile": "Frenzy",
+  "plan": "Frenzy",
+  "best": "Frenzy",
   "agree": true
  },
  {
