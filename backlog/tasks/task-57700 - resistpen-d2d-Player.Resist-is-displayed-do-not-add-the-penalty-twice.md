@@ -1,0 +1,41 @@
+---
+id: TASK-57700
+title: 'resistpen: d2d Player.Resist is the displayed value, do not add the difficulty penalty twice'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-11T06:00:00Z'
+labels:
+  - bot
+  - bug
+dependencies: []
+priority: medium
+ordinal: 36905100
+card: "resistpen"
+no_milestone: "bot-side basis bug, held for the owner decision"
+branch: agent/w-resistpen
+lane: later
+verified: U
+result: "RED TESTS ONLY (see the commit log for the fix state)."
+owns:
+  - "internal/d2dsrc/resistbasis_test.go"
+  - "internal/bot/resistbasis_test.go"
+  - "internal/d2dsrc/player.go"
+  - "internal/d2/player.go"
+  - "internal/leveler/resistgate.go"
+  - "internal/bot/readinessfacts.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+docs/research/player-resist-raw-vs-displayed-2026-12-11.md B1, B2: the d2d reader fills Player.Resist with the panel value (penalty and cap applied) but leveler.RawResists and ReadinessHero treat it as raw, so ResistGate, diffready and readiness subtract the Nightmare/Hell penalty a second time.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 runtime-red tests on main: d2dsrc fixture through leveler.RawResists/ResistGate, ReadinessHero for Sorceress and Paladin at Nightmare
+- [ ] #2 fix (small, local, hash-neutral) makes them green
+<!-- AC:END -->
