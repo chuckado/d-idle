@@ -18,6 +18,7 @@ type Band struct {
 	LowGold  bool     `json:"lowGold,omitempty"`  // a gold errand: only while gold is short
 	Needs    []string `json:"needs,omitempty"`    // flags the caller must hold (summoner_done)
 	Gates    *Gates   `json:"gates,omitempty"`    // hero stats the band needs; unmet or unknown skips the band
+	Fallback bool     `json:"fallback,omitempty"` // gated band that ranks below every step covering its first level: used only when those are excluded
 	Tag      string   `json:"tag"`                // V, S or U
 	Why      string   `json:"why"`
 }

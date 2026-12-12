@@ -51,7 +51,7 @@ func (p *Plan) ApplyFarmBand() error {
 							if p.Gated[diff] == nil {
 								p.Gated[diff] = map[string][]gatedStep{}
 							}
-							p.Gated[diff][class] = append(p.Gated[diff][class], gatedStep{ID: b.ID, Gates: *b.Gates,
+							p.Gated[diff][class] = append(p.Gated[diff][class], gatedStep{ID: b.ID, Gates: *b.Gates, Fallback: b.Fallback,
 								Step: Step{Area: a, Name: p.Areas[a].Name, EnterLvl: b.MinLevel, LeaveLvl: b.MaxLevel,
 									KitLvl: b.KitLevel, Farm: true, Purpose: fmt.Sprintf("farm band %s: %s", b.ID, b.Why)}})
 							continue
@@ -76,15 +76,18 @@ func (p *Plan) ApplyFarmBand() error {
 // gatedStep is a farm band step with the hero stats it needs.
 type gatedStep struct {
 	Step
-	ID    string
-	Gates plandata.Gates
+	ID       string
+	Gates    plandata.Gates
+	Fallback bool
 }
 
 var warnedGate sync.Map // band id -> struct{}: the missing-reading line is logged once per band
 
-// stepsOpt is stepsFor plus the gated bands of the class whose gates o.Hero meets, each placed after the last step
-// that enters at or below its level (a later row wins in Pick). Without a reading (o.Hero nil) the gated bands stay
-// out, so the pick falls back to the previous band, and one line names each gate.
+// stepsOpt is stepsFor plus the gated bands of the class whose gates o.Hero meets. A plain gated band goes after the
+// last step that enters at or below its level (a later row wins in Pick). A fallback band goes before the first step
+// whose window holds its first level, so Pick takes it only when every such step is excluded; with no such step it is
+// dropped (and logged once), never appended, because a last row would beat every other. Without a reading
+// (o.Hero nil) the gated bands stay out, so the pick falls back to the previous band, and one line names each gate.
 func (p *Plan) stepsOpt(diff string, o PickOptions) []Step {
 	base := p.stepsFor(diff, o.Class)
 	gs := p.Gated[diff][o.Class]
@@ -103,11 +106,18 @@ func (p *Plan) stepsOpt(diff string, o PickOptions) []Step {
 			continue
 		}
 		at := len(out)
+		found := false
 		for i, s := range out {
-			if s.EnterLvl > g.EnterLvl {
-				at = i
+			if (g.Fallback && s.EnterLvl <= g.EnterLvl && g.EnterLvl <= s.LeaveLvl) || (!g.Fallback && s.EnterLvl > g.EnterLvl) {
+				at, found = i, true
 				break
 			}
+		}
+		if g.Fallback && !found {
+			if _, seen := warnedGate.LoadOrStore("nocover:"+g.ID, struct{}{}); !seen {
+				slog.Warn("farm band fallback: no step covers its first level, band dropped", "band", g.ID, "level", g.EnterLvl)
+			}
+			continue
 		}
 		out = append(out[:at], append([]Step{g.Step}, out[at:]...)...)
 	}
