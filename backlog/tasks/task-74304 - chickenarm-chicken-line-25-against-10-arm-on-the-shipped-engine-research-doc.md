@@ -20,6 +20,7 @@ owns:
   - "docs/research/chicken-arm-experiment-2026-12-12.md"
 exclusive: []
 contracts: []
+result: "Docs only, nothing run. combat.chickenPct 10 (and 15) is an env arm on the control row via D2SCEN_KNOBS, hash-neutral; must run on a deskpanic-fixed tree (deskpanic not on main yet); PROPOSED rule, commands and label gap in the doc. Not verified live."
 ---
 
 ## Description
