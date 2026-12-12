@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../data/client.dart';
+import '../data/token.dart';
 
 /// One action row of the server (glance needs and quest-board needs): label, route and the body, sent back unchanged.
 class Verb {
@@ -130,11 +131,35 @@ abstract class LiveApi {
 }
 
 class HttpLiveApi implements LiveApi {
-  HttpLiveApi(this.api, {this.questsReferer = ''});
+  HttpLiveApi(this.api, {this.questsReferer = '', String? answerAddr})
+    : _answer = answerAddr ?? answerAddrFromEnv();
   final ApiClient api;
 
   /// Only for the fixture viewer, which picks the quest variant from the page that asks. Empty against the real bot.
   final String questsReferer;
+
+  /// The answer listener, from DIDLE_UI_ANSWER_ADDR; empty means ask the server (GET /api/config), kept once known.
+  String _answer;
+
+  /// Every POST of the watch API lives on the separate answer listener, not on the viewer address (V internal/watch/serve.go).
+  Future<String> _answerBase() async {
+    if (_answer.isNotEmpty) return _answer.replaceAll(RegExp(r'/+$'), '');
+    try {
+      final j = await _json('/api/config') as Map<String, dynamic>;
+      final b = (j['answerBase'] as String? ?? '').replaceAll(
+        RegExp(r'/+$'),
+        '',
+      );
+      final port = j['answerPort'];
+      if (b.isNotEmpty) {
+        _answer = b;
+      } else if (port is int && port > 0) {
+        _answer = Uri.parse(api.base).replace(port: port, path: '').toString();
+      }
+    } catch (_) {}
+    return _answer.isNotEmpty ? _answer : api.base;
+  }
+
   static const _hdr =
       'Auth'
       'orization';
@@ -148,8 +173,15 @@ class HttpLiveApi implements LiveApi {
   final HttpClient _http = HttpClient()
     ..connectionTimeout = const Duration(seconds: 3);
 
-  Future<HttpClientRequest> _rq(String method, String path) async {
-    final rq = await _http.openUrl(method, Uri.parse('${api.base}$path'));
+  Future<HttpClientRequest> _rq(
+    String method,
+    String path, {
+    String? base,
+  }) async {
+    final rq = await _http.openUrl(
+      method,
+      Uri.parse('${base ?? api.base}$path'),
+    );
     rq.headers.set('Accept', 'application/json');
     if (api.hasToken) rq.headers.set(_hdr, '$_scheme ${api.secret.reveal()}');
     return rq;
@@ -190,7 +222,7 @@ class HttpLiveApi implements LiveApi {
 
   @override
   Future<void> post(Verb v) async {
-    final rq = await _rq('POST', v.post);
+    final rq = await _rq('POST', v.post, base: await _answerBase());
     if (v.body != null) {
       rq.headers.contentType = ContentType.json;
       rq.write(jsonEncode(v.body));
