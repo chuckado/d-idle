@@ -456,6 +456,7 @@
 | apiresume | proposed | - | `internal/watch/hub.go`<br>`internal/watch/http_view.go`<br>`internal/watch/views.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/contracts/watch-api/vq.md` | - |
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
 | 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| tripprobe | proposed | - | `docs/research/flutter-tripwire-probes-2026-12-11.md`<br>`docs/research/data/flutter-tripwire/glow_summary.json`<br>`docs/research/data/flutter-tripwire/scale.json`<br>`docs/research/data/flutter-tripwire/win_1000x640_2x.png`<br>`docs/research/data/flutter-tripwire/win_1280x800_2x.png`<br>`ui/lib/probe/probe_app.dart`<br>`ui/lib/probe/probe_main.dart`<br>`ui/test/probe_text_test.dart`<br>`ui/test/probe_scale_test.dart`<br>`ui/tools/probe_run.py` | - |
 | g5tool2 | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | flakefix2 | proposed | - | `internal/viewport/stream.go`<br>`internal/viewport/viewport_test.go` | - |
@@ -542,7 +543,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ff8f3cad8 12-12 09:04 `Merge agent/tripprobe: Merge branch 'main' into 69136` (tripprobe)
 - 2c2cb35ef 12-12 09:04 `Merge agent/uiwire: Merge branch 'main' into 71914` (uiwire)
+- dac918cce 12-12 09:02 `Merge branch 'main' into 69136` (-)
 - 3b444a3af 12-12 09:02 `Merge branch 'main' into 71914` (-)
 - 86c439497 12-12 08:53 `Merge agent/reportutc: Merge branch 'main' into reportutc` (reportutc)
 - 8f844762e 12-12 08:53 `Merge agent/evidmask: Merge branch 'main' into 71912` (evidmask)
@@ -550,6 +553,4 @@
 - 415264d8c 12-12 08:50 `Merge branch 'main' into reportutc` (-)
 - 283195179 12-12 08:50 `Merge branch 'main' into 71912` (-)
 - bbd5402b9 12-12 08:50 `Merge branch 'main' into 74301` (-)
-- f989b866e 12-12 08:49 `Merge agent/adr38: Merge branch 'main' into 74303` (adr38)
-- 16feb3989 12-12 08:49 `Merge agent/stackdoc2: Merge branch 'main' into stackdoc2` (stackdoc2)
 <!-- statusgen:end -->

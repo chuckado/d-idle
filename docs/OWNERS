@@ -660,6 +660,10 @@ docs/research/data/decomp66-*  credit-runner  decomp66
 docs/research/data/decomp68-*  credit-runner  decomp68
 docs/research/data/decomp69-*  credit-runner  decomp69
 docs/research/data/flutter-slice1/  credit-runner  uisdk
+docs/research/data/flutter-tripwire/glow_summary.json  credit-runner  tripprobe
+docs/research/data/flutter-tripwire/scale.json  credit-runner  tripprobe
+docs/research/data/flutter-tripwire/win_1000x640_2x.png  credit-runner  tripprobe
+docs/research/data/flutter-tripwire/win_1280x800_2x.png  credit-runner  tripprobe
 docs/research/data/mf-act-hop-expect48.txt  credit-runner  meshfix
 docs/research/data/pn-act-hop-expect.txt  credit-runner  prnext
 docs/research/data/pn2-gidpack-d2d-after.txt  credit-runner  prnext2
@@ -710,6 +714,7 @@ docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  flutterweek1
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/flutter-codesign-recipe-2026-12-10.md  credit-runner  fcodesign
+docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
 docs/research/flutter-windows-linux-plan-2026-12-12.md  credit-runner  uiwinlin
 docs/research/gate-conflicts-owner-2026-12-12.md  credit-runner  gateown2
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
@@ -1518,6 +1523,8 @@ ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/shell.dart  credit-runner  uiwire2
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uiwire2
+ui/lib/probe/probe_app.dart  credit-runner  tripprobe
+ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/state/live_model.dart  credit-runner  uiwire2
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
@@ -1557,6 +1564,8 @@ ui/test/hero_panel_golden_test.dart  credit-runner  uishell
 ui/test/live_golden_test.dart  credit-runner  uilive
 ui/test/live_support.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uilive
+ui/test/probe_scale_test.dart  credit-runner  tripprobe
+ui/test/probe_text_test.dart  credit-runner  tripprobe
 ui/test/shell_golden_test.dart  credit-runner  uishell
 ui/test/shell_golden_test.dart  credit-runner  uiwire2
 ui/test/shell_test.dart  credit-runner  uishell
@@ -1569,4 +1578,5 @@ ui/tools/  credit-runner  uigates
 ui/tools/mac.sh  credit-runner  uiwire2
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/measure.py  credit-runner  uiwire2
+ui/tools/probe_run.py  credit-runner  tripprobe
 # END GENERATED OWNERS
