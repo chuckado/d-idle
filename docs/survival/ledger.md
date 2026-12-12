@@ -17,7 +17,7 @@
 
 - Candidates are the plan's steps of the difficulty (no quest or waypoint reachability, no navigation faults): I.
 - Depleted = the planner's `cleared` mark. The fresh-game rule: the best eligible zone is depleted and the next safe zone is worth less than `freshRatio` (0.5, U) of it, or none is safe: a fresh game on the same zone. The user's answer allows fresh games as a zone tool; "the next is above the line" is read as "the next safe zone".
-- Revive quote is the constant 400 (U; swap7 paid 360). Potion price 50, travel 2 min, gold per kill from the plain-kill table of internal/data: all U.
+- Revive quote is the constant 400 (U; swap7 paid 350, the Desert floor). Potion price 50, travel 2 min, gold per kill from the plain-kill table of internal/data: all U.
 - Taken per kill: `FightSummary.Damage` is the sum of life drops between samples (healing not netted out; V in dodge.go), predicted taken per kill is the margin model's typical pack. The ratio is therefore biased up whenever potions heal in a fight (U); `k_zone` is clamped to 0.5 to 8.
 - The hero power scalar for the 10 percent rule is max life, times 1.25 with a living merc (I, U). It ignores the belt on purpose.
 

@@ -155,7 +155,7 @@ Do not sell: runes, gems the Cube needs, Cain/quest items, charms and good rings
 2. Minor healing x8-12 (30 each = about 300), minor mana for casters (60 each).
 3. A Sash (64) or Light Belt (192): cheapest capacity upgrade.
 4. Cap/Quilted/Buckler basics (about 270 total) if the body slot is empty; skip Leather Armor (481) and Studded Leather (2,385) unless you are rich.
-5. Hire the Rogue at 8-9 (price shown in the hire dialog; our clvl 13 reading was 360, V OUR items.md).
+5. Hire the Rogue at 8-9 (price shown in the hire dialog; the clvl 13 hire paid 350, the Normal Desert floor; "360" was a misread, V OUR items.md).
 6. Everything else waits for Act 2 income. Never buy vendor magic items (8x markup).
 
 ## 8. Open questions (need live calibration)

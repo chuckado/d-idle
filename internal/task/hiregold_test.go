@@ -44,3 +44,30 @@ func TestHireGoldIsTheRealPrice(t *testing.T) {
 }
 
 func hireAffordable(w World, i int) bool { return w.Gold >= hireGold(w, i) }
+
+// The hire steps' Ready gate at the real prices; compiles on the old constants too (1000/1500/20000) and fails there.
+func TestHireStepReadyAtRealPrice(t *testing.T) {
+	cases := []struct {
+		name  string
+		nodes func() []Node
+		act   int
+		clvl  int
+		gold  int
+		ready bool
+	}{
+		{"act2 clvl10 gold 400 affords the 350 Desert row", mercNodes, 2, 10, 400, true},
+		{"act2 clvl20 gold 874 is short of 875", mercNodes, 2, 20, 874, false},
+		{"act3 clvl20 gold 1600 is short of the 2400 Iron Wolf row", merc3Nodes, 3, 20, 1600, false},
+		{"act3 clvl10 gold 1500 affords the dearest row", merc3Nodes, 3, 10, 1500, true},
+		{"act5 clvl20 gold 9500 affords the 9000 Barbarian", merc5Nodes, 5, 20, 9500, true},
+	}
+	for _, caster := range []bool{true, false} { // a Sorceress and a Paladin: the price is level-only
+		for _, c := range cases {
+			w := World{Act: c.act, Caster: caster, Difficulty: "normal", InTown: true, Level: c.clvl, Gold: c.gold, Items: map[string]int{}}
+			f := c.nodes()[0].Step.Ready(w)
+			if (f == nil) != c.ready {
+				t.Errorf("caster %v: %s: Ready fault %v, want ready=%v", caster, c.name, f, c.ready)
+			}
+		}
+	}
+}
