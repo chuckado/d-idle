@@ -73,6 +73,9 @@ type Status struct {
 	// Kind names the updater behind the banner: "" or KindContainer (the image updater, Docker wording) or KindBundle
 	// (the stand-alone folder, installed by the launcher at the next start). Empty keeps old consumers unchanged.
 	Kind string `json:"kind,omitempty"`
+	// Channel is the release channel the bundle updater follows ("stable" or "rc"); empty for the container updater.
+	// Contract 1.5. The data folder is deliberately not exposed: a full path is private and the viewer is reachable from the LAN.
+	Channel string `json:"channel,omitempty"`
 }
 
 // Status.Kind values.

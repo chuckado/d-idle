@@ -39,6 +39,9 @@ const (
 	MaxTapFPS     = 30
 )
 
+// tapNow is the clock of the FPS cap; a test replaces it to step time by hand.
+var tapNow = time.Now
+
 const (
 	maxTapBody  = 8 << 20 // a raw PNG screenshot is far below this; protects against a runaway tap
 	maxTapFails = 3       // consecutive failures after the stream started before the capture ends (the page reconnects)
@@ -163,17 +166,18 @@ func (o TapOptions) stream(ctx context.Context, streamURL string) (<-chan []byte
 		if o.FPS > 0 {
 			gap = time.Second / time.Duration(o.FPS) * 9 / 10 // a cap, with room for arrival jitter
 		}
-		last := time.Now()
+		last := tapNow()
 		for {
 			idle.Reset(o.Idle)
 			f, err := next()
 			if err != nil {
 				return
 			}
-			if gap > 0 && time.Since(last) < gap {
+			now := tapNow()
+			if gap > 0 && now.Sub(last) < gap {
 				continue
 			}
-			last = time.Now()
+			last = now
 			select { // latest wins: a frame not yet taken is replaced
 			case <-ch:
 			default:

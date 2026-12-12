@@ -9,7 +9,16 @@ const envAddr = 'DIDLE_UI_ADDR';
 /// The first-slice names, still honoured as a fallback.
 const legacyEnvAddr = 'D2_API';
 const legacyEnvToken = 'D2_TOKEN';
-const defaultAddr = 'http://127.0.0.1:8890';
+
+/// The watch API of `d2bot --watch` (read-only viewer listener, default 127.0.0.1:8891). 8890 is the d2watch dashboard.
+const defaultAddr = 'http://127.0.0.1:8891';
+
+/// Optional base URL of the separate answer listener (default 127.0.0.1:8892 in d2bot). Empty: ask GET /api/config
+/// for `answerBase` / `answerPort`, else post to the API address.
+const envAnswerAddr = 'DIDLE_UI_ANSWER_ADDR';
+
+String answerAddrFromEnv([Map<String, String>? env]) =>
+    (env ?? Platform.environment)[envAnswerAddr] ?? '';
 
 /// A token that redacts itself. Use [reveal] only where the header is set.
 class Secret {

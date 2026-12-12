@@ -91,7 +91,7 @@ func (a *Adapter) Status() selfupdate.Status {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	s := selfupdate.Status{State: a.state, Progress: a.progr, Running: a.cfg.Running, Available: a.avail,
-		LastCheck: a.last, LastError: a.lastErr, CheckEnabled: a.cfg.Disabled == "", Kind: selfupdate.KindBundle}
+		LastCheck: a.last, LastError: a.lastErr, CheckEnabled: a.cfg.Disabled == "", Kind: selfupdate.KindBundle, Channel: a.channel()}
 	if a.state == selfupdate.StateDownloading {
 		s.Step = "download"
 	}
@@ -99,6 +99,14 @@ func (a *Adapter) Status() selfupdate.Status {
 		s.LastError = a.cfg.Disabled // state stays idle, so the banner stays hidden; the status page says why
 	}
 	return s
+}
+
+// channel is the update_channel setting; empty means stable (the same rule Check applies).
+func (a *Adapter) channel() string {
+	if a.cfg.Install.Channel == ChannelRC {
+		return ChannelRC
+	}
+	return ChannelStable
 }
 
 func (a *Adapter) disabledErr() error {

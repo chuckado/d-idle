@@ -88,4 +88,27 @@ out=$(NIGHT_ID=2026-12-14 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2
 [ $rc != 0 ] && echo "$out" | grep -q 'andyrecert is already registered' && ok "second drain --go refuses while andyrecert is registered" || bad "double drain: $out"
 "$here/agentreap.sh" andyrecert >/dev/null; "$here/agentreap.sh" decoyname >/dev/null; wait
 unset D2D_PROCS_DIR
+# tables pre-warm: drain --go runs NIGHT_WARM_CMD once BEFORE the drain command starts, and refuses when stamp.json is not valid JSON
+export D2D_PROCS_DIR=$T/procs2 D2_TABLES_DIR=$T/tables
+tom=$(TZ=America/New_York date -d tomorrow +%F)
+printf '#!/bin/sh\necho "warm $(date +%%s%%N)" >> "%s/order"\nmkdir -p "%s"\nprintf "%%s" "${FAKE_STAMP:-{\\"schema\\":1}}" > "%s/stamp.json"\n' "$T" "$D2_TABLES_DIR" "$D2_TABLES_DIR" > "$T/warm"
+printf '#!/bin/sh\nif [ -s "%s/stamp.json" ]; then echo "drain saw-stamp" >> "%s/order"; else echo "drain NO-stamp" >> "%s/order"; fi\nsleep 6\n' "$D2_TABLES_DIR" "$T" "$T" > "$T/drain"
+chmod +x "$T/warm" "$T/drain"
+dr() { NIGHT_ID=$tom NIGHT_WT=$T/good NIGHT_ANDY_BASE=$T/andy2 NIGHT_STATE=$T/state2.env NIGHT_LOADAVG=$T/low FAKE_HM=2330 NIGHT_DETACH_WAIT=2 NIGHT_WARM_CMD=${WARMC:-$T/warm} NIGHT_DRAIN_CMD=$T/drain run drain "$@"; }
+rm -f "$T/order"; out=$(dr --go); rc=$?; sleep 1
+[ $rc = 0 ] && [ "$(sed -n 1p "$T/order")" != "" ] && sed -n 1p "$T/order" | grep -q '^warm' && sed -n 2p "$T/order" | grep -q 'drain saw-stamp' && ok "pre-warm runs first, the drain starts only after the stamp exists" || bad "order ($rc): $(cat "$T/order" 2>&1) $out"
+"$here/agentreap.sh" andyrecert >/dev/null; wait
+rm -rf "$T/andy2" "$T/order" "$D2_TABLES_DIR"; out=$(FAKE_STAMP='{broken' dr --go); rc=$?
+[ $rc != 0 ] && echo "$out" | grep -q 'not valid JSON' && ! grep -q '^drain' "$T/order" && ok "invalid stamp.json refuses before any slot starts" || bad "bad stamp ($rc): $out $(cat "$T/order" 2>&1)"
+rm -rf "$T/andy2" "$T/order" "$D2_TABLES_DIR"; out=$(ANDY_PREWARM=0 dr --go); rc=$?; sleep 1
+[ $rc = 0 ] && ! grep -q '^warm' "$T/order" && grep -q 'drain NO-stamp' "$T/order" && ok "ANDY_PREWARM=0 skips the warm step" || bad "skip ($rc): $out $(cat "$T/order" 2>&1)"
+"$here/agentreap.sh" andyrecert >/dev/null; wait
+# a failing or hanging pre-warm warns and the drain still starts (the hang is cut at NIGHT_WARM_TIMEOUT)
+rm -rf "$T/andy2" "$T/order" "$D2_TABLES_DIR"; out=$(WARMC=false dr --go); rc=$?; sleep 1
+[ $rc = 0 ] && echo "$out" | grep -q 'WARN pre-warm failed' && grep -q 'drain NO-stamp' "$T/order" && ok "failed pre-warm: WARN, the drain starts" || bad "warm fail ($rc): $out $(cat "$T/order" 2>&1)"
+"$here/agentreap.sh" andyrecert >/dev/null; wait
+rm -rf "$T/andy2" "$T/order" "$D2_TABLES_DIR"; t0=$(date +%s); out=$(NIGHT_WARM_TIMEOUT=1 WARMC="sleep 60" dr --go); rc=$?; el=$(( $(date +%s) - t0 )); sleep 1
+[ $rc = 0 ] && [ "$el" -lt 30 ] && echo "$out" | grep -q 'WARN pre-warm failed (rc 124' && grep -q 'drain NO-stamp' "$T/order" && ok "hung pre-warm cut at the limit ($el s), the drain starts" || bad "warm hang ($rc, $el s): $out $(cat "$T/order" 2>&1)"
+"$here/agentreap.sh" andyrecert >/dev/null; wait
+unset D2D_PROCS_DIR D2_TABLES_DIR
 [ "$fails" = 0 ] && echo "night_test: all ok" || { echo "night_test: $fails failed"; exit 1; }
