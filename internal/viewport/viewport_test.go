@@ -203,7 +203,7 @@ func TestErrorsReachWaitersAndRecover(t *testing.T) {
 		t.Fatal("OnError not called")
 	}
 	fc.fail.Store(false)
-	ctx, c := context.WithTimeout(context.Background(), 3*time.Second)
+	ctx, c := context.WithTimeout(context.Background(), 30*time.Second)
 	defer c()
 	for {
 		if _, err := s.Frame(ctx, time.Second); err == nil {

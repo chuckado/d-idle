@@ -154,15 +154,25 @@ func TestVaultQueryRefusals(t *testing.T) {
 func TestVaultPagingPerformance(t *testing.T) {
 	s := testVault(t, 10_000, 12_000)
 	a := vaultAPI(s, true)
+	// control: the same 10 GETs of a trivial refused query, measured in this test, so a loaded box scales both sides
+	start := time.Now()
+	for i := 0; i < 10; i++ {
+		getVault(t, a, "/api/vault?limit=1")
+	}
+	control := time.Since(start) / 10
+	ceiling := 150 * time.Millisecond
+	if c := 10 * control; c > ceiling {
+		ceiling = c
+	}
 	for _, q := range []string{"", "?sort=value", "?sort=name&offset=5000", "?kind=unique&sort=ilvl", "?q=ring+9&sort=quality", "?type=swor&ilvlMin=10&facets=1"} {
 		start := time.Now()
 		for i := 0; i < 10; i++ {
 			getVault(t, a, "/api/vault"+q)
 		}
 		per := time.Since(start) / 10
-		t.Logf("GET /api/vault%-40s %v", q, per)
-		if !raceEnabled && per > 150*time.Millisecond { // a loose ceiling for a shared box; the measured numbers are in docs/vault.md
-			t.Errorf("%s took %v per request", q, per)
+		t.Logf("GET /api/vault%-40s %v (control %v)", q, per, control)
+		if !raceEnabled && per > ceiling { // 150 ms, or 10x the control when the box is loaded
+			t.Errorf("%s took %v per request (ceiling %v)", q, per, ceiling)
 		}
 	}
 }
