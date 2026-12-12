@@ -8,7 +8,9 @@
 #   tools/night.sh status                     load, disk, registered agents, soak dirs, Mac run-F tail, next step
 # soak --go and drain --go start DETACHED (own session, nohup, log $NIGHT_CACHE/<agent>-go.log): they survive the shell that ran them.
 # --dry only prints and checks. Nothing starts or changes without its explicit flag (--go, or pin which edits only the night
-# worktree). Nothing is ever killed. The night id (the date the window ends, EST) names tonight's folders: the soak run
+# worktree). drain --go first PRE-WARMS the gear tables cache once, serially (NIGHT_WARM_CMD, default `go run ./cmd/d2tables --data
+# $PG_DATA` in the night worktree; the slots otherwise re-extract it together and a bot reads a half-written armor.json), and checks
+# $D2_TABLES_DIR (default ~/.cache/d2lod/tables)/stamp.json is valid JSON before the drain starts; ANDY_PREWARM=0 skips it. Nothing is ever killed. The night id (the date the window ends, EST) names tonight's folders: the soak run
 # run-night-<id> and andyrecert/night-<id>; --go records them in $NIGHT_STATE, which tools/morning.sh reads. A folder that
 # already holds a run is REFUSED with the mv command to move it; nothing is reused or moved silently. Commands are env-overridable for tools/night_test.sh.
 set -euo pipefail
@@ -138,6 +140,21 @@ tree_check() {
 	else say "tree: clean, HEAD ${head:0:9} is an ancestor of origin/main (as of the last fetch): Earned is possible"; fi
 }
 
+# extract the gear tables once, serially, before the slots start; a stamp that is not valid JSON refuses the drain (stamp.json is written last)
+prewarm() {
+	[ "${ANDY_PREWARM:-1}" != 0 ] || { say "pre-warm skipped (ANDY_PREWARM=0)"; return; }
+	local stamp=${D2_TABLES_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/d2lod/tables}/stamp.json
+	export D2_DATA_DIR=${D2_DATA_DIR:-${PG_DATA:-}}
+	say "pre-warm: ${NIGHT_WARM_CMD:-go run ./cmd/d2tables --data $D2_DATA_DIR}"
+	[ -n "$D2_DATA_DIR" ] || { say "WARN pre-warm: PG_DATA/D2_DATA_DIR is empty, slots extract the tables on their own"; return; }
+	local wt=${NIGHT_WARM_TIMEOUT:-300} rc=0
+	( cd "$NIGHT_WT" && pt_timeout -k 10 "$wt" bash -c "${NIGHT_WARM_CMD:-go run ./cmd/d2tables --data \"\$D2_DATA_DIR\"}" ) || rc=$?
+	if [ "$rc" != 0 ]; then say "WARN pre-warm failed (rc $rc, limit ${wt}s), slots extract the tables on their own"; return; fi
+	[ -s "$stamp" ] || { say "WARN pre-warm left no $stamp, slots extract the tables on their own"; return; }
+	python3 -I -c 'import json,sys; json.load(open(sys.argv[1]))' "$stamp" 2>/dev/null || die "$stamp is not valid JSON (nothing started)"
+	say "pre-warm ok: $stamp"
+}
+
 cmd_drain() {
 	local m; m=$(now_min)
 	say "drain: recert drain on the shipped engine (EST $(est +%H:%M))"
@@ -164,10 +181,13 @@ cmd_drain() {
 	# LONG-RUN (andyrecert.sh checks the owner confirm in the dry run above): the ttl follows ANDY_WIN_END plus 5 min
 	[ "${ANDY_LONG_RUN:-}" = yes ] && ttl=$(( $(est -d "$id ${ANDY_WIN_END:-08:30}" +%s) + 300 - $(est +%s) ))
 	[ "$ttl" -gt 3600 ] || die "ttl to 08:35 EST on $id is only $ttl s: wrong night id? (NIGHT_ID=$id)"
-	say "command: ANDY_OUT=$andy ANDY_SLOTS=$ANDY_SLOTS tools/agentrun.sh andyrecert --ttl $ttl -- tools/provingground/andyrecert.sh drain"
+	say "command: ANDY_OUT=$andy ANDY_SLOTS=$ANDY_SLOTS tools/agentrun.sh andyrecert --ttl $ttl -- ${NIGHT_DRAIN_CMD:-tools/provingground/andyrecert.sh drain}"
+	[ "${ANDY_PREWARM:-1}" = 0 ] || say "pre-warm (before the slots; ANDY_PREWARM=0 skips): ${NIGHT_WARM_CMD:-go run ./cmd/d2tables --data $PG_DATA}"
 	[ "$dry" = 0 ] && [ "$go" = 1 ] || { say "dry: not started (pass --go)"; return; }
+	prewarm
 	record NIGHT_ID "$id"; record NIGHT_ANDY_OUT "$andy"
-	detach andyrecert --ttl "$ttl" -- tools/provingground/andyrecert.sh drain
+	# shellcheck disable=SC2086
+	detach andyrecert --ttl "$ttl" -- ${NIGHT_DRAIN_CMD:-tools/provingground/andyrecert.sh drain}
 }
 
 cmd_stop() { # reaps only registered groups (agentreap checks pid and starttime); never pkill
