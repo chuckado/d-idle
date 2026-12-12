@@ -101,6 +101,13 @@ void main() {
       });
       c.close();
     });
+    test('getJson keeps a query string in the path a query', () async {
+      final c = ApiClient(base);
+      await c.getJson('/api/journal?limit=200');
+      expect(f.uris.last.path, '/api/journal');
+      expect(f.uris.last.queryParameters, {'limit': '200'});
+    });
+
     test('quests', () async {
       final c = ApiClient(base);
       final q = await c.quests();

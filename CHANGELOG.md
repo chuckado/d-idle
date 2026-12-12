@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into 74333 <!--sg:agent/act2nav-->
 - navracefast: card result <!--sg:agent/navracefast-->
 - tyraeldoor: decomp of Tyrael's door (object 153), game.exe vs d2d <!--sg:agent/tyraeldoor-->
 - fljournal: read-only Journal section, goldens regenerated on the Mac <!--sg:agent/uijournal-->
