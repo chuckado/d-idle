@@ -226,7 +226,7 @@ func (r *Runner) starveStepEx(s *d2.Snapshot, diff string, ban map[int]bool) (in
 func (r *Runner) homeReach(s *d2.Snapshot, first int) map[int]bool {
 	reach := map[int]bool{first: true}
 	if r.leanHero(s) {
-		// no portal, few potions: the waypoint walk home crosses crowds (povertyfarm.json noPortalLean), so only the first field
+		// no portal, few potions: the waypoint walk home crosses crowds (povertyfarm.json noPortalLean), so only the first field is reachable
 		return reach
 	}
 	if wps, _ := r.activeWaypoints(s); wps != nil {

@@ -167,6 +167,31 @@ func TestBossKitIsAskedFromTheActGateLevelWithTheBoardOn(t *testing.T) {
 	}
 }
 
+// Card deathrules R4: at the DEFAULT gate level (11) with the board on, the boss kit is asked from two levels below it (clvl 9);
+// clvl 8 keeps the road kit. Two classes.
+func TestBossKitIsShoppedFromNineAtTheDefaultGate(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, tc := range []struct {
+			level int
+			want  string
+		}{{8, kitProfile}, {9, "andariel"}} {
+			g := newRig(t)
+			g.r.e.Tune.Quests.Board = 1
+			var got string
+			g.r.d.Town = profilePlanner{Townsman: g.r.d.Town, got: &got}
+			g.w.set(func(w *world) { w.class = class; w.level = tc.level })
+			g.r.poll()
+			g.r.kitPlanOf(g.r.latest())
+			if got != tc.want {
+				t.Errorf("%v level %d: profile %q, want %q", class, tc.level, got, tc.want)
+			}
+			if (g.r.bossPurse() != 0) != (tc.want == "andariel") {
+				t.Errorf("%v level %d: boss purse %d with profile %q", class, tc.level, g.r.bossPurse(), tc.want)
+			}
+		}
+	}
+}
+
 // Questy bed 2026-11-25: a clvl 4 Paladin with no potions walked Stony Field, the Underground Passage and toward the Dark Wood and
 // died. The early road (earlyroutes.json) is closed below the class family's level and short of 2 healing potions and a portal
 // scroll; the owner's try anyway opens it. Two classes (melee 7, caster 8).
