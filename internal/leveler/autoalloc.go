@@ -11,7 +11,7 @@ import (
 // Pure helpers of the automatic allocator (docs/autoalloc.md): the same planner and the same game rule as the leveler,
 // without a Leveler (no memory, no clicks), so the Points desk can ask "what does this build want next".
 
-// DBRule is the skills.txt prerequisite check for a class code: unknown skills and skills of another class are refused,
+// DBRule is the skills.txt check for a class code (game.exe: clvl >= reqlevel + points held, V run decomp71): unknown skills and skills of another class are refused,
 // without tables (nil db) everything is allowed.
 func DBRule(db *data.DB, code string) Rule {
 	return func(name string, level int, lv map[string]int) bool {
@@ -25,7 +25,7 @@ func DBRule(db *data.DB, code string) Rule {
 		if s.Class != "" && code != "" && s.Class != code {
 			return false
 		}
-		if s.ReqLevel > level || (s.MaxLevel > 0 && lv[name] >= s.MaxLevel) {
+		if s.ReqLevel+lv[name] > level || (s.MaxLevel > 0 && lv[name] >= s.MaxLevel) {
 			return false
 		}
 		for _, rq := range s.ReqSkills {

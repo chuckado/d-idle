@@ -73,8 +73,8 @@ type Legal struct {
 
 // CheckSkill judges one more hard point into skill id for a hero. confirm is the second tap for an unsupported attack
 // skill. The hero's class code gates the skill (a Paladin never gets a Sorceress skill); the rest is skilltree.CanAdd,
-// which mirrors d2d's can_learn (V: components/rules/rules.hpp can_learn: max level, clvl >= reqlevel, every prerequisite
-// learned; the same text is the decompiled game.exe icon check FUN_004ac200) plus the optional per-level cap.
+// which mirrors d2d's can_learn and game.exe (V run decomp71: max level, clvl >= reqlevel + points held, every
+// prerequisite learned).
 func (l Legal) CheckSkill(h skilltree.Hero, id int, confirm bool) SkillVerdict {
 	if len(l.T.Skills) == 0 {
 		return SkillVerdict{Code: CodeUnknownSkill, Reason: "the game tables are not loaded"}
@@ -114,8 +114,9 @@ func (l Legal) CheckSkill(h skilltree.Hero, id int, confirm bool) SkillVerdict {
 	return v
 }
 
-// SkillCap is the most hard points a skill may hold at character level clvl when it needs reqLevel: clvl - reqLevel + 1
-// (kolbot AutoSkill.js:54-62 enforces it; d2d and game.exe do not, so only the table checker uses it).
+// SkillCap is the most hard points a skill may hold at character level clvl when it needs reqLevel: clvl - reqLevel + 1.
+// game.exe 1.14d and d2d both enforce it (clvl >= reqlevel + points held; V run decomp71); skilltree.CanAdd applies it
+// to a single point, the table checker to a whole plan.
 func SkillCap(clvl, reqLevel int) int { return max(clvl-reqLevel+1, 0) }
 
 // ClassSkillIndex is the index d2d's `cmd skillpt` takes: the position of the skill among its class's skills in
