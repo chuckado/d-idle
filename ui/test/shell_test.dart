@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:didle_ui/app.dart';
 import 'package:didle_ui/effects/budget.dart';
 import 'package:didle_ui/panels/live.dart';
+import 'package:didle_ui/panels/settings.dart';
 import 'package:didle_ui/panels/quests.dart';
 import 'package:didle_ui/panels/vault.dart';
 import 'package:didle_ui/theme/tokens.dart';
@@ -53,7 +54,7 @@ void main() {
     expect(find.byType(QuestsPanel), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Settings: coming soon'), findsOneWidget);
+    expect(find.byType(SettingsPanel), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // wraps to Live
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(LivePanel), findsOneWidget);

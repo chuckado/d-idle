@@ -22,6 +22,9 @@ owns:
   - "internal/combat/nestguard_test.go"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC2 needs a d2why -detect replay of fresh Sorceress run logs (not available offline)"
+result: "Already delivered by the nestfight commits of 2026-12-05 (internal/combat/nest.go, nestguard_test.go): TestNestedFightDepthIsBounded (Paladin and Sorceress) shows at most one nested fight (depth 2 total, deliberate, V arena rows), a third level and any fight inside a retreat walk refused and counted; passes on the worker host. No code change here. AC2 (d2why -detect replay reports 0 nesting episodes) NOT verified: needs fresh Sorceress run logs, not live-verified; the card stays open for that replay."
 ---
 
 ## Description
@@ -32,6 +35,6 @@ Why: d2why -detect over 26 Sorceress runs of 2026-12-04 and 05 finds 23 nesting 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A depth guard test with a wall and 20 monsters: no fight nested deeper than one
+- [x] #1 A depth guard test with a wall and 20 monsters: no fight nested deeper than one
 - [ ] #2 d2why -detect over a replayed run reports 0 nesting episodes
 <!-- AC:END -->

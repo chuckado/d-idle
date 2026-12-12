@@ -1,7 +1,7 @@
 ---
 id: TASK-1871
 title: 'durielhp: Duriel life is 3,995 in the unit, the Normal script says 4,757 (HP percent column)'
-status: To Do
+status: In Progress
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
@@ -22,6 +22,8 @@ owns:
   - "docs/liveruns-checks.md"
 exclusive: []
 contracts: []
+branch: agent/durielhp
+result: "Offline: docs fixed (act2.go comment already said 3,995); TestDurielNormalLifeIsNotTheTablePercent (internal/boss/act2_test.go) asserts ScaledHP(Duriel, Normal, level 22) = 3,995 via internal/data, passed on the worker host; skips without install. Timeout 15 min kept. Not verified live (no game). Data-driven, no class literal beyond the existing ClassDuriel constant."
 ---
 
 ## Description
@@ -32,7 +34,7 @@ internal/boss/act2.go:101 states Normal stats V: 4757 life for Duriel. 4,757 is 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The 4,757 life figure is gone from internal/boss/act2.go, docs/act2.md and docs/liveruns-checks.md, replaced by 3,995 with the derivation
-- [ ] #2 A unit test reads the Duriel MonStats row through internal/data (skipped when the install is absent) and asserts Normal life 3,995; the script timeout and EscapePct are re-checked against it
-- [ ] #3 The card result says what is verified live and what is not
+- [x] #1 The 4,757 life figure is gone from internal/boss/act2.go, docs/act2.md and docs/liveruns-checks.md, replaced by 3,995 with the derivation
+- [x] #2 A unit test reads the Duriel MonStats row through internal/data (skipped when the install is absent) and asserts Normal life 3,995; the script timeout and EscapePct are re-checked against it
+- [x] #3 The card result says what is verified live and what is not
 <!-- AC:END -->

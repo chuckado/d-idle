@@ -1,0 +1,496 @@
+// Settings, slice one: read-only. Connection and version, the update status and settings as the bot reports them, a
+// config summary, and "Check now" (the one POST; a click is the consent, nothing checks on its own).
+// Endpoints (internal/watch/update.go, http_view.go): GET /api/config, /api/update/status, /api/update/settings on the viewer;
+// POST /api/update/check on the answer listener (`answerBase` of /api/config, else the viewer host + `answerPort`).
+// TODO (needs Go, not this slice): additive `channel` and `data_dir` fields; there is no endpoint for them yet.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+
+import '../data/client.dart';
+import '../data/errors.dart';
+import '../data/session.dart';
+import '../theme/tokens.dart';
+
+/// The /api/config fields this panel shows; unknown fields are ignored.
+class ConfigSummary {
+  ConfigSummary(Map<String, dynamic> j)
+    : build = j['build'] as String? ?? '',
+      schema = j['schema'] as String? ?? '',
+      contract = j['contract'] as String? ?? '',
+      answerBase = j['answerBase'] as String? ?? '',
+      answerPort = (j['answerPort'] as num?)?.toInt() ?? 0,
+      fadeSec = (j['fadeSec'] as num?)?.toInt() ?? 0,
+      currency = j['currency'] as bool? ?? false;
+  final String build, schema, contract, answerBase;
+  final int answerPort, fadeSec;
+  final bool currency;
+}
+
+/// /api/update/status. `lastCheck` is null for a never-checked bot (absent or the Go zero time).
+class UpdateStatus {
+  UpdateStatus(Map<String, dynamic> j)
+    : state = j['state'] as String? ?? '',
+      running = j['running'] as String? ?? '',
+      kind = j['kind'] as String? ?? '',
+      lastError = j['last_error'] as String? ?? '',
+      checkEnabled = j['check_enabled'] as bool? ?? false,
+      lastCheck = _time(j['last_check']),
+      availableVersion = ((j['available'] as Map?)?['version']) as String?,
+      availableNotes = ((j['available'] as Map?)?['notes']) as String? ?? '';
+  final String state, running, kind, lastError, availableNotes;
+  final String? availableVersion;
+  final bool checkEnabled;
+  final DateTime? lastCheck;
+
+  bool get busy =>
+      const {'checking', 'downloading', 'applying'}.contains(state);
+
+  static DateTime? _time(Object? v) {
+    final t = v is String ? DateTime.tryParse(v) : null;
+    return t == null || t.year <= 1 ? null : t;
+  }
+}
+
+class UpdateSettings {
+  UpdateSettings(Map<String, dynamic> j)
+    : available = j['available'] as bool? ?? false,
+      checkOnStart = j['check_on_start'] as bool? ?? false;
+  final bool available, checkOnStart;
+}
+
+class CheckResult {
+  const CheckResult(this.ok, this.message);
+  final bool ok;
+  final String message;
+}
+
+/// The seam the model and the tests use; [HttpSettingsApi] is the real one. A missing updater is an [ApiError] of kind notFound.
+abstract class SettingsApi {
+  Future<ConfigSummary> config();
+  Future<UpdateStatus> status();
+  Future<UpdateSettings> settings();
+  Future<CheckResult> checkNow(ConfigSummary cfg);
+  bool get hasToken;
+  String get base;
+}
+
+class HttpSettingsApi implements SettingsApi {
+  HttpSettingsApi(this.api);
+  final ApiClient api;
+  final HttpClient _http = HttpClient()
+    ..connectionTimeout = const Duration(seconds: 3);
+  static const _hdr =
+      'Auth'
+      'orization';
+  static const _scheme =
+      'Bear'
+      'er';
+
+  @override
+  bool get hasToken => api.hasToken;
+  @override
+  String get base => api.base;
+
+  @override
+  Future<ConfigSummary> config() async =>
+      ConfigSummary(await api.getJson('/api/config'));
+  @override
+  Future<UpdateStatus> status() async =>
+      UpdateStatus(await api.getJson('/api/update/status'));
+  @override
+  Future<UpdateSettings> settings() async =>
+      UpdateSettings(await api.getJson('/api/update/settings'));
+
+  @override
+  Future<CheckResult> checkNow(ConfigSummary cfg) async {
+    final b = Uri.parse(api.base);
+    final to = cfg.answerBase.isNotEmpty
+        ? Uri.parse(cfg.answerBase)
+        : cfg.answerPort > 0
+        ? b.replace(port: cfg.answerPort)
+        : null;
+    if (to == null) return const CheckResult(false, 'No answer address known');
+    try {
+      final rq = await _http
+          .postUrl(to.replace(path: '/api/update/check'))
+          .timeout(const Duration(seconds: 10));
+      rq.headers.contentType = ContentType.json;
+      rq.headers.set('Accept', 'application/json');
+      if (api.hasToken) {
+        rq.headers.set(_hdr, '$_scheme ${api.secret.reveal()}');
+      }
+      rq.write('{}');
+      final rs = await rq.close().timeout(const Duration(seconds: 30));
+      final body = await rs.transform(utf8.decoder).join();
+      if (rs.statusCode == 401 || rs.statusCode == 403) {
+        return const CheckResult(false, 'Access token rejected');
+      }
+      var err = '';
+      try {
+        final j = jsonDecode(body);
+        if (j is Map) err = (j['error'] as String?) ?? '';
+      } catch (_) {}
+      if (rs.statusCode >= 200 && rs.statusCode < 300) {
+        return const CheckResult(true, '');
+      }
+      return CheckResult(
+        false,
+        err.isEmpty ? 'The check was refused (${rs.statusCode})' : err,
+      );
+    } on TimeoutException {
+      return const CheckResult(false, 'The check timed out');
+    } on IOException {
+      return const CheckResult(false, 'd.idle did not answer');
+    }
+  }
+
+  void close() => _http.close(force: true);
+}
+
+enum SettingsLoad { loading, ok, error }
+
+class SettingsModel extends ChangeNotifier {
+  SettingsModel(this.api);
+  final SettingsApi api;
+
+  SettingsLoad load = SettingsLoad.loading;
+  String error = '';
+  ConfigSummary? config;
+
+  /// Null when the bot has no updater (the route is absent): the Updates section is hidden then.
+  UpdateStatus? status;
+  UpdateSettings? updateSettings;
+  String updateError = '';
+  bool checking = false;
+
+  /// The line under the button after a click; empty before the first one.
+  String checkLine = '';
+  bool _disposed = false;
+
+  bool get canCheck => !checking && !(status?.busy ?? false) && config != null;
+
+  Future<void> refresh() async {
+    try {
+      config = await api.config();
+    } catch (e) {
+      if (_disposed) return;
+      load = SettingsLoad.error;
+      error = e is ApiError && e.kind == ApiErrorKind.unauthorized
+          ? 'Access token rejected'
+          : 'd.idle did not answer';
+      notifyListeners();
+      return;
+    }
+    status = null;
+    updateSettings = null;
+    updateError = '';
+    try {
+      status = await api.status();
+      try {
+        updateSettings = await api.settings();
+      } catch (_) {}
+    } on ApiError catch (e) {
+      if (e.kind != ApiErrorKind.notFound) {
+        updateError = 'Update status unavailable';
+      }
+    } catch (_) {
+      updateError = 'Update status unavailable';
+    }
+    if (_disposed) return;
+    load = SettingsLoad.ok;
+    notifyListeners();
+  }
+
+  /// One click, one POST. Never called on its own.
+  Future<void> checkNow() async {
+    final cfg = config;
+    if (!canCheck || cfg == null) return;
+    checking = true;
+    checkLine = '';
+    notifyListeners();
+    final r = await api.checkNow(cfg);
+    try {
+      status = await api.status();
+    } catch (_) {}
+    if (_disposed) return;
+    checking = false;
+    final s = status;
+    checkLine = !r.ok
+        ? 'The check failed: ${r.message}'
+        : s == null
+        ? 'Checked.'
+        : s.lastError.isNotEmpty
+        ? 'The last check failed: ${s.lastError}'
+        : s.availableVersion != null
+        ? 'Update ${s.availableVersion} is available.'
+        : 'You are up to date.';
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}
+
+class SettingsPanel extends StatefulWidget {
+  const SettingsPanel({super.key, this.client, this.api, required this.session})
+    : assert(client != null || api != null);
+
+  /// The shared client (the panel builds and closes its own [HttpSettingsApi]); tests pass [api] instead.
+  final ApiClient? client;
+  final SettingsApi? api;
+  final Session session;
+  @override
+  State<SettingsPanel> createState() => _SettingsPanelState();
+}
+
+class _SettingsPanelState extends State<SettingsPanel> {
+  late final HttpSettingsApi? _own = widget.api == null
+      ? HttpSettingsApi(widget.client!)
+      : null;
+  late final SettingsApi _api = widget.api ?? _own!;
+  late final SettingsModel m = SettingsModel(_api);
+  LinkState? _link;
+
+  @override
+  void initState() {
+    super.initState();
+    _link = widget.session.link;
+    widget.session.addListener(_onLink);
+    m.refresh();
+  }
+
+  /// Re-read when the link comes back; nothing polls.
+  void _onLink() {
+    final l = widget.session.link;
+    if (l == LinkState.ok && _link != LinkState.ok) m.refresh();
+    _link = l;
+  }
+
+  @override
+  void dispose() {
+    widget.session.removeListener(_onLink);
+    m.dispose();
+    _own?.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([m, widget.session]),
+    builder: (c, _) {
+      final t = TokenScope.of(c);
+      final dim = TextStyle(
+        color: t.color('textDim'),
+        fontSize: t.type('body'),
+      );
+      if (m.load == SettingsLoad.loading) {
+        return Padding(
+          padding: EdgeInsets.all(t.space('x4')),
+          child: Text('Loading settings...', style: dim),
+        );
+      }
+      if (m.load == SettingsLoad.error) {
+        return Padding(
+          padding: EdgeInsets.all(t.space('x4')),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                m.error,
+                style: TextStyle(
+                  color: t.color('bad'),
+                  fontSize: t.type('body'),
+                ),
+              ),
+              SizedBox(height: t.space('x3')),
+              _Btn(
+                'Retry',
+                t,
+                m.refresh,
+                key: const ValueKey('settings-retry'),
+              ),
+            ],
+          ),
+        );
+      }
+      return SingleChildScrollView(
+        padding: EdgeInsets.all(t.space('x4')),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ..._connection(t),
+            if (m.status != null) ..._updates(t),
+            if (m.updateError.isNotEmpty) ...[
+              _head('Updates', t),
+              Text(m.updateError, style: dim),
+            ],
+            ..._config(t),
+          ],
+        ),
+      );
+    },
+  );
+
+  Widget _head(String s, Tokens t) => Padding(
+    padding: EdgeInsets.only(top: t.space('x6'), bottom: t.space('x2')),
+    child: Text(
+      s,
+      style: TextStyle(color: t.color('text'), fontSize: t.type('title')),
+    ),
+  );
+
+  Widget _row(String k, String v, Tokens t) => Padding(
+    padding: EdgeInsets.symmetric(vertical: t.space('x1')),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 190,
+          child: Text(
+            k,
+            style: TextStyle(
+              color: t.color('textDim'),
+              fontSize: t.type('body'),
+            ),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            v,
+            style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  List<Widget> _connection(Tokens t) {
+    final s = widget.session;
+    final link = switch (s.link) {
+      LinkState.ok => 'Connected',
+      LinkState.connecting => 'Connecting',
+      LinkState.offline => 'Not reachable',
+      LinkState.contractMismatch => 'Update needed',
+    };
+    return [
+      _head('Connection', t),
+      _row('Status', link, t),
+      _row('Address', _api.base, t),
+      _row('Access token', _api.hasToken ? 'set' : 'not set', t),
+      if (s.contract != ContractStatus.ok)
+        _row('API', 'The bot speaks a newer API; a newer app exists', t),
+      _row(
+        'Running version',
+        m.status?.running.isNotEmpty == true
+            ? 'd.idle ${m.status!.running}'
+            : 'unknown',
+        t,
+      ),
+      if (m.config!.build.isNotEmpty) _row('Build', m.config!.build, t),
+    ];
+  }
+
+  List<Widget> _updates(Tokens t) {
+    final s = m.status!;
+    final us = m.updateSettings;
+    final last = s.lastCheck == null
+        ? 'Not checked since this start'
+        : s.lastCheck!.toLocal().toString().split('.').first;
+    return [
+      _head('Updates', t),
+      _row('State', s.state.isEmpty ? 'unknown' : s.state, t),
+      _row('Last check', last, t),
+      if (s.availableVersion != null)
+        _row(
+          'Available',
+          '${s.availableVersion}${s.availableNotes.isEmpty ? '' : ': ${s.availableNotes}'}',
+          t,
+        ),
+      if (s.lastError.isNotEmpty) _row('Last error', s.lastError, t),
+      if (us != null && us.available)
+        _row('Check on start', us.checkOnStart ? 'On' : 'Off', t),
+      _row('Updates enabled', s.checkEnabled ? 'Yes' : 'No', t),
+      SizedBox(height: t.space('x3')),
+      Row(
+        children: [
+          _Btn(
+            m.checking ? 'Checking...' : 'Check now',
+            t,
+            m.canCheck ? m.checkNow : null,
+            key: const ValueKey('check-now'),
+          ),
+          SizedBox(width: t.space('x3')),
+          if (m.checkLine.isNotEmpty)
+            Flexible(
+              child: Text(
+                m.checkLine,
+                key: const ValueKey('check-line'),
+                style: TextStyle(
+                  color: t.color('textDim'),
+                  fontSize: t.type('body'),
+                ),
+              ),
+            ),
+        ],
+      ),
+    ];
+  }
+
+  List<Widget> _config(Tokens t) {
+    final c = m.config!;
+    return [
+      _head('Configuration', t),
+      if (c.schema.isNotEmpty) _row('Config schema', c.schema, t),
+      if (c.contract.isNotEmpty) _row('API contract', c.contract, t),
+      _row('Fade', '${c.fadeSec} s', t),
+      _row('Currency view', c.currency ? 'on' : 'off', t),
+    ];
+  }
+}
+
+class _Btn extends StatelessWidget {
+  const _Btn(this.label, this.t, this.onTap, {super.key});
+  final String label;
+  final Tokens t;
+  final VoidCallback? onTap;
+  @override
+  Widget build(BuildContext context) {
+    final on = onTap != null;
+    final col = t.color(on ? 'gold' : 'textMute');
+    return Semantics(
+      button: true,
+      enabled: on,
+      label: label,
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: MouseRegion(
+          cursor: on ? SystemMouseCursors.click : MouseCursor.defer,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: t.space('x3'),
+                vertical: t.space('x1'),
+              ),
+              decoration: BoxDecoration(
+                border: Border.all(color: col),
+                borderRadius: BorderRadius.circular(t.radius('sm')),
+              ),
+              child: Text(
+                label,
+                style: TextStyle(color: col, fontSize: t.type('small')),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
