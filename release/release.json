@@ -1,8 +1,8 @@
 {
-  "version": "0.1.6",
-  "seq": 7,
-  "channel": "rc",
+  "version": "0.1.7",
+  "seq": 8,
+  "channel": "stable",
   "min_updatable_from": "0.1.0",
   "data_schema": 1,
-  "notes": "Release candidate. d.idle mode on by default, gold features and summon counts on, the hero picks its class default plan when you choose none, and an Updates section in Settings and Setup (Check now; automatic checks off by default). 0.1.4 on Linux and Windows needs one manual reinstall. Linux needs glibc 2.38 or newer."
+  "notes": "Stable release. Same program, game engine and data as the 0.1.6 release candidate; only the version, update sequence and channel changed. d.idle mode on by default, gold features on, class default plans, and an Updates section in Settings and Setup (automatic checks off by default). 0.1.4 on Linux and Windows needs one manual reinstall. Linux needs glibc 2.38 or newer."
 }
