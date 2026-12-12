@@ -27,7 +27,7 @@ type BRKnobs struct{ CasterLevel, MeleeLevel, Potions, ManaPotions, TPCharges, G
 
 // Blood Raven defaults (docs/sme/blood-raven-caster.md section 7; U: judgment). Same values as env.DefaultBossTuning.
 const (
-	brCasterLevel, brMeleeLevel, brPotions, brManaPotions, brTPCharges, brGold = 9, 8, 4, 2, 2, 250
+	brCasterLevel, brMeleeLevel, brPotions, brManaPotions, brTPCharges, brGold = 11, 8, 4, 4, 2, 250
 )
 
 func orDef(v, d int) int {

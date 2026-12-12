@@ -9,7 +9,7 @@ import (
 // The Soaky log 11:05 to 11:12 (soak-analysis R1): clvl 6, belt 0 refuses; kit and clvl 8 allows.
 func TestBossGateTable(t *testing.T) {
 	kit := func(mut func(*task.World)) task.World {
-		w := task.World{Level: 8, Potions: 4, HasTP: true, ManaPotions: 2, Caster: true, Gold: 300}
+		w := task.World{Level: 8, Potions: 4, HasTP: true, ManaPotions: 4, Caster: true, Gold: 300}
 		if mut != nil {
 			mut(&w)
 		}
@@ -28,8 +28,14 @@ func TestBossGateTable(t *testing.T) {
 		{"clvl 8 no TP", task.QBurial, kit(func(w *task.World) { w.HasTP = false }), false},
 		{"caster without mana potions", task.QBurial, kit(func(w *task.World) { w.ManaPotions = 0 }), false},
 		{"melee needs no mana potions", task.QBurial, kit(func(w *task.World) { w.ManaPotions, w.Caster = 0, false }), true},
-		{"sorc clvl 8 waits for 9", task.QBurial, kit(func(w *task.World) { w.BRHigh = true }), false},
-		{"sorc clvl 9 kit", task.QBurial, kit(func(w *task.World) { w.BRHigh, w.Level = true, 9 }), true},
+		{"sorc clvl 8 waits for 11", task.QBurial, kit(func(w *task.World) { w.BRHigh = true }), false},
+		{"sorc clvl 9 waits for 11", task.QBurial, kit(func(w *task.World) { w.BRHigh, w.Level = true, 9 }), false},
+		{"sorc clvl 10 waits for 11", task.QBurial, kit(func(w *task.World) { w.BRHigh, w.Level = true, 10 }), false},
+		{"sorc clvl 11 kit", task.QBurial, kit(func(w *task.World) { w.BRHigh, w.Level = true, 11 }), true},
+		{"sorc clvl 11 three mana potions", task.QBurial, kit(func(w *task.World) { w.BRHigh, w.Level, w.ManaPotions = true, 11, 3 }), false},
+		{"paladin clvl 8 no mana potions", task.QBurial, kit(func(w *task.World) { w.ManaPotions, w.Caster = 0, false }), true},
+		{"paladin clvl 7 stays out", task.QBurial, kit(func(w *task.World) { w.Level, w.ManaPotions, w.Caster = 7, 0, false }), false},
+		{"paladin 3 healing", task.QBurial, kit(func(w *task.World) { w.Potions, w.ManaPotions, w.Caster = 3, 0, false }), false},
 		{"gold 249", task.QBurial, kit(func(w *task.World) { w.Gold = 249 }), false},
 		{"gold 250", task.QBurial, kit(func(w *task.World) { w.Gold = 250 }), true},
 		{"one portal scroll", task.QBurial, kit(func(w *task.World) { w.TPKnown, w.TPCharges = true, 1 }), false},
@@ -110,14 +116,14 @@ func TestBarracksKitGate(t *testing.T) {
 	}
 }
 
-// Blood Raven plan rules: a Sorceress levels to 9 before the quest, a short purse is a danger fault (the planner levels
+// Blood Raven plan rules: a Sorceress levels to 11 before the quest, a short purse is a danger fault (the planner levels
 // and farms, a chores trip would buy nothing) while a short kit is a chores insert.
 func TestBurialClassFloorAndGoldFault(t *testing.T) {
 	c := task.NormalAct1(task.Act1Options{SkipTools: true, SkipTower: true})
-	w := task.World{Act: 1, Level: 8, Potions: 5, HasTP: true, Gold: 400, BRHigh: true, Caster: true, ManaPotions: 3,
+	w := task.World{Act: 1, Level: 8, Potions: 5, HasTP: true, Gold: 400, BRHigh: true, Caster: true, ManaPotions: 4,
 		Quests: map[string]task.QuestState{task.QDen: {Stage: task.StageDone}}}
-	if p := c.Plan(w, nil); p.ID != "level.9" {
-		t.Errorf("sorceress clvl 8 plan %q, want level.9", p.ID)
+	if p := c.Plan(w, nil); p.ID != "level.11" {
+		t.Errorf("sorceress clvl 8 plan %q, want level.11", p.ID)
 	}
 	w.BRHigh = false
 	if p := c.Plan(w, nil); p.Group != task.QBurial {
