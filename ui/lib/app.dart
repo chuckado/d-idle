@@ -10,6 +10,7 @@ import 'live/live_api.dart';
 import 'live/live_view_model.dart';
 import 'panels/live.dart';
 import 'panels/settings.dart';
+import 'panels/quests.dart';
 import 'panels/shell.dart';
 import 'panels/vault.dart';
 import 'state/live_model.dart';
@@ -24,6 +25,7 @@ class Services {
     required this.live,
     required this.liveVm,
     this.makeVault,
+    this.makeQuests,
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
@@ -39,6 +41,7 @@ class Services {
         HttpLiveApi(api, questsReferer: questsReferer),
       ),
       makeVault: () => VaultModel(api, session: session),
+      makeQuests: () => QuestsModel(api, session: session),
     );
   }
 
@@ -47,7 +50,9 @@ class Services {
   final LiveModel live;
   final LiveViewModel liveVm;
   final VaultModel Function()? makeVault;
+  final QuestsModel Function()? makeQuests;
   VaultModel? _vault;
+  QuestsModel? _quests;
 
   /// The Vault model, started on first use.
   VaultModel get vault {
@@ -57,6 +62,16 @@ class Services {
     _vault = v;
     v.run();
     return v;
+  }
+
+  /// The Quests model, started on first use.
+  QuestsModel get quests {
+    final m = _quests;
+    if (m != null) return m;
+    final q = (makeQuests ?? () => QuestsModel(api, session: session))();
+    _quests = q;
+    q.run();
+    return q;
   }
 
   /// Starts the connection. Safe to call once.
@@ -72,6 +87,7 @@ class Services {
     if (_disposed) return;
     _disposed = true;
     _vault?.dispose();
+    _quests?.dispose();
     liveVm.dispose();
     live.dispose();
     session.dispose();
@@ -152,6 +168,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'live' => LivePanel(vm: sv.liveVm),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
               'settings' => SettingsPanel(client: sv.api, session: sv.session),
+              'quests' => QuestsPanel(model: sv.quests),
               _ => SectionStub(
                 title: sections.firstWhere((s) => s.id == section).label,
               ),

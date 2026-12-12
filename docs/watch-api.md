@@ -104,6 +104,10 @@ Other route families (vault, quests, orders) carry their own codes documented ne
 
 While a switch or create has left the game and the supervisor starts the next hero, `GET /api/characters` and `GET /api/config` carry `engine: {state:"restarting", reason:"switch"|"create", to, since}` (`since` is RFC 3339). The block is absent while the engine runs. A client shows "switching to <to>" and keeps retrying; the viewer drops for a moment when the process restarts. U: how long the gap lasts.
 
+## Update status (contract 1.5)
+
+`GET /api/update/status` is the `selfupdate.Status` body (snake_case keys: `state`, `running`, `last_check`, `check_enabled`, `kind`, ...). Contract 1.5 adds `channel`: `"stable"` or `"rc"`, the bundle updater's release channel (V `TestAdapterStatusChannel`); absent for the container updater. No data-directory field exists on purpose: it would put a home path on a LAN-reachable endpoint.
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).
