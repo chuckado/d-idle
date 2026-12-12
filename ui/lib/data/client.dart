@@ -11,7 +11,8 @@ import 'sse.dart';
 import 'token.dart';
 
 /// The contract this client was written against (internal/watch/views.go Contract). Server majors must match and the
-/// server must still honour our minor (its contractMin <= ours).
+/// server must still honour our minor (its contractMin <= ours). The 1.4 hello fields (resumed, gap) are optional: the
+/// client falls back to comparing seqs when a server lacks them, so the constant stays at the floor it needs.
 const clientContract = '1.2';
 
 class ContractMismatch implements Exception {

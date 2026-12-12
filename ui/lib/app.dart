@@ -64,7 +64,12 @@ class Services {
     live.run();
   }
 
+  bool _disposed = false;
+
+  /// Idempotent: the app tears the services down on detach and on dispose, a test may do it too.
   void dispose() {
+    if (_disposed) return;
+    _disposed = true;
     _vault?.dispose();
     liveVm.dispose();
     live.dispose();
@@ -92,13 +97,26 @@ class DidleApp extends StatefulWidget {
   State<DidleApp> createState() => _DidleAppState();
 }
 
-class _DidleAppState extends State<DidleApp> {
+class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
   late final EffectsBudget _budget =
       widget.budget ??
       EffectsBudget(policy: EffectsPolicy.fromEnv(Platform.environment));
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    if (s == AppLifecycleState.detached) widget.services.dispose();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    widget.services.dispose();
     if (widget.budget == null) _budget.dispose();
     super.dispose();
   }
