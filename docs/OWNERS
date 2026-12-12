@@ -1567,6 +1567,7 @@ ui/lib/app.dart  credit-runner  uiwire2
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
 ui/lib/data/client.dart  credit-runner  uiwire2
+ui/lib/data/models.dart  credit-runner  flhealth
 ui/lib/data/session.dart  credit-runner  uiwire2
 ui/lib/data/sse.dart  credit-runner  uiwire2
 ui/lib/data/token.dart  credit-runner  uiports
@@ -1585,6 +1586,8 @@ ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uiwire2
 ui/lib/panels/alerts.dart  credit-runner  flalerts
+ui/lib/panels/health_strip.dart  credit-runner  flhealth
+ui/lib/panels/live.dart  credit-runner  flhealth
 ui/lib/panels/live.dart  credit-runner  uilive
 ui/lib/panels/quest_strip.dart  credit-runner  uilive
 ui/lib/panels/quests.dart  credit-runner  uiquests
@@ -1596,6 +1599,7 @@ ui/lib/panels/vault.dart  credit-runner  uiwire2
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/state/alerts_model.dart  credit-runner  flalerts
+ui/lib/state/health_model.dart  credit-runner  flhealth
 ui/lib/state/live_model.dart  credit-runner  uiwire2
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
@@ -1610,6 +1614,7 @@ ui/test/fixtures/vault.json  credit-runner  fwvault
 ui/test/fixtures/vault_grid.json  credit-runner  fwvault
 ui/test/fixtures/vault_item_tipview.json  credit-runner  fwvault
 ui/test/goldens/linux/vault_  credit-runner  fwvault
+ui/test/goldens/macos  credit-runner  flhealth
 ui/test/goldens/macos/live_data.png  credit-runner  uilive
 ui/test/goldens/macos/live_disconnected.png  credit-runner  uilive
 ui/test/goldens/macos/live_empty.png  credit-runner  uilive
@@ -1633,6 +1638,7 @@ ui/test/goldens/macos/vault_error.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_grid.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_loading.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
+ui/test/health_strip_test.dart  credit-runner  flhealth
 ui/test/hero_panel_golden_test.dart  credit-runner  uishell
 ui/test/live_golden_test.dart  credit-runner  uilive
 ui/test/live_support.dart  credit-runner  uilive
