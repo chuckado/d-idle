@@ -18,8 +18,10 @@ lane: next
 owns:
   - "internal/boss/act2.go"
   - "internal/boss/duriel_aura_test.go"
+branch: agent/durielaura
 exclusive: []
 contracts: []
+result: "Duriel step-away no longer reads life percent (ColdAuraReach, reach const durielAuraReach=7, still U until the D6 differential). Offline unit test only; nothing verified live. Behaviour change: HELD, not queued."
 ---
 
 ## Description
@@ -30,7 +32,7 @@ internal/boss/act2.go:112-117 (ColdAura) steps away below a life percent while w
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The step-away rule no longer depends on a life threshold; the reach is a data field with the value from the D6 differential (U until run, tagged in the code comment)
-- [ ] #2 Unit test with Duriel at full life inside and outside the reach, for the Sorceress and one melee build
-- [ ] #3 The card result says what is verified live and what is not
+- [x] #1 The step-away rule no longer depends on a life threshold; the reach is a data field with the value from the D6 differential (U until run, tagged in the code comment)
+- [x] #2 Unit test with Duriel at full life inside and outside the reach, for the Sorceress and one melee build
+- [x] #3 The card result says what is verified live and what is not
 <!-- AC:END -->
