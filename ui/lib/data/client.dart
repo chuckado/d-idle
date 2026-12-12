@@ -143,7 +143,11 @@ class ApiClient {
   }
 
   /// GET a JSON object (panels with their own models).
-  Future<Map<String, dynamic>> getJson(String path) => _json(path);
+  /// [path] may carry a query string; Uri.replace(path:) would percent-encode its '?' and the server answers 404.
+  Future<Map<String, dynamic>> getJson(String path) {
+    final u = Uri.parse(path);
+    return _json(u.path, u.hasQuery ? u.queryParameters : null);
+  }
 
   Future<ApiConfig> config() async => ApiConfig(await _json('/api/config'));
   Future<HeroStatus> hero() async => HeroStatus(await _json('/api/hero'));
