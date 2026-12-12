@@ -498,7 +498,10 @@ func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c contro
 		return false
 	}
 	if r.mercManual() && !MercClaimOrder.Load() {
-		return false // merc.auto 0: the claim waits for the player's order (the Claim row)
+		if r.mercClaimable() { // merc.auto 0: the claim waits for the player's order (the Claim row)
+			return r.rogueGate("waiting for the player's claim order (merc.auto 0)")
+		}
+		return false
 	}
 	switch {
 	case td == nil || td.ClaimMerc == nil:
@@ -512,6 +515,7 @@ func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c contro
 	known := r.merc.known
 	r.merc.mu.Unlock()
 	if known || d2.FindMerc(snap).Present {
+		MercClaimOrder.Store(false) // an open order is moot once a merc exists
 		return r.rogueGate("a merc is already known")
 	}
 	if met, ok := r.questObjectiveMet(task.QBurial); !ok {

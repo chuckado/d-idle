@@ -2,6 +2,8 @@ package bot
 
 import (
 	"context"
+	"log/slog"
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2"
@@ -159,5 +161,41 @@ func TestLegacyHireChoreFollowsAutoHire(t *testing.T) {
 		if got := rg.r.mercWanted(s); got != "hire" {
 			t.Fatalf("%v: no hire with merc.autoHire 1: %q", class, got)
 		}
+	}
+}
+
+// The manual wait is named in the log (rate-limited), and an open order dies when a merc is known first.
+func TestRogueClaimManualWaitIsLoggedAndKnownMercClearsTheOrder(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String(), func(t *testing.T) {
+			MercClaimOrder.Store(false)
+			t.Cleanup(func() { MercClaimOrder.Store(false) })
+			q := &fakeQuests{}
+			q.set(task.QBurial, task.QuestState{Stage: task.StageCleared, Ev: task.EvMemory})
+			g := newRig(t)
+			buf := &logBuf{}
+			g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+			if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.auto": 0}); err != nil {
+				t.Fatal(err)
+			}
+			g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true, ClaimMerc: func(context.Context) error { return nil }}
+			g.w.set(func(w *world) { w.class, w.diff, w.area, w.level = class, 0, 1, 12 })
+			s, _ := g.w.snapshot()
+			g.r.obMu.Lock()
+			g.r.ob.lastSnap = s
+			g.r.obMu.Unlock()
+			for i := 0; i < 3; i++ {
+				g.r.rogueClaimStep(t.Context(), s, control{})
+			}
+			if n := strings.Count(buf.b.String(), "free rogue claim blocked"); n != 1 || !strings.Contains(buf.b.String(), "player") {
+				t.Fatalf("want one named wait line, got %d: %s", n, buf.b.String())
+			}
+			MercClaimOrder.Store(true)
+			g.r.merc.known = true
+			g.r.rogueClaimStep(t.Context(), s, control{})
+			if MercClaimOrder.Load() {
+				t.Error("the claim order stays set after a merc became known")
+			}
+		})
 	}
 }
