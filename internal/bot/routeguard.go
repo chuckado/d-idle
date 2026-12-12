@@ -521,7 +521,13 @@ func (r *Runner) kitPlanOn() bool { return r.e.Tune.Town.Plan >= 2 || r.questBoa
 
 // kitPlanOf is the town planner's view of the guard kit at stage 2 of the knob town.plan: nil at stage 0 or 1 (the
 // guards keep their constants) or when the planner cannot answer, which is logged once.
-func (r *Runner) kitPlanOf(s *d2.Snapshot) *task.KitPlan {
+func (r *Runner) kitPlanOf(s *d2.Snapshot) *task.KitPlan { return r.kitPlanFor(s, r.andarielKitOn(s)) }
+
+// kitPlanFor is kitPlanOf with the profile chosen by the caller: boss true asks for the Andariel kit (the shop, the purse),
+// false for the road kit. The road guards ask for the road kit always (card deathrules, owner decision 2026-12-11: a hero
+// close to Andariel's floor was held to 5 healing potions on the road instead of 3, closing 49 percent of the picks at
+// clvl 16 to 17; the shop still buys the boss kit and the boss gate stays strict).
+func (r *Runner) kitPlanFor(s *d2.Snapshot, boss bool) *task.KitPlan {
 	if !r.kitPlanOn() || s == nil || s.Player == nil {
 		return nil
 	}
@@ -530,7 +536,7 @@ func (r *Runner) kitPlanOf(s *d2.Snapshot) *task.KitPlan {
 		return nil
 	}
 	profile := kitProfile
-	if r.andarielKitOn(s) {
+	if boss {
 		profile = "andariel" // the boss kit: more healing than the road asks for, and the boss purse (supply/profiles.json)
 	}
 	pl, err := sp.SupplyPlan(s, profile, 0)
@@ -561,7 +567,7 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 	if !r.kitPlanOn() {
 		return
 	}
-	w.KitPlan = r.kitPlanOf(s)
+	w.KitPlan = r.kitPlanFor(s, false)
 	r.relaxKit(w)
 }
 
