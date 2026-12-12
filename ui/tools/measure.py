@@ -31,7 +31,7 @@ def cpu_time(pid):
 
 
 def scenario(name):
-    sh("open -n --env D2_API=%s%s %s" % (API, EXTRA, APP))
+    sh("open -n --env DIDLE_UI_ADDR=%s%s %s" % (API, EXTRA, APP))
     time.sleep(3)
     pids = sh("pgrep -f '%s'" % BIN).split()
     if not pids:
