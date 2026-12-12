@@ -1520,6 +1520,7 @@ tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uisdk
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
+ui/lib/app.dart  credit-runner  uiquests
 ui/lib/app.dart  credit-runner  uishell
 ui/lib/app.dart  credit-runner  uiwire2
 ui/lib/data/  credit-runner  uiclient
@@ -1541,6 +1542,7 @@ ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uiwire2
 ui/lib/panels/live.dart  credit-runner  uilive
 ui/lib/panels/quest_strip.dart  credit-runner  uilive
+ui/lib/panels/quests.dart  credit-runner  uiquests
 ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/shell.dart  credit-runner  uiwire2
 ui/lib/panels/vault.dart  credit-runner  fwvault
@@ -1588,13 +1590,17 @@ ui/test/live_support.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uilive
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
+ui/test/quests_test.dart  credit-runner  uiquests
 ui/test/shell_golden_test.dart  credit-runner  uishell
 ui/test/shell_golden_test.dart  credit-runner  uiwire2
+ui/test/shell_test.dart  credit-runner  uiquests
 ui/test/shell_test.dart  credit-runner  uishell
 ui/test/shell_test.dart  credit-runner  uiwire2
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/vault_golden_test.dart  credit-runner  fwvault
+ui/test/wire_support.dart  credit-runner  uiquests
 ui/test/wire_support.dart  credit-runner  uiwire2
+ui/test/wire_test.dart  credit-runner  uiquests
 ui/test/wire_test.dart  credit-runner  uiwire2
 ui/tools/  credit-runner  uigates
 ui/tools/mac.sh  credit-runner  uiwire2
