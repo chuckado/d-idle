@@ -136,6 +136,13 @@
       "pullMinPotions": 6
     },
     {
+      "boss": "The Smith",
+      "enabled": false,
+      "ownExitBudget": 3,
+      "stage": {"at": "arrival", "note": "budget-only stub: no staging tactic, only ownExitBudget (card smithbudget; 51 and 35 attempts in the earned-hero runs, U for the exit mix)"},
+      "retreat": "walk-drink"
+    },
+    {
       "boss": "Duriel",
       "enabled": false,
       "stage": {"area": 0, "at": "arrival", "note": "STUB. User 2026-12-02: the room where the Horadric Staff is used (the Tal Rasha tomb chamber with the orifice; the tomb is one of areas 66 to 72, picked per game, so area stays 0 until the run reads it). Lair is area 73 (V internal/boss/act2.go)."},

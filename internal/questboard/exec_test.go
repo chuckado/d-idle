@@ -619,3 +619,21 @@ func TestPrerequisiteChainIsAccepted(t *testing.T) {
 		})
 	}
 }
+
+// A boss chunk the hero keeps leaving itself: the bot's own-exit count parks it at once, and the Ran of the walk step
+// before the kill (travel_barracks) between two exits does not reset anything (card smithbudget).
+func TestOwnExitBudgetParksAtOnce(t *testing.T) {
+	for _, bd := range builds {
+		t.Run(bd.class, func(t *testing.T) {
+			r := newRig(t, bd.class, 6)
+			r.x.Accept(den, clr)
+			d := Decision{Quest: den, Chunk: clr}
+			r.x.Report(d, StepResult{Outcome: StepRan})
+			r.x.Report(d, StepResult{StepFailed, "the hero left the fight 3 times", "own_exit_budget"})
+			r.x.Report(d, StepResult{Outcome: StepRan}) // a later hop must not lift the park
+			if got := r.next(); got.Kind != DecBlocked {
+				t.Fatalf("not parked: %v", got)
+			}
+		})
+	}
+}

@@ -1,7 +1,7 @@
 ---
 id: TASK-27361
 title: 'soakh4: h4 clvl floor of the stand-in soak is record-only, plus the run E launcher'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T13:59:00Z'
@@ -15,14 +15,16 @@ ordinal: 27311000
 card: "soakh4"
 branch: agent/soakh4
 lane: next
-verified: U
 owns:
   - "tools/macsoak.sh"
   - "tools/macsoak_test.sh"
   - "docs/probes/standin-soak-tonight-2026-12-10.md"
 exclusive: []
 contracts: []
-result: "tools/macsoak.sh h4 clvl floor is record-only (warning plus verdict note), the h8 floor stays hard; launch sheet and launcher for run E. Tested offline with tools/macsoak_test.sh; nothing run live."
+result: "Closed by owner popup 2026-12-12 (all criteria evidenced on main): tools/macsoak.sh h4 clvl floor is record-only (warning plus verdict note), the h8 floor stays hard; launch sheet and launcher for run E. Tested offline with tools/macsoak_test.sh; nothing run live."
+evidence: "tools/macsoak.sh:49,196 (h4 record-only); tools/macsoak_test.sh:75-77; docs/probes/standin-soak-tonight-2026-12-10.md:1 (run E); merge 536aa55c8"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description

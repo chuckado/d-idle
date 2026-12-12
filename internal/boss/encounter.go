@@ -52,6 +52,10 @@ type Encounter struct {
 	ChickenPct int `json:"chickenPct"`
 	// DrinkPct, when above 0, replaces the script's healing drink line (life percent) for this row; the knob boss.drinkPct wins over it.
 	DrinkPct int `json:"drinkPct,omitempty"`
+	// OwnExitBudget, above 0, is how many runs of this boss the hero may end itself (town portal, chicken, town trip) before the
+	// quest board parks the chunk. 0 = no budget (Blood Raven has her own, knob brAttempts). A row may be a disabled stub:
+	// the budget is read without the tactic being on.
+	OwnExitBudget int `json:"ownExitBudget,omitempty"`
 	// SliceMs shortens the Attack slice so the retreat line is read often enough (one Andariel hit is 17 to 28 percent
 	// of a clvl 11 to 20 hero's life, V review G1 arithmetic).
 	SliceMs int `json:"sliceMs"`
@@ -624,3 +628,17 @@ func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 
 // noKite reports that the encounter row turns the script kite off.
 func (r *runner) noKite() bool { return r.enc != nil && r.enc.Kite == "none" }
+
+// OwnExitBudget returns the own-exit budget of the boss's unscoped row (0 = none).
+func OwnExitBudget(name string) int {
+	rows, err := Encounters()
+	if err != nil {
+		return 0
+	}
+	for _, e := range rows {
+		if strings.EqualFold(e.Boss, name) {
+			return e.OwnExitBudget
+		}
+	}
+	return 0
+}

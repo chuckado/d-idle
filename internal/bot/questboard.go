@@ -1070,12 +1070,18 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		delete(rt.doneSince, questboard.ChunkKey(d.Quest, d.Chunk))
 		rt.mu.Unlock()
 	}
+	if name := r.loop.bossSpent; name != "" {
+		r.loop.bossSpent = ""
+		if out.Outcome == questboard.StepWaiting || out.Outcome == questboard.StepRan || out.Outcome == questboard.StepDied {
+			out = questboard.StepResult{Outcome: questboard.StepFailed, Code: questboard.CodeOwnExitBudget, Why: fmt.Sprintf("%s: the hero left the fight %d times, the chunk is optional", name, r.loop.bossExits[name])}
+		}
+	}
 	failed := out.Outcome == questboard.StepFailed
 	if out.Outcome == questboard.StepFailed {
 		k := questboard.ChunkKey(d.Quest, d.Chunk)
 		rt.mu.Lock()
 		now := r.e.Clock.Now()
-		if last, seen := rt.lastFail[k]; seen && now.Sub(last) < boardFailGap {
+		if last, seen := rt.lastFail[k]; seen && out.Code != questboard.CodeOwnExitBudget && now.Sub(last) < boardFailGap {
 			out.Outcome = questboard.StepWaiting // same refusal inside the gap: not a new failure
 		} else {
 			rt.lastFail[k] = now

@@ -110,11 +110,6 @@
 | durielhp | in-progress | - | `internal/boss/act2.go`<br>`internal/boss/act2_test.go`<br>`docs/act2.md`<br>`docs/liveruns-checks.md` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
-| spissues | in-progress | - | `docs/research/priorart/spissues.md` | - |
-| kooloroutes | in-progress | - | `docs/research/priorart/kooloroutes.md` | - |
-| phrozenkb | in-progress | - | `docs/research/priorart/phrozenkb.md` | - |
-| codexchecks | in-progress | - | `docs/research/priorart/codexchecks.md` | - |
-| dangerscore | in-progress | - | `internal/combat/danger.go`<br>`internal/combat/danger_test.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/safety.go`<br>`internal/combat/crowd.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/dodge.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`docs/probes/dangerscore-2026-12.md`<br>`docs/research/danger-score-2026-12-05.md`<br>`docs/research/danger-score-fight-decisions-2026-12-08.md`<br>`docs/probes/dangerscore-2026-12.rows.json`<br>`data/darklaunch/combat.dangerScore.json`<br>`data/seeds/heldout.d/dangerscore.json`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/smokegame.go`<br>`cmd/d2scenario/herostage_test.go` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
@@ -148,16 +143,9 @@
 | winsmoke | proposed | - | `tools/winsoak.sh`<br>`tools/winsoak-win.ps1`<br>`tools/winsoak_test.sh`<br>`docs/process/windows-soak.md`<br>`docs/probes/windows-smoke-2026-12-09.md` | - |
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
-| parkstuck | in-progress | - | `cmd/d2bot/glancewire_reset.go`<br>`cmd/d2bot/resetwire_test.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md` | - |
-| andypoison | in-progress | - | `docs/sme/class-necromancer.md` | - |
 | resistown | proposed | - | `internal/questboard`<br>`data/questboard`<br>`data/gates`<br>`docs/questboard.md` | - |
-| stat35 | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go`<br>`internal/data/statdesc_real_test.go` | - |
-| act2off | proposed | - | `docs/probes/act2-offline-results-2026-12-10.md`<br>`internal/questboard/act2order_test.go` | - |
-| cardtriage | proposed | - | `docs/research/proposed-cards-triage-2026-12-10.md` | - |
-| promote | proposed | - | `docs/process/didle-promote-rc-to-stable.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | nightplan | proposed | - | `docs/probes/night-plan-2026-12-10.md` | - |
-| soakh4 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/probes/standin-soak-tonight-2026-12-10.md` | - |
 | gatelaunch | in-progress | - | `release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`.github/workflows/didle-release.yml`<br>`backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md` | - |
 | decomp57 | in-progress | - | `docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md`<br>`tools/emu/d57_*`<br>`docs/research/data/decomp57-*`<br>`docs/research/boss-fidelity-static-2026-12-04.md`<br>`docs/research/boss-fidelity-2026-12-04.md`<br>`docs/research/boss1-trace.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md`<br>`docs/research/priorart/engine-knowledge-2026-12-05.md` | - |
 | labdriver2 | proposed | - | `tools/labdriver`<br>`docs/process/labdriver-migration.md` | - |
@@ -508,6 +496,10 @@
 | agentsadr38 | proposed | - | `AGENTS.md` | - |
 | cardclose3 | proposed | - | `backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md`<br>`backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md`<br>`backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md` | - |
 | flalerts | proposed | - | `ui/lib/panels/alerts.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/alerts_test.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
+| rel018main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.8.md`<br>`docs/probes/waiver-G1-0.1.8-2026-12-12.md` | - |
+| brgate | proposed | - | `internal/task/gate.go`<br>`internal/task/gate_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`internal/bot/broke_test.go` | - |
+| docdrift | in-progress | - | `docs/epics/epic-act1.md`<br>`docs/probes/quest-drill-matrix-2026-11-23.md`<br>`backlog/tasks/task-2006 - spissues-read-the-kolbot-soloplay-issue-tracker-for-leveling-stalls-a.md`<br>`backlog/tasks/task-2007 - kooloroutes-read-koolo-leveling-routes-and-paladin-leveling-go-d2r-go.md`<br>`backlog/tasks/task-2008 - phrozenkb-read-phrozen-keep-knowledge-base-for-monster-ai-hit-recovery.md`<br>`backlog/tasks/task-2009 - codexchecks-read-the-d2-114d-codex-behaviour-check-corpus-and-trace-reco.md`<br>`backlog/tasks/task-2023 - dangerscore-expected-damage-danger-score.md`<br>`backlog/tasks/task-26413 - stat35-by-time-of-day-item-stats-worded-instead-of-Unknown-property.md`<br>`backlog/tasks/task-26414 - act2off-Act-2-offline-validation-run-Paladin-and-Sorceress-results-and-live-checklist.md`<br>`backlog/tasks/task-26600 - cardtriage-triage-of-the-proposed-backlog-cards.md`<br>`backlog/tasks/task-26750 - promote-didle-rc-to-stable-checklist.md`<br>`backlog/tasks/task-26210 - andypoison-Andariel-poison-numbers-in-the-Necromancer-SME-file.md`<br>`backlog/tasks/task-27361 - soakh4-h4-clvl-floor-of-the-stand-in-soak-is-record-only-plus-the-run-E-launcher.md`<br>`backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md` | - |
+| smithbudget | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/bot/task.go`<br>`internal/bot/questboard.go`<br>`internal/bot/runner.go`<br>`internal/bot/smithbudget_test.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -567,14 +559,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 746c70263 12-12 12:27 `Merge agent/docdrift: docdrift: close 12 superseded cards, banner two stale Act 1 docs` (docdrift)
+- feb9ba4e7 12-12 12:27 `Merge agent/smithbudget: smithbudget: card result with old-code failures` (smithbudget)
+- 8c9803254 12-12 12:26 `Merge agent/rel018main: Merge branch 'main' into 74326` (rel018main)
+- 003359468 12-12 12:26 `Merge agent/brgate: Merge branch 'main' into 74328` (brgate)
+- f9f1a1b5a 12-12 12:23 `Merge branch 'main' into 74326` (-)
+- a1cb60d59 12-12 12:23 `Merge branch 'main' into 74328` (-)
 - 4c3acf122 12-12 11:45 `Merge agent/uialerts: Merge branch 'main' into flalerts` (uialerts)
 - cbe3d27ab 12-12 11:45 `Merge agent/enginehaz: Merge branch 'main' into 2050` (enginehaz)
 - 751417866 12-12 11:45 `Merge agent/earlyrules: Merge branch 'main' into 2049` (earlyrules)
 - 54df8b98f 12-12 11:44 `Merge agent/progresswatch: Merge branch 'main' into 2046` (progresswatch)
-- 6a44ced86 12-12 11:41 `Merge branch 'main' into flalerts` (-)
-- 928d4ff92 12-12 11:41 `Merge branch 'main' into 2050` (-)
-- 04415dbba 12-12 11:41 `Merge branch 'main' into 2049` (-)
-- 372fa6062 12-12 11:41 `Merge branch 'main' into 2046` (-)
-- 285ef2ae2 12-12 11:40 `Merge agent/priorartprocess: Merge branch 'main' into 2001` (priorartprocess)
-- d9929c375 12-12 11:40 `Merge agent/cardclose: Merge branch 'main' into 74324` (cardclose)
 <!-- statusgen:end -->

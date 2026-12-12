@@ -346,6 +346,8 @@ type loopState struct {
 	shopGold        int
 	starved         bool
 	broke           brokeState                                // recovery phase (broke.go)
+	bossExits       map[string]int                            // runs of a boss the hero ended itself, per boss name (ownExitBudget)
+	bossSpent       string                                    // a boss whose own-exit budget ran out; the board adapter parks its chunk
 	br              brState                                   // Blood Raven attempt budget (broke.go)
 	brWorldFn       func(context.Context) (task.World, error) // tests: replaces the world the Blood Raven gate reads
 	starveNote      bool

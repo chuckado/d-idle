@@ -43,7 +43,7 @@ func (b BossTuning) AndarielLowFloor() int {
 }
 
 func DefaultBossTuning() BossTuning {
-	return BossTuning{Behaviour: 1, HoldRings: 1, PullHold: 1, RestockVisit: 1, MercShare: 1, AndarielHold: 1, BRCasterLevel: 9, BRMeleeLevel: 8, BRPotions: 4, BRManaPotions: 2,
+	return BossTuning{Behaviour: 1, HoldRings: 1, PullHold: 1, RestockVisit: 1, MercShare: 1, AndarielHold: 1, BRCasterLevel: 11, BRMeleeLevel: 8, BRPotions: 4, BRManaPotions: 4,
 		BRTPCharges: 2, BRGold: 250, BRMaxRetreats: 2}
 }
 
@@ -67,13 +67,13 @@ func bossKnobs() []Knob {
 			Desc: "1: while a merc lives the town visits buy the row's mercAntidotes on top of carryAntidotes (data: Andariel 4 + 4) and the restock visit hands them to the merc (card mercantidote; Koolo buys 4 antidotes, 8 with a merc). 0: the hero kit only."},
 		{Key: "boss.andarielHold", Label: "Andariel: no unattended attempt yet", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: the board-off campaign (quests.board 0) does not enter Andariel unattended (log: boss: held for andariel (unattended hold ...)) until the throwaway fight of card m3-andariel has won once; the level farms instead. With quests.board on (the default) it has no effect: the board starts her itself when the act gate holds. Attended runs (bossrun) are not affected. ADR 0011 gate 3."},
-		{Key: "boss.brCasterLevel", Label: "Blood Raven floor (Sorc/Druid/Ama)", Unit: "levels", Default: 9, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Character level a Sorceress, Druid or Amazon needs before the campaign attempts Blood Raven (the free Rogue). SME: below 8 it is a death trap, 9 with the kit is the first clean try."},
+		{Key: "boss.brCasterLevel", Label: "Blood Raven floor (Sorc/Druid/Ama)", Unit: "levels", Default: 11, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,
+			Desc: "Character level a Sorceress, Druid or Amazon needs before the campaign attempts Blood Raven (the free Rogue). SME: below 8 it is a death trap, 11 with the kit is the first clean try for a no-merc caster (SME 2026-12-12: 9 is two levels early; Paladin keeps 8)."},
 		{Key: "boss.brMeleeLevel", Label: "Blood Raven floor (Necro/melee)", Unit: "levels", Default: 8, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Same floor for the Necromancer (skeletons and Clay Golem do physical damage, her 0 percent resist) and the melee classes."},
 		{Key: "boss.brPotions", Label: "Blood Raven healing potions", Unit: "count", Default: 4, Min: 2, Max: 8, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Healing potions (belt and pack) the kit needs before each Blood Raven attempt."},
-		{Key: "boss.brManaPotions", Label: "Blood Raven mana potions (caster)", Unit: "count", Default: 2, Min: 1, Max: 6, HigherIsBetter: true, NoHandicap: true,
+		{Key: "boss.brManaPotions", Label: "Blood Raven mana potions (caster)", Unit: "count", Default: 4, Min: 1, Max: 6, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Mana potions a caster needs before each Blood Raven attempt (she resists every element by half: a mana race)."},
 		{Key: "boss.brTPCharges", Label: "Blood Raven town portal charges", Unit: "count", Default: 2, Min: 1, Max: 5, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Town portal tome charges or scrolls needed before each attempt. The bot cannot read charges yet (U), then any portal counts."},

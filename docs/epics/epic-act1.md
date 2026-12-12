@@ -1,5 +1,7 @@
 # epic-act1: Act I complete in Normal
 
+> status: PARTLY STALE 2026-12-12: the Blockers list below is from 2026-11-25 and no longer the real REDs (Andariel is Earned on the old lab engine, the live problems are Blood Raven for the Sorceress, the Smith loop, the Barracks road and the potion and gold economy). Current state: docs/probes/recert-stall-diagnosis-2026-12-11.md, docs/probes/andariel-gate-readiness-2026-12-10.md.
+
 > status: OPEN epic, written 2026-11-25. Tags: V verified (named run or file), S secondary, U unverified. Lab setups are CHEATED (stand-in level, gear, words): mechanics only, never evidence for the live hero.
 
 Card: `epic-act1` (backlog/tasks). Parent bar: ADR 0016 T4 Questor and the Done-means bullet in docs/decisions.md (Current truth). Numbers are not copied here; follow the links.

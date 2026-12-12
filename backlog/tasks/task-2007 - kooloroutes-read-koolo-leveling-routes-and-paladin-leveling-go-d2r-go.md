@@ -1,7 +1,7 @@
 ---
 id: TASK-2007
 title: 'kooloroutes: read Koolo leveling routes and paladin_leveling.go (D2R, Go)'
-status: In Progress
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -17,11 +17,13 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/kooloroutes.md"
-result: "Read Koolo (2023 clone, head 91a04550a) leveling.go, leveling_act1 to act5.go, paladin_leveling.go and the two pickit_leveling files; note docs/research/priorart/kooloroutes.md answers act step order, bail-outs (almost none), the Paladin Holy Fire to respec at 21 to Blessed Hammer plan, and differences from our table. D2R facts marked. 2026 fork and other class files not read. Docs only, not run in game; no cards created."
-verified: U
+result: "Closed by owner popup 2026-12-12 (all criteria evidenced on main): Read Koolo (2023 clone, head 91a04550a) leveling.go, leveling_act1 to act5.go, paladin_leveling.go and the two pickit_leveling files; note docs/research/priorart/kooloroutes.md answers act step order, bail-outs (almost none), the Paladin Holy Fire to respec at 21 to Blessed Hammer plan, and differences from our table. D2R facts marked. 2026 fork and other class files not read. Docs only, not run in game; no cards created."
 exclusive: []
 branch: agent/kooloroutes
 contracts: []
+evidence: "docs/research/priorart/kooloroutes.md; merge 'Merge agent/kooloroutes' 025fd96c7"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description
