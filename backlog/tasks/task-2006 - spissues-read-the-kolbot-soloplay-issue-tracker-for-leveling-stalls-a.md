@@ -3,7 +3,7 @@ id: TASK-2006
 title: >-
   spissues: read the Kolbot-SoloPlay issue tracker for leveling stalls and
   deaths
-status: In Progress
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -20,10 +20,12 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/spissues.md"
-result: "Note docs/research/priorart/spissues.md: 39 issues (13 open) grouped by cause, plus fix PRs 125 (event pause, DClone hang #94/#72) and 81 read with gh; other fixes are branch moves with no commit named (U). Classes reachable by us: town loop, attack-step exception, pause without resume, build-completion predicate. Log attachments not read. Not run in game."
-verified: U
+result: "Closed by owner popup 2026-12-12 (all criteria evidenced on main): Note docs/research/priorart/spissues.md: 39 issues (13 open) grouped by cause, plus fix PRs 125 (event pause, DClone hang #94/#72) and 81 read with gh; other fixes are branch moves with no commit named (U). Classes reachable by us: town loop, attack-step exception, pause without resume, build-completion predicate. Log attachments not read. Not run in game."
 exclusive: []
 contracts: []
+evidence: "docs/research/priorart/spissues.md; merge 'Merge agent/spissues' f55b93faa"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description
