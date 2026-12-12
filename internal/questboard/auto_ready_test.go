@@ -65,7 +65,8 @@ func TestRetryWhy(t *testing.T) {
 	}{
 		{"first", Plan{}, AutoInput{Level: 15}, ""},
 		{"same state", at(1, 15, true), AutoInput{Level: 15, Torso: true}, "waits for"},
-		{"one level", at(1, 15, true), AutoInput{Level: 16, Torso: true}, "waits for"},
+		// card deathrules (owner decision 2026-12-11, R5): one level gained is a changed state (it was two); the cap of 3 stays
+		{"one level", at(1, 15, true), AutoInput{Level: 16, Torso: true}, ""},
 		{"two levels", at(1, 15, true), AutoInput{Level: 17, Torso: true}, ""},
 		{"torso filled", at(1, 15, false), AutoInput{Level: 15, Torso: true}, ""},
 		{"merc back", at(1, 15, true), AutoInput{Level: 15, Torso: true, Merc: true}, ""},
@@ -237,6 +238,32 @@ func readyBossWorldPark(t *testing.T, code, why string) {
 			a.c.add(24 * time.Hour)
 			if _, ok := a.x.ResumeTick(fit); ok {
 				t.Fatal("a fourth automatic lift: the cap is 3")
+			}
+		})
+	}
+}
+
+// Card deathrules R5: a parked boss (two deaths) retries after ONE level gained, in two builds; the same state stays parked.
+func TestReadyBossRetriesAfterOneLevel(t *testing.T) {
+	for _, bd := range builds {
+		t.Run(bd.class, func(t *testing.T) {
+			a := newReadyRig(t, bd.class, 20)
+			a.c.add(2 * time.Hour)
+			if act := a.tickAuto(AutoInput{Calm: true, Level: 20, Torso: true}); act.Kind != AutoStarted {
+				t.Fatalf("start: %+v", act)
+			}
+			d := a.next()
+			a.x.Report(d, StepResult{Outcome: StepDied, Why: "died"})
+			a.x.Report(d, StepResult{Outcome: StepDied, Why: "died"})
+			in := AutoInput{Calm: true, Level: 20, Torso: true}
+			a.tickAuto(in)
+			if d := a.next(); d.Kind != DecBlocked {
+				t.Fatalf("same state must stay parked: %+v", d)
+			}
+			in.Level = 21
+			a.tickAuto(in)
+			if d := a.next(); d.Kind != DecRun {
+				t.Fatalf("one level gained must retry: %+v", d)
 			}
 		})
 	}
