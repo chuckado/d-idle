@@ -19,9 +19,11 @@ branch: agent/act2threat
 owns:
   - "internal/combat/threat.go"
   - "internal/combat/act2threat_test.go"
+  - "internal/combat/evidence_test.go"
+  - "internal/combat/mercfield_test.go"
 exclusive: []
 contracts: []
-result: "Runs() now reads the monstats Run column (or Flying), no AI name list; ShooterPeakPct raises the percent-column peak to the missile and skill record sizes (new ShooterPeakRecords, unknown names error naming the row). Offline tests only (combat package); NOT verified live; real Run values and base-level record damage (monster skill level scaling) unverified. Build-flexibility: pure data, build-independent."
+result: "Runs() now reads the monstats Run column (or Flying), no AI name list; ShooterPeakPct raises the percent-column peak to the missile and skill record sizes (new ShooterPeakRecords, unknown names error naming the row). Offline tests only (combat package); NOT verified live (nothing verified live); one bot-package failure, TestCorpseResetAfterFailedTriesAndTakenInTown, passed alone on rerun; real Run values and base-level record damage (monster skill level scaling) unverified. Build-flexibility: pure data, build-independent."
 ---
 
 ## Description
