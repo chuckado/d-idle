@@ -484,6 +484,7 @@
 | deskpanic | proposed | - | `internal/points/desk.go`<br>`internal/points/points_test.go`<br>`internal/points/autoalloc.go`<br>`internal/points/legal.go`<br>`internal/points/readback_test.go` | - |
 | relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
 | adr38 | proposed | - | `docs/adr/0038-flutter-second-toolchain.md`<br>`docs/decisions.md` | - |
+| chickenarm | proposed | - | `docs/research/chicken-arm-experiment-2026-12-12.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -543,14 +544,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5a0e62590 12-12 09:04 `Merge agent/chickenarm: Merge branch 'main' into 74304` (chickenarm)
 - ff8f3cad8 12-12 09:04 `Merge agent/tripprobe: Merge branch 'main' into 69136` (tripprobe)
 - 2c2cb35ef 12-12 09:04 `Merge agent/uiwire: Merge branch 'main' into 71914` (uiwire)
+- 1931d59ae 12-12 09:02 `Merge branch 'main' into 74304` (-)
 - dac918cce 12-12 09:02 `Merge branch 'main' into 69136` (-)
 - 3b444a3af 12-12 09:02 `Merge branch 'main' into 71914` (-)
 - 86c439497 12-12 08:53 `Merge agent/reportutc: Merge branch 'main' into reportutc` (reportutc)
 - 8f844762e 12-12 08:53 `Merge agent/evidmask: Merge branch 'main' into 71912` (evidmask)
 - 6d1aed4a2 12-12 08:53 `Merge agent/deskpanic: Merge branch 'main' into 74301` (deskpanic)
 - 415264d8c 12-12 08:50 `Merge branch 'main' into reportutc` (-)
-- 283195179 12-12 08:50 `Merge branch 'main' into 71912` (-)
-- bbd5402b9 12-12 08:50 `Merge branch 'main' into 74301` (-)
 <!-- statusgen:end -->
