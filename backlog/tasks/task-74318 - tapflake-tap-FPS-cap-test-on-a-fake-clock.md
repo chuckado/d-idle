@@ -21,6 +21,7 @@ owns:
   - "internal/watch/tapcapture_test.go"
 exclusive: []
 contracts: []
+result: "TapCapture FPS cap reads a tapNow hook; test steps a fake clock in lockstep (exactly one clock read per part). Passes -count=100 and -cpu 1,2,8 -count=30 on the worker host; fails with the cap broken. Not live (no game needed)."
 ---
 
 ## Description
@@ -31,6 +32,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 cap test uses an injected clock, no wall-clock assertion
-- [ ] #2 passes -count=100 and -cpu 1,2,8 on the worker host; fails when the cap loop is broken
+- [x] #1 cap test uses an injected clock, no wall-clock assertion
+- [x] #2 passes -count=100 and -cpu 1,2,8 on the worker host; fails when the cap loop is broken
 <!-- AC:END -->
