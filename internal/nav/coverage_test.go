@@ -329,8 +329,8 @@ func TestTransitionCoverage(t *testing.T) {
 	if testing.Short() && root == navCorpusSample && len(seeds) > 4 {
 		seeds = seeds[:4]
 	}
-	if raceEnabled && root == navCorpusSample && len(seeds) > 2 {
-		seeds = seeds[:2] // the race detector slows the sim five to ten times: all seeds ran past the package's 10 minutes (queue job 2399)
+	if raceEnabled && root == navCorpusSample && len(seeds) > 1 {
+		seeds = seeds[:1] // the race detector slows the sim five to ten times: all seeds ran past the package's 10 minutes (queue job 2399)
 	}
 	if _, err := transitionTable(); err != nil {
 		t.Fatal(err)

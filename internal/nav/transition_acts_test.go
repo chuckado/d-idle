@@ -263,7 +263,7 @@ func TestCrossActs25Shapes(t *testing.T) {
 		{106, 107, "act 4: tile into a cave"},
 		{110, 111, "act 5: open border"},
 	} {
-		for _, s := range fixtureSeeds(t) {
+		for _, s := range raceFirst(fixtureSeeds(t)) {
 			for _, h := range transitHeroes {
 				t.Run(strings.ReplaceAll(c.shape, " ", "_")+"/"+s.name+"/"+h.name, func(t *testing.T) {
 					w, ok := s.buildWorld(c.from)
@@ -291,7 +291,7 @@ func TestCrossActs25EndsTyped(t *testing.T) {
 	areas := loadAreaTable(t)
 	for _, h := range transitHeroes {
 		ran := map[int]int{}
-		for _, s := range fixtureSeeds(t) {
+		for _, s := range raceFirst(fixtureSeeds(t)) {
 			for _, row := range TransitionRows() {
 				act := areas[row.From].Act
 				if act < 2 || !row.walkable() {
@@ -385,4 +385,13 @@ func TestCrossHarrogathGateOpensByUse(t *testing.T) {
 			})
 		}
 	}
+}
+
+// raceFirst keeps only the first seed under -race: the sim runs five to ten times slower and these crossings were most of the
+// package's 10 minutes (card navracefast, docs/process/timing-tests.md). The normal build keeps every seed.
+func raceFirst(ss []*corpusSeed) []*corpusSeed {
+	if raceEnabled && len(ss) > 1 {
+		return ss[:1]
+	}
+	return ss
 }
