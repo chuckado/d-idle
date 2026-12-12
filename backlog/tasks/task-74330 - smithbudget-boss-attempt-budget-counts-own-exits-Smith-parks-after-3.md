@@ -27,6 +27,7 @@ owns:
   - "internal/questboard/exec_test.go"
 exclusive: []
 contracts: []
+result: "Smaller variant chosen over reusing brAttempt: brAttempt is tied to the Blood Raven gate (kit, gold, clvl wait), a count in KillBoss plus a park code on the board is class-free. Boss.Encounter.ownExitBudget (Smith row, disabled stub, 3; Blood Raven keeps knob brAttempts) counts town portal, chicken and trip exits; the spending run makes the board adapter report StepFailed code own_exit_budget, which parks the chunk as gave_up at once, so a travel_barracks StepRan cannot reset it. Offline only: vet and tests of boss, bot, questboard pass on the worker host; effcfg hash bfaf8094fdc6 before and after; seed 2800/3800 exit counts UNVERIFIED, no live run."
 ---
 
 ## Description
@@ -37,7 +38,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A boss chunk whose runs end by the hero's own exit parks after ownExitBudget counted runs
-- [ ] #2 Budget is encounter data (Smith 3), a travel hop cannot reset it
-- [ ] #3 Tests for Paladin and Sorceress, vet and go test clean
+- [x] #1 A boss chunk whose runs end by the hero's own exit parks after ownExitBudget counted runs
+- [x] #2 Budget is encounter data (Smith 3), a travel hop cannot reset it
+- [x] #3 Tests for Paladin and Sorceress, vet and go test clean
 <!-- AC:END -->
