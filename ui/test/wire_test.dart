@@ -13,6 +13,7 @@ import 'package:didle_ui/data/sse.dart';
 import 'package:didle_ui/data/token.dart';
 import 'package:didle_ui/effects/budget.dart';
 import 'package:didle_ui/panels/live.dart';
+import 'package:didle_ui/panels/quests.dart';
 import 'package:didle_ui/panels/vault.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -145,6 +146,15 @@ void main() {
       expect(e.addr, defaultAddr);
       expect(e.token().isEmpty, isTrue);
       expect(notes, isEmpty);
+    });
+
+    test('the default address is the watch API, 8891, not the dashboard', () {
+      expect(defaultAddr, 'http://127.0.0.1:8891');
+      expect(
+        answerAddrFromEnv({'DIDLE_UI_ANSWER_ADDR': 'http://h:2'}),
+        'http://h:2',
+      );
+      expect(answerAddrFromEnv({}), '');
     });
 
     test('the injected client reaches every model', () {
@@ -325,7 +335,7 @@ void main() {
       expect(v.started, isTrue);
       await t.tap(find.text('Quests'));
       await t.pump(const Duration(milliseconds: 300));
-      expect(find.text('Quests: coming soon'), findsOneWidget);
+      expect(find.byType(QuestsPanel), findsOneWidget);
     });
 
     testWidgets('closing the window disposes the services once', (t) async {
