@@ -13,6 +13,7 @@ dependencies: []
 priority: high
 ordinal: 1809000
 card: "spgear"
+branch: agent/spgear
 no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
