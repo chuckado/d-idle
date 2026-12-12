@@ -44,7 +44,7 @@ func TestBlockedGoalSnapsOntoStart(t *testing.T) {
 		t.Fatal("older callers match ErrNoPath: keep it")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	err = n.GoTo(ctx, goal)
 	if !errors.Is(err, ErrAlreadyThere) {

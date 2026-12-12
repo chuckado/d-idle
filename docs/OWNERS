@@ -132,6 +132,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  credit-runner  relreviewer
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
+AGENTS.md  credit-runner  agentsadr38
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
@@ -141,7 +142,10 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
+backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md  credit-runner  cardclose3
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
+backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md  credit-runner  cardclose3
+backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md  credit-runner  cardclose3
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  parkstuck
 backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md  pro-runner  gatelaunch
@@ -187,9 +191,12 @@ cmd/d2bot/boss.go  live-agent  w-brcount
 cmd/d2bot/bossstage.go  credit-runner  hcwire
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/burialword_test.go  credit-runner  w-rogue
+cmd/d2bot/bus_test.go  credit-runner  timingwave2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
+cmd/d2bot/d2dbackend_test.go  credit-runner  timingwave2
+cmd/d2bot/etherwire_test.go  credit-runner  timingwave2
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/ladder.go  credit-runner  orderflake
@@ -216,6 +223,7 @@ cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  planrespecgold
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
 cmd/d2bot/startrun_test.go  credit-runner  cleanupmed
+cmd/d2bot/startrun_test.go  credit-runner  timingwave2
 cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/tombscan.go  live-agent  act2chain
@@ -1137,6 +1145,7 @@ internal/nav/evasive_test.go  credit-runner  wiredeliv
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/farside_test.go  credit-runner  navbot
+internal/nav/fixemptyplan_test.go  credit-runner  timingwave2
 internal/nav/gatedoor.go  credit-runner  navsweep
 internal/nav/gatedoor.go  live-agent  monkgatenav
 internal/nav/monkgate_test.go  live-agent  monkgatenav
@@ -1239,6 +1248,7 @@ internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/viewport/stream.go  credit-runner  flakefix2
 internal/viewport/viewport_test.go  credit-runner  flakefix2
+internal/viewport/viewport_test.go  credit-runner  timingwave2
 internal/watch  credit-runner  apiadd
 internal/watch  credit-runner  apiadd2
 internal/watch/apiadd_test.go  credit-runner  apifields
@@ -1272,6 +1282,7 @@ internal/watch/testdata/contract/  credit-runner  apicontract
 internal/watch/testdata/quests/  credit-runner  act34auto
 internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
+internal/watch/vaultapi_test.go  credit-runner  timingwave2
 internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/videofps_test.go  credit-runner  videofpsfix
 internal/watch/videofps_test.go  credit-runner  videonq
