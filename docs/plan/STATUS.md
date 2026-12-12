@@ -113,6 +113,7 @@
 | spissues | in-progress | - | `docs/research/priorart/spissues.md` | - |
 | kooloroutes | in-progress | - | `docs/research/priorart/kooloroutes.md` | - |
 | phrozenkb | in-progress | - | `docs/research/priorart/phrozenkb.md` | - |
+| codexchecks | in-progress | - | `docs/research/priorart/codexchecks.md` | - |
 | dangerscore | in-progress | - | `internal/combat/danger.go`<br>`internal/combat/danger_test.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/safety.go`<br>`internal/combat/crowd.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/dodge.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`docs/probes/dangerscore-2026-12.md`<br>`docs/research/danger-score-2026-12-05.md`<br>`docs/research/danger-score-fight-decisions-2026-12-08.md`<br>`docs/probes/dangerscore-2026-12.rows.json`<br>`data/darklaunch/combat.dangerScore.json`<br>`data/seeds/heldout.d/dangerscore.json`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/smokegame.go`<br>`cmd/d2scenario/herostage_test.go` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
@@ -562,14 +563,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 86812f05b 12-12 11:20 `Merge agent/codexchecks: Merge branch 'main' into 2009` (codexchecks)
 - eb659b834 12-12 11:20 `Merge agent/phrozenkb: Merge branch 'main' into 2008` (phrozenkb)
 - 025fd96c7 12-12 11:20 `Merge agent/kooloroutes: Merge branch 'main' into 2007` (kooloroutes)
 - f55b93faa 12-12 11:20 `Merge agent/spissues: Merge branch 'main' into 2006` (spissues)
+- 640601986 12-12 11:16 `Merge branch 'main' into 2009` (-)
 - 883ae1996 12-12 11:16 `Merge branch 'main' into 2008` (-)
 - 5f65467ec 12-12 11:16 `Merge branch 'main' into 2007` (-)
 - 84e8082b7 12-12 11:16 `Merge branch 'main' into 2006` (-)
 - f5e344d0c 12-12 11:12 `Merge agent/kolbotclass: Merge branch 'main' into 2005` (kolbotclass)
 - 79e735b2e 12-12 11:11 `Merge agent/bossscripts: Merge branch 'main' into 2004` (bossscripts)
-- 89ec0a41f 12-12 11:11 `Merge agent/spgear: Merge branch 'main' into 2003` (spgear)
-- 2d90d1f90 12-12 11:11 `Merge agent/durielhp: Merge branch 'main' into 1871` (durielhp)
 <!-- statusgen:end -->
