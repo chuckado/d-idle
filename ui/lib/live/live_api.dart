@@ -143,7 +143,7 @@ class HttpLiveApi implements LiveApi {
       'er';
 
   @override
-  bool get hasToken => api.token.isNotEmpty;
+  bool get hasToken => api.hasToken;
 
   final HttpClient _http = HttpClient()
     ..connectionTimeout = const Duration(seconds: 3);
@@ -151,7 +151,7 @@ class HttpLiveApi implements LiveApi {
   Future<HttpClientRequest> _rq(String method, String path) async {
     final rq = await _http.openUrl(method, Uri.parse('${api.base}$path'));
     rq.headers.set('Accept', 'application/json');
-    if (api.token.isNotEmpty) rq.headers.set(_hdr, '$_scheme ${api.token}');
+    if (api.hasToken) rq.headers.set(_hdr, '$_scheme ${api.secret.reveal()}');
     return rq;
   }
 

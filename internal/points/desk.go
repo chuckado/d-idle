@@ -69,6 +69,9 @@ type Config struct {
 	// an unknown class is an error naming it. Nil switches the default plan off.
 	DefaultPlan func(class string, level int) (table string, err error)
 	Logf        func(msg string, kv ...any)
+
+	// Sleep waits between read-backs (nil = a real timer that honours ctx); tests inject one that advances Now.
+	Sleep func(ctx context.Context, d time.Duration) error
 }
 
 // Desk is the points service of one hero.
@@ -181,6 +184,22 @@ func (d *Desk) precheck() (*d2.Player, *Reply) {
 	return p, nil
 }
 
+// ready is the check before any verb: the game client must hand out a live player. A nil player (a relaunch, a load)
+// or a failed read means nothing is sent, so there is nothing to reconcile afterwards. The player it returns is the
+// spend baseline: it is fresh, unlike the cached one, so a point whose verb already landed (read-back timed out last
+// tick) shows as spent and is never sent twice. With no re-read wired it returns the cached player p.
+func (d *Desk) ready(ctx context.Context, p *d2.Player) (*d2.Player, *Reply) {
+	if d.c.Fresh == nil {
+		return p, nil
+	}
+	q, err := d.c.Fresh(ctx)
+	if err != nil || q == nil {
+		r := refuse(http.StatusServiceUnavailable, CodeNotReady, "the game is not ready (loading or relaunching); nothing was sent")
+		return nil, &r
+	}
+	return q, nil
+}
+
 // SpendStat puts one unspent stat point into an attribute by verb and reads the game back.
 func (d *Desk) SpendStat(ctx context.Context, key string) Reply {
 	def, ok := StatByKey(key)
@@ -200,6 +219,13 @@ func (d *Desk) SpendStat(ctx context.Context, key string) Reply {
 	}
 	if d.c.SpendStat == nil {
 		return refuse(http.StatusNotImplemented, "no_verb", "this backend has no stat verb")
+	}
+	p, bad = d.ready(ctx, p)
+	if bad != nil {
+		return *bad
+	}
+	if p.StatPoints <= 0 {
+		return refuse(http.StatusConflict, "no_points", "no unspent stat point (the game shows none)")
 	}
 	before := attr(p, def.Key)
 	if err := d.c.SpendStat(ctx, def.ID); err != nil {
@@ -227,26 +253,51 @@ func attr(p *d2.Player, key string) int {
 	return p.Energy
 }
 
-// fresh re-reads the player until cond holds or a few tries pass; the verb is applied at the game's next tick.
+// readBackWindow outlasts a game relaunch (it takes several seconds); it is measured on the desk's clock.
+const readBackWindow = 6 * time.Second
+
+// fresh re-reads the player until cond holds or the window closes; the verb is applied at the game's next tick. A
+// player that stays nil (relaunch) is an error and the verb is never retried: the next tick reads the real state.
 func (d *Desk) fresh(ctx context.Context, cond func(*d2.Player) bool) (*d2.Player, error) {
 	if d.c.Fresh == nil {
 		return nil, fmt.Errorf("no re-read wired")
 	}
+	sleep := d.c.Sleep
+	if sleep == nil {
+		sleep = func(ctx context.Context, w time.Duration) error {
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-time.After(w):
+				return nil
+			}
+		}
+	}
+	deadline := d.c.Now().Add(readBackWindow)
 	var last *d2.Player
-	for i := 0; i < 8; i++ {
+	var lastErr error
+	for {
 		q, err := d.c.Fresh(ctx)
-		if err != nil {
-			return nil, err
+		if err != nil { // a snapshot error mid-relaunch is as transient as a nil player: retry until the deadline
+			lastErr = err
+		} else if q != nil { // nil: the game is loading or between games, no player to read yet
+			last = q
+			if cond(q) {
+				return q, nil
+			}
 		}
-		last = q
-		if cond(q) {
-			return q, nil
+		if !d.c.Now().Before(deadline) {
+			break
 		}
-		select {
-		case <-ctx.Done():
-			return last, ctx.Err()
-		case <-time.After(150 * time.Millisecond):
+		if err := sleep(ctx, 150*time.Millisecond); err != nil {
+			return last, err
 		}
+	}
+	if last == nil {
+		if lastErr != nil {
+			return nil, lastErr
+		}
+		return nil, fmt.Errorf("no player to read back (game loading)")
 	}
 	return last, nil
 }
@@ -309,6 +360,13 @@ func (d *Desk) SpendSkill(ctx context.Context, id int, confirm bool) Reply {
 	idx, ok := ClassSkillIndex(d.c.T, c.Code, id)
 	if !ok {
 		return refuse(http.StatusBadRequest, CodeUnknownSkill, fmt.Sprintf("skill %d has no tree index for %s", id, c.Name))
+	}
+	p, bad = d.ready(ctx, p)
+	if bad != nil {
+		return *bad
+	}
+	if p.SkillPoints <= 0 {
+		return refuse(http.StatusConflict, "no_points", "no unspent skill point (the game shows none)")
 	}
 	before := d.hero(p).Points[id].Base
 	if err := d.c.SpendSkill(ctx, idx); err != nil {
