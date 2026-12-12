@@ -180,8 +180,6 @@ func denNodes() []Node {
 		{Step: StepWaypoint(id(q, "wp-cold-plains"), ColdPlains, done)},
 		{Step: StepTravel(id(q, "to-den"), "Go to the Den of Evil", DenOfEvil, done)},
 		req(Node{Step: StepClear(id(q, "clear"), "Clear the Den of Evil", DenOfEvil, done, 15*time.Minute)}, id(q, "to-den")),
-		{Step: StepWaypoint(id(q, "wp-jail1"), JailLevel1, stageAtLeast(q, StageDone))},
-		{Step: StepWaypoint(id(q, "wp-inner-cloister"), InnerCloister, stageAtLeast(q, StageDone))},
 		{Step: StepTravel(id(q, "home"), "Return to camp", RogueEncampment, not(turnIn(q)))},
 		{Step: StepTalk(id(q, "reward"), "Claim the Den reward", NPCAkara, "reward", not(turnIn(q)), nil)},
 	}
