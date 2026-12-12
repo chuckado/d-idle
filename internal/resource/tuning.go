@@ -37,11 +37,11 @@ type Tuning struct {
 	MPFirst           int // mana potions bought second for casters
 
 	// TownTripTrigger
-	TripHPMin   int // trip when healing potions are at or below this
-	TripMPMin   int // trip (casters) when mana potions are at or below this
-	TripMinGold int // below this gold a restock trip is futile
-	FutileStep  int // after a trip that could not fix a reason, gold must grow by this much first
-	TripHealPct int // free healing in town when life % is below this and the character cannot regenerate
+	TripHPMin     int // trip when healing potions are at or below this
+	TripMPMin     int // trip (casters) when mana potions are at or below this
+	TripMinGold   int // below this gold a restock trip is futile
+	FutileStep    int // after a trip that could not fix a reason, gold must grow by this much first
+	TripHealPct   int // free healing in town when life % is below this and the character cannot regenerate
 	HealPortalPct int // heal-only trips take a portal scroll only below this life %; above it walk (near town) or rest; 0 = always portal
 
 	// AbortFight

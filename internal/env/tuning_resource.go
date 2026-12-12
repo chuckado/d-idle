@@ -29,11 +29,11 @@ type ResourceTuning struct {
 	HPFirst       int
 	MPFirst       int
 
-	TripHPMin   int
-	TripMPMin   int
-	TripMinGold int
-	FutileStep  int
-	TripHealPct int
+	TripHPMin     int
+	TripMPMin     int
+	TripMinGold   int
+	FutileStep    int
+	TripHealPct   int
 	HealPortalPct int // a heal-only trip (no potion reason) goes by town portal only below this life %; above it the hero walks (near town) or rests; 0 = off (old rule: every heal trip portals)
 
 	MercDeadPack int
