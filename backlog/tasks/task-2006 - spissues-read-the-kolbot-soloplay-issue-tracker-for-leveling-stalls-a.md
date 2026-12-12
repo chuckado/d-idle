@@ -15,6 +15,7 @@ dependencies: []
 priority: high
 ordinal: 1812000
 card: "spissues"
+branch: agent/spissues
 no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
