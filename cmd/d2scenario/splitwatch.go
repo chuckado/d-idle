@@ -177,3 +177,15 @@ func resumedFrom(corpus, key string) string {
 	}
 	return m.Run + "/" + m.Split
 }
+
+// splitStopResult is the BLOCKED result of a run that ended on purpose after a captured split (D2SCEN_STOP_AFTER_SPLIT).
+// It carries the run's real `writes after start` (refused < 0: unknown, never 0) in state.writes_after_start, the same
+// count a normal finish reads from the cheats ledger, so `d2splits promote` can judge the snapshot. The run is not
+// judged; the reason and cause mark it as stopped after a split.
+func splitStopResult(trace, split string, refused int, res scenario.Result) scenario.Result {
+	lb, _ := os.ReadFile(trace)
+	res.VirtualMin = lastVirtualMin(lb)
+	res.Cause = scenario.CauseHarness
+	res.State = &scenario.State{Version: scenario.StateVersion, Source: "none", WritesAfterStart: refused}
+	return withVerdict(res, blocked("stopped by request after split %s (%s): not judged; writes after start: %s", split, envStopSplit, writesText(refused)))
+}

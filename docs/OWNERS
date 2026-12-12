@@ -256,9 +256,12 @@ cmd/d2scenario/main.go  credit-runner  sweepnight
 cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/run.go  credit-runner  m4relaunch
 cmd/d2scenario/run.go  credit-runner  saveedit
+cmd/d2scenario/run.go  credit-runner  splitpromote
 cmd/d2scenario/run.go  credit-runner  tapswitch
 cmd/d2scenario/saveedit_test.go  credit-runner  saveedit
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
+cmd/d2scenario/splitwatch.go  credit-runner  splitpromote
+cmd/d2scenario/splitwatch_test.go  credit-runner  splitpromote
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/tap.go  credit-runner  m4relaunch
@@ -328,6 +331,7 @@ data/questboard/act3.json  credit-runner  act34auto
 data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
+data/seeds/heldout.d/act2entry.json  credit-runner  act2entry
 data/seeds/heldout.d/andyrecert.json  credit-runner  nightv2
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
 data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
@@ -433,6 +437,7 @@ docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/act1-waypoints-reachability-2026-12-11.md  credit-runner  waypoints
 docs/probes/act2-earned-m4-2026-12-10.md  credit-runner  act2m4
+docs/probes/act2-entry-2026-12-12.md  credit-runner  act2entry
 docs/probes/andyrecert-runbook.md  credit-runner  nightv2
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
@@ -527,6 +532,7 @@ docs/probes/soak-h6-blood-raven-2026-12-11.md  credit-runner  h6diag
 docs/probes/standin-soak-tonight-2026-12-10.md  credit-runner  nightv2
 docs/probes/standin-soaks-h6-stall-2026-12-11.md  credit-runner  h6stall
 docs/probes/tapskip-xp-sign-2026-12-11.md  credit-runner  tapsign
+docs/probes/test-characters.md  credit-runner  act2entry
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  earnedsorc
 docs/probes/test-characters.md  credit-runner  respecdriver
@@ -1230,6 +1236,7 @@ internal/scenario/setup.go  credit-runner  saveedit
 internal/scenario/setup_test.go  credit-runner  arenagates
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-dualwield
 internal/selfupdate/engine.go  credit-runner  apifields
+internal/splits/splits.json  credit-runner  act2entry
 internal/splits/splits.json  credit-runner  sweepnight
 internal/sweep/classify.go  credit-runner  sweepnight
 internal/sweep/classify_test.go  credit-runner  sweepnight
@@ -1494,6 +1501,7 @@ tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-banked.tsv  credit-runner  act2entry
 tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
@@ -1505,6 +1513,7 @@ tools/provingground/rowmetrics_test.sh  credit-runner  rowmetrics
 tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
+tools/provingground/scenarios/earnedsave.json  credit-runner  act2entry
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  nightv2
@@ -1533,6 +1542,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
+tools/provingground/scenarios/tiers.json  credit-runner  act2entry
 tools/provingground/scenarios/tiers.json  credit-runner  nightv2
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb

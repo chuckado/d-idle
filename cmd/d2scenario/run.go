@@ -555,10 +555,7 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		return withVerdict(res, blocked("the bot exited with an error, it did not play: %s", why))
 	}
 	if stoppedAt != "" { // stopped on purpose after a captured split: a result is still written (results.json, splits compare)
-		lb, _ := os.ReadFile(trace)
-		res.VirtualMin = lastVirtualMin(lb)
-		res.Cause = scenario.CauseHarness
-		return withVerdict(res, blocked("stopped by request after split %s (%s): not judged", stoppedAt, envStopSplit))
+		return splitStopResult(trace, stoppedAt, refused, res)
 	}
 	if why := cutReason(trace); why != "" && !needsPay(s.Needs) && !bossStopped { // a real-time run (no lockstep clock) is bounded by its wall minutes, not a virtual length
 		return withVerdict(res, blocked("%s", why))

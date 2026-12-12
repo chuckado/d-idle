@@ -1796,6 +1796,16 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "act2entry.sorceress.from-earned-save": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "act2entry.paladin.from-earned-save": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "level.fresh-andariel-sorc-c": {
    "tier": "T4",
    "source": "map",

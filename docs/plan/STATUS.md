@@ -504,6 +504,8 @@
 | docdrift | in-progress | - | `docs/epics/epic-act1.md`<br>`docs/probes/quest-drill-matrix-2026-11-23.md`<br>`backlog/tasks/task-2006 - spissues-read-the-kolbot-soloplay-issue-tracker-for-leveling-stalls-a.md`<br>`backlog/tasks/task-2007 - kooloroutes-read-koolo-leveling-routes-and-paladin-leveling-go-d2r-go.md`<br>`backlog/tasks/task-2008 - phrozenkb-read-phrozen-keep-knowledge-base-for-monster-ai-hit-recovery.md`<br>`backlog/tasks/task-2009 - codexchecks-read-the-d2-114d-codex-behaviour-check-corpus-and-trace-reco.md`<br>`backlog/tasks/task-2023 - dangerscore-expected-damage-danger-score.md`<br>`backlog/tasks/task-26413 - stat35-by-time-of-day-item-stats-worded-instead-of-Unknown-property.md`<br>`backlog/tasks/task-26414 - act2off-Act-2-offline-validation-run-Paladin-and-Sorceress-results-and-live-checklist.md`<br>`backlog/tasks/task-26600 - cardtriage-triage-of-the-proposed-backlog-cards.md`<br>`backlog/tasks/task-26750 - promote-didle-rc-to-stable-checklist.md`<br>`backlog/tasks/task-26210 - andypoison-Andariel-poison-numbers-in-the-Necromancer-SME-file.md`<br>`backlog/tasks/task-27361 - soakh4-h4-clvl-floor-of-the-stand-in-soak-is-record-only-plus-the-run-E-launcher.md`<br>`backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md` | - |
 | smithbudget | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/bot/task.go`<br>`internal/bot/questboard.go`<br>`internal/bot/runner.go`<br>`internal/bot/smithbudget_test.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_test.go` | - |
 | wpsteps | in-progress | - | `internal/task/act1.go`<br>`internal/task/world.go`<br>`internal/task/cloisterwp_test.go`<br>`internal/task/testdata/plans/act1.txt` | - |
+| act2entry | proposed | - | `internal/splits/splits.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/test-characters.md`<br>`docs/probes/act2-entry-2026-12-12.md`<br>`data/seeds/heldout.d/act2entry.json` | - |
+| splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -563,6 +565,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 73482f50e 12-12 14:13 `Merge agent/splitpromote: Merge branch 'main' into splitpromote` (splitpromote)
+- faa33735a 12-12 14:12 `Merge branch 'main' into splitpromote` (-)
+- f039f832d 12-12 14:06 `Merge agent/act2entry: act2entry: both classes reached Lut Gholein; probe doc, test-characters rows, card result` (act2entry)
 - 468e378b6 12-12 13:24 `Merge agent/wpsteps: wpsteps: remove the Jail and Inner Cloister steps misplaced in the Den chunk` (wpsteps)
 - 7988cda27 12-12 12:40 `Merge agent/uihealth: Merge branch 'main' into 74327` (uihealth)
 - 8fa24eca4 12-12 12:40 `Merge agent/w-mercplayer2: Merge branch 'main' into 52400` (w-mercplayer2)
@@ -570,7 +575,4 @@
 - f4fcbd943 12-12 12:38 `Merge branch 'main' into 52400` (-)
 - 746c70263 12-12 12:27 `Merge agent/docdrift: docdrift: close 12 superseded cards, banner two stale Act 1 docs` (docdrift)
 - feb9ba4e7 12-12 12:27 `Merge agent/smithbudget: smithbudget: card result with old-code failures` (smithbudget)
-- 8c9803254 12-12 12:26 `Merge agent/rel018main: Merge branch 'main' into 74326` (rel018main)
-- 003359468 12-12 12:26 `Merge agent/brgate: Merge branch 'main' into 74328` (brgate)
-- f2cb341ec 12-12 12:24 `flhealth: merge origin/main, goldens regenerated on the Mac` (flhealth)
 <!-- statusgen:end -->
