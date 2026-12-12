@@ -105,15 +105,8 @@ func fileSHA256(p string) (string, error) {
 // TablesCurrent reports whether cacheDir was extracted from the current state of dataDir (sizes of all archives and the
 // patch hash; the full hashes are recorded for provenance only, hashing d2data on every start would be slow).
 func TablesCurrent(dataDir, cacheDir string) bool {
-	b, err := os.ReadFile(filepath.Join(cacheDir, "stamp.json"))
-	if err != nil {
-		return false
-	}
-	var have TablesStamp
-	if json.Unmarshal(b, &have) != nil || have.Schema != tablesSchema {
-		return false
-	}
-	if _, _, err := readPairOnce(cacheDir); err != nil {
+	have, ok := freshStamp(cacheDir)
+	if !ok {
 		return false
 	}
 	want, err := sourceStamp(dataDir, false)
@@ -128,12 +121,26 @@ func TablesCurrent(dataDir, cacheDir string) bool {
 	return want.SHA256["patch_d2.mpq"] == have.SHA256["patch_d2.mpq"]
 }
 
+// freshStamp reads the stamp and checks the files against it. A stamp without the gear/armor hashes (written before
+// they were added) counts as stale on purpose: the first start re-extracts once under the lock and the stamp then has
+// them. The fields are additive, so an older binary still decodes the new stamp (plain json.Unmarshal ignores them).
+func freshStamp(cacheDir string) (TablesStamp, bool) {
+	var have TablesStamp
+	b, err := os.ReadFile(filepath.Join(cacheDir, "stamp.json"))
+	if err != nil || json.Unmarshal(b, &have) != nil || have.Schema != tablesSchema || have.GearSHA256 == "" {
+		return have, false
+	}
+	_, _, err = readPairOnce(cacheDir)
+	return have, err == nil
+}
+
 // ExtractTables reads the tables from the MPQs in dataDir (Patch_D2 over d2exp over d2data) and writes gear.json,
 // armor.json and stamp.json (last, so a partial extraction is never taken for a valid one) into cacheDir.
 func ExtractTables(dataDir, cacheDir string) error {
 	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
 		return err
 	}
+	// The lock has no timeout on unix (flock is released when the holder dies); lock_other gives up after 2 minutes.
 	unlock, err := lockDir(cacheDir)
 	if err != nil {
 		return err
@@ -221,7 +228,11 @@ func writeTables(read func(string) ([]byte, error), stamp TablesStamp, cacheDir 
 		}
 	}
 	b, _ := json.Marshal(stamp)
-	return writeAtomic(filepath.Join(cacheDir, "stamp.json"), b)
+	if err := writeAtomic(filepath.Join(cacheDir, "stamp.json"), b); err != nil {
+		return err
+	}
+	syncDir(cacheDir)
+	return nil
 }
 
 func sha256Hex(b []byte) string {
@@ -249,14 +260,22 @@ func readPairOnce(cacheDir string) (gb, ab []byte, err error) {
 	return gb, ab, nil
 }
 
-// readPair is readPairOnce with a bounded retry (about 5 s) for a reader that races a running extraction.
+// Hooks so a test can run the retry without wall-clock time.
+var (
+	pairNow   = time.Now
+	pairSleep = time.Sleep
+)
+
+// readPair is readPairOnce with a bounded retry (about 5 s) for a reader that races a running extraction. After the
+// deadline the mismatch is returned as an error; a mixed pair is never handed out.
 func readPair(cacheDir string) ([]byte, []byte, error) {
-	for i := 0; ; i++ {
+	deadline := pairNow().Add(5 * time.Second)
+	for {
 		gb, ab, err := readPairOnce(cacheDir)
-		if err != errPairMismatch || i >= 500 {
+		if err != errPairMismatch || !pairNow().Before(deadline) {
 			return gb, ab, err
 		}
-		time.Sleep(10 * time.Millisecond)
+		pairSleep(10 * time.Millisecond)
 	}
 }
 

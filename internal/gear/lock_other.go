@@ -28,3 +28,6 @@ func lockDir(dir string) (func(), error) {
 	}
 	return nil, errors.New("gear: tables extraction lock busy")
 }
+
+// syncDir is a no-op here: directories cannot be synced.
+func syncDir(string) {}

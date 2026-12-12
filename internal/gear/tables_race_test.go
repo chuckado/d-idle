@@ -149,3 +149,62 @@ func TestExtractRemovesStaleTmp(t *testing.T) {
 		t.Error("unrelated file removed")
 	}
 }
+
+// An old-format stamp (no pair hashes) is stale: N concurrent starts re-extract exactly once and the new stamp has
+// the hashes (review 2026-12-12 round 3, item 1).
+func TestOldStampReextractsOnce(t *testing.T) {
+	dir := t.TempDir()
+	if err := writeTables(fixtureRead, TablesStamp{Schema: tablesSchema}, dir); err != nil {
+		t.Fatal(err)
+	}
+	old, _ := json.Marshal(map[string]any{"schema": tablesSchema, "sizes": map[string]int64{}, "sha256": map[string]string{}})
+	if err := os.WriteFile(filepath.Join(dir, "stamp.json"), old, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if TablesCurrent("any", dir) {
+		t.Fatal("old stamp counted as current")
+	}
+	var runs atomic.Int32
+	current := func() bool { _, ok := freshStamp(dir); return ok }
+	extract := func() error {
+		runs.Add(1)
+		return writeTables(fixtureRead, TablesStamp{Schema: tablesSchema}, dir)
+	}
+	var wg sync.WaitGroup
+	for i := 0; i < 6; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if err := ensureTables(dir, current, extract); err != nil {
+				t.Error(err)
+			}
+		}()
+	}
+	wg.Wait()
+	st, ok := freshStamp(dir)
+	if runs.Load() != 1 || !ok || st.GearSHA256 == "" || st.ArmorSHA256 == "" {
+		t.Fatalf("runs %d, fresh %v, stamp %+v; want 1 extraction and hashes", runs.Load(), ok, st)
+	}
+}
+
+// A mismatched pair is retried until the (fake) deadline and then reported, never returned.
+func TestReadPairGivesUpOnMismatch(t *testing.T) {
+	dir := t.TempDir()
+	if err := writeTables(variantRead(0), TablesStamp{Schema: tablesSchema}, dir); err != nil {
+		t.Fatal(err)
+	}
+	other, _ := json.Marshal(map[string]any{"armor": []int{}})
+	if err := os.WriteFile(filepath.Join(dir, "armor.json"), other, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	now := time.Unix(0, 0)
+	sleeps := 0
+	oldNow, oldSleep := pairNow, pairSleep
+	pairNow = func() time.Time { return now }
+	pairSleep = func(d time.Duration) { sleeps++; now = now.Add(d) }
+	defer func() { pairNow, pairSleep = oldNow, oldSleep }()
+	gb, ab, err := readPair(dir)
+	if err != errPairMismatch || gb != nil || ab != nil || sleeps == 0 {
+		t.Fatalf("got err %v, %d/%d bytes, %d sleeps; want errPairMismatch, no data, retries", err, len(gb), len(ab), sleeps)
+	}
+}

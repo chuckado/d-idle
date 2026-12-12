@@ -19,3 +19,12 @@ func lockDir(dir string) (func(), error) {
 	}
 	return func() { syscall.Flock(int(f.Fd()), syscall.LOCK_UN); f.Close() }, nil
 }
+
+// syncDir flushes a directory entry change (a rename) to disk; best effort, errors are ignored because a lost rename
+// shows up as a hash mismatch and a re-extract.
+func syncDir(dir string) {
+	if d, err := os.Open(dir); err == nil {
+		d.Sync()
+		d.Close()
+	}
+}
