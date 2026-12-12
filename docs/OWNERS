@@ -1131,8 +1131,13 @@ internal/nav/walk.go  credit-runner  wiredeliv
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
+internal/points/autoalloc.go  credit-runner  deskpanic
 internal/points/autoalloc.go  credit-runner  planrespecgold
+internal/points/desk.go  credit-runner  deskpanic
 internal/points/desk.go  credit-runner  planrespecgold
+internal/points/legal.go  credit-runner  deskpanic
+internal/points/points_test.go  credit-runner  deskpanic
+internal/points/readback_test.go  credit-runner  deskpanic
 internal/points/respecstate.go  credit-runner  planrespecgold
 internal/points/road.go  credit-runner  planrespecgold
 internal/points/switch.go  credit-runner  planrespecgold

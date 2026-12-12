@@ -477,6 +477,7 @@
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
 | uiwinlin | proposed | - | `docs/research/flutter-windows-linux-plan-2026-12-12.md` | - |
 | handoff3 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| deskpanic | proposed | - | `internal/points/desk.go`<br>`internal/points/points_test.go`<br>`internal/points/autoalloc.go`<br>`internal/points/legal.go`<br>`internal/points/readback_test.go` | - |
 | relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
 | adr38 | proposed | - | `docs/adr/0038-flutter-second-toolchain.md`<br>`docs/decisions.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -538,6 +539,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6d1aed4a2 12-12 08:53 `Merge agent/deskpanic: Merge branch 'main' into 74301` (deskpanic)
+- bbd5402b9 12-12 08:50 `Merge branch 'main' into 74301` (-)
 - f989b866e 12-12 08:49 `Merge agent/adr38: Merge branch 'main' into 74303` (adr38)
 - 16feb3989 12-12 08:49 `Merge agent/stackdoc2: Merge branch 'main' into stackdoc2` (stackdoc2)
 - aab773607 12-12 08:49 `Merge agent/denarm: Merge branch 'main' into 71916` (denarm)
@@ -546,6 +549,4 @@
 - 01f44f245 12-12 08:48 `Merge agent/uiwinlin: Merge branch 'main' into uiwinlin` (uiwinlin)
 - 6419ed60a 12-12 08:48 `Merge agent/handoff3: Merge branch 'main' into handoff3` (handoff3)
 - e8b471672 12-12 08:48 `Merge agent/recert19: Merge branch 'main' into recert19` (recert19)
-- 750ae25a6 12-12 08:43 `Merge branch 'main' into 74303` (-)
-- b8593cb61 12-12 08:43 `Merge branch 'main' into stackdoc2` (-)
 <!-- statusgen:end -->
