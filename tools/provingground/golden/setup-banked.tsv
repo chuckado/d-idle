@@ -132,8 +132,8 @@ drill.act2.cube	Paladin	22	105	21	-	-	0	92bf7c844898
 drill.act2.cube	Sorceress	22	105	21	-	-	0	826c83f3bf87
 drill.act2.duriel	Paladin	30	0	29	-	-	0	73558688f901
 drill.act2.duriel	Sorceress	30	0	29	-	-	0	7bade698d797
-drill.act2.duriel.stepexec	Paladin	30	0	29	-	-	0	150a1ca89865
-drill.act2.duriel.stepexec	Sorceress	30	0	29	-	-	0	ec7ca49dce7f
+drill.act2.duriel.stepexec	Paladin	30	0	29	-	-	0	1f7fe9715f34
+drill.act2.duriel.stepexec	Sorceress	30	0	29	-	-	0	723bba4034e6
 drill.act2.radament	Paladin	24	115	23	-	-	0	24479fda1bbb
 drill.act2.radament	Sorceress	24	115	23	-	-	0	93fdf6758447
 drill.act2.radament.handin	Paladin	24	115	23	-	-	0	c61d17c52a89
