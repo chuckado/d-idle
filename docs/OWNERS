@@ -1274,6 +1274,8 @@ internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/routetable_test.go  credit-runner  routetable
+internal/watch/tapcapture.go  credit-runner  tapflake
+internal/watch/tapcapture_test.go  credit-runner  tapflake
 internal/watch/testdata/config.json  credit-runner  apifields
 internal/watch/testdata/config.json  credit-runner  apiresume
 internal/watch/testdata/config.json  credit-runner  apisse

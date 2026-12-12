@@ -497,6 +497,7 @@
 | apifields | proposed | - | `internal/selfupdate/engine.go`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/vq.md` | - |
 | uiports | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/wire_test.dart` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
+| tapflake | proposed | - | `internal/watch/tapcapture.go`<br>`internal/watch/tapcapture_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -556,14 +557,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 331806141 12-12 10:50 `Merge agent/tapflake: Merge branch 'main' into 74318` (tapflake)
 - ed25cf532 12-12 10:49 `Merge agent/nightharden: Merge branch 'main' into 74313` (nightharden)
 - d529775d6 12-12 10:49 `Merge agent/flakeclear: Merge branch 'main' into 74308` (flakeclear)
+- 053454598 12-12 10:46 `Merge branch 'main' into 74318` (-)
 - 4b16baf9a 12-12 10:46 `Merge branch 'main' into 74313` (-)
 - d9b960e7e 12-12 10:46 `Merge branch 'main' into 74308` (-)
 - 7c1d97fab 12-12 10:40 `Merge agent/lanedoc: Merge branch 'main' into lanedoc` (lanedoc)
 - 68b2529f4 12-12 10:40 `Merge agent/apifields: Merge branch 'main' into 74314` (apifields)
 - 8893d0af2 12-12 10:39 `Merge agent/uiports: Merge branch 'main' into 74315` (uiports)
 - 5611413d0 12-12 10:35 `Merge branch 'main' into lanedoc` (-)
-- 8b570746d 12-12 10:35 `Merge branch 'main' into 74314` (-)
-- 8f2ae1d94 12-12 10:35 `Merge branch 'main' into 74315` (-)
 <!-- statusgen:end -->
