@@ -1,7 +1,7 @@
 ---
 id: TASK-2048
 title: 'pointrules: stat points follow the next wanted item, hold points for an unopened skill, cap by clvl'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -16,12 +16,15 @@ card: "pointrules"
 no_milestone: "prior art follow-up from priorartother; the coordinator picks the milestone"
 branch: agent/pointrules
 lane: next
-verified: U
 owns:
   - "internal/leveler/pointrules.go"
   - "internal/leveler/pointrules_test.go"
 exclusive: []
 contracts: []
+result: "Closed by owner popup 2026-12-12: criterion 1 already met on main by the allocator in internal/points; not verified live."
+evidence: "internal/points/autoalloc_test.go:234, autoalloc.go:443, legal.go:120, autoalloc_test.go:478, sheet.go:242"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description

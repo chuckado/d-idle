@@ -1,7 +1,7 @@
 ---
 id: TASK-1878
 title: 'bossimmune: Superunique immunities (Coldworm, Fangskin) may not be detected: AffixResists uses a different rule than the game'
-status: To Do
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
@@ -20,6 +20,10 @@ owns:
   - "internal/combat/bossimmune_test.go"
 exclusive: []
 contracts: []
+result: "Closed by owner popup 2026-12-12: premise weak, resistsOf uses the live stat list first and AffixResists is only the fallback; the two-immunity cap matches docs/probes/fid/fid-boss-mods.md; not verified live."
+evidence: "docs/probes/fid/fid-boss-mods.md; internal/combat/affix.go resistsOf"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description
