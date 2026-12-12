@@ -629,7 +629,7 @@ func TestOwnExitBudgetParksAtOnce(t *testing.T) {
 			r.x.Accept(den, clr)
 			d := Decision{Quest: den, Chunk: clr}
 			r.x.Report(d, StepResult{Outcome: StepRan})
-			r.x.Report(d, StepResult{StepFailed, "the hero left the fight 3 times", CodeOwnExitBudget})
+			r.x.Report(d, StepResult{StepFailed, "the hero left the fight 3 times", "own_exit_budget"})
 			r.x.Report(d, StepResult{Outcome: StepRan}) // a later hop must not lift the park
 			if got := r.next(); got.Kind != DecBlocked {
 				t.Fatalf("not parked: %v", got)
