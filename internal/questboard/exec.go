@@ -37,6 +37,11 @@ type StepResult struct {
 	Code    string // StepHeld: the hold's reason code; StepFailed: the code of a coded refusal (quests.refusalPark)
 }
 
+// CodeOwnExitBudget is the Code of a StepFailed that parks the chunk at once as gave_up: the bot's own count of runs the
+// hero ended itself (boss.Encounter.OwnExitBudget) is spent. A later StepRan of another step of the chunk cannot reset it.
+const CodeOwnExitBudget = "own_exit_budget"
+
+
 // Env is the read-only evidence of one tick. Everything is re-read each time; none of it is stored here.
 type Env interface {
 	Diff() int                        // difficulty index of the running game
@@ -870,7 +875,11 @@ func (e *Exec) Report(d Decision, res StepResult) {
 			rs.pathWhy, rs.pathAt = res.Why, now
 		}
 		rs.failures++
-		if e.refusalCount(rs, res) {
+		if res.Code == CodeOwnExitBudget {
+			rs.blocked = fmt.Sprintf("gave up: %s", nonEmpty(res.Why, "the attempt budget is spent"))
+			e.o.Log("quest board: parked "+k, "chunk", k, "why", rs.blocked)
+			e.smPark(d.Quest, d.Chunk, "gave_up", rs)
+		} else if e.refusalCount(rs, res) {
 			rs.blocked = fmt.Sprintf("refused %d times in a row (%s): %s", rs.refN, rs.refCode, nonEmpty(res.Why, "the step was refused"))
 			e.o.Log("quest board: parked "+k, "chunk", k, "why", rs.blocked)
 			e.smPark(d.Quest, d.Chunk, "refused_repeatedly", rs)

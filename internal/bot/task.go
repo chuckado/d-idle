@@ -722,6 +722,24 @@ func (a taskActs) markBossKilled(name string) {
 	r.loop.task.killed[name] = true
 }
 
+// countOwnExit counts a boss run the hero ended itself (a town portal, a chicken, a town trip) against the boss's
+// ownExitBudget; the run that spends it sets bossSpent so the board parks the chunk. A pause, re-plan or shutdown is no exit.
+func (r *Runner) countOwnExit(name string, budget int, err, cause error) {
+	own := errors.Is(err, ErrPortalOpened) || errors.Is(err, ErrLeftGame) ||
+		errors.Is(err, context.Canceled) && OwnExit(cause)
+	if err == nil || !own {
+		return
+	}
+	if r.loop.bossExits == nil {
+		r.loop.bossExits = map[string]int{}
+	}
+	r.loop.bossExits[name]++
+	r.e.Log.Info(fmt.Sprintf("boss %s: own exit %d/%d", name, r.loop.bossExits[name], budget))
+	if r.loop.bossExits[name] >= budget {
+		r.loop.bossSpent = name
+	}
+}
+
 // KillBoss finds the named unit (exploring until it shows), kills it and picks up what it dropped.
 func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 	r := a.r
@@ -747,6 +765,9 @@ func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 			return a.tag(err)
 		}
 		defer func() { r.brFinish(ret, context.Cause(ctx)) }()
+	}
+	if n := boss.OwnExitBudget(name); n > 0 && name != boss.NameBloodRaven {
+		defer func() { r.countOwnExit(name, n, ret, context.Cause(ctx)) }()
 	}
 	if td := r.d.Task; td != nil && td.Boss != nil {
 		// At most one start per bossRestartGap and name: an aborted run (no kill) must not be restarted by the next
