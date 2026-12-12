@@ -395,7 +395,8 @@ func TestPovertyAdviceSellsThenPlaysLean(t *testing.T) {
 
 func TestHealOnlyTripSuppressedAfterIdleTrips(t *testing.T) {
 	tu := DefaultTuning()
-	in := with(func(i *Input) { i.Life = 15; i.MaxLife = 60; i.Belt = Belt{HP: 3, MP: 1}; i.Gold = 5 })
+	tu.HealPortalPct = 0 // this test is about the idle-trip rule, not the portal line
+	in := with(func(i *Input) { i.Life = 27; i.MaxLife = 60; i.Belt = Belt{HP: 3, MP: 1}; i.Gold = 5 })
 	if tr := TownTripTrigger(in, tu); !tr.Go {
 		t.Skipf("baseline does not trip (%s); nothing to suppress", tr.Reason)
 	}
