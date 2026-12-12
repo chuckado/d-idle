@@ -1,10 +1,13 @@
 package combat
 
 import (
+	"context"
+	"strings"
 	"testing"
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 )
 
 // pinSnap is a hero ringed by eight monsters at contact distance.
@@ -62,5 +65,22 @@ func TestPinFightNoManaStillSwings(t *testing.T) {
 	st.lastCastAt = h.f.now().Add(-6 * time.Second)
 	if handled, err := h.f.pinFight(snap, cand, st); err != nil || !handled {
 		t.Fatalf("handled=%v err=%v", handled, err)
+	}
+}
+
+// The fight loop calls pinFight: a ring of contact hostiles that the other branches never attack (the sim hero cannot
+// hurt them: no swing lands, no cast is taken for them) still gets swung at once the idle window has passed.
+func TestPinFightWiredIntoClear(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		// A 30 s cast gap stands in for any wedge: every normal branch waits, so only pinFight can swing.
+		h := newHarness(t, func(tu *env.Tuning) { tu.Combat.CastGapMs, tu.Combat.CastPerSkill = 30000, 0 })
+		h.s.mana = 0
+		h.s.class = class
+		buf := logTo(h)
+		h.s.addMon(10, clsFallen, 101, 100, 400, 0, 0)
+		h.f.Clear(context.Background(), ClearOpts{Timeout: 12 * time.Second})
+		if !strings.Contains(buf.String(), "pinfight") {
+			t.Errorf("%v: no pinfight decision\n%s", class, buf.String())
+		}
 	}
 }

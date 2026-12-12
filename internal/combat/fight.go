@@ -424,6 +424,16 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			snap = nil
 			continue
 		}
+		if handled, cerr := f.pinFight(snap, cand, st); handled || cerr != nil {
+			if cerr != nil {
+				return res, cerr
+			}
+			if err = f.sleep(ctx, ms(t.PollMs)); err != nil {
+				return
+			}
+			snap = nil
+			continue
+		}
 		if handled, perr := f.preEngage(ctx, snap, hs, cand, st, sp.only != 0); handled || perr != nil {
 			f.eng(st, journal.CodePreemptedBy, journal.FamRest, nil, "act", "pre_engage")
 			if perr != nil {
