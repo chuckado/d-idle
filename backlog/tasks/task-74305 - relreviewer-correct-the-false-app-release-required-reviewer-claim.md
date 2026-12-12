@@ -17,7 +17,13 @@ branch: agent/relreviewer
 lane: next
 verified: U
 owns:
-  - ".github/workflows/didle-release.yml,.github/workflows/app-release.yml,docs/self-update-didle.md,docs/self-update-release.md,docs/design/standalone-selfupdate-2026-12-01.md,docs/research/self-update-design.md,docs/live-checks.md"
+  - ".github/workflows/didle-release.yml"
+  - ".github/workflows/app-release.yml"
+  - "docs/self-update-didle.md"
+  - "docs/self-update-release.md"
+  - "docs/design/standalone-selfupdate-2026-12-01.md"
+  - "docs/research/self-update-design.md"
+  - "docs/live-checks.md"
 exclusive: []
 contracts: []
 result: "Docs and workflow comments corrected: app-release has no required reviewer (V, gh api 2026-12-12); comments and docs only, YAML parses identically; not verified live."
