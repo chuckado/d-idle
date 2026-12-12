@@ -265,6 +265,7 @@
 | baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
 | gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
 | tapskip | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
+| bosscap | proposed | - | `internal/questboard/`<br>`internal/bot/`<br>`internal/merc/`<br>`internal/env/tuning_quests.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/questwire.go`<br>`docs/questboard.md`<br>`docs/knobs.md` | - |
 | mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
 | slintmac | proposed | - | `experiments/slint-mac/**`<br>`docs/research/ui-mac-window-slint-2026-12-10.md`<br>`docs/research/data/ui-mac-slint/**` | - |
 | baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
@@ -272,7 +273,9 @@
 | prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
 | uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
 | gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
+| mercplayer | in-progress | - | `internal/bot/`<br>`internal/merc/`<br>`internal/task/`<br>`internal/automation/`<br>`internal/quest/baaldone.go`<br>`internal/apppreset/`<br>`internal/effcfg/effcfg_test.go`<br>`internal/env/tuning_merc.go`<br>`internal/watch/mercapi.go`<br>`cmd/d2bot/`<br>`data/unlocks/automations.json`<br>`release/features.json`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/golden/`<br>`docs/automation-unlocks.md`<br>`docs/merc-wire.md`<br>`docs/merc-revive.md`<br>`docs/knobs.md`<br>`internal/questboard/`<br>`internal/env/tuning_quests.go`<br>`cmd/d2bot/questwire.go`<br>`docs/questboard.md`<br>`backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md` | - |
 | nofallback | proposed | - | `internal/bot/plan.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan_farmband_test.go`<br>`docs/research/class-fallback-audit-2026-12-10.md` | - |
+| mercplayer | in-progress | - | `internal/bot/`<br>`internal/merc/`<br>`internal/task/`<br>`internal/automation/`<br>`internal/quest/baaldone.go`<br>`internal/apppreset/`<br>`internal/effcfg/effcfg_test.go`<br>`internal/env/tuning_merc.go`<br>`internal/watch/mercapi.go`<br>`cmd/d2bot/`<br>`data/unlocks/automations.json`<br>`release/features.json`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/golden/`<br>`docs/automation-unlocks.md`<br>`docs/merc-wire.md`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv`<br>`docs/merc-revive.md`<br>`docs/knobs.md`<br>`internal/questboard/`<br>`internal/env/tuning_quests.go`<br>`cmd/d2bot/questwire.go`<br>`docs/questboard.md`<br>`backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md` | - |
 | w-act3b | in-progress | - | `internal/boss/run.go`<br>`internal/boss/script.go`<br>`internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md` | - |
 | prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
 | briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
@@ -559,14 +562,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8fa24eca4 12-12 12:40 `Merge agent/w-mercplayer2: Merge branch 'main' into 52400` (w-mercplayer2)
+- f4fcbd943 12-12 12:38 `Merge branch 'main' into 52400` (-)
 - 746c70263 12-12 12:27 `Merge agent/docdrift: docdrift: close 12 superseded cards, banner two stale Act 1 docs` (docdrift)
 - feb9ba4e7 12-12 12:27 `Merge agent/smithbudget: smithbudget: card result with old-code failures` (smithbudget)
 - 8c9803254 12-12 12:26 `Merge agent/rel018main: Merge branch 'main' into 74326` (rel018main)
 - 003359468 12-12 12:26 `Merge agent/brgate: Merge branch 'main' into 74328` (brgate)
 - f9f1a1b5a 12-12 12:23 `Merge branch 'main' into 74326` (-)
 - a1cb60d59 12-12 12:23 `Merge branch 'main' into 74328` (-)
+- c081b60e3 12-12 11:58 `Merge branch 'main' into 52400` (-)
 - 4c3acf122 12-12 11:45 `Merge agent/uialerts: Merge branch 'main' into flalerts` (uialerts)
-- cbe3d27ab 12-12 11:45 `Merge agent/enginehaz: Merge branch 'main' into 2050` (enginehaz)
-- 751417866 12-12 11:45 `Merge agent/earlyrules: Merge branch 'main' into 2049` (earlyrules)
-- 54df8b98f 12-12 11:44 `Merge agent/progresswatch: Merge branch 'main' into 2046` (progresswatch)
 <!-- statusgen:end -->
