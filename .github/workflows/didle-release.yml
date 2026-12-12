@@ -599,7 +599,7 @@ jobs:
 
   sign:
     needs: build
-    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    if: ${{ !cancelled() && needs.build.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: ubuntu-latest
     # The required reviewer lives on this environment; the key is an environment secret, never a repository secret.
     environment: app-release
@@ -653,7 +653,7 @@ jobs:
 
   draft:
     needs: [build, sign]
-    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.sign.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
