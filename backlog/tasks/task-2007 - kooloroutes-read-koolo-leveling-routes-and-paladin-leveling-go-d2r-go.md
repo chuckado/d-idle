@@ -17,9 +17,10 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/kooloroutes.md"
-result: "Read the Koolo 2023 clone act 1 to 5 routes and Paladin and Sorceress files and the 2026 fork Andariel, sequence, Sorceress and Necromancer files; note section 2. Static Field opener, merc antidotes, staged restock became cards 2251, 2252, 2255 to 2258. Other class files of the fork not read. Not run in game."
+result: "Read Koolo (2023 clone, head 91a04550a) leveling.go, leveling_act1 to act5.go, paladin_leveling.go and the two pickit_leveling files; note docs/research/priorart/kooloroutes.md answers act step order, bail-outs (almost none), the Paladin Holy Fire to respec at 21 to Blessed Hammer plan, and differences from our table. D2R facts marked. 2026 fork and other class files not read. Docs only, not run in game; no cards created."
 verified: U
 exclusive: []
+branch: agent/kooloroutes
 contracts: []
 ---
 
