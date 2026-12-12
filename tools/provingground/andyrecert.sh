@@ -25,6 +25,13 @@
 # LONG-RUN (default OFF, docs/process/long-rows-switch-2026-12-11.md): the window end stays 08:30 EST (owner rule 2026-12-10). A later ANDY_WIN_END
 #      is refused unless ANDY_LONG_RUN=yes AND ANDY_I_HAVE_OWNER_GO=yes; then a banner is printed and RUN.txt gets `LONG-RUN (owner go required)`.
 #      ANDY_END_EPOCH (tests) is not checked. The row's own 600 wall min cap lives in the scenario data, not here.
+# CIRCUIT BREAKER (night hardening 2026-12-12): a run that ends rc != 0 (not 124 ttl, not 75 stall) within ANDY_BREAKER_MIN minutes (default 10)
+#      of its start is a fast failure (the bot or the tooling died, not a try): RUN.txt gets `VOID fast-fail rc N after S s (not a try)`
+#      instead of `rc N`, so done_p stays false and the SAME seed is reusable (the scenario runner's VOID text: rerun the same seed,
+#      same code); earlier VOID lines are kept in $out/voids.log. ANDY_BREAKER_N (default 3) consecutive fast failures (a run in
+#      between that is not one resets the count; shared by all slots through $out/.recent) open the breaker: the drain prints
+#      `BREAKER OPEN: <reason>`, writes $out/BREAKER and starts no new seed; runs already going finish. Remove $out/BREAKER to go on.
+#      ANDY_BREAKER_N=0 or ANDY_BREAKER_MIN=0 turns it off (a fast failure is then `rc N`, a try, as before: a reusable VOID without a breaker would loop). ANDY_RUN_CMD (default tools/provingground/run.sh) is the run command (tests).
 # Judge afterwards: tools/provingground/andyrecert.py report. Same rows may be re-run only on a spare seed (data/seeds/heldout.d/andyrecert.json).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
@@ -82,8 +89,9 @@ run_one() {
 	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
 	long_check || return 2
 	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "tapskip ${tapskip:-default(2)}"; echo "start $(date -u +%FT%TZ)"; [ "$long_run" = 1 ] && echo "LONG-RUN (owner go required)"; } > "$W/RUN.txt"
+	t0=$(date +%s)
 	lim=; [ -n "${WINDOW_END:-}" ] && lim="pt_timeout -k 30 $(( WINDOW_END - $(date +%s) ))"
-	$lim nice -n 19 tools/provingground/run.sh -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1 &
+	$lim nice -n 19 ${ANDY_RUN_CMD:-tools/provingground/run.sh} -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1 &
 	rp=$!
 	# frozen virtual clock for ANDY_STALL_MIN minutes (default 10) = INVALID-STALLED, exit 75, the slot is released (stallwatch.sh)
 	tools/provingground/stallwatch.sh poll "$W" "$rp" $(( ${ANDY_STALL_MIN:-10} * 60 )) "${ANDY_STALL_POLL:-60}" &
@@ -91,9 +99,26 @@ run_one() {
 	wait "$rp"; rc=$?
 	if kill -0 "$wp" 2>/dev/null; then kill "$wp" 2>/dev/null; wait "$wp" 2>/dev/null; fi
 	if grep -qs '^INVALID-STALLED' "$W/RUN.txt"; then rc=75
-	elif [ -n "$lim" ] && [ "$rc" -eq 124 ]; then echo "ttl window end, not a try" >> "$W/RUN.txt"; elif [ "$rc" -ne 75 ]; then echo "rc $rc" >> "$W/RUN.txt"; fi
+	elif [ -n "$lim" ] && [ "$rc" -eq 124 ]; then echo "ttl window end, not a try" >> "$W/RUN.txt"
+	elif [ "$rc" -ne 75 ]; then
+		secs=$(( $(date +%s) - t0 )); bm=${ANDY_BREAKER_MIN:-10}
+		if [ "$rc" -ne 0 ] && [ "$bm" -gt 0 ] && [ "${ANDY_BREAKER_N:-3}" -gt 0 ] && [ "$secs" -lt $(( bm * 60 )) ]; then
+			echo "VOID fast-fail rc $rc after $secs s (not a try)" >> "$W/RUN.txt"; cat "$W/RUN.txt" >> "$out/voids.log"; echo "$(date +%s) $rc $secs fast" >> "$out/.recent"
+		else echo "rc $rc" >> "$W/RUN.txt"; echo "$(date +%s) $rc $secs ok" >> "$out/.recent"; fi
+	fi
 	rm -rf "$W/snaps" "$W/pg"
 	return $rc
+}
+# 0 while the breaker is open: the last ANDY_BREAKER_N runs of all slots were fast failures (see the header)
+breaker_open() {
+	n=${ANDY_BREAKER_N:-3}
+	[ "$n" -gt 0 ] || return 1
+	if [ ! -e "$out/BREAKER" ] && [ -f "$out/.recent" ] && [ "$(tail -n "$n" "$out/.recent" | grep -c ' fast$')" -ge "$n" ]; then
+		why="$n consecutive runs ended rc != 0 within ${ANDY_BREAKER_MIN:-10} min of their start (last: $(tail -n 1 "$out/.recent")); the bot or the tooling dies at start; the seeds stay reusable (VOID rows, $out/voids.log)"
+		# noclobber: only the first slot writes and prints
+		( set -C; echo "$why" > "$out/BREAKER" ) 2>/dev/null && echo "BREAKER OPEN: $why; no new seed is started (remove $out/BREAKER to go on)"
+	fi
+	[ -e "$out/BREAKER" ]
 }
 # 08:30 rule: 0 = the window end is within the default, 1 = LONG-RUN allowed (banner printed once), exit 2 = refused
 long_run=0
@@ -130,6 +155,7 @@ drain)
 	export WINDOW_END=$end; mkdir -p "$out"
 	slot() { # one worker: claim by mkdir (atomic), stop when nothing fits the time left
 		while :; do
+			if [ "$dry" = 0 ] && breaker_open; then echo "slot $1: BREAKER OPEN, not starting a new seed ($out/BREAKER)"; return 0; fi
 			left=$(( (end - $(date +%s)) / 60 )); got=; refused=
 			while read -r row cls seed; do
 				done_p "$row" "$seed" && continue
