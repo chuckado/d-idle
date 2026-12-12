@@ -95,8 +95,8 @@ func TestFarmBandBarbarianOwnFamily(t *testing.T) {
 	if fam, err := f.Family("barbarian"); err != nil || fam != "barbarian" {
 		t.Fatalf("barbarian family = %q, %v; want its own family, not martial", fam, err)
 	}
-	if fam, _ := f.Family("paladin"); fam != "martial" {
-		t.Fatalf("paladin family = %q, want martial", fam)
+	if fam, _ := f.Family("paladin"); fam != "paladin" {
+		t.Fatalf("paladin family = %q, want its own family (past30c)", fam)
 	}
 	want := map[int]string{1: "blood_moor", 3: "blood_moor", 4: "cold_plains", 5: "cold_plains", 6: "caves", 7: "stony_field", 8: "stony_field",
 		9: "dark_wood", 10: "tamoe", 12: "tamoe", 13: "jail", 14: "catacombs", 15: "catacombs"}

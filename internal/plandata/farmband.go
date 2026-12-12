@@ -31,6 +31,26 @@ type Gates struct {
 	MinLightning int `json:"minLightning,omitempty"`
 	MinPoison    int `json:"minPoison,omitempty"`
 	MinLife      int `json:"minLife,omitempty"`
+	// Displayed floors are in the char panel unit (clamp(raw + difficulty penalty)), so they may be negative
+	// (Nightmare -10); HeroStats carries that unit on the d2d backend.
+	Displayed *DisplayedFloors `json:"displayed,omitempty"`
+}
+
+// DisplayedFloors are minimum displayed resists; all four apply when the object is present.
+type DisplayedFloors struct {
+	Fire      int `json:"fire"`
+	Cold      int `json:"cold"`
+	Lightning int `json:"lightning"`
+	Poison    int `json:"poison"`
+}
+
+func (d *DisplayedFloors) inRange() bool {
+	for _, v := range []int{d.Fire, d.Cold, d.Lightning, d.Poison} {
+		if v < -100 || v > 95 {
+			return false
+		}
+	}
+	return true
 }
 
 // HeroStats is what the picker reads for the gates; the caller passes nil when it has no reading.
@@ -47,8 +67,13 @@ func (g *Gates) Met(h *HeroStats) bool {
 	if h == nil {
 		return false
 	}
-	return h.Fire >= g.MinFire && h.Cold >= g.MinCold && h.Lightning >= g.MinLightning && h.Poison >= g.MinPoison &&
-		h.MaxLife >= g.MinLife
+	if d := g.Displayed; d != nil && (h.Fire < d.Fire || h.Cold < d.Cold || h.Lightning < d.Lightning || h.Poison < d.Poison) {
+		return false
+	}
+	// a zero minimum is "none" (a negative displayed hero reading must not fail an unset raw floor)
+	ok := func(v, min int) bool { return min == 0 || v >= min }
+	return ok(h.Fire, g.MinFire) && ok(h.Cold, g.MinCold) && ok(h.Lightning, g.MinLightning) && ok(h.Poison, g.MinPoison) &&
+		ok(h.MaxLife, g.MinLife)
 }
 
 // QuestReward is a quest worth doing in a level window for what it pays (data only; the journey owns the order).
@@ -164,6 +189,8 @@ func (b Band) validate(knownArea func(int) bool) error {
 	case b.Gates != nil && (*b.Gates == Gates{} || b.Gates.MinFire < 0 || b.Gates.MinCold < 0 || b.Gates.MinLightning < 0 ||
 		b.Gates.MinPoison < 0 || b.Gates.MinLife < 0):
 		return fmt.Errorf("band %s: gates must be non-empty and non-negative", b.ID)
+	case b.Gates != nil && b.Gates.Displayed != nil && !b.Gates.Displayed.inRange():
+		return fmt.Errorf("band %s: displayed floors must lie in -100..95", b.ID)
 	}
 	for _, a := range b.Areas {
 		if knownArea != nil && !knownArea(a) {
