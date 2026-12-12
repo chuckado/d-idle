@@ -165,11 +165,11 @@ func TestBloodRavenFailureWaitsForLevels(t *testing.T) {
 		t.Fatal(buf.String())
 	}
 	// a cancelled run is not a failure
-	if err := g.r.brAttempt(brWorld(12)); err != nil {
+	if err := g.r.brAttempt(brWorld(14)); err != nil {
 		t.Fatal(err)
 	}
 	n := g.r.loop.br.attempts
-	g.r.brEnd(context.Canceled, 12, 300)
+	g.r.brEnd(context.Canceled, 14, 300)
 	if g.r.loop.br.attempts != n-1 {
 		t.Fatalf("cancel did not refund the attempt")
 	}

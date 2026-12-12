@@ -21,6 +21,7 @@ owns:
   - "internal/task/gate_test.go"
   - "internal/env/tuning_boss.go"
   - "docs/knobs.md"
+  - "internal/bot/broke_test.go"
 exclusive: []
 contracts: []
 result: "HELD, offline only, not verified live. boss.brCasterLevel 9 -> 11 and boss.brManaPotions 2 -> 4 (defaults in internal/task/gate.go and internal/env/tuning_boss.go; knob is per Caster flag so Paladin keeps floor 8 and needs no mana potions). Not per merc state: the floor applies to every caster."
