@@ -1,7 +1,7 @@
 ---
 id: TASK-69122
 title: 'healerverify: independent verification of the healer stamina PR candidate'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:45:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/probes/healer-stamina-verification-2026-12-11.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-12 16:21'
 ---
 
 ## Description

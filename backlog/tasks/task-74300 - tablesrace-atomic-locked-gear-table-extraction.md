@@ -1,7 +1,7 @@
 ---
 id: TASK-74300
 title: 'tablesrace: atomic, locked gear table extraction'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:06:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Temp+rename writes and an advisory extract.lock with a recheck under it; race tests pass on the worker host; reader test fails on the old code; not verified live."
+updated_date: '2026-12-12 16:21'
 ---
 
 ## Description

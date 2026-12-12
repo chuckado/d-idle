@@ -1,7 +1,7 @@
 ---
 id: TASK-62602
 title: 'potionq: potion study open questions'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:52:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Docs only, from logs, not run live: 6111 stalled at 03:05 (exclude after); Akara heal restores mana (verified in 12 visits)."
+updated_date: '2026-12-12 16:21'
 ---
 
 ## Description
