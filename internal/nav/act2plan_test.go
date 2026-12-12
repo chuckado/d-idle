@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"sync"
 	"testing"
 
 	"d2lod-bot/internal/d2map"
@@ -119,6 +120,42 @@ type a2Env struct {
 
 // a2Grid builds the level's grid in the shared frame; open opens the 5x5 box of every door of the record.
 func a2Grid(s *corpusSeed, level int, open bool) (*a2Env, bool) {
+	k := a2Key{s.name, level, open}
+	a2Mu.Lock()
+	c, hit := a2Cache[k]
+	a2Mu.Unlock()
+	if !hit {
+		e, ok := a2Build(s, level, open)
+		c = a2Cached{e, ok}
+		a2Mu.Lock()
+		a2Cache[k] = c
+		a2Mu.Unlock()
+	}
+	if !c.ok {
+		return nil, false
+	}
+	e := *c.e
+	e.g = c.e.g.Clone() // a sim may write to its truth
+	return &e, true
+}
+
+type a2Key struct {
+	seed  string
+	level int
+	open  bool
+}
+
+type a2Cached struct {
+	e  *a2Env
+	ok bool
+}
+
+var (
+	a2Mu    sync.Mutex
+	a2Cache = map[a2Key]a2Cached{}
+)
+
+func a2Build(s *corpusSeed, level int, open bool) (*a2Env, bool) {
 	rect, ok := s.rect(level)
 	rec := s.rec(level)
 	if !ok || rec == nil || len(s.grid(level)) != rect.H {
@@ -276,7 +313,10 @@ func a2Seeds(t *testing.T) []*corpusSeed {
 	if len(seeds) == 0 {
 		t.Fatal("no corpus sample under " + navCorpusSample)
 	}
-	if testing.Short() && len(seeds) > 4 {
+	// under -race the planner is five to ten times slower (docs/process/timing-tests.md): a fixed spread of three seeds
+	if raceEnabled && len(seeds) > 3 {
+		seeds = []*corpusSeed{seeds[0], seeds[len(seeds)/2], seeds[len(seeds)-1]}
+	} else if testing.Short() && len(seeds) > 4 {
 		seeds = seeds[:4]
 	}
 	return seeds
@@ -314,6 +354,9 @@ func TestAct2PlanRows(t *testing.T) {
 			}
 		}
 		minSeeds := min(len(seeds), 3)
+		if raceEnabled {
+			minSeeds = 1 // three seeds only; a late-streaming waypoint preset may be on one of them
+		}
 		if ran < minSeeds {
 			t.Errorf("%s: planned on %d seeds, want at least %d", r.id, ran, minSeeds)
 		}
