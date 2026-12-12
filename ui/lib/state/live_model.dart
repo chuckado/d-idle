@@ -5,16 +5,22 @@ import 'package:flutter/foundation.dart';
 
 import '../data/client.dart';
 import '../data/models.dart';
+import '../data/session.dart';
 
-enum LinkState { connecting, ok, offline, contractMismatch }
+export '../data/session.dart' show LinkState;
 
 class LiveModel extends ChangeNotifier {
   LiveModel(
     this.api, {
     this.retry = const Duration(seconds: 2),
     this.fallbackPoll = const Duration(seconds: 30),
+    this.session,
   });
   final ApiClient api;
+
+  /// The window's shared connection. When given, this model opens no stream of its own: link state comes from the session
+  /// and every change re-loads (the session closes the client).
+  final Session? session;
   final Duration retry, fallbackPoll;
 
   LinkState link = LinkState.connecting;
@@ -27,6 +33,8 @@ class LiveModel extends ChangeNotifier {
 
   /// Runs until [dispose]. Never throws.
   Future<void> run() async {
+    final sess = session;
+    if (sess != null) return _attach(sess);
     while (!_stop) {
       try {
         checkContract(await api.config());
@@ -51,6 +59,28 @@ class LiveModel extends ChangeNotifier {
       if (!_stop) await Future<void>.delayed(retry);
     }
   }
+
+  StreamSubscription<Change>? _sub;
+
+  void _attach(Session s) {
+    void mirror() {
+      _set(s.link, s.error);
+    }
+
+    s.addListener(mirror);
+    _detach = () => s.removeListener(mirror);
+    mirror();
+    _sub = s.changes.listen((_) {
+      _debounce?.cancel();
+      _debounce = Timer(
+        const Duration(milliseconds: 150),
+        () => _load().catchError((_) {}),
+      );
+    });
+    if (s.link == LinkState.ok) _load().catchError((_) {});
+  }
+
+  void Function()? _detach;
 
   @visibleForTesting
   void seed(HeroStatus h, Glance g, Uptime u) {
@@ -80,7 +110,9 @@ class LiveModel extends ChangeNotifier {
   void dispose() {
     _stop = true;
     _debounce?.cancel();
-    api.close();
+    _sub?.cancel();
+    _detach?.call();
+    if (session == null) api.close();
     super.dispose();
   }
 }
