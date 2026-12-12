@@ -10,7 +10,8 @@ class ApiConfig {
 
 class HeroStatus {
   HeroStatus(Map<String, dynamic> j)
-    : known = j['known'] as bool? ?? false,
+    : raw = j,
+      known = j['known'] as bool? ?? false,
       name = j['name'] as String? ?? '',
       cls = j['class'] as String? ?? '',
       level = (j['level'] as num?)?.toInt() ?? 0,
@@ -27,6 +28,9 @@ class HeroStatus {
       activity = j['activity'] as String? ?? '',
       goal = ((j['goal'] as Map?)?['text']) as String? ?? '',
       kills = (((j['goal'] as Map?)?['kills']) as num?)?.toInt() ?? 0;
+
+  /// The reply as sent: later panels (health strip) read their own keys from it.
+  final Map<String, dynamic> raw;
   final bool known;
   final String name, cls, area, activity, goal;
   final int level,
@@ -50,7 +54,8 @@ class HeroStatus {
 
 class Glance {
   Glance(Map<String, dynamic> j)
-    : seq = (j['seq'] as num?)?.toInt() ?? 0,
+    : raw = j,
+      seq = (j['seq'] as num?)?.toInt() ?? 0,
       tone = ((j['sentence'] as Map?)?['tone']) as String? ?? '',
       word = ((j['sentence'] as Map?)?['word']) as String? ?? '',
       reason = ((j['sentence'] as Map?)?['reason']) as String? ?? '',
@@ -58,6 +63,7 @@ class Glance {
         for (final n in (j['needs'] as List? ?? const []))
           Need(n as Map<String, dynamic>),
       ];
+  final Map<String, dynamic> raw;
   final int seq;
   final String tone, word, reason;
   final List<Need> needs;

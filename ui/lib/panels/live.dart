@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 import '../data/models.dart';
 import '../live/live_view_model.dart';
 import '../theme/tokens.dart';
+import '../state/health_model.dart';
+import 'health_strip.dart';
 import 'quest_strip.dart';
 
 String agoWord(double s) => s < 5
@@ -90,6 +92,8 @@ class LivePanel extends StatelessWidget {
           h.activity,
           style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
         ),
+        gap,
+        HealthStrip(health: HealthModel.from(vm.base.glance?.raw, h.raw)),
         gap,
         QuestStrip(board: vm.board, error: vm.boardError),
         if (vm.needs.isNotEmpty) ...[gap, _needs(t)],
