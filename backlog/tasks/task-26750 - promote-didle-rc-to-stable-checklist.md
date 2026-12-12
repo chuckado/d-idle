@@ -1,7 +1,7 @@
 ---
 id: TASK-26750
 title: 'promote: checklist and commands to promote d.idle rc to stable (docs only)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T14:00:00Z'
@@ -15,13 +15,15 @@ card: "promote"
 no_milestone: "process doc"
 branch: agent/promote
 lane: next
-verified: U
 controls: TODO
 owns:
   - "docs/process/didle-promote-rc-to-stable.md"
 exclusive: []
 contracts: []
-result: "Docs only, nothing run. docs/process/didle-promote-rc-to-stable.md: the exact steps and commands to cut a stable d.idle release (0.1.7), the gate evidence table (met, partial, missing today), who does each step, and rollback."
+result: "Closed by owner popup 2026-12-12 (all criteria evidenced on main): Docs only, nothing run. docs/process/didle-promote-rc-to-stable.md: the exact steps and commands to cut a stable d.idle release (0.1.7), the gate evidence table (met, partial, missing today), who does each step, and rollback."
+evidence: "docs/process/didle-promote-rc-to-stable.md (sections 1 gate table, 3 commands); merge ebec5980c"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description
