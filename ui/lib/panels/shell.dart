@@ -1,4 +1,4 @@
-// Window shell: sidebar navigation (Live, Vault, Quests, Alerts, Settings) and the content area. The sidebar collapses to an icon
+// Window shell: sidebar navigation (Live, Vault, Quests, Alerts, Journal, Settings) and the content area. The sidebar collapses to an icon
 // rail under [collapseBelow] wide windows or on Ctrl/Cmd+B; Up/Down move the selection, Tab moves focus, Enter selects.
 // Placeholder glyphs only (no game art).
 import 'package:flutter/services.dart';
@@ -17,6 +17,7 @@ const sections = [
   Section('vault', 'Vault', 'V'),
   Section('quests', 'Quests', 'Q'),
   Section('alerts', 'Alerts', 'A'),
+  Section('journal', 'Journal', 'J'),
   Section('settings', 'Settings', 'S'),
 ];
 

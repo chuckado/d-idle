@@ -9,12 +9,14 @@ import 'effects/budget.dart';
 import 'live/live_api.dart';
 import 'live/live_view_model.dart';
 import 'panels/alerts.dart';
+import 'panels/journal.dart';
 import 'panels/live.dart';
 import 'panels/settings.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
 import 'panels/vault.dart';
 import 'state/alerts_model.dart';
+import 'state/journal_model.dart';
 import 'state/live_model.dart';
 import 'theme/tokens.dart';
 
@@ -29,6 +31,7 @@ class Services {
     this.makeVault,
     this.makeQuests,
     this.makeAlerts,
+    this.makeJournal,
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
@@ -46,6 +49,7 @@ class Services {
       makeVault: () => VaultModel(api, session: session),
       makeQuests: () => QuestsModel(api, session: session),
       makeAlerts: () => AlertsModel(api, session: session),
+      makeJournal: () => JournalModel(api, session: session),
     );
   }
 
@@ -56,9 +60,11 @@ class Services {
   final VaultModel Function()? makeVault;
   final QuestsModel Function()? makeQuests;
   final AlertsModel Function()? makeAlerts;
+  final JournalModel Function()? makeJournal;
   VaultModel? _vault;
   QuestsModel? _quests;
   AlertsModel? _alerts;
+  JournalModel? _journal;
 
   /// The Vault model, started on first use.
   VaultModel get vault {
@@ -90,6 +96,16 @@ class Services {
     return a;
   }
 
+  /// The Journal model, started on first use.
+  JournalModel get journal {
+    final m = _journal;
+    if (m != null) return m;
+    final j = (makeJournal ?? () => JournalModel(api, session: session))();
+    _journal = j;
+    j.run();
+    return j;
+  }
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
@@ -105,6 +121,7 @@ class Services {
     _vault?.dispose();
     _quests?.dispose();
     _alerts?.dispose();
+    _journal?.dispose();
     liveVm.dispose();
     live.dispose();
     session.dispose();
@@ -187,6 +204,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'settings' => SettingsPanel(client: sv.api, session: sv.session),
               'quests' => QuestsPanel(model: sv.quests),
               'alerts' => AlertsPanel(model: sv.alerts),
+              'journal' => JournalPanel(model: sv.journal),
               _ => SectionStub(
                 title: sections.firstWhere((s) => s.id == section).label,
               ),
