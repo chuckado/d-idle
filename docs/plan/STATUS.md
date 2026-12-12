@@ -507,6 +507,7 @@
 | timingwave2 | proposed | - | `internal/watch/vaultapi_test.go`<br>`internal/nav/fixemptyplan_test.go`<br>`internal/viewport/viewport_test.go`<br>`cmd/d2bot/bus_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/etherwire_test.go` | - |
 | agentsadr38 | proposed | - | `AGENTS.md` | - |
 | cardclose3 | proposed | - | `backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md`<br>`backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md`<br>`backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md` | - |
+| flalerts | proposed | - | `ui/lib/panels/alerts.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/alerts_test.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -566,14 +567,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4c3acf122 12-12 11:45 `Merge agent/uialerts: Merge branch 'main' into flalerts` (uialerts)
 - cbe3d27ab 12-12 11:45 `Merge agent/enginehaz: Merge branch 'main' into 2050` (enginehaz)
 - 751417866 12-12 11:45 `Merge agent/earlyrules: Merge branch 'main' into 2049` (earlyrules)
 - 54df8b98f 12-12 11:44 `Merge agent/progresswatch: Merge branch 'main' into 2046` (progresswatch)
+- 6a44ced86 12-12 11:41 `Merge branch 'main' into flalerts` (-)
 - 928d4ff92 12-12 11:41 `Merge branch 'main' into 2050` (-)
 - 04415dbba 12-12 11:41 `Merge branch 'main' into 2049` (-)
 - 372fa6062 12-12 11:41 `Merge branch 'main' into 2046` (-)
 - 285ef2ae2 12-12 11:40 `Merge agent/priorartprocess: Merge branch 'main' into 2001` (priorartprocess)
 - d9929c375 12-12 11:40 `Merge agent/cardclose: Merge branch 'main' into 74324` (cardclose)
-- fdd7b8c71 12-12 11:40 `Merge agent/agentsadr38: Merge branch 'main' into 74322` (agentsadr38)
-- 381e3cb55 12-12 11:40 `Merge agent/planswitchdrill: Merge branch 'main' into planswitchdrill` (planswitchdrill)
 <!-- statusgen:end -->
