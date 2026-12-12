@@ -508,6 +508,7 @@
 | splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
 | act2promote | proposed | - | `docs/probes/test-characters.md` | - |
 | fljournal | in-progress | - | `ui/lib/panels/journal.dart`<br>`ui/lib/state/journal_model.dart`<br>`ui/test/journal_test.dart`<br>`ui/test/fixtures/journal.json`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
+| tyraeldoor | proposed | - | `docs/research/decomp-tyrael-door-2026-12-12.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -567,6 +568,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 60e131645 12-12 15:24 `Merge agent/tyraeldoor: tyraeldoor: decomp of Tyrael's door (object 153), game.exe vs d2d` (tyraeldoor)
 - c46f968f4 12-12 15:02 `Merge agent/uijournal: fljournal: read-only Journal section, goldens regenerated on the Mac` (uijournal)
 - 14fa46f99 12-12 14:34 `Merge agent/act2promote: act2promote: act2_entry corpus sets promoted, rows recorded` (act2promote)
 - 73482f50e 12-12 14:13 `Merge agent/splitpromote: Merge branch 'main' into splitpromote` (splitpromote)
@@ -576,5 +578,4 @@
 - 7988cda27 12-12 12:40 `Merge agent/uihealth: Merge branch 'main' into 74327` (uihealth)
 - 8fa24eca4 12-12 12:40 `Merge agent/w-mercplayer2: Merge branch 'main' into 52400` (w-mercplayer2)
 - 061288c97 12-12 12:38 `Merge branch 'main' into 74327` (-)
-- f4fcbd943 12-12 12:38 `Merge branch 'main' into 52400` (-)
 <!-- statusgen:end -->
