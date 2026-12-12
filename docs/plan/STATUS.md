@@ -505,6 +505,7 @@
 | smithbudget | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/bot/task.go`<br>`internal/bot/questboard.go`<br>`internal/bot/runner.go`<br>`internal/bot/smithbudget_test.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_test.go` | - |
 | wpsteps | in-progress | - | `internal/task/act1.go`<br>`internal/task/world.go`<br>`internal/task/cloisterwp_test.go`<br>`internal/task/testdata/plans/act1.txt` | - |
 | act2entry | proposed | - | `internal/splits/splits.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/test-characters.md`<br>`docs/probes/act2-entry-2026-12-12.md`<br>`data/seeds/heldout.d/act2entry.json` | - |
+| splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -564,6 +565,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 73482f50e 12-12 14:13 `Merge agent/splitpromote: Merge branch 'main' into splitpromote` (splitpromote)
+- faa33735a 12-12 14:12 `Merge branch 'main' into splitpromote` (-)
 - f039f832d 12-12 14:06 `Merge agent/act2entry: act2entry: both classes reached Lut Gholein; probe doc, test-characters rows, card result` (act2entry)
 - 468e378b6 12-12 13:24 `Merge agent/wpsteps: wpsteps: remove the Jail and Inner Cloister steps misplaced in the Den chunk` (wpsteps)
 - 7988cda27 12-12 12:40 `Merge agent/uihealth: Merge branch 'main' into 74327` (uihealth)
@@ -572,6 +575,4 @@
 - f4fcbd943 12-12 12:38 `Merge branch 'main' into 52400` (-)
 - 746c70263 12-12 12:27 `Merge agent/docdrift: docdrift: close 12 superseded cards, banner two stale Act 1 docs` (docdrift)
 - feb9ba4e7 12-12 12:27 `Merge agent/smithbudget: smithbudget: card result with old-code failures` (smithbudget)
-- 8c9803254 12-12 12:26 `Merge agent/rel018main: Merge branch 'main' into 74326` (rel018main)
-- 003359468 12-12 12:26 `Merge agent/brgate: Merge branch 'main' into 74328` (brgate)
 <!-- statusgen:end -->
