@@ -467,6 +467,7 @@
 | archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
 | stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
 | recert19 | proposed | - | `docs/process/recert-plan-0.1.9-2026-12-12.md` | - |
+| den-of-evil-arm | proposed | - | `docs/probes/den-of-evil-arm-2026-12-12.md` | - |
 | gateown2 | proposed | - | `docs/research/gate-conflicts-owner-2026-12-12.md` | - |
 | uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
 | softarm | proposed | - | `docs/research/softened-arm-experiment-2026-12-12.md` | - |
@@ -536,14 +537,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aab773607 12-12 08:49 `Merge agent/denarm: Merge branch 'main' into 71916` (denarm)
 - d39540db7 12-12 08:49 `Merge agent/gateown: Merge branch 'main' into TASK-71917` (gateown)
 - 8e513f9ee 12-12 08:48 `Merge agent/softarm: Merge branch 'main' into softarm` (softarm)
 - 01f44f245 12-12 08:48 `Merge agent/uiwinlin: Merge branch 'main' into uiwinlin` (uiwinlin)
 - 6419ed60a 12-12 08:48 `Merge agent/handoff3: Merge branch 'main' into handoff3` (handoff3)
 - e8b471672 12-12 08:48 `Merge agent/recert19: Merge branch 'main' into recert19` (recert19)
+- 27f863716 12-12 08:43 `Merge branch 'main' into 71916` (-)
 - ded66ae3e 12-12 08:43 `Merge branch 'main' into TASK-71917` (-)
 - 34dfcdbb5 12-12 08:43 `Merge branch 'main' into softarm` (-)
 - d2c61486d 12-12 08:43 `Merge branch 'main' into uiwinlin` (-)
-- bebd3e8e2 12-12 08:43 `Merge branch 'main' into handoff3` (-)
-- b5d26c7d3 12-12 08:43 `Merge branch 'main' into recert19` (-)
 <!-- statusgen:end -->

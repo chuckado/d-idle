@@ -51,7 +51,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-18 Upstream PRs (decomp) | 159 | 109 | 27 | 0 | 3 | 0 | 20 | 69% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 129 | 122 | 0 | 0 | 2 | 0 | 5 | 95% | 2026-12-12 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac, TASK-65216 videofpsfix |
 | m-23 Lab ops and tooling | 63 | 24 | 3 | 1 | 2 | 0 | 33 | 38% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
-| m-24 Research and reviews | 93 | 63 | 7 | 0 | 4 | 0 | 18 | 68% | 2026-12-12 | 5 | TASK-25738 setupfail, TASK-50100 brokehero, TASK-32631 cfgscope |
+| m-24 Research and reviews | 94 | 63 | 7 | 0 | 4 | 0 | 19 | 67% | 2026-12-12 | 5 | TASK-25738 setupfail, TASK-50100 brokehero, TASK-32631 cfgscope |
 | m-1 Friends build | 58 | 50 | 0 | 0 | 1 | 0 | 3 | 86% | 2026-12-11 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-14 Proving Ground and lab | 138 | 119 | 5 | 0 | 8 | 0 | 4 | 86% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-15 Town and economy | 67 | 51 | 0 | 0 | 3 | 0 | 9 | 76% | 2026-12-11 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
