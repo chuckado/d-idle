@@ -321,3 +321,21 @@ func TestNoEarlyHireWithoutTrait(t *testing.T) {
 		}
 	}
 }
+
+// Card bosscap: the bot's own revive stops while a failing optional quest holds the gold cap; the player's button does not.
+func TestReviveStopsAtTheSpendCap(t *testing.T) {
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		c := Ctx{PlayerClass: class, Level: 20, Gold: 100000, Knobs: DefaultKnobs()}
+		s := MercState{Known: true, Owned: true, Alive: false, Level: 10}
+		if d, _ := ShouldRevive(s, c, 900); !d.Do {
+			t.Fatalf("%s: no revive without the cap: %+v", class, d)
+		}
+		c.SpendCapped = true
+		if d, _ := ShouldRevive(s, c, 900); d.Do || d.Reason != ReasonSpendCap {
+			t.Fatalf("%s: revived under the cap: %+v", class, d)
+		}
+		if ok, _, _, why := verdict(Inputs{State: s, Ctx: c, Quote: 900}); !ok {
+			t.Fatalf("%s: the player's revive was blocked: %q", class, why)
+		}
+	}
+}

@@ -11,7 +11,14 @@ import (
 func (r *Runner) questAutoOptions() questboard.AutoOptions {
 	q := r.e.Tune.Quests
 	return questboard.AutoOptions{DelaySec: q.AutoDelaySec, AwayMin: q.AwayMin, HoldMin: q.AutoHoldMin, GapMin: q.AutoGapMin, DayCap: q.AutoDayCap,
-		ReleaseMin: q.ParkReleaseMin, ReleaseRetries: q.ParkReleaseRetries, All: q.AutoAll == 1}
+		ReleaseMin: q.ParkReleaseMin, ReleaseRetries: q.ParkReleaseRetries, SpendCap: q.SpendCapFails, SpendRelevel: q.SpendCapLevels, All: q.AutoAll == 1}
+}
+
+// SpendCapped is true while a live quest run has hit the gold cap of quests.spendCapFails (questboard/spendcap.go): the boss
+// purse and the automatic merc revive then stay shut. Never blocks a player's own order.
+func (r *Runner) SpendCapped() bool {
+	rt := r.qbRT()
+	return rt != nil && rt.exec.SpendCapped()
 }
 
 // noteQuestHold tells the board the player paused, resumed or reset: no auto-start for quests.autoHoldMin minutes.
