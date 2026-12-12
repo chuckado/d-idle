@@ -85,6 +85,7 @@ class DidleApp extends StatefulWidget {
     required this.services,
     this.budget,
     this.collapsed,
+    this.ownsServices = true,
   });
   final Tokens tokens;
   final Services services;
@@ -92,6 +93,10 @@ class DidleApp extends StatefulWidget {
   /// Tests inject a budget with a fake clock; null builds one from the environment knobs.
   final EffectsBudget? budget;
   final bool? collapsed;
+
+  /// True when this app tears the services down on close (main builds them for it); a caller that shares or keeps
+  /// services passes false and disposes them itself.
+  final bool ownsServices;
 
   @override
   State<DidleApp> createState() => _DidleAppState();
@@ -110,13 +115,15 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
-    if (s == AppLifecycleState.detached) widget.services.dispose();
+    if (s == AppLifecycleState.detached && widget.ownsServices) {
+      widget.services.dispose();
+    }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    widget.services.dispose();
+    if (widget.ownsServices) widget.services.dispose();
     if (widget.budget == null) _budget.dispose();
     super.dispose();
   }

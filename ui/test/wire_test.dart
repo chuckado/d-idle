@@ -223,6 +223,27 @@ void main() {
 
     tearDown(() {});
 
+    test('dispose during the config fetch opens no stream', () async {
+      final cfg = Completer<ApiConfig>();
+      var opened = 0;
+      final ctl = StreamController<SseSignal>.broadcast(
+        onListen: () => opened++,
+      );
+      final sess = Session(
+        ApiClient('http://127.0.0.1:1'),
+        config: () => cfg.future,
+        events: () => ctl.stream,
+      );
+      final run = sess.run();
+      await tick();
+      sess.dispose();
+      cfg.complete(ApiConfig({'contract': '1.4', 'contractMin': '1.0'}));
+      await run.timeout(const Duration(seconds: 5));
+      expect(opened, 0);
+      expect(ctl.hasListener, isFalse);
+      await ctl.close();
+    });
+
     test('first hello: link ok and one resync; changes carry topics', () async {
       final (w, got) = await started();
       addTearDown(w.session.dispose);
@@ -319,6 +340,34 @@ void main() {
       sv.dispose(); // idempotent: a second call must not throw
     });
 
+    testWidgets('ownsServices:false leaves the services alive on close', (
+      t,
+    ) async {
+      final w = FakeWire();
+      final sv = testServices(wire: w);
+      addTearDown(sv.dispose);
+      t.view.physicalSize = const Size(1280, 800);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final b = EffectsBudget(
+        policy: const EffectsPolicy(glowIdleAfter: Duration.zero),
+      );
+      addTearDown(b.dispose);
+      await t.pumpWidget(
+        DidleApp(
+          tokens: testTokens(),
+          services: sv,
+          budget: b,
+          ownsServices: false,
+        ),
+      );
+      var closed = false;
+      w.session.changes.listen(null, onDone: () => closed = true);
+      await t.pumpWidget(const SizedBox());
+      await t.pump();
+      expect(closed, isFalse);
+    });
+
     testWidgets('the banner follows the link on every section', (t) async {
       final w = FakeWire();
       final sv = testServices(wire: w);
@@ -401,6 +450,18 @@ void main() {
       await listen((s) => s.until(() => s.of<SseHello>().length >= 3));
       expect(srv.lastEventIds[1], '6');
       expect(srv.lastEventIds[2], '6', reason: 'cursor must not jump to 20');
+    });
+
+    test('replayed changes at or below the cursor are dropped', () async {
+      await boot([
+        hello(9) + change(9),
+        hello(11, resumed: true) + change(8) + change(9) + change(10),
+      ]);
+      final s = await listen(
+        (s) => s.until(() => s.of<SseChange>().length >= 2),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(s.of<SseChange>().map((c) => c.seq), [9, 10]);
     });
 
     test(

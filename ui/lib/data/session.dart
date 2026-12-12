@@ -77,7 +77,9 @@ class Session extends ChangeNotifier {
     var failures = 0;
     while (!_stop) {
       try {
-        contract = contractStatus(await _config());
+        final cfg = await _config();
+        if (_stop) break; // disposed during the fetch: never open the stream
+        contract = contractStatus(cfg);
         failures = 0;
         final done = _wake = Completer<void>();
         _sub = _events().listen(

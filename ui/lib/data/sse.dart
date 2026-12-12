@@ -192,6 +192,7 @@ Stream<SseSignal> reconnectingEvents(
   Future<void> loop() async {
     while (!stopped) {
       final parser = SseParser();
+      var resumedConn = false;
       final done = curDone = Completer<Object?>();
       try {
         final bytes = connect(lastSeq < 0 ? null : '$lastSeq');
@@ -209,6 +210,11 @@ Stream<SseSignal> reconnectingEvents(
                 for (final e in parser.add(t)) {
                   final sig = _signal(e, lastSeq);
                   if (sig == null) continue;
+                  if (sig is SseHello) resumedConn = sig.resumed;
+                  // A replay may start at or below the cursor (already delivered): drop those.
+                  if (sig is SseChange && resumedConn && sig.seq <= lastSeq) {
+                    continue;
+                  }
                   attempt = 0;
                   if (ctl.isClosed) continue;
                   ctl.add(sig);
