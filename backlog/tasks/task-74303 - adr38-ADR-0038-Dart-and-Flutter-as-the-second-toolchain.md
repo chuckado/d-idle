@@ -33,5 +33,5 @@ Why: the owner said "File the adr" (2026-12-12) for the Flutter decision. Done w
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ADR 0038 filed and indexed in docs/decisions.md
+- [x] #1 ADR 0038 filed and indexed in docs/decisions.md
 <!-- AC:END -->
