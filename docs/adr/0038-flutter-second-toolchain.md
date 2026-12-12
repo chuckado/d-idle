@@ -20,7 +20,7 @@ Source: owner, 2026-12-10 ~23:00 ("I want a flashy ui", popup "Commit to Flutter
 2. **Separate program.** The UI (`didle-ui`) is a client of the local API only. The web dashboard stays as the phone, stream and remote view and as the fallback when `didle-ui` is missing or fails.
 3. **Toolchain pin.** The exact Flutter SDK is `ui/.flutter-version` (3.50.3 on main, V). `ui/pubspec.lock` is committed and checked with `flutter pub get --enforce-lockfile`; a lock change needs a card. One shared SDK on the lab Mac at a fixed path (`ui/tools/mac.sh`), not one per agent. Pub packages come from pub.dev at build time (U that the runner can reach it; a vendored pub cache is the fallback).
 4. **What CI and agents run.** `ui/tools/mac.sh check` (pub get with enforced lockfile, `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test`) and `ui/tools/gates.sh [--fast]`, one table, exit 1 on a HARD fail (V, ui/tools/README.md). GUI work runs only on the lab Mac mini through `mac.sh`, in its own window, never on the owner's desktop or the MacBook Neo.
-5. **Platforms.** Mac first. Linux (GTK 3) and Windows are planned in docs/research/flutter-windows-linux-plan-2026-12-12.md (queued as agent/uiwinlin, not on main when this ADR was filed). Nothing about Windows is measured (U).
+5. **Platforms.** Mac first. Linux (GTK 3) and Windows are planned in docs/research/flutter-windows-linux-plan-2026-12-12.md (see [the plan](../research/flutter-windows-linux-plan-2026-12-12.md); written, not built). Nothing about Windows is measured (U).
 6. **Gates (owner values, V).** Idle CPU (window focused, nothing moving) <= 10 % of one core; unfocused or background CPU <= 10 %; RSS <= 250 MB (peak of the two idle scenarios). Foreground active use (hover, glow, scroll, animation) is measured and recorded in every UI report but is not a gate. A hard-gate scenario that did not run counts as FAIL.
 7. **Updater.** The signed-update extractor now admits safe relative in-bundle symlinks on darwin, gated, with a second-agent security review: commit a2e3172a9 (branch uiextract, merged as 3b099e60b), hardened by be6bb4a6f (refuse a link over an existing path by Lstat) in `internal/didleupdate/extract.go` (V, git log). APFS behaviour was checked in that card.
 8. **Licence.** Flutter, Dart and the engine are BSD-licensed inside a GPL-3.0-or-later combined work (V decision pack, first lines of the LICENSE files). Whether that is compatible and what notices ship is OPEN (legal reading). THIRD_PARTY.md rows and a legal-note line are needed before the first release that ships `didle-ui`.
@@ -37,7 +37,7 @@ Source: owner, 2026-12-10 ~23:00 ("I want a flashy ui", popup "Commit to Flutter
 ## Consequences
 
 - A second toolchain exists, on the lab Mac mini only for now. The Mac runner is a single machine, so any CI job on it must not be a required check until proven stable.
-- Measured on the real app (S, release build on the lab Mac, 60 s settle, 30 s window): focused-idle CPU 0.23 % and RSS 141.8 MB, unfocused 0.27 % and RSS 141.8 MB (card TASK-69112 uishell result); the flashy slice read RSS 145 to 176 MB and idle or unfocused CPU 1.1 to 1.3 % (card TASK-55100 result, docs/research/flutter-tripwires-and-gates-2026-12-11.md). All inside the gates. Foreground active-use CPU of the shell is not measured. These ran against a fixture viewer, not the live game feed (S).
+- Measured on the real app (S, release build on the lab Mac, 60 s settle, 30 s window): focused-idle CPU 0.23 % and RSS 141.8 MB, unfocused 0.27 % and RSS 141.8 MB (card TASK-69112 uishell result); the flashy slice read RSS 145 to 176 MB and idle or unfocused CPU 1.1 to 1.3 % (card TASK-55100 result, docs/research/flutter-tripwires-and-gates-2026-12-11.md). All inside the gates. Foreground active-use CPU of the shell is not measured. Newer wired app (shell with Live and Vault over one session, cards TASK-71914 and uiwire, 2026-12-12): unfocused CPU 0.17 to 0.30 %, focused idle 0.27 %, RSS 142.8 to 142.9 MB, foreground active 0.27 % (S). These ran against a fixture viewer or fake data, not the live game feed (S).
 - Effects stop animating when unfocused and 5 s after the last input (knob `D2_GLOW_IDLE_S`, V uishell result); redrawing every vsync was measured at 47 % CPU in the spike, which is why.
 - A later switch costs the Dart UI layer only (owner-facing estimate 2026-12-11, "roughly 1x UI effort", U). Design tokens as data, specs, the API and the pixel harness carry over.
 - Cost: a Dart reviewer is needed; SDK disk use on a Mac whose disk was at 97 to 98 % earlier (S decision pack).
@@ -51,18 +51,18 @@ Source: owner, 2026-12-10 ~23:00 ("I want a flashy ui", popup "Commit to Flutter
 
 ## Tripwires
 
-Early one-day tests on the real Mac app, not a reopening of the decision (docs/research/flutter-tripwires-and-gates-2026-12-11.md). Probe results are pending merge (agent/tripprobe; docs/research/flutter-tripwire-probes-2026-12-11.md is not on main), so T1 to T4 and T8 stay untested here.
+Early one-day tests on the real Mac app, not a reopening of the decision (docs/research/flutter-tripwires-and-gates-2026-12-11.md). Probe results are in [flutter-tripwire-probes-2026-12-11.md](../research/flutter-tripwire-probes-2026-12-11.md) (lab Mac mini, release build, 1x display, fake data). Nothing was tested with a real keyboard, a retina panel or the game feed.
 
 | Tripwire | Status |
 |---|---|
-| T1 text input (IME, paste, dead keys) | untested; probe results pending merge (agent/tripprobe) |
-| T2 2x and fractional scaling | untested; probe results pending merge (agent/tripprobe) |
-| T3 VoiceOver / semantics | untested; probe results pending merge (agent/tripprobe) |
-| T4 glow and shaders under load | untested; probe results pending merge (agent/tripprobe) |
+| T1 text input (IME, paste, dead keys) | partly: only simulated text-input channel tests (typing with accents, emoji, 1000 characters, composition, paste, undo, word and line jumps; 5 tests pass, V); real keyboard, IME, dead keys, selection toolbar and drag-select NOT tested (U); one Option+Left oddity, likely harness-only (U) |
+| T2 2x and fractional scaling | partly: ratios 1, 1.5 and 2 simulated on a 1x display at 4 window sizes; layout identical, no overflow, the 1 px divider renders as expected (V); real Retina panel and mixed-DPI drag NOT tested (U) |
+| T3 VoiceOver / semantics | untested |
+| T4 glow and shaders under load | partly: the budget stops the glow about 4.95 s after input, settled idle CPU 1.0 % (15.8 to 18.0 % without the budget), RSS about 148 MB, 0 frames over 16.7 ms (V); the load test is weak (4 busy loops on 10 cores left the app uncontended), and real pointer input and game-sized load are NOT tested (U); the glow there is a painter, not a fragment shader |
 | T5 Linux GTK 3 packaging, font edges | partly: spike `ldd` 76 libraries none missing, text edges 3.0 to 3.8 % pixels differ Mac vs Linux (S); clean-distro test untested |
 | T6 codesign and notarization with in-bundle symlinks | spike ad-hoc `codesign --verify --strict --deep` passed, extracted copy passed (S); real bundle, Developer ID, notarization untested |
 | T7 window chrome, menus, tray | untested |
-| T8 memory and startup with the game feed | untested; probe results pending merge (agent/tripprobe) |
+| T8 memory and startup with the game feed | partly: week-one numbers on fake data, idle or unfocused CPU 0.17 to 0.33 %, RSS 137 to 153 MB (S, cards above); the live game feed and startup time NOT measured (U) |
 | T9 custom painting freedom | partly: shader glow built in the flashy slice (S); five-idea test untested |
 | T10 this ADR | filed |
 

@@ -351,6 +351,7 @@ docs/act3.md  credit-runner  act3portal
 docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
 docs/adr/0037-release-gates-and-night-window.md  user  decisions1210
 docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38
+docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38b
 docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
 docs/contracts/combat-loop.md  live-agent  engagefix
@@ -623,6 +624,7 @@ docs/releases/0.1.6-neo-checklist.md  credit-runner  neocheck
 docs/releases/0.1.7-draft.md  credit-runner  trayfix
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
+docs/releases/0.1.7.md  credit-runner  75300
 docs/releases/0.1.7.md  credit-runner  rel017main
 docs/releases/0.1.8-draft.md  credit-runner  notes018e
 docs/releases/0.1.8-draft.md  credit-runner  notes018f
@@ -1314,6 +1316,7 @@ tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  relfix
 tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
+tools/didle-release-meta_test.sh  credit-runner  relmetafix
 tools/emu/cf_council.py  credit-runner  councilfix
 tools/emu/cf_run.sh  credit-runner  councilfix
 tools/emu/council_rounds.expect  credit-runner  prnext3
@@ -1519,6 +1522,7 @@ tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uisdk
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
+ui/lib/app.dart  credit-runner  uiquests
 ui/lib/app.dart  credit-runner  uishell
 ui/lib/app.dart  credit-runner  uiwire2
 ui/lib/data/  credit-runner  uiclient
@@ -1540,6 +1544,7 @@ ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uiwire2
 ui/lib/panels/live.dart  credit-runner  uilive
 ui/lib/panels/quest_strip.dart  credit-runner  uilive
+ui/lib/panels/quests.dart  credit-runner  uiquests
 ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/shell.dart  credit-runner  uiwire2
 ui/lib/panels/vault.dart  credit-runner  fwvault
@@ -1587,13 +1592,17 @@ ui/test/live_support.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uilive
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
+ui/test/quests_test.dart  credit-runner  uiquests
 ui/test/shell_golden_test.dart  credit-runner  uishell
 ui/test/shell_golden_test.dart  credit-runner  uiwire2
+ui/test/shell_test.dart  credit-runner  uiquests
 ui/test/shell_test.dart  credit-runner  uishell
 ui/test/shell_test.dart  credit-runner  uiwire2
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/vault_golden_test.dart  credit-runner  fwvault
+ui/test/wire_support.dart  credit-runner  uiquests
 ui/test/wire_support.dart  credit-runner  uiwire2
+ui/test/wire_test.dart  credit-runner  uiquests
 ui/test/wire_test.dart  credit-runner  uiwire2
 ui/tools/  credit-runner  uigates
 ui/tools/mac.sh  credit-runner  uiwire2
