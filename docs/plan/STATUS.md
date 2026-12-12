@@ -472,6 +472,7 @@
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
+| handoff3 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -532,7 +533,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6419ed60a 12-12 08:48 `Merge agent/handoff3: Merge branch 'main' into handoff3` (handoff3)
 - e8b471672 12-12 08:48 `Merge agent/recert19: Merge branch 'main' into recert19` (recert19)
+- bebd3e8e2 12-12 08:43 `Merge branch 'main' into handoff3` (-)
 - b5d26c7d3 12-12 08:43 `Merge branch 'main' into recert19` (-)
 - e4253bb83 12-12 00:55 `Merge agent/relfix: didle-release: sign and draft run when mac is skipped` (relfix)
 - 46a255660 12-12 00:34 `Merge agent/uisignfix: uisignfix: clear CI env in TestMacappUIIsOptional` (uisignfix)
@@ -540,6 +543,4 @@
 - 46125f6de 12-11 23:32 `Merge branch 'main' into 69116` (-)
 - a5a51e725 12-11 23:32 `Merge agent/stack19c: Merge branch 'main' into stack19c` (stack19c)
 - 0dfea3bf4 12-11 23:31 `Merge branch 'main' into stack19c` (-)
-- c7403ca96 12-11 23:24 `Merge agent/flakefix: Merge branch 'main' into flakefix` (flakefix)
-- b9860e114 12-11 23:24 `Merge agent/utcdate: compute today in UTC in the date gates` (utcdate)
 <!-- statusgen:end -->

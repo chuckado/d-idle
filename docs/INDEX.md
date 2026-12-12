@@ -1198,7 +1198,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [guarded-proposals.md](process/guarded-proposals.md): Guarded-file proposals from the roadmap decisions (2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
 - [gui-drill-isolation.md](process/gui-drill-isolation.md): GUI drill isolation
 - [hammerdin-support.md](process/hammerdin-support.md): Paladin Hammerdin: what the engine plays, and what a later card must build (status: current (card hammer1, 2026-11-20; Fable roadmap Q8, class 3 after the Sorceress fire build and the...)
-- [handoff-2026-12-12.md](process/handoff-2026-12-12.md): Handoff for Saturday 2026-12-12 (read this first) (status: current, docs only. Rewritten Friday 2026-12-11 about 22:30 EST from the coordinator log...)
+- [handoff-2026-12-12.md](process/handoff-2026-12-12.md): Handoff for Saturday 2026-12-12 (read this first) (status: current, docs only. Refreshed Saturday 2026-12-12 at about 01:00 EST from the coordinator log...)
 - [held-merge-rehearsal-2026-12-10.md](process/held-merge-rehearsal-2026-12-10.md): Held 0.1.8 merge rehearsal, 2026-12-10 (status: one-off record. Rehearsed on a throwaway branch off origin/main (e1fc1b206), never pushed or queued; held...)
 - [hooks.md](process/hooks.md): Hooks (change card `hooks`) (status: current since OpenSpec removal stage 5 (2026-11-04): changecheck and `openspec/` are gone; the pre-push...)
 - [input-verbs2.md](process/input-verbs2.md): Input verbs, second set: buy, sell, waypoint, portal, pickup (Q13, ADR 0021; 2026-11-21) (status: candidate. Fork branch `didle/input-verbs2-20261121` (private remote only, never upstream without the...)
