@@ -244,8 +244,12 @@ func TestClearIdleQuietWhileMoving(t *testing.T) {
 	defer g.finish()
 	g.r.Start(farm("Blood Moor"))
 	g.waitFor("exploring", func() bool { return g.w.count("explore") > 3 })
+	// Lockstep: the fake clock only advances while the explorer keeps stepping, so a loaded box that starves the explorer
+	// goroutine cannot make fake time run away from the hero's movement.
 	for i := 0; i < 100; i++ {
+		n := g.w.count("explore")
 		g.e.Clock.Sleep(time.Second)
+		g.waitFor("another explore step", func() bool { return g.w.count("explore") > n })
 	}
 	if h := g.r.Health(); h.LadderStep != 0 {
 		t.Fatalf("ladder %d while moving", h.LadderStep)
