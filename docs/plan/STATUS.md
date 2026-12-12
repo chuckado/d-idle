@@ -504,6 +504,10 @@
 | uiports | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/wire_test.dart` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | tapflake | proposed | - | `internal/watch/tapcapture.go`<br>`internal/watch/tapcapture_test.go` | - |
+| timingwave2 | proposed | - | `internal/watch/vaultapi_test.go`<br>`internal/nav/fixemptyplan_test.go`<br>`internal/viewport/viewport_test.go`<br>`cmd/d2bot/bus_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/etherwire_test.go` | - |
+| agentsadr38 | proposed | - | `AGENTS.md` | - |
+| cardclose3 | proposed | - | `backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md`<br>`backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md`<br>`backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md` | - |
+| flalerts | proposed | - | `ui/lib/panels/alerts.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/alerts_test.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -563,14 +567,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 3093cf143 12-12 11:20 `Merge agent/monfid2: Merge branch 'main' into 1731` (monfid2)
-- 86812f05b 12-12 11:20 `Merge agent/codexchecks: Merge branch 'main' into 2009` (codexchecks)
-- eb659b834 12-12 11:20 `Merge agent/phrozenkb: Merge branch 'main' into 2008` (phrozenkb)
-- 025fd96c7 12-12 11:20 `Merge agent/kooloroutes: Merge branch 'main' into 2007` (kooloroutes)
-- f55b93faa 12-12 11:20 `Merge agent/spissues: Merge branch 'main' into 2006` (spissues)
-- 1e91104c8 12-12 11:16 `Merge branch 'main' into 1731` (-)
-- 640601986 12-12 11:16 `Merge branch 'main' into 2009` (-)
-- 883ae1996 12-12 11:16 `Merge branch 'main' into 2008` (-)
-- 5f65467ec 12-12 11:16 `Merge branch 'main' into 2007` (-)
-- 84e8082b7 12-12 11:16 `Merge branch 'main' into 2006` (-)
+- 4c3acf122 12-12 11:45 `Merge agent/uialerts: Merge branch 'main' into flalerts` (uialerts)
+- cbe3d27ab 12-12 11:45 `Merge agent/enginehaz: Merge branch 'main' into 2050` (enginehaz)
+- 751417866 12-12 11:45 `Merge agent/earlyrules: Merge branch 'main' into 2049` (earlyrules)
+- 54df8b98f 12-12 11:44 `Merge agent/progresswatch: Merge branch 'main' into 2046` (progresswatch)
+- 6a44ced86 12-12 11:41 `Merge branch 'main' into flalerts` (-)
+- 928d4ff92 12-12 11:41 `Merge branch 'main' into 2050` (-)
+- 04415dbba 12-12 11:41 `Merge branch 'main' into 2049` (-)
+- 372fa6062 12-12 11:41 `Merge branch 'main' into 2046` (-)
+- 285ef2ae2 12-12 11:40 `Merge agent/priorartprocess: Merge branch 'main' into 2001` (priorartprocess)
+- d9929c375 12-12 11:40 `Merge agent/cardclose: Merge branch 'main' into 74324` (cardclose)
 <!-- statusgen:end -->

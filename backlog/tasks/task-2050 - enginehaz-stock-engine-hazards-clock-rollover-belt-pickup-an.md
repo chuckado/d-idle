@@ -17,6 +17,7 @@ no_milestone: "prior art follow-up from priorartother; the coordinator picks the
 branch: agent/enginehaz
 lane: next
 verified: U
+result: "tools/enginehaz/clockcheck.sh (host uptime vs 2^31 ms, --selftest with fake values) and docs/research/enginehaz-2026-12-05.md (hazards tagged S or U for d2d and Wine). Offline; nothing run on a game, d2d and Wine questions stay U."
 owns:
   - "tools/enginehaz/clockcheck.sh"
   - "docs/research/enginehaz-2026-12-05.md"
@@ -33,7 +34,7 @@ Consumer: enginehaz itself (the data file it writes is read by the bot).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Clock check script and test with fake values
-- [ ] #2 Doc with V or U for each hazard on d2d
-- [ ] #3 No private hostnames
+- [x] #1 Clock check script and test with fake values
+- [x] #2 Doc with V or U for each hazard on d2d
+- [x] #3 No private hostnames
 <!-- AC:END -->

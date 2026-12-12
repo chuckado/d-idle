@@ -22,6 +22,9 @@ owns:
   - "docs/research/earlyrules-2026-12-05.md"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "criterion 3 (two-class test) needs the Go reader, outside owns; data file is not wired yet"
+result: "Offline, code read only (no live log): rules 1 and 2 PARTIAL, rule 3 exists; data-only earlyrules.json with defaults = today. Not verified live, not wired."
 ---
 
 ## Description
@@ -33,7 +36,7 @@ Consumer: earlyrules itself (the data file it writes is read by the bot).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 List of rules with V for ours (log line) or U
-- [ ] #2 Missing rules as profile fields
+- [x] #1 List of rules with V for ours (log line) or U
+- [x] #2 Missing rules as profile fields
 - [ ] #3 Test with two classes
 <!-- AC:END -->
