@@ -711,6 +711,7 @@ docs/research/data/ui-sidebyside-live.png  credit-runner  uipics
 docs/research/data/ui-sidebyside-quest.png  credit-runner  uipics
 docs/research/data/ui-sidebyside-vault.png  credit-runner  uipics
 docs/research/death-is-inevitable-act1-2026-12-11.md  credit-runner  deathprice
+docs/research/decomp-tyrael-door-2026-12-12.md  credit-runner  tyraeldoor
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  refuted58
@@ -1161,7 +1162,9 @@ internal/merc/logs_test.go  credit-runner  andystage
 internal/nav/  credit-runner  navexec
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
+internal/nav/coverage_test.go  credit-runner  navracefast
 internal/nav/evasive_test.go  credit-runner  wiredeliv
+internal/nav/execpairs_test.go  credit-runner  navracefast
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/farside_test.go  credit-runner  navbot
@@ -1177,6 +1180,8 @@ internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
 internal/nav/teleport.go  credit-runner  wiredeliv
+internal/nav/transition_acts_test.go  credit-runner  navracefast
+internal/nav/transition_test.go  credit-runner  navracefast
 internal/nav/walk.go  credit-runner  wiredeliv
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic

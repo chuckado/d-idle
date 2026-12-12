@@ -58,6 +58,9 @@ func TestCoverageRegressionPairs(t *testing.T) {
 		"wall corner": {"224:77>78@waypoint#1", "230:106>105@waypoint#1", "228:10>4@tile>5"},
 	}
 	for name, keys := range groups {
+		if raceEnabled { // one pair of each group under -race (card navracefast): the sim is five to ten times slower
+			keys = keys[:1]
+		}
 		t.Run(name, func(t *testing.T) {
 			for _, k := range keys {
 				t.Run(fmt.Sprint(k), func(t *testing.T) { pairArrives(t, k) })
