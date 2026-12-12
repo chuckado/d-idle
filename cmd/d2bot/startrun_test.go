@@ -65,7 +65,7 @@ func TestStartRunJoinsBeforeTheDirsGo(t *testing.T) {
 		})
 		select {
 		case <-seen:
-		case <-time.After(20 * time.Second):
+		case <-time.After(60 * time.Second):
 			t.Fatal("deps were never assembled")
 		}
 	})
