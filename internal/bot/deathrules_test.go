@@ -7,13 +7,13 @@ import (
 	"d2lod-bot/internal/supply"
 )
 
-// profilePlanner answers each supply profile with its own healing minimum, so a test sees which profile a caller asked for.
-type profilePlanner struct {
+// healingByProfile answers each supply profile with its own healing minimum, so a test sees which profile a caller asked for.
+type healingByProfile struct {
 	Townsman
 	healing map[string]int
 }
 
-func (p profilePlanner) SupplyPlan(_ *d2.Snapshot, profile string, _ int) (supply.Plan, error) {
+func (p healingByProfile) SupplyPlan(_ *d2.Snapshot, profile string, _ int) (supply.Plan, error) {
 	return supply.Plan{Lines: []supply.PlanLine{{Line: supply.Healing, Min: p.healing[profile]}}}, nil
 }
 
@@ -23,7 +23,7 @@ func TestRoadGateIgnoresTheAndarielKit(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		g := newRig(t)
 		g.r.e.Tune.Town.Plan = 2
-		g.r.d.Town = profilePlanner{Townsman: g.r.d.Town, healing: map[string]int{"monastery_road": 3, "andariel": 5}}
+		g.r.d.Town = healingByProfile{Townsman: g.r.d.Town, healing: map[string]int{"monastery_road": 3, "andariel": 5}}
 		g.w.set(func(w *world) { w.class, w.level = class, 17 })
 		g.r.poll()
 		s := g.r.latest()
