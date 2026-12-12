@@ -395,6 +395,7 @@ func TestPovertyAdviceSellsThenPlaysLean(t *testing.T) {
 
 func TestHealOnlyTripSuppressedAfterIdleTrips(t *testing.T) {
 	tu := DefaultTuning()
+	tu.HealPortalPct = 0 // this test is about the idle-trip rule, not the portal line
 	in := with(func(i *Input) { i.Life = 27; i.MaxLife = 60; i.Belt = Belt{HP: 3, MP: 1}; i.Gold = 5 })
 	if tr := TownTripTrigger(in, tu); !tr.Go {
 		t.Skipf("baseline does not trip (%s); nothing to suppress", tr.Reason)
@@ -627,6 +628,51 @@ func TestAttackChoiceEarlyCasterSwings(t *testing.T) {
 			if got := AttackChoice(in, tu); got.Kind != c.want {
 				t.Errorf("%v %s: got %v (%s), want %v", class, c.name, got.Kind, got.Reason, c.want)
 			}
+		}
+	}
+}
+
+// Potion policy A: a heal-only trip (kit fine, only life low) takes a portal scroll only below HealPortalPct; above it
+// the hero walks near town or carries on. Two builds; fails on the old rule (every heal trip portals).
+func TestHealOnlyTripPortalLine(t *testing.T) {
+	tu := DefaultTuning()
+	pal := func(i *Input) { i.Class = d2.Paladin; i.Skills = nil; i.Belt = Belt{HP: 3, MP: 0} }
+	builds := []struct {
+		name string
+		f    func(*Input)
+	}{{"sorceress", func(*Input) {}}, {"paladin", pal}}
+	for _, b := range builds {
+		mk := func(life int, near bool) Input {
+			return with(func(i *Input) { b.f(i); i.MaxLife = 100; i.Life = life; i.NearTown = near })
+		}
+		cases := []struct {
+			name   string
+			in     Input
+			goes   bool
+			method TripMethod
+		}{
+			{"46 percent, far: carries on", mk(46, false), false, NoTrip},
+			{"46 percent, near town: walks", mk(46, true), true, ByWalk},
+			{"30 percent: portal", mk(30, false), true, ByPortal},
+			{"30 percent, near town: portal", mk(30, true), true, ByPortal},
+		}
+		for _, c := range cases {
+			got := TownTripTrigger(c.in, tu)
+			if got.Go != c.goes || (c.goes && got.Method != c.method) {
+				t.Errorf("%s %s: got %+v", b.name, c.name, got)
+			}
+		}
+		// the potion floor still portals at any life
+		low := mk(46, false)
+		low.Belt.HP = 0
+		if got := TownTripTrigger(low, tu); !got.Go || got.Method != ByPortal {
+			t.Errorf("%s: potion floor must portal: %+v", b.name, got)
+		}
+		// knob 0 = old rule
+		off := tu
+		off.HealPortalPct = 0
+		if got := TownTripTrigger(mk(46, false), off); !got.Go || got.Method != ByPortal {
+			t.Errorf("%s: knob 0 must keep the old rule: %+v", b.name, got)
 		}
 	}
 }
