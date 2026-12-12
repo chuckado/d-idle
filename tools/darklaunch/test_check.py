@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tests: python3 -I tools/darklaunch/test_check.py"""
+import io
 import json
 import os
 import shutil
@@ -12,6 +13,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check  # noqa: E402
+import report  # noqa: E402
 import ledger as L  # noqa: E402
 import migrate  # noqa: E402
 
@@ -252,6 +254,22 @@ class UTCToday(unittest.TestCase):
 
         with mock.patch.object(check, "datetime", Clock):
             self.assertEqual(check.utc_today().isoformat(), "2026-12-12")
+
+
+class ReportToday(unittest.TestCase):
+    def test_report_uses_the_utc_date_without_today(self):
+        # Same rule as check.py: without --today the age is counted from the UTC date (12-12), not the local one.
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "data", "darklaunch"))
+        with open(os.path.join(d, "data", "darklaunch", "a.b.json"), "w") as f:
+            json.dump(item(dark_since="2026-12-01", review_by="2026-12-20"), f)
+        out = io.StringIO()
+        with mock.patch.object(check, "utc_today", return_value=date(2026, 12, 12)) as ut, \
+                mock.patch("sys.stdout", out):
+            report.main(["--ledger", os.path.join(d, "data", "darklaunch"), "--state", ""])
+        shutil.rmtree(d, ignore_errors=True)
+        ut.assert_called_once_with()
+        self.assertRegex(out.getvalue(), r"\n\s+11  a\.b ")
 
 
 if __name__ == "__main__":

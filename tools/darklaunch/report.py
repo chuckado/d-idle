@@ -6,9 +6,10 @@ Merged view: the design rows in git plus the runtime state of the flip tool's st
 import argparse
 import os
 import sys
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check as C  # noqa: E402
 import expiring as X  # noqa: E402
 import ledger as L  # noqa: E402
 
@@ -34,7 +35,7 @@ def main(argv=None):
     ap.add_argument("--today", default=None)
     ap.add_argument("--all", action="store_true")
     a = ap.parse_args(argv)
-    today = L.parse_date(a.today) if a.today else date.today()
+    today = L.parse_date(a.today) if a.today else C.utc_today()
     items = L.rows(a.ledger, a.state or None)
     rs = rows(items, today, a.all)
     print(f"{'age(d)':>6}  {'name':<28} {'status':<7} {'met':<4} {'owner':<12} due")

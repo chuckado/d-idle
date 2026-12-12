@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Turns the owner's pasted output of the real update drill (block in docs/process/update-drill-neo.md) into the G5 evidence doc
 # docs/probes/update-drill-real-<date>-<host>.md. `GATE G5: MET` only when every required check below holds, else PARTIAL plus the
-# list of misses. Data rule (owner decision 2026-12-11): see the RULE text below. Redacts lines with 'token=' and home paths; reads one file, writes one file, no network, no game.
+# list of misses. Data rule (owner decision 2026-12-11): see the RULE text below. Redacts lines with 'token=' and home paths (to $HOME, %USERPROFILE%, since leakcheck flags a masked user dir); reads one file, writes one file, no network, no game.
 # Usage: tools/updatedrill-evidence.sh PASTE.txt [--host macos] [--date YYYY-MM-DD] [--out-dir DIR] [--note TEXT]
 set -eu
 paste=${1:-}; [ -n "$paste" ] && [ -f "$paste" ] || { sed -n '2,6p' "$0" >&2; exit 2; }
@@ -13,7 +13,7 @@ while [ $# -gt 0 ]; do
 done
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 # redact first; everything after works on the clean copy
-sed -E -e '/token=/c\[line with a login token removed]' -e 's#/(Users|home)/[^/ "]+#/\1/USER#g' -e 's/\r$//' "$paste" > "$tmp/clean"
+sed -E -e '/token=/c\[line with a login token removed]' -e 's#[A-Za-z]:[\\/]Users[\\/][^\\/ "]+#%USERPROFILE%#g' -e 's#/(Users|home)/[^/ "]+#$HOME#g' -e 's/\r$//' "$paste" > "$tmp/clean"
 # split into sections at '@@ name' lines
 awk -v d="$tmp" '/^@@ /{f=d "/s." $2; printf "" > f; next} f{print >> f}' "$tmp/clean"
 sec() { [ -f "$tmp/s.$1" ] && cat "$tmp/s.$1" || true; }

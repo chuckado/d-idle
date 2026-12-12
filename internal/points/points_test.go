@@ -189,8 +189,11 @@ type fake struct {
 }
 
 func (f *fake) desk(t *testing.T, dir string) *Desk {
+	now := time.Unix(1000, 0)
 	return NewDesk(Config{
 		Hero: "Palli", T: tables(), Dir: dir,
+		Now:    func() time.Time { return now },
+		Sleep:  func(_ context.Context, w time.Duration) error { now = now.Add(w); return nil },
 		Player: func() *d2.Player { q := f.p; return &q },
 		Fresh:  func(context.Context) (*d2.Player, error) { q := f.p; return &q, nil },
 		Busy:   func() bool { return f.busy },
