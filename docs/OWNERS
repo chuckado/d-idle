@@ -1238,6 +1238,7 @@ internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
 internal/task/  credit-runner  mercplayer
+internal/task/act1.go  credit-runner  wpsteps
 internal/task/act2.go  live-agent  act2chain
 internal/task/act3.go  credit-runner  act3portal
 internal/task/act3.go  credit-runner  w-act3
@@ -1246,9 +1247,12 @@ internal/task/act3_test.go  credit-runner  act3portal
 internal/task/act3_test.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  w-act3b
 internal/task/act3town_test.go  credit-runner  act3portal
+internal/task/cloisterwp_test.go  credit-runner  wpsteps
 internal/task/gate.go  credit-runner  brgate
 internal/task/gate_test.go  credit-runner  brgate
 internal/task/openandtake_test.go  live-agent  act2chain
+internal/task/testdata/plans/act1.txt  credit-runner  wpsteps
+internal/task/world.go  credit-runner  wpsteps
 internal/town  credit-runner  akaraheal
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
