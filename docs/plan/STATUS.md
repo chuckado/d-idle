@@ -564,6 +564,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 381e3cb55 12-12 11:40 `Merge agent/planswitchdrill: Merge branch 'main' into planswitchdrill` (planswitchdrill)
+- 5902a2118 12-12 11:37 `Merge branch 'main' into planswitchdrill` (-)
 - 7caf2e71e 12-12 11:23 `Merge agent/timingwave2: Merge branch 'main' into 74320` (timingwave2)
 - 0c2462f9f 12-12 11:22 `Merge branch 'main' into 74320` (-)
 - 3093cf143 12-12 11:20 `Merge agent/monfid2: Merge branch 'main' into 1731` (monfid2)
@@ -572,6 +574,4 @@
 - 025fd96c7 12-12 11:20 `Merge agent/kooloroutes: Merge branch 'main' into 2007` (kooloroutes)
 - f55b93faa 12-12 11:20 `Merge agent/spissues: Merge branch 'main' into 2006` (spissues)
 - 1e91104c8 12-12 11:16 `Merge branch 'main' into 1731` (-)
-- 640601986 12-12 11:16 `Merge branch 'main' into 2009` (-)
-- 883ae1996 12-12 11:16 `Merge branch 'main' into 2008` (-)
 <!-- statusgen:end -->
