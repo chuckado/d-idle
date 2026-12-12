@@ -347,6 +347,7 @@ data/sweeps/trend.jsonl  credit-runner  sweepnight
 data/ui-flutter-vault-tooltip.png  credit-runner  fwvault
 deploy/d2d-container  credit-runner  sockpath
 deploy/d2d-container/**  credit-runner  w-lastchar
+docs/act2.md  pro-runner  durielhp
 docs/act3.md  credit-runner  act3portal
 docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
 docs/adr/0037-release-gates-and-night-window.md  user  decisions1210
@@ -391,6 +392,7 @@ docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
 docs/live-checks.md  credit-runner  relreviewer
+docs/liveruns-checks.md  pro-runner  durielhp
 docs/modevars.md  credit-runner  hcwire
 docs/nav-transitions.md  credit-runner  navexec
 docs/probes/  credit-runner  skb-unsupported
@@ -850,6 +852,8 @@ internal/boss/act1.go  credit-runner  bossnotes57
 internal/boss/act2.go  credit-runner  durfix
 internal/boss/act2.go  credit-runner  radfix
 internal/boss/act2.go  credit-runner  summfix
+internal/boss/act2.go  pro-runner  durielhp
+internal/boss/act2_test.go  pro-runner  durielhp
 internal/boss/act3.go  credit-runner  w-act3
 internal/boss/act3.go  credit-runner  w-act3b
 internal/boss/act3_test.go  credit-runner  w-act3

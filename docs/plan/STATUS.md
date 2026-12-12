@@ -107,6 +107,7 @@
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
+| durielhp | in-progress | - | `internal/boss/act2.go`<br>`internal/boss/act2_test.go`<br>`docs/act2.md`<br>`docs/liveruns-checks.md` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | dangerscore | in-progress | - | `internal/combat/danger.go`<br>`internal/combat/danger_test.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/safety.go`<br>`internal/combat/crowd.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/dodge.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`docs/probes/dangerscore-2026-12.md`<br>`docs/research/danger-score-2026-12-05.md`<br>`docs/research/danger-score-fight-decisions-2026-12-08.md`<br>`docs/probes/dangerscore-2026-12.rows.json`<br>`data/darklaunch/combat.dangerScore.json`<br>`data/seeds/heldout.d/dangerscore.json`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/smokegame.go`<br>`cmd/d2scenario/herostage_test.go` | - |
@@ -558,6 +559,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2d90d1f90 12-12 11:11 `Merge agent/durielhp: Merge branch 'main' into 1871` (durielhp)
+- 3c4fdc8c3 12-12 11:09 `Merge branch 'main' into 1871` (-)
 - 233d6b4c7 12-12 11:04 `Merge agent/spbuilds: Merge branch 'main' into 2002` (spbuilds)
 - 6f5437804 12-12 11:03 `Merge agent/pinfight: Merge branch 'main' into 2241` (pinfight)
 - c5061e7f5 12-12 11:03 `Merge agent/nestdepth: Merge branch 'main' into 2240` (nestdepth)
@@ -566,6 +569,4 @@
 - 03e7cb61f 12-12 11:00 `Merge branch 'main' into 2241` (-)
 - 8a8c54f86 12-12 11:00 `Merge branch 'main' into 2240` (-)
 - 14e95ba7f 12-12 11:00 `Merge branch 'main' into flsettings` (-)
-- 4b50cb971 12-12 10:53 `Merge origin/main into agent/uisettings (keep Quests and Settings)` (-)
-- 4f39c504e 12-12 10:50 `Merge agent/arrivalcrowd: Merge branch 'main' into 1894` (arrivalcrowd)
 <!-- statusgen:end -->
