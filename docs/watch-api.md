@@ -38,11 +38,14 @@
 | `farm_reset_off` | `cmd/d2bot/glancewire_farmoff.go` | the farm reset is off |
 | `vault_keep` | `cmd/d2bot/vaultkeep.go` | a Keep waits |
 | `vault_sell` | `cmd/d2bot/vaultkeep.go` | a sell prompt waits |
+| `merc_hire` | `cmd/d2bot/mercrows.go` | the free Rogue is on offer and waits for the player's claim |
+| `merc_revive` | `cmd/d2bot/mercrows.go` | the merc is dead and the player decides on the revive |
 | `gear` | `cmd/d2bot` repair wiring | gear is worn down |
 | `quest_auto` | `internal/questboard` | an auto-start countdown |
 | `quest_away` | `internal/questboard` | the while-you-were-away card |
 | `quest_blocked` | `internal/questboard` | a quest chunk is blocked |
 | `quest_choice` | `internal/questboard` | an item choice waits |
+| `quest_gaveup` | `internal/questboard` | the bot gave up on an optional quest (spend cap) |
 | `quest_handin` | `internal/questboard` | a hand-in waits for the tap |
 | `quest_handin_failed` | `internal/questboard` | a hand-in failed |
 | `quest_offer` | `internal/questboard` | a quest is on offer |
