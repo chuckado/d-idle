@@ -24,6 +24,8 @@ exclusive:
   - "instance:i1"
   - "d2d-control-socket"
 contracts: []
+partial: true
+partial_reason: "card only; the live drill needs a night window and a free hidden instance"
 result: "card created; drill not run; needs a night window and a free hidden instance (owner go for the night)"
 ---
 
