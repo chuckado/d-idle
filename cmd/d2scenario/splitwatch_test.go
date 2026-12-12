@@ -2,6 +2,8 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -64,4 +66,24 @@ func scenarioProv(p string) (string, error) { return scenario.ProvenanceSetup(p)
 
 func stagedFor(setup string) scenario.StagedSave {
 	return scenario.StagedSave{Key: "k", Setup: setup, SHA256: strings.Repeat("a", 64)}
+}
+
+func TestSplitStopResultRecordsLedgerCount(t *testing.T) {
+	tr := filepath.Join(t.TempDir(), "x.bot.log")
+	if err := os.WriteFile(tr, []byte(stopLog), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, n := range []int{0, 1, 4, -1} {
+		res := splitStopResult(tr, "act2_entry", n, scenario.Result{})
+		if res.Status != scenario.Blocked || res.Cause != scenario.CauseHarness || res.State == nil || res.State.WritesAfterStart != n {
+			t.Fatalf("n=%d: %+v", n, res)
+		}
+		if !strings.Contains(res.Reason, "after split act2_entry") || !strings.Contains(res.Reason, "writes after start: "+writesText(n)) {
+			t.Errorf("n=%d reason %q", n, res.Reason)
+		}
+		b, err := json.Marshal(res)
+		if err != nil || !strings.Contains(string(b), fmt.Sprintf(`"writes_after_start":%d`, n)) {
+			t.Errorf("n=%d json %s %v", n, b, err)
+		}
+	}
 }
