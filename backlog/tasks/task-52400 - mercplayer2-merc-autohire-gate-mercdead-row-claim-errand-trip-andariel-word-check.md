@@ -1,10 +1,13 @@
 ---
 id: TASK-52400
-title: 'mercplayer2: merc.autoHire gate, merc:dead row, claim errand trip, Andariel word check'
-status: In Progress
+title: >-
+  mercplayer2: merc.autoHire gate, merc:dead row, claim errand trip, Andariel
+  word check
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T02:30:00Z'
+updated_date: '2026-12-12T18:02:00Z'
 labels:
   - bot
   - feature

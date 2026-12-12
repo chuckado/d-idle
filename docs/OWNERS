@@ -837,7 +837,6 @@ docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch-api.md  credit-runner  apiadd2
 docs/watch-api.md  credit-runner  apifields
-docs/watch-api.md  credit-runner  mercplayer
 docs/watch.md  credit-runner  apiadd
 docs/watch.md  credit-runner  apiadd2
 docs/watch.md  credit-runner  apifields
@@ -1302,7 +1301,6 @@ internal/watch/testdata/config.json  credit-runner  apiresume
 internal/watch/testdata/config.json  credit-runner  apisse
 internal/watch/testdata/contract/  credit-runner  apicontract
 internal/watch/testdata/quests/  credit-runner  act34auto
-internal/watch/testdata/routes.tsv  credit-runner  mercplayer
 internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
 internal/watch/vaultapi_test.go  credit-runner  timingwave2
@@ -1439,12 +1437,14 @@ tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/morning.sh  credit-runner  morning0117
 tools/morning.sh  credit-runner  nightfix
+tools/morning.sh  credit-runner  nightharden
 tools/morning.sh  credit-runner  nighttools
 tools/morning.sh  credit-runner  portable
 tools/morning.sh  credit-runner  portable2
 tools/morning.sh  credit-runner  rowmetrics
 tools/morning.sh  credit-runner  stallfreeze
 tools/morning_test.sh  credit-runner  morning0117
+tools/morning_test.sh  credit-runner  nightharden
 tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
 tools/morning_test.sh  credit-runner  stallfreeze
@@ -1456,12 +1456,14 @@ tools/night-precheck_test.sh  credit-runner  precheck
 tools/night-precheck_test.sh  credit-runner  quietpub
 tools/night.sh  credit-runner  longrows
 tools/night.sh  credit-runner  nightfix
+tools/night.sh  credit-runner  nightharden
 tools/night.sh  credit-runner  nightproof
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  paladintools
 tools/night.sh  credit-runner  portable
 tools/night.sh  credit-runner  portable2
+tools/night_test.sh  credit-runner  nightharden
 tools/night_test.sh  credit-runner  nightproof
 tools/night_test.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nighttools
@@ -1470,6 +1472,7 @@ tools/night_test.sh  credit-runner  portable
 tools/preflight-local.sh  credit-runner  redfix
 tools/provingground/andyrecert.py  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  longrows
+tools/provingground/andyrecert.sh  credit-runner  nightharden
 tools/provingground/andyrecert.sh  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  paladintools
 tools/provingground/andyrecert.sh  credit-runner  portable
@@ -1477,6 +1480,7 @@ tools/provingground/andyrecert.sh  credit-runner  stallfreeze
 tools/provingground/andyrecert.sh  credit-runner  tapseeds
 tools/provingground/andyrecert.sh  credit-runner  tapswitch
 tools/provingground/andyrecert_drain_test.sh  credit-runner  longrows
+tools/provingground/andyrecert_drain_test.sh  credit-runner  nightharden
 tools/provingground/andyrecert_drain_test.sh  credit-runner  paladintools
 tools/provingground/andyrecert_drain_test.sh  credit-runner  tapseeds
 tools/provingground/andyrecert_test.py  credit-runner  nightv2
@@ -1567,7 +1571,6 @@ ui/lib/app.dart  credit-runner  uiwire2
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
 ui/lib/data/client.dart  credit-runner  uiwire2
-ui/lib/data/models.dart  credit-runner  flhealth
 ui/lib/data/session.dart  credit-runner  uiwire2
 ui/lib/data/sse.dart  credit-runner  uiwire2
 ui/lib/data/token.dart  credit-runner  uiports
@@ -1586,8 +1589,6 @@ ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uiwire2
 ui/lib/panels/alerts.dart  credit-runner  flalerts
-ui/lib/panels/health_strip.dart  credit-runner  flhealth
-ui/lib/panels/live.dart  credit-runner  flhealth
 ui/lib/panels/live.dart  credit-runner  uilive
 ui/lib/panels/quest_strip.dart  credit-runner  uilive
 ui/lib/panels/quests.dart  credit-runner  uiquests
@@ -1599,7 +1600,6 @@ ui/lib/panels/vault.dart  credit-runner  uiwire2
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/state/alerts_model.dart  credit-runner  flalerts
-ui/lib/state/health_model.dart  credit-runner  flhealth
 ui/lib/state/live_model.dart  credit-runner  uiwire2
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
@@ -1614,7 +1614,6 @@ ui/test/fixtures/vault.json  credit-runner  fwvault
 ui/test/fixtures/vault_grid.json  credit-runner  fwvault
 ui/test/fixtures/vault_item_tipview.json  credit-runner  fwvault
 ui/test/goldens/linux/vault_  credit-runner  fwvault
-ui/test/goldens/macos  credit-runner  flhealth
 ui/test/goldens/macos/live_data.png  credit-runner  uilive
 ui/test/goldens/macos/live_disconnected.png  credit-runner  uilive
 ui/test/goldens/macos/live_empty.png  credit-runner  uilive
@@ -1638,7 +1637,6 @@ ui/test/goldens/macos/vault_error.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_grid.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_loading.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
-ui/test/health_strip_test.dart  credit-runner  flhealth
 ui/test/hero_panel_golden_test.dart  credit-runner  uishell
 ui/test/live_golden_test.dart  credit-runner  uilive
 ui/test/live_support.dart  credit-runner  uilive

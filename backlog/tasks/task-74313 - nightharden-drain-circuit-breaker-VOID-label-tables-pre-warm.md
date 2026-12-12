@@ -1,7 +1,7 @@
 ---
 id: TASK-74313
 title: 'nightharden: drain circuit breaker, VOID label, tables pre-warm'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:28:00Z'
@@ -26,7 +26,7 @@ owns:
   - "tools/night_test.sh"
 exclusive: []
 contracts: []
-updated_date: '2026-12-12 16:21'
+updated_date: '2026-12-12 18:02'
 ---
 
 ## Description
