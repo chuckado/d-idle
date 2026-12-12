@@ -238,15 +238,20 @@ func (d *Desk) fresh(ctx context.Context, cond func(*d2.Player) bool) (*d2.Playe
 		if err != nil {
 			return nil, err
 		}
-		last = q
-		if cond(q) {
-			return q, nil
+		if q != nil { // nil: the game is loading or between games, no player to read yet
+			last = q
+			if cond(q) {
+				return q, nil
+			}
 		}
 		select {
 		case <-ctx.Done():
 			return last, ctx.Err()
 		case <-time.After(150 * time.Millisecond):
 		}
+	}
+	if last == nil {
+		return nil, fmt.Errorf("no player to read back (game loading)")
 	}
 	return last, nil
 }

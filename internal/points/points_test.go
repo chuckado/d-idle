@@ -330,3 +330,22 @@ func TestAuditRingKeepsNewestAndNoAddress(t *testing.T) {
 		t.Error("unsafe or empty audit must be inert")
 	}
 }
+
+// A read-back that returns no player (the game is loading between games) must not panic; the nightly recert
+// crashed with a nil dereference in the cond closure.
+func TestSpendReadBackNilPlayer(t *testing.T) {
+	f := &fake{p: d2.Player{StatPoints: 5}}
+	cfg := Config{
+		Hero: "Palli", T: tables(), Dir: t.TempDir(),
+		Player:    func() *d2.Player { q := f.p; return &q },
+		Fresh:     func(context.Context) (*d2.Player, error) { return nil, nil },
+		Verbs:     func() Verbs { return Verbs{Stat: true, Skill: true, Via: "d2d verbs"} },
+		SpendStat: func(context.Context, int) error { f.p.StatPoints--; return nil },
+	}
+	d := NewDesk(cfg)
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Millisecond)
+	defer cancel()
+	if r := d.SpendStat(ctx, "str"); r.OK {
+		t.Fatalf("a nil read-back must not report success: %+v", r)
+	}
+}
