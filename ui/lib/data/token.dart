@@ -5,6 +5,7 @@ import 'dart:io';
 
 const envToken = 'DIDLE_UI_TOKEN';
 const envAddr = 'DIDLE_UI_ADDR';
+
 /// The first-slice names, still honoured as a fallback.
 const legacyEnvAddr = 'D2_API';
 const legacyEnvToken = 'D2_TOKEN';
@@ -62,7 +63,9 @@ class ClientEnv {
       get(envAddr).isNotEmpty
           ? get(envAddr)
           : (get(legacyEnvAddr).isNotEmpty ? get(legacyEnvAddr) : defaultAddr),
-      () => Secret(get(envToken).isNotEmpty ? get(envToken) : get(legacyEnvToken)),
+      () => Secret(
+        get(envToken).isNotEmpty ? get(envToken) : get(legacyEnvToken),
+      ),
     );
   }
 }

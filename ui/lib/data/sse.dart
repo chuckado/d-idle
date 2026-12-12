@@ -268,7 +268,8 @@ SseSignal? _signal(SseEvent e, int lastSeq) {
   switch (e.event) {
     case 'hello':
       final resumed = j?['resumed'] == true;
-      final gap = j?['gap'] == true || (!resumed && lastSeq >= 0 && seq != lastSeq);
+      final gap =
+          j?['gap'] == true || (!resumed && lastSeq >= 0 && seq != lastSeq);
       return SseHello(seq, gap: gap, resumed: resumed);
     case 'change':
       final t = j?['topics'];

@@ -43,19 +43,20 @@ owns:
   - "ui/tools/measure.py"
 exclusive: []
 contracts: []
+result: "Verified on the lab Mac mini against the fake-data viewer (no live game): mac.sh check green (analyze clean, 108 tests); gates.sh fake data: unfocused CPU 0.30 percent of one core, focused idle 0.27, RSS peak 142.9 MB (gates 10 and 250), foreground active 0.27 percent, 142.8 MB (not gated). Shell goldens regenerated (macOS). Screenshot of the wired window kept by the coordinator run, not committed. Not verified: a real bot, token auth against the real API, Quests and Settings are placeholders."
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Integration step of the Flutter week one: one app over the finished pieces. Shell hosts Live (default), Vault (model started on first open) and placeholder Quests/Settings; one ApiClient and one Session (contract check, one SSE stream, 1.4 hello: resumed means no re-read, gap or no key re-reads) feed LiveModel and VaultModel; LinkBanner shows offline/contract mismatch over every section; the app-wide effects budget also gates the vault rarity glow (glowAllowed/budgetPoke bridge in glow.dart). Fixed on main: live_api.dart used a removed ApiClient.token getter (analyze failed); ApiClient now has hasToken/secret. clientContract stays 1.2 (a 1.4 server is accepted as newer; resumed/gap are read when present). D2_API/D2_TOKEN still work with a one-line note.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 main.dart builds the client from ClientEnv with a D2_API/D2_TOKEN fallback and a deprecation note
-- [ ] #2 shell hosts Live, Vault, placeholder Quests/Settings from existing widgets
-- [ ] #3 one client and one SSE session shared, 1.4 hello resumed/gap handled, disconnect banner
-- [ ] #4 effects budget app-wide incl. vault glow
-- [ ] #5 tests pass; mac.sh check green; idle/unfocused CPU and RSS measured
+- [x] #1 main.dart builds the client from ClientEnv with a D2_API/D2_TOKEN fallback and a deprecation note
+- [x] #2 shell hosts Live, Vault, placeholder Quests/Settings from existing widgets
+- [x] #3 one client and one SSE session shared, 1.4 hello resumed/gap handled, disconnect banner
+- [x] #4 effects budget app-wide incl. vault glow
+- [x] #5 tests pass; mac.sh check green; idle/unfocused CPU and RSS measured
 <!-- AC:END -->

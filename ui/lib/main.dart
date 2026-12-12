@@ -43,10 +43,7 @@ Future<void> main() async {
     vm.run();
     return;
   }
-  final sv = Services.fromEnv(
-    cenv,
-    questsReferer: env['D2_QUESTS_REF'] ?? '',
-  );
+  final sv = Services.fromEnv(cenv, questsReferer: env['D2_QUESTS_REF'] ?? '');
   runApp(
     RepaintBoundary(
       key: shotKey,

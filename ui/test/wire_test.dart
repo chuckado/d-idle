@@ -75,23 +75,19 @@ void main() {
     Future<List<SseSignal>> run(List<String> frames, {int last = -1}) async {
       var n = 0;
       final got = <SseSignal>[];
-      final sub =
-          reconnectingEvents(
-            (id) {
-              final c = StreamController<List<int>>();
-              if (n++ == 0) {
-                c.add(utf8.encode('event: hello\ndata: {"seq":$last}\n\n'));
-                Future<void>(() async {
-                  await tick(5);
-                  await c.close();
-                });
-              } else {
-                c.add(utf8.encode(frames.join()));
-              }
-              return c.stream;
-            },
-            sleep: (_) async {},
-          ).listen(got.add);
+      final sub = reconnectingEvents((id) {
+        final c = StreamController<List<int>>();
+        if (n++ == 0) {
+          c.add(utf8.encode('event: hello\ndata: {"seq":$last}\n\n'));
+          Future<void>(() async {
+            await tick(5);
+            await c.close();
+          });
+        } else {
+          c.add(utf8.encode(frames.join()));
+        }
+        return c.stream;
+      }, sleep: (_) async {}).listen(got.add);
       await tick(80);
       await sub.cancel();
       return got;
@@ -172,7 +168,9 @@ void main() {
     });
 
     test('a server that does not fit this client is a mismatch, not a retry loop of data', () async {
-      final (w, _) = await started(w: FakeWire(contract: '2.0', min: '2.0'));
+      final (w, _) = await started(
+        w: FakeWire(contract: '2.0', min: '2.0'),
+      );
       addTearDown(w.session.dispose);
       expect(w.session.link, LinkState.contractMismatch);
       expect(w.session.error, contains('2.0'));
