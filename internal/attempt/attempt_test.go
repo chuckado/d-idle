@@ -61,3 +61,13 @@ func TestNeverPowerWithoutProof(t *testing.T) {
 		}
 	}
 }
+
+func TestOwnExitIsBehaviourNotVoid(t *testing.T) {
+	r := Classify(Input{Err: "context canceled", OwnExit: true, Cancelled: true})
+	if r.Class != Behaviour || r.Cause != Misfire || r.Detail != "retreat" || !Valid(r.Class, r.Cause, r.Detail) {
+		t.Fatalf("own exit: %+v", r)
+	}
+	if r := Classify(Input{Err: "context canceled", Cancelled: true}); r.Class != Void {
+		t.Fatalf("outside cancel: %+v", r)
+	}
+}

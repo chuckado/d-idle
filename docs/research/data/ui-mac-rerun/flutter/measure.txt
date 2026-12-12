@@ -1,0 +1,18 @@
+== cold start (exec to first frame), live API + SSE
+run 1: main_to_first_frame_ms=19 exec_to_first_frame_ms=193
+run 2: main_to_first_frame_ms=27 exec_to_first_frame_ms=224
+run 3: main_to_first_frame_ms=22 exec_to_first_frame_ms=217
+run 4: main_to_first_frame_ms=26 exec_to_first_frame_ms=234
+run 5: main_to_first_frame_ms=25 exec_to_first_frame_ms=223
+cold start exec->first frame ms: min 193 median 223 max 234
+== steady state, offline fixture (no network)
+RSS 139 MB after 50 s; CPU 0.00% of one core over 30 s (ps time, 1 s resolution on macOS)
+== steady state, live API + SSE change every 2 s
+RSS 126 MB after 50 s; CPU 1.00% of one core over 30 s (ps time, 1 s resolution on macOS)
+== scripted 5 s vault scroll, release
+BENCH first_frame_ms=26 epoch_ms=1796958418190
+BENCH scroll frames=502 fps=90.9 build_us p50/p95/p99/max=1348/3625/4445/7943 raster_us p50/p95/p99/max=3000/3714/4297/6203 total_us p50/p95/p99/max=4902/7223/8346/10032 over16.7ms=0 rss_mb=145
+BENCH first_frame_ms=27 epoch_ms=1796958425914
+BENCH scroll frames=502 fps=90.9 build_us p50/p95/p99/max=847/2642/3274/4943 raster_us p50/p95/p99/max=2226/3275/3776/4653 total_us p50/p95/p99/max=3785/5865/7109/8664 over16.7ms=0 rss_mb=123
+BENCH first_frame_ms=25 epoch_ms=1796958433696
+BENCH scroll frames=502 fps=91.0 build_us p50/p95/p99/max=917/2673/3267/13743 raster_us p50/p95/p99/max=2206/3305/4105/5014 total_us p50/p95/p99/max=3883/5920/7250/16515 over16.7ms=0 rss_mb=147

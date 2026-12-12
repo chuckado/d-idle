@@ -758,9 +758,9 @@ func (r *Runner) advanceTrip(ctx context.Context, snap *d2.Snapshot, c control) 
 		}
 		return true
 	case 2:
-		// The player's kept and equipped vault items run here: the hero is home and the chores are done. Outside a trip
+		// The player's kept and equipped vault items run here (a parked hero waits for a tap, owner decision 2026-12-10): the hero is home and the chores are done. Outside a trip
 		// the town is only ever left again at once, so an order waiting for "a quiet town" never ran (vault-equip probe).
-		if !t.vaultDone && snap != nil && snap.Player != nil && snap.Player.InTown() && r.d.VaultKeep != nil && r.d.VaultKeep.Pending() > 0 {
+		if !t.vaultDone && snap != nil && snap.Player != nil && snap.Player.InTown() && r.d.VaultKeep != nil && !r.capParked.Load() && r.d.VaultKeep.Pending() > 0 {
 			t.vaultDone = true
 			r.setWhy(WhyPlayerItems, "what", "vault keep")
 			r.do(ctx, c, StateResupplying, "Keeping vault items", sec(r.cfg.TownTimeoutSec), "vault keep", func(ctx context.Context) error {
@@ -1723,6 +1723,12 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 			return fmt.Errorf("explore: %w", err)
 		}
 		if l.farm.pending == area {
+			// Only LevelTo clears pending; a recovery chain sweeps without it, and a pass that returns here without
+			// waiting freezes the lockstep clock (seed 6111). Recovery outranks a reset (farmResetDue's own guard).
+			if r.recoveryActive() {
+				l.farm.pending = 0
+			}
+			r.pause(ctx, time.Duration(r.e.Tune.Bot.TickMs)*time.Millisecond)
 			return nil // the farm loop ends the roam: LevelTo takes the fresh game next
 		}
 		if goldStop && !hostile() {

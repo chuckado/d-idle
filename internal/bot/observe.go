@@ -1091,6 +1091,7 @@ func (r *Runner) recordDeath(p *d2.Player, now time.Time) {
 	}
 	r.noteDeathWeights(di, a.killer)
 	r.e.Log.Warn(r.deathSummaryLine(p, rec))
+	r.probeDeath(rec, a)
 	r.e.Log.Warn(di.Line() + " build=" + r.buildName(p)) // key=value, parsed by cmd/d2soak ParseDeathLines (docs/difficulty.md P2, W10)
 	r.emit(goals.Event{Type: goals.EvDeath, Message: msg, Monster: rec.Killer, Area: rec.AreaName, AreaID: rec.Area})
 }

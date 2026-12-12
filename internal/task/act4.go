@@ -151,13 +151,25 @@ func diabloNodes() []Node {
 	}
 }
 
-// Tyrael's portal to Harrogath. Needs the Expansion flag (V-02 in docs/progression/verification.md) and Diablo dead;
-// the row text and whether it is a dialog row or a town portal object (566, "Harrogath", V name) are U.
+// Tyrael's way to Harrogath, a talk and a click in one step (V run decomp73 Q7-Q10, decomp75 Q5-Q7): opening his menu after the kill (word 26
+// bit 0, expansion game) plays the greeting that makes portal 566 ("Harrogath", quest.ObjHarrogath) 5 subtiles east of him,
+// once per game; a click on it moves the hero (Act 4 level, word 26 bit 0 or 13). The row "Travel to Harrogath" exists
+// only for a hero with word 28 bit 0, so the first trip opens the menu with the plain "Talk" pick ("diablo" in talk/tables.go)
+// and never picks that row. Whether the speech must finish before the menu closes (decomp67 Q3) is U: the portal click
+// is not tried before the talk has returned. Needs the Expansion flag (V-02 in docs/progression/verification.md).
+// Nothing reads that the talk happened, so talk and click are one step: a restarted bot repeats the talk (no second
+// portal is made) and clicks again, never half a hop.
 func act4HopNodes() []Node {
 	q := QAct4Done
 	done := func(w World) bool { return w.Act >= 5 }
 	ready := func(w World) bool { return w.Killed[BossDiablo] || a4Stage(w, QDiablo) >= StageCleared }
-	tyrael := StepTalk(id(q, "tyrael"), "Travel to Harrogath", NPCTyrael, "harrogath", done, ready)
-	tyrael.Evidence = done // not needed until Diablo is dead is no evidence of a trip (see hopNodes)
-	return []Node{{Step: tyrael}}
+	hop := StepTalk(id(q, "tyrael"), "Travel to Harrogath", NPCTyrael, "diablo", done, ready)
+	hop.Evidence = done // not needed until Diablo is dead is no evidence of a trip (see hopNodes)
+	hop.Do = func(ctx context.Context, x Actions) error {
+		if err := x.Talk(ctx, NPCTyrael, "diablo"); err != nil {
+			return err
+		}
+		return x.Interact(ctx, "Harrogath portal")
+	}
+	return []Node{{Step: hop}}
 }

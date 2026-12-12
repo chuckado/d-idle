@@ -80,6 +80,7 @@ var actTalkPaths = map[[2]string][]string{
 	{task.NPCAlkor, "golden bird"}:    {"Talk"},
 	{task.NPCAlkor, "lam esen"}:       {"Talk"},
 	{task.NPCHratli, "blade"}:         {"Talk"},
+	{task.NPCOrmus, "blade"}:          {"Talk"}, // the Gidbinn hand-in (V read decomp77 Q7)
 	// Acts 4 and 5 (all U, nothing was opened live): the quest talks are the plain Talk line, as for Act 1 to 3 rewards.
 	// Anya's personalize pick is an item choice that no row path expresses (still only the Talk); Larzuk's socket pick
 	// is town.Socket, called from Adapter.Talk before this table is read.

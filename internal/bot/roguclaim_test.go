@@ -2,6 +2,8 @@ package bot
 
 import (
 	"context"
+	"log/slog"
+	"strings"
 	"testing"
 	"time"
 
@@ -53,5 +55,30 @@ func TestRogueClaimAfterBloodRaven(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+// A gate that stops the claim is named in the log, once per gate and backoff (Mac soak run F: silent for 38 minutes).
+func TestRogueClaimNamesItsGate(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String(), func(t *testing.T) {
+			g := newRig(t)
+			buf := &logBuf{}
+			g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+			g.r.d.Task = &TaskDeps{Quests: &fakeQuests{}, QuestsLive: false, ClaimMerc: func(context.Context) error { return nil }}
+			g.w.set(func(w *world) { w.class, w.area, w.level = class, 1, 12 })
+			s, _ := g.w.snapshot()
+			g.r.obMu.Lock()
+			g.r.ob.lastSnap = s
+			g.r.obMu.Unlock()
+			for i := 0; i < 3; i++ {
+				if g.r.rogueClaimStep(t.Context(), s, control{}) {
+					t.Fatal("acted without a readable quest word")
+				}
+			}
+			if n := strings.Count(buf.b.String(), "free rogue claim blocked"); n != 1 || !strings.Contains(buf.b.String(), "unreadable") {
+				t.Fatalf("want one named gate line, got %d: %s", n, buf.b.String())
+			}
+		})
 	}
 }

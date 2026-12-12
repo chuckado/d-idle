@@ -48,6 +48,7 @@ type Config struct {
 	Spec               d2dinput.Spec
 	LogFile            string // d2d stdout/stderr in managed mode ("" discards)
 
+	SaveDir  string        // folder of the hero's .d2s (the difficulty box at restart reads the progression there); "" off
 	LinkWait time.Duration // d2dworld neighbour-link wait (0 = DefaultLinkWait)
 	// LinkIdle ends that wait when no neighbour linked for this long (0 or negative = off, dark launch).
 	LinkIdle time.Duration
@@ -109,7 +110,7 @@ func Build(ctx context.Context, cfg Config) (*Backend, error) {
 		LinkIdle: max(cfg.LinkIdle, 0), LinkAbort: newLinkAbort(rd, combat.NewCatalog(cfg.Data), float64(cfg.LinkHostileDist)),
 		LayoutRead: func() bool { return true }, // graduated: was knob quests.layoutRead (stock d2d or an error still falls back to exploring)
 		Logf:       func(f string, a ...any) { cfg.Log.Info(sprintf(f, a...)) }})
-	p := &Proc{C: c, Bin: cfg.Bin, Data: cfg.DataDir, Sock: cfg.Sock, Home: cfg.Home, Nice: cfg.Nice, NoSave: cfg.Spec.NoSave, ExtraArgs: cfg.ExtraArgs}
+	p := &Proc{C: c, Bin: cfg.Bin, Data: cfg.DataDir, Sock: cfg.Sock, Home: cfg.Home, Nice: cfg.Nice, NoSave: cfg.Spec.NoSave, ExtraArgs: cfg.ExtraArgs, SaveDir: cfg.SaveDir}
 	if cfg.LogFile != "" && cfg.Bin != "" {
 		p.LogPath = cfg.LogFile // opened (and the previous one rotated) at every start
 	}

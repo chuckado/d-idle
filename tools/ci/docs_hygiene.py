@@ -241,7 +241,7 @@ def main(argv):
     ap.add_argument("--no-knobs", action="store_true")
     a = ap.parse_args(argv)
     root = a.root or git(os.getcwd(), "rev-parse", "--show-toplevel").strip()
-    today = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today()
+    today = datetime.date.fromisoformat(a.today) if a.today else datetime.datetime.now(datetime.timezone.utc).date()
     branch = git(root, "branch", "--show-current").strip()
     d = Docs(root)
     allow = load_allow(root)

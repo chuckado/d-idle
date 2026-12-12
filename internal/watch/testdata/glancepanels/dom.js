@@ -65,13 +65,14 @@ const belt = need('belt', 'info', 'Belt is empty', 'buy potions in town', [verb(
 const merc = need('merc', 'warn', 'Mercenary is dead', '', [verb('Revive', '/api/merc/revive')]);
 const parked = need('playcap:parked', 'warn', 'Parked: waiting for you', 'tap Start on a quest, or any order, to send the hero on', [verb('Resume', '/api/playcap/resume', {})]);
 const soon = need('playcap:soon', 'info', 'The hero checks in at the cap in 8 min', 'any tap on the dashboard restarts the clock');
+const training = need('training:Sisters to the Slaughter', 'info', 'Training: Sisters to the Slaughter opens at clvl 10 (you are clvl 4)', '', []);
 const stash = need('stash', 'info', 'Stash is full', '', []);
 const glance = (o) => Object.assign({ schema: 'watch.glance/1', needs: [], health: {}, progress: {} }, o);
 
 // ---- needs-you
 const NY = {
   empty: [], 'one-red': [gear], 'red-amber': [raven, gear], 'five-rows': [gear, raven, belt, merc, stash],
-  parked: [parked], 'check-in-soon': [soon],
+  parked: [parked], 'check-in-soon': [soon], training: [training],
 };
 for (const [st, needs] of Object.entries(NY)) {
   const r = render('needs-you', glance({ needs }));

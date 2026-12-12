@@ -21,6 +21,8 @@ controls: "static audit only: no emulator job, no game, V run counts are those o
 owns:
   - "docs/research/act2-monster-fidelity-2026-12-04.md"
 exclusive: []
+branch: agent/monfid2
+result: "Consolidated Act 2 page act2-monster-fidelity-2026-12-04.md: 57 Normal ids in 23 AI families derived from Levels/MonStats (D), 24 verdict rows (9 MATCH, 9 PARTIAL, 6 UNTESTED) merging parts A-D with decomp54/56/59/60/61/66, layer table L1-L15, top 10 with closing steps. Static: nothing re-run, not verified live."
 contracts: []
 ---
 
@@ -32,7 +34,7 @@ Why: second pass of monfid1 for Act 2 (Rocky Waste to Arcane Sanctuary, Radament
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Class list of every Act 2 monster id derived from levels.txt and monstats
-- [ ] #2 One verdict row per class family with tags and the layer status against the fork head
-- [ ] #3 Top 10 ranked open items with closing steps
+- [x] #1 Class list of every Act 2 monster id derived from levels.txt and monstats
+- [x] #2 One verdict row per class family with tags and the layer status against the fork head
+- [x] #3 Top 10 ranked open items with closing steps
 <!-- AC:END -->

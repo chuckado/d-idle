@@ -258,6 +258,38 @@ func TestRefusals(t *testing.T) {
 			t.Fatal("accepted")
 		}
 	})
+	// The shared SafeLinkTarget resolves a link against its own folder: a ".." that stays inside the bundle is a
+	// framework layout (old check: any target starting with ".." was refused), one that leaves it is not.
+	t.Run("nested symlink staying inside the bundle", func(t *testing.T) {
+		in := newInst(t, "0.1.5")
+		os.MkdirAll(filepath.Join(in.Src, "d2d/lib/deep"), 0o755)
+		if err := os.Symlink("../../../bin", filepath.Join(in.Src, "d2d/lib/deep/up")); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := in.Ensure(); err != nil {
+			t.Fatal(err)
+		}
+		if l, err := os.Readlink(filepath.Join(in.Work, "d2d/lib/deep/up")); err != nil || l != "../../../bin" {
+			t.Errorf("link not kept: %q %v", l, err)
+		}
+	})
+	for name, target := range map[string]string{
+		"nested symlink leaving the bundle":    "../../../../etc",
+		"symlink with a late dot-dot":          "lib/../../../etc",
+		"symlink into a link then dot-dot out": "../deep/../../../../etc",
+	} {
+		t.Run(name, func(t *testing.T) {
+			in := newInst(t, "0.1.5")
+			os.MkdirAll(filepath.Join(in.Src, "d2d/lib/deep"), 0o755)
+			os.Symlink(target, filepath.Join(in.Src, "d2d/lib/deep/up"))
+			if _, err := in.Ensure(); err == nil {
+				t.Fatal("accepted")
+			}
+			if _, err := os.Stat(in.Work); err == nil {
+				t.Error("a half install was left in place")
+			}
+		})
+	}
 	t.Run("symlink leaving the bundle", func(t *testing.T) {
 		in := newInst(t, "0.1.5")
 		os.Symlink("/etc/passwd", filepath.Join(in.Src, "evil"))

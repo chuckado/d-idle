@@ -1,0 +1,105 @@
+{
+ "schema": "watch.vault/1",
+ "mode": "on",
+ "exists": true,
+ "hero": "Sorc",
+ "total": 140,
+ "offset": 0,
+ "limit": 60,
+ "items": [
+  {
+   "id": "v-c985b5d5b3f9ea11",
+   "code": "jew",
+   "name": "Jewel",
+   "quality": "rare",
+   "q": 6,
+   "ilvl": 16,
+   "level": 16,
+   "identified": false,
+   "base": {
+    "name": "Jewel"
+   },
+   "kind": "jewel",
+   "sellPrice": 300,
+   "sockets": 1,
+   "state": "recorded",
+   "status": "recorded",
+   "value": 616,
+   "found": "2026-12-06T06:17:44Z",
+   "area": "Black Marsh"
+  },
+  {
+   "id": "v-c035df1c728da75e",
+   "code": "vbt",
+   "name": "Fortified Heavy Boots of Life",
+   "quality": "magic",
+   "q": 4,
+   "ilvl": 9,
+   "level": 9,
+   "identified": true,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 220,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "state": "recorded",
+   "status": "revealed",
+   "value": 409,
+   "found": "2026-12-06T06:34:44Z",
+   "area": "Den of Evil"
+  },
+  {
+   "id": "v-b1b66147d5fbe3f5",
+   "code": "hax",
+   "name": "Hand Axe",
+   "quality": "low",
+   "q": 1,
+   "ilvl": 82,
+   "level": 82,
+   "identified": true,
+   "base": {
+    "name": "War Sword",
+    "minDam": 8,
+    "maxDam": 20,
+    "reqStr": 71,
+    "reqDex": 45,
+    "speed": 10,
+    "dur": 50
+   },
+   "sellPrice": 100,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 182,
+   "found": "2026-12-06T06:51:44Z",
+   "area": "Burial Grounds"
+  }
+ ],
+ "capacity": {
+  "count": 140,
+  "capacity": 400,
+  "pins": 5,
+  "pinLimit": 100,
+  "percent": 35,
+  "level": "ok"
+ },
+ "upgrade": {
+  "available": false,
+  "currency": "Ether",
+  "reason": "needs the vault switched on for the Ether wallet",
+  "next": {
+   "id": "v1",
+   "add": 200,
+   "price": 20
+  },
+  "max": 2400
+ },
+ "autoTrim": false
+}

@@ -1,0 +1,104 @@
+--- tip/act3.cpp	2026-12-11 10:17:16.674043777 -0500
++++ M1/act3.cpp	2026-12-11 10:17:16.671666096 -0500
+@@ -184,7 +184,7 @@
+             using Temple = d2d::rules::BlackenedTempleQuest;
+             // Until both rounds are done each death recounts who needs what, over every player in the game by
+             // the act of their own level (LAB_005bb7b0, the walk's callback pushed at 0x5bbc5c), wherever they stand.
+-            if (!temple.flail_dropped || !temple.cube_dropped) {
++            if (!temple.flail_dropped) {
+                 int flails = 0, cubes = 0;
+                 each_in_game([&](Player&, int act) {
+                     flails += Temple::wants_flail(act == 2, d2d::rules::quest::bit(quests(), K::kQuest, 0), carries(K::kFlailCode) || carries(K::kWillCode));
+--- tip/act3.cpp	2026-12-11 10:17:16.674043777 -0500
++++ M2/act3.cpp	2026-12-11 10:17:16.672013381 -0500
+@@ -186,7 +186,7 @@
+             // the act of their own level (LAB_005bb7b0, the walk's callback pushed at 0x5bbc5c), wherever they stand.
+             if (!temple.flail_dropped || !temple.cube_dropped) {
+                 int flails = 0, cubes = 0;
+-                each_in_game([&](Player&, int act) {
++                each_player([&](Player&) { const int act = d2d::rules::level_act(level->id);
+                     flails += Temple::wants_flail(act == 2, d2d::rules::quest::bit(quests(), K::kQuest, 0), carries(K::kFlailCode) || carries(K::kWillCode));
+                     cubes += Temple::wants_cube(act == 2, carries(Temple::kCube));
+                 });
+--- tip/act3.cpp	2026-12-11 10:17:16.674043777 -0500
++++ M3/act3.cpp	2026-12-11 10:34:34.714608241 -0500
+@@ -197,7 +197,7 @@
+             const float killer_x = actor->player.x, killer_y = actor->player.y;
+             int landed = 0;
+             for (int copy = 0; copy < death.flails; ++copy) landed += loot.put({ .code = K::kFlailCode }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);
+-            if (death.flail_round) temple.flail_dropped = landed > 0;   // 0x5bbcad..0x5bbcc9: only landed flails count; the Cube drop's result is ignored (0x5bbd23)
++            if (death.flail_round) { temple.flail_dropped = true; } static_cast<void>(landed);   // 0x5bbcad..0x5bbcc9: only landed flails count; the Cube drop's result is ignored (0x5bbd23)
+             for (int copy = 0; copy < death.cubes; ++copy) loot.put({ .code = Temple::kCube }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);
+             each_player([&](Player& player) {
+                 const bool khalim_done = d2d::rules::quest::bit(quests(), K::kQuest, 0);
+--- tip/act3.cpp	2026-12-11 10:17:16.674043777 -0500
++++ M4/act3.cpp	2026-12-11 10:17:16.672612458 -0500
+@@ -186,7 +186,7 @@
+             // the act of their own level (LAB_005bb7b0, the walk's callback pushed at 0x5bbc5c), wherever they stand.
+             if (!temple.flail_dropped || !temple.cube_dropped) {
+                 int flails = 0, cubes = 0;
+-                each_in_game([&](Player&, int act) {
++                each_in_game([&](Player&, int) { const int act = d2d::rules::level_act(level->id);
+                     flails += Temple::wants_flail(act == 2, d2d::rules::quest::bit(quests(), K::kQuest, 0), carries(K::kFlailCode) || carries(K::kWillCode));
+                     cubes += Temple::wants_cube(act == 2, carries(Temple::kCube));
+                 });
+--- tip/act3.cpp	2026-12-11 10:17:16.674043777 -0500
++++ M5/act3.cpp	2026-12-11 10:17:16.672880482 -0500
+@@ -187,7 +187,7 @@
+             if (!temple.flail_dropped || !temple.cube_dropped) {
+                 int flails = 0, cubes = 0;
+                 each_in_game([&](Player&, int act) {
+-                    flails += Temple::wants_flail(act == 2, d2d::rules::quest::bit(quests(), K::kQuest, 0), carries(K::kFlailCode) || carries(K::kWillCode));
++                    flails += Temple::wants_flail(act == 2, false, carries(K::kFlailCode) || carries(K::kWillCode));
+                     cubes += Temple::wants_cube(act == 2, carries(Temple::kCube));
+                 });
+                 temple.count_needs(flails, cubes);
+--- tip/act3.cpp	2026-12-11 10:17:16.674043777 -0500
++++ M6a/act3.cpp	2026-12-11 10:17:16.673158476 -0500
+@@ -192,13 +192,15 @@
+                 });
+                 temple.count_needs(flails, cubes);
+             }
++            const bool cube_round = temple.flail_dropped && !temple.cube_dropped;
+             const auto death = temple.council_died(game_bits);
+             const bool in_act3 = d2d::rules::level_act(level->id) == 2;
+             const float killer_x = actor->player.x, killer_y = actor->player.y;
+             int landed = 0;
+             for (int copy = 0; copy < death.flails; ++copy) landed += loot.put({ .code = K::kFlailCode }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);
+             if (death.flail_round) temple.flail_dropped = landed > 0;   // 0x5bbcad..0x5bbcc9: only landed flails count; the Cube drop's result is ignored (0x5bbd23)
+-            for (int copy = 0; copy < death.cubes; ++copy) loot.put({ .code = Temple::kCube }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);
++            int cubes_landed = 0; for (int copy = 0; copy < death.cubes; ++copy) cubes_landed += loot.put({ .code = Temple::kCube }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);
++            if (cube_round) temple.cube_dropped = cubes_landed > 0;
+             each_player([&](Player& player) {
+                 const bool khalim_done = d2d::rules::quest::bit(quests(), K::kQuest, 0);
+                 if (death.last && Temple::council_credit(quests(), in_act3 && near_room(killer_x, killer_y, player.player.x, player.player.y), khalim_done))
+--- tip/act3.cpp	2026-12-11 10:17:16.674043777 -0500
++++ M6b/act3.cpp	2026-12-11 10:17:16.673418159 -0500
+@@ -192,13 +192,15 @@
+                 });
+                 temple.count_needs(flails, cubes);
+             }
++            const bool cube_round = temple.flail_dropped && !temple.cube_dropped;
+             const auto death = temple.council_died(game_bits);
+             const bool in_act3 = d2d::rules::level_act(level->id) == 2;
+             const float killer_x = actor->player.x, killer_y = actor->player.y;
+             int landed = 0;
+             for (int copy = 0; copy < death.flails; ++copy) landed += loot.put({ .code = K::kFlailCode }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);
+             if (death.flail_round) temple.flail_dropped = landed > 0;   // 0x5bbcad..0x5bbcc9: only landed flails count; the Cube drop's result is ignored (0x5bbd23)
+-            for (int copy = 0; copy < death.cubes; ++copy) loot.put({ .code = Temple::kCube }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);
++            int cubes_landed = 0; for (int copy = 0; copy < death.cubes; ++copy) cubes_landed += loot.put({ .code = Temple::kCube }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);
++            if (cube_round) temple.cube_dropped = death.cubes == 0 || cubes_landed > 0;
+             each_player([&](Player& player) {
+                 const bool khalim_done = d2d::rules::quest::bit(quests(), K::kQuest, 0);
+                 if (death.last && Temple::council_credit(quests(), in_act3 && near_room(killer_x, killer_y, player.player.x, player.player.y), khalim_done))
+--- tip/act3.cpp	2026-12-11 10:17:16.674043777 -0500
++++ M7/act3.cpp	2026-12-11 10:17:16.673736223 -0500
+@@ -187,7 +187,7 @@
+             if (!temple.flail_dropped || !temple.cube_dropped) {
+                 int flails = 0, cubes = 0;
+                 each_in_game([&](Player&, int act) {
+-                    flails += Temple::wants_flail(act == 2, d2d::rules::quest::bit(quests(), K::kQuest, 0), carries(K::kFlailCode) || carries(K::kWillCode));
++                    flails += Temple::wants_flail(act == 2, d2d::rules::quest::bit(quests(), K::kQuest, 0), carries(K::kWillCode));
+                     cubes += Temple::wants_cube(act == 2, carries(Temple::kCube));
+                 });
+                 temple.count_needs(flails, cubes);

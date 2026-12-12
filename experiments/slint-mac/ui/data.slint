@@ -1,0 +1,48 @@
+// Shapes of the data the Rust client fills from the bot's local JSON API (fixture JSON here).
+
+export struct Hero {
+    name: string,
+    class: string,
+    level: int,
+    area: string,
+    activity: string,
+    life: int, life-max: int,
+    mana: int, mana-max: int,
+    xp-pct: float,
+    xp-text: string,
+    kills: string,
+    gold: string,
+    stash-gold: string,
+    xp-rate: string,
+    gold-rate: string,
+    why-now: string,
+    goal: string,
+    goal-pct: float,
+}
+
+export struct LogLine { time: string, text: string, tone: int }
+export struct Order { text: string, detail: string }
+
+export struct TipLine { text: string, tone: int } // tone: item quality 1..8, 10 plain, 11 dim, 12 red, 13 gold
+
+export struct VaultItem {
+    name: string,
+    base: string,
+    q: int,          // 1 low .. 8 crafted (game order)
+    kind: string,    // icon key
+    identified: bool,
+    ethereal: bool,
+    tip: [TipLine],
+}
+export struct VaultRow { cells: [VaultItem] }
+
+export struct QuestStep { text: string, done: bool }
+export struct Quest {
+    name: string,
+    act: string,
+    note: string,
+    state: int,      // 0 ready, 1 running, 2 held, 3 done
+    steps-done: int,
+    steps-total: int,
+    reward: string,
+}

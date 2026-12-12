@@ -1,0 +1,18 @@
+<div class="d-panel">
+  <div class="d-slotbody">
+    <div class="n-head">
+      <span> "What the hero sees"
+      <button class="n-dots" data-key="menu" data-more="" aria-haspopup="true" aria-label="All notes and notification setting" type="button"> "..."
+    <div class="n-list" data-scroll="">
+      <div class="n-row" data-id="training:Sisters to the Slaughter" data-need="info" title="Training: Sisters to the Slaughter opens at clvl 10 (you are clvl 4)">
+        <span class="n-shape">
+        <span class="n-t">
+          <b> "Training: Sisters to the Slaughter opens at clvl 10 (you are clvl 4)"
+    <div class="n-pop" aria-label="Everything the hero sees" popover="auto" role="dialog">
+      <div class="n-all">
+        <div class="n-row" data-id="training:Sisters to the Slaughter" data-need="info" title="Training: Sisters to the Slaughter opens at clvl 10 (you are clvl 4)">
+          <span class="n-shape">
+          <span class="n-t">
+            <b> "Training: Sisters to the Slaughter opens at clvl 10 (you are clvl 4)"
+      <button class="n-sw" data-key="notify" data-on="0" aria-checked="false" role="switch" type="button"> "Desktop notification for a new red alert"
+        <em> "off"

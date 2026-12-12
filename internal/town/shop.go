@@ -273,6 +273,12 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 		}
 		want[belt.MP] = max(min(want[belt.MP], left), 0)
 	}
+	if t.manaHealDue && want[belt.MP] > 0 && s.Player.MaxMana > 0 && s.Player.Mana >= s.Player.MaxMana {
+		// The free heal just refilled the mana pool: the town top-up shrinks to the field floor (the belt keeps MPFirst
+		// mana potions for fights). Narrowest reading of L1; the belt plan's numbers are untouched.
+		mpHave := bs.Count[belt.MP] + belt.PackCount(t.e.Data, s.Inventory, belt.MP)
+		want[belt.MP] = max(min(want[belt.MP], t.e.Tune.Resource.MPFirst-mpHave), 0)
+	}
 	t.ensureHealing(s, band, bs, want)
 	t.e.Log.Info("shop: potion stock", "healing", t.stockNames(stock, belt.HP), "mana", t.stockNames(stock, belt.MP), "maxHPTier", band.MaxTier(belt.HP))
 	t.e.Log.Info("shop: potion plan", "wantHP", want[belt.HP], "wantMP", want[belt.MP], "wantRV", want[belt.RV], "beltHP", bs.Count[belt.HP],

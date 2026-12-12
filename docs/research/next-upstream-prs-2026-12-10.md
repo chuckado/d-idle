@@ -1,5 +1,7 @@
 # Next upstream PR candidates after Fire Hit #1034 (2026-12-10)
 
+> status: row 78-D1 and PR B step 1 and 3 (Gidbinn drop trigger) DROPPED 2026-12-10, see [decomp78-correction-2026-12-10.md](decomp78-correction-2026-12-10.md); 78-D2 (pack size) stands.
+
 > status: current, 2026-12-10 (card nextprs, docs-only survey: no game, no Go change, nothing posted). Reads the decomp doc set on origin/main (decomp50 to decomp79, the verify* docs) and the d2d source of the fork worktree `wt-didle-rebase-20261208` (e1c33aac0, upstream merged). Line numbers are of that tree.
 
 Tags: **V run** a game.exe or d2d run in a harness; **V read** disassembly or source read; **S** secondary (another doc's claim, not re-read); **I** inferred; **U** unverified. A PR candidate needs, by the owner's standard (memory d2-pr-proof-standard): a differential with mismatches before > 0 and 0 after, then an independent d2-reviewer verification.

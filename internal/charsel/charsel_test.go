@@ -215,6 +215,12 @@ func TestSwitchLeavesAndWritesIntent(t *testing.T) {
 	if _, ref := r.m.Switch("Zapp"); code(ref) != "switch_in_progress" {
 		t.Errorf("second press: %v", ref)
 	}
+	if e := r.m.Engine(); e == nil || e.State != "restarting" || e.Reason != "switch" || e.To != "Zapp" || e.Since != in.At {
+		t.Errorf("engine block during a switch: %+v", e)
+	}
+	if lv, _ := r.m.List(); lv.(ListView).Engine == nil {
+		t.Error("GET /api/characters has no engine block during a switch")
+	}
 	if _, ref := r.m.Delete("Zapp", "Zapp"); code(ref) != "switch_in_progress" {
 		t.Errorf("delete during a switch: %v", ref)
 	}

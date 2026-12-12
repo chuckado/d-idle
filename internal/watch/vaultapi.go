@@ -996,6 +996,7 @@ type VaultDetail struct {
 	Where   map[string]string      `json:"where,omitempty"`
 	Lines   []string               `json:"lines"`
 	Actions map[string]VaultAction `json:"actions"`
+	TipView *TipView               `json:"tipView,omitempty"` // the finished tooltip (tipview.go), for clients that do not port the page's JS
 }
 
 type VaultAction struct {
@@ -1035,7 +1036,8 @@ func detailOf(r *vault.Rec, tip VaultTipFunc, readOnly bool, keep, reveal, sell 
 		}
 		return VaultAction{OK: true}
 	}
-	return VaultDetail{Schema: vaultSchema, Item: it, Where: w, Lines: lines, Actions: map[string]VaultAction{
+	tv := tipViewOf(it)
+	return VaultDetail{Schema: vaultSchema, Item: it, Where: w, Lines: lines, TipView: &tv, Actions: map[string]VaultAction{
 		"pin":     off(!r.Pin, "already pinned"),
 		"unpin":   off(r.Pin, "not pinned"),
 		"discard": off(true, ""),
@@ -1046,6 +1048,21 @@ func detailOf(r *vault.Rec, tip VaultTipFunc, readOnly bool, keep, reveal, sell 
 }
 
 // Handler serves the page, its files and the two GET routes.
+// version is the store version of the active hero's vault ("" while there is none), the probe of the "vault" event topic.
+func (a *VaultAPI) version() string {
+	a.mu.Lock()
+	d := a.d
+	a.mu.Unlock()
+	if d == nil || d.Store == nil {
+		return ""
+	}
+	st := d.Store()
+	if st == nil {
+		return ""
+	}
+	return strconv.FormatUint(st.Version(), 10)
+}
+
 func (a *VaultAPI) Handler() http.Handler {
 	m := http.NewServeMux()
 	m.Handle(VaultRoute, gzipJSON(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

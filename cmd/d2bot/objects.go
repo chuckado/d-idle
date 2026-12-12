@@ -54,6 +54,9 @@ const (
 
 var errOutOfReach = errors.New("not within reach of the object")
 
+// errObjectWrongLevel: the object class lives only in other levels (quest.ObjLevels), so searching this one is pointless.
+var errObjectWrongLevel = errors.New("object is not in this level")
+
 // walk goes to p (the navigator's GoTo unless a test replaced it).
 func (o objectAdapter) walk(ctx context.Context, p input.Point) error {
 	if o.goTo != nil {
@@ -99,11 +102,14 @@ var objSpecs = map[string]objSpec{
 	"Lam Esen altar": {quest.ObjLamTomeAltar, objClick, ""},
 	"red portal":     {quest.ObjRedPortalA3, objLeave, ""},
 	"Compelling Orb": {quest.ObjCompellingOrb, objOrb, ""},
+	// V decomp74 B3 (class V, role V run): the stairs out of Travincal. See objOperableMode.
+	"Durance stairs": {quest.ObjDuranceStairs, objLeave, ""},
 	// Acts 4 and 5. Classes V (objects.txt, docs/act4.md and act5.md), roles S (Kolbot), every click U live.
-	ForgePlaceObject: {quest.ObjHellforge, objPlace, quest.ItemSoulstone},
-	ForgeSmashObject: {quest.ObjHellforge, objSmash, ""},
-	anyaObject:       {quest.ObjFrozenAnya, objClick, ""},
-	"Anya's portal":  {quest.ObjRedPortal, objLeave, ""}, // S Kolbot: class 60 in Harrogath (not the Act 3 portal, 342)
+	ForgePlaceObject:   {quest.ObjHellforge, objPlace, quest.ItemSoulstone},
+	ForgeSmashObject:   {quest.ObjHellforge, objSmash, ""},
+	anyaObject:         {quest.ObjFrozenAnya, objClick, ""},
+	"Harrogath portal": {quest.ObjHarrogath, objLeave, ""}, // V name "Harrogath", click works after Tyrael's talk (V run decomp73 Q7-Q10)
+	"Anya's portal":    {quest.ObjRedPortal, objLeave, ""}, // S Kolbot: class 60 in Harrogath (not the Act 3 portal, 342)
 	// Act 1 (docs/quest.md check 7): classes 30, 26 are U (objects.txt names not re-read), 60 is S (Kolbot RedPortal), 473 V.
 	"Tree of Inifuss": {quest.ObjTreeInifuss, objClick, ""},
 	"Tristram portal": {quest.ObjRedPortal, objLeave, ""},
@@ -117,6 +123,14 @@ var objSpecs = map[string]objSpec{
 // (docs/probes/search-for-cain-l2-2026-11-18.md): from the arrival a bare interact stands at (22.7, 24.7); walking to
 // (25, 27) first, 2.3 cells west and 0.7 north of the gibbet (27.3, 27.7), then interacting opens the cage. Tristram is a
 // fixed map, so the offset holds for every seed (U: only seed 11 was run).
+// objOperableMode is the mode an objLeave object must reach before a click does anything. V decomp74: the Durance stairs
+// (386) ignore clicks in modes 0 and 1 without a message; the orb's death sends the mist, whose hit puts them in mode 1
+// and then mode 2 nine frames later, about 219 frames (8.8 s) after the orb break. objOperableWait is 300 frames
+// (12 s at 25 fps), longer than that.
+var objOperableMode = map[int]int{quest.ObjDuranceStairs: 2}
+
+const objOperableWait = 12 * time.Second
+
 var objApproach = map[int]input.Point{quest.ObjCainGibbet: {X: -11, Y: -3}}
 
 // Object names the Hellforge step uses (bot.ForgePlaceObject and bot.ForgeSmashObject, shared with internal/bot).
@@ -151,6 +165,11 @@ func (o objectAdapter) Interact(ctx context.Context, name string) error {
 		tries = 8
 	case objSmash:
 		tries = 4
+	}
+	if m, ok := objOperableMode[spec.class]; ok && spec.kind == objLeave {
+		if err := o.waitOperable(ctx, spec.class, m); err != nil {
+			return task.Wrap(task.KindNotFound, fmt.Errorf("%s: %w", name, err))
+		}
 	}
 	farWalks := 0
 	for try := 0; try < tries; try++ {
@@ -397,6 +416,9 @@ func (o objectAdapter) findNearSkip(ctx context.Context, class int, at *input.Po
 		if err != nil {
 			return nil, err
 		}
+		if lv, ok := quest.ObjLevels[class]; ok && s.Player != nil && !containsInt(lv, s.Player.Area) {
+			return nil, fmt.Errorf("object class %d: %w (level %d, it stands in %v)", class, errObjectWrongLevel, s.Player.Area, lv)
+		}
 		ref := input.Point{X: s.Player.X, Y: s.Player.Y}
 		if at != nil {
 			ref = *at
@@ -485,6 +507,26 @@ func (o objectAdapter) waitMode(ctx context.Context, id uint32, mode int, d time
 		o.e.Clock.Sleep(250 * time.Millisecond)
 	}
 	return false
+}
+
+// waitOperable polls until an object of the class is in mode. The object is looked up each poll (the first sight may be
+// before the stairs are in the snapshot); a timeout is a KindNotFound the step retries.
+func (o objectAdapter) waitOperable(ctx context.Context, class, mode int) error {
+	deadline := o.e.Clock.Now().Add(objOperableWait)
+	for ctx.Err() == nil {
+		if s, err := o.e.Snapshot(); err == nil {
+			for i := range s.Objects {
+				if s.Objects[i].Class == class && s.Objects[i].Mode == mode {
+					return nil
+				}
+			}
+		}
+		if !o.e.Clock.Now().Before(deadline) {
+			return fmt.Errorf("object class %d never reached mode %d in %s", class, mode, objOperableWait)
+		}
+		o.e.Clock.Sleep(250 * time.Millisecond)
+	}
+	return ctx.Err()
 }
 
 // useItem right-clicks the pack item with the display name (the Book of Skill: +1 skill point).
@@ -750,7 +792,7 @@ func (o objectAdapter) toTrueTomb(ctx context.Context) error {
 		}
 		return err
 	}
-	if err := findTrueTomb(ctx, area, o.nv.ExitTo, has, explore); err != nil {
+	if err := findTrueTomb(ctx, area, o.nv.ExitTo, has, explore, o.tombHint); err != nil {
 		return err
 	}
 	// The orifice is a unit only once its room is up (V devp28 doc: `debug rooms up`; V run 20261125-192625: "object class 152
@@ -772,6 +814,28 @@ func (o objectAdapter) toTrueTomb(ctx context.Context) error {
 	return nil
 }
 
+// tombHint reads the true tomb from the act record (d2.StaffTombLevel); 0 when the reader or the pointer chain fails.
+func (o objectAdapter) tombHint() int {
+	if o.e == nil {
+		return 0
+	}
+	r, ok := o.e.Read.(interface {
+		StaffTombLevel(player uint32) (int, error)
+	})
+	if !ok {
+		return 0 // the d2d backend may not offer it (U): the old scan runs
+	}
+	s, err := o.e.Snapshot()
+	if err != nil || s.Player == nil {
+		return 0
+	}
+	lv, err := r.StaffTombLevel(s.Player.Addr)
+	if err != nil {
+		return 0
+	}
+	return lv
+}
+
 // orificePreset is where the level map puts the orifice of the true tomb.
 func orificePreset(lm *d2map.LevelMap) (input.Point, bool) {
 	for _, p := range lm.Presets {
@@ -780,4 +844,13 @@ func orificePreset(lm *d2map.LevelMap) (input.Point, bool) {
 		}
 	}
 	return input.Point{}, false
+}
+
+func containsInt(xs []int, v int) bool {
+	for _, x := range xs {
+		if x == v {
+			return true
+		}
+	}
+	return false
 }

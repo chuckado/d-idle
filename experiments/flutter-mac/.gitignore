@@ -1,0 +1,6 @@
+build/
+.dart_tool/
+macos/Flutter/ephemeral/
+linux/flutter/ephemeral/
+*.log
+assets/fonts/*.ttf

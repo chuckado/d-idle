@@ -47,6 +47,7 @@ type Input struct {
 	Killed    bool
 	Err       string   // the run's error text, "" when none
 	Phases    []string // the runner's phases in order (boss.Result.Phases)
+	OwnExit   bool     // the run was cut by the hero's own safety exit (portal, chicken, trip due): a counted behaviour miss
 	Cancelled bool     // the run was cancelled from outside (a drink, a re-plan), not ended by itself
 }
 
@@ -85,6 +86,8 @@ func Classify(in Input) Result {
 	switch {
 	case in.Killed:
 		return Result{Class: Kill}
+	case in.OwnExit:
+		return Result{Class: Behaviour, Cause: Misfire, Detail: "retreat", Why: "the hero's own safety exit ended the run"}
 	case in.Cancelled:
 		return Result{Class: Void, Cause: Harness, Why: "cancelled from outside the run"}
 	}

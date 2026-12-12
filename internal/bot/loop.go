@@ -43,11 +43,34 @@ func (r *Runner) Run(ctx context.Context) error {
 		if ctx.Err() != nil {
 			return nil
 		}
-		if !r.safeStep(ctx) {
+		acted := r.safeStep(ctx)
+		if !acted || r.noTimeLoop(r.e.Clock.Now()) {
 			r.pause(ctx, time.Duration(r.e.Tune.Bot.TickMs)*time.Millisecond)
 		}
 		r.lastStep.Store(time.Now().UnixNano())
 	}
+}
+
+// noTimeSteps is how many acting steps in a row may end at the same game time before the runner forces a tick.
+const noTimeSteps = 200
+
+// noTimeLoop counts acting steps that did not advance the game clock and reports true (and logs the state) when
+// noTimeSteps ran in a row: under lockstep the clock only moves when the bot waits, so such a loop freezes the run for
+// hours (seed 6111, 2026-12-11). It is the generic guard behind the per-path pauses; any step that moved time resets it.
+func (r *Runner) noTimeLoop(now time.Time) bool {
+	if !now.Equal(r.noTimeAt) {
+		r.noTimeAt, r.noTimeN = now, 0
+		return false
+	}
+	r.noTimeN++
+	if r.noTimeN < noTimeSteps {
+		return false
+	}
+	r.noTimeN = 0
+	l := &r.loop
+	r.e.Log.Warn("no-time loop: acting steps without game time passing; forcing a tick", "steps", noTimeSteps,
+		"farmPending", l.farm.pending, "recovery", r.recoveryActive(), "levelSlice", l.levelSlice, "cleared", len(l.cleared))
+	return true
 }
 
 // pause sleeps d in slices so a cancelled ctx or a control change is noticed quickly; in the field it is watched
@@ -338,6 +361,7 @@ func (r *Runner) carryOut(ctx context.Context, a SafetyAction) error {
 		if s := r.latest(); s != nil && s.Player != nil {
 			r.zoneObserve(ZoneEvent{Kind: ZoneEvChicken, Area: s.Player.Area, Diff: difficultyName(s.Player.Difficulty), At: r.e.Clock.Now()})
 			r.noteChicken(fmt.Sprintf("life=%d/%d area=%d", s.Player.Life, s.Player.MaxLife, s.Player.Area))
+			r.probeRoadExit("chicken", s)
 		}
 	}
 	if a != SafetyDrinkLife && a != SafetyDrinkMana && a != SafetyDrinkRejuv {

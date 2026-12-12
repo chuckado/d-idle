@@ -243,6 +243,11 @@ func a2fetch(q string, wp, to Area, guard string, object, item string, done Pred
 func openAndTake(sid, object, item string, done, ready Pred) Step {
 	s := StepInteract(sid, "Open "+object, object, done, ready)
 	s.Do = func(ctx context.Context, x Actions) error {
+		// A chest drops its part once; a second click does nothing (V run decomp77). A part an earlier try left on the floor
+		// is taken first, the chest is clicked only when nothing lies there.
+		if err := x.PickUp(ctx, item); err == nil || Classify(err) != KindNotFound {
+			return err
+		}
 		if err := x.Interact(ctx, object); err != nil {
 			return err
 		}

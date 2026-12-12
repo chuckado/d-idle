@@ -1,0 +1,5 @@
+.contract:string
+.contractMin:string
+.fadeSec:number
+.schema:string
+:object

@@ -1,0 +1,5 @@
+.schema:string
+.seq:number
+.topics:array
+.topics[]:string
+:object

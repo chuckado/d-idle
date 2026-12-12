@@ -27,12 +27,15 @@ import (
 // Attach mode (Bin == ""): the d2d belongs to somebody else. Start only waits for the socket, SaveExit only sends "save"
 // and nothing is ever killed. Tags: the flags are V (docs/d2d-spike.md section 3), the restart flow is V offline only.
 type Proc struct {
-	C         *d2dctl.Client
-	Bin       string // d2d binary; "" = attach
-	Data      string // --data (MPQ dir), "" = d2d's default
-	Sock      string
-	Home      string // XDG_CONFIG_HOME and XDG_DATA_HOME become <Home>/config and <Home>/data (own saves and log)
-	Nice      int
+	C    *d2dctl.Client
+	Bin  string // d2d binary; "" = attach
+	Data string // --data (MPQ dir), "" = d2d's default
+	Sock string
+	Home string // XDG_CONFIG_HOME and XDG_DATA_HOME become <Home>/config and <Home>/data (own saves and log)
+	Nice int
+	// SaveDir is the folder of the hero's .d2s: with it a restart answers the character select difficulty box
+	// (d2dinput.LoadSaved). "": Return only, as before.
+	SaveDir   string
 	NoSave    bool     // d2d runs with --no-save: "save" is refused there (V live: err no character store), so it is not sent
 	ExtraArgs []string // appended verbatim: --toggle, --lockstep, ...
 	Log       *os.File
@@ -189,7 +192,7 @@ func (p *Proc) Start(ctx context.Context, s d2dinput.Spec) error {
 	}
 	// A saved character waits at the select screen (V): Return loads it, about 6 s.
 	if p.Managed() && s.Class < 0 {
-		return p.C.Key(ctx, "Return")
+		return d2dinput.LoadSaved(ctx, p.C, p.SaveDir, s.Name, s.Pick, nil)
 	}
 	return nil
 }
@@ -423,11 +426,13 @@ func (c *Cycler) spec() d2dinput.Spec {
 	return s
 }
 
+// okDifficulty accepts "" and the names the character select box can pick (d2dinput.DifficultyKeys); whether the hero
+// has unlocked it is decided from the save at the start (d2dinput.PlanBox).
 func okDifficulty(diff string) error {
-	if diff == "" || diff == "normal" {
+	if diff == "" || d2dinput.ValidDifficulty(diff) {
 		return nil
 	}
-	return fmt.Errorf("%w: d2d has no start flag for difficulty %q", input.ErrUnsupported, diff)
+	return fmt.Errorf("%w: unknown difficulty %q", input.ErrUnsupported, diff)
 }
 
 // EnterGame starts d2d (or waits for the one that runs) and returns once the character stands in a game.
@@ -439,6 +444,7 @@ func (c *Cycler) EnterGame(ctx context.Context, diff string) error {
 		return nil
 	}
 	s := c.spec()
+	s.Pick = diff
 	if err := c.P.Start(ctx, s); err != nil {
 		return err
 	}

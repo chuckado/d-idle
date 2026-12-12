@@ -58,6 +58,8 @@ type skillRow struct {
 	Req      []string `json:"req"`
 	ItypeA   []string `json:"itypea"`
 	EtypeA   []string `json:"etypea"`
+	ItypeB   []string `json:"itypeb"` // second hand: the other hand must fit this set (V run decomp80: Frenzy, Double Swing, Double Throw)
+	EtypeB   []string `json:"etypeb"`
 	Left     bool     `json:"left"`
 	Passive  bool     `json:"passive"`
 	ID       int      `json:"id"`
@@ -218,6 +220,23 @@ func launcherShoots(typ string) string {
 // SkillUsable says whether skill can be cast with the equipped items, and if not why. Skills without a weapon
 // requirement (and unknown skills) are usable. Launcher skills also need working ammo.
 func SkillUsable(skill string, e Equipped) (bool, string) {
+	if ok, why := SkillHandsOK(skill, e); !ok {
+		return false, why
+	}
+	r, ok := skillReq(skill)
+	if !ok || len(r.ItypeA) == 0 || shieldOnly(r.ItypeA) {
+		return true, ""
+	}
+	if p := ammoProblem(e); p != "" {
+		return false, skill + ": " + p
+	}
+	return true, ""
+}
+
+// SkillHandsOK is the item-type part of SkillUsable (no ammo): skills.txt itypea against the main hand and, when the row
+// has itypeb, the game's pair rule (V run decomp80, game.exe FUN_00643f80: one hand fits set a and the other set b, either
+// way round, item types only, so a two-hand sword counts as one-handed).
+func SkillHandsOK(skill string, e Equipped) (bool, string) {
 	r, ok := skillReq(skill)
 	if !ok || len(r.ItypeA) == 0 {
 		return true, ""
@@ -233,24 +252,37 @@ func SkillUsable(skill string, e Equipped) (bool, string) {
 	if e.Weapon == "" || wt == "" {
 		return false, skill + " needs a " + strings.Join(r.ItypeA, "/") + " weapon, none equipped"
 	}
+	if !fitsSet(e.Weapon, r.ItypeA, r.EtypeA) {
+		return false, fmt.Sprintf("%s needs %s, %s is %s", skill, strings.Join(r.ItypeA, "/"), e.Weapon, wt)
+	}
+	if len(r.ItypeB) > 0 {
+		// the main hand fits set a; the off hand fits b, or the off hand fits a and the main hand b
+		if !fitsSet(e.Offhand, r.ItypeB, r.EtypeB) && !(fitsSet(e.Offhand, r.ItypeA, r.EtypeA) && fitsSet(e.Weapon, r.ItypeB, r.EtypeB)) {
+			return false, fmt.Sprintf("cannot cast %s: needs a %s item in both hands, main hand %q, off hand %q",
+				skill, strings.Join(r.ItypeA, "/"), e.Weapon, e.Offhand)
+		}
+	}
+	return true, ""
+}
+
+// fitsSet reports whether the item code is of one of the accept types and none of the exclude types.
+func fitsSet(code string, accept, exclude []string) bool {
+	t := TypeOf(code)
+	if code == "" || t == "" {
+		return false
+	}
 	match := false
-	for _, a := range r.ItypeA {
-		if IsA(wt, a) {
+	for _, a := range accept {
+		if IsA(t, a) {
 			match = true
 		}
 	}
-	for _, x := range r.EtypeA {
-		if IsA(wt, x) {
+	for _, x := range exclude {
+		if IsA(t, x) {
 			match = false
 		}
 	}
-	if !match {
-		return false, fmt.Sprintf("%s needs %s, %s is %s", skill, strings.Join(r.ItypeA, "/"), e.Weapon, wt)
-	}
-	if p := ammoProblem(e); p != "" {
-		return false, skill + ": " + p
-	}
-	return true, ""
+	return match
 }
 
 func shieldOnly(a []string) bool {

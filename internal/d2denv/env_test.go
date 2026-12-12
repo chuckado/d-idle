@@ -244,8 +244,8 @@ func TestCyclerAttach(t *testing.T) {
 	if err := be.Cycler.EnterGame(ctx, ""); err != nil {
 		t.Fatal(err)
 	}
-	if err := be.Cycler.EnterGame(ctx, "hell"); !errors.Is(err, input.ErrUnsupported) {
-		t.Fatalf("hell: %v", err)
+	if err := be.Cycler.EnterGame(ctx, "insane"); !errors.Is(err, input.ErrUnsupported) {
+		t.Fatalf("insane: %v", err)
 	}
 	if err := be.Cycler.NewGame(ctx, ""); !errors.Is(err, input.ErrUnsupported) {
 		t.Fatalf("attached d2d must not be restarted: %v", err)

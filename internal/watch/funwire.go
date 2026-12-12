@@ -1,10 +1,12 @@
 package watch
 
 import (
+	"d2lod-bot/internal/charsel"
 	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -836,6 +838,15 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 		m.Handle(SupportFileRoute, f.Support.Handler())
 	}
 	if f.Vault != nil {
+		f.Hub.AddProbe(TopicVault, f.Vault.version)
+	}
+	if f.Alerts != nil {
+		f.Hub.AddProbe(TopicAlerts, func() string { return strconv.FormatUint(f.Alerts.Seq(), 10) })
+	}
+	if f.QuestBoard != nil {
+		f.Hub.AddProbe(TopicQuests, f.QuestBoard.version)
+	}
+	if f.Vault != nil {
 		for _, p := range VaultRoutes {
 			m.Handle(p, f.Vault.Handler())
 		}
@@ -858,6 +869,14 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 		m.Handle(EtherRoute, f.Ether.Get())
 	}
 	if f.Characters != nil {
+		f.Hub.SetEngineSource(func() any {
+			if e, ok := f.Characters.desk().(interface{ Engine() *charsel.EngineView }); ok {
+				if v := e.Engine(); v != nil {
+					return v
+				}
+			}
+			return nil
+		})
 		m.Handle(CharactersRoute, f.Characters.Handler())
 		m.Handle(CharactersRulesRoute, f.Characters.RulesHandler())
 	}

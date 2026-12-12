@@ -25,7 +25,10 @@ type Spec struct {
 	Classic    bool
 	Seed       int64 // 0: not passed (random map layout)
 	NoSave     bool
-	Difficulty int // only 0 (Normal): d2d has no start flag, "debug difficulty" is a cheat
+	Difficulty int // only 0 (Normal) for a NEW hero: d2d has no start flag, "debug difficulty" is a cheat
+	// Pick is the difficulty chosen in the character select box of a SAVED hero past Act 5 Baal ("normal",
+	// "nightmare", "hell"); "" is the one the hero last played. Ignored when the save does not make the game ask.
+	Pick string
 }
 
 // Lifecycle starts and stops one game. Everything here is V from docs/d2d-spike.md section 3 and
@@ -56,9 +59,11 @@ type Process struct {
 	// ConfigDir and DataDir become XDG_CONFIG_HOME / XDG_DATA_HOME: saves, config and the log live there (V),
 	// which isolates an instance.
 	ConfigDir, DataDir string
-	Nice               int      // >0 runs under nice -n (the probes used 10)
-	ExtraArgs          []string // appended verbatim
-	Log                *os.File // stdout/stderr of d2d; nil: discarded
+	// SaveDir is the folder of the hero's .d2s; with it a restart answers the difficulty box (LoadSaved). "": Return only.
+	SaveDir   string
+	Nice      int      // >0 runs under nice -n (the probes used 10)
+	ExtraArgs []string // appended verbatim
+	Log       *os.File // stdout/stderr of d2d; nil: discarded
 
 	mu   sync.Mutex
 	cmd  *exec.Cmd
@@ -74,7 +79,7 @@ func (p *Process) Args(s Spec) ([]string, error) {
 	if s.Name == "" {
 		return nil, errors.New("d2dinput: empty character name")
 	}
-	if s.Difficulty != 0 {
+	if s.Difficulty != 0 && s.Class >= 0 {
 		return nil, fmt.Errorf("%w: starting in difficulty %d (no flag; only the cheat verb exists)", input.ErrUnsupported, s.Difficulty)
 	}
 	data := p.Data
@@ -132,7 +137,7 @@ func (p *Process) Start(ctx context.Context, s Spec) error {
 	}
 	_ = os.Remove(p.Sock)
 	cmd := exec.Command(name, args...)
-	cmd.Env = os.Environ()
+	cmd.Env = ScrubCrashEnv(os.Environ())
 	if p.ConfigDir != "" {
 		cmd.Env = append(cmd.Env, "XDG_CONFIG_HOME="+p.ConfigDir)
 		cmd.Env = append(cmd.Env, PlatformUserDirEnv(p.ConfigDir, cmd.Env)...)
@@ -173,7 +178,7 @@ func (p *Process) Start(ctx context.Context, s Spec) error {
 	p.ctl.Ctx = ctx
 	// A character at the select screen is loaded with Return (V, about 6 s).
 	if s.Class < 0 {
-		if err := c.Key(ctx, "Return"); err != nil {
+		if err := LoadSaved(ctx, c, p.SaveDir, s.Name, s.Pick, nil); err != nil {
 			p.killLocked()
 			return err
 		}

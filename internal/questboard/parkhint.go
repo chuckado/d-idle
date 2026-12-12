@@ -39,3 +39,24 @@ func parkHint(v View, blurb func(id string) string) string {
 	}
 	return ParkHintGeneric
 }
+
+// noReadySuffix frames the hold text of a quest whose chunks are not ready (autoCandidate).
+const noReadySuffix = " has no ready chunk ("
+
+// NoReadyHold is the title of the quest the auto-start holds back because it has no ready chunk, and the board's own
+// reason; ok is false while no such hold is set. Display only.
+func (d *Desk) NoReadyHold() (title, why string, ok bool) {
+	x, _ := d.cfg.Exec()
+	if x == nil {
+		return "", "", false
+	}
+	return noReadyHold(x.AutoState().Why)
+}
+
+func noReadyHold(held string) (title, why string, ok bool) {
+	title, rest, ok := strings.Cut(held, noReadySuffix)
+	if !ok || !strings.HasSuffix(rest, ")") {
+		return "", "", false
+	}
+	return title, strings.TrimSuffix(rest, ")"), true
+}

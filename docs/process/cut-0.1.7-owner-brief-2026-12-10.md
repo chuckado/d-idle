@@ -1,5 +1,7 @@
 # Owner brief: cut stable 0.1.7 (2026-12-10, for the morning of 12-11)
 
+> status: superseded for the morning by [v2](cut-0.1.7-owner-brief-v2-2026-12-10.md) (G1 meaning, harness-bug finding, mercs, upstream). Sections 1 to 5 below still hold unless v2 says otherwise.
+
 > status: decision page, docs only, nothing run by the author. Tags: V = read in the named file on origin/main this session, S = derived, U = unverified or estimate. Classic 1.14d. Times EST. Sources: [commands](cut-0.1.7-commands-2026-12-10.md) (CMD), [evidence collection](cut-0.1.7-evidence-collection-2026-12-10.md) (ECOL), [rehearsal](cut-0.1.7-rehearsal-2026-12-10.md), [ADR 0037](../adr/0037-release-gates-and-night-window.md), `release/gates.json` (GJ), [rc vs main diff](../probes/rc-vs-main-engine-diff-2026-12-10.md) (DIFF), [cfgorder/placerwire](../probes/cfgorder-placerwire-andariel-2026-12-10.md) (CFG), [G1 readiness](../probes/andariel-gate-readiness-2026-12-10.md) (G1R), [coordinator handoff](coordinator-handoff-2026-12-10.md) (HO). Live G-state lines live in the coordinator's ready queue (not in the repo); the state below is from CMD/ECOL/HO and may be a few hours old.
 
 Stable 0.1.7 = the 0.1.6 rc contents, only version, seq 8, channel and notes changed (V ADR 0037 item 5). Evidence is bound to bot `1767faa24`, config hash `bfaf8094fdc6`, bundle sha `997cf512...` (Linux), `9860ced3...` (Mac). The gate script reads evidence from the TAG's own tree, so every evidence file must be committed on `release/0.1.7-prep` before the tag (V CMD).

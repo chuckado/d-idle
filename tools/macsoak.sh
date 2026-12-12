@@ -64,6 +64,11 @@ TRIP_FLAGS=${TRIP_FLAGS:---vault-pay,--read-combat,--item-verbs}
 # count for criterion 2 (no stall), and the h1..h8 checkpoints after the park are skipped. A stall before the park, or a
 # hero neither progressing nor parked, still FAILs. Stand-in runs (TRIP_SHIPPED=0) are unchanged.
 TRIP_SHIPPED=${TRIP_SHIPPED:-0}
+# SOAK_MERC_TRIPWIRE=0 waives the merc check (default 1): for runs whose merc policy is player-managed (the free Rogue is a
+# player claim, a stand-in run has no player to hire). The check also counts a merc that was hired and then died as hired: a
+# dead merc prints merc=none in the zone entry, so once any sample showed a merc (not none/missing) the check is satisfied.
+SOAK_MERC_TRIPWIRE=${SOAK_MERC_TRIPWIRE:-1}
+here=$(cd "$(dirname "$0")" && pwd)
 
 effbin="" effrepo="" bsha="" dry=0 bundle="" game="" name="" class="" hours=8 out="" interval=600 samples_n="" settle=20 vonly="" logdir="" plan=""
 while [ $# -gt 0 ]; do
@@ -134,7 +139,7 @@ tripeval() {
   [ -f "$L" ] || { echo "all: samples.log missing"; return; }
   h1=$TRIP_H1_CLVL; h4=$TRIP_H4_CLVL; h8=$TRIP_H8_CLVL
   tout=$(awk -v m10s="$TRIP_M10_S" -v m10k="$TRIP_M10_KILLS" -v h1s="$TRIP_H1_S" -v h1c="$h1" -v h1d="$TRIP_H1_DEF" -v mgs="$TRIP_MERC_GRACE_S" -v brs="$TRIP_BR_S" \
-      -v h4s="$TRIP_H4_S" -v h4c="$h4" -v h4a="$TRIP_H4_AREA" -v h8s="$TRIP_H8_S" -v h8c="$h8" -v flags="$TRIP_FLAGS" -v tqc="$TRIP_TORSO_CLVL" -v shp="$TRIP_SHIPPED" '
+      -v h4s="$TRIP_H4_S" -v h4c="$h4" -v h4a="$TRIP_H4_AREA" -v h8s="$TRIP_H8_S" -v h8c="$h8" -v flags="$TRIP_FLAGS" -v tqc="$TRIP_TORSO_CLVL" -v shp="$TRIP_SHIPPED" -v mtw="$SOAK_MERC_TRIPWIRE" '
     function kv(line, key,   i, n, a, f) { n = split(line, f, " "); for (i = 1; i <= n; i++) { split(f[i], a, "="); if (a[1] == key && index(f[i], "=")) return substr(f[i], length(key) + 2) } return "" }
     function commit() { if (!open) return; n++; br[n]=cbr; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; to[n]=cto; pkd[n]=pkany; open=0 }
     function reset() { open=1; cts=""; ccl=""; car=""; cki=""; cps=""; caa=""; cmc=""; cdf=""; cms=""; cfl=""; cbr=""; cto="" }
@@ -155,8 +160,10 @@ tripeval() {
       reached = 0
       # merc: only owed once Blood Raven is dead (the free rogue comes from Kashya as her reward); the first sample that saw
       # the kill sets br, and a merc still none/missing mgs seconds later is the miss. Checked on every sample.
-      if (shp != "1") for (i = 1; i <= n; i++) if (num(br[i]) && num(ts[i]) && ts[i] - br[i] >= mgs && (mc[i] == "" || mc[i] == "none" || mc[i] == "?")) {
-        printf "merc: no merc hired %ds after Blood Raven died (merc %s)\n", ts[i] - br[i], (mc[i] == "" ? "missing" : mc[i]); reached = 1; break }
+      hired = 0
+      if (shp != "1" && mtw != "0") for (i = 1; i <= n; i++) { if (mc[i] != "" && mc[i] != "none" && mc[i] != "?") hired = 1
+        if (!hired && num(br[i]) && num(ts[i]) && ts[i] - br[i] >= mgs && (mc[i] == "" || mc[i] == "none" || mc[i] == "?")) {
+        printf "merc: no merc hired %ds after Blood Raven died (merc %s)\n", ts[i] - br[i], (mc[i] == "" ? "missing" : mc[i]); reached = 1; break } }
       # body armor: the first sample at clvl >= tqc must show slot 3 worn (missing worn line fails closed)
       if (shp != "1") for (i = 1; i <= n; i++) if (num(cl[i]) && cl[i] + 0 >= tqc + 0) {
         if (to[i] != "1") { printf "gear: no body armor worn at clvl %s (torso %s; the hero needs Str for armor)\n", cl[i], (to[i] == "" ? "missing" : to[i]); reached = 1 }
@@ -279,10 +286,13 @@ verdict() {
       if (kv("features") != "ok") bad = bad "features check " kv("features") " (" kv("at") "); "
       if (b == "unavailable" || r == "unavailable" || b == "" || r == "" || index(r, b) != 1) bad = bad "checkout " r " is not bot commit " b "; " }
     END { if (bad != "") { gsub(/ *$/, "", bad); print "FAIL(" bad ")" } else if (n == 0 || unk) print "UNKNOWN"; else print "PASS" }')
+  # 10 virtual clock: a STALLED line from tools/soakvclock.sh fails it; no vclock line (older runs, no pace log) is UNKNOWN
+  c10=$(awk '/ STALLED: virtual clock frozen/ { if (!m) { sub(/^[^ ]* [^ ]* /, ""); m = $0 } } / vclock virtual=/ { n++ }
+    END { if (m != "") print "FAIL(" m ")"; else if (n) print "PASS"; else print "UNKNOWN" }' "$L")
   ran=$(grep -o ' sample [0-9]* of [0-9]*$' "$L" | tail -n 1 | sed 's/^ sample //; s/ of / of /')
   tr0=$(tripeval "$d"); tr=$(tripfatal "$tr0"); trn=$(tripnotes "$tr0")
   case $tr in OK) c8=PASS ;; NA) c8=NA ;; *) c8="FAIL($(printf '%s' "$tr" | tr '\n' ' ' | sed 's/ *$//'))" ;; esac
-  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 7-points-spent=$c7 8-tripwires=$c8 9-config=$c9 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB, ran ${ran:-?} samples)${trn:+ NOTE record-only: $trn}"
+  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 7-points-spent=$c7 8-tripwires=$c8 9-config=$c9 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB, ran ${ran:-?} samples)${trn:+ NOTE record-only: $trn} 10-vclock=$c10"
 }
 
 [ -z "$vonly" ] || { verdict "$vonly"; exit $?; }
@@ -364,6 +374,8 @@ while [ "$i" -lt "$samples" ]; do
     lkb=$(du -sk "$ld" | cut -f1)
   fi
   note "progress ts=$(date +%s) ${prog:-unavailable}"
+  # frozen virtual clock (soakfreeze): a live process whose pace clock stands still is a stall, not a quiet hero
+  [ ! -f "$ld/bot.log" ] || "$here/soakvclock.sh" "$log" "$ld/bot.log" "$out/.vclock.state" "${SOAK_VCLOCK_STALL_S:-600}"
   dfk() { df -Pk "$1" 2>/dev/null | awk 'NR==2{printf "%d", $4/1024}'; }
   dd_=${ld:+$(dirname "$ld")}
   note "disk datafreeMB=$(dfk "${dd_:-$HOME}") homefreeMB=$(dfk "$HOME") logkb=${lkb:-unknown}"

@@ -54,9 +54,12 @@ const wireTok = "wire-watch-token-1234"
 
 func newWireRig(t *testing.T, class, state string, table watch.MonsterTables) *wireRig {
 	t.Helper()
+	// Cleanups run last-in first-out: the goal manager's TempDir is created first so it is removed last, after the rig's
+	// loops (which place orders through the manager and so write goals.json) have been stopped and joined.
+	m := goalManager(t)
 	ctx, cancel := context.WithCancel(context.Background())
-	t.Cleanup(cancel)
-	w := &wireRig{m: goalManager(t), cancel: cancel, state: state, class: class}
+	w := &wireRig{m: m, cancel: cancel, state: state, class: class}
+	t.Cleanup(func() { cancel(); w.rig.Wait() })
 	w.life.Store(100)
 	lo := ladderOptions{on: true, watch: true, viewAddr: "127.0.0.1:0", answerAddr: "127.0.0.1:0", watchToken: wireTok,
 		currencyDir: filepath.Join(state, "currency"), monsters: table,
@@ -291,4 +294,30 @@ func wireTempDir(t *testing.T) string {
 		}
 	})
 	return dir
+}
+
+// The rig's cleanup must join the feed loop before the goal manager's TempDir goes: a tick that is mid-step when the
+// test ends (feedStep holds it) would otherwise place its order, a goals.json write, into a directory being removed.
+func TestRigCleanupJoinsFeedLoop(t *testing.T) {
+	var inStep atomic.Int32
+	entered := make(chan struct{}, 16)
+	feedStep = func() {
+		inStep.Add(1)
+		defer inStep.Add(-1)
+		select {
+		case entered <- struct{}{}:
+		default:
+		}
+		time.Sleep(400 * time.Millisecond)
+	}
+	// registered first, so it runs after the rig's cleanup and the TempDir removal
+	t.Cleanup(func() {
+		feedStep = nil
+		if n := inStep.Load(); n != 0 {
+			t.Errorf("feed loop still mid-tick after the rig cleanup (%d)", n)
+		}
+	})
+	w := newWireRig(t, "Sorceress", wireTempDir(t), nil)
+	<-entered // a tick has started and is sleeping; the test returns now
+	_ = w
 }

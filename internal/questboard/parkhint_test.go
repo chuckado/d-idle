@@ -49,3 +49,13 @@ func TestParkHintFallbacks(t *testing.T) {
 		t.Fatalf("no blurb: %q", h)
 	}
 }
+
+func TestNoReadyHold(t *testing.T) {
+	title, why, ok := noReadyHold("Sisters to the Slaughter has no ready chunk (route guard (no merc, clvl 4 < 10))")
+	if !ok || title != "Sisters to the Slaughter" || why != "route guard (no merc, clvl 4 < 10)" {
+		t.Fatalf("%q %q %v", title, why, ok)
+	}
+	if _, _, ok := noReadyHold("a fight is on"); ok {
+		t.Error("other holds are not no-ready holds")
+	}
+}

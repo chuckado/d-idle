@@ -63,7 +63,9 @@ func startPacts(ctx context.Context, l ladderOptions, rig *ladderRig, m *goals.M
 		return
 	}
 	ch, unsub := m.Subscribe()
+	rig.loops.Add(1)
 	go func() {
+		defer rig.loops.Done()
 		defer unsub()
 		var ctl *pact.Controller
 		start := time.Now()

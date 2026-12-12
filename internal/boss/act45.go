@@ -25,6 +25,12 @@ func (r *Act45Runner) KillBoss(ctx context.Context, name string) error {
 		res, err = RunDiablo(ctx, r.W, r.A, r.Ops, r.Seals, r.Opts)
 	case NameAncients:
 		res, err = RunAncients(ctx, r.W, r.A, r.Ops, r.Order, r.Opts)
+		if err == nil && res.Killed && r.Ops != nil {
+			// The stairs to the Keep open only for the credited killer (D72 B2); nav's old tile walk never opened them.
+			if err = CrossLeaveObject(ctx, r.W, r.A, r.Ops, SummitStairs); err == nil {
+				res.Phases = append(res.Phases, "stairs")
+			}
+		}
 	case NameBaal:
 		res, err = RunBaal(ctx, r.W, r.A, r.Ops, r.Waves, r.Opts)
 	default:

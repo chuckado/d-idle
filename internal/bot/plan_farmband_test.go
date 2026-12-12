@@ -52,3 +52,28 @@ func TestApplyFarmBandTwoClasses(t *testing.T) {
 		t.Fatalf("sorceress clvl 24: %+v ok=%v", got, ok)
 	}
 }
+
+// An unknown class gets no rows once the schedule is applied (it used to walk the shared progression rows, the
+// Sorceress ones); a known class still does. Two known classes plus one unknown.
+func TestStepsForUnknownClassNoFallback(t *testing.T) {
+	p, err := LoadPlan("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := p.ApplyFarmBand(); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []string{"sorceress", "paladin"} {
+		if len(p.stepsFor("normal", c)) == 0 {
+			t.Errorf("%s: no steps", c)
+		}
+	}
+	for _, c := range []string{"warlock", ""} {
+		if st := p.stepsFor("normal", c); len(st) != 0 {
+			t.Errorf("class %q: %d steps, want none (no fallback to another class)", c, len(st))
+		}
+		if _, ok := p.Pick("normal", 15, PickOptions{Class: c, FullKit: true, Merc: true}); ok {
+			t.Errorf("class %q: Pick found a step", c)
+		}
+	}
+}

@@ -221,6 +221,23 @@ func routeFloor(w World) int {
 	return w.RouteMinLevel
 }
 
+// RouteLevel is the level side of the road guard in numbers, for a status line that must not parse RouteLevelWhy.
+type RouteLevel struct {
+	Level     int  // the hero's clvl
+	Floor     int  // the floor that applies now (merc or no merc)
+	MercFloor int  // the floor with a living merc; 0 = any level
+	Merc      bool // a merc is alive
+}
+
+// RouteLevelClosed reports the numbers behind RouteLevelWhy: ok is true while the road is closed on level grounds.
+func RouteLevelClosed(w World) (RouteLevel, bool) {
+	f := routeFloor(w)
+	if w.Level >= f {
+		return RouteLevel{}, false
+	}
+	return RouteLevel{Level: w.Level, Floor: f, MercFloor: min(w.RouteMinLevelMerc, w.RouteMinLevel), Merc: routeMercOK(w)}, true
+}
+
 // RouteLevelWhy says why the road is closed on level grounds ("" = open): clvl below routeFloor.
 func RouteLevelWhy(w World) string {
 	if f := routeFloor(w); w.Level < f {

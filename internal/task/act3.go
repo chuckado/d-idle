@@ -21,6 +21,7 @@ const (
 	FlayerDungeon3 Area = 91
 	KurastSewers2  Area = 93
 	RuinedTemple   Area = 94
+	Durance1       Area = 100
 	Durance2       Area = 101
 	Durance3       Area = 102
 	Fortress       Area = 103
@@ -230,6 +231,11 @@ func khalimNodes() []Node {
 		{Step: StepWaypoint(id(q, "wp"), Travincal, done)},
 		{Step: withReady(StepTravelA2(id(q, "to"), "Go to Travincal", Travincal, func(w World) bool { return done(w) || w.Items[ItemWill] == 0 }), gate(24, "the orb needs clvl 24"))},
 		req(Node{Step: smash}, id(q, "to")),
+		// V decomp74 B3: smashing the orb does not move the hero; the stairs (object 386) open about 9 s later and nothing
+		// else clicks them. The adapter waits for the stairs to become operable.
+		req(Node{Step: StepInteract(id(q, "stairs"), "Take the Durance stairs", "Durance stairs",
+			func(w World) bool { return w.Area != Travincal },
+			func(w World) bool { return w.Area == Travincal && w.Items[ItemOrbSmashed] > 0 })}, id(q, "orb")),
 	}
 }
 
@@ -300,12 +306,15 @@ func goldenBoardNodes() []Node {
 	}
 }
 
-// Blade of the Old Religion (optional): the Gidbinn altar in the Flayer Jungle, Hratli takes it. Flow U.
+// Blade of the Old Religion (optional): the Gidbinn altar in the Flayer Jungle, Ormus takes it (V read decomp77 Q7: the
+// hand-in handler wants NPC class 255; Hratli only opens the quest). The altar itself drops nothing: a guardian pack
+// appears after a timer and its death drops the Gidbinn. That kill is not a step here (no data row names the pack, U), so
+// the leg can still stall on the pick-up; data/questboard/act3.json carries the same Hratli hand-in.
 func bladeNodes() []Node {
 	q := QBlade
 	n := a2fetch(q, FlayerJungle, FlayerJungle, "", "gidbinn altar", ItemGidbinnRaw, a3At(q, StageCleared), 0, 22)
-	hratli := StepTalk(id(q, "hratli"), "Give the Gidbinn to Hratli", NPCHratli, "blade", func(w World) bool { return w.Items[ItemGidbinnRaw] == 0 }, nil)
-	return append(n, Node{Step: optional(hratli)})
+	ormus := StepTalk(id(q, "ormus"), "Give the Gidbinn to Ormus", NPCOrmus, "blade", func(w World) bool { return w.Items[ItemGidbinnRaw] == 0 }, nil)
+	return append(n, Node{Step: optional(ormus)})
 }
 
 // Lam Esen's Tome (optional, +5 stat points): the Ruined Temple altar off the Bazaar, then Alkor. Needs a quest reader

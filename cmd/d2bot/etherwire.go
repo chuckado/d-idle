@@ -168,13 +168,15 @@ func etherFeed(wallet func() *ether.Wallet, hero func() ether.Hero, isTown func(
 }
 
 // startEther subscribes the earn hook to the goal manager.
-func startEther(ctx context.Context, eh *etherHome, m *goals.Manager, hero func() ether.Hero, log func(string)) {
+func startEther(ctx context.Context, loops *sync.WaitGroup, eh *etherHome, m *goals.Manager, hero func() ether.Hero, log func(string)) {
 	if eh == nil || m == nil || hero == nil {
 		return
 	}
 	ch, unsub := m.Subscribe()
 	feed := etherFeed(eh.Wallet, hero, townSet(), log)
+	loops.Add(1)
 	go func() {
+		defer loops.Done()
 		defer unsub()
 		for {
 			select {

@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"fmt"
+	"math"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -12,6 +13,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -207,26 +209,43 @@ func TestPacingEndToEnd(t *testing.T) {
 		t.Fatal(err)
 	}
 	fr.Feed = mux.FeedPath
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	// the wall limit is an upper bound for a starved box, not a measurement: the run ends at a frame count
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	var wg sync.WaitGroup
+	defer wg.Wait() // registered before cancel, so it runs after it and before the TempDir removal
 	defer cancel()
-	// the d2d side: draws at 60 Hz, publishes every `every`-th draw as framefeed would (every read from the lease line
-	// is not visible here, so the writer follows the sampler's own choice)
+	// The d2d side is driven, not timed: draws are counted at the 60 Hz grid but not paced against the wall clock, and
+	// after each publish the writer waits until the client has received that frame. A loaded box can then only make the
+	// run slower, never make the sampler skip a frame, so the even-cadence check below runs every time.
+	got := make(chan int64, 1024) // game ms of each frame the client received
+	wg.Add(2)
 	go func() {
+		defer wg.Done()
 		w, _ := os.OpenFile(fr.Feed, os.O_RDWR|os.O_CREATE, 0o600)
 		defer w.Close()
 		pix := testFrame(800, 600)
-		tk := time.NewTicker(time.Second / 60)
-		defer tk.Stop()
 		for draw := uint64(1); ctx.Err() == nil; draw++ {
-			<-tk.C
 			every := uint64(max(1, fr.Stats.everyHint.Load()))
-			if draw%every == 0 {
-				pix[int(draw)%len(pix)]++ // a different picture each frame
-				writeRing(w, 800, 600, pix, draw, draw*1000/60)
+			if draw%every != 0 {
+				continue
+			}
+			pix[int(draw)%len(pix)]++ // a different picture each frame
+			ms := int64(draw * 1000 / 60)
+			writeRing(w, 800, 600, pix, draw, uint64(ms))
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case g := <-got:
+					if g < ms-25 { // a stamp up to half a publish step early still acks
+						continue
+					}
+				}
+				break
 			}
 		}
 	}()
-	go fr.Run(ctx)
+	go func() { defer wg.Done(); fr.Run(ctx) }()
 	s := &server{frames: fr, mux: mux}
 	srv := httptest.NewServer(http.HandlerFunc(s.stream))
 	defer srv.Close()
@@ -239,12 +258,16 @@ func TestPacingEndToEnd(t *testing.T) {
 	rd := bufio.NewReader(resp.Body)
 	var at []time.Time
 	var game []int64
-	end := time.Now().Add(8 * time.Second)
-	for time.Now().Before(end) {
+	var divs []int64 // the sampler divisor seen with each frame
+	for len(at) < 160 {
 		gms, n := int64(-1), 0
 		for {
 			l, err := rd.ReadString('\n')
 			if err != nil {
+				if ctx.Err() != nil && len(at) > 0 { // the upper bound hit: judge what arrived
+					n = -1
+					break
+				}
 				t.Fatal(err)
 			}
 			if l == "\r\n" && n > 0 {
@@ -257,10 +280,18 @@ func TestPacingEndToEnd(t *testing.T) {
 				n, _ = strconv.Atoi(strings.TrimSpace(v))
 			}
 		}
+		if n < 0 {
+			break
+		}
 		rd.Discard(n + 2)
 		at, game = append(at, time.Now()), append(game, gms)
+		select {
+		case got <- gms:
+		default:
+		}
+		divs = append(divs, fr.Stats.everyHint.Load())
 	}
-	at, game = at[len(at)/4:], game[len(game)/4:] // skip the start (divisor settling)
+	at, game, divs = at[len(at)/4:], game[len(game)/4:], divs[len(divs)/4:] // skip the start (divisor settling)
 	var wall, gg []float64
 	for i := 1; i < len(at); i++ {
 		wall = append(wall, ms(at[i].Sub(at[i-1])))
@@ -273,10 +304,52 @@ func TestPacingEndToEnd(t *testing.T) {
 	if every < 2 {
 		t.Fatalf("divisor %d on a 60 Hz source at -fps 25", every)
 	}
+	// Frames are published on the d2d draw grid, so whatever the box does, every game-time gap is a whole number of
+	// draw intervals (the divisor may back off mid-run): nothing lands in between. This holds under any load; a
+	// sampler that stamped frames off the grid breaks it.
+	step := 1000.0 / 60
 	for _, g := range gg {
-		if int(g) != int(gg[0]) && int(g) != 2*int(gg[0]) { // a skipped frame doubles a gap, nothing in between
-			t.Fatalf("uneven game-time spacing: %v", gg)
+		k := math.Round(g / step)
+		if k < 1 || math.Abs(g-k*step) > 1.5 { // 1 ms of integer rounding at each end
+			t.Fatalf("game-time gap %v is off the %.1f ms publish grid: %v", g, step, gg)
 		}
+	}
+	// Only gaps between frames under one unchanged divisor count: the sampler backs off under load, and the gap
+	// across a change is a mix of two steps.
+	var steady []float64
+	for i := 1; i < len(divs); i++ {
+		if i >= 2 && divs[i] == divs[i-1] && divs[i] == divs[i-2] { // the hint is read after the frame, so demand two quiet steps
+			steady = append(steady, gg[i-1]/(float64(divs[i])*1000/60))
+		}
+	}
+	// The writer waits for each frame, so the sampler never skips one: under an unchanged divisor every gap is exactly
+	// one step (a frame lost or a stamp one publish late makes it two or zero).
+	if len(steady) < 20 {
+		t.Fatalf("only %d steady gaps of %d: the divisor never settled: %v", len(steady), len(gg), divs)
+	}
+	t.Logf("strict cadence check ran on %d steady gaps", len(steady))
+	if err := strictSteps(steady); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// strictSteps wants every steady gap to be one publish step.
+func strictSteps(steady []float64) error {
+	for _, r := range steady {
+		if math.Abs(r-1) > 0.03 {
+			return fmt.Errorf("uneven game-time spacing (gap in publish steps): %v", steady)
+		}
+	}
+	return nil
+}
+
+func TestStrictSteps(t *testing.T) {
+	if err := strictSteps([]float64{1, 1, 1, 1}); err != nil {
+		t.Fatal(err)
+	}
+	// one publish stamped a step late shows as a gap of 2 followed by a gap of 0
+	if strictSteps([]float64{1, 1, 2, 0, 1}) == nil || strictSteps([]float64{1, 2, 1}) == nil {
+		t.Fatal("a late or skipped publish passed the strict check")
 	}
 }
 

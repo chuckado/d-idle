@@ -615,3 +615,24 @@ func TestFindLayoutOverlay(t *testing.T) {
 		t.Fatalf("windows: %+v, %v", l, err)
 	}
 }
+
+func TestRunDirShortensLongBase(t *testing.T) {
+	none := func(string) string { return "" }
+	long := "/tmp/" + strings.Repeat("deep/", 20)
+	got := RunDir(none, long, 7, "/data/a")
+	if len(got)+len("/d2d.sock.ctl") > maxSockPath {
+		t.Errorf("run dir %q (%d) leaves no room for the socket under %d", got, len(got), maxSockPath)
+	}
+	if got != RunDir(none, long, 7, "/data/a") || got == RunDir(none, long, 7, "/data/b") {
+		t.Errorf("fallback must be stable per data root and differ between roots: %q", got)
+	}
+	env := func(k string) string {
+		if k == "XDG_RUNTIME_DIR" {
+			return long
+		}
+		return ""
+	}
+	if g := RunDir(env, "/tmp", 7, "/data/a"); len(g)+len("/d2d.sock.ctl") > maxSockPath {
+		t.Errorf("long XDG_RUNTIME_DIR not shortened: %q", g)
+	}
+}

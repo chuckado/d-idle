@@ -107,8 +107,13 @@
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
+| durielhp | in-progress | - | `internal/boss/act2.go`<br>`internal/boss/act2_test.go`<br>`docs/act2.md`<br>`docs/liveruns-checks.md` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
+| spissues | in-progress | - | `docs/research/priorart/spissues.md` | - |
+| kooloroutes | in-progress | - | `docs/research/priorart/kooloroutes.md` | - |
+| phrozenkb | in-progress | - | `docs/research/priorart/phrozenkb.md` | - |
+| codexchecks | in-progress | - | `docs/research/priorart/codexchecks.md` | - |
 | dangerscore | in-progress | - | `internal/combat/danger.go`<br>`internal/combat/danger_test.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/safety.go`<br>`internal/combat/crowd.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/dodge.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`docs/probes/dangerscore-2026-12.md`<br>`docs/research/danger-score-2026-12-05.md`<br>`docs/research/danger-score-fight-decisions-2026-12-08.md`<br>`docs/probes/dangerscore-2026-12.rows.json`<br>`data/darklaunch/combat.dangerScore.json`<br>`data/seeds/heldout.d/dangerscore.json`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/smokegame.go`<br>`cmd/d2scenario/herostage_test.go` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
@@ -229,20 +234,28 @@
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
+| w-act3 | in-progress | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
+| w-act5 | proposed | - | `internal/boss/waves.go`<br>`internal/boss/act5.go`<br>`internal/boss/waves_test.go`<br>`internal/boss/sim_test.go` | - |
+| wseals | proposed | - | `internal/boss/seals.go`<br>`internal/boss/seals_alive_test.go`<br>`internal/boss/sim_test.go`<br>`internal/boss/act4_test.go` | - |
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
+| wstairs | proposed | - | `internal/boss/summit.go`<br>`internal/boss/summit_test.go`<br>`internal/boss/act45.go` | - |
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
 | runegap | proposed | - | `docs/probes/mac-run-e-gap-2026-12-10.md` | - |
 | macsoakfix2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| w-tidy1 | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_tidy.mjs`<br>`internal/watch/vaultapi_tidy.go`<br>`docs/automation-unlocks.md` | - |
 | parksynth | in-progress | - | `docs/probes/park-synthetic-2026-12-10.md`<br>`internal/bot/playcapsynth_test.go`<br>`internal/watch/playcapsynth_test.go`<br>`cmd/d2bot/playcapsynth_test.go` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | saveedit | in-progress | - | `internal/scenario/saveedit.go`<br>`internal/scenario/saveedit_test.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/earned.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/saveedit_test.go`<br>`docs/process/proving-ground.md` | - |
 | parkfind | in-progress | - | `docs/research/park-findings-2026-12-10.md` | - |
 | m4relaunch | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`cmd/d2scenario/run.go`<br>`docs/probes/m4-act2-arming-fix.md` | - |
+| wpark | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/playcapsynth_test.go`<br>`internal/watch/glance.go`<br>`internal/watch/glance_test.go`<br>`internal/watch/orders.go`<br>`cmd/d2bot/playcapsynth_test.go`<br>`internal/watch/playcapsynth_test.go`<br>`docs/probes/park-synthetic-2026-12-10.md`<br>`backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-checklist-item-10.md` | - |
 | g5tool | in-progress | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md`<br>`backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md` | - |
 | nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
+| nophone | in-progress | - | `internal/d2dinput/crashenv.go`<br>`internal/d2dinput/crashenv_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/nophone_test.go` | - |
+| act2chain | in-progress | - | `cmd/d2bot/tombscan.go`<br>`cmd/d2bot/tombscan_test.go`<br>`cmd/d2bot/objects.go`<br>`internal/task/act2.go`<br>`internal/task/openandtake_test.go` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
 | uipics | proposed | - | `docs/research/ui-side-by-side-2026-12-10.md`<br>`docs/research/data/ui-sidebyside-live.png`<br>`docs/research/data/ui-sidebyside-vault.png`<br>`docs/research/data/ui-sidebyside-quest.png`<br>`docs/research/data/ui-engines-vault-header.png`<br>`docs/research/data/ui-gio-mockup.go.txt` | - |
@@ -252,23 +265,246 @@
 | lpprogram | proposed | - | `docs/process/levelplan-all-classes-program-2026-12-10.md` | - |
 | bake-flutter | proposed | - | `docs/research/bake-off-flutter-2026-12-10.md`<br>`docs/research/data/bake-flutter/` | - |
 | bakegio | proposed | - | `docs/research/bake-off-gio-2026-12-10.md`<br>`docs/research/data/bake-gio/` | - |
+| w-dualwield | proposed | - | `internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`internal/scenario/geartier_attack.go`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json` | - |
 | apiinv | in-progress | - | `docs/research/native-client-api-inventory-2026-12-10.md` | - |
 | gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
+| routetable | proposed | - | `internal/watch/routetable_test.go`<br>`internal/watch/testdata/routes.tsv` | - |
 | andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
+| buildstamp | proposed | - | `tools/buildstamp.sh`<br>`tools/buildstamp_test.sh`<br>`tools/macapp.sh`<br>`tools/macapp_test.sh`<br>`cmd/didleapp/install.go` | - |
 | brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
 | standin | in-progress | - | `docs/research/earned-run-player-standin-2026-12-10.md` | - |
+| baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
+| gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
+| tapskip | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
+| mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
+| slintmac | proposed | - | `experiments/slint-mac/**`<br>`docs/research/ui-mac-window-slint-2026-12-10.md`<br>`docs/research/data/ui-mac-slint/**` | - |
+| baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
+| gidverify | proposed | - | `docs/probes/gidbinn-pr-verification-2026-12-10.md` | - |
+| prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
+| uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
+| gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
+| nofallback | proposed | - | `internal/bot/plan.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan_farmband_test.go`<br>`docs/research/class-fallback-audit-2026-12-10.md` | - |
+| w-act3b | in-progress | - | `internal/boss/run.go`<br>`internal/boss/script.go`<br>`internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md` | - |
+| prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
+| briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
+| cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
+| meshverify | proposed | - | `docs/probes/meshif-pr-verification-2026-12-10.md`<br>`tools/emu/mv_actarm.py` | - |
+| runfabort | proposed | - | `docs/probes/mac-soak-runF-abort-2026-12-10.md` | - |
+| macrerun | proposed | - | `experiments/slint-mac/**`<br>`experiments/flutter-mac/**`<br>`experiments/macrerun/**`<br>`docs/research/ui-mac-window-rerun-2026-12-10.md`<br>`docs/research/data/ui-mac-rerun/**` | - |
+| meshfix | proposed | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/mf-act-hop-expect48.txt`<br>`tools/emu/mf_act_hop_landing.py` | - |
+| rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
+| slintpack | proposed | - | `docs/research/slint-decision-pack-2026-12-10.md` | - |
+| w-rogue | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/runner.go`<br>`internal/bot/roguclaim_test.go`<br>`cmd/d2bot/burialword_test.go` | - |
+| gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
+| sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
+| past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
+| w-lastchar | proposed | - | `deploy/d2d-container/**`<br>`cmd/didlebundle/**` | - |
+| fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
+| raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
+| readme016 | proposed | - | `README.md` | - |
+| drillsteps | proposed | - | `docs/process/update-drill-neo-install-steps-2026-12-10.md` | - |
+| prnext2 | in-progress | - | `docs/research/pn2-gidbinn-guardian-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/data/pn2-gidpack-game.txt`<br>`tools/emu/pn2_gidpack.py`<br>`tools/emu/pn2_expect.py`<br>`docs/research/data/pn2-gidpack-d2d-before.txt`<br>`docs/research/data/pn2-gidpack-d2d-after.txt` | - |
+| cut018plan | proposed | - | `docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| barbsme2 | in-progress | - | `docs/research/barb-data-sme-review-2026-12-10.md` | - |
+| apiadd | proposed | - | `internal/watch`<br>`docs/watch.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
+| gidgverify | in-progress | - | `docs/probes/gidbinn-guardian-verification-2026-12-11.md` | - |
+| gatepre | proposed | - | `docs/probes/gate-precheck-group1-2026-12-11.md` | - |
+| gidgfix | in-progress | - | `docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/pn2-gidbinn-guardian-2026-12-10.md` | - |
+| mercprice | proposed | - | `docs/research/merc-hire-price-correction-2026-12-11.md`<br>`docs/town.md`<br>`docs/items.md`<br>`docs/research/merc-player-managed-spec-2026-12-10.md`<br>`docs/research/merc-and-sellprompt-2026-12-10.md` | - |
+| w-hirereader | in-progress | - | `internal/d2dmerc/**` | - |
+| notes018e | proposed | - | `docs/releases/0.1.8-draft.md` | - |
+| morning0117 | in-progress | - | `tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/morning-0.1.7-checklist-2026-12-11.md` | - |
+| lp4 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
+| lp4sme | proposed | - | `docs/research/levelplan-four-classes-sme-2026-12-11.md` | - |
+| prnext3 | in-progress | - | `docs/research/prnext3-council-rounds-2026-12-11.md`<br>`docs/upstream/drafts/council-rounds.md`<br>`docs/research/data/prnext3-*.txt`<br>`tools/emu/pn3_*`<br>`tools/emu/council_rounds.expect` | - |
+| 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
+| councilverify | in-progress | - | `docs/probes/council-rounds-verification-2026-12-11.md`<br>`docs/probes/data/councilverify/` | - |
+| councilfix | in-progress | - | `docs/upstream/drafts/council-rounds.md`<br>`docs/research/prnext3-council-rounds-2026-12-11.md`<br>`tools/emu/cf_council.py`<br>`tools/emu/cf_run.sh` | - |
+| g1val | in-progress | - | `docs/probes/group1-main-validation-2026-12-11.md` | - |
+| councilverify2 | in-progress | - | `docs/probes/council-rounds-reverification-2026-12-11.md`<br>`docs/probes/data/councilverify2/` | - |
+| handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
+| h6diag | proposed | - | `docs/probes/soak-h6-blood-raven-2026-12-11.md` | - |
+| h6stall | proposed | - | `docs/probes/standin-soaks-h6-stall-2026-12-11.md` | - |
+| aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
+| prnext4 | proposed | - | `docs/research/prnext4-radament-search-2026-12-11.md`<br>`docs/upstream/drafts/radament-search.md`<br>`tools/emu/rs4_*` | - |
+| apiadd2 | in-progress | - | `internal/watch`<br>`internal/charsel`<br>`docs/watch.md`<br>`docs/watch-api.md` | - |
+| w-brcount | in-progress | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go`<br>`internal/bot/task.go`<br>`internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go` | - |
+| waivers | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| radverify | in-progress | - | `docs/probes/radament-search-verification-2026-12-11.md` | - |
+| finalsteps | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
+| waivers2 | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md`<br>`backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md` | - |
+| prnext5 | proposed | - | `docs/research/prnext5-imbue-2026-12-11.md`<br>`docs/upstream/drafts/imbue-*`<br>`tools/emu/pn5_*` | - |
+| radfix2 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-verification-addendum-2026-12-11.md` | - |
+| sockpath | proposed | - | `cmd/didlebundle`<br>`deploy/d2d-container` | - |
+| radverify2 | proposed | - | `docs/probes/radament-search-reverification-2026-12-11.md` | - |
+| nightcmds | proposed | - | `docs/process/night-2026-12-11-commands.md` | - |
+| notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| nighttools | proposed | - | `tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
+| stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
+| stall2 | proposed | - | `docs/probes/recert-stall-diagnosis-2026-12-11.md` | - |
+| councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
+| radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
+| timebudget | proposed | - | `docs/probes/recert-time-budget-2026-12-11.md` | - |
+| aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
+| leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
+| xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
+| imbueverify | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
+| workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
+| imbueverify2 | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
+| macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
+| councilfix6 | proposed | - | `docs/upstream/drafts/council-rounds.md` | - |
+| flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
+| ownercheck | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
+| racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
+| potionpol | in-progress | - | `docs/process/potion-spend-policy-proposal-2026-12-11.md` | - |
+| ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
+| notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| potionq | queued | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
+| stall6111 | queued | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
+| stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
+| roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
+| soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
+| prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
+| rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
+| prnext7 | queued | - | `docs/research/prnext7-vendor-refresh-scope-2026-12-11.md` | - |
+| portable | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/agentrun.sh`<br>`tools/agentrun_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh` | - |
+| notes018h | proposed | - | `docs/releases/0.1.8-draft.md` | - |
+| 63900 | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| drillfix | proposed | - | `docs/process/update-drill-neo.md` | - |
+| portable2 | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/night.sh`<br>`tools/morning.sh`<br>`tools/linuxsoak-launch.sh` | - |
+| imbuefix2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
+| stack19map2 | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11b.md` | - |
+| ownercheck2 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
+| oraclenight | proposed | - | `docs/process/oracle-rerun-night-2026-12-11.md` | - |
+| flakes2 | proposed | - | `cmd/d2dview/pacing_test.go`<br>`backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md`<br>`internal/dbusmini/sni/sni_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
+| lifegate | proposed | - | `docs/research/band-life-gate-prior-art-2026-12-11.md` | - |
+| precheck | proposed | - | `tools/night-precheck.sh`<br>`tools/night-precheck_test.sh` | - |
+| imbuetext2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
+| pitdata | proposed | - | `docs/sme/pit-tamoe-monsters-normal-2026-12-11.md` | - |
+| gatesdesign | proposed | - | `docs/research/farm-gates-extension-design-2026-12-11.md` | - |
+| morningafter | proposed | - | `docs/process/morning-after-2026-12-12.md` | - |
+| mercalive | proposed | - | `docs/probes/merc-alive-wiring-2026-12-11.md` | - |
+| xpreconcile | proposed | - | `docs/sme/xp-reconcile-2026-12-11.md` | - |
+| campaignflake | in-progress | - | `internal/bot/task_test.go` | - |
+| roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
+| timingaudit | proposed | - | `docs/process/timing-audit-2026-12-11.md` | - |
+| 65900 | proposed | - | `docs/process/g1-evidence-options-2026-12-11.md` | - |
+| quietworker | proposed | - | `docs/process/quiet-worker-options-2026-12-11.md` | - |
+| waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
+| paladinplan | proposed | - | `docs/process/paladin-recert-plan-2026-12-11.md` | - |
+| levers | proposed | - | `docs/process/progression-levers-2026-12-11.md` | - |
+| rowmetrics | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/testdata/rowmetrics`<br>`tools/morning.sh`<br>`tools/ci/check.sh` | - |
+| paladintools | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
+| akaraheal | proposed | - | `internal/town` | - |
+| videofpsfix | proposed | - | `internal/watch/videofps_test.go` | - |
+| ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
+| barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
+| quietpub | proposed | - | `tools/gaming-mode`<br>`tools/gaming-mode_test.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`docs/process/quiet-worker-gaming-mode.md` | - |
+| tapsign | proposed | - | `docs/probes/tapskip-xp-sign-2026-12-11.md` | - |
+| probes | proposed | - | `internal/bot/roadprobe.go`<br>`internal/bot/roadprobe_test.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/loop.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/runner.go` | - |
+| barracksdata | proposed | - | `docs/sme/monastery-road-monsters-normal-2026-12-11.md` | - |
+| tapswitch | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`cmd/d2scenario/run.go`<br>`tools/provingground/andyrecert.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
+| dayreport | proposed | - | `docs/process/day-report-2026-12-11.md` | - |
+| videonq | proposed | - | `internal/watch/videofps_test.go` | - |
+| longrows | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`docs/process/long-rows-switch-2026-12-11.md` | - |
+| nightfinal | proposed | - | `docs/process/night-final-sheet-2026-12-11.md` | - |
+| orderflake | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
+| drynote | proposed | - | `docs/process/night-dry-runs-note-2026-12-11.md` | - |
+| decisionbrief | proposed | - | `docs/process/owner-decision-brief-2026-12-12.md` | - |
+| tapseeds | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| orderproof | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
+| wroughtdoc | proposed | - | `docs/process/wrought-host-2026-12-11.md` | - |
+| sheetone | proposed | - | `docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/night-dry-runs-note-2026-12-11.md` | - |
+| cleanupaudit | proposed | - | `docs/process/cleanup-order-audit-2026-12-11.md` | - |
+| imbueoracle | proposed | - | `docs/probes/imbue-oracle-rerun-2026-12-11.md` | - |
+| cleanupfix | proposed | - | `cmd/d2bot/`<br>`backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md` | - |
+| cleanupmed | proposed | - | `cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/main_test.go`<br>`cmd/d2bot/ladder_test.go`<br>`cmd/d2bot/play_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2dview/pacing_test.go` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
+| nightreview | proposed | - | `docs/process/night-review-2026-12-11.md` | - |
+| imbuefollow | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
+| councilfollow | proposed | - | `docs/probes/council-follow-up-2026-12-11.md` | - |
+| nightfix | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`tools/morning.sh`<br>`docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/morning-after-2026-12-12.md` | - |
+| nightproof | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/probes/night-detach-proof-2026-12-11.md` | - |
+| 69500 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
+| darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
+| uisdk | proposed | - | `ui/`<br>`docs/ui-build.md`<br>`docs/research/data/flutter-slice1/`<br>`CHANGELOG.md`<br>`backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md`<br>`backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md`<br>`backlog/tasks/task-69110 - uiextract-update-extractor-admits-safe-in-bundle-symlinks-darwin.md`<br>`backlog/tasks/task-69111 - uiclient-Dart-JSON-and-SSE-client-with-token-handling.md`<br>`backlog/tasks/task-69112 - uishell-window-shell-sidebar-and-effects-budget.md`<br>`backlog/tasks/task-69113 - uigates-UI-gate-scripts-idle-CPU-RSS-analyzer-pixel-diff.md`<br>`backlog/tasks/task-69114 - uilive-Live-view-with-quest-strip.md`<br>`backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md`<br>`backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md`<br>`backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md`<br>`backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md`<br>`docs/research/flutter-app-week-one-plan-2026-12-11.md` | - |
+| apicontract | in-progress | - | `internal/watch/views.go`<br>`internal/watch/views_test.go`<br>`internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/`<br>`docs/contracts/watch-api/` | - |
+| uiextract | in-progress | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go` | - |
+| uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
+| uishell | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/macos/`<br>`ui/test/effects_budget_test.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/shell_golden_test.dart`<br>`ui/test/hero_panel_golden_test.dart`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png`<br>`ui/test/goldens/macos/shell_focus_ring.png` | - |
+| uigates | proposed | - | `ui/tools/`<br>`tools/ci/ui-gates.sh` | - |
+| uilive | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/quest_strip.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/live/live_app.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/live_support.dart`<br>`ui/test/live_golden_test.dart`<br>`ui/test/fixtures/quests_running.json`<br>`ui/test/fixtures/log_now.json`<br>`ui/test/goldens/macos/live_data.png`<br>`ui/test/goldens/macos/live_loading.png`<br>`ui/test/goldens/macos/live_empty.png`<br>`ui/test/goldens/macos/live_error.png`<br>`ui/test/goldens/macos/live_disconnected.png`<br>`ui/test/goldens/macos/live_noquests.png` | - |
+| fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/`<br>`ui/assets/tokens.json`<br>`ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/data/client.dart`<br>`ui/test/vault_golden_test.dart`<br>`ui/test/fixtures/vault.json`<br>`ui/test/fixtures/vault_grid.json`<br>`ui/test/fixtures/vault_item_tipview.json`<br>`ui/test/goldens/macos/vault_`<br>`ui/test/goldens/macos/vault_empty.png`<br>`ui/test/goldens/macos/vault_error.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_loading.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png`<br>`ui/test/goldens/linux/vault_`<br>`ui/tools/measure.py`<br>`data/ui-flutter-vault-tooltip.png` | - |
+| apisse | in-progress | - | `internal/watch/http_view.go`<br>`internal/watch/hub.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`internal/watch/charactersapi.go`<br>`internal/watch/http_view_test.go` | - |
+| uisign | proposed | - | `tools/macapp.sh`<br>`tools/macsign.sh`<br>`cmd/didlepack/`<br>`docs/ui-build.md` | - |
+| flutterweek1 | queued | - | `docs/research/flutter-app-week-one-plan-2026-12-11.md`<br>`backlog/tasks/task-69108*`<br>`backlog/tasks/task-69109*`<br>`backlog/tasks/task-69110*`<br>`backlog/tasks/task-69111*`<br>`backlog/tasks/task-69112*`<br>`backlog/tasks/task-69113*`<br>`backlog/tasks/task-69114*`<br>`backlog/tasks/task-69116*`<br>`backlog/tasks/task-69117*`<br>`backlog/tasks/task-69118*` | - |
+| apislice1 | proposed | - | `docs/watch.md` | - |
+| decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
+| healerverify | queued | - | `docs/probes/healer-stamina-verification-2026-12-11.md` | - |
+| extractsec | proposed | - | `internal/didleupdate/extract_links_adv_test.go` | - |
+| tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
+| extractmac | proposed | - | `internal/didleupdate/darwin_apfs_links_test.go`<br>`docs/probes/extract-apfs-codesign-2026-12-11.md` | - |
+| cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
+| decompnext2 | proposed | - | `docs/probes/vendor-restock-2026-12-11.md`<br>`tools/emu/dp2_restock.py`<br>`tools/emu/dp2_restock.expect` | - |
+| decompnext3 | proposed | - | `docs/probes/el-slot-numbers-2026-12-11.md`<br>`docs/upstream/drafts/el-slot-numbers.md`<br>`tools/emu/dn3_drain.py`<br>`tools/emu/dn3_chain.py` | - |
+| winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
+| redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
+| apiresume | proposed | - | `internal/watch/hub.go`<br>`internal/watch/http_view.go`<br>`internal/watch/views.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/contracts/watch-api/vq.md` | - |
+| elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
+| 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| tripprobe | proposed | - | `docs/research/flutter-tripwire-probes-2026-12-11.md`<br>`docs/research/data/flutter-tripwire/glow_summary.json`<br>`docs/research/data/flutter-tripwire/scale.json`<br>`docs/research/data/flutter-tripwire/win_1000x640_2x.png`<br>`docs/research/data/flutter-tripwire/win_1280x800_2x.png`<br>`ui/lib/probe/probe_app.dart`<br>`ui/lib/probe/probe_main.dart`<br>`ui/test/probe_text_test.dart`<br>`ui/test/probe_scale_test.dart`<br>`ui/tools/probe_run.py` | - |
+| g5tool2 | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
+| winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
+| flakefix2 | proposed | - | `internal/viewport/stream.go`<br>`internal/viewport/viewport_test.go` | - |
+| redfix | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/windows-skip.txt`<br>`tools/ci/test_windows_check.py`<br>`tools/darklaunch/expiring.py`<br>`tools/darklaunch/test_expiring.py`<br>`tools/darklaunch/report.py`<br>`tools/ci/check.sh`<br>`tools/preflight-local.sh` | - |
+| slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
+| palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
+| utcdate | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`tools/ci/docs_hygiene.py`<br>`tools/ci/ownscheck.py` | - |
+| deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
+| archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
+| stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
+| evidmask | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
+| reportutc | proposed | - | `tools/darklaunch/report.py`<br>`tools/darklaunch/test_check.py` | - |
+| uiwire2 | proposed | - | `ui/lib/app.dart`<br>`ui/lib/main.dart`<br>`ui/lib/data/session.dart`<br>`ui/lib/data/client.dart`<br>`ui/lib/data/sse.dart`<br>`ui/lib/data/token.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/state/live_model.dart`<br>`ui/test/wire_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/shell_golden_test.dart`<br>`ui/test/effects_budget_test.dart`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_focus_ring.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png`<br>`ui/tools/mac.sh`<br>`ui/tools/measure.py` | - |
+| recert19 | proposed | - | `docs/process/recert-plan-0.1.9-2026-12-12.md` | - |
+| den-of-evil-arm | proposed | - | `docs/probes/den-of-evil-arm-2026-12-12.md` | - |
+| gateown2 | proposed | - | `docs/research/gate-conflicts-owner-2026-12-12.md` | - |
+| uiquests | proposed | - | `ui/lib/panels/quests.dart`<br>`ui/test/quests_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_test.dart` | - |
+| uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
+| softarm | proposed | - | `docs/research/softened-arm-experiment-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
+| uiwinlin | proposed | - | `docs/research/flutter-windows-linux-plan-2026-12-12.md` | - |
+| handoff3 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| tablesrace | queued | - | `internal/gear/tables.go`<br>`internal/gear/lock_unix.go`<br>`internal/gear/lock_other.go`<br>`internal/gear/tables_race_test.go` | - |
+| deskpanic | proposed | - | `internal/points/desk.go`<br>`internal/points/points_test.go`<br>`internal/points/autoalloc.go`<br>`internal/points/legal.go`<br>`internal/points/readback_test.go` | - |
+| relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
+| adr38 | proposed | - | `docs/adr/0038-flutter-second-toolchain.md`<br>`docs/decisions.md` | - |
+| chickenarm | proposed | - | `docs/research/chicken-arm-experiment-2026-12-12.md` | - |
+| relreviewer | proposed | - | `.github/workflows/didle-release.yml`<br>`.github/workflows/app-release.yml`<br>`docs/self-update-didle.md`<br>`docs/self-update-release.md`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`docs/research/self-update-design.md`<br>`docs/live-checks.md` | - |
+| rel017main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.7.md`<br>`docs/probes/waiver-G1-0.1.7-2026-12-11.md`<br>`docs/probes/waiver-G2-0.1.7-2026-12-11.md`<br>`docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md`<br>`docs/probes/update-drill-real-2026-12-11-macos.md` | - |
+| soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
+| adr38b | proposed | - | `docs/adr/0038-flutter-second-toolchain.md` | - |
+| 75300 | in-progress | - | `docs/releases/0.1.7.md` | - |
+| flsettings | queued | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_test.dart` | - |
+| nightharden | queued | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
+| apifields | proposed | - | `internal/selfupdate/engine.go`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/vq.md` | - |
+| uiports | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/wire_test.dart` | - |
+| relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
+| tapflake | proposed | - | `internal/watch/tapcapture.go`<br>`internal/watch/tapcapture_test.go` | - |
+| timingwave2 | proposed | - | `internal/watch/vaultapi_test.go`<br>`internal/nav/fixemptyplan_test.go`<br>`internal/viewport/viewport_test.go`<br>`cmd/d2bot/bus_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/etherwire_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -328,14 +564,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 60745479b 12-10 20:35 `Merge agent/brokehero: Merge branch 'main' into brokehero` (brokehero)
-- 630ed33df 12-10 20:35 `Merge agent/mercsell: Merge branch 'main' into mercsell` (mercsell)
-- 1fe2507c6 12-10 20:33 `Merge branch 'main' into brokehero` (-)
-- 198f65019 12-10 20:33 `Merge branch 'main' into mercsell` (-)
-- e79b8a3f7 12-10 20:30 `Merge agent/g1meaning: Merge branch 'main' into g1meaning` (g1meaning)
-- 6017a1835 12-10 20:28 `Merge branch 'main' into g1meaning` (-)
-- 157ea6a72 12-10 20:26 `Merge agent/standin: Merge branch 'main' into standin` (standin)
-- 3f8ae00b3 12-10 20:25 `Merge branch 'main' into standin` (-)
-- 6c0d4b07d 12-10 20:22 `Merge agent/m4evid: Merge branch 'main' into m4evid` (m4evid)
-- 339fbed82 12-10 20:21 `Merge branch 'main' into m4evid` (-)
+- 7caf2e71e 12-12 11:23 `Merge agent/timingwave2: Merge branch 'main' into 74320` (timingwave2)
+- 0c2462f9f 12-12 11:22 `Merge branch 'main' into 74320` (-)
+- 3093cf143 12-12 11:20 `Merge agent/monfid2: Merge branch 'main' into 1731` (monfid2)
+- 86812f05b 12-12 11:20 `Merge agent/codexchecks: Merge branch 'main' into 2009` (codexchecks)
+- eb659b834 12-12 11:20 `Merge agent/phrozenkb: Merge branch 'main' into 2008` (phrozenkb)
+- 025fd96c7 12-12 11:20 `Merge agent/kooloroutes: Merge branch 'main' into 2007` (kooloroutes)
+- f55b93faa 12-12 11:20 `Merge agent/spissues: Merge branch 'main' into 2006` (spissues)
+- 1e91104c8 12-12 11:16 `Merge branch 'main' into 1731` (-)
+- 640601986 12-12 11:16 `Merge branch 'main' into 2009` (-)
+- 883ae1996 12-12 11:16 `Merge branch 'main' into 2008` (-)
 <!-- statusgen:end -->

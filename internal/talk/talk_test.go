@@ -88,7 +88,7 @@ func testStatus(q string) quest.Status {
 	switch q {
 	case "den_of_evil":
 		return quest.Needed
-	case "act1_done", "act2_done", "terrors_end":
+	case "act1_done", "act2_done", "terrors_end", "sisters_to_the_slaughter", "seven_tombs":
 		return quest.Done
 	}
 	return quest.Started
@@ -340,6 +340,103 @@ func TestHopRowDoesNotWaitForTheActWord(t *testing.T) {
 		}
 		if !reflect.DeepEqual(svc.picks, []pick{{idx, n}}) {
 			t.Errorf("%s: clicked %v, want %d of %d", c.npc, svc.picks, idx, n)
+		}
+	}
+}
+
+// Quest bit 0 never arrives (hero absent at the kill, or the refresh is lost): the menu is Talk / Cancel only, so the
+// bottom-anchored travel row would be Talk. Nothing is clicked; the boatman is greeted again and the try fails typed.
+// Paladin and Sorceress flows, both hops.
+func TestHopRowAbsentClicksNothing(t *testing.T) {
+	for _, cls := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, c := range []struct {
+			npc, pick string
+			act       int
+		}{{task.NPCWarriv, "go east", 1}, {task.NPCMeshif, "sail east", 2}} {
+			svc := &fakeServices{}
+			ad, p, _ := rig(c.act, svc)
+			p.Class = cls
+			ad.Status = func(q string) quest.Status {
+				if q == "sisters_to_the_slaughter" || q == "seven_tombs" {
+					return quest.Started // 0x200a: kill word, bit 0 clear
+				}
+				return testStatus(q)
+			}
+			err := ad.Talk(context.Background(), c.npc, c.pick)
+			if !errors.Is(err, ErrHopRowAbsent) {
+				t.Fatalf("%v %s: err %v, want ErrHopRowAbsent", cls, c.npc, err)
+			}
+			if len(svc.picks) != 0 {
+				t.Errorf("%v %s: clicked %v with no travel row", cls, c.npc, svc.picks)
+			}
+			if len(svc.opened) != hopRowTries {
+				t.Errorf("%v %s: greeted %d times, want %d", cls, c.npc, len(svc.opened), hopRowTries)
+			}
+		}
+	}
+}
+
+// The refresh arrives after the first greeting: the bit shows on the second look and the travel row is clicked.
+func TestHopRowAppearsAfterTheRefresh(t *testing.T) {
+	for _, cls := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		svc := &fakeServices{}
+		ad, p, _ := rig(1, svc)
+		p.Class = cls
+		reads := 0
+		ad.Status = func(q string) quest.Status {
+			if q == "sisters_to_the_slaughter" {
+				reads++
+				if reads < 12 { // outlasts the first greeting's wait window, so a second greeting is needed
+					return quest.Started
+				}
+				return quest.Done
+			}
+			return testStatus(q)
+		}
+		if err := ad.Talk(context.Background(), task.NPCWarriv, "go east"); err != nil {
+			t.Fatalf("%v: %v", cls, err)
+		}
+		if len(svc.opened) != 2 {
+			t.Errorf("%v: greeted %d times, want 2 (the bit shows only after the second greeting)", cls, len(svc.opened))
+		}
+		idx, n, _, err := quest.RowIndex(quest.Warriv, quest.LevelMain, "Go East", testStatus)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !reflect.DeepEqual(svc.picks, []pick{{idx, n}}) {
+			t.Errorf("%v: clicked %v, want %d of %d", cls, svc.picks, idx, n)
+		}
+	}
+}
+
+// Nightmare, Normal's quest 6 already Done, Nightmare's bit 0 clear: the Status the bot wires reads the hero's own
+// difficulty, so the menu is Talk / Cancel, the travel row never shows and Talk is not clicked (hopgate G1).
+// A hero with the Nightmare bit set sails. Paladin and Sorceress.
+func TestHopRowAtNightmareFollowsItsOwnBit(t *testing.T) {
+	for _, cls := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, bit0 := range []bool{false, true} {
+			svc := &fakeServices{}
+			ad, p, _ := rig(1, svc)
+			p.Class, p.Difficulty = cls, d2.Nightmare
+			ad.Status = func(q string) quest.Status {
+				if q == "sisters_to_the_slaughter" {
+					if p.Difficulty == d2.Normal || bit0 {
+						return quest.Done
+					}
+					return quest.Started
+				}
+				return testStatus(q)
+			}
+			err := ad.Talk(context.Background(), task.NPCWarriv, "go east")
+			if bit0 {
+				if err != nil || len(svc.picks) != 1 {
+					t.Errorf("%v: err %v picks %v, want one travel click", cls, err, svc.picks)
+				}
+				continue
+			}
+			if !errors.Is(err, ErrHopRowAbsent) || len(svc.picks) != 0 {
+				t.Errorf("%v: err %v picks %v, want ErrHopRowAbsent and no click", cls, err, svc.picks)
+			}
 		}
 	}
 }

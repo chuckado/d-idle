@@ -46,6 +46,265 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into 74320 <!--sg:agent/timingwave2-->
+- Merge branch 'main' into 1731 <!--sg:agent/monfid2-->
+- Merge branch 'main' into 2009 <!--sg:agent/codexchecks-->
+- Merge branch 'main' into 2008 <!--sg:agent/phrozenkb-->
+- Merge branch 'main' into 2007 <!--sg:agent/kooloroutes-->
+- Merge branch 'main' into 2006 <!--sg:agent/spissues-->
+- Merge branch 'main' into 2005 <!--sg:agent/kolbotclass-->
+- Merge branch 'main' into 2004 <!--sg:agent/bossscripts-->
+- Merge branch 'main' into 2003 <!--sg:agent/spgear-->
+- Merge branch 'main' into 1871 <!--sg:agent/durielhp-->
+- Merge branch 'main' into 2002 <!--sg:agent/spbuilds-->
+- Merge branch 'main' into 2241 <!--sg:agent/pinfight-->
+- Merge branch 'main' into 2240 <!--sg:agent/nestdepth-->
+- Merge branch 'main' into 1894 <!--sg:agent/arrivalcrowd-->
+- Merge branch 'main' into 74318 <!--sg:agent/tapflake-->
+- Merge branch 'main' into 74313 <!--sg:agent/nightharden-->
+- Merge branch 'main' into 74308 <!--sg:agent/flakeclear-->
+- Merge branch 'main' into lanedoc <!--sg:agent/lanedoc-->
+- Merge branch 'main' into 74314 <!--sg:agent/apifields-->
+- Merge branch 'main' into 74315 <!--sg:agent/uiports-->
+- Merge branch 'main' into 75300 <!--sg:agent/relbanner-->
+- Merge branch 'main' into TASK-74309 <!--sg:agent/adr38b-->
+- Merge branch 'main' into 71918 <!--sg:agent/uiquests-->
+- relmetafix: release-meta dry-run test follows release.json <!--sg:agent/relmetafix-->
+- Merge branch 'main' into 74300 <!--sg:agent/tablesrace-->
+- Merge branch 'main' into TASK-74306 <!--sg:agent/rel017main-->
+- Merge branch 'main' into 74307 <!--sg:agent/soakmerc-->
+- Merge branch 'main' into 74305 <!--sg:agent/relreviewer-->
+- Merge branch 'main' into 74304 <!--sg:agent/chickenarm-->
+- Merge branch 'main' into 69136 <!--sg:agent/tripprobe-->
+- Merge branch 'main' into reportutc <!--sg:agent/reportutc-->
+- Merge branch 'main' into 71912 <!--sg:agent/evidmask-->
+- Merge branch 'main' into 74301 <!--sg:agent/deskpanic-->
+- Merge branch 'main' into 74303 <!--sg:agent/adr38-->
+- Merge branch 'main' into stackdoc2 <!--sg:agent/stackdoc2-->
+- Merge branch 'main' into softarm <!--sg:agent/softarm-->
+- Merge branch 'main' into uiwinlin <!--sg:agent/uiwinlin-->
+- Merge branch 'main' into handoff3 <!--sg:agent/handoff3-->
+- Merge branch 'main' into recert19 <!--sg:agent/recert19-->
+- didle-release: sign and draft run when mac is skipped <!--sg:agent/relfix-->
+- uisignfix: clear CI env in TestMacappUIIsOptional <!--sg:agent/uisignfix-->
+- Merge branch 'main' into 69116 <!--sg:agent/fwvault-->
+- Merge branch 'main' into stack19c <!--sg:agent/stack19c-->
+- compute today in UTC in the date gates <!--sg:agent/utcdate-->
+- Merge branch 'main' into redfix <!--sg:agent/redfix-->
+- Merge branch 'main' into uisign <!--sg:agent/uisign-->
+- Merge branch 'main' into archash <!--sg:agent/archash-->
+- Merge branch 'main' into deathprice <!--sg:agent/deathprice-->
+- Merge branch 'main' into uilive <!--sg:agent/uilive-->
+- Merge branch 'main' into uishell <!--sg:agent/uishell-->
+- Merge branch 'main' into apiresume <!--sg:agent/apiresume-->
+- Merge branch 'main' into decompnext3 <!--sg:agent/decompnext3-->
+- Merge branch 'main' into uiclient <!--sg:agent/uiclient-->
+- Merge branch 'main' into 69113 <!--sg:agent/uigates-->
+- Merge branch 'main' into decompnext2 <!--sg:agent/decompnext2-->
+- Merge branch 'main' into palnight <!--sg:agent/palnight-->
+- Merge branch 'main' into slact1 <!--sg:agent/slact1-->
+- Merge branch 'main' into elverify <!--sg:agent/elverify-->
+- red-main prevention proposal (docs only) <!--sg:agent/redprevent-->
+- winfix5: refuse a link over an existing path before symlink; skip remaining Windows-only link tests (fix-forward for red Windows CI) <!--sg:agent/winfix5-->
+- winfix4: skip Windows-only symlink test cases (fix-forward for red Windows CI) <!--sg:agent/winfix4-->
+- Merge branch 'main' into 69108 <!--sg:agent/flutterslice1-->
+- Merge branch 'main' into extractmac <!--sg:agent/extractmac-->
+- Merge branch 'main' into extractsec <!--sg:agent/extractsec-->
+- Merge branch 'main' into extractreview <!--sg:agent/extractreview-->
+- Merge branch 'main' into 69119 <!--sg:agent/flutterweek1-->
+- Merge branch 'main' into 69122 <!--sg:agent/healerverify-->
+- Merge branch 'main' into cut017docs <!--sg:agent/cut017docs-->
+- Merge branch 'main' into apisse <!--sg:agent/apisse-->
+- Merge branch 'main' into uiextract <!--sg:agent/uiextract-->
+- Merge branch 'main' into apicontract <!--sg:agent/apicontract-->
+- Merge branch 'main' into decompnext <!--sg:agent/decompnext-->
+- Merge branch 'main' into 58260 <!--sg:agent/readsafe-->
+- Merge branch 'main' into tidyreplay <!--sg:agent/tidyreplay-->
+- Merge branch 'main' into apislice1 <!--sg:agent/apislice1-->
+- Merge branch 'main' into councilfollow <!--sg:agent/councilfollow-->
+- Merge branch 'main' into 59903 <!--sg:agent/stall2-->
+- Merge branch 'main' into 69500 <!--sg:agent/handoff1212-->
+- darkext: reviewed_on extension (fix-forward for red hygiene) <!--sg:agent/darkext-->
+- Merge branch 'main' into imbuefollow2 <!--sg:agent/imbuefollow2-->
+- Merge branch 'main' into cleanupmed <!--sg:agent/cleanupmed-->
+- Merge branch 'main' into nightproof <!--sg:agent/nightproof-->
+- Merge branch 'main' into imbuefollow <!--sg:agent/imbuefollow-->
+- Merge branch 'main' into nightfix <!--sg:agent/nightfix-->
+- Merge branch 'main' into nightreview <!--sg:agent/nightreview-->
+- Merge branch 'main' into 59906 <!--sg:agent/timebudget-->
+- Merge branch 'main' into cleanupfix <!--sg:agent/cleanupfix-->
+- Merge branch 'main' into 59910 <!--sg:agent/imbueverify-->
+- Merge branch 'main' into imbueoracle <!--sg:agent/imbueoracle-->
+- Merge branch 'main' into cleanupaudit <!--sg:agent/cleanupaudit-->
+- Merge branch 'main' into wroughtdoc <!--sg:agent/wroughtdoc-->
+- Merge branch 'main' into sheetone <!--sg:agent/sheetone-->
+- Merge branch 'main' into 61800 <!--sg:agent/fluttertrip-->
+- Merge branch 'main' into tapseeds <!--sg:agent/tapseeds-->
+- Merge branch 'main' into orderflake <!--sg:agent/orderflake-->
+- Merge branch 'main' into decisionbrief <!--sg:agent/decisionbrief-->
+- Merge branch 'main' into 67302 <!--sg:agent/longrows-->
+- Merge branch 'main' into drynote <!--sg:agent/drynote-->
+- docs-only: final night sheet 2026-12-12 <!--sg:agent/nightfinal-->
+- Merge branch 'main' into 61806 <!--sg:agent/potionpol-->
+- Merge branch 'main' into videonq <!--sg:agent/videonq-->
+- Merge branch 'main' into tapswitch <!--sg:agent/tapswitch-->
+- Merge branch 'main' into dayreport <!--sg:agent/dayreport-->
+- quietpub: gaming-mode flag for the non-essential timers <!--sg:agent/quiet-pub-->
+- Merge branch 'main' into probes <!--sg:agent/probes-->
+- Merge branch 'main' into 62602 <!--sg:agent/potionq-->
+- barracksdata: Monastery road monsters Normal (docs-only) <!--sg:agent/barracksdata-->
+- tapsign: tapskip XP sign (docs only) <!--sg:agent/tapsign-->
+- Merge branch 'main' into videofpsfix <!--sg:agent/videofpsfix-->
+- rowmetrics: per-hero recert row metrics script <!--sg:agent/rowmetrics-->
+- Merge branch 'main' into paladintools <!--sg:agent/paladintools-->
+- barracksdesign: L4/L5 design doc (docs-only) <!--sg:agent/barracksdesign-->
+- Merge branch 'main' into 62603 <!--sg:agent/stall6111-->
+- ready018b: 0.1.8 rc cut docs <!--sg:agent/ready018b-->
+- Merge branch 'main' into akaraheal <!--sg:agent/akaraheal-->
+- Merge branch 'main' into 62609 <!--sg:agent/prnext7-->
+- Merge branch 'main' into levers <!--sg:agent/levers-->
+- Merge branch 'main' into paladinplan <!--sg:agent/paladinplan-->
+- Merge branch 'main' into quietworker <!--sg:agent/quietworker-->
+- Merge branch 'main' into waypoints <!--sg:agent/waypoints-->
+- Merge branch 'main' into g1options <!--sg:agent/g1options-->
+- Merge branch 'main' into timingaudit <!--sg:agent/timingaudit-->
+- roadguard: road guard vs Catacombs analysis (docs only) <!--sg:agent/roadguard-->
+- 66000 docs: correct merc wiring facts in farm gates design note <!--sg:agent/gatesdesign2-->
+- Merge branch 'main' into campaignflake <!--sg:agent/campaignflake-->
+- Merge branch 'main' into mercalive <!--sg:agent/mercalive-->
+- Merge branch 'main' into morningafter <!--sg:agent/morningafter-->
+- docs-only: XP/h reconcile, Tamoe/Pit 2 band verdict <!--sg:agent/xpreconcile-->
+- docs: oracle rerun plan open-PR limit and imbue claim wording <!--sg:agent/oraclenight2-->
+- Merge branch 'main' into pitdata <!--sg:agent/pitdata-->
+- gatesdesign: farm gates extension design note (docs only) <!--sg:agent/gatesdesign-->
+- Merge branch 'main' into imbuetext2 <!--sg:agent/imbuetext2-->
+- Merge branch 'main' into precheck <!--sg:agent/precheck-->
+- lifegate: prior art for the Tamoe/Pit 2 band life gate (docs only) <!--sg:agent/lifegate-->
+- Merge branch 'main' into oraclenight <!--sg:agent/oraclenight-->
+- Merge branch 'main' into flakes2 <!--sg:agent/flakes2-->
+- ownercheck2: owner checklist quotes the current drill paste block (docs only) <!--sg:agent/ownercheck2-->
+- Merge branch 'main' into stack19map2 <!--sg:agent/stack19map2-->
+- Merge branch 'main' into 62613 <!--sg:agent/drillfix-->
+- Merge branch 'main' into portable2 <!--sg:agent/portable2-->
+- 0.1.7 owner checklist: prep3 <!--sg:agent/ownercheck-->
+- cut 0.1.7 owner docs: prep3 <!--sg:agent/prep3docs-->
+- portable: shell tools run on macOS <!--sg:agent/portable-->
+- 0.1.8 draft notes: plain-wording copy edit, docs only <!--sg:agent/notes018h-->
+- Merge branch 'main' into 62606 <!--sg:agent/soakfreeze-->
+- Merge branch 'main' into rehearse <!--sg:agent/rehearse-->
+- Merge branch 'main' into prnext6b <!--sg:agent/prnext6b-->
+- Merge branch 'main' into 62605 <!--sg:agent/roamloop-->
+- stallfreeze: INVALID-STALLED watchdog for frozen virtual clock in drain rows <!--sg:agent/stallwatch-->
+- notes018g: 0.1.8 draft notes refresh (docs only) <!--sg:agent/notes018g-->
+- Merge branch 'main' into councilfix6 <!--sg:agent/councilfix6-->
+- Merge branch 'main' into ready018 <!--sg:agent/ready018-->
+- Merge branch 'main' into flakes <!--sg:agent/flakes-->
+- Merge branch 'main' into racemini <!--sg:agent/racemini-->
+- docs-only: imbue staff-mod PR verification, PASS WITH CHANGES <!--sg:agent/imbueverify2-->
+- macdrain: drain-on-Mac feasibility note (docs only) <!--sg:agent/macdrain-->
+- workerplan: restart plan for worker host work (docs only) <!--sg:agent/workerplan-->
+- Merge branch 'main' into 59908 <!--sg:agent/leanloop-->
+- Merge branch 'main' into xphour <!--sg:agent/xphour-->
+- Merge branch 'main' into aftg1b <!--sg:agent/aftg1b-->
+- councilverify3: Council rounds PR r3 final verification (docs only): PASS WITH CHANGES <!--sg:agent/councilverify3-->
+- radfix3: Radament search draft r3 and rebuild addendum (docs only) <!--sg:agent/radfix3-->
+- Merge branch 'main' into nighttools <!--sg:agent/nighttools-->
+- Merge branch 'main' into stack19map <!--sg:agent/stack19map-->
+- Merge branch 'main' into prnext5 <!--sg:agent/prnext5-->
+- Radament search PR candidate r2 re-verification: PASS WITH CHANGES (docs only) <!--sg:agent/radverify2-->
+- Merge branch 'main' into sockpath <!--sg:agent/sockpath-->
+- Merge branch 'main' into nightcmds <!--sg:agent/nightcmds-->
+- Merge branch 'main' into notes018f <!--sg:agent/notes018f-->
+- Merge branch 'main' into w-brcount <!--sg:agent/w-brcount-->
+- Merge branch 'main' into waivers2 <!--sg:agent/waivers2-->
+- Merge branch 'main' into waivers <!--sg:agent/waivers-->
+- aftg1: whole-main verification after 0.1.8 group 1 (docs only) <!--sg:agent/aftg1-->
+- Merge branch 'main' into nightplan3 <!--sg:agent/nightplan3-->
+- docs-only: owner final-steps checklist for the 0.1.7 cut <!--sg:agent/finalsteps-->
+- docs-only: Radament search PR verification, PASS WITH CHANGES (text only) <!--sg:agent/radverify-->
+- Merge origin/main <!--sg:agent/w-apiadd2-->
+- Merge origin/main <!--sg:agent/w-hirereader-->
+- prnext4: Radament search outside Normal (docs, oracle, card; local PR candidate) <!--sg:agent/prnext4-->
+- h6stall: stand-in soaks h6 stall addendum (docs only) <!--sg:agent/h6stall-->
+- docs only: Council rounds r2 re-verification (PASS WITH CHANGES, text only) <!--sg:agent/councilverify2-->
+- docs-only: diagnosis of the h6 Blood Raven tripwire aborts (soaks E, G) <!--sg:agent/h6diag-->
+- lp4fix2: card 58301 (docs-only correction of the lp4 cap-break counts) <!--sg:agent/lp4fix2-->
+- g1val: Group 1 main validation record <!--sg:agent/g1val-->
+- Merge branch 'main' into apiadd <!--sg:agent/w-apiadd-->
+- Merge branch 'main' into councilfix <!--sg:agent/councilfix-->
+- Merge branch 'main' into w-lastchar <!--sg:agent/w-lastchar-->
+- Merge branch 'main' into handoff2 <!--sg:agent/handoff2-->
+- Merge origin/main <!--sg:agent/w-rogue-->
+- Merge origin/main <!--sg:agent/w-nofallback-->
+- Merge origin/main <!--sg:agent/drillrows-->
+- Merge branch 'main' into baalrestart <!--sg:agent/w-baalrestart-->
+- councilverify: Council rounds PR verification, PASS WITH CHANGES (docs only) <!--sg:agent/councilverify-->
+- Merge origin/main <!--sg:agent/w-routetable-->
+- Merge branch 'main' into w-dualwield <!--sg:agent/w-dualwield-->
+- Merge branch 'main' into prnext3 <!--sg:agent/prnext3-->
+- 57900: lp4 cap-count correction (docs only) <!--sg:agent/lp4fix-->
+- Merge branch 'main' into TASK-57600 <!--sg:agent/lp4sme-->
+- Merge branch 'main' into resistq <!--sg:agent/resistq-->
+- Merge branch 'main' into whywait <!--sg:agent/w-whywait-->
+- Merge branch 'main' into lp4 <!--sg:agent/lp4-->
+- Merge branch 'main' into nophone <!--sg:agent/w-nophone-->
+- notes018e: reconcile 0.1.8 release draft (docs only) <!--sg:agent/notes018e-->
+- Merge origin/main <!--sg:agent/w-tidy1-->
+- Merge branch 'main' into wpark <!--sg:agent/w-park-->
+- mercprice: 360 hire price impossible, real ranges (docs only) <!--sg:agent/mercprice-->
+- Merge branch 'main' into wstairs <!--sg:agent/w-stairs-->
+- hirereader: merc hire window reader trace and spec (docs only) <!--sg:agent/hirereader-->
+- Merge branch 'main' into gidgfix <!--sg:agent/gidgfix-->
+- Merge branch 'main' into gatepre <!--sg:agent/gatepre-->
+- Merge origin/main <!--sg:agent/w-seals-->
+- Merge origin/main <!--sg:agent/w-act5-->
+- Merge branch 'main' into ideas4 <!--sg:agent/ideas4-->
+- Merge branch 'main' into gidskip <!--sg:agent/w-gidskip-->
+- docs-only: Gidbinn guardian roll PR candidate verified seed by seed, PASS WITH CHANGES <!--sg:agent/gidgverify-->
+- Merge origin/main <!--sg:agent/w-act2chain-->
+- Merge origin/main <!--sg:agent/w-act3chain-->
+- Merge branch 'main' into prnext2 <!--sg:agent/prnext2-->
+- flashy: Flutter flashy slice spike (docs + experiments) <!--sg:agent/flashy-->
+- raylibmac: Raylib Mac window spike (docs + experiments) <!--sg:agent/raylibmac-->
+- Merge branch 'main' into idlemode <!--sg:agent/idlemode-->
+- docs only: Flutter client API gaps <!--sg:agent/apigaps-->
+- Merge branch 'main' into barbsme2 <!--sg:agent/barbsme2-->
+- Merge branch 'main' into cut018plan <!--sg:agent/cut018plan-->
+- docs-only: owner steps to install 0.1.5 on the Neo for the update drill <!--sg:agent/drillsteps-->
+- README download section: 0.1.6 rc (docs only) <!--sg:agent/readme016-->
+- Merge branch 'main' into w-act3b <!--sg:agent/w-act3b-->
+- Merge branch 'main' into fcodesign <!--sg:agent/fcodesign-->
+- Merge branch 'main' into w-act3 <!--sg:agent/w-act3-->
+- Merge branch 'main' into flutterpack <!--sg:agent/flutterpack-->
+- past30gap: farm band gap doc and farmgates card <!--sg:agent/past30gap-->
+- Merge branch 'main' into sme3145 <!--sg:agent/sme3145-->
+- gearplan: gear cache schema 2 plan (docs only) <!--sg:agent/gearplan-->
+- Merge branch 'main' into w-act4 <!--sg:agent/w-act4-->
+- Merge branch 'main' into slintpack <!--sg:agent/slintpack-->
+- Merge branch 'main' into meshfix <!--sg:agent/meshfix-->
+- macrerun: Slint vs Flutter real Mac window re-run (docs and experiments only) <!--sg:agent/macrerun-->
+- Merge branch 'main' into rung <!--sg:agent/rung-->
+- Merge origin/main <!--sg:agent/w-hop-->
+- Merge origin/main <!--sg:agent/w-buildstamp-->
+- meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES <!--sg:agent/meshverify-->
+- Merge branch 'main' into cut019plan <!--sg:agent/cut019plan-->
+- Merge branch 'main' into runfabort <!--sg:agent/runfabort-->
+- Merge branch 'main' into tapskip <!--sg:agent/w-tapskip-->
+- Merge branch 'main' into briefv2 <!--sg:agent/briefv2-->
+- prnext: Meshif boat landing trace, PR draft, differential (docs and tools/emu only) <!--sg:agent/prnext-->
+- decomp74 recheck: record 0x13 binds the three Council leaders and the orb monster (V run) <!--sg:agent/councilre-->
+- Merge branch 'main' into TASK-51201 <!--sg:agent/slintmac-->
+- Merge branch 'main' into fluttermac <!--sg:agent/fluttermac-->
+- Merge branch 'main' into uifair <!--sg:agent/uifair-->
+- Merge branch 'main' into gidfix <!--sg:agent/gidfix-->
+- docs: CodeRabbit round 1 note for upstream PR 1041 <!--sg:agent/prwatch-->
+- Merge branch 'main' into gidverify <!--sg:agent/gidverify-->
+- Merge branch 'main' into 51600 <!--sg:agent/baalfix-->
+- Merge branch 'main' into mercspec <!--sg:agent/mercspec-->
+- Merge branch 'main' into uinext <!--sg:agent/uinext-->
+- Merge branch 'main' into gidpr <!--sg:agent/gidpr-->
+- Merge branch 'main' into baalverify <!--sg:agent/baalverify-->
+- mergereh: leakcheck wording <!--sg:agent/mergereh-->
 - Merge branch 'main' into brokehero <!--sg:agent/brokehero-->
 - Merge branch 'main' into mercsell <!--sg:agent/mercsell-->
 - Merge branch 'main' into g1meaning <!--sg:agent/g1meaning-->
@@ -2528,7 +2787,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - forkstats: the private fork's dump stats can show worn-gear property sums and weapon base damage (read only); d2d has no player stats 17, 18, 21, 22 (docs/forkdbg.md).
 - docs: PR vetting can run on a second machine (portable differentials, Python checks, clang-tidy, merge check); parity checked, one float parity bug (fused multiply-add on arm64) found and fixed by -ffp-contract=off (docs/review-strategy.md).
 - linuxbuild: a Linux builder container (limited CPU and memory) builds the fork binaries and tests; results match the game host's builds.
-- oriontune: capacity rule counts I/O wait only when a local disk is busy; worker-capacity doc updated.
+- worker hosttune: capacity rule counts I/O wait only when a local disk is busy; worker-capacity doc updated.
 - SKGROUND: ground skills traced (Blizzard, Meteor): d2d deviations and bot delay-timer findings recorded in docs/research/sk-ground-trace.md.
 - Waypoint trips no longer wait 10 s after arriving (nav.wpCooldownSec default 0, deprecated).
 - capdocs: capabilities.md, README, running.md and the sorc skill matrix refreshed (Teleport hops and the Frozen Armor retry proven live, #159 and #160 open, melee, resist and Paladin offline-verified).

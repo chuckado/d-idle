@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Tests: python3 -I tools/darklaunch/test_check.py"""
+import io
 import json
 import os
 import shutil
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
+from unittest import mock
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check  # noqa: E402
+import report  # noqa: E402
 import ledger as L  # noqa: E402
 import migrate  # noqa: E402
 
@@ -66,6 +70,15 @@ class T(unittest.TestCase):
         self.assertTrue(any("window" in p for p in check.problems([item(**new)], KNOBS, TODAY)))
         new["flip_plan"] = dict(fp, instance="x")
         self.assertTrue(any("instance" in p for p in check.problems([item(**new)], KNOBS, TODAY)))
+
+    def test_extended_row_counts_from_reviewed_on(self):
+        fp = {"instance": "both", "bundle": "x", "window": "2h"}
+        row = dict(dark_since="2026-12-08", review_by="2026-12-12", flip_plan=fp)
+        self.assertTrue(any("3 days" in p for p in check.problems([item(**row)], KNOBS, TODAY)))
+        row.update(review_by="2026-12-18", reviewed_on="2026-12-11")
+        self.assertEqual(check.problems([item(**row)], KNOBS, TODAY), [])
+        row["review_by"] = "2026-12-19"
+        self.assertTrue(any("7 days" in p for p in check.problems([item(**row)], KNOBS, TODAY)))
 
     def test_new_row_review_by_too_far(self):
         fp = dict(instance="doofer", bundle="g1", window="2h")
@@ -227,6 +240,36 @@ class SplitTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             L.load_state(self.state)
         self.assertEqual(L.load_state(self.state + ".absent")["rows"], {})
+
+
+class UTCToday(unittest.TestCase):
+    def test_today_is_the_utc_date(self):
+        # 00:30 UTC on 12-12 is still 12-11 at UTC-5; the gate must use the UTC date.
+        fixed = datetime(2026, 12, 12, 0, 30, tzinfo=timezone.utc)
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return fixed.astimezone(tz) if tz else fixed.astimezone(timezone(timedelta(hours=-5))).replace(tzinfo=None)
+
+        with mock.patch.object(check, "datetime", Clock):
+            self.assertEqual(check.utc_today().isoformat(), "2026-12-12")
+
+
+class ReportToday(unittest.TestCase):
+    def test_report_uses_the_utc_date_without_today(self):
+        # Same rule as check.py: without --today the age is counted from the UTC date (12-12), not the local one.
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "data", "darklaunch"))
+        with open(os.path.join(d, "data", "darklaunch", "a.b.json"), "w") as f:
+            json.dump(item(dark_since="2026-12-01", review_by="2026-12-20"), f)
+        out = io.StringIO()
+        with mock.patch.object(check, "utc_today", return_value=date(2026, 12, 12)) as ut, \
+                mock.patch("sys.stdout", out):
+            report.main(["--ledger", os.path.join(d, "data", "darklaunch"), "--state", ""])
+        shutil.rmtree(d, ignore_errors=True)
+        ut.assert_called_once_with()
+        self.assertRegex(out.getvalue(), r"\n\s+11  a\.b ")
 
 
 if __name__ == "__main__":

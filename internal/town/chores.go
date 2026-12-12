@@ -408,6 +408,8 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 	t.logPlanShadow(s, plan)
 	wasEmpty := t.portalEmpty
 	lowAtStart := plan.Heal && t.needHeal(s)
+	// the healer's window refills mana too: remember that this visit started with a pool the heal will fill
+	t.manaHealDue = lowAtStart && s.Player.Mana < s.Player.MaxMana
 	deadline := t.e.Clock.Now().Add(time.Duration(t.tune().ChoreBudgetS) * time.Second)
 	t.choreDeadline, t.budgetLogged, t.idTomeLogged = deadline, false, false
 	defer func() { t.choreDeadline = time.Time{} }()

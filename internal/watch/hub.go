@@ -91,9 +91,15 @@ type Hub struct {
 	ladder    atomic.Pointer[func() *MapLadder] // the Loop and queue state the act map shows (SetMapLadder)
 	gl        glanceState                       // sources and sample ring of /api/glance (glance.go); its own mutex
 
+	engine  atomic.Pointer[func() any] // the pending-restart source of /api/config (SetEngineSource)
+	pmu     sync.Mutex                 // guards probes and probeAt; never held with mu
+	probes  []*probe
+	probeAt time.Time
+
 	mu      sync.Mutex
 	seq     uint64
 	ch      chan struct{}
+	topics  [topicRing]topicRec // the topics of the last bumps, for the SSE change event
 	recs    map[int]*thoughtRec
 	extras  []extra
 	nextX   int
@@ -174,11 +180,136 @@ func (h *Hub) rel(t time.Duration) float64 { return secs(t - h.base) }
 func (h *Hub) SetAnswerPort(p int)  { h.cfg.AnswerPort = p }
 func (h *Hub) SetFrameURL(u string) { h.cfg.FrameURL = u }
 
-// notifyLocked wakes everybody waiting on Changed.
-func (h *Hub) notifyLocked() {
+// Topics a change event names (docs/watch.md). They are a hint of which views to re-read; a bump whose topic is not
+// listed (the vault and quest panels change without a bump) is not announced, so a client keeps its slow refresh.
+const (
+	TopicHero   = "hero"
+	TopicGlance = "glance"
+	TopicOrders = "orders"
+	// Probed topics: the vault, the quest board and the alert ring change without a Hub bump, so a probe (AddProbe)
+	// compares a cheap version of each and bumps when it moved.
+	TopicVault  = "vault"
+	TopicQuests = "quests"
+	TopicAlerts = "alerts"
+)
+
+const topicRing = 64
+
+type topicRec struct {
+	seq    uint64
+	topics string // the topic that bumped this seq
+}
+
+type probe struct {
+	topic string
+	fn    func() string
+	last  string
+	seen  bool
+}
+
+// ProbeEvery is the least time between two probe passes (a pass runs from every open event stream).
+var ProbeEvery = 500 * time.Millisecond
+
+// AddProbe registers a topic whose view changes without a Hub bump: fn returns a version string, and PollProbes bumps the
+// topic whenever it differs from the last one. The first pass only records it. Call it before the handlers serve.
+func (h *Hub) AddProbe(topic string, fn func() string) {
+	h.pmu.Lock()
+	h.probes = append(h.probes, &probe{topic: topic, fn: fn})
+	h.pmu.Unlock()
+}
+
+// PollProbes runs the probes (at most once per ProbeEvery) and announces each topic whose version moved.
+func (h *Hub) PollProbes() {
+	h.pmu.Lock()
+	if len(h.probes) == 0 || time.Since(h.probeAt) < ProbeEvery {
+		h.pmu.Unlock()
+		return
+	}
+	h.probeAt = time.Now()
+	var moved []string
+	for _, p := range h.probes {
+		v := p.fn()
+		if p.seen && v != p.last {
+			moved = append(moved, p.topic)
+		}
+		p.last, p.seen = v, true
+	}
+	h.pmu.Unlock()
+	if len(moved) == 0 {
+		return
+	}
+	h.mu.Lock()
+	for _, t := range moved {
+		h.notifyLocked(t)
+	}
+	h.mu.Unlock()
+}
+
+// notifyLocked wakes everybody waiting on Changed; topic says which view changed.
+func (h *Hub) notifyLocked(topic string) {
 	h.seq++
+	h.topics[h.seq%topicRing] = topicRec{h.seq, topic}
 	close(h.ch)
 	h.ch = make(chan struct{})
+}
+
+// topicsSince lists, sorted and without repeats, the topics of the bumps after seq up to now. When more than the ring
+// happened in between it returns all of them.
+func (h *Hub) topicsSince(seq uint64) []string {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.seq-seq >= topicRing {
+		return h.allTopicsLocked()
+	}
+	set := map[string]bool{}
+	for s := seq + 1; s <= h.seq; s++ {
+		if r := h.topics[s%topicRing]; r.seq == s {
+			set[r.topics] = true
+		}
+	}
+	out := make([]string, 0, len(set))
+	for t := range set {
+		out = append(out, t)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// allTopicsLocked names every topic a client can have missed (the answer to a gap). h.mu is held.
+func (h *Hub) allTopicsLocked() []string {
+	set := map[string]bool{TopicGlance: true, TopicHero: true, TopicOrders: true}
+	h.pmu.Lock()
+	for _, p := range h.probes {
+		set[p.topic] = true
+	}
+	h.pmu.Unlock()
+	all := make([]string, 0, len(set))
+	for t := range set {
+		all = append(all, t)
+	}
+	sort.Strings(all)
+	return all
+}
+
+// resume is what a reconnecting event stream needs, read under one lock so no bump slips between the replay and the
+// live channel: the head, the channel of the next change, and for the cursor either the retained bumps after it (in
+// order) or gap (the cursor fell out of the ring, or is ahead of the head after an engine restart: the client must
+// re-read everything, gapTopics names the views).
+func (h *Hub) resume(cursor uint64) (head uint64, ch <-chan struct{}, replay []topicRec, gap bool, gapTopics []string) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	head, ch = h.seq, h.ch
+	if cursor > head || head-cursor >= topicRing {
+		return head, ch, nil, true, h.allTopicsLocked()
+	}
+	for s := cursor + 1; s <= head; s++ {
+		r := h.topics[s%topicRing]
+		if r.seq != s {
+			return head, ch, nil, true, h.allTopicsLocked()
+		}
+		replay = append(replay, r)
+	}
+	return head, ch, replay, false, nil
 }
 
 // Seq is the change counter every GET response carries.
@@ -218,7 +349,7 @@ func (h *Hub) onEvent(e decide.Event) {
 			text: fmt.Sprintf("Too late: you answered \"%s\" after the question faded, so I carried on and nothing was counted.", q)})
 	case decide.EvThoughtFaded, decide.EvRevoked:
 	}
-	h.notifyLocked()
+	h.notifyLocked(TopicGlance)
 }
 
 type snapshot struct {
@@ -308,7 +439,7 @@ func (h *Hub) Event(kind string, v ladder.ThoughtView, detail string) {
 			}
 		}
 	}
-	h.notifyLocked()
+	h.notifyLocked(TopicGlance)
 }
 
 // Reply implements ladder.AnswerSource. The ladder asks once, at the moment a thought is first shown, and a person
@@ -437,7 +568,7 @@ func (h *Hub) Activity(kind, label string) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.up.set(h.cfg.Clock.Now(), kind, safeText(label, 80))
-	h.notifyLocked()
+	h.notifyLocked(TopicGlance)
 }
 
 // Note puts a line in the feed and the journal: kind "idle" (the hero talks), "story" or "incident". ruleKeys name the
@@ -455,7 +586,7 @@ func (h *Hub) Note(kind, text string, ruleKeys ...string) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.addExtraLocked(extra{kind: kind, text: text, rules: append([]string(nil), ruleKeys...)})
-	h.notifyLocked()
+	h.notifyLocked(TopicGlance)
 }
 
 // Incident is Note("incident", ...).
@@ -543,7 +674,7 @@ func (h *Hub) Give(r OrderRequest) (Order, error) {
 	rec := o
 	h.orders = append(h.orders, &rec)
 	h.addExtraLocked(extra{kind: "order", text: "Order given: " + o.Text})
-	h.notifyLocked()
+	h.notifyLocked(TopicOrders)
 	h.mu.Unlock()
 	if h.cfg.Orders != nil {
 		if err := h.cfg.Orders.Order(o); err != nil {
@@ -617,7 +748,7 @@ func (h *Hub) OrderState(id int, state, note string) {
 			}
 		}
 		h.addExtraLocked(extra{kind: "order", text: orderLine(*o, state)})
-		h.notifyLocked()
+		h.notifyLocked(TopicOrders)
 	}
 }
 

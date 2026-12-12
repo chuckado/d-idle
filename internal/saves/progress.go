@@ -65,8 +65,10 @@ var questTable = []questSlot{
 
 	{"act4_intro", "Act IV introduction", 4, 24},
 	{"izual", "The Fallen Angel", 4, 25},
-	{"hellforge", "Hell's Forge", 4, 26},
-	{"terrors_end", "Terror's End", 4, 27},
+	// Words 26 and 27 follow game.exe, not the order of the quest log (V run decomp73, docs/research/decomp73-act4-verify-2026-12-10.md):
+	// word 26 is Terror's End (Diablo), word 27 is Hell's Forge.
+	{"terrors_end", "Terror's End", 4, 26},
+	{"hellforge", "Hell's Forge", 4, 27},
 	{"act4_done", "Act IV complete", 4, 28},
 
 	// Act V quest words are 35-40 (VERIFIED LIVE 2026-10-28, docs/saves.md), not 33-38. The intro word is U.

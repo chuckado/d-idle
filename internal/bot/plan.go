@@ -4,10 +4,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
+	"log/slog"
 	"os"
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"unicode"
 
 	"d2lod-bot/internal/combat"
@@ -134,6 +136,9 @@ type Plan struct {
 	// ClassSteps are the farm steps of the active level plan v3 classes (levelplan-<difficulty>.json), by difficulty
 	// and lowercased class; Pick uses them for PickOptions.Class instead of Steps (docs/levelplan3.md).
 	ClassSteps map[string]map[string][]Step
+	// knownClasses is set by ApplyFarmBand: the classes the schedule names. Once set, a class outside it has no rows
+	// at all (stepsFor logs it) instead of silently walking the shared progression rows.
+	knownClasses map[string]bool
 	// FreshXP is the fresh_xp_ratio of each class row of levelplan-<difficulty>.json (even a review-only one), by
 	// difficulty and lowercased class; see Pick.
 	FreshXP   map[string]map[string]FreshRule
@@ -392,7 +397,15 @@ func (p *Plan) candidateLine(diff, class string, level, margin int) []string {
 
 // stepsFor are the steps Pick walks: the class's v3 steps when the class has an active plan for diff, else the
 // progression rows (a class without a v3 plan keeps them; it is never given another class's plan).
+var loggedUnknownPlanClass sync.Map
+
 func (p *Plan) stepsFor(diff, class string) []Step {
+	if p.knownClasses != nil && !p.knownClasses[class] {
+		if _, seen := loggedUnknownPlanClass.LoadOrStore(class, true); !seen {
+			slog.Error("plan: no level plan rows for an unknown class (no fallback to another class)", "class", class)
+		}
+		return nil
+	}
 	if st, ok := p.ClassSteps[diff][class]; ok && class != "" {
 		return st
 	}

@@ -1,0 +1,649 @@
+{
+ "schema": "watch.vault/1",
+ "mode": "on",
+ "exists": true,
+ "hero": "Sorc",
+ "total": 140,
+ "offset": 0,
+ "limit": 200,
+ "items": [
+  {
+   "id": "v-c985b5d5b3f9ea11",
+   "code": "jew",
+   "name": "Jewel",
+   "quality": "rare",
+   "q": 6,
+   "ilvl": 16,
+   "level": 16,
+   "identified": false,
+   "base": {
+    "name": "Jewel"
+   },
+   "kind": "jewel",
+   "sellPrice": 300,
+   "sockets": 1,
+   "state": "recorded",
+   "status": "recorded",
+   "value": 616,
+   "found": "2026-12-06T06:17:44Z",
+   "area": "Black Marsh"
+  },
+  {
+   "id": "v-c035df1c728da75e",
+   "code": "vbt",
+   "name": "Fortified Heavy Boots of Life",
+   "quality": "magic",
+   "q": 4,
+   "ilvl": 9,
+   "level": 9,
+   "identified": true,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 220,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "state": "recorded",
+   "status": "revealed",
+   "value": 409,
+   "found": "2026-12-06T06:34:44Z",
+   "area": "Den of Evil"
+  },
+  {
+   "id": "v-b1b66147d5fbe3f5",
+   "code": "hax",
+   "name": "Hand Axe",
+   "quality": "low",
+   "q": 1,
+   "ilvl": 82,
+   "level": 82,
+   "identified": true,
+   "base": {
+    "name": "War Sword",
+    "minDam": 8,
+    "maxDam": 20,
+    "reqStr": 71,
+    "reqDex": 45,
+    "speed": 10,
+    "dur": 50
+   },
+   "sellPrice": 100,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 182,
+   "found": "2026-12-06T06:51:44Z",
+   "area": "Burial Grounds"
+  },
+  {
+   "id": "v-60a143c8aa5bb78e",
+   "code": "bow",
+   "name": "Short Bow",
+   "quality": "superior",
+   "q": 3,
+   "ilvl": 75,
+   "level": 75,
+   "identified": true,
+   "base": {
+    "name": "War Sword",
+    "minDam": 8,
+    "maxDam": 20,
+    "reqStr": 71,
+    "reqDex": 45,
+    "speed": 10,
+    "dur": 50
+   },
+   "sellPrice": 180,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 375,
+   "found": "2026-12-06T07:08:44Z",
+   "area": "Cold Plains"
+  },
+  {
+   "id": "v-161800f578877ba7",
+   "code": "amu",
+   "name": "Rune Spiral (Amulet)",
+   "quality": "rare",
+   "q": 6,
+   "ilvl": 68,
+   "level": 68,
+   "identified": true,
+   "base": {
+    "name": "Jewel"
+   },
+   "kind": "jewel",
+   "sellPrice": 300,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "ethereal": true,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 668,
+   "found": "2026-12-06T07:25:44Z",
+   "area": "Blood Moor"
+  },
+  {
+   "id": "v-669a0fd9118294d2",
+   "code": "rin",
+   "name": "Fortified Ring of Life",
+   "quality": "magic",
+   "q": 4,
+   "ilvl": 61,
+   "level": 61,
+   "identified": true,
+   "base": {
+    "name": "Jewel"
+   },
+   "kind": "jewel",
+   "sellPrice": 220,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "sockets": 3,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 461,
+   "found": "2026-12-06T07:42:44Z",
+   "area": "Black Marsh"
+  },
+  {
+   "id": "v-06a383604c3f0895",
+   "code": "lgl",
+   "name": "Leather Gloves",
+   "quality": "magic",
+   "q": 4,
+   "ilvl": 54,
+   "level": 54,
+   "identified": false,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 220,
+   "state": "recorded",
+   "status": "recorded",
+   "value": 454,
+   "found": "2026-12-06T07:59:44Z",
+   "area": "Den of Evil"
+  },
+  {
+   "id": "v-52bf3907fb86ee5a",
+   "code": "lrg",
+   "name": "Large Shield",
+   "quality": "normal",
+   "q": 2,
+   "ilvl": 47,
+   "level": 47,
+   "identified": true,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 140,
+   "sockets": 2,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 247,
+   "found": "2026-12-06T08:16:44Z",
+   "area": "Burial Grounds"
+  },
+  {
+   "id": "v-1af471e0d41e7d7c",
+   "code": "wsp",
+   "name": "Rugged War Sword",
+   "quality": "magic",
+   "q": 4,
+   "ilvl": 40,
+   "level": 40,
+   "identified": true,
+   "base": {
+    "name": "War Sword",
+    "minDam": 8,
+    "maxDam": 20,
+    "reqStr": 71,
+    "reqDex": 45,
+    "speed": 10,
+    "dur": 50
+   },
+   "sellPrice": 220,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "sockets": 1,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 440,
+   "found": "2026-12-06T08:33:44Z",
+   "area": "Cold Plains"
+  },
+  {
+   "id": "v-2f8632c8fb1c0177",
+   "code": "cap",
+   "name": "Cap",
+   "quality": "normal",
+   "q": 2,
+   "ilvl": 33,
+   "level": 33,
+   "identified": true,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 140,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 233,
+   "found": "2026-12-06T08:50:44Z",
+   "area": "Blood Moor"
+  },
+  {
+   "id": "v-c886a06ad151c76a",
+   "code": "jew",
+   "name": "Hsarus' Iron Fist",
+   "quality": "set",
+   "q": 5,
+   "ilvl": 26,
+   "level": 26,
+   "identified": true,
+   "base": {
+    "name": "Jewel"
+   },
+   "kind": "jewel",
+   "sellPrice": 260,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "state": "recorded",
+   "status": "revealed",
+   "value": 526,
+   "found": "2026-12-06T09:07:44Z",
+   "area": "Black Marsh"
+  },
+  {
+   "id": "v-65157f93d7ddefa4",
+   "code": "vbt",
+   "name": "Stormshield",
+   "quality": "unique",
+   "q": 7,
+   "ilvl": 19,
+   "level": 19,
+   "identified": true,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 340,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "state": "recorded",
+   "status": "revealed",
+   "value": 719,
+   "found": "2026-12-06T09:24:44Z",
+   "area": "Den of Evil"
+  },
+  {
+   "id": "v-c92a67ace255de8a",
+   "code": "hax",
+   "name": "Hand Axe",
+   "quality": "rare",
+   "q": 6,
+   "ilvl": 12,
+   "level": 12,
+   "identified": false,
+   "base": {
+    "name": "War Sword",
+    "minDam": 8,
+    "maxDam": 20,
+    "reqStr": 71,
+    "reqDex": 45,
+    "speed": 10,
+    "dur": 50
+   },
+   "sellPrice": 300,
+   "state": "recorded",
+   "status": "recorded",
+   "value": 612,
+   "found": "2026-12-06T09:41:44Z",
+   "area": "Burial Grounds"
+  },
+  {
+   "id": "v-447f6d91b198a483",
+   "code": "bow",
+   "name": "Fortified Short Bow of Life",
+   "quality": "magic",
+   "q": 4,
+   "ilvl": 5,
+   "level": 5,
+   "identified": true,
+   "base": {
+    "name": "War Sword",
+    "minDam": 8,
+    "maxDam": 20,
+    "reqStr": 71,
+    "reqDex": 45,
+    "speed": 10,
+    "dur": 50
+   },
+   "sellPrice": 220,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "sockets": 3,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 405,
+   "found": "2026-12-06T09:58:44Z",
+   "area": "Cold Plains"
+  },
+  {
+   "id": "v-9274c68aecee1019",
+   "code": "amu",
+   "name": "Amulet",
+   "quality": "low",
+   "q": 1,
+   "ilvl": 78,
+   "level": 78,
+   "identified": true,
+   "base": {
+    "name": "Jewel"
+   },
+   "kind": "jewel",
+   "sellPrice": 100,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 178,
+   "found": "2026-12-06T10:15:44Z",
+   "area": "Blood Moor"
+  },
+  {
+   "id": "v-3a320e4370ddafe7",
+   "code": "rin",
+   "name": "Ring",
+   "quality": "superior",
+   "q": 3,
+   "ilvl": 71,
+   "level": 71,
+   "identified": true,
+   "base": {
+    "name": "Jewel"
+   },
+   "kind": "jewel",
+   "sellPrice": 180,
+   "ethereal": true,
+   "sockets": 2,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 371,
+   "found": "2026-12-06T10:32:44Z",
+   "area": "Black Marsh"
+  },
+  {
+   "id": "v-5e3c807eecf77980",
+   "code": "lgl",
+   "name": "Rune Spiral (Leather Gloves)",
+   "quality": "rare",
+   "q": 6,
+   "ilvl": 64,
+   "level": 64,
+   "identified": true,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 300,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "sockets": 1,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 664,
+   "found": "2026-12-06T10:49:44Z",
+   "area": "Den of Evil"
+  },
+  {
+   "id": "v-056d6f7842a84693",
+   "code": "lrg",
+   "name": "Fortified Large Shield of Life",
+   "quality": "magic",
+   "q": 4,
+   "ilvl": 57,
+   "level": 57,
+   "identified": true,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 220,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "state": "recorded",
+   "status": "revealed",
+   "value": 457,
+   "found": "2026-12-06T11:06:44Z",
+   "area": "Burial Grounds"
+  },
+  {
+   "id": "v-80b015e92a7727ae",
+   "code": "wsp",
+   "name": "War Sword",
+   "quality": "magic",
+   "q": 4,
+   "ilvl": 50,
+   "level": 50,
+   "identified": false,
+   "base": {
+    "name": "War Sword",
+    "minDam": 8,
+    "maxDam": 20,
+    "reqStr": 71,
+    "reqDex": 45,
+    "speed": 10,
+    "dur": 50
+   },
+   "sellPrice": 220,
+   "state": "recorded",
+   "status": "recorded",
+   "value": 450,
+   "found": "2026-12-06T11:23:44Z",
+   "area": "Cold Plains"
+  },
+  {
+   "id": "v-8e34f392544b90a4",
+   "code": "cap",
+   "name": "Cap",
+   "quality": "normal",
+   "q": 2,
+   "ilvl": 43,
+   "level": 43,
+   "identified": true,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 140,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 243,
+   "found": "2026-12-06T11:40:44Z",
+   "area": "Blood Moor"
+  },
+  {
+   "id": "v-26e5a3121c4cc76f",
+   "code": "jew",
+   "name": "Rugged Jewel",
+   "quality": "magic",
+   "q": 4,
+   "ilvl": 36,
+   "level": 36,
+   "identified": true,
+   "base": {
+    "name": "Jewel"
+   },
+   "kind": "jewel",
+   "sellPrice": 220,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "state": "recorded",
+   "status": "revealed",
+   "value": 436,
+   "found": "2026-12-06T11:57:44Z",
+   "area": "Black Marsh"
+  },
+  {
+   "id": "v-74c2032c4569d73d",
+   "code": "vbt",
+   "name": "Heavy Boots",
+   "quality": "normal",
+   "q": 2,
+   "ilvl": 29,
+   "level": 29,
+   "identified": true,
+   "base": {
+    "name": "Cap",
+    "minAC": 3,
+    "maxAC": 5,
+    "reqStr": 10,
+    "dur": 12
+   },
+   "sellPrice": 140,
+   "sockets": 3,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 229,
+   "found": "2026-12-06T12:14:44Z",
+   "area": "Den of Evil"
+  },
+  {
+   "id": "v-f12f13d8c02245b4",
+   "code": "hax",
+   "name": "Hsarus' Iron Fist",
+   "quality": "set",
+   "q": 5,
+   "ilvl": 22,
+   "level": 22,
+   "identified": true,
+   "base": {
+    "name": "War Sword",
+    "minDam": 8,
+    "maxDam": 20,
+    "reqStr": 71,
+    "reqDex": 45,
+    "speed": 10,
+    "dur": 50
+   },
+   "sellPrice": 260,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "state": "recorded",
+   "status": "revealed",
+   "value": 522,
+   "found": "2026-12-06T12:31:44Z",
+   "area": "Burial Grounds"
+  },
+  {
+   "id": "v-2299a1aaea016bec",
+   "code": "bow",
+   "name": "Stormshield",
+   "quality": "unique",
+   "q": 7,
+   "ilvl": 15,
+   "level": 15,
+   "identified": true,
+   "base": {
+    "name": "War Sword",
+    "minDam": 8,
+    "maxDam": 20,
+    "reqStr": 71,
+    "reqDex": 45,
+    "speed": 10,
+    "dur": 50
+   },
+   "sellPrice": 340,
+   "props": [
+    "+20 to Strength",
+    "10% Increased Attack Speed",
+    "Adds 3-9 fire damage"
+   ],
+   "sockets": 2,
+   "state": "recorded",
+   "status": "revealed",
+   "value": 715,
+   "found": "2026-12-06T12:48:44Z",
+   "area": "Cold Plains"
+  }
+ ],
+ "capacity": {
+  "count": 140,
+  "capacity": 400,
+  "pins": 5,
+  "pinLimit": 100,
+  "percent": 35,
+  "level": "ok"
+ },
+ "upgrade": {
+  "available": false,
+  "currency": "Ether",
+  "reason": "needs the vault switched on for the Ether wallet",
+  "next": {
+   "id": "v1",
+   "add": 200,
+   "price": 20
+  },
+  "max": 2400
+ },
+ "autoTrim": false
+}

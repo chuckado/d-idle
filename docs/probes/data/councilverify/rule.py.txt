@@ -1,0 +1,27 @@
+import sys
+A3 = lambda lv: 75 <= lv < 103          # act index 2 (levels 75..102)
+HELD = {"needs": (), "flail": ("qf1",), "will": ("qf2",), "khalim": (), "box": ("box",), "flail+box": ("qf1", "box"), "needs>box": ()}
+LATER = {"needs>box": ("box",)}
+bad = n = 0
+for line in open(sys.argv[1]):
+    f = line.split()
+    states, lvs, got = f[:3], [83, int(f[3]), int(f[4])], f[5:8]
+    held = [set(HELD[s]) for s in states]
+    fd = cd = False
+    want = []
+    for death in range(3):
+        if death == 1:
+            for h, s in zip(held, states): h |= set(LATER.get(s, ()))
+        if not (fd and cd):
+            fl = sum(1 for s, h, lv in zip(states, held, lvs) if A3(lv) and s != "khalim" and not ({"qf1", "qf2"} & h))
+            cu = sum(1 for h, lv in zip(held, lvs) if A3(lv) and "box" not in h)
+        if not fd:
+            code, k = ("qf1", fl) if fl else ("-", 0); fd = fl > 0
+        elif not cd:
+            cd = True; code, k = ("box", cu) if cu else ("-", 0)
+        else:
+            code, k = "-", 0
+        want.append(f"{code}:{k}:{int(fd)}{int(cd)}")
+    n += 1
+    if want != got: bad += 1; print("MISMATCH", line.strip(), want)
+print("rows", n, "mismatch", bad)

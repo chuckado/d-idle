@@ -1,0 +1,32 @@
+{
+ "entries": [
+  {
+   "build": "Barbarian/T10",
+   "rule": "K1",
+   "key": "Double Swing",
+   "reason": "decomp80 B3: shipped kit holds a shield; fix in 0.1.9 Group 2 Barbarian spec",
+   "card": "TASK-48601"
+  },
+  {
+   "build": "Barbarian/T18",
+   "rule": "K1",
+   "key": "Double Swing",
+   "reason": "decomp80 B3: shipped kit holds a shield; fix in 0.1.9 Group 2 Barbarian spec",
+   "card": "TASK-48601"
+  },
+  {
+   "build": "Barbarian/T24",
+   "rule": "K1",
+   "key": "Double Swing",
+   "reason": "decomp80 B3: shipped kit holds a shield; fix in 0.1.9 Group 2 Barbarian spec",
+   "card": "TASK-48601"
+  },
+  {
+   "build": "Barbarian/T30",
+   "rule": "K1",
+   "key": "Frenzy",
+   "reason": "decomp80 B3: shipped kit holds a shield; fix in 0.1.9 Group 2 Barbarian spec",
+   "card": "TASK-48601"
+  }
+ ]
+}

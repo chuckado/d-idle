@@ -14,6 +14,10 @@ func (p *Plan) ApplyFarmBand() error {
 	if err != nil {
 		return err
 	}
+	p.knownClasses = map[string]bool{}
+	for _, c := range fb.Classes() {
+		p.knownClasses[c] = true
+	}
 	for diff, fams := range fb.Difficulties {
 		if p.ClassSteps[diff] == nil {
 			p.ClassSteps[diff] = map[string][]Step{}

@@ -17,14 +17,24 @@ const (
 	NameMephisto = "Mephisto"
 )
 
-// Monster classes. V monstats hcIdx: council members 345/346/347, Mephisto 242. Which of the six council super uniques
-// (SU 26..31) holds which class, and which three spawn per game, is U; matching by class covers all of them.
+// Monster classes. V monstats hcIdx: council members 345 and 346, Mephisto 242. Class 347 exists in monstats but V run
+// (decomp68, decomp74) Travincal spawns only 345, 345, 346, so a script for 347 never matches and idles to its timeout
+// (about 95 s per run). V run (decomp74 recheck, 9 of 9 runs): quest record 0x13 is bound to exactly the three leaders,
+// super uniques 26 and 29 (class 345) and 27 (class 346), and to the orb monster (class 366); 28, 30, 31 are never bound
+// and company units (same classes) carry none.
 const (
 	ClassCouncil1 = 345
 	ClassCouncil2 = 346
-	ClassCouncil3 = 347
 	ClassMephisto = 242
 )
+
+// councilRoster is the class of each Council script, in kill order. Data, not literals in the loop: the two class 345
+// members share a class, so scripts 1 and 2 each take whichever one is alive.
+var councilRoster = [3]int{ClassCouncil1, ClassCouncil1, ClassCouncil2}
+
+// councilLeaders is the super unique index of the leaders per class (V decomp74 recheck: SU 26 and 29 are class 345, SU 27
+// is class 346). Only leaders carry quest record 0x13, so they win over same-class company units.
+var councilLeaders = map[int][]int{ClassCouncil1: {26, 29}, ClassCouncil2: {27}}
 
 // Act 3 area ids (V levels.txt).
 const (
@@ -37,9 +47,9 @@ const (
 // Act3 returns fresh copies of the Normal Act 3 scripts keyed by boss name.
 func Act3() map[string]*Script {
 	return map[string]*Script{
-		NameCouncil:  council(NameCouncil, ClassCouncil1),
-		NameCouncil2: council(NameCouncil2, ClassCouncil2),
-		NameCouncil3: council(NameCouncil3, ClassCouncil3),
+		NameCouncil:  council(NameCouncil, councilRoster[0]),
+		NameCouncil2: council(NameCouncil2, councilRoster[1]),
+		NameCouncil3: council(NameCouncil3, councilRoster[2]),
 		NameMephisto: mephisto(),
 	}
 }
@@ -50,11 +60,13 @@ func CouncilNames() []string { return []string{NameCouncil, NameCouncil2, NameCo
 
 // council is one member. Travincal has a waypoint (V, wp 25) and the three stand close together near the temple steps
 // (Kolbot fights at waypoint + (101,-56), S), so PostClear after each kill sweeps the other two and their packs. The
-// quest item Khalim's Flail drops from one member (U which), so every member's loot spec asks for it by name.
+// quest item Khalim's Flail drops at the first death of a LEADER, not of a company unit (V run, decomp74 recheck;
+// company carries no record 0x13); every member's loot spec still asks for it by name so the pickup does not depend on
+// which leader died first. The class match also fits company, so Match.Prefer lists the leaders' super unique numbers and runner.find takes those first.
 func council(name string, class int) *Script {
 	return withLines(&Script{
 		Name: name, Act: 3, WP: AreaTravincal, Arena: AreaTravincal,
-		Match:  Match{Class: class, UniqueNo: -1},
+		Match:  Match{Class: class, UniqueNo: -1, Prefer: councilLeaders[class]},
 		Anchor: Anchor{Boss: true},
 		Stand: []StandPoint{
 			{Name: "west", Pos: Pt{-12, 12}, Rel: true},

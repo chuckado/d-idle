@@ -41,6 +41,17 @@ const (
 // presets). The object stands at the room origin + 0.5, 0.5. V lab build, five seeds (docs/probes/search-for-cain-l0-2026-11-18.md).
 var ObjRoomType = map[int]int{ObjTreeInifuss: 161}
 
+// ObjLevels maps a quest object class to the levels that hold it, so a search in any other level fails at once with a named
+// error instead of walking the whole level. V run decomp77 (decomp77-objects.txt, 8 of 8 seeds): exactly one of each in the
+// level, none in the others compared. Only classes with a V run row are listed; others search as before.
+var ObjLevels = map[int][]int{
+	ObjRelicChestA:  {93}, // Heart, Kurast Sewers 2
+	ObjRelicChestB:  {91}, // Brain, Flayer Dungeon 3 (not Swampy Pit 3, 90)
+	ObjRelicChestC:  {85}, // Eye, Spider Cavern (not Spider Cave, 84)
+	ObjGidbinn:      {78}, // the altar, Flayer Jungle
+	ObjLamTomeAltar: {94}, // Ruined Temple
+}
+
 // Menu levels of an NPC dialog.
 const (
 	LevelMain = "main" // Talk / Trade / ... / Cancel
@@ -98,8 +109,8 @@ var Menus = []Menu{
 
 	// Warriv: the travel row sits above Cancel (S, acts.md: "Go East"); text is not readable from memory.
 	// The game shows Go East iff quest 6 bit 0 is set (reward taken, word 0x2009), not on act1_done (word 7, set when the
-	// caravan lands): decomp67 (docs/research/decomp67-act-hop-2026-12-10.md, V run). The Cond below is therefore wrong (U fix: sisters_to_the_slaughter bit 0); talk.go forces it Done.
-	{Warriv, LevelMain, []Row{{"Talk", "U", LevelTalk, nil, 0}, {"Go East", "U", "", &Cond{"act1_done", Done}, 0}, {"Cancel", "U", "", nil, 0}}},
+	// caravan lands): decomp67 (docs/research/decomp67-act-hop-2026-12-10.md, V run). The Cond below gates on sisters_to_the_slaughter Done (bit 0 or bit 15).
+	{Warriv, LevelMain, []Row{{"Talk", "U", LevelTalk, nil, 0}, {"Go East", "U", "", &Cond{"sisters_to_the_slaughter", Done}, 0}, {"Cancel", "U", "", nil, 0}}},
 	{Warriv, LevelTalk, []Row{{"Introduction", "U", "", nil, 0}, {"Gossip", "U", "", nil, 0}, {"Cancel", "U", "", nil, 0}}},
 
 	{CainTown, LevelMain, []Row{{"Talk", "U", LevelTalk, nil, 0}, {"Identify", "U", "", nil, 0}, {"Cancel", "U", "", nil, 0}}},
@@ -108,7 +119,7 @@ var Menus = []Menu{
 	{Jerhyn, LevelMain, []Row{{"Talk", "U", LevelTalk, nil, 0}, {"Cancel", "U", "", nil, 0}}},
 	{Jerhyn, LevelTalk, []Row{{"Introduction", "U", "", nil, 0}, {"Gossip", "U", "", nil, 0}, {"Cancel", "U", "", nil, 0}}},
 
-	{Meshif, LevelMain, []Row{{"Talk", "U", LevelTalk, nil, 0}, {"Sail East", "U", "", &Cond{"act2_done", Done}, 0}, {"Cancel", "U", "", nil, 0}}},
+	{Meshif, LevelMain, []Row{{"Talk", "U", LevelTalk, nil, 0}, {"Sail East", "U", "", &Cond{"seven_tombs", Done}, 0}, {"Cancel", "U", "", nil, 0}}},
 	{Meshif, LevelTalk, []Row{{"Introduction", "U", "", nil, 0}, {"Gossip", "U", "", nil, 0}, {"Cancel", "U", "", nil, 0}}},
 
 	{Tyrael, LevelMain, []Row{{"Talk", "U", LevelTalk, nil, 0}, {"Travel to Harrogath", "U", "", &Cond{"terrors_end", Done}, 0}, {"Cancel", "U", "", nil, 0}}},

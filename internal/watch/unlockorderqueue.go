@@ -155,7 +155,7 @@ func (q *OrderQueue) journal(text string) {
 	h := q.hub
 	h.mu.Lock()
 	h.addExtraLocked(extra{kind: "order", text: safeText(text, 400)})
-	h.notifyLocked()
+	h.notifyLocked(TopicOrders)
 	h.mu.Unlock()
 }
 

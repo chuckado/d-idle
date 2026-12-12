@@ -1,0 +1,15 @@
+== scroll run 1
+GL vendor=Apple renderer=Apple M4 version=4.1 Metal - 91.7
+WINDOW screen=1280x800 render=1280x800 dpi=1.0 scale=1.0 monitor_hz=100 focused=1
+SCROLL frames=377 interval_p50_ms=13.20 p95_ms=14.39 max_ms=15.37 cpu_build_p50_ms=12.74 p95_ms=13.97 over_16.7ms=0
+RSS after_scroll 100368 kB
+== scroll run 2
+GL vendor=Apple renderer=Apple M4 version=4.1 Metal - 91.7
+WINDOW screen=1280x800 render=1280x800 dpi=1.0 scale=1.0 monitor_hz=100 focused=1
+SCROLL frames=376 interval_p50_ms=13.20 p95_ms=14.47 max_ms=15.25 cpu_build_p50_ms=12.71 p95_ms=13.83 over_16.7ms=0
+RSS after_scroll 100080 kB
+== scroll run 3
+GL vendor=Apple renderer=Apple M4 version=4.1 Metal - 91.7
+WINDOW screen=1280x800 render=1280x800 dpi=1.0 scale=1.0 monitor_hz=100 focused=1
+SCROLL frames=377 interval_p50_ms=13.17 p95_ms=14.29 max_ms=15.30 cpu_build_p50_ms=12.67 p95_ms=13.83 over_16.7ms=0
+RSS after_scroll 100064 kB

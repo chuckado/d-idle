@@ -74,6 +74,9 @@ type saveQuestReader struct {
 	// mem is the in-game memory source (internal/questmem), nil without a game reader. It is listed BEFORE the save: its words
 	// are exact and change at once (docs/questmem.md), the save is prior knowledge that only lags behind.
 	mem memQuests
+	// diff is the live difficulty (0 Normal, 1 Nightmare, 2 Hell) that status reads; nil or an unreadable game means Normal.
+	// The quest words are per difficulty, so a Normal word must not answer for the hero in Nightmare (hopgate G1).
+	diff func() int
 
 	mu    sync.Mutex
 	mtime time.Time
@@ -157,7 +160,11 @@ func (r *saveQuestReader) status(quest_ string) quest.Status {
 	if prog, ok := r.load(); ok {
 		srcs = append(srcs, quest.SaveSource{P: prog})
 	}
-	return quest.NewReader(srcs...).Status(0, quest_)
+	d := 0
+	if r.diff != nil {
+		d = r.diff()
+	}
+	return quest.NewReader(srcs...).Status(d, quest_)
 }
 
 // logMem reports the memory words of the Normal quests whenever they change (live confirmation of a claim or a kill).
@@ -276,6 +283,12 @@ func newTaskDeps(ctx context.Context, o options, tw *town.Town, nv *nav.Navigato
 	rd.log = e.Log.Info
 	if e.Clock != nil {
 		rd.now = e.Clock.Now
+	}
+	rd.diff = func() int {
+		if s, err := e.Snapshot(); err == nil && s != nil && s.Player.Difficulty >= 0 && s.Player.Difficulty <= 2 {
+			return int(s.Player.Difficulty)
+		}
+		return 0
 	}
 	rd.mem = memQuestSource(e) // questmem needs the memory reader; d2d has its own source (d2dbackend.go)
 	return &bot.TaskDeps{

@@ -1,0 +1,20 @@
+flutter  live    1x   1280x800  differ 3.1396%  >2 levels 2.8223%  >10 levels 1.8273%  max 211
+flutter  live    2x   2560x1600  differ 1.7538%  >2 levels 1.6044%  >10 levels 1.2918%  max 200
+flutter  vault   1x   1280x800  differ 3.8281%  >2 levels 3.4109%  >10 levels 2.4958%  max 249
+flutter  vault   2x   2560x1600  differ 2.3370%  >2 levels 2.1078%  >10 levels 1.7846%  max 249
+flutter  quests  1x   1280x800  differ 3.0104%  >2 levels 2.6766%  >10 levels 1.6846%  max 201
+slint    live    1x   1280x800  differ 0.0000%  >2 levels 0.0000%  >10 levels 0.0000%  max 0
+slint    live    2x   2560x1600  differ 0.0000%  >2 levels 0.0000%  >10 levels 0.0000%  max 1
+slint    vault   1x   1280x800  differ 0.0020%  >2 levels 0.0000%  >10 levels 0.0000%  max 1
+slint    vault   2x   2560x1600  differ 0.0000%  >2 levels 0.0000%  >10 levels 0.0000%  max 0
+slint    quests  1x   1280x800  differ 0.0000%  >2 levels 0.0000%  >10 levels 0.0000%  max 0
+
+# Flutter crops, 1x, Mac flutter_tester vs Linux flutter_tester (experiments/uifair/fairdiff.py)
+flutter-live-1x   text=870,320,370,340      px=125800 differ 8.990%  >2 8.076%  >10 4.924%  max 169
+flutter-live-1x   top-gradient=400,0,560,60 px=33600  differ 0.000%  >2 0.000%  >10 0.000%  max 0
+flutter-vault-1x  text=520,415,295,260      px=76700  differ 11.939% >2 10.930% >10 9.847%  max 249
+flutter-vault-1x  top-gradient              px=33600  differ 0.000%  >2 0.000%  >10 0.000%  max 0
+flutter-quests-1x text=773,280,460,110      px=50600  differ 4.939%  >2 4.417%  >10 2.874%  max 172
+flutter-quests-1x bg-gradient=740,620,520,170 px=88400 differ 0.000% >2 0.000%  >10 0.000%  max 0
+flutter-quests-1x top-gradient              px=33600  differ 0.000%  >2 0.000%  >10 0.000%  max 0
+# Slint: every crop is 0 differing pixels except the 20 icon-edge pixels of the vault (max delta 1).

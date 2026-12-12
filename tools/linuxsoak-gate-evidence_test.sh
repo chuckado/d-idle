@@ -35,4 +35,12 @@ mk dbad 48 48 false 1; sed -i 's/bot=1767faa24f/bot=deadbeef0/' "$tmp/dbad/sampl
 mk dlow 48 48 false 1; sed -i 's/clvl=[0-9]* area/clvl=11 area/' "$tmp/dlow/samples.log"; out=$("$ev" "$tmp/dlow"); printf '%s\n' "$out" | grep -q '^GATE G2: PARTIAL.*clvl' || fail "low final clvl"
 out=$("$ev" "$tmp/dok/.."/dok/); printf '%s\n' "$out" | grep -q '^GATE G2: MET' || fail "dir with samples.log"
 if [ -d "$HOME/.cache/linuxsoak4/run-D/out" ]; then out=$("$ev" "$HOME/.cache/linuxsoak4/run-D/out"); printf '%s\n' "$out" | grep -q '^GATE G2: PARTIAL' || fail "old run-D must be PARTIAL"; fi
+# frozen virtual clock (soakfreeze): a STALLED line fails criterion 10; a moving clock does not
+mk dfrz 48 48 false 1 '2026-12-10 12:00:00 vclock virtual=900
+2026-12-10 12:10:00 vclock virtual=900
+2026-12-10 12:10:00 STALLED: virtual clock frozen at 900 s since 2026-12-10 12:00:00 EST (unchanged for 600 s wall)'
+out=$("$ev" "$tmp/dfrz"); printf '%s\n' "$out" | grep -q '^GATE G2: PARTIAL.*10-vclock=FAIL.*STALLED: virtual clock frozen at 900 s' || fail "frozen clock must fail criterion 10: $out"
+mk dmov 48 48 false 1 '2026-12-10 12:00:00 vclock virtual=900
+2026-12-10 12:10:00 vclock virtual=1500'
+out=$("$ev" "$tmp/dmov"); printf '%s\n' "$out" | grep -q '^GATE G2: MET' || fail "moving clock must stay MET: $out"
 echo "linuxsoak-gate-evidence_test: ok"

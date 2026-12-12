@@ -1,0 +1,35 @@
+# level 102 difficulty 0 seed 1: 27 monster units made, 27 through the act-boss prelude, 2 record attaches
+attach kind 0x12 class 346 superunique-word 0 unit 22b0c350 flags 0x8200e
+attach kind 0x14 class 242 superunique-word 0 unit 22b07950 flags 0x8200e
+class 134 made 15 got_0x13 0 record_list_nonempty 0
+class 242 made 1 got_0x13 0 record_list_nonempty 1
+class 346 made 1 got_0x13 0 record_list_nonempty 1
+class 347 made 4 got_0x13 0 record_list_nonempty 0
+class 401 made 6 got_0x13 0 record_list_nonempty 0
+prelude class 134
+prelude class 134
+prelude class 134
+prelude class 346
+prelude class 134
+prelude class 134
+prelude class 134
+prelude class 401
+prelude class 401
+prelude class 401
+prelude class 242
+prelude class 401
+prelude class 347
+prelude class 347
+prelude class 347
+prelude class 134
+prelude class 134
+prelude class 401
+prelude class 401
+prelude class 134
+prelude class 134
+prelude class 134
+prelude class 134
+prelude class 134
+prelude class 347
+prelude class 134
+prelude class 134

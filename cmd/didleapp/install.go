@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"d2lod-bot/internal/didleupdate"
 	"d2lod-bot/internal/selfupdate"
 )
 
@@ -33,7 +34,7 @@ const (
 	Busy                     // a refresh is due but d.idle is running: left alone
 )
 
-const buildFile = "BUILD" // build identity stamp written by tools/macapp.sh (sha256 of didle + bot-commit line)
+const buildFile = "BUILD" // build identity stamp written by tools/macapp.sh (tools/buildstamp.sh: sha256 over every file and symlink)
 
 func (o Outcome) String() string {
 	return [...]string{"current", "installed", "refreshed", "newer-working-copy", "busy"}[o]
@@ -231,8 +232,8 @@ func copyTree(src, dst string) error {
 			if err != nil {
 				return err
 			}
-			if filepath.IsAbs(t) || strings.HasPrefix(filepath.Clean(t), "..") {
-				return fmt.Errorf("%s: refusing a symlink that leaves the bundle (%s)", p, t)
+			if _, err := didleupdate.SafeLinkTarget(filepath.ToSlash(rel), t, 0); err != nil {
+				return fmt.Errorf("%s: refusing a symlink that leaves the bundle (%s): %w", p, t, err)
 			}
 			return os.Symlink(t, to)
 		case fi.Mode().IsRegular():

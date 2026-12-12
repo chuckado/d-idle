@@ -80,6 +80,11 @@ func newFixture(t *testing.T) fixture {
 		put(t, g.root, "VERSION", g.v+"\n")
 	}
 	put(t, filepath.Join(b, ".upd", "new"), "SOURCE.txt", "src")
+	// Link entries in the staged tree (a macOS app bundle): they must survive the swap, the crash replays and the
+	// rollback as links. Skipped where links cannot be made.
+	nw := filepath.Join(b, ".upd", "new")
+	os.Symlink("tool", filepath.Join(nw, "bin", "alias"))
+	os.Symlink("../bin/tool", filepath.Join(nw, "d2d", "lib", "t"))
 	put(t, b, "data/didle.json", "{}")
 	put(t, b, "data/save/hero.d2s", "hero")
 	put(t, b, "data/watch.token", "tok")
@@ -179,6 +184,14 @@ func TestApplyHappy(t *testing.T) {
 	}
 	if len(calls) != 1 || calls[0] != "0.2.0" {
 		t.Fatalf("self-test calls %v", calls)
+	}
+	if runtime.GOOS != "windows" {
+		if l, err := os.Readlink(filepath.Join(fx.bundle, "bin", "alias")); err != nil || l != "tool" {
+			t.Fatalf("link lost in the swap: %q %v", l, err)
+		}
+		if l, err := os.Readlink(filepath.Join(fx.bundle, "d2d", "lib", "t")); err != nil || l != "../bin/tool" {
+			t.Fatalf("nested link lost in the swap: %q %v", l, err)
+		}
 	}
 	if got := snap(t, StagePath(fx.bundle, "prev-0.1.0")); got != fx.oldSnap {
 		t.Fatalf("previous generation wrong:\n%s", got)

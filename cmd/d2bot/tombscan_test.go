@@ -16,7 +16,7 @@ func TestFindTrueTombStopsAtTheTombWithTheOrifice(t *testing.T) {
 		cur := canyonOfMagi
 		var visits []int
 		exit := func(_ context.Context, to int) error { cur = to; visits = append(visits, to); return nil }
-		err := findTrueTomb(context.Background(), func() int { return cur }, exit, func() bool { return cur == truth }, nil)
+		err := findTrueTomb(context.Background(), func() int { return cur }, exit, func() bool { return cur == truth }, nil, nil)
 		if err != nil || cur != truth {
 			t.Fatalf("truth %d: err %v ended in %d", truth, err, cur)
 		}
@@ -26,12 +26,12 @@ func TestFindTrueTombStopsAtTheTombWithTheOrifice(t *testing.T) {
 		}
 	}
 	cur := 68
-	err := findTrueTomb(context.Background(), func() int { return cur }, func(context.Context, int) error { t.Fatal("moved"); return nil }, func() bool { return true }, nil)
+	err := findTrueTomb(context.Background(), func() int { return cur }, func(context.Context, int) error { t.Fatal("moved"); return nil }, func() bool { return true }, nil, nil)
 	if err != nil {
 		t.Fatalf("already in the tomb: %v", err)
 	}
 	cur = 40
-	if err := findTrueTomb(context.Background(), func() int { return cur }, func(context.Context, int) error { return nil }, func() bool { return false }, nil); err == nil {
+	if err := findTrueTomb(context.Background(), func() int { return cur }, func(context.Context, int) error { return nil }, func() bool { return false }, nil, nil); err == nil {
 		t.Fatal("a scan from town was accepted")
 	}
 }
@@ -44,7 +44,7 @@ func TestFindTrueTombExploresEachTomb(t *testing.T) {
 	exit := func(_ context.Context, to int) error { cur = to; return nil }
 	has := func() bool { return cur == 68 && built[68] }
 	explore := func(_ context.Context, stop func() bool) error { explored++; built[cur] = true; return nil }
-	if err := findTrueTomb(context.Background(), func() int { return cur }, exit, has, explore); err != nil || cur != 68 {
+	if err := findTrueTomb(context.Background(), func() int { return cur }, exit, has, explore, nil); err != nil || cur != 68 {
 		t.Fatalf("err %v in %d", err, cur)
 	}
 	if explored != 3 {
@@ -63,5 +63,28 @@ func TestOrificePresetIsTheWalkTarget(t *testing.T) {
 	}
 	if _, ok := orificePreset(&d2map.LevelMap{}); ok {
 		t.Fatal("an orifice from nowhere")
+	}
+}
+
+// With the game's tomb hint the scan enters that tomb first (no wrong tomb is explored); an unreadable hint falls back to the
+// level order. Must fail on the scan that restarted at 66.
+func TestFindTrueTombStartsAtTheHintedTomb(t *testing.T) {
+	for _, truth := range []int{66, 69, 72} {
+		cur := canyonOfMagi
+		var visits []int
+		exit := func(_ context.Context, to int) error { cur = to; visits = append(visits, to); return nil }
+		explore := func(context.Context, func() bool) error { t.Fatalf("explored tomb %d", cur); return nil }
+		err := findTrueTomb(context.Background(), func() int { return cur }, exit, func() bool { return cur == truth }, explore, func() int { return truth })
+		if err != nil || len(visits) != 1 || visits[0] != truth {
+			t.Fatalf("truth %d: err %v visits %v", truth, err, visits)
+		}
+	}
+	// a wrong hint still finds the tomb; 0 and out-of-range hints use the old order
+	for _, hint := range []int{0, 99, 71} {
+		cur := canyonOfMagi
+		exit := func(_ context.Context, to int) error { cur = to; return nil }
+		if err := findTrueTomb(context.Background(), func() int { return cur }, exit, func() bool { return cur == 68 }, nil, func() int { return hint }); err != nil || cur != 68 {
+			t.Fatalf("hint %d: err %v in %d", hint, err, cur)
+		}
 	}
 }

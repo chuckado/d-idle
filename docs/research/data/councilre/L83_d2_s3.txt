@@ -1,0 +1,141 @@
+# level 83 difficulty 2 seed 3: 127 monster units made, 127 through the act-boss prelude, 5 record attaches
+attach kind 0x13 class 366 superunique-word 0 unit 22c31580 flags 0x8200a
+attach kind 0x12 class 345 superunique-word 0 unit 22c31980 flags 0x8200e
+attach kind 0x13 class 345 superunique-word 26 unit 22c31980 flags 0x8200e
+attach kind 0x13 class 345 superunique-word 29 unit 22c32380 flags 0x8200e
+attach kind 0x13 class 346 superunique-word 27 unit 22c32680 flags 0x8200e
+class 132 made 12 got_0x13 0 record_list_nonempty 0
+class 237 made 69 got_0x13 0 record_list_nonempty 0
+class 240 made 22 got_0x13 0 record_list_nonempty 0
+class 258 made 8 got_0x13 0 record_list_nonempty 0
+class 261 made 4 got_0x13 0 record_list_nonempty 0
+class 345 made 6 got_0x13 2 record_list_nonempty 2
+class 346 made 5 got_0x13 1 record_list_nonempty 1
+class 366 made 1 got_0x13 1 record_list_nonempty 1
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 132
+prelude class 132
+prelude class 366
+prelude class 345
+prelude class 345
+prelude class 345
+prelude class 345
+prelude class 345
+prelude class 345
+prelude class 346
+prelude class 346
+prelude class 346
+prelude class 346
+prelude class 346
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 261
+prelude class 258
+prelude class 258
+prelude class 261
+prelude class 258
+prelude class 258
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 261
+prelude class 258
+prelude class 258
+prelude class 261
+prelude class 258
+prelude class 258
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 132
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 132
+prelude class 132
+prelude class 132
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 132
+prelude class 132
+prelude class 132
+prelude class 132
+prelude class 132
+prelude class 132
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 240
+prelude class 237
+prelude class 237
+prelude class 237
+prelude class 237

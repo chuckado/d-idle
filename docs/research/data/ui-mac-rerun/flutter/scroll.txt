@@ -1,0 +1,9 @@
+BENCH first_frame_ms=25 epoch_ms=1796958578377
+BENCH interval_us p50/p95/p99/max=10028/13231/14541/36292
+BENCH scroll frames=500 fps=90.6 build_us p50/p95/p99/max=1292/3664/4211/29108 raster_us p50/p95/p99/max=2919/3946/4276/7514 total_us p50/p95/p99/max=4740/7436/8384/31402 over16.7ms=2 rss_mb=151
+BENCH first_frame_ms=27 epoch_ms=1796958586118
+BENCH interval_us p50/p95/p99/max=10004/13599/14756/17339
+BENCH scroll frames=502 fps=91.1 build_us p50/p95/p99/max=1345/3756/4589/8389 raster_us p50/p95/p99/max=2990/3590/4225/8717 total_us p50/p95/p99/max=4862/7315/8707/11808 over16.7ms=0 rss_mb=148
+BENCH first_frame_ms=34 epoch_ms=1796958593882
+BENCH interval_us p50/p95/p99/max=10023/13217/14558/17683
+BENCH scroll frames=502 fps=90.9 build_us p50/p95/p99/max=1384/3691/4431/7658 raster_us p50/p95/p99/max=2996/3616/4103/10420 total_us p50/p95/p99/max=4881/7290/8455/13043 over16.7ms=0 rss_mb=151

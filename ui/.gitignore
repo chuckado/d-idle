@@ -1,0 +1,7 @@
+build/
+.dart_tool/
+.flutter-plugins*
+macos/Flutter/ephemeral/
+linux/flutter/ephemeral/
+run/
+*.log

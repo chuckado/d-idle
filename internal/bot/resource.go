@@ -226,7 +226,12 @@ func (r *Runner) starveStepEx(s *d2.Snapshot, diff string, ban map[int]bool) (in
 func (r *Runner) homeReach(s *d2.Snapshot, first int) map[int]bool {
 	reach := map[int]bool{first: true}
 	if r.leanHero(s) {
-		return reach // no portal, few potions: the waypoint walk home crosses crowds (povertyfarm.json noPortalLean)
+		// no portal, few potions: the waypoint walk home crosses crowds (povertyfarm.json noPortalLean), so only the first field
+		// and, from leanFarFromLevel, the areas the kitFloor tier row opens (far below the hero: owner decision 2026-12-11)
+		for a := range r.leanFarAreas(s) {
+			reach[a] = true
+		}
+		return reach
 	}
 	if wps, _ := r.activeWaypoints(s); wps != nil {
 		for a := range wps {

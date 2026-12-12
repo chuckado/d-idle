@@ -1,0 +1,189 @@
+// Reusable building blocks: Icon, Card, Button, Chip, Meter, SectionLabel, Stat.
+import { Palette, Type, Space, Radius, Icons } from "theme.slint";
+
+export component Icon inherits Path {
+    in property <color> tint: Palette.text-2;
+    in property <length> size: 18px;
+    in property <bool> filled: false;
+    width: size;
+    height: size;
+    viewbox-width: 24;
+    viewbox-height: 24;
+    stroke: tint;
+    stroke-width: 1.7px;
+    stroke-line-cap: round;
+    fill: filled ? tint : transparent;
+    accessible-role: none;
+}
+
+// A raised panel: soft shadow, a hairline border and a faint top-lit gradient.
+export component Card inherits Rectangle {
+    in property <bool> emphasis: false;
+    border-radius: Radius.lg;
+    background: @linear-gradient(180deg, Palette.surface-2 0%, Palette.surface 100%);
+    border-width: 1px;
+    border-color: emphasis ? Palette.gold-deep : Palette.line;
+    drop-shadow-blur: 18px;
+    drop-shadow-offset-y: 6px;
+    drop-shadow-color: #00000080;
+}
+
+export component SectionLabel inherits Text {
+    font-family: Type.body;
+    font-size: Type.xs;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    color: Palette.text-3;
+    vertical-alignment: center;
+}
+
+// kind: 0 = primary (gold), 1 = secondary (outlined), 2 = quiet (text only)
+export component Button inherits Rectangle {
+    in property <string> label;
+    in property <string> icon;
+    in property <int> kind: 1;
+    in property <bool> enabled: true;
+    in property <length> font-size: Type.md;
+    in property <bool> demo-focus: false; // shows the focus ring in a still picture
+    callback clicked();
+
+    property <bool> hot: ta.has-hover && enabled;
+    property <bool> focused: fs.has-focus || demo-focus;
+
+    min-height: 36px;
+    horizontal-stretch: 0;
+    min-width: lay.preferred-width;
+    border-radius: Radius.md;
+    background: kind == 0
+        ? (hot ? @linear-gradient(180deg, #f2d184 0%, #d6aa52 100%) : @linear-gradient(180deg, Palette.gold-bright 0%, Palette.gold 100%))
+        : kind == 1 ? (hot ? Palette.surface-3 : Palette.surface-2) : (hot ? Palette.surface-2 : transparent);
+    border-width: kind == 1 ? 1px : 0px;
+    border-color: hot ? Palette.gold : Palette.line-control;
+    drop-shadow-blur: kind == 0 ? 10px : 0px;
+    drop-shadow-offset-y: 2px;
+    drop-shadow-color: kind == 0 ? #d0a54e40 : transparent;
+    opacity: enabled ? 1 : 0.45;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-enabled: enabled;
+    accessible-action-default => { root.clicked(); }
+
+    animate background { duration: 120ms; }
+
+    // focus ring, outside the button
+    if focused: Rectangle {
+        x: -3px; y: -3px;
+        width: parent.width + 6px; height: parent.height + 6px;
+        border-radius: Radius.md + 3px;
+        border-width: 2px;
+        border-color: Palette.focus;
+    }
+
+    lay := HorizontalLayout {
+        padding-left: icon == "" ? 16px : 12px;
+        padding-right: 16px;
+        spacing: 7px;
+        alignment: center;
+        if icon != "": Icon {
+            y: (parent.height - self.height) / 2;
+            commands: icon;
+            size: 16px;
+            tint: kind == 0 ? Palette.on-gold : Palette.gold-bright;
+            filled: icon == Icons.play;
+        }
+        Text {
+            text: label;
+            font-family: Type.body;
+            font-size: root.font-size;
+            font-weight: kind == 0 ? 600 : 500;
+            color: kind == 0 ? Palette.on-gold : Palette.text;
+            vertical-alignment: center;
+        }
+    }
+    fs := FocusScope { enabled: root.enabled; }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { fs.focus(); root.clicked(); }
+    }
+}
+
+// A small status pill: tone 0 neutral, 1 good, 2 warn, 3 bad, 4 info, 5 gold
+export component Chip inherits Rectangle {
+    in property <string> label;
+    in property <int> tone: 0;
+    property <color> c: tone == 1 ? Palette.good : tone == 2 ? Palette.warn : tone == 3 ? Palette.bad : tone == 4 ? Palette.info : tone == 5 ? Palette.gold-bright : Palette.text-2;
+    height: 22px;
+    width: t.preferred-width + 22px + 8px;
+    border-radius: 11px;
+    background: c.with-alpha(0.13);
+    border-width: 1px;
+    border-color: c.with-alpha(0.38);
+    accessible-role: text;
+    accessible-label: label;
+    Rectangle { x: 10px; width: 6px; height: 6px; border-radius: 3px; background: c; }
+    t := Text {
+        x: 22px;
+        text: label;
+        font-family: Type.body;
+        font-size: Type.xs;
+        font-weight: 600;
+        letter-spacing: 0.6px;
+        color: c;
+        vertical-alignment: center;
+    }
+}
+
+// A horizontal meter with a glossy fill.
+export component Meter inherits Rectangle {
+    in property <float> value; // 0..1
+    in property <color> tint: Palette.gold;
+    in property <color> deep: Palette.gold-deep;
+    height: 10px;
+    border-radius: self.height / 2;
+    background: Palette.inset;
+    border-width: 1px;
+    border-color: #00000080;
+    accessible-role: progress-indicator;
+    accessible-value: round(value * 100) + "%";
+    Rectangle {
+        x: 1px; y: 1px;
+        height: parent.height - 2px;
+        width: max(parent.height - 2px, (parent.width - 2px) * clamp(root.value, 0, 1));
+        border-radius: self.height / 2;
+        background: @linear-gradient(180deg, root.tint.brighter(25%) 0%, root.tint 55%, root.deep 100%);
+        Rectangle {
+            x: 3px; y: 1px; height: 2px; width: max(0px, parent.width - 6px);
+            border-radius: 1px;
+            background: #ffffff30;
+        }
+    }
+}
+
+// A labelled number with tabular figures.
+export component Stat inherits VerticalLayout {
+    in property <string> icon;
+    in property <color> tint: Palette.gold-bright;
+    in property <string> label;
+    in property <string> value;
+    spacing: 2px;
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: start;
+        Icon { commands: icon; size: 14px; tint: root.tint; y: 2px; }
+        Text { text: label; font-family: Type.body; font-size: Type.xs; font-weight: 600; letter-spacing: 1.2px; color: Palette.text-3; }
+    }
+    Text { text: value; font-family: Type.figures; font-size: Type.xl; font-weight: 600; color: Palette.text; }
+}
+
+// Thin rule with a small diamond in the middle: the one gothic ornament we allow ourselves.
+export component Ornament inherits Rectangle {
+    height: 9px;
+    Rectangle { y: 4px; height: 1px; width: parent.width; background: @linear-gradient(90deg, transparent 0%, Palette.gold-deep 50%, transparent 100%); }
+    Path {
+        x: (parent.width - 9px) / 2; width: 9px; height: 9px;
+        viewbox-width: 10; viewbox-height: 10;
+        commands: "M5 0 L10 5 L5 10 L0 5 Z";
+        fill: Palette.gold;
+    }
+}

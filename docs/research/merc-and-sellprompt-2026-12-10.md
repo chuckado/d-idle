@@ -1,5 +1,8 @@
 # Merc hire route and the vault sell prompt (2026-12-10)
 
+
+> status: CORRECTION 2026-12-11 (card mercprice): the "360" Desert price quoted below is impossible (the live hire paid 350; prices step 350, 402, 455, 507 ...), and the bot's "1000 gold" for the Act 2 hire is a purse gate, not a price (real Desert price 350 to 875 at clvl <= 20). Real ranges per act and difficulty: docs/research/merc-hire-price-correction-2026-12-11.md (V run of the hire reader's table model, docs/research/merc-hire-reader-2026-12-11.md). The rest of this doc stands.
+
 > status: current, 2026-12-10 (card mercsell). Docs only, nothing run live. Answers two questions from the player stand-in design (agent/standin, #2817). Tags: V read = code or doc read at the cited line, S = secondary doc, U = unverified. Classic 1.14d, not D2R.
 
 ## 1. Mercenary: how a hero gets one today

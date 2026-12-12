@@ -7,11 +7,13 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"d2lod-bot/internal/data/mpq"
 )
@@ -20,7 +22,7 @@ import (
 // repo: d2tables extracts them from the user's own MPQ files into a cache dir (THIRD_PARTY.md). Extraction is a port of
 // the former gen.py / gen_armor.py (V: output proven equal to the old committed JSON, docs/gear.md).
 
-const tablesSchema = 1
+const tablesSchema = 2 // 2: skills carry itypeb/etypeb (re-extract with cmd/d2tables)
 
 var archiveOrder = []string{"patch_d2.mpq", "d2exp.mpq", "d2data.mpq"} // highest priority first
 
@@ -29,6 +31,10 @@ type TablesStamp struct {
 	Schema int               `json:"schema"`
 	Sizes  map[string]int64  `json:"sizes"`
 	SHA256 map[string]string `json:"sha256"`
+	// GearSHA256 and ArmorSHA256 pin the pair of cache files this stamp belongs to, so a lockless reader that caught
+	// the files between the two renames of an extraction notices and retries. Absent in older caches (no check then).
+	GearSHA256  string `json:"gear_sha256,omitempty"`
+	ArmorSHA256 string `json:"armor_sha256,omitempty"`
 }
 
 // TablesDir is the cache directory: $D2_TABLES_DIR, else <user cache dir>/d2lod/tables.
@@ -99,12 +105,8 @@ func fileSHA256(p string) (string, error) {
 // TablesCurrent reports whether cacheDir was extracted from the current state of dataDir (sizes of all archives and the
 // patch hash; the full hashes are recorded for provenance only, hashing d2data on every start would be slow).
 func TablesCurrent(dataDir, cacheDir string) bool {
-	b, err := os.ReadFile(filepath.Join(cacheDir, "stamp.json"))
-	if err != nil {
-		return false
-	}
-	var have TablesStamp
-	if json.Unmarshal(b, &have) != nil || have.Schema != tablesSchema {
+	have, ok := freshStamp(cacheDir)
+	if !ok {
 		return false
 	}
 	want, err := sourceStamp(dataDir, false)
@@ -119,9 +121,56 @@ func TablesCurrent(dataDir, cacheDir string) bool {
 	return want.SHA256["patch_d2.mpq"] == have.SHA256["patch_d2.mpq"]
 }
 
+// freshStamp reads the stamp and checks the files against it. A stamp without the gear/armor hashes (written before
+// they were added) counts as stale on purpose: the first start re-extracts once under the lock and the stamp then has
+// them. The fields are additive, so an older binary still decodes the new stamp (plain json.Unmarshal ignores them).
+func freshStamp(cacheDir string) (TablesStamp, bool) {
+	var have TablesStamp
+	b, err := os.ReadFile(filepath.Join(cacheDir, "stamp.json"))
+	if err != nil || json.Unmarshal(b, &have) != nil || have.Schema != tablesSchema || have.GearSHA256 == "" {
+		return have, false
+	}
+	_, _, err = readPairOnce(cacheDir)
+	return have, err == nil
+}
+
 // ExtractTables reads the tables from the MPQs in dataDir (Patch_D2 over d2exp over d2data) and writes gear.json,
 // armor.json and stamp.json (last, so a partial extraction is never taken for a valid one) into cacheDir.
 func ExtractTables(dataDir, cacheDir string) error {
+	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
+		return err
+	}
+	// The lock has no timeout on unix (flock is released when the holder dies); lock_other gives up after 2 minutes.
+	unlock, err := lockDir(cacheDir)
+	if err != nil {
+		return err
+	}
+	defer unlock()
+	return extractLocked(dataDir, cacheDir)
+}
+
+// ensureTables extracts only when the cache is stale, serialised across processes by a lock in cacheDir; the staleness
+// check is repeated under the lock so a concurrent extractor's work is not redone.
+func ensureTables(cacheDir string, current func() bool, extract func() error) error {
+	if current() {
+		return nil
+	}
+	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
+		return err
+	}
+	unlock, err := lockDir(cacheDir)
+	if err != nil {
+		return err
+	}
+	defer unlock()
+	if current() {
+		return nil
+	}
+	return extract()
+}
+
+func extractLocked(dataDir, cacheDir string) error {
+	removeStaleTmp(cacheDir)
 	stamp, err := sourceStamp(dataDir, true)
 	if err != nil {
 		return err
@@ -163,18 +212,111 @@ func writeTables(read func(string) ([]byte, error), stamp TablesStamp, cacheDir 
 	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
 		return err
 	}
-	_ = os.Remove(filepath.Join(cacheDir, "stamp.json"))
-	for name, v := range map[string]any{"gear.json": t, "armor.json": map[string]any{"armor": a}} {
-		b, err := json.Marshal(v)
-		if err != nil {
+	// The old stamp stays until the new one replaces it: it pins the old gear/armor pair, so a reader that sees the new
+	// gear.json with the old armor.json (or the reverse) fails the stamp check and retries; a crash between the renames
+	// leaves a stamp that no longer matches, so TablesCurrent is false and the next start re-extracts.
+	var blobs [2][]byte
+	for i, v := range []any{t, map[string]any{"armor": a}} {
+		if blobs[i], err = json.Marshal(v); err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(cacheDir, name), b, 0o644); err != nil {
+	}
+	stamp.GearSHA256, stamp.ArmorSHA256 = sha256Hex(blobs[0]), sha256Hex(blobs[1])
+	for i, name := range []string{"gear.json", "armor.json"} {
+		if err := writeAtomic(filepath.Join(cacheDir, name), blobs[i]); err != nil {
 			return err
 		}
 	}
 	b, _ := json.Marshal(stamp)
-	return os.WriteFile(filepath.Join(cacheDir, "stamp.json"), b, 0o644)
+	if err := writeAtomic(filepath.Join(cacheDir, "stamp.json"), b); err != nil {
+		return err
+	}
+	syncDir(cacheDir)
+	return nil
+}
+
+func sha256Hex(b []byte) string {
+	h := sha256.Sum256(b)
+	return hex.EncodeToString(h[:])
+}
+
+var errPairMismatch = errors.New("gear: gear.json and armor.json do not match stamp.json (extraction in progress or interrupted; run d2tables --force)")
+
+// readPairOnce reads stamp.json, gear.json and armor.json and checks the two tables against the stamp's hashes. A
+// missing stamp or one without hashes (older cache, hand-placed files) is not checked.
+func readPairOnce(cacheDir string) (gb, ab []byte, err error) {
+	var st TablesStamp
+	sb, serr := os.ReadFile(filepath.Join(cacheDir, "stamp.json"))
+	checked := serr == nil && json.Unmarshal(sb, &st) == nil && st.GearSHA256 != ""
+	if gb, err = os.ReadFile(filepath.Join(cacheDir, "gear.json")); err != nil {
+		return nil, nil, err
+	}
+	if ab, err = os.ReadFile(filepath.Join(cacheDir, "armor.json")); err != nil {
+		return nil, nil, err
+	}
+	if checked && (sha256Hex(gb) != st.GearSHA256 || sha256Hex(ab) != st.ArmorSHA256) {
+		return nil, nil, errPairMismatch
+	}
+	return gb, ab, nil
+}
+
+// Hooks so a test can run the retry without wall-clock time.
+var (
+	pairNow   = time.Now
+	pairSleep = time.Sleep
+)
+
+// readPair is readPairOnce with a bounded retry (about 5 s) for a reader that races a running extraction. After the
+// deadline the mismatch is returned as an error; a mixed pair is never handed out.
+func readPair(cacheDir string) ([]byte, []byte, error) {
+	deadline := pairNow().Add(5 * time.Second)
+	for {
+		gb, ab, err := readPairOnce(cacheDir)
+		if err != errPairMismatch || !pairNow().Before(deadline) {
+			return gb, ab, err
+		}
+		pairSleep(10 * time.Millisecond)
+	}
+}
+
+// writeAtomic renames a finished, synced temp file into place, so a concurrent reader sees the old or the new file,
+// never half. Known gap (non-unix): Windows refuses to rename over a file a reader holds open (Go opens without
+// FILE_SHARE_DELETE), so a write can fail there while a reader is mid-read; the caller gets the error. Not retried.
+func writeAtomic(path string, b []byte) error {
+	f, err := os.CreateTemp(filepath.Dir(path), filepath.Base(path)+tmpMark+"*")
+	if err != nil {
+		return err
+	}
+	_, err = f.Write(b)
+	if serr := f.Sync(); err == nil {
+		err = serr
+	}
+	if cerr := f.Close(); err == nil {
+		err = cerr
+	}
+	if err == nil {
+		err = os.Chmod(f.Name(), 0o644)
+	}
+	if err == nil {
+		err = os.Rename(f.Name(), path)
+	}
+	if err != nil {
+		os.Remove(f.Name())
+	}
+	return err
+}
+
+// tmpMark is in the name of every temp file writeAtomic makes; removeStaleTmp deletes only files carrying it.
+const tmpMark = ".tmp-"
+
+// removeStaleTmp deletes temp files an extractor killed mid-write left behind. Call it under the extraction lock.
+func removeStaleTmp(cacheDir string) {
+	for _, base := range []string{"gear.json", "armor.json", "stamp.json"} {
+		old, _ := filepath.Glob(filepath.Join(cacheDir, base+tmpMark+"*"))
+		for _, p := range old {
+			os.Remove(p)
+		}
+	}
 }
 
 // rows parses a raw table into header-keyed rows. firstWins picks the first column of a duplicated header (armor.txt),
@@ -327,6 +469,7 @@ func generate(read func(string) ([]byte, error)) (*table, map[string]Armor, erro
 		t.Skills[k] = skillRow{Class: r["charclass"], ReqLevel: num(r["reqlevel"]),
 			Req:    nonEmpty(r["reqskill1"], r["reqskill2"], r["reqskill3"]),
 			ItypeA: nonEmpty(r["itypea1"], r["itypea2"], r["itypea3"]), EtypeA: nonEmpty(r["etypea1"], r["etypea2"]),
+			ItypeB: nonEmpty(r["itypeb1"], r["itypeb2"], r["itypeb3"]), EtypeB: nonEmpty(r["etypeb1"], r["etypeb2"]),
 			Left: r["leftskill"] == "1", Passive: r["passive"] == "1", ID: num(r["Id"])}
 	}
 
@@ -407,20 +550,18 @@ func loadAll() {
 }
 
 func loadTables(dataDir, cacheDir string) error {
-	if dataDir != "" && !TablesCurrent(dataDir, cacheDir) {
-		if err := ExtractTables(dataDir, cacheDir); err != nil {
+	if dataDir != "" {
+		err := ensureTables(cacheDir, func() bool { return TablesCurrent(dataDir, cacheDir) },
+			func() error { return extractLocked(dataDir, cacheDir) })
+		if err != nil {
 			return err
 		}
 	}
-	gb, err := os.ReadFile(filepath.Join(cacheDir, "gear.json"))
+	gb, ab, err := readPair(cacheDir)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return ErrNoTables
 		}
-		return err
-	}
-	ab, err := os.ReadFile(filepath.Join(cacheDir, "armor.json"))
-	if err != nil {
 		return err
 	}
 	var f struct {
@@ -433,7 +574,33 @@ func loadTables(dataDir, cacheDir string) error {
 		return fmt.Errorf("gear: armor.json: %w", err)
 	}
 	armorTab = f.Armor
+	if cacheSchema(cacheDir) < 2 {
+		applyLegacyPairs(&tab)
+		log.Printf("gear tables schema 1: using the built-in dual-wield fallback; run d2tables --force")
+	}
 	return nil
+}
+
+// legacyPairIDs are the skills.txt ids whose itypeb equals itypea (V run decomp80: Double Swing 133, Double Throw 140,
+// Frenzy 147), for a schema-1 cache that has no itypeb column, so the gate is never weaker than before schema 2.
+var legacyPairIDs = map[int]bool{133: true, 140: true, 147: true}
+
+func applyLegacyPairs(t *table) {
+	for n, r := range t.Skills {
+		if legacyPairIDs[r.ID] && len(r.ItypeB) == 0 {
+			r.ItypeB, r.EtypeB = append([]string(nil), r.ItypeA...), append([]string(nil), r.EtypeA...)
+			t.Skills[n] = r
+		}
+	}
+}
+
+// cacheSchema is the schema of the extracted cache; a missing or unreadable stamp counts as 1.
+func cacheSchema(cacheDir string) int {
+	var st TablesStamp
+	if b, err := os.ReadFile(filepath.Join(cacheDir, "stamp.json")); err != nil || json.Unmarshal(b, &st) != nil || st.Schema < 1 {
+		return 1
+	}
+	return st.Schema
 }
 
 func load() *table {

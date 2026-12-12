@@ -1,0 +1,29 @@
+23:14  up 6 days, 13:11, 1 user, load averages: 1.51 1.59 2.27
+== idle, live view, SSE every 2 s, event-waiting loop (60 s)
+IDLE_BEGIN view=0 cont=0 effects=1
+RSS first 99488 kB
+RSS t=0s 99488 kB sse=0 frames=1 focused=1 cpu_s=0.054
+RSS t=6s 99968 kB sse=4 frames=7 focused=1 cpu_s=0.188
+RSS t=12s 99968 kB sse=7 frames=10 focused=1 cpu_s=0.275
+RSS t=16s 99968 kB sse=9 frames=12 focused=1 cpu_s=0.332
+RSS t=22s 99968 kB sse=12 frames=15 focused=1 cpu_s=0.414
+RSS t=26s 99968 kB sse=14 frames=17 focused=1 cpu_s=0.469
+RSS t=32s 99968 kB sse=17 frames=20 focused=1 cpu_s=0.554
+RSS t=36s 99968 kB sse=19 frames=22 focused=1 cpu_s=0.610
+RSS t=42s 99968 kB sse=22 frames=25 focused=1 cpu_s=0.695
+RSS t=46s 99968 kB sse=24 frames=27 focused=1 cpu_s=0.751
+RSS t=50s 99968 kB sse=26 frames=29 focused=1 cpu_s=0.807
+RSS t=56s 99968 kB sse=29 frames=32 focused=1 cpu_s=0.896
+RSS t=60s 99968 kB sse=31 frames=34 focused=1 cpu_s=0.948
+CPU total_s=0.949 over 62.1 s, frames drawn=34, sse_events=31
+== idle, live view, continuous vsync loop (30 s)
+IDLE_BEGIN view=0 cont=1 effects=1
+RSS first 99024 kB
+RSS t=0s 99024 kB sse=0 frames=1 focused=1 cpu_s=0.049
+RSS t=5s 100192 kB sse=2 frames=278 focused=1 cpu_s=1.642
+RSS t=10s 100160 kB sse=5 frames=569 focused=1 cpu_s=3.237
+RSS t=15s 100176 kB sse=7 frames=855 focused=1 cpu_s=4.810
+RSS t=20s 100192 kB sse=10 frames=1142 focused=1 cpu_s=6.394
+RSS t=25s 100208 kB sse=12 frames=1431 focused=1 cpu_s=8.010
+RSS t=30s 100224 kB sse=15 frames=1719 focused=1 cpu_s=9.603
+CPU total_s=9.603 over 30.0 s, frames drawn=1719, sse_events=15

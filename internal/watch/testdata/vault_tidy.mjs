@@ -85,33 +85,33 @@ await sellB().click();
 const sp = posts[0] && posts[0][1];
 ok(posts[0] && posts[0][0] === '/api/vault/sell' && sp.scope === 'tab' && sp.tab === 't1' && sp.confirm === true && sp.orderId && !('ids' in sp), 'the sale is scope tab with the tab id and an order id: ' + JSON.stringify(posts));
 
-// ---- Tidy: a preview first (nothing written), then the confirm with the preview's version ----
+// ---- Tidy: ONE press runs it (plan to get the version, then confirm at once); no sheet, no second click ----
 ok(find('tidy') && !find('tidy').hidden && find('tidy').textContent === 'Tidy', 'the Tidy button shows with tabs');
-replies['/api/vault/tidy'] = { ok: true, applied: false, ver: 7, n: 3, same: 2, tabs: [{ tab: 'main', name: 'Main', n: 1 }, { tab: 't1', name: 'Rares', n: 2 }], moves: [], left: [{ id: 'x', name: 'Odd Stone', why: 'no room to move it: it stays where it is' }] };
+let tidyReplies = [{ ok: true, applied: false, ver: 7, n: 3, same: 2, tabs: [], left: [] }, { ok: true, applied: true, ver: 9, n: 3, same: 2, left: [] }];
 posts.length = 0;
+let k = 0;
+Object.defineProperty(replies, '/api/vault/tidy', { get() { return tidyReplies[Math.min(k++, tidyReplies.length - 1)]; }, configurable: true });
 await find('tidy').click();
-ok(posts.length === 1 && posts[0][0] === '/api/vault/tidy' && JSON.stringify(posts[0][1]) === '{}', 'the first press is a preview with no confirm: ' + JSON.stringify(posts));
-const st = shownText(sheet());
-ok(st.includes('Moves 3 items to the tab they belong in') && st.includes('2 stay where they are') && st.includes('Nothing is sold or discarded'), 'the sheet says what happens and what does not: ' + st);
-ok(st.includes('Main: 1 items') && st.includes('Rares: 2 items'), 'the sheet lists the destination tabs: ' + st);
-ok(st.includes('1 stay where they are:') && st.includes('Odd Stone: no room to move it'), 'the sheet names what stays: ' + st);
-ok(find('sheet-go').textContent === 'Tidy 3 items', 'the confirm names the count: ' + find('sheet-go').textContent);
-posts.length = 0;
-replies['/api/vault/tidy'] = { ok: true, applied: true, ver: 9, n: 3, same: 2, left: [] };
-await find('sheet-go').click();
-ok(posts[0] && posts[0][0] === '/api/vault/tidy' && posts[0][1].ver === 7 && posts[0][1].confirm === true, 'the confirm sends the previewed version: ' + JSON.stringify(posts[0]));
-ok(/Tidied: 3 items moved/.test(shownText(cls('d-toast')[0])), 'the toast: ' + shownText(cls('d-toast')[0]));
+const tp = posts.filter((x) => x[0] === '/api/vault/tidy');
+ok(tp.length === 2 && JSON.stringify(tp[0][1]) === '{}' && tp[1][1].confirm === true && tp[1][1].ver === 7, 'one press: plan then confirm with its version: ' + JSON.stringify(tp));
+ok(!cls('vt-sheet')[0] || cls('vt-sheet')[0].hidden, 'no preview sheet opens');
+ok(/Tidied 3 items\./.test(shownText(cls('d-toast')[0])), 'the result in plain words: ' + shownText(cls('d-toast')[0]));
 
-// a stale answer says so; an empty plan has no Go button
-replies['/api/vault/tidy'] = { ok: true, applied: false, ver: 9, n: 1, same: 4, tabs: [{ tab: 'main', n: 1 }], left: [] };
+// partial: items with no room stay and the result says so
+k = 0; tidyReplies = [{ ok: true, ver: 9, n: 2, same: 1, left: [] }, { ok: true, applied: true, ver: 11, n: 2, same: 1, left: [{ id: 'x', name: 'Odd', why: 'no room' }] }];
 await find('tidy').click();
-replies['/api/vault/tidy'] = { ok: false, code: 'stale', error: 'raw', ver: 10 };
-await find('sheet-go').click();
+ok(/Tidied 2 items; 1 stay where they are\./.test(shownText(cls('d-toast')[0])), 'partial result: ' + shownText(cls('d-toast')[0]));
+
+// stale between plan and confirm: says so, moves nothing
+k = 0; tidyReplies = [{ ok: true, ver: 11, n: 1, same: 4, left: [] }, { ok: false, code: 'stale', error: 'raw', ver: 12 }];
+await find('tidy').click();
 ok(/changed while you looked/.test(shownText(cls('d-toast')[0])), 'stale: ' + shownText(cls('d-toast')[0]));
-replies['/api/vault/tidy'] = { ok: true, applied: false, ver: 10, n: 0, same: 5, tabs: [], left: [] };
+
+// nothing to move: no confirm is sent
+k = 0; tidyReplies = [{ ok: true, ver: 12, n: 0, same: 5, left: [] }];
+posts.length = 0;
 await find('tidy').click();
-ok(shownText(sheet()).includes('Everything is already in place.') && !find('sheet-go'), 'nothing to do: no Go button: ' + shownText(sheet()));
-await find('sheet-cancel').click();
+ok(posts.filter((x) => x[0] === '/api/vault/tidy').length === 1 && /already in place/.test(shownText(cls('d-toast')[0])), 'empty plan: one call, no confirm: ' + JSON.stringify(posts) + shownText(cls('d-toast')[0]));
 
 // no tabs block (knob off): no Tidy button, whole-vault buttons
 tabsBlk = null; page.state.tab = '';

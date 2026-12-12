@@ -23,7 +23,7 @@ n1=$(ord 'macsign.sh --sign-only'); n2=$(ord 'sign .*Contents/MacOS/d.idle$'); n
 [ -n "$n1" ] && [ -n "$n2" ] && [ -n "$n3" ] || fail "missing sign steps: $o"
 [ "$n1" -lt "$n2" ] && [ "$n2" -lt "$n3" ] || fail "not inside-out"
 case $o in *"--options runtime --timestamp --sign $id"*"codesign --verify --deep --strict"*"notarytool submit"*"stapler staple"*"hdiutil create -volname d.idle 1.2.3"*"UDZO"*"stapler staple"*) ;; *) fail "step order: $o" ;; esac
-case $o in *"bundle/BUILD"*) ;; *) fail "no BUILD stamp step" ;; esac
+case $o in *"bundle/BUILD"*"buildstamp.sh"*|*"buildstamp.sh"*"bundle/BUILD"*) ;; *) fail "no buildstamp.sh BUILD step" ;; esac
 # the helper is signed (hardened runtime) before the launcher and the app; without --menubar it is compiled with swiftc
 m=$(ord 'sign .*Contents/MacOS/d.idle-menubar$')
 [ -n "$m" ] && [ "$m" -lt "$n2" ] && [ "$m" -gt "$n1" ] || fail "helper not signed inside-out"

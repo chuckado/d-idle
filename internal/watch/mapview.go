@@ -41,7 +41,7 @@ func (h *Hub) SetHero(in HeroInfo) {
 		h.xpFrom, h.xpFromT, h.xpSeen = in.XP, now, true // first sample, or the character changed
 	}
 	if in.Area != was.Area || in.AreaID != was.AreaID || in.Level != was.Level || in.Activity != was.Activity || in.Known != was.Known {
-		h.notifyLocked()
+		h.notifyLocked(TopicHero)
 	}
 	fire := h.onClass
 	if in.Class == "" || in.Class == was.Class {
@@ -77,7 +77,7 @@ func (h *Hub) MarkCleared(areaIDs ...int) {
 	for _, id := range areaIDs {
 		h.cleared[id] = true
 	}
-	h.notifyLocked()
+	h.notifyLocked(TopicHero)
 }
 
 // MapStatus is the per-node state of the hero and the orders.
@@ -309,6 +309,6 @@ func (h *Hub) setHeroTitle(t string) {
 	defer h.mu.Unlock()
 	if h.hero.Title != t {
 		h.hero.Title = t
-		h.notifyLocked()
+		h.notifyLocked(TopicHero)
 	}
 }

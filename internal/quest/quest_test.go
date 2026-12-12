@@ -193,11 +193,11 @@ func TestHopPreconditions(t *testing.T) {
 	if _, err := RunHop(bg, e, r, 0, h); !errors.Is(err, ErrWrongPlace) {
 		t.Fatalf("wrong area: %v", err)
 	}
-	// Row missing because act1_done is not set: ErrNoRow, area unchanged.
+	// The Go East row now gates on the same word as the hop's Pre (quest 6 bit 0), so with Pre met the row is there.
 	e.CurArea = AreaRogueEncampment
 	e.Status = r.statusFor(0)
-	if _, err := RunHop(bg, e, r, 0, h); !errors.Is(err, ErrNoRow) {
-		t.Fatalf("no Go East row: %v", err)
+	if _, err := RunHop(bg, e, r, 0, h); errors.Is(err, ErrNoRow) {
+		t.Fatalf("Go East row missing with word 6 bit 0 set: %v", err)
 	}
 }
 

@@ -16,6 +16,21 @@ type Match struct {
 	// ClassOnly: the class belongs to this boss alone (monstats), so a monster of it without a name is the boss. V lab
 	// drill.act2.summoner: the d2d lists the Summoner (class 250) with an empty name and the run never found him.
 	ClassOnly bool
+	// Prefer lists super unique numbers that win over other matches of the same class (Council leaders vs company).
+	Prefer []int
+}
+
+// Preferred reports whether m is one of the Prefer super uniques.
+func (x Match) Preferred(m Mon) bool {
+	if m.UniqueNo < 0 {
+		return false
+	}
+	for _, n := range x.Prefer {
+		if n == m.UniqueNo {
+			return true
+		}
+	}
+	return false
 }
 
 // Is reports whether m is the boss.

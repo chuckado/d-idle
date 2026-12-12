@@ -211,7 +211,7 @@ func (l *OrderLoop) journal(text string) {
 	h := l.hub
 	h.mu.Lock()
 	h.addExtraLocked(extra{kind: "order", text: safeText(text, 400)})
-	h.notifyLocked()
+	h.notifyLocked(TopicOrders)
 	h.mu.Unlock()
 }
 

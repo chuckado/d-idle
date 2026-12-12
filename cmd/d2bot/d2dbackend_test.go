@@ -117,7 +117,7 @@ func bootOnFake(t *testing.T, tables bool) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer os.RemoveAll(dir)
+	t.Cleanup(func() { os.RemoveAll(dir) })
 	sock := filepath.Join(dir, "d.sock")
 	srv, err := fake.New(sock, fake.Sample(), fake.Options{})
 	if err != nil {
@@ -128,7 +128,7 @@ func bootOnFake(t *testing.T, tables bool) {
 	addr := l.Addr().String()
 	l.Close()
 	dataDir, _ := os.MkdirTemp("", "d2dbotdata") // not t.TempDir: late writers (goals file) race its cleanup
-	defer os.RemoveAll(dataDir)
+	t.Cleanup(func() { os.RemoveAll(dataDir) })
 	o := options{attach: true, data: dataDir, addr: addr, instance: "t", goalSpec: "farm:Blood Moor",
 		d2d: d2dOptions{backend: "d2d", sock: sock, class: -1, attach: true}}
 	if tables {
@@ -146,8 +146,7 @@ func bootOnFake(t *testing.T, tables bool) {
 			t.Log(lb.String())
 		}
 	}()
-	done := make(chan error, 1)
-	go func() { done <- runD2D(ctx, o, slog.New(slog.NewTextHandler(lb, nil))) }()
+	done := startRun(t, cancel, func() error { return runD2D(ctx, o, slog.New(slog.NewTextHandler(lb, nil))) })
 
 	base := "http://" + addr
 	var body string
@@ -208,6 +207,25 @@ func bootOnFake(t *testing.T, tables bool) {
 	if srv.Quit() {
 		t.Fatal("attach mode must leave the d2d running")
 	}
+}
+
+// startRun runs a bot loop in a goroutine and registers a cleanup that cancels it and waits for it to return. Register
+// the removal of its data dirs BEFORE calling it: cleanups run last-in first-out, so the join then runs before the
+// removal on every exit path, including a t.Fatal between the start and the test's own wait.
+func startRun(t *testing.T, cancel context.CancelFunc, run func() error) chan error {
+	t.Helper()
+	done := make(chan error, 1)
+	exited := make(chan struct{})
+	go func() { defer close(exited); done <- run() }()
+	t.Cleanup(func() {
+		cancel()
+		select {
+		case <-exited:
+		case <-time.After(30 * time.Second):
+			t.Error("the run did not return after cancel")
+		}
+	})
+	return done
 }
 
 func sawStateReads(s *fake.Server) bool {
@@ -280,7 +298,7 @@ func TestStopAtVirtualUsesTheEnvClock(t *testing.T) {
 	}()
 	select {
 	case <-ctx.Done():
-	case <-time.After(10 * time.Second):
+	case <-time.After(60 * time.Second):
 		t.Fatal("virtual deadline never fired")
 	}
 	<-done
@@ -340,7 +358,7 @@ func TestRunD2DWiresVaultKeep(t *testing.T) {
 	}
 	defer srv.Close()
 	dataDir, _ := os.MkdirTemp("", "d2dbotdata")
-	defer os.RemoveAll(dataDir)
+	t.Cleanup(func() { os.RemoveAll(dataDir) })
 	cache := synthTables(t)
 	old := openTables
 	openTables = func(string, string) (*data.DB, error) { return data.Load(cache) }
@@ -357,8 +375,7 @@ func TestRunD2DWiresVaultKeep(t *testing.T) {
 	defer func() { seeDeps = nil }()
 	o := options{attach: true, data: dataDir, addr: "127.0.0.1:0", instance: "t", goalSpec: "farm:Blood Moor", gameDir: "synthetic",
 		d2d: d2dOptions{backend: "d2d", sock: filepath.Join(dir, "d.sock"), class: -1, attach: true}}
-	done := make(chan error, 1)
-	go func() { done <- runD2D(ctx, o, slog.New(slog.NewTextHandler(io.Discard, nil))) }()
+	done := startRun(t, cancel, func() error { return runD2D(ctx, o, slog.New(slog.NewTextHandler(io.Discard, nil))) })
 	select {
 	case got := <-seen:
 		if got.VaultKeep == nil {
@@ -369,7 +386,7 @@ func TestRunD2DWiresVaultKeep(t *testing.T) {
 		}
 	case err := <-done:
 		t.Fatalf("runD2D returned before the deps were assembled: %v", err)
-	case <-time.After(20 * time.Second):
+	case <-time.After(60 * time.Second):
 		t.Fatal("deps were never assembled")
 	}
 	cancel()

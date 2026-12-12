@@ -1,6 +1,7 @@
 package main
 
 import (
+	"d2lod-bot/internal/task"
 	"time"
 
 	"fmt"
@@ -42,6 +43,7 @@ type glanceDeps struct {
 	// MercManual and MercView: the dead merc's row (mercrows.go).
 	MercManual func() bool
 	MercView   func() (merc.PlayerView, *mercWire)
+	RouteLevel func() (task.RouteLevel, bool) // the road guard's level numbers (traininghold.go)
 }
 
 // useGlance binds the bot's sources to the Hub. No rig, no Hub or no runner: nothing (the lights stay "unknown").
@@ -63,7 +65,7 @@ func useGlance(rig *ladderRig, r *bot.Runner, db *data.DB, levelerBuild string, 
 	}
 	deps := glanceDeps{Status: r.Status,
 		Pause: func() string { return r.PlayerPauseView().State }, PauseV: r.PlayerPauseView,
-		Reset: r.ResetView, Stuck: r.StuckFor, Beat: r.LastStep, Quests: func() *questboard.Desk {
+		RouteLevel: r.RouteLevelHold, Reset: r.ResetView, Stuck: r.StuckFor, Beat: r.LastStep, Quests: func() *questboard.Desk {
 			if ref == nil {
 				return nil
 			}

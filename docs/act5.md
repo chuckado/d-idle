@@ -13,8 +13,8 @@ repo port notes `docs/archive/prior-art/02-runs.md` (S).
 
 | layer | Act 5 | note |
 |---|---|---|
-| `saves` words | `act5_intro` 32 (U), `siege_harrogath` 35, `rescue_arreat` 36, `prison_of_ice` 37, `betrayal_harrogath` 38, `rite_of_passage` 39, `eve_of_destruction` 40 | 37 and 40 V live (docs/saves.md), others S order; `act4_done` 28 gates the log tab |
-| `quest.Hops` | `A4->A5 Tyrael` (class 367, "Travel to Harrogath", `Pre terrors_end`, U) | fakes only |
+| `saves` words | `act5_intro` 32 (U), `siege_harrogath` 35, `rescue_arreat` 36, `prison_of_ice` 37, `betrayal_harrogath` 38, `rite_of_passage` 39, `eve_of_destruction` 40 | 37 and 40 V live (docs/saves.md), others S order; `act4_done` 28 gates the log tab; Act 4 words 26 `terrors_end`, 27 `hellforge` (swapped to game.exe's order, V run decomp73) |
+| `quest.Hops` | `A4->A5 Tyrael` (class 367 talk, then a click on Tyrael's portal object 566, `Pre terrors_end`; the click is V run decomp73 Q7-Q10, the talk row stays U) | fakes only |
 | `quest.Menus` | Tyrael 367 only | no Larzuk, Malah, Anya, Qual-Kehk, Nihlathak rows |
 | `task` | nothing | |
 | `boss` | no Shenk, Nihlathak, Ancients, Baal; `Script.NoTP`, `Constraints.NoTownPortal` exist as data | `NoTownPortal`/`NoLeaveArea` are NOT applied anywhere in the bot (grep: only the struct fields and the executor hook comment), so the Ancients constraint is untested end to end |

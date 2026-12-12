@@ -1,0 +1,26 @@
+== vault hover (tooltip + halo), 20 s each
+-- static vault, no hover, event waiting
+GPU static_novhover mean_util_pct=9.1 over 20s
+RSS t=12s 97408 kB sse=7 frames=11 focused=1 cpu_s=0.231
+RSS t=16s 97408 kB sse=9 frames=13 focused=1 cpu_s=0.286
+CPU total_s=0.368 over 24.0 s, frames drawn=16, sse_events=12
+-- hover, effects on, focused
+RSS t=10s 100192 kB sse=5 frames=627 focused=1 cpu_s=3.190
+RSS t=15s 100208 kB sse=7 frames=959 focused=1 cpu_s=4.832
+CPU total_s=6.498 over 20.0 s, frames drawn=1297, sse_events=10
+GPU hover_effects_on mean_util_pct=89.8 over 20s
+-- hover, effects on, focused, halo capped at 30 fps
+GPU hover_effects_on_30fps mean_util_pct=49.4 over 20s
+RSS t=10s 100144 kB sse=5 frames=285 focused=1 cpu_s=4.860
+RSS t=15s 100144 kB sse=7 frames=426 focused=1 cpu_s=7.309
+CPU total_s=8.352 over 23.4 s, frames drawn=486, sse_events=12
+-- hover, effects off
+GPU hover_effects_off mean_util_pct=21.5 over 20s
+RSS t=12s 97536 kB sse=7 frames=28 focused=1 cpu_s=0.375
+RSS t=16s 97536 kB sse=9 frames=30 focused=1 cpu_s=0.426
+CPU total_s=0.508 over 23.9 s, frames drawn=33, sse_events=12
+-- hover, effects on, window unfocused (Finder activated 4 s in)
+GPU hover_unfocused mean_util_pct=16.6 over 16s
+RSS t=12s 100960 kB sse=7 frames=262 focused=0 cpu_s=1.472
+RSS t=16s 100960 kB sse=9 frames=264 focused=0 cpu_s=1.522
+CPU total_s=1.601 over 23.9 s, frames drawn=267, sse_events=12

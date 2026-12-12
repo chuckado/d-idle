@@ -292,6 +292,11 @@ func run(ctx context.Context, args []string, d deps) int {
 		}
 	}
 	set.Name = firstNonEmpty(*name, set.Name)
+	if *name == "" { // a plain start or reopen resumes the hero last played, not the first one typed into the wizard
+		if a := ActiveHero(os.DirFS(l.Data)); a != "" {
+			set.Name = a
+		}
+	}
 	set.Goals = firstNonEmpty(*goals, set.Goals)
 	set.Access = firstNonEmpty(*access, set.Access)
 	set.Iface = firstNonEmpty(*iface, set.Iface)

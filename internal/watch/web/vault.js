@@ -5,7 +5,7 @@
 // Reveal and Sell (slice V6) also only queue: the price is shown before the click (revealPlan) and the states come from the GET. The grid and the tooltip are the inventory page's (components.css cells, inventory-tip.js,
 // fed the rows as an inventory view); every text comes from /watch/vault.json or the API and goes in through textContent.
 // Every press is read back: the list is fetched again and what it says is what the page shows.
-import { ordersModel, needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, offWhy, shortWhy, identifyAllPlan, tidyPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
+import { ordersModel, needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, offWhy, shortWhy, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
 
 export const ROUTE = '/api/vault';
 const POLL_MS = 6000;
@@ -189,7 +189,7 @@ export function mountVault(d) {
   // Sell all (N): always in the toolbar, whatever the filter, search or selection. One tap arms it IN PLACE (the button says what the
   // second tap will do), the second tap sends ONE order of scope all_sellable; the bot lists the records itself when it runs.
   const sellAllB = btn('', { key: 'sell-all', variant: 'ghost' }); sellAllB.classList.add('vt-chip', 'vt-sellall'); sellAllB.hidden = true;
-  // Tidy: a previewed Order that sends every item to the tab it belongs in and sorts each tab; shown with tabs on (POST /api/vault/tidy).
+  // Tidy: a one-press Order that sends every item to the tab it belongs in and sorts each tab; shown with tabs on (POST /api/vault/tidy).
   const tidyB = btn(T.tidy, { key: 'tidy', variant: 'ghost' }); tidyB.classList.add('vt-chip', 'vt-tidy'); tidyB.hidden = true; tidyB.title = T.tidyHint;
   const saChip = el('p', 'vt-sachip'); saChip.dataset.key = 'sell-all-chip'; saChip.hidden = true; saChip.setAttribute('role', 'status');
   const SA = { phase: 'idle', id: '', text: '', scope: null, timer: null, gen: 0 };
@@ -1331,31 +1331,16 @@ export function mountVault(d) {
     await reload(true);
   }
   identB.addEventListener('click', () => { if (!identB.disabled) openIdentifyAll(identB); });
-  // Tidy: ask for the preview (nothing is written), show what moves where, and on Go send the version of that preview back with confirm.
-  async function openTidy(opener) {
-    const r = await d.post('/api/vault/tidy', {});
-    if (!r || !r.ok) { setMsg('bad', (r && r.error) || T.noAnswer); return; }
-    const tv = tabsView(), nameOf = (id) => { const t = tv && tv.tabs.find((x) => x.id === id); return t ? titleOf(t) : ''; };
-    const p = tidyPlan(r, T, nameOf);
-    sheetCard.replaceChildren();
-    sheetCard.setAttribute('aria-label', p.title);
-    sheetCard.appendChild(el('h2', '', p.title));
-    sheetCard.appendChild(el('p', '', p.body)).dataset.key = 'tidy-body';
-    if (p.lines.length) { const ul = el('ul', 'vt-tidylist'); p.lines.forEach((x) => { ul.appendChild(el('li', '', x)).dataset.key = 'tidy-line'; }); sheetCard.appendChild(ul); }
-    if (p.left.length) {
-      sheetCard.appendChild(el('p', '', p.leftNote)).dataset.key = 'tidy-left-note';
-      const ul = el('ul', 'vt-tidylist'); p.left.forEach((x) => { ul.appendChild(el('li', '', x)).dataset.key = 'tidy-left'; }); sheetCard.appendChild(ul);
-    }
-    const cancel = btn(p.none ? T.tidyClose : T.cancel, { key: 'sheet-cancel', variant: 'ghost' });
-    const row = el('div', 'vt-row'); row.appendChild(cancel);
-    let go = null;
-    if (!p.none) { go = btn(p.go, { key: 'sheet-go' }); row.appendChild(go); }
-    sheetCard.appendChild(row);
-    S.sheet = { opener, first: cancel };
-    sheetWrap.hidden = false;
-    cancel.addEventListener('click', closeSheet);
-    if (go) go.addEventListener('click', async () => { go.disabled = true; closeSheet(true); await tidyGo(p.ver); });
-    cancel.focus();
+  // Tidy: ONE press (owner decision 2026-12-10). The page asks for the plan only to get the vault version, then confirms at once with that
+  // version; the server keeps its all-or-none batch and its stale check, so nothing is shown to confirm and nothing is sold or discarded.
+  async function openTidy() {
+    tidyB.disabled = true;
+    try {
+      const r = await d.post('/api/vault/tidy', {});
+      if (!r || !r.ok) { setMsg('bad', (r && r.error) || T.noAnswer); return; }
+      if (!r.n) { setMsg('info', T.tidyNone); return; }
+      await tidyGo(r.ver);
+    } finally { tidyB.disabled = false; }
   }
   async function tidyGo(ver) {
     const r = await d.post('/api/vault/tidy', { ver, confirm: true });
@@ -1365,7 +1350,7 @@ export function mountVault(d) {
     else setMsg('good', fmt((r.left && r.left.length) ? T.tidyPartial : T.tidyDone, { n: r.n, left: (r.left || []).length }));
     await reload(true);
   }
-  tidyB.addEventListener('click', () => { if (!tidyB.disabled) openTidy(tidyB); });
+  tidyB.addEventListener('click', () => { if (!tidyB.disabled) openTidy(); });
   goldB.addEventListener('click', () => {
     const rp = revealPlan(S.items, S.sel.ids(), S.view && S.view.act), gi = (S.view && S.view.act && S.view.act.reveal.gold) || {};
     if (!rp.n || goldB.disabled) return;

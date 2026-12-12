@@ -183,6 +183,7 @@ func d2dConfig(o options, log *slog.Logger, tune *env.Tuning, db *data.DB, home 
 	if o.managed {
 		cfg.Bin, cfg.DataDir, cfg.Nice, cfg.Home = o.d2d.bin, o.d2d.data, o.d2d.nice, home
 		cfg.LogFile = filepath.Join(home, "d2d.out")
+		cfg.SaveDir = d2dSaveFolder(home)
 		if o.d2d.toggle != "" {
 			cfg.ExtraArgs = append(cfg.ExtraArgs, "--toggle", o.d2d.toggle)
 		}

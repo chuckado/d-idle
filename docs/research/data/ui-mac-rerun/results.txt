@@ -1,0 +1,33 @@
+# Raw lines, lab Mac (M4 mini, macOS 27.0.1, 1920x1080 at 1x, 100 Hz), console unlocked (IOConsoleLocked No), 2026-12-10 22:00-22:25 EST
+# Screen Recording for the ssh chain: CGPreflightScreenCaptureAccess=false; screencapture -l <winid> -> "could not create image from window" (exit 1)
+## Slint 1.19.1, window, bench (release, arm64); frames timed by the rendering notifier (FemtoVG only: software returns Unsupported)
+femtovg run A: SCROLL frames=500 mean_ms=10.00 p50_ms=9.92 p95_ms=13.38 p99_ms=14.36 max_ms=16.14 fps_mean=100.0   (Slint's own counter: 100 fps)
+femtovg run B (after 3 resizes): SCROLL frames=487 mean_ms=10.27 p50_ms=9.92 p95_ms=13.74 p99_ms=17.13 max_ms=62.62 fps_mean=97.4
+femtovg 2x override (window clamped 1920x928, scale 2): SCROLL frames=500 mean_ms=10.00 p50_ms=10.12 p95_ms=12.58 p99_ms=13.27 max_ms=16.98
+software: NOTIFIER unsupported; RedrawRequested seen once (macOS paints from a CADisplayLink calling draw() directly); Slint SLINT_DEBUG_PERFORMANCE=refresh_lazy,console: "average frames per second: 100" in each scroll second
+software snapshot-per-frame cost (300 frames): p50 4.38-4.52 ms p95 4.51-4.64 ms ; femtovg snapshot cost p50 3.48-3.82 p95 5.29-5.62
+## Slint RSS, 60 s, live view, API+SSE, sampled every 5 s with ps
+software: 114.3 MB at 5 s, 114.1 MB from 10 s to 60 s, cpu 0.16 -> 0.19 s over 55 s
+femtovg:  114.7 MB at 5 s, 114.5 MB from 10 s to 60 s, cpu 0.31 -> 0.34 s
+bench RSS: software 114.2 start, 120.1 after scroll (137.0 after the resize steps); femtovg 115.1 start, 135.8-146.3 after scroll, 139.8-153.2 at idle end
+## Slint first paint (wintool launch x5 each, window server view)
+software: first_redraw_ms 115.8 123.9 139.7 140.8 142.6 ; window onscreen first_seen_ms 141.8 154.4 163.3 165.1 167.7
+femtovg: window onscreen first_seen_ms 291.5 305.4 312.9 315.0 327.3
+## Slint interactivity
+hover: PointerMoved at 807,450 into the window, tooltip visible in take_snapshot (pics/slint-vault-macwindow.png)
+resize via Window::set_size 1000x640, 1600x900, 1280x800: got exactly the asked size each time within 600 ms, content reflows (pics/slint-resize-1000x640.png)
+close: dispatch CloseRequested, "EXIT event loop returned", exit status 0
+## Flutter 3.50.3 macOS release, Impeller Metal
+cold start exec->first frame ms: 193 224 217 234 223 (median 223; main->first frame 19-27 ms)
+RSS: offline 139 MB after 50 s ; live API+SSE 126 MB after 50 s ; 60 s sampler: 141.9 141.6 143.7 140.7 142.7 145.8 141.0 124.0 126.0 121.9 124.0 119.9 (MB at 5 s steps; drops at 40 s)
+CPU: offline 0.00 %, live+SSE 1.00 % (ps time, 1 s resolution)
+scroll (5 s, 2000 cells), interval = raster-finish to raster-finish, 3 runs: p50/p95/p99/max us 10028/13231/14541/36292 ; 10004/13599/14756/17339 ; 10023/13217/14558/17683
+scroll total frame cost (build start to raster end) p50/p95 us: 4740/7436 ; 4862/7315 ; 4881/7290 ; over 16.7 ms: 2, 0, 0 ; fps 90.6-91.1
+earlier build, same scroll, before the interval line: total p50/p95 4902/7223, 3785/5865, 3883/5920
+interactivity (BENCH=interact, D2_RESIZE=1, D2_AUTOCLOSE=9.5): hover tooltip shown (shot 400 ms after a synthetic pointer into the tooltip cell); NSWindow.setContentSize 1000x640, 1600x900, 1280x800 -> Flutter metrics logical size equal each time, layout reflows; performClose -> process exit 0
+## Pixel comparison (pngdiff/pixdiff on lossless originals, % differing / % over 2 levels)
+Slint software window snapshot vs Linux software: Live 0/0, Vault+tooltip 0.0020/0
+Slint FemtoVG (GL) window snapshot vs Linux software: Live 69.14/5.60, Vault+tooltip 65.09/8.41
+Flutter Mac window (Impeller Metal, offline fixture) vs Linux CPU golden: Live 69.02/14.07, Vault+tooltip 57.60/10.19, Quests 63.28/11.96
+Flutter Mac window vs MAC CPU golden: Live 68.27/12.65, Vault 56.67/8.54, Quests 62.59/10.68
+Flutter Mac CPU golden vs Linux CPU golden: Live 3.14/2.82, Vault 3.83/3.41, Quests 3.01/2.68

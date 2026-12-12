@@ -26,11 +26,15 @@ type Limits struct {
 	// (didlepack writes didle-<version>/). It is stripped before the program
 	// item allow-list applies; an entry outside it refuses the archive.
 	Wrapper string
+	// AllowLinks admits tar symlinks (never hard links, never zip links) whose target SafeLinkTarget accepts. Only the
+	// macOS stage path sets it: a Flutter .app bundle carries relative in-bundle framework links.
+	AllowLinks bool
+	MaxLinks   int // symlinks per archive; 0 with AllowLinks refuses every link
 }
 
 // DefaultLimits are U until a real bundle exists (design 14): generous for the
 // current bundle, far below a bomb.
-var DefaultLimits = Limits{MaxEntries: 20000, MaxFile: 1 << 30, MaxTotal: 4 << 30, MaxPath: 200}
+var DefaultLimits = Limits{MaxEntries: 20000, MaxFile: 1 << 30, MaxTotal: 4 << 30, MaxPath: 200, MaxLinks: 256}
 
 // programItems is the allow-list of top-level names an archive may carry
 // (design 5). Everything else, data/ and .upd/ included, refuses the archive.
@@ -123,6 +127,7 @@ type tree struct {
 	lim     Limits
 	seen    map[string]bool // lower-cased path -> is a directory
 	entries int
+	links   int
 	total   int64
 }
 
@@ -165,7 +170,114 @@ func (t *tree) admit(name string, isDir bool) (string, error) {
 		}
 	}
 	t.seen[key] = isDir
-	return filepath.Join(t.dst, filepath.FromSlash(name)), nil
+	p := filepath.Join(t.dst, filepath.FromSlash(name))
+	// A link was written earlier: the case-insensitive name check above cannot see names the file system folds
+	// differently (Unicode normalization on APFS), so look at the real tree before anything is written under it.
+	if t.links > 0 {
+		if err := t.noLinkOnPath(name, p); err != nil {
+			return "", err
+		}
+	}
+	return p, nil
+}
+
+// noLinkOnPath refuses an entry whose destination, or any directory above it inside dst, already exists as a symlink.
+func (t *tree) noLinkOnPath(name, p string) error {
+	rel, err := filepath.Rel(t.dst, p)
+	if err != nil {
+		return refuse(name, "path escapes the destination")
+	}
+	cur := t.dst
+	for _, seg := range strings.Split(rel, string(filepath.Separator)) {
+		cur = filepath.Join(cur, seg)
+		fi, err := os.Lstat(cur)
+		if os.IsNotExist(err) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if fi.Mode()&os.ModeSymlink != 0 {
+			return refuse(name, "path runs through a symlink")
+		}
+	}
+	return nil
+}
+
+// SafeLinkTarget decides whether a symlink at rel (slash path below the wrapper, already cleaned) may point at
+// target. The target must be relative, may climb only with leading ".." segments (a ".." after a normal segment is
+// refused because the real directory behind a link segment is not the lexical one) and must resolve below the root.
+// It returns the top-level name the link resolves into. Used by the extractor (which also requires a program item)
+// and by the install copy (cmd/didleapp), so both agree on what stays inside.
+func SafeLinkTarget(rel, target string, maxLen int) (top string, err error) {
+	switch {
+	case target == "":
+		return "", refuse(rel, "empty link target")
+	case maxLen > 0 && len(target) > maxLen:
+		return "", refuse(rel, "link target too long")
+	case strings.HasPrefix(target, "/") || strings.ContainsAny(target, "\\:\x00"):
+		return "", refuse(rel, "absolute link target or backslash, colon or NUL in it")
+	}
+	for _, r := range target {
+		if r < 0x20 || r == 0x7f {
+			return "", refuse(rel, "control character in link target")
+		}
+	}
+	segs := strings.Split(target, "/")
+	up, i := 0, 0
+	for ; i < len(segs) && segs[i] == ".."; i++ {
+		up++
+	}
+	for _, seg := range segs[i:] {
+		if seg == "" || seg == "." || seg == ".." {
+			return "", refuse(rel, "empty, dot or late dot-dot segment in link target")
+		}
+	}
+	if i == len(segs) {
+		return "", refuse(rel, "link target has no name after the dot-dot segments")
+	}
+	dir := strings.Split(rel, "/")
+	dir = dir[:len(dir)-1]
+	if up > len(dir) {
+		return "", refuse(rel, "link target leaves the extraction root")
+	}
+	resolved := append(append([]string{}, dir[:len(dir)-up]...), segs[i:]...)
+	return resolved[0], nil
+}
+
+func (t *tree) symlink(name, target string) error {
+	if !t.lim.AllowLinks {
+		return refuse(name, "links are not allowed in this archive")
+	}
+	if t.links >= t.lim.MaxLinks {
+		return refuse(name, "too many links")
+	}
+	top, err := SafeLinkTarget(name, target, t.lim.MaxPath)
+	if err != nil {
+		return err
+	}
+	if !programItems[top] {
+		return refuse(name, "link target is not inside a program item")
+	}
+	p, err := t.admit(name, false)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		return err
+	}
+	// Explicit check: Windows reports a missing privilege, not EEXIST, so the error alone cannot be relied on.
+	if _, err := os.Lstat(p); err == nil {
+		return refuse(name, "a link over an existing path")
+	}
+	if err := makeSymlink(target, p); err != nil {
+		if os.IsExist(err) {
+			return refuse(name, "a link over an existing path")
+		}
+		return err
+	}
+	t.links++
+	return nil
 }
 
 func (t *tree) mkdir(name string) error {
@@ -175,6 +287,9 @@ func (t *tree) mkdir(name string) error {
 	}
 	return os.MkdirAll(p, 0o755)
 }
+
+// makeSymlink is a seam so tests can make link creation fail the way Windows does.
+var makeSymlink = os.Symlink
 
 // createFile is a seam so tests can inject ENOSPC.
 var createFile = func(path string, mode os.FileMode) (io.WriteCloser, error) {
@@ -230,7 +345,7 @@ func (t *tree) writeFile(name string, declared int64, mode os.FileMode, r io.Rea
 }
 
 // ExtractTarGz unpacks a gzip tar into the empty or new directory dst.
-// Regular files and directories only; on any error dst is removed.
+// Regular files, directories and (Limits.AllowLinks) safe symlinks only; on any error dst is removed.
 func ExtractTarGz(r io.Reader, dst string, lim Limits) (err error) {
 	t, err := newTree(dst, lim)
 	if err != nil {
@@ -270,8 +385,10 @@ func ExtractTarGz(r io.Reader, dst string, lim Limits) (err error) {
 			err = t.mkdir(name)
 		case tar.TypeReg:
 			err = t.writeFile(name, h.Size, os.FileMode(h.Mode&0o777)|setBits(h.Mode), tr)
+		case tar.TypeSymlink:
+			err = t.symlink(name, h.Linkname)
 		default:
-			err = refuse(name, fmt.Sprintf("entry type %q (links, devices, fifos and extensions are not allowed)", h.Typeflag))
+			err = refuse(name, fmt.Sprintf("entry type %q (hard links, devices, fifos and extensions are not allowed)", h.Typeflag))
 		}
 		if err != nil {
 			return err

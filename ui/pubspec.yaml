@@ -1,0 +1,22 @@
+name: didle_ui
+description: "d.idle native window: a thin client of the bot's local watch API."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - assets/tokens.json
+  shaders:
+    - assets/shaders/glow.frag

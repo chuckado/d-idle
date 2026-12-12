@@ -150,7 +150,7 @@ func TestSealSimSealThatDoesNotOpen(t *testing.T) {
 	}
 }
 
-func TestSealSimBossNeverSpawnsStillOpensAndFindsDiablo(t *testing.T) {
+func TestSealSimBossNeverSpawnsOpensSealsThenFailsAlive(t *testing.T) {
 	o := chaos(true, true, true)
 	s := newSim(o)
 	inner := o.onUse
@@ -160,22 +160,24 @@ func TestSealSimBossNeverSpawnsStillOpensAndFindsDiablo(t *testing.T) {
 			if m.UniqueNo >= uniqueInfector && m.UniqueNo <= uniqueVizier {
 				m.area = 0
 			}
+			if m.Class == ClassDiablo {
+				m.area = 0
+			}
 		}
 	}
 	t0 := s.Now()
 	res, err := OpenSeals(context.Background(), s, s, s, SealOpts{})
 	s.noSpin(t)
-	if err != nil || !res.Diablo || len(res.Bosses) != 0 || len(res.Notes) < 3 {
+	if !errors.Is(err, ErrSealBossAlive) || s.openCount() != 5 || len(res.Bosses) != 0 || len(res.Unkilled) != 3 {
 		t.Fatalf("res %+v err %v", res, err)
 	}
-	if el := s.Now().Sub(t0); el > 5*time.Minute {
+	if el := s.Now().Sub(t0); el > 30*time.Minute {
 		t.Fatalf("waiting for three phantom bosses took %v", el)
 	}
 }
 
-// A boss that outlives its fight budget no longer aborts the run: the other seals open, the boss gets one retry at
-// the end, and Diablo (which only needs the seals) is still reached.
-func TestSealSimUnkillableBossIsRecordedAndRunContinues(t *testing.T) {
+// A boss that outlives every retry round is ErrSealBossAlive: Diablo needs all three seal bosses dead (D73 Q15).
+func TestSealSimUnkillableBossFailsAliveAfterRetryRounds(t *testing.T) {
 	o := chaos(true, true, true)
 	s := newSim(o)
 	inner := o.onUse
@@ -190,13 +192,13 @@ func TestSealSimUnkillableBossIsRecordedAndRunContinues(t *testing.T) {
 	t0 := s.Now()
 	res, err := OpenSeals(context.Background(), s, s, s, SealOpts{})
 	s.noSpin(t)
-	if err != nil || !res.Diablo || s.openCount() != 5 {
+	if !errors.Is(err, ErrSealBossAlive) || s.openCount() != 5 {
 		t.Fatalf("res %+v err %v", res, err)
 	}
 	if len(res.Unkilled) != 1 || res.Unkilled[0] != "Grand Vizier of Chaos" || len(res.Bosses) != 2 {
 		t.Fatalf("unkilled %v bosses %v", res.Unkilled, res.Bosses)
 	}
-	if el := s.Now().Sub(t0); el > 15*time.Minute {
+	if el := s.Now().Sub(t0); el > 40*time.Minute {
 		t.Fatalf("boss budget overrun: %v", el)
 	}
 }
@@ -310,10 +312,11 @@ func TestSealSimInstantAttackErrorDoesNotSpin(t *testing.T) {
 	o := chaos(true, true, true)
 	s := newSim(o)
 	o.attackErr = errors.New("no line of sight")
+	s.cap = 200000 // three bosses, four visits each
 	res, err := OpenSeals(context.Background(), s, s, s, SealOpts{})
 	s.noSpin(t)
-	if err != nil || len(res.Unkilled) != 3 {
-		t.Fatalf("bosses that cannot be hit are recorded, not fatal: %+v %v", res, err)
+	if !errors.Is(err, ErrSealBossAlive) || len(res.Unkilled) != 3 {
+		t.Fatalf("bosses that cannot be hit are ErrSealBossAlive: %+v %v", res, err)
 	}
 }
 
@@ -477,6 +480,7 @@ func TestWaveSimInstantAttackErrorDoesNotSpin(t *testing.T) {
 	o := throne([][]int{{101}})
 	s := newSim(o)
 	o.attackErr = errors.New("no line of sight")
+	s.cap = 200000 // three bosses, four visits each
 	_, err := RunWaves(context.Background(), s, s, WaveOpts{Timeout: time.Minute})
 	s.noSpin(t)
 	if !errors.Is(err, ErrTimeout) {
@@ -550,7 +554,7 @@ func TestWaveSimPortalNeverOpens(t *testing.T) {
 	if !errors.Is(err, ErrLeftArena) {
 		t.Fatalf("want ErrLeftArena, got %v", err)
 	}
-	if len(o.uses) != 1 {
-		t.Fatalf("portal clicked %d times", len(o.uses))
+	if n := len(o.uses); n < 2 || n > 20 { // retried every 2 s for 30 s (V read decomp72 Q12), then given up
+		t.Fatalf("portal clicked %d times", n)
 	}
 }

@@ -536,18 +536,32 @@ func (r *runner) routeFail(ctx context.Context, cause error) error {
 }
 
 func (r *runner) find(v View) (Mon, bool) {
-	var dead *Mon
+	var alive, dead, deadPref *Mon
 	for i := range v.Monsters {
-		m := v.Monsters[i]
-		if !r.s.Match.Is(m) {
+		m := &v.Monsters[i]
+		if !r.s.Match.Is(*m) {
 			continue
 		}
-		if m.Alive() {
-			return m, true
+		pref := r.s.Match.Preferred(*m)
+		switch {
+		case m.Alive() && pref:
+			return *m, true
+		case m.Alive():
+			if alive == nil {
+				alive = m
+			}
+		case pref:
+			deadPref = m
+		default:
+			dead = m
 		}
-		dead = &v.Monsters[i]
 	}
-	if dead != nil {
+	switch {
+	case alive != nil:
+		return *alive, true
+	case deadPref != nil:
+		return *deadPref, true
+	case dead != nil:
 		return *dead, true
 	}
 	return Mon{}, false

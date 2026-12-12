@@ -1,0 +1,5 @@
+Flayer Jungle objects after the walk: 134, altar index 120
+diff 0: game outcomes 5, d2d outcomes 5
+diff 1: game outcomes 5, d2d outcomes 5
+diff 2: game outcomes 5, d2d outcomes 5
+mismatches 0

@@ -607,8 +607,8 @@ func TestTapEngineHandsInAgainAfterAFinishedHandIn(t *testing.T) {
 // passes, and never past tapStopHardMax stops. The tapper holds no class: a Paladin-shaped and a Sorceress-shaped campaign.
 func TestTapperRearmsASpentStopBudget(t *testing.T) {
 	for _, c := range []struct{ class, quest, chunk string }{
-		{"Paladin", "tools_of_the_trade", "malus"},
-		{"Sorceress", "forgotten_tower", "countess"},
+		{"Paladin", "sisters_to_the_slaughter", "andariel"},
+		{"Sorceress", "seven_tombs", "duriel"},
 	} {
 		var mu sync.Mutex
 		level := 20
@@ -721,5 +721,126 @@ func TestRunResumeTapsOnTheVirtualCadence(t *testing.T) {
 	tp.RunResume(ctx2, 0, time.Millisecond) // every 0: returns at once, no tap
 	if posts != 0 {
 		t.Fatal("every 0 must not tap")
+	}
+}
+
+// parkAndFree drives one park of a quest/chunk and then the freed board after the skip wait; it returns the tap made on
+// the freed board.
+func parkAndFree(t *testing.T, tp *tapper, b *board, quest, chunk string) string {
+	t.Helper()
+	b.set(fmt.Sprintf(`{"blocked":{"quest":%q,"chunk":%q,"why":"gave up"},"quests":[{"id":%q,"chunks":[{"id":%q,"state":"blocked","action":{"verb":"retry"}}]}]}`, quest, chunk, quest, chunk))
+	tp.vnow += 2 * tapParkSkipS
+	tp.Step(context.Background())
+	b.set(fmt.Sprintf(`{"quests":[{"id":%q,"chunks":[{"id":%q,"state":"ready","action":{"verb":"start"}}]}]}`, quest, chunk))
+	tp.vnow += 2 * tapParkSkipS
+	tap, _, _ := tp.Step(context.Background())
+	return tap
+}
+
+// An optional quest (kind "optional": the Smith) the hero parked on twice is given up for the rest of the run, with the
+// reason in the taps log (earned-hero-broke-2026-12-10: 51 and 35 Smith attempts burned the gold).
+func TestTapperGivesUpAnOptionalQuestAfterTwoParks(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	var log strings.Builder
+	tp := newTapper(srv.URL, srv.URL, "tok", "*", nil, &log)
+	tp.vnow = 100
+	if got := parkAndFree(t, tp, b, "tools_of_the_trade", "malus"); got != "start malus" {
+		t.Fatalf("after the first park the optional quest is tried again: %q", got)
+	}
+	if got := parkAndFree(t, tp, b, "tools_of_the_trade", "malus"); got != "" {
+		t.Fatalf("after the second park the optional quest must stay untapped: %q", got)
+	}
+	for i := 0; i < 5; i++ {
+		tp.vnow += 10 * tapRearmEveryS
+		if tap, _, _ := tp.Step(context.Background()); tap != "" {
+			t.Fatalf("an optional quest given up was tapped again (%d): %q", i, tap)
+		}
+	}
+	if !strings.Contains(log.String(), "tap: skipped optional quest Tools of the Trade after 2 parks") {
+		t.Fatalf("log lacks the skip line:\n%s", log.String())
+	}
+}
+
+// A required (story) quest keeps retrying up to the Stop limit.
+func TestTapperKeepsRetryingARequiredQuestToTheLimit(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	var log strings.Builder
+	tp := newTapper(srv.URL, srv.URL, "tok", "*", nil, &log)
+	tp.vnow = 100
+	for i := 1; i <= tapRetryMax; i++ {
+		if got := parkAndFree(t, tp, b, "sisters_to_the_slaughter", "andariel"); got != "start andariel" && i < tapRetryMax {
+			t.Fatalf("park %d: required quest must be tried again: %q", i, got)
+		} else if i == tapRetryMax && got != "" {
+			t.Fatalf("after %d stops the chunk stays skipped: %q", tapRetryMax, got)
+		}
+	}
+	if strings.Contains(log.String(), "skipped optional quest") {
+		t.Fatalf("a required quest was given up as optional:\n%s", log.String())
+	}
+}
+
+// tapOptionalParksOf is the switch D2SCEN_TAPSKIP: unset keeps tapOptionalParks, 0 never gives up, N gives up after N parks.
+func TestTapSkipFromEnv(t *testing.T) {
+	for _, c := range []struct {
+		val  string
+		set  bool
+		want int
+		err  bool
+	}{
+		{set: false, want: tapOptionalParks},
+		{val: "", set: true, want: tapOptionalParks},
+		{val: "2", set: true, want: 2},
+		{val: "0", set: true, want: 0},
+		{val: "5", set: true, want: 5},
+		{val: "-1", set: true, err: true},
+		{val: "abc", set: true, err: true},
+		{val: "1.5", set: true, err: true},
+	} {
+		if c.set {
+			t.Setenv("D2SCEN_TAPSKIP", c.val)
+		} else {
+			os.Unsetenv("D2SCEN_TAPSKIP")
+		}
+		got, err := tapSkipFromEnv()
+		if c.err {
+			if err == nil || !strings.Contains(err.Error(), "D2SCEN_TAPSKIP") {
+				t.Fatalf("%q: want an error naming D2SCEN_TAPSKIP, got %v", c.val, err)
+			}
+			continue
+		}
+		if err != nil || got != c.want {
+			t.Fatalf("%q: got %d, %v; want %d", c.val, got, err, c.want)
+		}
+	}
+}
+
+// With the switch at 0 an optional quest is never given up; at 5 it is given up after the fifth park.
+func TestTapperSkipSwitch(t *testing.T) {
+	for _, c := range []struct {
+		skip   int
+		parks  int
+		giveUp bool
+	}{{0, 7, false}, {5, 4, false}, {5, 5, true}} {
+		b := &board{}
+		srv := httptest.NewServer(b.handler(t))
+		var log strings.Builder
+		tp := newTapper(srv.URL, srv.URL, "tok", "*", nil, &log)
+		tp.optionalParks = c.skip
+		tp.vnow = 100
+		got := "start"
+		for i := 0; i < c.parks; i++ {
+			got = parkAndFree(t, tp, b, "tools_of_the_trade", "malus")
+		}
+		srv.Close()
+		if c.giveUp != (got == "") {
+			t.Fatalf("skip %d after %d parks: tap %q, want given up %v", c.skip, c.parks, got, c.giveUp)
+		}
+		if strings.Contains(log.String(), "skipped optional quest") != c.giveUp {
+			t.Fatalf("skip %d after %d parks: log %q", c.skip, c.parks, log.String())
+		}
 	}
 }

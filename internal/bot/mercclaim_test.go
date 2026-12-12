@@ -59,6 +59,47 @@ func TestRogueClaimIsThePlayersOrderWhenMercAutoIsOff(t *testing.T) {
 	}
 }
 
+// The claim is an act the player orders: with merc.enabled 0 (and merc.auto 0) no order means no claim, and the player's
+// order is honoured anyway, once. Red on the merge's main guard alone, which returned on merc.enabled 0 before any order.
+func TestRogueClaimOrderOverridesMercEnabledOff(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String(), func(t *testing.T) {
+			MercClaimOrder.Store(false)
+			t.Cleanup(func() { MercClaimOrder.Store(false) })
+			q := &fakeQuests{}
+			q.set(task.QBurial, task.QuestState{Stage: task.StageCleared, Ev: task.EvMemory})
+			g := newRig(t)
+			if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.enabled": 0, "merc.auto": 0}); err != nil {
+				t.Fatal(err)
+			}
+			calls := 0
+			g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true, ClaimMerc: func(context.Context) error { calls++; return nil }}
+			g.w.set(func(w *world) { w.class, w.diff, w.area, w.level = class, 0, 1, 12 })
+			s, _ := g.w.snapshot()
+			g.r.obMu.Lock()
+			g.r.ob.lastSnap = s
+			g.r.obMu.Unlock()
+
+			if g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 0 {
+				t.Fatalf("no order, merc.enabled 0: claimed (%d)", calls)
+			}
+			if !g.r.OrderMercClaim() {
+				t.Fatal("the order was not taken")
+			}
+			if !g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 1 {
+				t.Fatalf("the player's order was not honoured with merc.enabled 0 (%d)", calls)
+			}
+			if MercClaimOrder.Load() {
+				t.Error("the order is not spent after the claim")
+			}
+			g.clock.Sleep(claimBackoff * 2)
+			if g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 1 {
+				t.Fatalf("claimed again without a new order (%d)", calls)
+			}
+		})
+	}
+}
+
 func TestMercClaimOfferNeedsBloodRavenAndNoMerc(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		for _, tc := range []struct {

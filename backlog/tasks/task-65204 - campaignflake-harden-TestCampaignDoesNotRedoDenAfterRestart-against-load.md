@@ -1,0 +1,35 @@
+---
+id: TASK-65204
+title: 'campaignflake: harden TestCampaignDoesNotRedoDenAfterRestart against load'
+status: In Progress
+assignee:
+  - credit-runner
+created_date: '2026-12-11T18:56:00Z'
+labels:
+  - bot
+  - bug
+dependencies: []
+priority: medium
+ordinal: 64601000
+card: "campaignflake"
+no_milestone: "test-only flake fix"
+branch: agent/campaignflake
+lane: next
+verified: U
+owns:
+  - "internal/bot/task_test.go"
+exclusive: []
+contracts: []
+result: "Load flake, not order dependence: a fixed 150 ms sleep raced the first campaign tick (failed about 97 of 100 runs on a loaded Tower, 0 of 100 after the fix). Not verified live."
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 test waits for the Den report instead of a fixed sleep
+<!-- AC:END -->

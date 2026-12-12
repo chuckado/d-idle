@@ -1,0 +1,71 @@
+// extractcheck feeds a tar.gz of a built Flutter .app (wrapped as didle-spike/bin/<app>) to the real update extractor and
+// reports whether it refuses it, then checks every symlink in the archive against the safe-link rule that card flutmac proposes
+// (docs/research/flutter-mac-bundle-options-2026-12-10.md, option a). Throwaway spike; the extractor is NOT changed.
+//
+//	copy to a temp dir under the repo as main.go (the .txt keeps it out of ./...), then: go run <dir>/main.go bundle.tar.gz
+package main
+
+import (
+	"archive/tar"
+	"compress/gzip"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path"
+	"strings"
+
+	"d2lod-bot/internal/didleupdate"
+)
+
+func main() {
+	f, err := os.Open(os.Args[1])
+	if err != nil {
+		panic(err)
+	}
+	defer f.Close()
+	dst, _ := os.MkdirTemp("", "extractcheck")
+	defer os.RemoveAll(dst)
+	lim := didleupdate.DefaultLimits
+	lim.Wrapper = "didle-spike"
+	err = didleupdate.ExtractTarGz(f, dst+"/out", lim)
+	fmt.Printf("ExtractTarGz refused: %v (ErrArchive=%v)\n", err != nil, errors.Is(err, didleupdate.ErrArchive))
+	if err != nil {
+		fmt.Println("  first error:", err)
+	}
+
+	// the proposed rule: symlink targets relative, no NUL/backslash, resolved against the link's own directory
+	// they stay inside the wrapper, and the first segment is a program item.
+	f.Seek(0, 0)
+	zr, _ := gzip.NewReader(f)
+	tr := tar.NewReader(zr)
+	var files, dirs, links, bad int
+	for {
+		h, err := tr.Next()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			panic(err)
+		}
+		switch h.Typeflag {
+		case tar.TypeReg:
+			files++
+		case tar.TypeDir:
+			dirs++
+		case tar.TypeSymlink:
+			links++
+			t := h.Linkname
+			name := strings.TrimPrefix(h.Name, "didle-spike/")
+			res := path.Join(path.Dir(name), t)
+			ok := t != "" && !path.IsAbs(t) && !strings.ContainsAny(t, "\x00\\") && !strings.HasPrefix(res, "../") && res != ".." && strings.SplitN(res, "/", 2)[0] == "bin"
+			if !ok {
+				bad++
+				fmt.Printf("  link outside the proposed rule: %s -> %s\n", h.Name, t)
+			}
+		default:
+			fmt.Printf("  other type %c: %s\n", h.Typeflag, h.Name)
+		}
+	}
+	fmt.Printf("archive: %d files, %d dirs, %d symlinks; symlinks violating the proposed rule: %d\n", files, dirs, links, bad)
+}

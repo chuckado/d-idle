@@ -1,0 +1,8 @@
+{
+    "schema": "watch.config/1",
+    "fadeSec": 45,
+    "frameUrl": "/stream",
+    "palFeedUrl": "/stream.pfeed",
+    "contract": "1.2",
+    "contractMin": "1.0"
+}

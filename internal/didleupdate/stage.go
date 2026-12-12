@@ -69,6 +69,7 @@ func Stage(bundle string, m Manifest, manifestSHA256, archivePath string, a Asse
 	}
 	// didlepack puts everything under didle-<version>/ (V: cmd/didlepack main.go).
 	opt.Limits.Wrapper = "didle-" + m.Version
+	opt.Limits = stageLimits(opt.Limits, runtime.GOOS)
 	if _, jerr := os.Stat(StagePath(bundle, journalName)); jerr == nil {
 		return errors.New("a swap journal exists; finish or roll back the previous update first")
 	}
@@ -211,4 +212,14 @@ func syncDir(dir string) error {
 	}
 	defer d.Close()
 	return d.Sync()
+}
+
+// stageLimits admits archive symlinks on macOS only (a .app bundle needs them); every other OS keeps the
+// regular-files-only rule whatever the caller passed.
+func stageLimits(l Limits, goos string) Limits {
+	l.AllowLinks = goos == "darwin"
+	if !l.AllowLinks {
+		l.MaxLinks = 0
+	}
+	return l
 }

@@ -21,6 +21,7 @@ type act45Game struct {
 	Viol   []string
 	Forge  int
 	cages  int
+	portal bool // Tyrael's talk opened object 566
 }
 
 func newAct45(reader bool, act int, level int) *act45Game {
@@ -151,13 +152,16 @@ func (g *act45Game) Talk(_ context.Context, npc, pick string) error {
 	case npc == task.NPCTyrael && pick == "fallen angel":
 		g.stage[task.QIzual] = task.StageDone
 	case npc == task.NPCTyrael && pick == "diablo":
+		// V run decomp75 Q5/Q6: the menu open after the kill plays the greeting that makes portal 566 (once per game).
+		if g.W.Killed[task.BossDiablo] || g.stage[task.QDiablo] >= task.StageCleared {
+			g.portal = true
+		}
 		g.stage[task.QDiablo] = task.StageDone
 	case npc == task.NPCTyrael && pick == "harrogath":
 		if !g.W.Killed[task.BossDiablo] && g.stage[task.QDiablo] < task.StageCleared {
 			g.viol("hopped before Diablo")
 		}
-		g.W.Act = 5
-		g.at(task.Harrogath)
+		g.viol("picked the row Travel to Harrogath: it exists only with word 28 bit 0 (V run decomp75 Q7)")
 	case npc == task.NPCLarzuk:
 		g.stage[task.QSiege] = task.StageDone
 	case npc == task.NPCMalah && pick == "potion" && g.W.Items[task.ItemAnyaTouched] > 0:
@@ -188,6 +192,12 @@ func (g *act45Game) Interact(_ context.Context, object string) error {
 			g.W.Items[task.ItemAnyaThawed] = 1
 		} else {
 			g.W.Items[task.ItemAnyaTouched] = 1
+		}
+	case "Harrogath portal":
+		// V run decomp73 Q9/Q10: the click moves the hero only in Act 4, with Diablo's word set and the portal open.
+		if g.W.Act == 4 && g.portal && (g.W.Killed[task.BossDiablo] || g.stage[task.QDiablo] >= task.StageCleared) {
+			g.W.Act = 5
+			g.at(task.Harrogath)
 		}
 	case "Anya's portal":
 		if !g.W.InTown || g.W.Items[task.ItemScrollRead] == 0 {
@@ -354,7 +364,7 @@ func TestAct4NoTyraelHopBeforeDiablo(t *testing.T) {
 	if _, err := ex.Tick(context.Background(), fixed{plan}); err != nil {
 		t.Fatal(err)
 	}
-	if g.W.Act != 4 || pos(g.Log, "talk:Tyrael:harrogath") >= 0 {
+	if g.W.Act != 4 || pos(g.Log, "talk:Tyrael:diablo") >= 0 || pos(g.Log, "interact:Harrogath portal") >= 0 {
 		t.Fatalf("hopped without Diablo: %v", g.Log)
 	}
 }
@@ -508,5 +518,77 @@ func TestAct45FloorsAndChain(t *testing.T) {
 		if seen[e.Quest] > 1 {
 			t.Errorf("quest %s twice in the campaign", e.Quest)
 		}
+	}
+}
+
+// The hop is a talk and then a click on Tyrael's portal (object 566); the talk alone leaves the hero in the Fortress.
+func TestAct4HopClicksTheHarrogathPortal(t *testing.T) {
+	for _, caster := range []bool{false, true} {
+		g := newAct45(true, 4, 30)
+		g.W.Caster = caster
+		g.stage[task.QIzual] = task.StageDone
+		g.stage[task.QDiablo] = task.StageDone
+		g.W.Killed[task.BossDiablo] = true
+		ex := task.NewExecutor(g, g)
+		plan := task.Plan{ID: "quest." + task.QAct4Done, Group: task.QAct4Done, Nodes: task.Handler(task.QAct4Done)}
+		for i := 0; i < 6 && g.W.Act < 5; i++ {
+			if _, err := ex.Tick(context.Background(), fixed{plan}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		ta, po := pos(g.Log, "talk:Tyrael:diablo"), pos(g.Log, "interact:Harrogath portal")
+		if g.W.Act != 5 || g.W.Area != task.Harrogath || !(ta >= 0 && ta < po) || len(g.Viol) > 0 {
+			t.Errorf("caster %v: act %d area %d log %v viol %v", caster, g.W.Act, g.W.Area, g.Log, g.Viol)
+		}
+	}
+}
+
+// A click without the talk, before Diablo's word, or outside Act 4 does not move the hero (V run decomp73 Q9/Q10).
+func TestAct4HopPortalClickWithoutTalkIsRefused(t *testing.T) {
+	for _, caster := range []bool{false, true} {
+		for name, set := range map[string]func(g *act45Game){
+			"no talk":      func(g *act45Game) { g.stage[task.QDiablo] = task.StageDone },
+			"no Diablo":    func(g *act45Game) { g.portal = true },
+			"outside act4": func(g *act45Game) { g.portal = true; g.stage[task.QDiablo] = task.StageDone; g.W.Act = 3 },
+		} {
+			g := newAct45(true, 4, 30)
+			g.W.Caster = caster
+			set(g)
+			if err := g.Interact(context.Background(), "Harrogath portal"); err != nil {
+				t.Fatal(err)
+			}
+			if g.W.Area != task.Fortress || g.W.Act >= 5 {
+				t.Errorf("caster %v %s: the click moved the hero (act %d area %d)", caster, name, g.W.Act, g.W.Area)
+			}
+		}
+	}
+}
+
+type talkFails struct{ *act45Game }
+
+func (talkFails) Talk(context.Context, string, string) error {
+	return task.Errorf(task.KindPrereq, "menu did not open")
+}
+
+// One tick of the hop is exactly the talk then the click; a failed talk never reaches the click.
+func TestAct4HopTalkThenClickInOneTickAndNoClickAfterFailedTalk(t *testing.T) {
+	mk := func() *act45Game {
+		g := newAct45(true, 4, 30)
+		g.stage[task.QIzual] = task.StageDone
+		g.W.Killed[task.BossDiablo] = true
+		return g
+	}
+	plan := task.Plan{ID: "quest." + task.QAct4Done, Group: task.QAct4Done, Nodes: task.Handler(task.QAct4Done)}
+	g := mk()
+	if _, err := task.NewExecutor(g, g).Tick(context.Background(), fixed{plan}); err != nil {
+		t.Fatal(err)
+	}
+	if len(g.Log) != 2 || g.Log[0] != "talk:Tyrael:diablo" || g.Log[1] != "interact:Harrogath portal" {
+		t.Fatalf("one tick log %v, want talk then click", g.Log)
+	}
+	g = mk()
+	_, _ = task.NewExecutor(g, talkFails{g}).Tick(context.Background(), fixed{plan})
+	if pos(g.Log, "interact:Harrogath portal") >= 0 {
+		t.Fatalf("clicked after a failed talk: %v", g.Log)
 	}
 }

@@ -47,8 +47,7 @@ func TestSimServesDashboardHealthAndStopsGracefully(t *testing.T) {
 	l.Close()
 	o := options{sim: true, data: t.TempDir(), addr: addr, instance: "t", simSpeed: 50, simSeed: 1}
 	ctx, cancel := context.WithCancel(context.Background())
-	done := make(chan error, 1)
-	go func() { done <- runSim(ctx, o, slog.New(slog.NewTextHandler(io.Discard, nil))) }()
+	done := startRun(t, cancel, func() error { return runSim(ctx, o, slog.New(slog.NewTextHandler(io.Discard, nil))) })
 	var code int
 	var body string
 	for i := 0; i < 100; i++ {

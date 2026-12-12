@@ -1,0 +1,17 @@
+{
+    "schema": "watch.uptime/1",
+    "seq": 10,
+    "now": 30,
+    "state": "progress",
+    "label": "walking to Cold Plains",
+    "sinceSec": 0,
+    "uptimePct": null,
+    "windowPct": null,
+    "windowSec": 600,
+    "progressSec": 0,
+    "deathSec": 0,
+    "recoverySec": 0,
+    "stallSec": 0,
+    "deaths": 0,
+    "text": "No time counted yet."
+}

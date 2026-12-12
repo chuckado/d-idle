@@ -343,7 +343,7 @@ func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int, in AutoInput) 
 			return Ref{v.ID, cv.ID}, v.Title, ""
 		}
 		if !ready && held == "" {
-			held = v.Title + " has no ready chunk (" + v.Why + ")"
+			held = v.Title + noReadySuffix + v.Why + ")"
 		}
 	}
 	return Ref{}, "", held

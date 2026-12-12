@@ -109,3 +109,39 @@ func TestQuestReaderReadsLiveWaypointsWithoutASave(t *testing.T) {
 		t.Errorf("waypoints %v", v.WPs)
 	}
 }
+
+// diffMem answers per difficulty: Normal's quest 6 word is Done (0x2009), Nightmare's is only the kill word (0x200a).
+type diffMem struct{ fakeMem }
+
+func (diffMem) Word(diff int, id string) (uint16, bool) {
+	if id != "sisters_to_the_slaughter" {
+		return 0, false
+	}
+	if diff == 0 {
+		return 0x2009, true
+	}
+	return 0x200a, true
+}
+
+// The hop-row gate reads the live difficulty, not Normal's word (hopgate G1). The reader is class-free; the
+// Paladin and Sorceress rows pin that the class does not move the answer.
+func TestStatusReadsTheLiveDifficulty(t *testing.T) {
+	for _, cls := range []string{"Paladin", "Sorceress"} {
+		for _, c := range []struct {
+			diff int
+			want quest.Status
+		}{{0, quest.Done}, {1, quest.Started}, {2, quest.Started}} {
+			r := newSaveQuestReader(func() string { return "" }, func() string { return cls })
+			r.mem = diffMem{}
+			r.diff = func() int { return c.diff }
+			if got := r.status("sisters_to_the_slaughter"); got != c.want {
+				t.Errorf("%s difficulty %d: status %v, want %v", cls, c.diff, got, c.want)
+			}
+		}
+	}
+	r := newSaveQuestReader(func() string { return "" }, func() string { return "" })
+	r.mem = diffMem{}
+	if got := r.status("sisters_to_the_slaughter"); got != quest.Done {
+		t.Errorf("no difficulty source: %v, want Normal's Done", got)
+	}
+}

@@ -13,15 +13,17 @@ import (
 
 func startCurrencyRig(t *testing.T, lo ladderOptions) *ladderRig {
 	t.Helper()
+	m := goalManager(t) // first: cleanup is LIFO, so the stop below runs before its dir is removed
 	ctx, cancel := context.WithCancel(context.Background())
 	t.Cleanup(cancel)
 	called := 0
 	lo.on, lo.watch, lo.viewAddr, lo.answerAddr = true, true, "127.0.0.1:0", "127.0.0.1:0"
-	rig, err := startLadder(ctx, lo, "", "", fakeEnable(t, &watch.SimClock{}, &called), goalManager(t),
+	rig, err := startLadder(ctx, lo, "", "", fakeEnable(t, &watch.SimClock{}, &called), m,
 		func() goals.Status { return goals.Status{State: goals.RunnerRunning} }, func() string { return "Rogue Encampment" }, nil)
 	if err != nil || rig == nil || rig.Hub == nil {
 		t.Fatalf("%v %v", rig, err)
 	}
+	t.Cleanup(func() { cancel(); rig.Wait() })
 	return rig
 }
 

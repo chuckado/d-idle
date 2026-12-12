@@ -1,0 +1,1 @@
+{"alerts":[{"free":true,"kind":"gear","rule":"gear","seq":1,"severity":"warn","t":12,"text":"Short Staff is broken."},{"free":true,"kind":"life","rule":"life","seq":2,"severity":"alarm","t":20,"text":"Life under 25% in Blood Moor."}],"notifications":{},"open":false,"outbound":{"consent":"","enabled":false},"schema":"watch.alerts/1","seq":2}

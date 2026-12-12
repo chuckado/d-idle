@@ -130,3 +130,11 @@ func TestUnreachableRoomSweepsTowardIt(t *testing.T) {
 		t.Fatalf("sweeps %d hints %v, want one sweep toward %v", w.sweeps, w.hints, room)
 	}
 }
+
+// Tyrael's portal is a leave object: the click waits for the area change (V run decomp73 Q7-Q10).
+func TestObjSpecsHarrogathPortalIsALeave(t *testing.T) {
+	sp, ok := objSpecs["Harrogath portal"]
+	if !ok || sp.class != quest.ObjHarrogath || sp.kind != objLeave {
+		t.Fatalf("got %+v ok %v", sp, ok)
+	}
+}

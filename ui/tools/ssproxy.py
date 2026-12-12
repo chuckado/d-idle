@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Spike helper: the uishots fixture viewer has no /api/events, the real watch server does (internal/watch http_view.go).
+This proxy forwards every GET to the fixture viewer and serves /api/events in the real wire format:
+`retry: 2000`, `event: hello`, then `event: change` with {"schema":"watch.event/1","seq":N} every PERIOD seconds, keepalive comments."""
+import http.server, socketserver, sys, time, urllib.request
+
+UP = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:18941"
+PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 18942
+PERIOD = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0
+LEVEL_EVERY = int(sys.argv[4]) if len(sys.argv) > 4 else 0  # every Nth tick also sends a `level` event (SYNTHETIC: the real server has none, U)
+
+
+class H(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        if self.path.startswith("/api/events"):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            try:
+                self.wfile.write(b'retry: 2000\nid: 0\nevent: hello\ndata: {"schema":"watch.event/1","seq":0}\n\n')
+                self.wfile.flush()
+                seq = 0
+                while True:
+                    time.sleep(PERIOD)
+                    seq += 1
+                    self.wfile.write(('id: %d\nevent: change\ndata: {"schema":"watch.event/1","seq":%d}\n\n' % (seq, seq)).encode())
+                    if LEVEL_EVERY and seq % LEVEL_EVERY == 0:
+                        self.wfile.write(('event: level\ndata: {"schema":"watch.event/1","seq":%d}\n\n' % seq).encode())
+                    self.wfile.flush()
+            except OSError:
+                return
+        try:
+            with urllib.request.urlopen(UP + self.path, timeout=5) as r:
+                body = r.read()
+                self.send_response(r.status)
+                self.send_header("Content-Type", r.headers.get("Content-Type", "application/json"))
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+        except Exception:
+            self.send_response(502)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+
+class S(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    daemon_threads = True
+
+
+S(("127.0.0.1", PORT), H).serve_forever()

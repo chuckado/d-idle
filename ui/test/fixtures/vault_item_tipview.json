@@ -1,0 +1,105 @@
+{
+ "schema": "watch.vault/1",
+ "item": {
+  "id": "v-65157f93d7ddefa4",
+  "code": "vbt",
+  "name": "Stormshield",
+  "quality": "unique",
+  "q": 7,
+  "ilvl": 19,
+  "level": 19,
+  "identified": true,
+  "base": {
+   "name": "Cap",
+   "minAC": 3,
+   "maxAC": 5,
+   "reqStr": 10,
+   "dur": 12
+  },
+  "sellPrice": 340,
+  "props": [
+   "+20 to Strength",
+   "10% Increased Attack Speed",
+   "Adds 3-9 fire damage"
+  ],
+  "state": "recorded",
+  "status": "revealed",
+  "value": 719,
+  "found": "2026-12-06T09:24:44Z",
+  "area": "Den of Evil"
+ },
+ "where": {
+  "area": "Den of Evil",
+  "time": "2026-12-06T09:24:44Z"
+ },
+ "lines": [
+  "Item level 19"
+ ],
+ "actions": {
+  "discard": {
+   "ok": true
+  },
+  "keep": {
+   "ok": false,
+   "reason": "Keeping items from the vault is not available on this hero yet"
+  },
+  "pin": {
+   "ok": true
+  },
+  "reveal": {
+   "ok": false,
+   "reason": "this bot has no Identify"
+  },
+  "sell": {
+   "ok": false,
+   "reason": "this bot has no Sell"
+  },
+  "unpin": {
+   "ok": false,
+   "reason": "not pinned"
+  }
+ },
+ "tipView": {
+  "cls": "q-unique",
+  "title": "Stormshield",
+  "lines": [
+   {
+    "k": "type",
+    "t": "Cap"
+   },
+   {
+    "k": "base",
+    "t": "Base defense: 3 to 5"
+   },
+   {
+    "k": "base",
+    "t": "Durability: 12"
+   },
+   {
+    "k": "req",
+    "t": "Required strength: 10"
+   },
+   {
+    "k": "prop",
+    "t": "+20 to Strength"
+   },
+   {
+    "k": "prop",
+    "t": "10% Increased Attack Speed"
+   },
+   {
+    "k": "prop",
+    "t": "Adds 3-9 fire damage"
+   },
+   {
+    "k": "meta",
+    "t": "Item level: 19"
+   },
+   {
+    "k": "meta",
+    "t": "Base price 340 gold (affixes add to it)"
+   }
+  ],
+  "badges": []
+ }
+}

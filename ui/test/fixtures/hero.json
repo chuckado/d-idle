@@ -1,0 +1,63 @@
+{
+    "schema": "watch.hero/1",
+    "known": true,
+    "name": "Simmy",
+    "class": "Sorceress",
+    "level": 6,
+    "area": "Rogue Encampment",
+    "life": 36,
+    "maxLife": 120,
+    "mana": 105,
+    "maxMana": 140,
+    "xp": 14175,
+    "xpLevel": 14175,
+    "xpNext": 22680,
+    "xpPct": 0,
+    "xpPerHour": null,
+    "gold": 1240,
+    "stashGold": 5300,
+    "state": "progress",
+    "stateLabel": "walking to Cold Plains",
+    "activity": "walking to Cold Plains",
+    "goal": {
+        "text": "Farm Cold Plains for 30 min",
+        "pct": 0,
+        "leftMin": 30,
+        "kills": 0,
+        "xp": 0
+    },
+    "queue": [
+        "Farm Stony Field for 20 min",
+        "Farm Dark Wood for 20 min"
+    ],
+    "why": {
+        "code": "fight",
+        "now": "Fighting in Blood Moor, my life is 72%.",
+        "change": "Life under my retreat line sends me to town; an order from you ends the fight sooner.",
+        "next": "Next: Farm Stony Field for 20 min."
+    },
+    "stats": {
+        "resists": {
+            "fire": 12,
+            "cold": 30,
+            "light": -8,
+            "poison": 5
+        },
+        "readiness": {
+            "light": "amber",
+            "area": "Blood Moor",
+            "reason": "Lightning resistance is under the line for this area."
+        },
+        "attrs": {
+            "str": 38,
+            "dex": 25,
+            "vit": 30,
+            "energy": 22
+        },
+        "defense": 214,
+        "damage": {
+            "min": 4,
+            "max": 9
+        }
+    }
+}

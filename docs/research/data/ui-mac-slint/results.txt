@@ -1,0 +1,35 @@
+# Raw lines of the lab Mac runs (2026-12-10), M4 mini, macOS 27.0.1, LG FHD 1920x1080 at 1x, console session LOCKED (see the doc).
+# real window, software renderer, scale 1: ./didle-slint --window --api 127.0.0.1:28942 --bench --snap-dir out/s1
+STARTUP new_ms=46.1 fill_ms=57.0 (model build 3.2) show_returned_ms=57.1 backend=software
+STARTUP first_event_loop_tick_ms=85.1
+STARTUP first_redraw_ms=143.9
+WINIT resized 1280x800 at 154 ms
+RSS after_start_mb=109.4
+SNAP live.png vault.png quests.png 1280x800
+RSS after_scroll_mb=115.2
+SNAPSCROLL frames=300 mean_ms=4.86 p50_ms=4.76 p95_ms=4.89 p99_ms=7.72 max_ms=25.15 size=1280x800
+IDLE live_view cpu_s=0.007 over_s=10.0 cpu_pct=0.07
+RSS idle_end_mb=115.3
+CLOSE dispatching CloseRequested -> EXIT event loop returned at 19695 ms (process exit status 0)
+# the paced loop (RedrawRequested intervals during the 5 s scroll) saw one frame: SCROLL frames=1 (locked session)
+# same with SLINT_SCALE_FACTOR=2: the OS clamps the window to the screen
+WINIT resized 2560x1600 at 148 ms, then WINIT resized 1920x928 at 148 ms; snapshot 1920x928
+RSS after_start_mb=156.3 after_scroll_mb=171.7 idle_end_mb=171.8
+SNAPSCROLL frames=300 mean_ms=7.28 p50_ms=7.19 p95_ms=7.40 p99_ms=9.84 max_ms=30.74
+# headless raster (MinimalSoftwareWindow), BENCH_SCROLL=1, 300 frames, full repaint each
+SCALE=1 scroll_frames=300 avg_frame_ms=2.65 p50=2.69 p95=2.79 max=3.73
+SCALE=2 scroll_frames=300 avg_frame_ms=8.64 p50=8.76 p95=8.96 max=9.42
+# headless first frame (layout + visible rows + raster): live 1x 11.88, vault 1x 9.78 / 10.58, quests 1x 9.44, live 2x 17.21, vault 2x 16.25 ms
+# /usr/bin/time -l, headless live: 1x peak RSS 34,177,024 bytes, 2x 55,721,984 bytes, 0.05 s real
+# pngdiff (experiments/slint-mac/pngdiff.py), Linux headless vs Mac real-window snapshot, 1x
+live    1280x800 compared=1024000 differ=0 over2=0 maxdelta=0
+vault   1280x800 compared=1024000 differ=20 (0.0020%) over2=0 maxdelta=1
+quests  1280x800 compared=1024000 differ=0 over2=0 maxdelta=0
+# Linux headless vs Mac headless, 2x
+live    2560x1600 compared=4096000 differ=1 over2=0 maxdelta=1
+vault   2560x1600 compared=4096000 differ=0
+# cold start, 6 launches each through wintool (spawn to first window in the window server), --quit-ms 3000
+software first_redraw_ms 165.7 123.1 122.1 118.6 113.6 118.9 ; first window seen ms 477.2 145.6 144.4 141.0 137.0 141.2 ; RSS at quit 109.4..110.0 MB
+femtovg  first_redraw_ms 276.7 274.9 273.9 275.2 272.0 271.0 ; first window seen ms 295.0 292.1 289.8 293.1 290.5 289.2 ; RSS at quit 109.8..110.6 MB
+# bundle: d.idle-ui.app: binary 17,380,800 bytes (bundle, ad hoc signed) / 17,482,320 (target/release), du 16,988 KB, zip (ditto) 8,280,007 bytes
+# codesign --verify --deep --strict --verbose=2: valid on disk, satisfies its Designated Requirement; flags=0x10002(adhoc,runtime)

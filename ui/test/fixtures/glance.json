@@ -1,0 +1,123 @@
+{
+    "schema": "watch.glance/1",
+    "seq": 10,
+    "sentence": {
+        "tone": "ok",
+        "word": "Walking",
+        "place": "Rogue Encampment",
+        "reason": "you ordered it, 30 min left",
+        "why": {
+            "code": "fight",
+            "now": "Fighting in Blood Moor, my life is 72%.",
+            "change": "Life under my retreat line sends me to town; an order from you ends the fight sooner.",
+            "next": "Next: Farm Stony Field for 20 min."
+        },
+        "uptime": "",
+        "voice": "",
+        "margin": "risky"
+    },
+    "needs": [
+        {
+            "id": "gear",
+            "kind": "gear",
+            "sev": "danger",
+            "text": "Weapon broken",
+            "sub": "repair is about 180 gold",
+            "actions": [
+                {
+                    "label": "Repair now",
+                    "post": "/api/repair",
+                    "body": {
+                        "why": "gear"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "raven",
+            "kind": "proposal",
+            "sev": "warn",
+            "text": "Go for Blood Raven at level 9? The level guide says so",
+            "actions": [
+                {
+                    "label": "Go now",
+                    "post": "/api/orders"
+                },
+                {
+                    "label": "Not yet",
+                    "post": "/api/journey/hold"
+                }
+            ]
+        }
+    ],
+    "health": {
+        "life": {
+            "light": "warn",
+            "word": "36/120"
+        },
+        "gear": {
+            "light": "ok",
+            "word": "sound"
+        },
+        "readiness": {
+            "light": "warn",
+            "word": "risky",
+            "detail": "Lightning resistance is under the line for this area."
+        },
+        "merc": {
+            "light": "ok",
+            "word": "Iron Wolf"
+        },
+        "supplies": {
+            "light": "ok",
+            "word": "stocked"
+        }
+    },
+    "progress": {
+        "level": {
+            "from": 7,
+            "to": 8,
+            "pct": 62,
+            "etaSeconds": 1500
+        },
+        "xpPerHour": 12400,
+        "xpSeries": [
+            8000,
+            9000,
+            9500,
+            10000,
+            11000,
+            10000,
+            12000,
+            11500,
+            12400,
+            12000,
+            13100,
+            12200,
+            11800,
+            12900,
+            13300,
+            12400,
+            12100,
+            12600,
+            13000,
+            12700,
+            12300,
+            12800,
+            13500,
+            12900,
+            12400,
+            12600,
+            12200,
+            12700,
+            12500,
+            12400
+        ],
+        "goldPerHour": 2100,
+        "goldSeries": [
+            1900,
+            2000,
+            2100
+        ]
+    }
+}

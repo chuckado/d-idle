@@ -468,7 +468,7 @@ func bossKill(r bossRunner, log func(msg string, args ...any)) func(ctx context.
 			errText = err.Error()
 		}
 		// A boss run is the board path by definition; the leveler's plain clear logs path=leveler on its combat kill line.
-		c := attempt.Classify(attempt.Input{Killed: res.Killed, Err: errText, Phases: res.Phases, Cancelled: ctx.Err() != nil})
+		c := attempt.Classify(attempt.Input{Killed: res.Killed, Err: errText, Phases: res.Phases, OwnExit: ctx.Err() != nil && bot.OwnExit(context.Cause(ctx)), Cancelled: ctx.Err() != nil})
 		log("boss run", "boss", name, "killed", res.Killed, "loot", res.Loot, "phases", strings.Join(res.Phases, ","),
 			"notes", strings.Join(res.Notes, "; "), "elapsed", res.Elapsed.Round(time.Second).String(), "bossMaxLife", res.BossMaxLife, "err", err,
 			"path", attempt.PathBoard, "class", c.Class, "cause", c.Cause, "detail", c.Detail)

@@ -107,6 +107,29 @@ func (r *Runner) leanHero(s *d2.Snapshot) bool {
 	return !in.HasTP && healingOf(in) < d.Lean.PotionsBelow
 }
 
+// leanFarFromLevel is the clvl from which a lean hero may leave the first field for the areas the kitFloor tier row opens.
+// Owner decision 2026-12-11 (docs/probes/recert-time-budget-2026-12-11.md: seed 6112, 575 minutes in Blood Moor at clvl 13+).
+// No data field says 13 (the tier's farFromLevel is 10); a new one would change the config hash, so it is a constant (U).
+const leanFarFromLevel = 13
+
+// leanFarAreas are the plan areas a lean hero at leanFarFromLevel or above may farm beside the first field: those the existing
+// kitFloor tier row opens for its healing potions (KitFloorRow.Open: the tier's fields and its farBelow rule). Empty below the
+// level or with fewer potions than the tier asks, so kitFloorWhy never contradicts the pick.
+func (r *Runner) leanFarAreas(s *d2.Snapshot) map[int]bool {
+	d := loadPovertyFarm()
+	out := map[int]bool{}
+	if s.Player.Level < leanFarFromLevel {
+		return out
+	}
+	n, fields := healingOf(r.resInput(s)), r.fieldsOfAct(s)
+	for _, st := range r.allPlanSteps(difficultyName(s.Player.Difficulty)) {
+		if !r.d.Plan.IsTown(st.Area) && d.KitFloor.Open(n, s.Player.Level, st.Area, fields, func(x int) int { return r.areaMLvl(x, s.Player.Difficulty) }) {
+			out[st.Area] = true
+		}
+	}
+	return out
+}
+
 // leanEntryWhy is the entry hold of a lean hero: it does not move on into another field below noPortalLean.entryLifePct of its life
 // (Questy entered Stony Field at 90/176 with no portal). "" = fine. A hero in town is held by the heal chore, not here.
 func (r *Runner) leanEntryWhy(s *d2.Snapshot, a int) string {

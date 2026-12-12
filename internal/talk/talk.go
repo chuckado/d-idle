@@ -111,11 +111,25 @@ func (d Adapter) Talk(ctx context.Context, npc, pick string) error {
 	return err
 }
 
-// hopRows names the quest word that gates the travel row of each act hop pick (internal/quest dialog table).
+// hopRows names the quest that gates the travel row of each act hop pick (internal/quest dialog table): the game shows
+// the row iff quest 6 / 14 bit 0 is set (reward taken; quest.Done reads that bit), not the act word, which the landing
+// writes (V run, docs/research/decomp67-act-hop-2026-12-10.md).
 var hopRows = map[[2]string]string{
-	{task.NPCWarriv, "go east"}:   "act1_done",
-	{task.NPCMeshif, "sail east"}: "act2_done",
+	{task.NPCWarriv, "go east"}:   "sisters_to_the_slaughter",
+	{task.NPCMeshif, "sail east"}: "seven_tombs",
 }
+
+// ErrHopRowAbsent means the boatman's menu has no travel row: the greeting never set quest bit 0 (hero absent at the
+// kill, or the quest refresh did not arrive). Clicking the bottom-anchored "line 2 of 3" would hit Talk, so nothing is
+// clicked; the caller's failed-try count handles it.
+var ErrHopRowAbsent = errors.New("travel row not in the menu (quest bit 0 not set)")
+
+// hopRowTries is how many times the boatman is greeted again, and hopRowWait how long each greeting is given to bring
+// the refreshed quest words (U: the 0x28 refresh lands within the speech in the game; a skipped speech may lose it).
+const (
+	hopRowTries = 3
+	hopRowWait  = 2 * time.Second
+)
 
 func (d Adapter) talkOnce(ctx context.Context, npc, pick string, flipRespec bool) error {
 	act := 0
@@ -149,6 +163,29 @@ func (d Adapter) talkOnce(ctx context.Context, npc, pick string, flipRespec bool
 	if base == nil {
 		base = func(string) quest.Status { return quest.Started }
 	}
+	if gate, isHop := hopRows[[2]string{npc, pick}]; isHop && d.Status != nil {
+		for try := 1; base(gate) != quest.Done; try++ {
+			waited := false
+			for end := d.E.Clock.Now().Add(hopRowWait); d.E.Clock.Now().Before(end) && ctx.Err() == nil; {
+				d.E.Clock.Sleep(300 * time.Millisecond)
+				if waited = base(gate) == quest.Done; waited {
+					break
+				}
+			}
+			if waited {
+				break
+			}
+			if try >= hopRowTries || ctx.Err() != nil {
+				_ = dlg.Close(ctx)
+				return fmt.Errorf("%s %q: %w", npc, pick, ErrHopRowAbsent)
+			}
+			_ = dlg.Close(ctx)
+			if err := dlg.Talk(ctx, class); err != nil {
+				_ = dlg.Close(ctx)
+				return fmt.Errorf("reopen %s: %w", npc, err)
+			}
+		}
+	}
 	respec := akaraRespecSeen.Load() != flipRespec
 	st := func(q string) quest.Status {
 		switch q {
@@ -157,10 +194,6 @@ func (d Adapter) talkOnce(ctx context.Context, npc, pick string, flipRespec bool
 				return quest.Started
 			}
 			return quest.Needed
-		case hopRows[[2]string{npc, pick}]:
-			// The caller talks to the boatman once the boss is dead; the row is in the game's menu then, whatever the
-			// "act complete" word reads (the Warriv menu lists Go East at the kill word 0x200a, V docs/d2d-probes.md).
-			return quest.Done
 		case "den_of_evil":
 			// The save lags and the reward is pending in memory: a reward claim never opens the topic list.
 			if pick == "reward" {

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+WT=$HOME/code/d2lod-wt/councilverify3
+. $HOME/d2d-lab/emu/env.sh
+export D62_EMU=$EMU PN3_TOOLS=$WT/tools/emu PYTHONPATH=$WT/tools/emu CV_JOIN=1 CV_SU=1
+cd $HOME/d2d-lab/councilverify3
+for m in all closed noland; do nice -n 19 $PY $WT/tools/emu/cf_council.py --exe $GAMEEXE --mode $m > oracle-$m.txt 2> oracle-$m.err & done
+wait
+echo ORACLE DONE

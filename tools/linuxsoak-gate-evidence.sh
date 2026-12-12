@@ -60,7 +60,9 @@ done
 c8=$(crit8 "$v"); [ "$c8" = PASS ] || why "8-tripwires=${c8:-missing}"
 last_clvl=$(grep ' progress ts=' "$L" | tail -n 1 | sed -n 's/.* clvl=\([0-9]*\).*/\1/p')
 case ${last_clvl:-} in ''|*[!0-9]*) why "final clvl unknown" ;; *) [ "$last_clvl" -ge "$H8_CLVL" ] || why "final clvl $last_clvl < $H8_CLVL" ;; esac
-h4note=$(printf '%s' "$v" | sed -n 's/.*NOTE record-only: //p')
+# criterion 10 (soakfreeze) is last on the line; FAIL(...) holds the STALLED reason. UNKNOWN (no pace log) does not fail older runs.
+vc=$(printf '%s' "$v" | sed -n 's/.* 10-vclock=\(FAIL.*\)$/\1/p'); [ -z "$vc" ] || why "10-vclock=$vc"
+h4note=$(printf '%s' "$v" | sed -n 's/.*NOTE record-only: //p' | sed 's/ 10-vclock=.*$//')
 
 echo "# Linux 8 h stand-in soak of the bound 0.1.6 release candidate bundle ($RUN_DATE)"
 echo

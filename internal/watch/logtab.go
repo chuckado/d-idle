@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"sort"
 	"strconv"
+	"sync"
 )
 
 // GET /api/log?tab=now|journal|story|alerts: the log drawer of the cockpit (web/panels/log). One tab is read per request,
@@ -42,6 +43,7 @@ type LogRow struct {
 	Text  string  `json:"text"`
 	Level string  `json:"level,omitempty"`   // alerts: the severity
 	Q     string  `json:"quality,omitempty"` // items: the quality of the pickup
+	Seq   uint64  `json:"seq,omitempty"`     // the row's place in its tab's order: newer rows have a larger number (logSeq)
 }
 
 // LogView is the reply. Rows are newest first. Note says why a tab has no rows (not unlocked, not built into this run).
@@ -50,10 +52,59 @@ type LogView struct {
 	Tab    string   `json:"tab"`
 	Rows   []LogRow `json:"rows"`
 	Note   string   `json:"note,omitempty"`
+	// Seq is the newest row number of the tab (what ?since= takes next time); it counts from 1 on each start of the engine,
+	// so a Seq below the client's cursor means "start over".
+	Seq uint64 `json:"seq"`
+}
+
+// logSeq numbers the rows of each tab the first time it sees their ids, oldest first, so a client can ask ?since=N for what
+// is newer. The underlying routes carry no counter of their own (their ids are opaque), hence the memory here.
+type logSeq struct {
+	mu   sync.Mutex
+	tabs map[string]*logSeqTab
+}
+
+type logSeqTab struct {
+	n   uint64
+	ids map[string]uint64
+	old []string // insertion order, to forget the oldest
+}
+
+const logSeqKeep = 512
+
+// number sets Seq on rows (newest first, as the view sorts them) and returns the tab's newest number.
+func (l *logSeq) number(tab string, rows []LogRow) uint64 {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.tabs == nil {
+		l.tabs = map[string]*logSeqTab{}
+	}
+	t := l.tabs[tab]
+	if t == nil {
+		t = &logSeqTab{ids: map[string]uint64{}}
+		l.tabs[tab] = t
+	}
+	for i := len(rows) - 1; i >= 0; i-- {
+		id := rows[i].ID
+		n, ok := t.ids[id]
+		if !ok {
+			t.n++
+			n = t.n
+			t.ids[id] = n
+			t.old = append(t.old, id)
+			if len(t.old) > logSeqKeep {
+				delete(t.ids, t.old[0])
+				t.old = t.old[1:]
+			}
+		}
+		rows[i].Seq = n
+	}
+	return t.n
 }
 
 // LogHandler serves LogRoute over m, the mux that holds the routes of logSource.
 func (h *Hub) LogHandler(m http.Handler) http.Handler {
+	var seqs logSeq
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			w.Header().Set("Allow", "GET, HEAD")
@@ -84,6 +135,18 @@ func (h *Hub) LogHandler(m http.Handler) http.Handler {
 		now := h.rel(h.cfg.Clock.Now())
 		logFill(&v, tab, rec.Body.Bytes(), now)
 		sort.SliceStable(v.Rows, func(i, j int) bool { return v.Rows[i].Ago < v.Rows[j].Ago })
+		v.Seq = seqs.number(tab, v.Rows)
+		if q := r.URL.Query().Get("since"); q != "" {
+			if since, err := strconv.ParseUint(q, 10, 64); err == nil {
+				keep := v.Rows[:0]
+				for _, x := range v.Rows {
+					if x.Seq > since {
+						keep = append(keep, x)
+					}
+				}
+				v.Rows = keep
+			}
+		}
 		if len(v.Rows) > logRows {
 			v.Rows = v.Rows[:logRows]
 		}

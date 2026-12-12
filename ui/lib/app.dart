@@ -1,0 +1,222 @@
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+
+import 'data/client.dart';
+import 'data/session.dart';
+import 'data/token.dart';
+import 'effects/budget.dart';
+import 'live/live_api.dart';
+import 'live/live_view_model.dart';
+import 'panels/live.dart';
+import 'panels/settings.dart';
+import 'panels/quests.dart';
+import 'panels/shell.dart';
+import 'panels/vault.dart';
+import 'state/live_model.dart';
+import 'theme/tokens.dart';
+
+/// Everything the window shares: one client, one [Session] (contract check plus the one SSE stream) and the models of the
+/// sections. The Vault model is built when its section is first opened.
+class Services {
+  Services({
+    required this.api,
+    required this.session,
+    required this.live,
+    required this.liveVm,
+    this.makeVault,
+    this.makeQuests,
+  });
+
+  factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
+    final api = ApiClient(env.addr, tokenSource: env.token);
+    final session = Session(api);
+    final live = LiveModel(api, session: session);
+    return Services(
+      api: api,
+      session: session,
+      live: live,
+      liveVm: LiveViewModel(
+        live,
+        HttpLiveApi(api, questsReferer: questsReferer),
+      ),
+      makeVault: () => VaultModel(api, session: session),
+      makeQuests: () => QuestsModel(api, session: session),
+    );
+  }
+
+  final ApiClient api;
+  final Session session;
+  final LiveModel live;
+  final LiveViewModel liveVm;
+  final VaultModel Function()? makeVault;
+  final QuestsModel Function()? makeQuests;
+  VaultModel? _vault;
+  QuestsModel? _quests;
+
+  /// The Vault model, started on first use.
+  VaultModel get vault {
+    final m = _vault;
+    if (m != null) return m;
+    final v = (makeVault ?? () => VaultModel(api, session: session))();
+    _vault = v;
+    v.run();
+    return v;
+  }
+
+  /// The Quests model, started on first use.
+  QuestsModel get quests {
+    final m = _quests;
+    if (m != null) return m;
+    final q = (makeQuests ?? () => QuestsModel(api, session: session))();
+    _quests = q;
+    q.run();
+    return q;
+  }
+
+  /// Starts the connection. Safe to call once.
+  void start() {
+    session.run();
+    live.run();
+  }
+
+  bool _disposed = false;
+
+  /// Idempotent: the app tears the services down on detach and on dispose, a test may do it too.
+  void dispose() {
+    if (_disposed) return;
+    _disposed = true;
+    _vault?.dispose();
+    _quests?.dispose();
+    liveVm.dispose();
+    live.dispose();
+    session.dispose();
+  }
+}
+
+/// Dark-first: the token palette is dark; a light theme is a second tokens file, not code.
+class DidleApp extends StatefulWidget {
+  const DidleApp({
+    super.key,
+    required this.tokens,
+    required this.services,
+    this.budget,
+    this.collapsed,
+    this.ownsServices = true,
+  });
+  final Tokens tokens;
+  final Services services;
+
+  /// Tests inject a budget with a fake clock; null builds one from the environment knobs.
+  final EffectsBudget? budget;
+  final bool? collapsed;
+
+  /// True when this app tears the services down on close (main builds them for it); a caller that shares or keeps
+  /// services passes false and disposes them itself.
+  final bool ownsServices;
+
+  @override
+  State<DidleApp> createState() => _DidleAppState();
+}
+
+class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
+  late final EffectsBudget _budget =
+      widget.budget ??
+      EffectsBudget(policy: EffectsPolicy.fromEnv(Platform.environment));
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    if (s == AppLifecycleState.detached && widget.ownsServices) {
+      widget.services.dispose();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    if (widget.ownsServices) widget.services.dispose();
+    if (widget.budget == null) _budget.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.tokens;
+    final sv = widget.services;
+    return TokenScope(
+      tokens: t,
+      child: WidgetsApp(
+        color: t.color('bg'),
+        title: 'd.idle',
+        debugShowCheckedModeBanner: false,
+        pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+          settings: settings,
+          pageBuilder: (c, _, _) => builder(c),
+        ),
+        builder: (c, _) => EffectsScope(
+          budget: _budget,
+          child: Shell(
+            forceCollapsed: widget.collapsed,
+            banner: LinkBanner(session: sv.session),
+            content: (c, section) => switch (section) {
+              'live' => LivePanel(vm: sv.liveVm),
+              'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
+              'settings' => SettingsPanel(client: sv.api, session: sv.session),
+              'quests' => QuestsPanel(model: sv.quests),
+              _ => SectionStub(
+                title: sections.firstWhere((s) => s.id == section).label,
+              ),
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The link state over every section: nothing while connected, a line while the bot is unreachable or the app is too old.
+class LinkBanner extends StatelessWidget {
+  const LinkBanner({super.key, required this.session});
+  final Session session;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: session,
+    builder: (c, _) {
+      final msg = switch (session.link) {
+        LinkState.offline => 'Bot not reachable. Retrying...',
+        LinkState.contractMismatch => 'Update needed: ${session.error}',
+        _ => '',
+      };
+      if (msg.isEmpty) return const SizedBox.shrink();
+      final t = TokenScope.of(c);
+      return Semantics(
+        liveRegion: true,
+        label: msg,
+        child: ExcludeSemantics(
+          child: Container(
+            key: const ValueKey('link-banner'),
+            padding: EdgeInsets.symmetric(
+              horizontal: t.space('x4'),
+              vertical: t.space('x2'),
+            ),
+            color: t.color('panel'),
+            child: Text(
+              msg,
+              style: TextStyle(
+                color: t.color('warn'),
+                fontSize: t.type('body'),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

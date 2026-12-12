@@ -2,6 +2,7 @@ package bot
 
 import (
 	"context"
+	"fmt"
 	"testing"
 	"time"
 
@@ -144,5 +145,61 @@ func TestSweepPassOnClearedAreaTakesATick(t *testing.T) {
 				t.Fatalf("a pass over a cleared area took %v of virtual time", g.clock.Now().Sub(start))
 			}
 		})
+	}
+}
+
+// roamloop (seed 6111, 2026-12-11): a farm reset left pending while a recovery chain swept the zone made every pass end
+// at "the farm loop ends the roam" with no pause (LevelTo, the only clearer of pending, never ran), so the lockstep
+// clock froze for hours. A pass that ends there must take a tick, and a pending reset must not outlive a recovery.
+func TestSweepPassWithPendingFarmResetTakesATick(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, recovery := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s/recovery=%v", class, recovery), func(t *testing.T) {
+				g := newRig(t)
+				g.w.set(func(w *world) { w.area, w.class = 2, class })
+				g.r.poll()
+				l := &g.r.loop
+				l.levelSlice = true
+				l.farm.pending, l.farm.pendingAt = 2, g.clock.Now()
+				l.broke.on = recovery
+				tick := time.Duration(g.r.e.Tune.Bot.TickMs) * time.Millisecond
+				for i := 0; i < 20; i++ {
+					start := g.clock.Now()
+					if err := g.r.sweepPass(context.Background(), 2); err != nil {
+						t.Fatal(err)
+					}
+					if (i == 0 || !recovery) && g.clock.Now().Sub(start) < tick { // after the drop a pass is a normal one
+						t.Fatalf("pass %d took %v of virtual time (pending %d)", i, g.clock.Now().Sub(start), l.farm.pending)
+					}
+				}
+				if recovery && l.farm.pending != 0 {
+					t.Fatalf("farm.pending %d outlived the recovery", l.farm.pending)
+				}
+				if !recovery && l.farm.pending != 2 {
+					t.Fatalf("a reset without recovery must stay pending for LevelTo, got %d", l.farm.pending)
+				}
+			})
+		}
+	}
+}
+
+// The generic guard behind roamloop: 200 acting steps at one game time force a tick; any movement of the clock resets it.
+func TestNoTimeLoopGuard(t *testing.T) {
+	g := newRig(t)
+	now := g.clock.Now()
+	fired := 0
+	for i := 0; i < 3*noTimeSteps; i++ {
+		if g.r.noTimeLoop(now) {
+			fired++
+		}
+	}
+	if fired != 2 {
+		t.Fatalf("guard fired %d times in %d frozen steps, want 2", fired, 3*noTimeSteps)
+	}
+	for i := 0; i < 3*noTimeSteps; i++ {
+		now = now.Add(time.Millisecond)
+		if g.r.noTimeLoop(now) {
+			t.Fatal("guard fired although the clock moved every step")
+		}
 	}
 }

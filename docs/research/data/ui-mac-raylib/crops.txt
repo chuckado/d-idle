@@ -1,0 +1,11 @@
+text_activity_list           402x345 differ=8.29% over2=0.000% maxdelta=2
+text_hero_name               300x70 differ=9.35% over2=0.000% maxdelta=2
+gradient_ready_box           734x65 differ=54.79% over2=0.002% maxdelta=3
+gradient_topbar              1280x58 differ=6.70% over2=0.000% maxdelta=2
+gradient_life_bar            354x12 differ=5.51% over2=0.000% maxdelta=1
+flat_background              200x40 differ=2.50% over2=0.000% maxdelta=1
+text_cells_row1              1212x24 differ=11.39% over2=0.000% maxdelta=2
+tooltip_glow_halo            330x290 differ=17.37% over2=0.000% maxdelta=2
+cell_grid                    1212x200 differ=2.86% over2=0.000% maxdelta=2
+text_activity_list_2x        804x690 differ=5.85% over2=0.000% maxdelta=2
+gradient_ready_box_2x        1468x130 differ=57.46% over2=0.000% maxdelta=2

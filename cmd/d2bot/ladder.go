@@ -21,6 +21,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"d2lod-bot/internal/access"
@@ -245,6 +246,15 @@ type ladderRig struct {
 	Pacts  *pactHolder       // the Pacts return section (pactwire.go); nil when Pacts are off
 	Senses *senses.Publisher // side-panel minimap source (sensesfeed.go); nil when senses.tier is 0
 	Ether  *etherHome        // the account's ETHER wallet (etherwire.go); nil without a vault root or an account ledger
+
+	loops sync.WaitGroup // the hub ticker, the goal-event feed, the session recorder, Pacts and ETHER: all can still write until ctx ends
+}
+
+// Wait returns when the rig's background loops have stopped; call it after cancelling the context given to startLadder.
+func (r *ladderRig) Wait() {
+	if r != nil {
+		r.loops.Wait()
+	}
 }
 
 // StopRec ends the session record (summary written); safe on a nil rig and to call twice.
@@ -453,14 +463,17 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		return nil, err
 	}
 	rig.Served = served
-	go rig.Hub.RunTicker(ctx, time.Second)
+	rig.loops.Add(1)
+	go func() { defer rig.loops.Done(); rig.Hub.RunTicker(ctx, time.Second) }()
 	if rig.Rec != nil {
-		go runSession(ctx, rig.Rec)
+		rig.loops.Add(1)
+		go func() { defer rig.loops.Done(); runSession(ctx, rig.Rec) }()
 	}
 	ch, unsub := m.Subscribe() // subscribed before startLadder returns: the first events of the run are not lost
-	go feedHub(ctx, rig.Hub, orders, rig.Fun, rig.Rec, ch, unsub, status)
+	rig.loops.Add(1)
+	go func() { defer rig.loops.Done(); feedHub(ctx, rig.Hub, orders, rig.Fun, rig.Rec, ch, unsub, status) }()
 	startPacts(ctx, l, rig, m, status, stateDir, os.Getenv)
-	startEther(ctx, rig.Ether, m, func() ether.Hero {
+	startEther(ctx, &rig.loops, rig.Ether, m, func() ether.Hero {
 		h := rig.Hub.Hero()
 		return ether.Hero{Name: h.Name, Difficulty: etherDifficulty(h.Difficulty)}
 	}, func(s string) { slog.Warn(s) })
@@ -600,6 +613,9 @@ func liveRuleKeys(st *decide.Store) []string {
 // feedHub forwards the goal manager's events (orders, deaths, kills, area changes) and a status poll to the Hub and,
 // when fun is set, to the return screen, tally strip and Codex: the
 // uptime source (docs/research/watch-screen-design.md, 3.5).
+// feedStep, when set by a test, runs at the start of each feed-loop status tick.
+var feedStep func()
+
 func feedHub(ctx context.Context, hub *watch.Hub, o *watch.GoalsOrders, fun *watch.Fun, rec *watch.Session, ch <-chan goals.Event, unsub func(), status func() goals.Status) {
 	defer unsub()
 	tick := time.NewTicker(2 * time.Second)
@@ -620,6 +636,9 @@ func feedHub(ctx context.Context, hub *watch.Hub, o *watch.GoalsOrders, fun *wat
 				fun.OnGoalEvent(ev)
 			}
 		case <-tick.C:
+			if feedStep != nil {
+				feedStep()
+			}
 			if status != nil {
 				o.OnStatus(status())
 			}

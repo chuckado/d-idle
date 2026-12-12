@@ -1,0 +1,36 @@
+---
+id: TASK-59503
+title: 'sockpath: short run dir for long temp paths, report names, tray test'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-11T14:42:00Z'
+labels:
+  - container
+  - bug
+milestone: m-23
+dependencies: []
+result: "Product fix (RunDir falls back to a short /tmp dir when the socket path would exceed the limit) plus test fixes; verified offline on the worker host under a long TMPDIR, not live."
+priority: medium
+ordinal: 58401000
+card: "sockpath"
+branch: agent/sockpath
+lane: next
+verified: U
+owns:
+  - "cmd/didlebundle"
+  - "deploy/d2d-container"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 didlebundle and d2d-container tests pass under a long TMPDIR
+<!-- AC:END -->

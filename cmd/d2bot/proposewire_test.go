@@ -21,9 +21,7 @@ func TestProposalsOnTheRealWiring(t *testing.T) {
 		level int
 	}{{"Sorceress", 7}, {"Paladin", 6}} {
 		t.Run(c.class, func(t *testing.T) {
-			ctx, cancel := context.WithCancel(context.Background())
-			t.Cleanup(cancel)
-			m := goalManager(t)
+			m := goalManager(t) // dirs first: cleanup is LIFO, so the stop runs before they are removed
 			state := t.TempDir()
 			// the player looked 10 hours ago: away
 			old, _ := json.Marshal(map[string]time.Time{"lastSeen": time.Now().Add(-10 * time.Hour)})
@@ -38,10 +36,13 @@ func TestProposalsOnTheRealWiring(t *testing.T) {
 			status := func() goals.Status {
 				return goals.Status{State: goals.RunnerRunning, Character: goals.Character{Class: c.class, Level: c.level, Area: "Blood Moor", AreaID: 2}}
 			}
+			ctx, cancel := context.WithCancel(context.Background())
+			t.Cleanup(cancel)
 			rig, err := startLadder(ctx, lo, "", state, fakeEnableFirsts(t, clk), m, status, func() string { return "Blood Moor" }, nil)
 			if err != nil || rig == nil || rig.Fun == nil || rig.Fun.Proposals == nil {
 				t.Fatalf("%v %v", rig, err)
 			}
+			t.Cleanup(func() { cancel(); rig.Wait() })
 			pd := rig.Fun.Proposals
 			view, answer := "http://"+rig.Served.View.String(), "http://"+rig.Served.Answer.String()
 			waitFor := func(what string, ok func() bool) {

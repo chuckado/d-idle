@@ -26,7 +26,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ledger as L  # noqa: E402
@@ -46,8 +46,12 @@ def new_row_problems(it):
             out.append("flip_plan.bundle (group name) is empty")
         if fp.get("window") != "2h":
             out.append('flip_plan.window must be "2h"')
-    if (L.parse_date(it["review_by"]) - L.parse_date(it["dark_since"])).days > L.MAX_REVIEW_DAYS:
-        out.append(f"review_by more than {L.MAX_REVIEW_DAYS} days after dark_since")
+    # A weekly review sets reviewed_on; the next date may then be up to 7 days after it.
+    base, cap, what = it["dark_since"], L.MAX_REVIEW_DAYS, "dark_since"
+    if it.get("reviewed_on"):
+        base, cap, what = it["reviewed_on"], 7, "reviewed_on"
+    if (L.parse_date(it["review_by"]) - L.parse_date(base)).days > cap:
+        out.append(f"review_by more than {cap} days after {what}")
     return out
 
 
@@ -122,6 +126,11 @@ def problems(items, knobs, today):
     return out
 
 
+def utc_today():
+    # CI runs in UTC; the local date made preflight say clean while CI tripped at 00:00 UTC.
+    return datetime.now(timezone.utc).date()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", default=L.default_source(ROOT), help="per-knob directory, or an old one-file ledger")
@@ -130,7 +139,7 @@ def main(argv=None):
     ap.add_argument("--base-ledger", default=None, help="ledger JSON of the merge base (default: git merge-base with origin/main)")
     ap.add_argument("--today", default=None)
     a = ap.parse_args(argv)
-    today = L.parse_date(a.today) if a.today else date.today()
+    today = L.parse_date(a.today) if a.today else utc_today()
     ps = layout_problems(a.ledger, os.path.join(os.path.dirname(os.path.abspath(a.ledger)), "darklaunch.json"))
     items = L.load_ledger(a.ledger)
     ps += problems(items, L.knob_rows(a.knobs), today)

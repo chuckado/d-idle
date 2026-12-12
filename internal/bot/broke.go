@@ -314,13 +314,38 @@ func (r *Runner) brEnd(err error, level, gold int) {
 		"secs", secs, "goldBefore", b.startGld, "goldAfter", gold, "level", level, "waitLevel", b.waitLvl)
 }
 
-// brFinish ends the open attempt with the level and gold the character has now.
-func (r *Runner) brFinish(err error) {
+// OwnExit reports whether a cancel cause is the hero's own exit from a fight (a safety town portal, chicken or crowd
+// retreat, a due town trip, death, a left game), as opposed to an outside stop (Stop, pause, new goal, re-plan, shutdown,
+// play-cap park). Such a run ended by the character's own choice: Blood Raven counts it as an attempt. Drinks are no exit.
+func OwnExit(cause error) bool {
+	var si safetyInterrupt
+	if errors.As(cause, &si) {
+		switch si.Action {
+		case SafetyTownPortal, SafetyChicken, SafetyCrowdRetreat, SafetyCrowdAbandon:
+			return true
+		}
+		return false
+	}
+	return errors.Is(cause, errTripDue) || errors.Is(cause, errDied) || errors.Is(cause, errLeftGame)
+}
+
+// brFinish ends the open attempt with the level and gold the character has now. cause is the action's cancel cause: an
+// own exit turns the cancelled run into a counted failure instead of a refund.
+func (r *Runner) brFinish(err error, cause error) {
+	err = brOutcome(err, cause)
 	level, gold := 0, 0
 	if s := r.latest(); s != nil && s.Player != nil {
 		level, gold = s.Player.Level, s.Player.Gold
 	}
 	r.brEnd(err, level, gold)
+}
+
+// brOutcome maps a cancelled run with an own-exit cause to a failure error.
+func brOutcome(err, cause error) error {
+	if err != nil && errors.Is(err, context.Canceled) && OwnExit(cause) {
+		return fmt.Errorf("own exit: %v", cause) // text only: it must not read as context.Canceled
+	}
+	return err
 }
 
 // wealthFor is the gold the recovery and poverty rules judge the hero by: purse plus stash at stage 3 of the knob

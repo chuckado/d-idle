@@ -507,7 +507,16 @@ var questItemCodes = map[string]string{"bks": task.ItemBark, "bkd": task.ItemCai
 	// the Horadric Staff parts (S misc.txt and weapons.txt codes, the set internal/loot/questcodes_test.go keeps)
 	"box": task.ItemCube, "msf": task.ItemShaft, "vip": task.ItemStaffTop, "hst": task.ItemStaff,
 	"ass": task.ItemBook, "tr1": task.ItemScroll,
-	"j34": task.ItemJade, "g34": task.ItemGolden, "bbb": task.ItemLamTome, "d33": task.ItemGidbinnRaw}
+	"j34": task.ItemJade, "g34": task.ItemGolden, "bbb": task.ItemLamTome,
+	// g33 is the Gidbinn Ormus takes; d33 is the decoy dagger (V read decomp77 Q7, Q9)
+	"g33": task.ItemGidbinnRaw}
+
+// cubeCode is the base code of the Horadric Cube (V items.txt, internal/loot HasCube).
+const cubeCode = "box"
+
+// questPickupRadius widens the pick-up radius (subtiles) for quest items that can lie further from the hero than the
+// default 30 (U: 60 is a margin over the 25 subtile Council spread, V decomp68 Q5; not measured live).
+var questPickupRadius = map[string]int{task.ItemFlail: 60}
 
 func (r *Runner) scanQuestItems(s *d2.Snapshot, out map[string]int) {
 	if r.d.Catalog == nil || s.Inventory == nil {
@@ -516,11 +525,17 @@ func (r *Runner) scanQuestItems(s *d2.Snapshot, out map[string]int) {
 	for i := range s.Inventory.Items {
 		u := &s.Inventory.Items[i]
 		// the game wears a quest weapon picked up from the ground (docs/act2.md P1), so worn counts as held
-		if u.Item == nil || u.Item.Where != d2.ContInventory && u.Item.Where != d2.ContEquipment {
+		if u.Item == nil {
 			continue
 		}
 		m, ok := r.d.Catalog.Item(u.Class)
 		if !ok {
+			continue
+		}
+		// the game keeps the Horadric Cube in the pack, the stash or its own slot (decomp77 B6); every other quest item is
+		// read from the pack or worn only
+		if w := u.Item.Where; w != d2.ContInventory && w != d2.ContEquipment &&
+			!(m.Code == cubeCode && (w == d2.ContStash || w == d2.ContCube)) {
 			continue
 		}
 		if n, ok := questItemCodes[m.Code]; ok && m.Code != "" {
@@ -733,7 +748,7 @@ func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 			}
 			return a.tag(err)
 		}
-		defer func() { r.brFinish(ret) }()
+		defer func() { r.brFinish(ret, context.Cause(ctx)) }()
 	}
 	if td := r.d.Task; td != nil && td.Boss != nil {
 		// At most one start per bossRestartGap and name: an aborted run (no kill) must not be restarted by the next
@@ -1038,7 +1053,11 @@ func (a taskActs) PickUp(ctx context.Context, item string) error {
 	if a.r.e.Tune.Quests.StepExec == 1 && isQuestItemName(item) && a.packHolds(item) {
 		return nil
 	}
-	rep, err := a.r.d.Loot.PickUp(ctx, PickOpts{Radius: 30, Names: []string{item}})
+	radius := 30
+	if r, ok := questPickupRadius[item]; ok {
+		radius = r
+	}
+	rep, err := a.r.d.Loot.PickUp(ctx, PickOpts{Radius: radius, Names: []string{item}})
 	if err == nil && rep.Picked == 0 {
 		// nothing was taken: say so, so a step that clicks a stand first (the Malus) can tell "not on the ground" from "done" (V lab
 		// 2026-11-23: a pick-up that took nothing returned nil and the board step was only "still needed")

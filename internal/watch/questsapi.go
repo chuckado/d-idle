@@ -1,6 +1,9 @@
 package watch
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"net/http"
 	"os"
 	"strings"
@@ -60,6 +63,19 @@ func NewQuestsAPI() *QuestsAPI { return &QuestsAPI{} }
 
 func (a *QuestsAPI) Bind(d QuestsDesk) { a.mu.Lock(); a.d = d; a.mu.Unlock() }
 
+// version fingerprints what a quest panel shows that is not a clock reading (no history, strip or meter), the probe of the
+// "quests" event topic. U: a field of these that changes every tick would make the topic fire on every pass.
+func (a *QuestsAPI) version() string {
+	d := a.desk()
+	if d == nil {
+		return ""
+	}
+	v := d.View()
+	b, _ := json.Marshal([]any{v.Enabled, v.Paused, v.Mode, v.AutoStart, v.Offers, v.Quests, v.Running, v.Awaiting, v.Choice, v.Choices, v.Blocked, v.HandIn, v.Needs})
+	sum := sha256.Sum256(b)
+	return hex.EncodeToString(sum[:8])
+}
+
 func (a *QuestsAPI) desk() QuestsDesk { a.mu.Lock(); defer a.mu.Unlock(); return a.d }
 
 // Handler serves the viewer GET.
@@ -75,7 +91,8 @@ func (a *QuestsAPI) Handler() http.Handler {
 			return
 		}
 		w.Header().Set("Cache-Control", "no-store")
-		writeJSON(w, 200, d.View())
+		v := d.View()
+		writeJSON(w, 200, questsReply{View: v, Words: questWordsOf(v)})
 	}))
 }
 

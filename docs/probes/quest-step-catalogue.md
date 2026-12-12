@@ -78,7 +78,7 @@ MISSING by cause: F2 1; F3 15; bot 9; (F<n> is a fork verb request, docs/probes/
 | 3 | `lam_esen/tome/talk_alkor` | chunk: drill.act3.lam_esen | RED |  |
 | 3 | `blade_old_religion/gidbinn/travel_flayer_jungle` | chunk: drill.act3.blade | RED |  |
 | 3 | `blade_old_religion/gidbinn/take_gidbinn` | chunk: drill.act3.blade | RED |  |
-| 3 | `blade_old_religion/gidbinn/talk_hratli` | chunk: drill.act3.blade | RED |  |
+| 3 | `blade_old_religion/gidbinn/talk_ormus` | chunk: drill.act3.blade | RED |  |
 | 3 | `golden_bird/bird/talk_meshif` | chunk: drill.act3.golden_bird | BLOCKED |  |
 | 3 | `golden_bird/bird/talk_alkor` | chunk: drill.act3.golden_bird | BLOCKED |  |
 | 3 | `blackened_temple/council/travel_travincal` | chunk: drill.act3.council | RED |  |

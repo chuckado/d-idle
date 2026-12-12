@@ -16,7 +16,7 @@ No game was run. Table rows quoted below are copied from that dump (items, runes
 | gear scoring | `internal/leveler/score.go` `ChooseGear` | one number per item: base defence/damage plus stat list weights (life 0.6, mana 0.3, res 1.2 each, FCR 1.5, all skills 40, class skill 30, tab skill 25, MF 0.15 ...), hidden-affix guess when unidentified (magic 8, rare 20, set 25, unique 30, crafted 18), superior x1.15, ethereal x1.25 | no runeword awareness, no breakpoints, no per-class stat priority, ethereal bonus is questionable (can't repair eth, see 4.4) |
 | `internal/gear` | `gear.go`, `ammo.go` | weapon/ammo model, builds; NOT item rating | n/a |
 | belt | `internal/town/belt/plan.json` | clvl 1-12 columns hp,hp,mp,hp, max tier 2; 13-30 tier 4; 31-60 `hp,hp,mp,rv` tier 5; 61+ `hp,rv,mp,rv` | see section 6 |
-| merc | `internal/town/merc.go` | hire flow V live (Palli clvl 13: row cost 360, one click hires); revive flow documented in `docs/progression/merc.md`, not coded | revive budget policy missing |
+| merc | `internal/town/merc.go` | hire flow V live (Palli clvl 13: paid 350 (not 360, docs/research/merc-hire-price-correction-2026-12-11.md), one click hires); revive flow documented in `docs/progression/merc.md`, not coded | revive budget policy missing |
 | runeword data | `data.DB.Runewords`, `RunewordAvailableOffline` | reads runes.txt; treats the 23 ladder-flagged rows as NOT offline | **probably wrong, see 3.1** |
 | old runeword plan | `docs/plan/data/runewords.json` | rune lists correct (checked against runes.txt below), thin | superseded by section 5 |
 

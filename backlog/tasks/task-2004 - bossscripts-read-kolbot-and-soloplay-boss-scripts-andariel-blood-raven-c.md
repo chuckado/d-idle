@@ -19,6 +19,8 @@ owns:
   - "docs/research/priorart/bossscripts.md"
 exclusive: []
 contracts: []
+branch: agent/bossscripts
+result: "docs/research/priorart/bossscripts.md: 11 boss scripts read in local clones (kolbot f74106d, SoloPlay cf741fd), tagged V/S/U, register row proposals included; fight logic in the generic Attack layer not read; offline, no live verification."
 ---
 
 ## Description
@@ -29,6 +31,6 @@ Why: register row P007 is a High relevance source we only skimmed or never opene
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
-- [ ] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
+- [x] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
+- [x] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
 <!-- AC:END -->

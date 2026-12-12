@@ -1,11 +1,11 @@
 ---
 id: TASK-2009
 title: 'codexchecks: read the d2-114d-codex behaviour check corpus and trace recorder'
-status: To Do
+status: In Progress
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
-updated_date: '2026-12-05T12:00:00Z'
+updated_date: '2026-12-12T15:54:00Z'
 labels:
   - docs
   - research
@@ -15,9 +15,10 @@ ordinal: 1815000
 card: "codexchecks"
 no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
+branch: agent/codexchecks
 owns:
   - "docs/research/priorart/codexchecks.md"
-result: "Read the codex check format and corpus shape through the GitHub API; note section 3; ten scenarios proposed as card 2259. Nothing run; no clone; nothing copied."
+result: "Note docs/research/priorart/codexchecks.md: check format (script, no expected values), corpus counts from the tree, licences (MIT tools, CC BY 4.0 checks), about 20 combat checks, ten rebuild candidates for card 2259. Read through the GitHub API only; nothing run, no clone, nothing copied. Not verified live."
 verified: U
 exclusive: []
 contracts: []

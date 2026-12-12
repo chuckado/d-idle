@@ -337,3 +337,58 @@ func TestExpOf(t *testing.T) {
 		t.Fatalf("ExpFile = %d %v", exp, err)
 	}
 }
+
+// Act IV words follow game.exe (V run decomp73): word 26 = Terror's End, word 27 = Hell's Forge. Paladin (class 3) and
+// Sorceress (class 1) differ only in the class byte; the table is not build-specific.
+func TestAct4QuestWordsFollowGameExe(t *testing.T) {
+	for _, class := range []byte{3, 1} {
+		read := func(w26, w27 uint16) Difficulty {
+			p, err := Decode(build("Fix", 1, func(h []byte) { h[0x28] = class; setQ(h, 0, 26, w26); setQ(h, 0, 27, w27) }))
+			if err != nil {
+				t.Fatal(err)
+			}
+			return p.Difficulty[0]
+		}
+		n := read(0x2001, 0)
+		if !n.Quest("terrors_end").Done || n.Quest("hellforge").Done {
+			t.Errorf("class %d word 26 = 0x2001: terrors_end %v hellforge %v", class, n.Quest("terrors_end").Done, n.Quest("hellforge").Done)
+		}
+		n = read(0, 0x2002)
+		if n.Quest("hellforge").Done || n.Quest("terrors_end").Done {
+			t.Errorf("class %d word 27 = 0x2002 must not read Done", class)
+		}
+		if n = read(0, 0x2001); !n.Quest("hellforge").Done || n.Quest("terrors_end").Done {
+			t.Errorf("class %d word 27 = 0x2001: hellforge %v terrors_end %v", class, n.Quest("hellforge").Done, n.Quest("terrors_end").Done)
+		}
+	}
+}
+
+// TestQuestStridePerDifficulty ties the per-difficulty stride (96 bytes) to hand-computed absolute
+// offsets, so a wrong stride in setQ or in the decoder fails (whop-offsets-check-2026-12-10, section 3).
+func TestQuestStridePerDifficulty(t *testing.T) {
+	words := [3]uint16{0x2009, 0x200a, 0x2001}
+	b := build("Fix", 1, func(h []byte) {
+		for d, w := range words {
+			setQ(h, d, 6, w) // word 6 = sisters_to_the_slaughter
+		}
+	})
+	for d, off := range [3]int{0x165, 0x1c5, 0x225} {
+		if got := binary.LittleEndian.Uint16(b[off:]); got != words[d] {
+			t.Fatalf("diff %d: byte offset %#x holds %#x, want %#x", d, off, got, words[d])
+		}
+	}
+	p, err := Decode(b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := [3]struct{ granted, started bool }{{true, false}, {false, false}, {true, false}}
+	for d, w := range words {
+		q := p.Difficulty[d].Quest("sisters_to_the_slaughter")
+		if q.Word != w {
+			t.Errorf("diff %d: word %#x, want %#x", d, q.Word, w)
+		}
+		if q.RewardGranted != want[d].granted {
+			t.Errorf("diff %d: RewardGranted %v, want %v", d, q.RewardGranted, want[d].granted)
+		}
+	}
+}

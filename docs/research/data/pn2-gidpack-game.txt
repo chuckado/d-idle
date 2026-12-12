@@ -1,0 +1,450 @@
+seed 1 diff 0 altar (4462, 3287) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xdd1e23e,0x1ba79142 roll_seed 0xfe42f8a,0x34ebbe5b champions_arg 1
+seed 2 diff 0 altar (5587, 4292) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x6bb7a6ee,0x48ec9839 roll_seed 0x8be10e,0x691fb8e9 champions_arg 1
+seed 3 diff 0 altar (4787, 2702) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0x3865133,0x4a0e6a3f roll_seed 0xd9c852f7,0x61723e99 champions_arg 1
+seed 4 diff 0 altar (5192, 3602) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26] made_flag 1 gamestream 0xfeec885f,0x295954cd roll_seed 0xecd84e3c,0x547f5ebd champions_arg 1
+seed 5 diff 0 altar (4872, 3602) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0xdf793252,0x5dbda04e roll_seed 0xdf8fce20,0xadbe798 champions_arg 1
+seed 6 diff 0 altar (4782, 3127) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0xb9f9d59b,0x4fdce3a9 roll_seed 0x980382a,0x619ff69 champions_arg 1
+seed 7 diff 0 altar (5907, 3652) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0xf4494f01,0x1f188b63 roll_seed 0xafd8ae04,0x52f3104b champions_arg 1
+seed 8 diff 0 altar (5512, 3922) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xde3481e0,0x120c85d7 roll_seed 0xe2ff674f,0x604f2dbe champions_arg 1
+seed 9 diff 0 altar (5512, 2962) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0x29e86df9,0x179c879e roll_seed 0x9e84c645,0x51264213 champions_arg 1
+seed 10 diff 0 altar (5512, 3442) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0xc0becbb4,0x503ef35b roll_seed 0x2ca0c408,0x2601c765 champions_arg 1
+seed 11 diff 0 altar (5192, 3602) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26] made_flag 1 gamestream 0xc9bb1ae8,0x3b78f3ab roll_seed 0x9b7240eb,0x2385bf36 champions_arg 1
+seed 12 diff 0 altar (5102, 3607) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0xd80c081e,0x474e0f1f roll_seed 0x11f82ccd,0x15098ffe champions_arg 1
+seed 13 diff 0 altar (4627, 3822) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [17] made_flag 1 gamestream 0xa3d779e8,0x106bb861 roll_seed 0xeda18063,0x243c5c6a champions_arg 1
+seed 14 diff 0 altar (4782, 4247) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0xb9cc081f,0x57d47fac roll_seed 0xa245f2fc,0x45759dbe champions_arg 1
+seed 15 diff 0 altar (5832, 3762) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [7] made_flag 1 gamestream 0x6e39c31f,0x112a42b roll_seed 0x23ea2379,0x3c6a5a1 champions_arg 1
+seed 16 diff 0 altar (5192, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0xb1ac64ce,0x47b6a340 roll_seed 0xe25dda97,0x63c35c69 champions_arg 1
+seed 17 diff 0 altar (4872, 3762) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [18] made_flag 1 gamestream 0xc436b2ab,0x7b2ef73 roll_seed 0x5376ea3e,0x4393e926 champions_arg 1
+seed 18 diff 0 altar (5102, 3607) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x1925352d,0x264ddd0d roll_seed 0x4197f383,0x18c860d champions_arg 1
+seed 19 diff 0 altar (5107, 3342) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [25] made_flag 1 gamestream 0x1b118ad7,0x3d4d3ef0 roll_seed 0x99c76522,0x19707b15 champions_arg 1
+seed 20 diff 0 altar (4782, 3927) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [17] made_flag 1 gamestream 0xb646bab8,0x4a8807ba roll_seed 0x709134c5,0x38b9ff1c champions_arg 1
+seed 21 diff 0 altar (5192, 3122) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xa8fb5cd2,0x3290c133 roll_seed 0xe1666170,0x18e73d23 champions_arg 1
+seed 22 diff 0 altar (5192, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18] made_flag 1 gamestream 0x269e679c,0x184ff7f7 roll_seed 0x9e5e6144,0x1355e3c7 champions_arg 1
+seed 23 diff 0 altar (5192, 3282) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [18] made_flag 1 gamestream 0x2e1a5d69,0x20a4367c roll_seed 0x1ce23225,0xc6e3195 champions_arg 1
+seed 24 diff 0 altar (4872, 3282) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [17] made_flag 1 gamestream 0x42d3444c,0x1e286298 roll_seed 0x28ae6b6b,0x3f686108 champions_arg 1
+seed 25 diff 0 altar (5102, 3287) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [17] made_flag 1 gamestream 0x18f1ea7d,0x6574f16 roll_seed 0x7bd64b6c,0x11a019ab champions_arg 1
+seed 26 diff 0 altar (5192, 3922) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x6916a64a,0x547005c roll_seed 0xcac3b64f,0x64d3dc9a champions_arg 1
+seed 27 diff 0 altar (4552, 3442) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x83cf317e,0x4eaad53d roll_seed 0x1c974b83,0x236cb957 champions_arg 1
+seed 28 diff 0 altar (5832, 3922) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0xe858281c,0x1fe8a71 roll_seed 0xd34f177e,0x4ab1fbc8 champions_arg 1
+seed 29 diff 0 altar (5422, 2967) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x87237586,0x5ec5494e roll_seed 0xa3b6e6d2,0x24acf52d champions_arg 1
+seed 30 diff 0 altar (5102, 3927) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x33da5c54,0x18b8d86c roll_seed 0x2036b6e7,0x3ea5faed champions_arg 1
+seed 31 diff 0 altar (4787, 3812) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xde26379b,0x548f15de roll_seed 0x61e4b2d2,0x2f30e9e7 champions_arg 1
+seed 32 diff 0 altar (4782, 3287) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0x1865cd27,0x3774ae1f roll_seed 0xfcccf000,0x5c0a38ac champions_arg 1
+seed 33 diff 0 altar (5102, 3607) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0xc0c73f5a,0x36ef1c0c roll_seed 0x105c30cb,0x14eb6825 champions_arg 1
+seed 34 diff 0 altar (5512, 3922) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xb73761c8,0x346753b4 roll_seed 0xbc7a57d0,0xe560abb champions_arg 1
+seed 35 diff 0 altar (5512, 2642) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x4c220e4e,0x341013f5 roll_seed 0xbf79ea3e,0x23caa166 champions_arg 1
+seed 36 diff 0 altar (5512, 3122) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25] made_flag 1 gamestream 0x7c9e4fd6,0x3ad133fc roll_seed 0x7a106b7e,0x37761dca champions_arg 1
+seed 37 diff 0 altar (5192, 3442) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x5e9e90ec,0x49d460f9 roll_seed 0xf00d6753,0x2e9214cb champions_arg 1
+seed 38 diff 0 altar (5422, 2967) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [7] made_flag 1 gamestream 0xf4c7a610,0x1c9f16c8 roll_seed 0x7a1283a6,0x3c0e9aaa champions_arg 1
+seed 39 diff 0 altar (4787, 3342) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0x5ec7baaf,0x3d32edad roll_seed 0x8120166e,0x63b71dc9 champions_arg 1
+seed 40 diff 0 altar (5192, 3762) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0x843e3c7a,0x69733193 roll_seed 0x55a4dda,0x67ac7e2d champions_arg 1
+seed 41 diff 0 altar (5832, 3762) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x3d614216,0x4f972272 roll_seed 0xb3d9fa1c,0x23301a56 champions_arg 1
+seed 42 diff 0 altar (5107, 3502) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0xd6310fc,0x219d36c roll_seed 0x454cca82,0x4e3a71f champions_arg 1
+seed 43 diff 0 altar (5107, 3812) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x85ae0467,0x4366878c roll_seed 0x96fbd69d,0x594779ba champions_arg 1
+seed 44 diff 0 altar (5102, 3607) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26] made_flag 1 gamestream 0xba325e1d,0x2b4e86ca roll_seed 0x4a8d28b,0x273bcc34 champions_arg 1
+seed 45 diff 0 altar (5102, 3447) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0x2dee5011,0x39ccfefe roll_seed 0xaf818f5e,0x451a59f0 champions_arg 1
+seed 46 diff 0 altar (4782, 4247) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0xfabbb35c,0x63f5cbe0 roll_seed 0xfc26fb33,0x34ba76db champions_arg 1
+seed 47 diff 0 altar (5192, 3442) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0x5fbc1d51,0x6573cf00 roll_seed 0xca5fddec,0x6407288e champions_arg 1
+seed 48 diff 0 altar (5192, 3762) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x9d4735b3,0x618918e4 roll_seed 0x3d33c2ba,0x34089984 champions_arg 1
+seed 49 diff 0 altar (5107, 3492) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x2ac269c4,0xe11de98 roll_seed 0xea201141,0x48f67d05 champions_arg 1
+seed 50 diff 0 altar (4872, 2962) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25] made_flag 1 gamestream 0xb6f8fcea,0x4429bc2b roll_seed 0x98c5ac12,0x12c5bfba champions_arg 1
+seed 51 diff 0 altar (5192, 3442) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x5be570d8,0x569adca5 roll_seed 0x33394390,0x42433084 champions_arg 1
+seed 52 diff 0 altar (5267, 3972) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [25] made_flag 1 gamestream 0x35b148b4,0x1f63e23e roll_seed 0x2964cc5a,0x4b6efcd2 champions_arg 1
+seed 53 diff 0 altar (4552, 3282) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [18] made_flag 1 gamestream 0xa340e83d,0x2899963c roll_seed 0x55364a24,0x24fdfbee champions_arg 1
+seed 54 diff 0 altar (5587, 3332) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0x63555201,0x256a53a4 roll_seed 0xede8f8c6,0x1c4aefea champions_arg 1
+seed 55 diff 0 altar (5427, 3982) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [26] made_flag 1 gamestream 0xbe06e975,0x1f376215 roll_seed 0xbd146245,0x6a7288ff champions_arg 1
+seed 56 diff 0 altar (5907, 4132) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0xb8841fc6,0x3efef424 roll_seed 0x9e54bd7b,0x63e32d43 champions_arg 1
+seed 57 diff 0 altar (5192, 2962) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x470403a9,0x52090959 roll_seed 0x339f6b7f,0x6471e03a champions_arg 1
+seed 58 diff 0 altar (4782, 3127) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [7] made_flag 1 gamestream 0x114ccf78,0x5f306cf9 roll_seed 0x8f956354,0x25d90f19 champions_arg 1
+seed 59 diff 0 altar (5102, 3607) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0xddd5229d,0x401cd9f6 roll_seed 0xf6f19f0b,0x425ba204 champions_arg 1
+seed 60 diff 0 altar (5512, 4082) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0x2c114f16,0x1f1d478e roll_seed 0x79bcf79f,0x5fbe2225 champions_arg 1
+seed 61 diff 0 altar (5832, 2962) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x67353198,0x136c6b75 roll_seed 0x195308f8,0x3e21e950 champions_arg 1
+seed 62 diff 0 altar (5832, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0x34242442,0x16febb49 roll_seed 0x64c743da,0x1366a64b champions_arg 1
+seed 63 diff 0 altar (5192, 3282) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [7] made_flag 1 gamestream 0xb2e2e293,0x4c7d4a19 roll_seed 0xdb281451,0x35c7fba0 champions_arg 1
+seed 64 diff 0 altar (5422, 2967) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0x518133a9,0x6cee343 roll_seed 0x529fe267,0x57191d4e champions_arg 1
+seed 65 diff 0 altar (4787, 3172) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0x6f4a841a,0x47065d41 roll_seed 0x2c9bc18c,0x38a45563 champions_arg 1
+seed 66 diff 0 altar (4467, 3182) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0x4ced8756,0x42eeb207 roll_seed 0x7180fa2c,0x7fa335f champions_arg 1
+seed 67 diff 0 altar (5742, 3447) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x52ec1dee,0x4429237d roll_seed 0x4dabc10,0x43bac283 champions_arg 1
+seed 68 diff 0 altar (4872, 3442) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x52fb2861,0x1826dbcc roll_seed 0x9974d16c,0x11e5632b champions_arg 1
+seed 69 diff 0 altar (5512, 3442) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [18] made_flag 1 gamestream 0x800a0080,0x5c5cc464 roll_seed 0xd63aed5a,0x29277e8e champions_arg 1
+seed 70 diff 0 altar (5832, 3762) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [18] made_flag 1 gamestream 0x25178c39,0x3be35ccd roll_seed 0x9dd3ef7c,0x521378dc champions_arg 1
+seed 71 diff 0 altar (5192, 3602) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0x8bad0f91,0x5b1ab12 roll_seed 0xe2964294,0x1d748c96 champions_arg 1
+seed 72 diff 0 altar (4782, 4087) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [7] made_flag 1 gamestream 0x1c78e2ee,0x48c49494 roll_seed 0x5ec14339,0x579782c6 champions_arg 1
+seed 73 diff 0 altar (5107, 3342) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x4e950ea,0x37d5c01c roll_seed 0x808180a5,0xe73136b champions_arg 1
+seed 74 diff 0 altar (5512, 4242) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x97b101bf,0x54adca19 roll_seed 0xf3871220,0x3cc56ab5 champions_arg 1
+seed 75 diff 0 altar (5102, 3607) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0xb2ef47fc,0x17c94593 roll_seed 0xde78aa54,0x5b991a99 champions_arg 1
+seed 76 diff 0 altar (4947, 3332) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0xac97679c,0x348be7d7 roll_seed 0xee93b5cb,0x3fd20f8c champions_arg 1
+seed 77 diff 0 altar (5267, 3652) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0xb98fc176,0x7f88033 roll_seed 0x83c8ad4f,0x409e760a champions_arg 1
+seed 78 diff 0 altar (5192, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0xcdf35107,0x6242c55f roll_seed 0xcc50ea59,0x8e5c0d9 champions_arg 1
+seed 79 diff 0 altar (4627, 3652) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0xf6b6421b,0x65d8568d roll_seed 0xf7ac131,0x2ace7262 champions_arg 1
+seed 80 diff 0 altar (5512, 4242) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0x6879a86,0x2a1a01ec roll_seed 0xca6c8d41,0x643ce5f7 champions_arg 1
+seed 81 diff 0 altar (5512, 4082) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [25] made_flag 1 gamestream 0x6b6c6f58,0x49e7273d roll_seed 0x9a72da91,0x46aaf783 champions_arg 1
+seed 82 diff 0 altar (5832, 4242) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x7c6bc384,0x2c721972 roll_seed 0xab26ca6a,0x5044df35 champions_arg 1
+seed 83 diff 0 altar (4782, 3607) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0xadb69d1a,0x2c496b2b roll_seed 0x42ab63b3,0x61b47597 champions_arg 1
+seed 84 diff 0 altar (5512, 4562) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x13fbb11c,0x759ba56 roll_seed 0x34b4ce10,0x362c181c champions_arg 1
+seed 85 diff 0 altar (5832, 4082) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x1b11ad3d,0xb1edde2 roll_seed 0xf56e07d0,0x3cd4ef1f champions_arg 1
+seed 86 diff 0 altar (5512, 4242) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [7] made_flag 1 gamestream 0xb7481611,0x559d72c4 roll_seed 0xc8de94cc,0x14e07719 champions_arg 1
+seed 87 diff 0 altar (5832, 2962) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0xdc28ee67,0x243f9f97 roll_seed 0x6154802c,0x205dae3b champions_arg 1
+seed 88 diff 0 altar (5832, 3762) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0xc7339805,0x4cdfc2d2 roll_seed 0xa43c72c,0x2b749d9b champions_arg 1
+seed 89 diff 0 altar (5512, 3602) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x9bdfbbaa,0x3a81fac7 roll_seed 0x9eb48fb3,0x69c0ad41 champions_arg 1
+seed 90 diff 0 altar (5512, 3282) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0xe75272f4,0x56b70bd1 roll_seed 0xbdfd3837,0x41d7fb7d champions_arg 1
+seed 91 diff 0 altar (4872, 2962) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x8b8e2410,0x36dd1ff4 roll_seed 0xe93ab9da,0x38f49945 champions_arg 1
+seed 92 diff 0 altar (4872, 3282) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x63e7d6b8,0x1add04db roll_seed 0x757c3b9e,0x3ff59dcd champions_arg 1
+seed 93 diff 0 altar (5102, 3287) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xc27b14b2,0x33237d68 roll_seed 0x6adc5b31,0x120b5b02 champions_arg 1
+seed 94 diff 0 altar (4462, 3767) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0x6a16ba9d,0x2ba4769c roll_seed 0x6292ebd5,0x4787d452 champions_arg 1
+seed 95 diff 0 altar (5102, 3287) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x4ac05e3e,0x5763d16d roll_seed 0xbe193877,0x3884fdb3 champions_arg 1
+seed 96 diff 0 altar (5192, 3602) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0x77cc50d1,0x2727e9c0 roll_seed 0x9435059f,0x3994d6 champions_arg 1
+seed 97 diff 0 altar (4782, 2967) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0xa32bdfd0,0x2ec20707 roll_seed 0xb9594169,0x36b7c686 champions_arg 1
+seed 98 diff 0 altar (4782, 3927) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xe7794d6,0x18dea14a roll_seed 0x85d0bebc,0x1777f45a champions_arg 1
+seed 99 diff 0 altar (4467, 3182) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0xcd47809e,0x3d87d1ca roll_seed 0x24aa7937,0x1b991baf champions_arg 1
+seed 100 diff 0 altar (4872, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0x5515b673,0x65528e9a roll_seed 0xdd0ac341,0x1feaa21a champions_arg 1
+seed 101 diff 0 altar (4787, 4142) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0x160280d1,0x3901f2ae roll_seed 0xe41629a6,0x61e6779e champions_arg 1
+seed 102 diff 0 altar (5192, 3442) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7] made_flag 1 gamestream 0xd09b3c83,0x1e3e4cee roll_seed 0x28d356b2,0x386eba2c champions_arg 1
+seed 103 diff 0 altar (5587, 4132) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x7f6e5f8c,0x1eeeb725 roll_seed 0xbcb52dc0,0x1c50e415 champions_arg 1
+seed 104 diff 0 altar (5192, 3922) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x96c10048,0x67bf5274 roll_seed 0xcff805ea,0x5d8b8b98 champions_arg 1
+seed 105 diff 0 altar (4627, 3502) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [27] made_flag 1 gamestream 0xb3577860,0x158b5d27 roll_seed 0x821b4128,0x3aeb7c77 champions_arg 1
+seed 106 diff 0 altar (5512, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [26] made_flag 1 gamestream 0xe2fc47c,0xecfa06 roll_seed 0xe9e4a7d5,0x60e998fd champions_arg 1
+seed 107 diff 0 altar (4467, 3972) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [26] made_flag 1 gamestream 0xa9fbbdcc,0x52faaa0 roll_seed 0x46892356,0x1a2f47c2 champions_arg 1
+seed 108 diff 0 altar (5832, 4242) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x785969f,0x262584e3 roll_seed 0xdebcd7b7,0x38248065 champions_arg 1
+seed 109 diff 0 altar (4872, 3922) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0xcbb6289,0x28508440 roll_seed 0xe8fe5059,0x735a58d champions_arg 1
+seed 110 diff 0 altar (5512, 4562) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18] made_flag 1 gamestream 0xe0f87434,0x346a6857 roll_seed 0xe315fe3e,0x5b720c22 champions_arg 1
+seed 111 diff 0 altar (5102, 3287) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0x90a08d89,0x10d709be roll_seed 0xaf326922,0x36dec129 champions_arg 1
+seed 112 diff 0 altar (4467, 3972) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x18f18cc3,0x3396515a roll_seed 0xf25f245f,0x3ad1967a champions_arg 1
+seed 113 diff 0 altar (5102, 3287) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [17] made_flag 1 gamestream 0x29c4d566,0x2b790694 roll_seed 0x8479371e,0x23ee8030 champions_arg 1
+seed 114 diff 0 altar (5832, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x446dd0c4,0x52ba458e roll_seed 0x995df24d,0x2e332f0a champions_arg 1
+seed 115 diff 0 altar (5587, 3812) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0xd137b1ce,0x44235b12 roll_seed 0xc82c538f,0x663cdcdb champions_arg 1
+seed 116 diff 0 altar (5907, 3652) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0x18dc3a5d,0x36636c15 roll_seed 0xcad2a141,0x761b3b5 champions_arg 1
+seed 117 diff 0 altar (4872, 3122) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x331f4490,0x59c2712d roll_seed 0x5965e932,0x5ec2f52d champions_arg 1
+seed 118 diff 0 altar (5192, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0x735c2945,0x4bf15bec roll_seed 0xbf75a5f2,0x58a6a8b9 champions_arg 1
+seed 119 diff 0 altar (5267, 3502) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0x92fbfd6a,0xb231fdb roll_seed 0x21ed21af,0x64103a0c champions_arg 1
+seed 120 diff 0 altar (4462, 3927) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x46e444f0,0xedd1ca0 roll_seed 0x566f38cb,0x5f01ec84 champions_arg 1
+seed 121 diff 0 altar (4782, 4087) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [17] made_flag 1 gamestream 0x60b3a54d,0x226fc898 roll_seed 0x5fc9d088,0x2d239da1 champions_arg 1
+seed 122 diff 0 altar (4462, 3767) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0xce825255,0xc99aa25 roll_seed 0xc7c10614,0x4b96a457 champions_arg 1
+seed 123 diff 0 altar (4462, 3287) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x685139aa,0x5faed9e9 roll_seed 0xa6a3fab1,0x464fe9e7 champions_arg 1
+seed 124 diff 0 altar (4782, 4247) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [25] made_flag 1 gamestream 0xcf37fb6,0xd13f3cf roll_seed 0x26cae289,0x670e0447 champions_arg 1
+seed 125 diff 0 altar (4552, 2962) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0x4dd47238,0x4f023563 roll_seed 0xd862307b,0x38e04d0 champions_arg 1
+seed 126 diff 0 altar (4782, 3127) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x8d5fef97,0x42ce1692 roll_seed 0xd8eee029,0x59dd51d champions_arg 1
+seed 127 diff 0 altar (5107, 3342) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0xe8fc8699,0x664faa0c roll_seed 0xfeca18e9,0x35819573 champions_arg 1
+seed 128 diff 0 altar (5107, 3182) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x9ff9d812,0x376d78d5 roll_seed 0x6db6a343,0x58c96272 champions_arg 1
+seed 129 diff 0 altar (4872, 3602) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7] made_flag 1 gamestream 0x2748603b,0x17ae31d roll_seed 0x9e0bbdd1,0x64ada1b0 champions_arg 1
+seed 130 diff 0 altar (5192, 3762) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x1c04a7c,0x358b97ca roll_seed 0xf1b1764a,0xccd9d66 champions_arg 1
+seed 131 diff 0 altar (4872, 2802) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [26] made_flag 1 gamestream 0xb9c20e21,0xa01bee0 roll_seed 0xd861e32f,0x126df78b champions_arg 1
+seed 132 diff 0 altar (5512, 3922) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0x9e0fece,0x16ac2c3c roll_seed 0x1560d35b,0x115d15e5 champions_arg 1
+seed 133 diff 0 altar (4467, 3812) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [18] made_flag 1 gamestream 0x2e3d7fc4,0x3f4d1aae roll_seed 0xcb1274f3,0x2b5e42b9 champions_arg 1
+seed 134 diff 0 altar (5832, 3762) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x1f8717f,0x5f11195f roll_seed 0xe740949c,0x23cee30b champions_arg 1
+seed 135 diff 0 altar (4872, 3122) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x83713249,0x467cf556 roll_seed 0x678924f3,0x29021675 champions_arg 1
+seed 136 diff 0 altar (5512, 4562) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0x45ee5dfb,0x3320a2f9 roll_seed 0x35554992,0x564c312d champions_arg 1
+seed 137 diff 0 altar (5102, 3447) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0xdef89824,0x435dbb0f roll_seed 0xf4b24026,0x622f4d34 champions_arg 1
+seed 138 diff 0 altar (5192, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9] made_flag 1 gamestream 0x21dc0683,0x3e1504f9 roll_seed 0xa95a843c,0x2962d7fd champions_arg 1
+seed 139 diff 0 altar (5267, 3652) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [26] made_flag 1 gamestream 0x6fd7604a,0x687e1ca3 roll_seed 0x2d09b965,0x1890ffa9 champions_arg 1
+seed 140 diff 0 altar (5102, 3927) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [17] made_flag 1 gamestream 0x92be7e4d,0x6aac092b roll_seed 0x49381793,0x67bc5890 champions_arg 1
+seed 141 diff 0 altar (5422, 3767) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0xba42cb14,0x211a4177 roll_seed 0x7bf6cd87,0x19ede9f0 champions_arg 1
+seed 142 diff 0 altar (5832, 3602) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [5] made_flag 1 gamestream 0x4856967f,0x4d068763 roll_seed 0x264b1d2a,0xcf2fce3 champions_arg 1
+seed 143 diff 0 altar (4782, 2967) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x660286c0,0x2e1e40da roll_seed 0x24515f70,0x605ce763 champions_arg 1
+seed 144 diff 0 altar (5192, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30] made_flag 1 gamestream 0x8d2e8e2e,0x60869a0c roll_seed 0xb36daaa1,0x657fb0b3 champions_arg 1
+seed 145 diff 0 altar (5587, 3012) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7] made_flag 1 gamestream 0xa0aac310,0x38e77207 roll_seed 0x60d58cbe,0x35efded7 champions_arg 1
+seed 146 diff 0 altar (4462, 4247) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [25] made_flag 1 gamestream 0x66bcead5,0x2fd54851 roll_seed 0x1caa803d,0x5b93ba8 champions_arg 1
+seed 147 diff 0 altar (4782, 4087) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25] made_flag 1 gamestream 0xaa24371c,0x61130615 roll_seed 0x25f6fedb,0x3409c356 champions_arg 1
+seed 148 diff 0 altar (4462, 3927) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [6] made_flag 1 gamestream 0x6cb4ad9,0x4b4557ad roll_seed 0xc61c4265,0x63cdd34 champions_arg 1
+seed 149 diff 0 altar (5107, 3342) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [28] made_flag 1 gamestream 0x810fdc78,0x68d1e998 roll_seed 0x164bcbc,0x15dd5c81 champions_arg 1
+seed 150 diff 0 altar (4782, 4247) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26] made_flag 1 gamestream 0x4712edfd,0x582dada8 roll_seed 0xf50e9b23,0xdbe047a champions_arg 1
+seed 1 diff 1 altar (4462, 3287) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [30, 18] made_flag 1 gamestream 0x10ad1e22,0x69b14739 roll_seed 0x2b8b7fc0,0x214ace1e champions_arg 1
+seed 2 diff 1 altar (5587, 4292) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [25, 8] made_flag 1 gamestream 0x3857aadb,0x377ab3dc roll_seed 0x12d622b,0x533276e champions_arg 1
+seed 3 diff 1 altar (4787, 2702) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [6, 18] made_flag 1 gamestream 0x1a192d54,0xc57e5e1 roll_seed 0xab413509,0x5eead5c0 champions_arg 1
+seed 4 diff 1 altar (5192, 3602) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x426af575,0x5ec48ccc roll_seed 0x4f13fb42,0x4e63fc4c champions_arg 1
+seed 5 diff 1 altar (4872, 3602) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xc16905ca,0x1994a51 roll_seed 0x547e7385,0x4f98bf7c champions_arg 1
+seed 6 diff 1 altar (4782, 3127) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26, 27] made_flag 1 gamestream 0x34507040,0x28351a5b roll_seed 0x7090351,0x20b3b3d3 champions_arg 1
+seed 7 diff 1 altar (5907, 3652) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0xe03d5a5e,0x639c5a64 roll_seed 0xdfb7d326,0xc7ba698 champions_arg 1
+seed 8 diff 1 altar (5512, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28, 8] made_flag 1 gamestream 0x6b2cde04,0x127ecca1 roll_seed 0x10baa53a,0x384d42e champions_arg 1
+seed 9 diff 1 altar (5512, 2962) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x85e771ce,0x1e4a866f roll_seed 0xfa62366e,0x4955775c champions_arg 1
+seed 10 diff 1 altar (5512, 3442) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18, 27] made_flag 1 gamestream 0xb3a2b3d9,0x3c32078b roll_seed 0xba776259,0x127a793a champions_arg 1
+seed 11 diff 1 altar (5192, 3602) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7, 18] made_flag 1 gamestream 0xec4aeb66,0x17483afa roll_seed 0x65c6dbb2,0x60a7752b champions_arg 1
+seed 12 diff 1 altar (5102, 3607) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x460b06f6,0x4eeedac8 roll_seed 0xa93a5fcf,0x1d1849b1 champions_arg 1
+seed 13 diff 1 altar (4627, 3822) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0xbe1264b3,0x65346707 roll_seed 0xf893e0b4,0x1b2cdc3d champions_arg 1
+seed 14 diff 1 altar (4782, 4247) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x261960b1,0x135036e1 roll_seed 0xbf31fd3b,0x64f6ace5 champions_arg 1
+seed 15 diff 1 altar (5832, 3762) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x1b44359e,0x5ba96da0 roll_seed 0xa06999a9,0x21a987e7 champions_arg 1
+seed 16 diff 1 altar (5192, 3922) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xabefc29c,0x680be2c2 roll_seed 0x3006cd8d,0x1caefe7 champions_arg 1
+seed 17 diff 1 altar (4872, 3762) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30, 18] made_flag 1 gamestream 0x35a3f625,0x48c00165 roll_seed 0xb1e7f9e1,0x6a383a5b champions_arg 1
+seed 18 diff 1 altar (5102, 3607) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [5, 8] made_flag 1 gamestream 0xec3a3301,0x57703d65 roll_seed 0xdb522982,0x39b382bf champions_arg 1
+seed 19 diff 1 altar (5107, 3342) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [6, 28] made_flag 1 gamestream 0xf98420f1,0x28fd9c90 roll_seed 0x174de9bd,0x53b6290a champions_arg 1
+seed 20 diff 1 altar (4782, 3927) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x4ff6531f,0x1d6ece48 roll_seed 0x43a703ee,0x45f034d champions_arg 1
+seed 21 diff 1 altar (5192, 3122) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xa8fb5cd2,0x3290c133 roll_seed 0xe1666170,0x18e73d23 champions_arg 1
+seed 22 diff 1 altar (5192, 3922) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [8, 17] made_flag 1 gamestream 0x510ad823,0x14cd3acd roll_seed 0x3f8cf1e3,0xdf11113 champions_arg 1
+seed 23 diff 1 altar (5192, 3282) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [28, 30] made_flag 1 gamestream 0x70c990e4,0x2b08e895 roll_seed 0xa6c1999a,0x3f959732 champions_arg 1
+seed 24 diff 1 altar (4872, 3282) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 7] made_flag 1 gamestream 0x50eea7d0,0x67718f3 roll_seed 0xe00e3294,0x651882af champions_arg 1
+seed 25 diff 1 altar (5102, 3287) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [26, 8] made_flag 1 gamestream 0xdf331109,0x3d0787d2 roll_seed 0x379073ca,0x47456a4e champions_arg 1
+seed 26 diff 1 altar (5192, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [30, 5] made_flag 1 gamestream 0xaa4fa42f,0x57fbbda1 roll_seed 0x3f3ddb45,0x42e6d859 champions_arg 1
+seed 27 diff 1 altar (4552, 3442) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0xf08a3312,0x1fa0370d roll_seed 0xadcb8567,0x22a10188 champions_arg 1
+seed 28 diff 1 altar (5832, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30, 8] made_flag 1 gamestream 0xc7604ea0,0x5bb18afd roll_seed 0xfa597e8,0x322087a5 champions_arg 1
+seed 29 diff 1 altar (5422, 2967) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [17, 28] made_flag 1 gamestream 0xcfbc5460,0x1a8679a3 roll_seed 0xc21bf59e,0x1d47ec79 champions_arg 1
+seed 30 diff 1 altar (5102, 3927) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [9, 8] made_flag 1 gamestream 0x33e00d6d,0x3783145b roll_seed 0x315b8c12,0x69aa11d5 champions_arg 1
+seed 31 diff 1 altar (4787, 3812) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [5, 25] made_flag 1 gamestream 0xaa59d50e,0x37360a1f roll_seed 0x37c79134,0x1b42a2e7 champions_arg 1
+seed 32 diff 1 altar (4782, 3287) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x719e9c87,0x49c9eaf8 roll_seed 0x987c0a2e,0x623e1a82 champions_arg 1
+seed 33 diff 1 altar (5102, 3607) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7, 8] made_flag 1 gamestream 0xbbe4d105,0x10180867 roll_seed 0x27d25af4,0x39d71220 champions_arg 1
+seed 34 diff 1 altar (5512, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [25, 30] made_flag 1 gamestream 0x5b7b0c78,0x545fe62a roll_seed 0x52176624,0x3ac222b7 champions_arg 1
+seed 35 diff 1 altar (5512, 2642) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [18, 8] made_flag 1 gamestream 0x17500f04,0x1a1bdf6b roll_seed 0x803e49,0x50a19710 champions_arg 1
+seed 36 diff 1 altar (5512, 3122) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x8c787256,0x41eec73a roll_seed 0x17239340,0x4abc6210 champions_arg 1
+seed 37 diff 1 altar (5192, 3442) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [8, 6] made_flag 1 gamestream 0x7f5b3097,0x4e56db3e roll_seed 0x1509d56e,0x45a9829 champions_arg 1
+seed 38 diff 1 altar (5422, 2967) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [6, 27] made_flag 1 gamestream 0xf4c7a610,0x1c9f16c8 roll_seed 0x7a1283a6,0x3c0e9aaa champions_arg 1
+seed 39 diff 1 altar (4787, 3342) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [27, 28] made_flag 1 gamestream 0x8073f10e,0x30f56f29 roll_seed 0x1a48c0b4,0x2b9a72d2 champions_arg 1
+seed 40 diff 1 altar (5192, 3762) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [5, 6] made_flag 1 gamestream 0x74e8bfd5,0x5f2c67bf roll_seed 0xa8c44d29,0x25e81ca1 champions_arg 1
+seed 41 diff 1 altar (5832, 3762) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [27, 18] made_flag 1 gamestream 0xfd69e230,0x382fcbd4 roll_seed 0xa83b8b0a,0x4441502f champions_arg 1
+seed 42 diff 1 altar (5107, 3502) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xd0e1ce11,0x62960fdb roll_seed 0xdafb7599,0x3fa4a3f9 champions_arg 1
+seed 43 diff 1 altar (5107, 3812) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x3b0439f0,0x57873bce roll_seed 0x1e1f0268,0x5f76b2b6 champions_arg 1
+seed 44 diff 1 altar (5102, 3607) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [17, 8] made_flag 1 gamestream 0x67d481b9,0x5b9c7ac0 roll_seed 0x5edbc5f0,0x26605a7a champions_arg 1
+seed 45 diff 1 altar (5102, 3447) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26, 28] made_flag 1 gamestream 0xdd7c01c6,0x47c78a2 roll_seed 0xd379e217,0x393e26f champions_arg 1
+seed 46 diff 1 altar (4782, 4247) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [25, 8] made_flag 1 gamestream 0x4ad91c55,0x1ae83691 roll_seed 0x93a6c959,0x5613c01a champions_arg 1
+seed 47 diff 1 altar (5192, 3442) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [17, 18] made_flag 1 gamestream 0x8d528226,0x37dc654b roll_seed 0x2ddf2914,0x1f85cbe3 champions_arg 1
+seed 48 diff 1 altar (5192, 3762) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x7ebbd74d,0x36984364 roll_seed 0x277b85c1,0x46ed6d03 champions_arg 1
+seed 49 diff 1 altar (5107, 3492) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x8ba2a269,0x202a7815 roll_seed 0xebf3aec2,0x38d3e9b5 champions_arg 1
+seed 50 diff 1 altar (4872, 2962) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7, 28] made_flag 1 gamestream 0x11a8eae2,0x49dd545b roll_seed 0x4c5a2a8d,0x37ee66d2 champions_arg 1
+seed 51 diff 1 altar (5192, 3442) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18, 6] made_flag 1 gamestream 0xd4b432dd,0x26544826 roll_seed 0x68ba007e,0x5858e3f2 champions_arg 1
+seed 52 diff 1 altar (5267, 3972) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x856d48c1,0x51d6e470 roll_seed 0x63feb419,0x6166e561 champions_arg 1
+seed 53 diff 1 altar (4552, 3282) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0xd6679725,0xbfe7c85 roll_seed 0xf84ba6b1,0x67fb4af3 champions_arg 1
+seed 54 diff 1 altar (5587, 3332) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [9, 25] made_flag 1 gamestream 0x36758541,0x53fbf328 roll_seed 0xb98fcd39,0x5a81d674 champions_arg 1
+seed 55 diff 1 altar (5427, 3982) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26, 25] made_flag 1 gamestream 0x318b4112,0xf2d1f39 roll_seed 0x74b87b02,0x37dfb1bb champions_arg 1
+seed 56 diff 1 altar (5907, 4132) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [26, 9] made_flag 1 gamestream 0x9e0e6397,0x27857f96 roll_seed 0xdc41923,0x5dbf513d champions_arg 1
+seed 57 diff 1 altar (5192, 2962) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [6, 17] made_flag 1 gamestream 0x37b5b10f,0x27bcdbb2 roll_seed 0xff56f123,0x2aa64434 champions_arg 1
+seed 58 diff 1 altar (4782, 3127) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [27, 17] made_flag 1 gamestream 0x571771ac,0x3e53f0f5 roll_seed 0x52c98ef6,0x23f3fca4 champions_arg 1
+seed 59 diff 1 altar (5102, 3607) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [18, 26] made_flag 1 gamestream 0xddd5229d,0x401cd9f6 roll_seed 0xf6f19f0b,0x425ba204 champions_arg 1
+seed 60 diff 1 altar (5512, 4082) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [6, 8] made_flag 1 gamestream 0xf5922ae5,0x1bde3024 roll_seed 0x4f4bf7b8,0x5784b03b champions_arg 1
+seed 61 diff 1 altar (5832, 2962) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [17, 9] made_flag 1 gamestream 0x2e91a094,0x2c595fb4 roll_seed 0x1785f8ac,0x310363f0 champions_arg 1
+seed 62 diff 1 altar (5832, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [26, 9] made_flag 1 gamestream 0xda2d63e3,0x639148f8 roll_seed 0xaf18362b,0xcccc7fa champions_arg 1
+seed 63 diff 1 altar (5192, 3282) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [8, 6] made_flag 1 gamestream 0x6929ed10,0x5e957545 roll_seed 0x7656bc4d,0x28bc0c43 champions_arg 1
+seed 64 diff 1 altar (5422, 2967) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x5b00b450,0x21feb769 roll_seed 0x19729bdb,0x6264f5a0 champions_arg 1
+seed 65 diff 1 altar (4787, 3172) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x58370e10,0x54c837f7 roll_seed 0x17b0d59a,0x1a4aa6a7 champions_arg 1
+seed 66 diff 1 altar (4467, 3182) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [26, 7] made_flag 1 gamestream 0xd6ff69db,0x5ddd66e7 roll_seed 0xd77e06f0,0x296f7bbd champions_arg 1
+seed 67 diff 1 altar (5742, 3447) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [17, 30] made_flag 1 gamestream 0x52ec1dee,0x4429237d roll_seed 0x4dabc10,0x43bac283 champions_arg 1
+seed 68 diff 1 altar (4872, 3442) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [8, 17] made_flag 1 gamestream 0x39e7b726,0x941d823 roll_seed 0xe2333476,0x2bee0b53 champions_arg 1
+seed 69 diff 1 altar (5512, 3442) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [6, 30] made_flag 1 gamestream 0xe7230490,0x4cfc5a47 roll_seed 0x6587b7ac,0x66ea218c champions_arg 1
+seed 70 diff 1 altar (5832, 3762) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x13f854aa,0xf788540 roll_seed 0x5d588817,0x27ebe3d6 champions_arg 1
+seed 71 diff 1 altar (5192, 3602) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 8] made_flag 1 gamestream 0x30e17bd5,0xa1e06ae roll_seed 0x89a6cfc4,0x43ded7a7 champions_arg 1
+seed 72 diff 1 altar (4782, 4087) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [8, 26] made_flag 1 gamestream 0x255e7bb2,0x1b53ecfb roll_seed 0xf9595fc4,0x4b6bbaba champions_arg 1
+seed 73 diff 1 altar (5107, 3342) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [17, 18] made_flag 1 gamestream 0x9672a7dd,0x3c4e870d roll_seed 0x5eeac09,0x3e13cdb2 champions_arg 1
+seed 74 diff 1 altar (5512, 4242) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7, 30] made_flag 1 gamestream 0xa0f6af94,0x2617b0dc roll_seed 0xc096ef4b,0x35213e52 champions_arg 1
+seed 75 diff 1 altar (5102, 3607) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x8562185e,0x656d151a roll_seed 0x7beeb5b8,0x39655dbf champions_arg 1
+seed 76 diff 1 altar (4947, 3332) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [5, 25] made_flag 1 gamestream 0x10048ede,0x1b959586 roll_seed 0xd182166b,0x617f658e champions_arg 1
+seed 77 diff 1 altar (5267, 3652) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18, 7] made_flag 1 gamestream 0xbbabd42,0x1bddb452 roll_seed 0xd089db20,0x44a3072a champions_arg 1
+seed 78 diff 1 altar (5192, 3922) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [9, 17] made_flag 1 gamestream 0xb2fde6be,0x1b6cc9ad roll_seed 0x2e219fcf,0x54cc8a70 champions_arg 1
+seed 79 diff 1 altar (4627, 3652) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30, 7] made_flag 1 gamestream 0xf6b6421b,0x65d8568d roll_seed 0xf7ac131,0x2ace7262 champions_arg 1
+seed 80 diff 1 altar (5512, 4242) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [9, 26] made_flag 1 gamestream 0xafe5bc52,0x224d5a25 roll_seed 0x8d1b9229,0x11051783 champions_arg 1
+seed 81 diff 1 altar (5512, 4082) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [30, 28] made_flag 1 gamestream 0x2f40bd58,0x466f599f roll_seed 0xbce60052,0x37d3d9a champions_arg 1
+seed 82 diff 1 altar (5832, 4242) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [18, 6] made_flag 1 gamestream 0xe2c2785a,0x52d4f8ad roll_seed 0xf61c6098,0x769216f champions_arg 1
+seed 83 diff 1 altar (4782, 3607) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [27, 7] made_flag 1 gamestream 0xd4fddfb1,0x320416cf roll_seed 0xdedba79b,0x5e515d48 champions_arg 1
+seed 84 diff 1 altar (5512, 4562) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [27, 6] made_flag 1 gamestream 0x3a29d61a,0x20ab0717 roll_seed 0xbd905e87,0x491036ab champions_arg 1
+seed 85 diff 1 altar (5832, 4082) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x2cbaac5,0x5eb5a0fd roll_seed 0xfb6a43f8,0x7fa5b84 champions_arg 1
+seed 86 diff 1 altar (5512, 4242) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9, 25] made_flag 1 gamestream 0x783106fd,0x4842b72f roll_seed 0x6bcd56e0,0x24cbcadb champions_arg 1
+seed 87 diff 1 altar (5832, 2962) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [28, 7] made_flag 1 gamestream 0xb0a10db5,0x67189981 roll_seed 0x8a1ad951,0x46ce5a5b champions_arg 1
+seed 88 diff 1 altar (5832, 3762) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x2540b160,0x334f493b roll_seed 0xe311baf3,0x25562eda champions_arg 1
+seed 89 diff 1 altar (5512, 3602) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [17, 7] made_flag 1 gamestream 0x5b80651a,0xede2e15 roll_seed 0x7fd2ae49,0x3651fa24 champions_arg 1
+seed 90 diff 1 altar (5512, 3282) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [8, 17] made_flag 1 gamestream 0x277f8c2f,0x396fd13a roll_seed 0x5dd7912e,0x69534d0c champions_arg 1
+seed 91 diff 1 altar (4872, 2962) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [17, 7] made_flag 1 gamestream 0x943d487a,0x183c3a30 roll_seed 0xaaab2aa8,0x4351bf77 champions_arg 1
+seed 92 diff 1 altar (4872, 3282) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [25, 30] made_flag 1 gamestream 0x76e60528,0x581ed0f7 roll_seed 0xab854070,0x1342c00 champions_arg 1
+seed 93 diff 1 altar (5102, 3287) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xc27b14b2,0x33237d68 roll_seed 0x6adc5b31,0x120b5b02 champions_arg 1
+seed 94 diff 1 altar (4462, 3767) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x134ea063,0x33d3e84 roll_seed 0xb90181ad,0x1b22cd97 champions_arg 1
+seed 95 diff 1 altar (5102, 3287) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x74d47616,0x3433f37b roll_seed 0xaa0bc6ef,0x3db2b74c champions_arg 1
+seed 96 diff 1 altar (5192, 3602) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [17, 26] made_flag 1 gamestream 0x77cc50d1,0x2727e9c0 roll_seed 0x9435059f,0x3994d6 champions_arg 1
+seed 97 diff 1 altar (4782, 2967) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [30, 7] made_flag 1 gamestream 0xe4e2a3ee,0x45e8251a roll_seed 0x78e394d3,0x39f5065f champions_arg 1
+seed 98 diff 1 altar (4782, 3927) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [30, 18] made_flag 1 gamestream 0x6f826889,0x4ba9b124 roll_seed 0x31c14e1d,0x437c6905 champions_arg 1
+seed 99 diff 1 altar (4467, 3182) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x500a8b04,0x349239cd roll_seed 0xb2f9a5e0,0x505c6e60 champions_arg 1
+seed 100 diff 1 altar (4872, 3922) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [26, 28] made_flag 1 gamestream 0x31b4d916,0x5ab707c4 roll_seed 0x8472ea4,0x530d7d42 champions_arg 1
+seed 101 diff 1 altar (4787, 4142) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [6, 5] made_flag 1 gamestream 0x39da2777,0x1389d5e4 roll_seed 0x544eb639,0x1ac4c70 champions_arg 1
+seed 102 diff 1 altar (5192, 3442) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [9, 6] made_flag 1 gamestream 0x5d308029,0x1e017833 roll_seed 0xe8fb6da9,0x50ebdf24 champions_arg 1
+seed 103 diff 1 altar (5587, 4132) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [28, 5] made_flag 1 gamestream 0xa012b9c7,0x1be6e983 roll_seed 0x8d5a7286,0x18434640 champions_arg 1
+seed 104 diff 1 altar (5192, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [26, 18] made_flag 1 gamestream 0x5f702dff,0x5880e332 roll_seed 0x5a7a863e,0x685fa859 champions_arg 1
+seed 105 diff 1 altar (4627, 3502) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [26, 7] made_flag 1 gamestream 0xf3f16177,0x520f7c44 roll_seed 0xda0b2c5f,0x5e4dfd47 champions_arg 1
+seed 106 diff 1 altar (5512, 3922) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xc527a76,0x19d2c265 roll_seed 0x1f3408a5,0x34bf6bc5 champions_arg 1
+seed 107 diff 1 altar (4467, 3972) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [8, 28] made_flag 1 gamestream 0xc6f25bf,0x4b7e41d1 roll_seed 0x7fb507ca,0x149de00c champions_arg 1
+seed 108 diff 1 altar (5832, 4242) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30, 9] made_flag 1 gamestream 0x785969f,0x262584e3 roll_seed 0xdebcd7b7,0x38248065 champions_arg 1
+seed 109 diff 1 altar (4872, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9, 30] made_flag 1 gamestream 0xa421a10,0x59f4d826 roll_seed 0x87748485,0x662c818a champions_arg 1
+seed 110 diff 1 altar (5512, 4562) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28, 30] made_flag 1 gamestream 0xf6201e83,0x26969bbe roll_seed 0xbe12ab86,0x249cb061 champions_arg 1
+seed 111 diff 1 altar (5102, 3287) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30, 17] made_flag 1 gamestream 0x70c00d58,0x64e9a730 roll_seed 0x7472311f,0x1962f9e4 champions_arg 1
+seed 112 diff 1 altar (4467, 3972) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [6, 7] made_flag 1 gamestream 0xe38caa10,0x4f543726 roll_seed 0xad1059f4,0x1e033f1d champions_arg 1
+seed 113 diff 1 altar (5102, 3287) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x3b91aa12,0x21bae75d roll_seed 0xbac6eba1,0x2b6f979b champions_arg 1
+seed 114 diff 1 altar (5832, 3922) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x80a43dd,0x6a8ab932 roll_seed 0x7fe848f8,0x3723d237 champions_arg 1
+seed 115 diff 1 altar (5587, 3812) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [26, 5] made_flag 1 gamestream 0x145c42d6,0x5fa6549b roll_seed 0x52134025,0x571d619a champions_arg 1
+seed 116 diff 1 altar (5907, 3652) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [25, 6] made_flag 1 gamestream 0xb0282420,0x40919004 roll_seed 0x99202ec8,0x65596ea1 champions_arg 1
+seed 117 diff 1 altar (4872, 3122) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30, 8] made_flag 1 gamestream 0xb6a95adb,0x62d313c roll_seed 0x36b6bd20,0x22387995 champions_arg 1
+seed 118 diff 1 altar (5192, 3922) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x56cf0353,0xeb14df3 roll_seed 0xdcdd498,0x4acd5432 champions_arg 1
+seed 119 diff 1 altar (5267, 3502) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [28, 5] made_flag 1 gamestream 0xb986fdbf,0x5d4eeb91 roll_seed 0x51657abd,0x598dd18c champions_arg 1
+seed 120 diff 1 altar (4462, 3927) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [5, 8] made_flag 1 gamestream 0x8a0eb943,0xedddc0a roll_seed 0x91344d6c,0x61cdbe8 champions_arg 1
+seed 121 diff 1 altar (4782, 4087) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [7, 18] made_flag 1 gamestream 0x3e39fc7e,0x55722dc5 roll_seed 0xca2a49e9,0x2019724e champions_arg 1
+seed 122 diff 1 altar (4462, 3767) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [5, 9] made_flag 1 gamestream 0xce825255,0xc99aa25 roll_seed 0xc7c10614,0x4b96a457 champions_arg 1
+seed 123 diff 1 altar (4462, 3287) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [25, 8] made_flag 1 gamestream 0x2c2115fd,0x19d9211b roll_seed 0x12d5abee,0x1ad02388 champions_arg 1
+seed 124 diff 1 altar (4782, 4247) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x66c23f23,0x59276551 roll_seed 0x7296f88b,0x14391054 champions_arg 1
+seed 125 diff 1 altar (4552, 2962) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26, 6] made_flag 1 gamestream 0x9836cef1,0x46310e96 roll_seed 0x4cbd5a0,0x5ae7c932 champions_arg 1
+seed 126 diff 1 altar (4782, 3127) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [30, 6] made_flag 1 gamestream 0x913979da,0x4a460414 roll_seed 0x588df7eb,0x615c58f6 champions_arg 1
+seed 127 diff 1 altar (5107, 3342) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [18, 9] made_flag 1 gamestream 0x18c7d193,0x503f2685 roll_seed 0x81d09847,0x463ac66e champions_arg 1
+seed 128 diff 1 altar (5107, 3182) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xaec2d7ab,0x3a2e1256 roll_seed 0x64d88d4,0x3c10410a champions_arg 1
+seed 129 diff 1 altar (4872, 3602) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18, 25] made_flag 1 gamestream 0xa3fd74dd,0x374734ef roll_seed 0x8539d574,0x2e2024e3 champions_arg 1
+seed 130 diff 1 altar (5192, 3762) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [6, 7] made_flag 1 gamestream 0x746b40e7,0x430acf2a roll_seed 0xa064a839,0x5d3ce672 champions_arg 1
+seed 131 diff 1 altar (4872, 2802) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [26, 9] made_flag 1 gamestream 0xadc1046b,0x35366e27 roll_seed 0x2dc41790,0x2afe3e38 champions_arg 1
+seed 132 diff 1 altar (5512, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [7, 28] made_flag 1 gamestream 0xd65084a9,0x182ebc79 roll_seed 0xe7d5a7f2,0x659881d4 champions_arg 1
+seed 133 diff 1 altar (4467, 3812) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [5, 8] made_flag 1 gamestream 0x6616ac82,0x1349549e roll_seed 0x30ba0844,0x21cb7102 champions_arg 1
+seed 134 diff 1 altar (5832, 3762) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x611d1bb2,0x634e9ce1 roll_seed 0xcfa40243,0x8ef7a96 champions_arg 1
+seed 135 diff 1 altar (4872, 3122) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [26, 30] made_flag 1 gamestream 0xfe018d97,0x1d4bf22e roll_seed 0xd54e0af,0x4f9b328f champions_arg 1
+seed 136 diff 1 altar (5512, 4562) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0xcf50c059,0x5582ee4d roll_seed 0x8a5b43ac,0x3ee16f78 champions_arg 1
+seed 137 diff 1 altar (5102, 3447) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26, 5] made_flag 1 gamestream 0xda7010ae,0x5f46fcdc roll_seed 0x69a47aea,0x66d96a43 champions_arg 1
+seed 138 diff 1 altar (5192, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [27, 25] made_flag 1 gamestream 0xf5a621ec,0x5c74050e roll_seed 0x37c23bbc,0x5fbdad37 champions_arg 1
+seed 139 diff 1 altar (5267, 3652) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x3bab68aa,0x5ba31367 roll_seed 0x9dbcecde,0x4d64d8a5 champions_arg 1
+seed 140 diff 1 altar (5102, 3927) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [25, 28] made_flag 1 gamestream 0xbf2db252,0x2cb5019b roll_seed 0x5282bdd0,0x56f14033 champions_arg 1
+seed 141 diff 1 altar (5422, 3767) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [18, 28] made_flag 1 gamestream 0x41561c9b,0x28f59c56 roll_seed 0x84bb5305,0x58f3b473 champions_arg 1
+seed 142 diff 1 altar (5832, 3602) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [27, 17] made_flag 1 gamestream 0x89bd0d5d,0x55de70b7 roll_seed 0x94b6d84f,0x5d589ef4 champions_arg 1
+seed 143 diff 1 altar (4782, 2967) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [8, 30] made_flag 1 gamestream 0xba9221d4,0x57a7de7b roll_seed 0x268eabfc,0x1b222f4b champions_arg 1
+seed 144 diff 1 altar (5192, 3922) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xb6bd1f36,0x8a666f6 roll_seed 0xdfe61ab8,0xa469c02 champions_arg 1
+seed 145 diff 1 altar (5587, 3012) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28, 18] made_flag 1 gamestream 0x3d2892c,0x51066ede roll_seed 0xb9798ca4,0x402574c1 champions_arg 1
+seed 146 diff 1 altar (4462, 4247) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [27, 8] made_flag 1 gamestream 0xc3a72bcf,0x237e206b roll_seed 0xa226e7a0,0x35c14409 champions_arg 1
+seed 147 diff 1 altar (4782, 4087) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [7, 18] made_flag 1 gamestream 0xe5992ea1,0x46f6f70b roll_seed 0xe70827d8,0x1deea3d5 champions_arg 1
+seed 148 diff 1 altar (4462, 3927) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [28, 8] made_flag 1 gamestream 0xe2634784,0x59bbeae0 roll_seed 0xbd6e6ac9,0x4d3399a8 champions_arg 1
+seed 149 diff 1 altar (5107, 3342) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18, 5] made_flag 1 gamestream 0xe7b8987f,0x1909be2b roll_seed 0x23dd10d4,0x267abaea champions_arg 1
+seed 150 diff 1 altar (4782, 4247) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [18, 26] made_flag 1 gamestream 0x8d9c28ba,0x49a8a942 roll_seed 0x79616d22,0x252ea258 champions_arg 1
+seed 1 diff 2 altar (4462, 3287) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [17, 27, 18] made_flag 1 gamestream 0xbe48294e,0x47e1329e roll_seed 0x571f0196,0x77b114 champions_arg 1
+seed 2 diff 2 altar (5587, 4292) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x5d87ad42,0x2a32f5d8 roll_seed 0xbeec67fb,0xad90a67 champions_arg 1
+seed 3 diff 2 altar (4787, 2702) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x7dbf3a50,0x3192aef3 roll_seed 0xef6bc1e9,0x1c016d23 champions_arg 1
+seed 4 diff 2 altar (5192, 3602) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [9, 25, 7] made_flag 1 gamestream 0xfa510759,0x612c1d17 roll_seed 0x8f2c638e,0x109a0599 champions_arg 1
+seed 5 diff 2 altar (4872, 3602) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0xe6a2e739,0x7abb1e3 roll_seed 0xdd0d726e,0x583fddf7 champions_arg 1
+seed 6 diff 2 altar (4782, 3127) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [8, 9, 27] made_flag 1 gamestream 0xfabf7b9b,0x15d1e246 roll_seed 0xed7ef235,0x7e8d66f champions_arg 1
+seed 7 diff 2 altar (5907, 3652) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [7, 6, 26] made_flag 1 gamestream 0x1bf5ab9b,0x43df706d roll_seed 0xb30c04f,0x2f9edb44 champions_arg 1
+seed 8 diff 2 altar (5512, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [5, 9, 27] made_flag 1 gamestream 0xf09238dd,0x584dcae roll_seed 0x17c7853e,0xef0a7f3 champions_arg 1
+seed 9 diff 2 altar (5512, 2962) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x85e771ce,0x1e4a866f roll_seed 0xfa62366e,0x4955775c champions_arg 1
+seed 10 diff 2 altar (5512, 3442) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0xceac1b2,0x8b32c23 roll_seed 0xb01dd82d,0x251b035 champions_arg 1
+seed 11 diff 2 altar (5192, 3602) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 28, 17] made_flag 1 gamestream 0xd8a06bba,0xf40d8c0 roll_seed 0xeb78547d,0x41b81ca6 champions_arg 1
+seed 12 diff 2 altar (5102, 3607) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [25, 17, 27] made_flag 1 gamestream 0xf7f1852c,0x64178a00 roll_seed 0x29baa042,0x33941bb9 champions_arg 1
+seed 13 diff 2 altar (4627, 3822) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [8, 6, 30] made_flag 1 gamestream 0x9ca378d3,0x37453da9 roll_seed 0x7d7848af,0x2e3a9fe5 champions_arg 1
+seed 14 diff 2 altar (4782, 4247) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30, 25, 18] made_flag 1 gamestream 0xbe212f16,0xfe40f35 roll_seed 0x76342e2e,0x3f5abdbc champions_arg 1
+seed 15 diff 2 altar (5832, 3762) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 30, 8] made_flag 1 gamestream 0x1ad139f6,0x28da1d53 roll_seed 0xb3a60156,0x636d83ab champions_arg 1
+seed 16 diff 2 altar (5192, 3922) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30, 8, 28] made_flag 1 gamestream 0x199444f7,0x46406ed9 roll_seed 0x9b2ff15c,0x5a13089 champions_arg 1
+seed 17 diff 2 altar (4872, 3762) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7, 6, 27] made_flag 1 gamestream 0xdd8d2265,0x619e76fd roll_seed 0x136525f7,0x4936a00d champions_arg 1
+seed 18 diff 2 altar (5102, 3607) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [30, 7, 5] made_flag 1 gamestream 0x9b88c6ea,0x144aecf8 roll_seed 0xe12c9045,0x38e35924 champions_arg 1
+seed 19 diff 2 altar (5107, 3342) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0xbcc91f54,0x5c6805c roll_seed 0xf719a052,0x2c92f00f champions_arg 1
+seed 20 diff 2 altar (4782, 3927) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [17, 6, 5] made_flag 1 gamestream 0x469113ba,0x215d84fd roll_seed 0x9ebe93a5,0x688bf9ad champions_arg 1
+seed 21 diff 2 altar (5192, 3122) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [9, 27, 5] made_flag 1 gamestream 0x793bb3d8,0x3fd0779a roll_seed 0xb559728c,0x3c4b7dbb champions_arg 1
+seed 22 diff 2 altar (5192, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7, 27, 6] made_flag 1 gamestream 0x50a1ed6,0x636c9ff2 roll_seed 0xd57f6a80,0x69d96250 champions_arg 1
+seed 23 diff 2 altar (5192, 3282) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28, 5, 26] made_flag 1 gamestream 0x33bda145,0x55a8c649 roll_seed 0x8290a385,0x69344e1c champions_arg 1
+seed 24 diff 2 altar (4872, 3282) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x91e11c4d,0x2eda64a3 roll_seed 0x4cfd50dc,0x251f1017 champions_arg 1
+seed 25 diff 2 altar (5102, 3287) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26, 8, 27] made_flag 1 gamestream 0xdf331109,0x3d0787d2 roll_seed 0x379073ca,0x47456a4e champions_arg 1
+seed 26 diff 2 altar (5192, 3922) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [9, 30, 7] made_flag 1 gamestream 0xa5f985cc,0x470913e4 roll_seed 0x483cd88b,0x6911b42a champions_arg 1
+seed 27 diff 2 altar (4552, 3442) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [17, 9, 8] made_flag 1 gamestream 0x11163a89,0x3e30868c roll_seed 0xec35df00,0x54ee9bb3 champions_arg 1
+seed 28 diff 2 altar (5832, 3922) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [8, 26, 7] made_flag 1 gamestream 0xebe38cc8,0x49a49c3d roll_seed 0x62eb72fa,0x24d65d4b champions_arg 1
+seed 29 diff 2 altar (5422, 2967) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [8, 9, 6] made_flag 1 gamestream 0x43337b2e,0x49b74480 roll_seed 0xc30bebc1,0x4fd52a4f champions_arg 1
+seed 30 diff 2 altar (5102, 3927) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xfd7675a,0x65189bfd roll_seed 0x9a06ff14,0x66aa44f2 champions_arg 1
+seed 31 diff 2 altar (4787, 3812) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30, 18, 28] made_flag 1 gamestream 0x70157c1c,0x5ed6577 roll_seed 0x1f4db718,0x34391ed8 champions_arg 1
+seed 32 diff 2 altar (4782, 3287) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [8, 9, 18] made_flag 1 gamestream 0x2cf59730,0x13dcb6ea roll_seed 0x5011a0b6,0x1123f2cd champions_arg 1
+seed 33 diff 2 altar (5102, 3607) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [17, 26, 8] made_flag 1 gamestream 0xa29c66f,0x21d9592d roll_seed 0xa501496c,0x1e7a674f champions_arg 1
+seed 34 diff 2 altar (5512, 3922) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x9a0c5353,0x643af4f6 roll_seed 0xa90205bc,0xc8b7db6 champions_arg 1
+seed 35 diff 2 altar (5512, 2642) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [26, 8, 5] made_flag 1 gamestream 0xefedd14c,0xff8aea2 roll_seed 0x5cfd855d,0x3681e071 champions_arg 1
+seed 36 diff 2 altar (5512, 3122) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [9, 26, 6] made_flag 1 gamestream 0x966b3e78,0x494914ec roll_seed 0xd44e4564,0x4d5b1afa champions_arg 1
+seed 37 diff 2 altar (5192, 3442) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9, 5, 8] made_flag 1 gamestream 0x6a22d4,0xcc60f18 roll_seed 0x296e3bf4,0x1420bd4d champions_arg 1
+seed 38 diff 2 altar (5422, 2967) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [8, 17, 26] made_flag 1 gamestream 0x9af82a67,0x34819d03 roll_seed 0x82efdce4,0x17fce150 champions_arg 1
+seed 39 diff 2 altar (4787, 3342) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [28, 30, 9] made_flag 1 gamestream 0x17a534b4,0x112df4a3 roll_seed 0x58c5bbc2,0x504bc484 champions_arg 1
+seed 40 diff 2 altar (5192, 3762) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 9, 30] made_flag 1 gamestream 0xeba5c684,0x1bdae081 roll_seed 0xd3327138,0x12f10e91 champions_arg 1
+seed 41 diff 2 altar (5832, 3762) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [26, 25, 27] made_flag 1 gamestream 0x3e9db1a,0x4a67e6b0 roll_seed 0x56bc0369,0x5065539a champions_arg 1
+seed 42 diff 2 altar (5107, 3502) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18, 8, 27] made_flag 1 gamestream 0x4ccef6b0,0xf4eabab roll_seed 0x37bc70c3,0x489c8fe8 champions_arg 1
+seed 43 diff 2 altar (5107, 3812) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x24c36faa,0x38c35085 roll_seed 0x7d5e0c52,0x6303fda8 champions_arg 1
+seed 44 diff 2 altar (5102, 3607) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [8, 28, 5] made_flag 1 gamestream 0xa60fde0a,0x348fb875 roll_seed 0xb67e6bf2,0x6785947e champions_arg 1
+seed 45 diff 2 altar (5102, 3447) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [18, 28, 26] made_flag 1 gamestream 0xd50c7fdd,0xb3aa567 roll_seed 0x1d817b8b,0x4a21b9b4 champions_arg 1
+seed 46 diff 2 altar (4782, 4247) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [26, 6, 27] made_flag 1 gamestream 0x7e0d0de4,0x17e8a652 roll_seed 0x846fd9d7,0x32cb1549 champions_arg 1
+seed 47 diff 2 altar (5192, 3442) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x8b3a99ca,0x1a9063fc roll_seed 0x4bb4482c,0xaaffb00 champions_arg 1
+seed 48 diff 2 altar (5192, 3762) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 7, 27] made_flag 1 gamestream 0xc9c9c4ba,0x1987ffac roll_seed 0x50b1ff9e,0x23ba469e champions_arg 1
+seed 49 diff 2 altar (5107, 3492) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x94e102bb,0x9aaef19 roll_seed 0x861649e8,0xecd7bd1 champions_arg 1
+seed 50 diff 2 altar (4872, 2962) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0xabd4e350,0x17e2dc3d roll_seed 0x365a780a,0x2926f6ae champions_arg 1
+seed 51 diff 2 altar (5192, 3442) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x997a0d03,0x532af6b7 roll_seed 0xedc150a9,0x22911afe champions_arg 1
+seed 52 diff 2 altar (5267, 3972) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x94aa6ebf,0x5b44923b roll_seed 0x1cf441ef,0x5a079684 champions_arg 1
+seed 53 diff 2 altar (4552, 3282) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0xadca9877,0x11db60ef roll_seed 0xd5688fe9,0x1170ce45 champions_arg 1
+seed 54 diff 2 altar (5587, 3332) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [17, 25, 18] made_flag 1 gamestream 0xd89f79d,0x3fdce09c roll_seed 0xae635104,0x44a82276 champions_arg 1
+seed 55 diff 2 altar (5427, 3982) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [26, 5, 8] made_flag 1 gamestream 0x23462f66,0x406ce33f roll_seed 0x74fcc638,0x6849dd07 champions_arg 1
+seed 56 diff 2 altar (5907, 4132) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30, 18, 6] made_flag 1 gamestream 0xd054acfc,0x1b57662d roll_seed 0x60054e7f,0x6770069 champions_arg 1
+seed 57 diff 2 altar (5192, 2962) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [30, 28, 5] made_flag 1 gamestream 0xb6a35f04,0x4ee0953b roll_seed 0x77b93777,0x30508bfe champions_arg 1
+seed 58 diff 2 altar (4782, 3127) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [5, 9, 8] made_flag 1 gamestream 0x5a0337dd,0xe1eaef4 roll_seed 0xa4630407,0x3fffe478 champions_arg 1
+seed 59 diff 2 altar (5102, 3607) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xfc038cba,0x321d6772 roll_seed 0x1aa1cad,0x61e1fb6b champions_arg 1
+seed 60 diff 2 altar (5512, 4082) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [7, 17, 9] made_flag 1 gamestream 0xcaffbe4,0x4a4fa3c2 roll_seed 0xa9ac0568,0x2a05447f champions_arg 1
+seed 61 diff 2 altar (5832, 2962) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 26, 17] made_flag 1 gamestream 0x8f0295cf,0x6a091b9c roll_seed 0x15843ddc,0x204f226d champions_arg 1
+seed 62 diff 2 altar (5832, 3922) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x28c73f77,0x1241981d roll_seed 0xce5c7085,0x5505526d champions_arg 1
+seed 63 diff 2 altar (5192, 3282) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [8, 17, 27] made_flag 1 gamestream 0x3b65d532,0x1ab54254 roll_seed 0x6ed9bf56,0x56f759b0 champions_arg 1
+seed 64 diff 2 altar (5422, 2967) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [6, 18, 26] made_flag 1 gamestream 0x7af09215,0xc39289c roll_seed 0x6ba3bea7,0x1620f3b8 champions_arg 1
+seed 65 diff 2 altar (4787, 3172) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7, 25, 26] made_flag 1 gamestream 0xf38eba4,0x4ee9f157 roll_seed 0x61944d6f,0x44c4313d champions_arg 1
+seed 66 diff 2 altar (4467, 3182) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [5, 9, 7] made_flag 1 gamestream 0x7f85a479,0x3d7b2c3e roll_seed 0x296f1259,0x2ff60375 champions_arg 1
+seed 67 diff 2 altar (5742, 3447) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [8, 30, 28] made_flag 1 gamestream 0x2a6b2a97,0x27559106 roll_seed 0xcd02f27e,0x362323e4 champions_arg 1
+seed 68 diff 2 altar (4872, 3442) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [28, 17, 30] made_flag 1 gamestream 0xaab7b6f1,0x1f3d4ca5 roll_seed 0x259c3cd0,0x1559d979 champions_arg 1
+seed 69 diff 2 altar (5512, 3442) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [27, 18, 7] made_flag 1 gamestream 0xe9bcb5a3,0x300838ef roll_seed 0x34ea0eeb,0x3f872790 champions_arg 1
+seed 70 diff 2 altar (5832, 3762) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x8137d3b9,0x5d84e9fa roll_seed 0xdf3e7dd6,0x6a24b60c champions_arg 1
+seed 71 diff 2 altar (5192, 3602) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18, 8, 5] made_flag 1 gamestream 0x67d56794,0x10944a8a roll_seed 0xc2627118,0x33f58a2f champions_arg 1
+seed 72 diff 2 altar (4782, 4087) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [17, 9, 25] made_flag 1 gamestream 0xb27d0bc5,0x339ae975 roll_seed 0x9fadfd73,0x3c613055 champions_arg 1
+seed 73 diff 2 altar (5107, 3342) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [25, 17, 27] made_flag 1 gamestream 0x2e10da6f,0x3118829b roll_seed 0x4e768d5f,0x315a5124 champions_arg 1
+seed 74 diff 2 altar (5512, 4242) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [27, 7, 30] made_flag 1 gamestream 0x268ff5fd,0xe3708e9 roll_seed 0x4fde288e,0x3b877ca8 champions_arg 1
+seed 75 diff 2 altar (5102, 3607) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0xd61e8436,0x47b49458 roll_seed 0x45811d6d,0x53cfae3 champions_arg 1
+seed 76 diff 2 altar (4947, 3332) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [5, 25, 7] made_flag 1 gamestream 0x10048ede,0x1b959586 roll_seed 0xd182166b,0x617f658e champions_arg 1
+seed 77 diff 2 altar (5267, 3652) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [30, 9, 25] made_flag 1 gamestream 0xe212781c,0x4e46b6d roll_seed 0xeb8e4d8f,0x6a7ee7e8 champions_arg 1
+seed 78 diff 2 altar (5192, 3922) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0xbee13297,0x47a9bbcf roll_seed 0x99140ed2,0x111448b6 champions_arg 1
+seed 79 diff 2 altar (4627, 3652) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [18, 17, 8] made_flag 1 gamestream 0xad4906e1,0x51019fd9 roll_seed 0xce1e6c31,0x5482c3a champions_arg 1
+seed 80 diff 2 altar (5512, 4242) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [25, 8, 6] made_flag 1 gamestream 0x3527b1ff,0x48ac4157 roll_seed 0xbb7bdd27,0x1bbe7496 champions_arg 1
+seed 81 diff 2 altar (5512, 4082) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x9ec480bd,0x2e0686b3 roll_seed 0x803f1d48,0x6031a91e champions_arg 1
+seed 82 diff 2 altar (5832, 4242) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x80eb8db1,0x528e7b4a roll_seed 0x1b5ff825,0x17bd885a champions_arg 1
+seed 83 diff 2 altar (4782, 3607) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [7, 17, 6] made_flag 1 gamestream 0xc75bc9a0,0x4b6385f1 roll_seed 0x6fe133a1,0xd8e7ea2 champions_arg 1
+seed 84 diff 2 altar (5512, 4562) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [17, 28, 9] made_flag 1 gamestream 0x4e52c7e7,0x215a1157 roll_seed 0xe58e76e2,0x539eaf8c champions_arg 1
+seed 85 diff 2 altar (5832, 4082) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30, 6, 25] made_flag 1 gamestream 0x6b391d91,0x5756cdc3 roll_seed 0x7473c7ce,0x7bf65ef champions_arg 1
+seed 86 diff 2 altar (5512, 4242) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [26, 9, 18] made_flag 1 gamestream 0x83673f02,0x629a6d88 roll_seed 0x1e4f1922,0x69312b29 champions_arg 1
+seed 87 diff 2 altar (5832, 2962) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [6, 30, 9] made_flag 1 gamestream 0xd464f2b9,0x51f490d roll_seed 0xff001fa0,0x1fb8e64e champions_arg 1
+seed 88 diff 2 altar (5832, 3762) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x8b6a5f61,0xa2a80ed roll_seed 0x92e6e066,0x582f2e2b champions_arg 1
+seed 89 diff 2 altar (5512, 3602) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [17, 8, 25] made_flag 1 gamestream 0x1c3b566b,0x30ecb367 roll_seed 0xccf17ea,0x933c651 champions_arg 1
+seed 90 diff 2 altar (5512, 3282) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [25, 18, 7] made_flag 1 gamestream 0x8b9846a5,0x61ce0579 roll_seed 0xd9b10205,0x416f1c2b champions_arg 1
+seed 91 diff 2 altar (4872, 2962) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x9e9ea917,0x16bd9e76 roll_seed 0x937438eb,0x393739b6 champions_arg 1
+seed 92 diff 2 altar (4872, 3282) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 30, 28] made_flag 1 gamestream 0x4967767f,0x563ce10d roll_seed 0x1486a3b,0x591b7341 champions_arg 1
+seed 93 diff 2 altar (5102, 3287) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [18, 5, 30] made_flag 1 gamestream 0xf94152c6,0x3187ada1 roll_seed 0xd8e09fa3,0x49c542f5 champions_arg 1
+seed 94 diff 2 altar (4462, 3767) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [17, 28, 25] made_flag 1 gamestream 0x6812f713,0x1ac2d36b roll_seed 0x338b5fb8,0x10f389cd champions_arg 1
+seed 95 diff 2 altar (5102, 3287) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xbab0191a,0x28acdac4 roll_seed 0xaff13888,0x59cddccd champions_arg 1
+seed 96 diff 2 altar (5192, 3602) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30, 8, 26] made_flag 1 gamestream 0x8207dd7c,0x3810a6e2 roll_seed 0x241c1c4e,0x116392bb champions_arg 1
+seed 97 diff 2 altar (4782, 2967) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [8, 7, 5] made_flag 1 gamestream 0x6ad23b02,0x2ac4031f roll_seed 0x3b473dbb,0x47df67bd champions_arg 1
+seed 98 diff 2 altar (4782, 3927) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [18, 5, 9] made_flag 1 gamestream 0xdfb98027,0x1ff344f7 roll_seed 0xd947c75b,0x1e2b7026 champions_arg 1
+seed 99 diff 2 altar (4467, 3182) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [26, 30, 25] made_flag 1 gamestream 0x318f5d2b,0x2181b8d4 roll_seed 0xe27c5eaa,0x519eb213 champions_arg 1
+seed 100 diff 2 altar (4872, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [6, 5, 27] made_flag 1 gamestream 0xc84a989a,0x531187b8 roll_seed 0xff832275,0x29d88a2f champions_arg 1
+seed 101 diff 2 altar (4787, 4142) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [28, 30, 26] made_flag 1 gamestream 0x74a39e5b,0x14b3df33 roll_seed 0x1bee8a89,0x8cb31b3 champions_arg 1
+seed 102 diff 2 altar (5192, 3442) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [7, 30, 26] made_flag 1 gamestream 0x53e27788,0x146d073 roll_seed 0x7aac9604,0x242427be champions_arg 1
+seed 103 diff 2 altar (5587, 4132) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [25, 5, 8] made_flag 1 gamestream 0xbdeecacc,0x5f510db2 roll_seed 0xb610dd26,0x1f57cc9d champions_arg 1
+seed 104 diff 2 altar (5192, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [18, 25, 9] made_flag 1 gamestream 0x31c1e716,0x233e3822 roll_seed 0xf58addd8,0x15f6f5be champions_arg 1
+seed 105 diff 2 altar (4627, 3502) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [25, 8, 28] made_flag 1 gamestream 0x8a5101b2,0x46d0c174 roll_seed 0x13db26c5,0x255e5f21 champions_arg 1
+seed 106 diff 2 altar (5512, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [6, 30, 28] made_flag 1 gamestream 0x23829da,0x1ed0efba roll_seed 0xb62f90aa,0x103499db champions_arg 1
+seed 107 diff 2 altar (4467, 3972) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9, 26, 5] made_flag 1 gamestream 0x4202898c,0x3d30d6d2 roll_seed 0xdaa04e44,0x20621fe8 champions_arg 1
+seed 108 diff 2 altar (5832, 4242) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [27, 7, 28] made_flag 1 gamestream 0xa26a1d19,0xc3d013 roll_seed 0xba0de491,0x1c215853 champions_arg 1
+seed 109 diff 2 altar (4872, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [7, 28, 25] made_flag 1 gamestream 0xe774d3bc,0x593738a5 roll_seed 0xf3468d58,0x2a52442d champions_arg 1
+seed 110 diff 2 altar (5512, 4562) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [7, 6, 9] made_flag 1 gamestream 0xe0f87434,0x346a6857 roll_seed 0xe315fe3e,0x5b720c22 champions_arg 1
+seed 111 diff 2 altar (5102, 3287) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [27, 18, 26] made_flag 1 gamestream 0x2faf1bf2,0x55ea847b roll_seed 0xf675f972,0x2bd14986 champions_arg 1
+seed 112 diff 2 altar (4467, 3972) leaders 1 minions 0 minion_classes [] flags 0xd mods [39] made_flag 1 gamestream 0x9a960ed5,0x44b6cbd7 roll_seed 0x8fdc4752,0xa2cd7fa champions_arg 1
+seed 113 diff 2 altar (5102, 3287) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0xb62441ca,0x154763dd roll_seed 0x3cb7172a,0x456ac064 champions_arg 1
+seed 114 diff 2 altar (5832, 3922) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [17, 27, 26] made_flag 1 gamestream 0xf0860021,0x41f84c6d roll_seed 0xb8b855ed,0x44866928 champions_arg 1
+seed 115 diff 2 altar (5587, 3812) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [7, 25, 28] made_flag 1 gamestream 0x48b3b10d,0x1db20357 roll_seed 0xdcf81ebe,0x2ea04d4b champions_arg 1
+seed 116 diff 2 altar (5907, 3652) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0xf75b520c,0x376ab087 roll_seed 0xc70087ec,0x265795f9 champions_arg 1
+seed 117 diff 2 altar (4872, 3122) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [30, 18, 7] made_flag 1 gamestream 0x41699f75,0x5d019936 roll_seed 0xe619edcc,0x2d258ecf champions_arg 1
+seed 118 diff 2 altar (5192, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [30, 26, 6] made_flag 1 gamestream 0x2339ead4,0x3f2e0e2f roll_seed 0xf24fd301,0x259a47fc champions_arg 1
+seed 119 diff 2 altar (5267, 3502) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [17, 7, 25] made_flag 1 gamestream 0x711d69fd,0x671c63e5 roll_seed 0x821ced54,0xcca43ca champions_arg 1
+seed 120 diff 2 altar (4462, 3927) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [5, 26, 30] made_flag 1 gamestream 0xebc67c4b,0x35d594fb roll_seed 0x27d74d23,0x1d4c3b78 champions_arg 1
+seed 121 diff 2 altar (4782, 4087) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [18, 30, 9] made_flag 1 gamestream 0xe0f33b25,0x5580f5b9 roll_seed 0x692ae70c,0x16f6751c champions_arg 1
+seed 122 diff 2 altar (4462, 3767) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [27, 7, 5] made_flag 1 gamestream 0x469b461b,0x53a9dcf8 roll_seed 0x60423e0a,0x37990c7e champions_arg 1
+seed 123 diff 2 altar (4462, 3287) leaders 1 minions 0 minion_classes [] flags 0x4d mods [36] made_flag 1 gamestream 0x57e975e7,0x1c150bc7 roll_seed 0xa9d30292,0x381c1d6d champions_arg 1
+seed 124 diff 2 altar (4782, 4247) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [26, 5, 27] made_flag 1 gamestream 0xace04e3a,0x23216780 roll_seed 0xe9803ec1,0x4448315c champions_arg 1
+seed 125 diff 2 altar (4552, 2962) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [25, 8, 27] made_flag 1 gamestream 0x187998f9,0x7fe4931 roll_seed 0x44c08e57,0x23fda64c champions_arg 1
+seed 126 diff 2 altar (4782, 3127) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x8ea4d250,0x15db34d4 roll_seed 0x1474136f,0x19dce629 champions_arg 1
+seed 127 diff 2 altar (5107, 3342) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [26, 17, 9] made_flag 1 gamestream 0xaf6886ac,0x2dddcf7d roll_seed 0xaa17da0c,0x3efb1fad champions_arg 1
+seed 128 diff 2 altar (5107, 3182) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [6, 30, 5] made_flag 1 gamestream 0x9ff9d812,0x376d78d5 roll_seed 0x6db6a343,0x58c96272 champions_arg 1
+seed 129 diff 2 altar (4872, 3602) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28, 7, 6] made_flag 1 gamestream 0xe10d2ed4,0x604b20f2 roll_seed 0xe38abee0,0x112c7540 champions_arg 1
+seed 130 diff 2 altar (5192, 3762) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 30, 8] made_flag 1 gamestream 0x436a9090,0x33f05ed7 roll_seed 0x930bba4b,0x3f778b05 champions_arg 1
+seed 131 diff 2 altar (4872, 2802) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x90d06334,0x64d8866 roll_seed 0xc1211d2a,0x530ff108 champions_arg 1
+seed 132 diff 2 altar (5512, 3922) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0xfec09a58,0x4555c6ba roll_seed 0x1f3a7309,0x20f344f5 champions_arg 1
+seed 133 diff 2 altar (4467, 3812) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xb53a6bf0,0xd5beb58 roll_seed 0x49df6446,0x57d733d9 champions_arg 1
+seed 134 diff 2 altar (5832, 3762) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [8, 18, 7] made_flag 1 gamestream 0x9df50cdb,0x288160e6 roll_seed 0xda74ba32,0x515dbf53 champions_arg 1
+seed 135 diff 2 altar (4872, 3122) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x88eb1eea,0x6ba5f81 roll_seed 0xc980bfa9,0x59bad964 champions_arg 1
+seed 136 diff 2 altar (5512, 4562) leaders 1 minions 0 minion_classes [] flags 0xd mods [16] made_flag 1 gamestream 0x7525db55,0x3766455b roll_seed 0x25042054,0x57355d6f champions_arg 1
+seed 137 diff 2 altar (5102, 3447) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [30, 5, 18] made_flag 1 gamestream 0x19607063,0x336e7382 roll_seed 0xc21be44d,0x3a727d2 champions_arg 1
+seed 138 diff 2 altar (5192, 3922) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0xb5717ab9,0x5f631316 roll_seed 0xb67270ee,0x56519e3a champions_arg 1
+seed 139 diff 2 altar (5267, 3652) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [25, 17, 9] made_flag 1 gamestream 0xfa45d841,0x11b1020a roll_seed 0x90d380b4,0x4daaff2e champions_arg 1
+seed 140 diff 2 altar (5102, 3927) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xaad9def2,0x59d90ad roll_seed 0xdb640c74,0xf210aeb champions_arg 1
+seed 141 diff 2 altar (5422, 3767) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [9, 28, 6] made_flag 1 gamestream 0xb97757f0,0x1d98cb7e roll_seed 0x21cc50d8,0x3a241c5e champions_arg 1
+seed 142 diff 2 altar (5832, 3602) leaders 1 minions 4 minion_classes [143] flags 0x9 mods [27, 17, 5] made_flag 1 gamestream 0x64544a42,0x293d84cf roll_seed 0x8bd17f79,0x632ea6d5 champions_arg 1
+seed 143 diff 2 altar (4782, 2967) leaders 1 minions 3 minion_classes [143] flags 0x9 mods [25, 8, 30] made_flag 1 gamestream 0xcc23b038,0x248b089d roll_seed 0xf91d5755,0xe9dfb6 champions_arg 1
+seed 144 diff 2 altar (5192, 3922) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [28, 30, 25] made_flag 1 gamestream 0x8d2e8e2e,0x60869a0c roll_seed 0xb36daaa1,0x657fb0b3 champions_arg 1
+seed 145 diff 2 altar (5587, 3012) leaders 1 minions 0 minion_classes [] flags 0x2d mods [38] made_flag 1 gamestream 0x71e821f8,0x28be0af7 roll_seed 0xb2cc524e,0x147ead79 champions_arg 1
+seed 146 diff 2 altar (4462, 4247) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [9, 18, 8] made_flag 1 gamestream 0x3cc9d016,0x41bf8936 roll_seed 0x9c51ef62,0x2d3db875 champions_arg 1
+seed 147 diff 2 altar (4782, 4087) leaders 1 minions 6 minion_classes [143] flags 0x9 mods [8, 17, 25] made_flag 1 gamestream 0x5c3f8257,0x34978c8f roll_seed 0xf09b4b1b,0x4d80ce2f champions_arg 1
+seed 148 diff 2 altar (4462, 3927) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0x9b11b454,0x3bb086c roll_seed 0x34547451,0x1bbfe583 champions_arg 1
+seed 149 diff 2 altar (5107, 3342) leaders 1 minions 0 minion_classes [] flags 0xd mods [37] made_flag 1 gamestream 0xddbf1835,0x2383207e roll_seed 0x333bd576,0x67fcb0fd champions_arg 1
+seed 150 diff 2 altar (4782, 4247) leaders 1 minions 5 minion_classes [143] flags 0x9 mods [18, 7, 17] made_flag 1 gamestream 0x1a06832a,0x68b6ebb7 roll_seed 0x4ebdfa84,0x46ea071e champions_arg 1

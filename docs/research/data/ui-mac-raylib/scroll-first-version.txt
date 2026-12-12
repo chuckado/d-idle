@@ -1,0 +1,16 @@
+23:16  up 6 days, 13:12, 1 user, load averages: 3.40 2.17 2.41
+== scroll run 1
+GL vendor=Apple renderer=Apple M4 version=4.1 Metal - 91.7
+WINDOW screen=1280x800 render=1280x800 dpi=1.0 scale=1.0 monitor_hz=100 focused=1
+SCROLL frames=111 interval_p50_ms=44.08 p95_ms=49.46 max_ms=50.28 cpu_build_p50_ms=43.65 p95_ms=49.05 over_16.7ms=111
+RSS after_scroll 100496 kB
+== scroll run 2
+GL vendor=Apple renderer=Apple M4 version=4.1 Metal - 91.7
+WINDOW screen=1280x800 render=1280x800 dpi=1.0 scale=1.0 monitor_hz=100 focused=1
+SCROLL frames=108 interval_p50_ms=44.66 p95_ms=49.74 max_ms=50.17 cpu_build_p50_ms=44.28 p95_ms=49.39 over_16.7ms=108
+RSS after_scroll 99840 kB
+== scroll run 3
+GL vendor=Apple renderer=Apple M4 version=4.1 Metal - 91.7
+WINDOW screen=1280x800 render=1280x800 dpi=1.0 scale=1.0 monitor_hz=100 focused=1
+SCROLL frames=110 interval_p50_ms=44.49 p95_ms=49.59 max_ms=49.97 cpu_build_p50_ms=44.10 p95_ms=49.24 over_16.7ms=110
+RSS after_scroll 100112 kB

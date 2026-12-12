@@ -9,6 +9,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"strings"
 )
 
 // Settings is what the launcher remembers between starts (<data>/didle.json). Flags override and are saved, so the
@@ -161,4 +162,24 @@ func HasLegacySave(data fs.FS, name string) bool {
 func globSave(data fs.FS, pat string) bool {
 	m, _ := fs.Glob(data, pat)
 	return len(m) > 0
+}
+
+// ActiveHero is the hero the player last switched to or created: the supervisor writes <data>/instances/<inst>/active-char
+// on every Character Select switch (internal/charsel, entrypoint.sh reads it the same way). It counts only when the name
+// is valid and the hero has a save in <data>/save; "" otherwise. didle.json "name" is the first hero the wizard saw and
+// is never updated by a switch, so without this every reopen played the first hero.
+func ActiveHero(data fs.FS) string {
+	files, _ := fs.Glob(data, path.Join("instances", "*", "active-char"))
+	got := ""
+	for _, f := range files {
+		b, err := fs.ReadFile(data, f)
+		if err != nil {
+			continue
+		}
+		n := strings.TrimSpace(string(b))
+		if ValidName(n) == nil && HasSave(data, n) {
+			got = n
+		}
+	}
+	return got
 }

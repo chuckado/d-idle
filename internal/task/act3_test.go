@@ -21,6 +21,7 @@ type act3Game struct {
 	Viol   []string
 	Hired  int
 	Smash  int
+	stairs bool
 }
 
 func newAct3(reader bool, level int) *act3Game {
@@ -67,6 +68,9 @@ func (g *act3Game) Travel(_ context.Context, a task.Area) error {
 	g.rec(fmt.Sprintf("travel:%d", a))
 	if a == task.Durance3 && g.W.Items[task.ItemOrbSmashed] == 0 {
 		g.viol("walked into Durance before the orb")
+	}
+	if a == task.Durance3 && g.W.Area == task.Travincal && !g.stairs {
+		g.viol("travelled to Durance without clicking the stairs")
 	}
 	g.at(a)
 	return nil
@@ -119,7 +123,7 @@ func (g *act3Game) Talk(_ context.Context, npc, pick string) error {
 	case npc == task.NPCAlkor && g.W.Items[task.ItemLamTome] > 0:
 		g.W.Items[task.ItemLamTome] = 0
 		g.stage[task.QLamEsen] = task.StageDone
-	case npc == task.NPCHratli && g.W.Items[task.ItemGidbinnRaw] > 0:
+	case npc == task.NPCOrmus && g.W.Items[task.ItemGidbinnRaw] > 0: // V read decomp77 Q7: Ormus takes it, not Hratli
 		g.W.Items[task.ItemGidbinnRaw] = 0
 		g.stage[task.QBlade] = task.StageDone
 	}
@@ -143,6 +147,13 @@ func (g *act3Game) Interact(_ context.Context, object string) error {
 		}
 		g.ground[c.item] = true
 		return nil
+	}
+	if object == "Durance stairs" {
+		if g.W.Area != task.Travincal || g.W.Items[task.ItemOrbSmashed] == 0 {
+			return task.Errorf(task.KindNotFound, "the stairs are shut")
+		}
+		g.stairs = true
+		g.at(task.Durance1)
 	}
 	if object == "red portal" {
 		if !(g.W.Killed[task.BossMephisto] || g.stage[task.QGuardian] >= task.StageCleared) || g.W.Area != task.Durance3 { // open from level creation once the word says the first kill is done
@@ -256,6 +267,9 @@ func checkAct3Run(t *testing.T, g *act3Game) {
 			t.Fatalf("%s chest at %d, transmute at %d", c, p, tr)
 		}
 	}
+	if st := pos(g.Log, "interact:Durance stairs"); st < sm || st > me {
+		t.Fatalf("stairs click at %d, smash %d, mephisto %d", st, sm, me)
+	}
 	if g.Smash != 1 {
 		t.Fatalf("orb smashed %d times", g.Smash)
 	}
@@ -287,7 +301,7 @@ func TestAct3OptionalQuests(t *testing.T) {
 	g.W.Items[task.ItemJade] = 1
 	driveAct3(t, g, task.NormalAct3(task.Act3Options{GoldenBird: true, LamEsen: true, Blade: true}), false)
 	checkAct3Run(t, g)
-	for _, l := range []string{"talk:Alkor:golden bird", "talk:Alkor:lam esen", "talk:Hratli:blade"} {
+	for _, l := range []string{"talk:Alkor:golden bird", "talk:Alkor:lam esen", "talk:Ormus:blade"} {
 		if pos(g.Log, l) < 0 {
 			t.Errorf("missing %s", l)
 		}

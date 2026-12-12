@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""decomp78: the Gidbinn (Blade of the Old Religion) guardian pack, game.exe's real code under the emulator on the d74 rig
+"""NOTE 2026-12-10: `kill` binds record 0x11 by hand to every unit (rig.mon -> monster_unit); it models FUN_005b9980 only, not
+"a monster dies" (game.exe binds 0x11 only to class 407 via FUN_005b1cf0). See docs/research/decomp78-correction-2026-12-10.md.
+
+decomp78: the Gidbinn (Blade of the Old Religion) guardian pack, game.exe's real code under the emulator on the d74 rig
 (real 1.14d tables booted). Never runs a game.
 
     D62_EMU=$EMU $PY d78_gid.py --exe $GAMEEXE kill | timer | minions | bossflag

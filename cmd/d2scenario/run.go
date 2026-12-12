@@ -987,6 +987,12 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 				args = append(args, "--scripted-taps", scriptedTaps)
 			} else {
 				tap = newTapper("http://"+view, "http://"+ans, tok, s.TappedQuest(), s.Trigger.TapChunks, tlog)
+				skip, err := tapSkipFromEnv()
+				if err != nil {
+					return -1, nil, nil, err
+				}
+				tap.optionalParks = skip
+				fmt.Fprintf(tlog, "tap: D2SCEN_TAPSKIP effective %d (optional quests given up after that many parks; 0 = never)\n", skip)
 				tap.try = s.Trigger.TapTry
 				tap.retryEvery = float64(s.Trigger.TapRetryMin) * 60
 			}

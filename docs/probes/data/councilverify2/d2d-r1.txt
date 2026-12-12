@@ -1,0 +1,10 @@
+DIFF K=needs S=-@83 open1 death 1: game qf1 x1 (00), d2d - x0 (10)
+DIFF K=needs S=-@83 open1 death 2: game qf1 x1 (00), d2d - x0 (11)
+DIFF K=needs S=-@83 open1 death 3: game qf1 x1 (00), d2d - x0 (11)
+DIFF K=needs S=needs@83 open1 death 1: game qf1 x2 (00), d2d - x0 (10)
+DIFF K=needs S=needs@83 open1 death 2: game qf1 x2 (00), d2d - x0 (11)
+DIFF K=needs S=needs@83 open1 death 3: game qf1 x2 (00), d2d - x0 (11)
+DIFF K=box S=-@83 open1 death 1: game qf1 x1 (00), d2d - x0 (10)
+DIFF K=box S=-@83 open1 death 2: game qf1 x1 (00), d2d - x0 (11)
+DIFF K=box S=-@83 open1 death 3: game qf1 x1 (00), d2d - x0 (11)
+rows 211, mismatches 9

@@ -221,7 +221,7 @@ func openTabs(f *d2s.File, d int) {
 			f.SetQuestWord(d, w, questStates["done"])
 		}
 	}
-	if top == 5 { // tab V needs more than act IV done: V live 2026-10-29, terrors_end alone left it hidden; with these it shows
+	if top == 5 { // tab V needs more than act IV done: V live 2026-10-29: the word the table then called terrors_end (27) alone left it hidden; game.exe says word 27 is Hell's Forge, 26 is Terror's End (V run decomp73), so the tab needs Hell's Forge done as well; with these it shows
 		for _, id := range []string{"izual", "hellforge", "terrors_end", "act5_intro"} {
 			if w, ok := words[id]; ok {
 				f.SetQuestWord(d, w, questStates["done"])

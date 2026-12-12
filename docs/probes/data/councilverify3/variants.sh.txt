@@ -1,0 +1,14 @@
+#!/bin/sh
+# variants.sh: swap act3.cpp/quests_act3.hpp per variant into tip/, rebuild test_council_rounds, run it
+. $HOME/d2d-lab/emu/env.sh
+export D2_REQUIRE_DATA=1
+T=$HOME/d2d-lab/councilverify3/tip
+cd $HOME/d2d-lab/councilverify3
+for v in "$@"; do
+  cp var/$v/act3.cpp $T/components/game/world/quests/act3.cpp
+  cp var/$v/quests_act3.hpp $T/components/rules/quests/quests_act3.hpp
+  if nice -n 19 cmake --build $T/build -j8 --target test_council_rounds > var/$v/bld.log 2>&1; then
+    $T/build/tests/test_council_rounds $T/tools/emu/council_rounds.expect > var/$v/run.txt 2>&1; echo "$v rc=$? $(tail -n1 var/$v/run.txt)"
+  else echo "$v BUILD FAIL"; fi
+done
+cp var/tip/act3.cpp $T/components/game/world/quests/act3.cpp; cp var/tip/quests_act3.hpp $T/components/rules/quests/quests_act3.hpp

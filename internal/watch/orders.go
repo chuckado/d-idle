@@ -189,3 +189,16 @@ func safeText(s string, max int) string {
 	}
 	return strings.TrimSpace(b.String())
 }
+
+// safeWords is safeText that, when it has to cut, cuts at a word boundary and adds an ellipsis.
+func safeWords(s string, max int) string {
+	t := safeText(s, max+1)
+	if len([]rune(t)) <= max {
+		return t
+	}
+	cut := string([]rune(t)[:max-1])
+	if i := strings.LastIndexByte(cut, ' '); i > 0 {
+		cut = cut[:i]
+	}
+	return cut + "…"
+}

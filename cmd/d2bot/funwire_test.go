@@ -64,9 +64,7 @@ func TestFeedHubFunLoop(t *testing.T) {
 			if err := os.WriteFile(filepath.Join(ov, "excel", "Misc.txt"), []byte("code\tname\nzmk\tMark\n"), 0o644); err != nil {
 				t.Fatal(err)
 			}
-			ctx, cancel := context.WithCancel(context.Background())
-			t.Cleanup(cancel)
-			m := goalManager(t)
+			m := goalManager(t) // dirs first: cleanup is LIFO, so the stop below runs before they are removed
 			var knobCalls []map[string]*float64
 			lo := ladderOptions{on: true, watch: true, viewAddr: "127.0.0.1:0", answerAddr: "127.0.0.1:0",
 				currencyDir: filepath.Join(t.TempDir(), "currency"),
@@ -77,10 +75,14 @@ func TestFeedHubFunLoop(t *testing.T) {
 			status := func() goals.Status {
 				return goals.Status{State: goals.RunnerRunning, Character: goals.Character{Class: class, Level: 5, Area: "Blood Moor", AreaID: 2}}
 			}
-			rig, err := startLadder(ctx, lo, "", t.TempDir(), fakeEnableFirsts(t, &watch.SimClock{}), m, status, func() string { return "Blood Moor" }, nil)
+			state := t.TempDir()
+			ctx, cancel := context.WithCancel(context.Background())
+			t.Cleanup(cancel) // registered after every dir: runs before their removal
+			rig, err := startLadder(ctx, lo, "", state, fakeEnableFirsts(t, &watch.SimClock{}), m, status, func() string { return "Blood Moor" }, nil)
 			if err != nil || rig == nil || rig.Fun == nil {
 				t.Fatalf("%v %v", rig, err)
 			}
+			t.Cleanup(func() { cancel(); rig.Wait() })
 			view := "http://" + rig.Served.View.String()
 			m.Handle(goals.Event{Type: goals.EvAreaChange, Area: "Blood Moor", AreaID: 2})
 			for i := 0; i < 25; i++ {

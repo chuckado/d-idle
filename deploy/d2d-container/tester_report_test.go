@@ -220,3 +220,21 @@ func readTgz(t *testing.T, path string) map[string]string {
 		files[h.Name] = string(b)
 	}
 }
+
+// The bundle's file names must not carry the folder the data lives in (a home folder or lab name would trip the
+// file-name check and refuse the bundle).
+func TestBundleNamesIgnoreDataFolder(t *testing.T) {
+	data := filepath.Join(t.TempDir(), "jes"+"se-home")
+	p := filepath.Join(data, "instances", "main", "state", "ladder", "journal.jsonl")
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(p, []byte(`{"q":"t0"}`+"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command("sh", "tester-report.sh")
+	cmd.Env = append(os.Environ(), "D2BOT_DATA="+data, "REPORT_OUT="+filepath.Join(t.TempDir(), "r"), "D2D_SOCK="+filepath.Join(data, "none.sock"))
+	if b, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("run: %v\n%s", err, b)
+	}
+}

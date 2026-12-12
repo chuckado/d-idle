@@ -1,0 +1,36 @@
+---
+id: TASK-62603
+title: 'stall6111: seed 6111 roam done stall diagnosis'
+status: Queued
+assignee:
+  - credit-runner
+created_date: '2026-12-11T16:57:00Z'
+labels:
+  - docs
+  - research
+milestone: m-24
+dependencies: []
+priority: medium
+ordinal: 59506000
+card: "stall6111"
+branch: agent/stall6111
+lane: next
+verified: U
+result: "Diagnosis doc: bot no-sleep loop (stale farm.pending under recovery, UNVERIFIED in detail), not harness; offline repro and fix proposed; not verified live."
+owns:
+  - "docs/probes/seed-6111-roam-done-stall-2026-12-11.md"
+exclusive: []
+contracts: []
+updated_date: '2026-12-12 16:21'
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 Diagnosis doc with tagged evidence
+<!-- AC:END -->

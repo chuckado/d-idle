@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Gaming mode: one flag file that the NON-ESSENTIAL timers of the worker host skip on, so the owner's game is not disturbed.
+#   tools/gaming-mode on|off|status      create / remove / show the flag and the timers it quiets
+#   tools/gaming-mode dropins [DIR]      print (no DIR) or write (DIR/<unit>.service.d/10-gaming-mode.conf) the systemd drop-ins
+# The flag is $D2_GAMING_FLAG, default ${XDG_RUNTIME_DIR:-$HOME/.cache}/d2-gaming-mode (a runtime dir is cleared at reboot, so the mode
+# never outlives a session by accident). The units skip through ExecCondition=/bin/sh -c '! test -e <flag>': exit 1 there is a clean
+# skip (not a failure). Never listed: the merge queue and coordinator watchdogs (they keep the loop alive) and the nightly runs.
+# Tool installs nothing: applying the drop-ins is a separate, deliberate step (docs/process/quiet-worker-options-2026-12-11.md).
+set -u
+here=$(cd "$(dirname "$0")" && pwd)
+. "$here/lib/portable.sh"
+FLAG=${D2_GAMING_FLAG:-${XDG_RUNTIME_DIR:-$HOME/.cache}/d2-gaming-mode}
+UNITS="d2-backlog-drift d2-pg-ledger-pull d2-vaultsync d2-vaultsync-drift d2-tmpjanitor d2-gocache-trim d2-autodeploy"
+# in a unit %t is the runtime dir; with a custom flag the literal path is used
+if [ -n "${D2_GAMING_FLAG:-}" ]; then UFLAG=$FLAG; else UFLAG='%t/d2-gaming-mode'; fi
+cond() { printf "ExecCondition=/bin/sh -c '! test -e %s'\n" "$UFLAG"; }
+list() { local u; for u in $UNITS; do echo "  $u (.service and its timer)"; done; }
+case ${1:-status} in
+on) mkdir -p "$(dirname "$FLAG")" && date +%s > "$FLAG" && echo "gaming mode ON ($FLAG); quiet:" && list ;;
+off) rm -f "$FLAG"; echo "gaming mode OFF; the timers run again on their next tick" ;;
+status)
+	if [ -e "$FLAG" ]; then echo "gaming mode: ON since $(pt_date -d "@$(cat "$FLAG" 2>/dev/null || echo 0)" '+%F %H:%M') ($FLAG)"; else echo "gaming mode: off ($FLAG)"; fi
+	echo "quieted when on (via drop-ins; not the merge queue watchdogs, not the nightly runs):"; list ;;
+dropins)
+	for u in $UNITS; do
+		if [ -n "${2:-}" ]; then d=$2/$u.service.d; mkdir -p "$d" && { echo '[Service]'; cond; } > "$d/10-gaming-mode.conf" && echo "wrote $d/10-gaming-mode.conf"
+		else echo "# $u.service.d/10-gaming-mode.conf"; echo '[Service]'; cond; fi
+	done ;;
+*) echo "usage: gaming-mode on|off|status|dropins [DIR]" >&2; exit 2 ;;
+esac

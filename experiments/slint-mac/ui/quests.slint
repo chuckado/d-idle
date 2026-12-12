@@ -1,0 +1,189 @@
+// QUEST board: every quest with its state, step progress and the Start action; detail of the selected quest.
+import { Palette, Type, Space, Radius, Icons } from "theme.slint";
+import { Icon, Card, SectionLabel, Button, Chip, Meter, Ornament } from "components.slint";
+import { Quest, QuestStep } from "data.slint";
+
+export global QuestState {
+    public pure function tone(s: int) -> int { return s == 0 ? 5 : s == 1 ? 4 : s == 2 ? 2 : 1; }
+    public pure function label(s: int) -> string { return s == 0 ? "READY" : s == 1 ? "RUNNING" : s == 2 ? "HELD" : "DONE"; }
+    public pure function color(s: int) -> color { return s == 0 ? Palette.gold-bright : s == 1 ? Palette.info : s == 2 ? Palette.warn : Palette.good; }
+    public pure function icon(s: int) -> string { return s == 0 ? Icons.star : s == 1 ? Icons.play : s == 2 ? Icons.lock : Icons.check; }
+}
+
+component Steps inherits HorizontalLayout {
+    in property <int> done;
+    in property <int> total;
+    in property <color> tint;
+    spacing: 4px;
+    alignment: start;
+    for i in total: Rectangle {
+        width: 22px; height: 6px; border-radius: 3px;
+        y: 7px;
+        background: i < done ? tint : Palette.inset;
+        border-width: 1px;
+        border-color: i < done ? tint.darker(20%) : Palette.line-strong;
+    }
+    Text { text: done + " / " + total; font-family: Type.figures; font-size: Type.sm; color: Palette.text-3; vertical-alignment: center; }
+}
+
+component Segmented inherits Rectangle {
+    in property <[string]> options;
+    in-out property <int> current;
+    height: 36px;
+    width: 3 * 92px + 4px;
+    border-radius: 18px;
+    background: Palette.inset;
+    border-width: 1px; border-color: Palette.line-strong;
+    accessible-role: tab-list;
+    HorizontalLayout {
+        padding: 2px;
+        for o[i] in options: Rectangle {
+            width: 92px;
+            border-radius: 16px;
+            background: i == current ? @linear-gradient(180deg, Palette.gold-bright 0%, Palette.gold 100%) : ta.has-hover ? Palette.surface-3 : transparent;
+            accessible-role: tab;
+            accessible-label: o;
+            accessible-item-selected: i == current;
+            Text { text: o; font-family: Type.body; font-size: Type.md; font-weight: i == current ? 600 : 500; color: i == current ? Palette.on-gold : Palette.text-2; }
+            ta := TouchArea { clicked => { root.current = i; } }
+        }
+    }
+}
+
+component QuestRow inherits Rectangle {
+    in property <Quest> quest;
+    in property <bool> selected;
+    callback start-clicked();
+    callback select();
+    property <color> sc: QuestState.color(quest.state);
+    property <bool> hot: ta.has-hover;
+    height: 76px;
+    border-radius: Radius.md;
+    background: selected ? @linear-gradient(90deg, #d0a54e1c 0%, #d0a54e06 100%) : hot ? Palette.surface-2 : transparent;
+    border-width: 1px;
+    border-color: selected ? Palette.gold-deep : transparent;
+    accessible-role: list-item;
+    accessible-label: quest.name + ", " + QuestState.label(quest.state);
+    accessible-item-selected: selected;
+    ta := TouchArea { clicked => { root.select(); } }
+    HorizontalLayout {
+        padding-left: 14px; padding-right: 14px;
+        spacing: 14px;
+        Rectangle {
+            y: (parent.height - self.height) / 2;
+            width: 38px; height: 38px; border-radius: 19px;
+            background: sc.with-alpha(quest.state == 3 ? 0.10 : 0.16);
+            border-width: 1px; border-color: sc.with-alpha(0.5);
+            Icon { commands: QuestState.icon(quest.state); size: 18px; tint: sc; filled: quest.state == 1; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 5px;
+            HorizontalLayout {
+                spacing: 10px;
+                alignment: start;
+                Text { text: quest.name; font-family: Type.display; font-weight: 600; font-size: Type.lg; color: quest.state == 3 ? Palette.text-2 : Palette.text; vertical-alignment: center; }
+                Text { text: quest.act; font-family: Type.body; font-size: Type.xs; font-weight: 600; letter-spacing: 1px; color: Palette.text-3; vertical-alignment: center; }
+            }
+            HorizontalLayout {
+                spacing: 16px;
+                alignment: start;
+                Steps { done: quest.steps-done; total: quest.steps-total; tint: sc; }
+                Text { text: quest.note; font-family: Type.body; font-size: Type.sm; color: Palette.text-2; vertical-alignment: center; overflow: elide; }
+            }
+        }
+        Rectangle { horizontal-stretch: 1; }
+        Chip { y: (parent.height - self.height) / 2; label: QuestState.label(quest.state); tone: QuestState.tone(quest.state); }
+        if quest.state == 0: Button {
+            y: (parent.height - 40px) / 2; height: 40px;
+            label: "Start"; kind: 0; icon: Icons.play;
+            clicked => { root.start-clicked(); }
+        }
+    }
+}
+
+export component QuestBoard inherits Rectangle {
+    in property <[Quest]> quests;
+    in property <[QuestStep]> steps;
+    in-out property <int> selected: 0;
+    in property <bool> demo-focus: false;
+    callback start-quest(int);
+
+    HorizontalLayout {
+        padding: Space.s5;
+        spacing: Space.s4;
+        Card {
+            horizontal-stretch: 3;
+            VerticalLayout {
+                padding: 18px;
+                spacing: 8px;
+                HorizontalLayout {
+                    padding-bottom: 6px;
+                    spacing: 8px;
+                    VerticalLayout {
+                        Text { text: "Act I  ·  The Sightless Eye"; font-family: Type.display; font-weight: 700; font-size: Type.xl; color: Palette.gold-bright; }
+                        Text { text: "Normal difficulty  ·  2 of 6 finished"; font-family: Type.body; font-size: Type.sm; color: Palette.text-3; }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    Chip { y: 6px; label: "1 READY"; tone: 5; }
+                    Chip { y: 6px; label: "1 RUNNING"; tone: 4; }
+                    Chip { y: 6px; label: "2 HELD"; tone: 2; }
+                    Chip { y: 6px; label: "2 DONE"; tone: 1; }
+                }
+                Ornament { }
+                for q[i] in quests: QuestRow {
+                    quest: q;
+                    selected: i == root.selected;
+                    select => { root.selected = i; }
+                    start-clicked => { root.start-quest(i); }
+                }
+                Rectangle { }
+                HorizontalLayout {
+                    spacing: 14px;
+                    SectionLabel { text: "BETWEEN QUESTS"; }
+                    Rectangle { horizontal-stretch: 1; }
+                    Segmented { options: ["Train", "Idle", "Farm"]; current: 0; }
+                }
+            }
+        }
+        Card {
+            horizontal-stretch: 2;
+            emphasis: true;
+            property <Quest> q: quests[root.selected];
+            VerticalLayout {
+                padding: 22px;
+                spacing: 12px;
+                SectionLabel { text: "SELECTED QUEST"; }
+                Text { text: q.name; font-family: Type.display; font-weight: 700; font-size: Type.h1; color: Palette.text; }
+                HorizontalLayout {
+                    spacing: 8px; alignment: start;
+                    Chip { label: QuestState.label(q.state); tone: QuestState.tone(q.state); }
+                    Text { text: "Given by Akara  ·  " + q.reward; font-family: Type.body; font-size: Type.sm; color: Palette.text-2; vertical-alignment: center; }
+                }
+                Text {
+                    text: "Clear every monster in the Den of Evil, the cave under the Blood Moor. The hero goes when you press Start, or by itself when its plan reaches the quest.";
+                    font-family: Type.body; font-size: Type.md; color: Palette.text-2; wrap: word-wrap;
+                }
+                Ornament { }
+                SectionLabel { text: "STEPS"; }
+                for s[i] in steps: HorizontalLayout {
+                    spacing: 12px;
+                    Rectangle {
+                        width: 22px; height: 22px; border-radius: 11px;
+                        background: s.done ? Palette.good.with-alpha(0.18) : Palette.inset;
+                        border-width: 1px; border-color: s.done ? Palette.good : Palette.line-control;
+                        if s.done: Icon { commands: Icons.check; size: 14px; tint: Palette.good; stroke-width: 2.2px; }
+                        if !s.done: Text { text: i + 1; font-family: Type.figures; font-size: Type.xs; font-weight: 600; color: Palette.text-3; }
+                    }
+                    Text { text: s.text; font-family: Type.body; font-size: Type.md; color: s.done ? Palette.text-2 : Palette.text; vertical-alignment: center; }
+                }
+                Rectangle { }
+                HorizontalLayout {
+                    spacing: 10px;
+                    Button { label: "Start by itself: off"; kind: 1; }
+                    Button { label: "Start now"; kind: 0; icon: Icons.play; horizontal-stretch: 1; font-size: Type.lg; demo-focus: root.demo-focus; clicked => { root.start-quest(root.selected); } }
+                }
+            }
+        }
+    }
+}

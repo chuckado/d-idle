@@ -98,6 +98,9 @@ func (r *Runner) markTouched(s *d2.Snapshot, areas ...int) {
 		fresh := !r.loop.wp.touched[k]
 		r.loop.wp.touched[k] = true
 		delete(r.loop.wp.failed, k)
+		if fresh {
+			r.probeWaypointActive(s, a)
+		}
 		if h := r.wpHook; fresh && h != nil && k.diff == 0 {
 			h(a, r.areaName(a))
 		}
@@ -130,13 +133,18 @@ func (r *Runner) touchWaypointHere(ctx context.Context) {
 	area, key := s.Player.Area, wpKey{diffOf(s), s.Player.Area}
 	r.loop.wp.init()
 	now := r.e.Clock.Now()
-	if r.loop.wp.tries[key] >= wpTouchTries || now.Before(r.loop.wp.next[key]) {
+	if r.loop.wp.tries[key] >= wpTouchTries {
+		r.probeWaypointSkip(area, "touch tries used up")
+		return
+	}
+	if now.Before(r.loop.wp.next[key]) {
 		return
 	}
 	if active, _ := r.activeWaypoints(s); active[area] {
 		return
 	}
-	if r.hostileNear(s, r.e.Tune.Bot.ClearRadius) > 0 {
+	if n := r.hostileNear(s, r.e.Tune.Bot.ClearRadius); n > 0 {
+		r.probeWaypointSkip(area, fmt.Sprintf("hostile within %d (%d)", r.e.Tune.Bot.ClearRadius, n))
 		return
 	}
 	r.loop.wp.next[key] = now.Add(wpTouchGap)
@@ -147,6 +155,8 @@ func (r *Runner) touchWaypointHere(ctx context.Context) {
 			r.loop.wp.tries[key]++
 			r.e.Log.Info("waypoint activation failed", "area", area, "name", r.areaName(area), "err", err)
 		}
+	case !touched:
+		r.probeWaypointSkip(area, fmt.Sprintf("waypoint not within %d", wpTouchMaxDist))
 	case touched:
 		r.markTouched(s, area)
 		r.e.Log.Info(fmt.Sprintf("wp: activated %d", area), "name", r.areaName(area), "how", "in passing")

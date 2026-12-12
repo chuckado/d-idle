@@ -6139,6 +6139,1298 @@
      "kind": "no_writes"
     }
    ]
+  },
+  {
+   "id": "drill.act1.warriv-nobit",
+   "title": "Warriv hop edge: Andariel killed but quest 6 bit 0 clear, the bot must not click the travel line (board-driven)",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "act1_done",
+    "chunk": "sail_east"
+   },
+   "step": {
+    "action": "talk",
+    "target": "Warriv",
+    "nodes": [
+     "travel_town",
+     "talk_warriv"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "data/questspec/"
+   ],
+   "covers": [
+    "quest.act1_done.sail_east"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "level": 24,
+    "gold": 3000,
+    "waypoints": [
+     1
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 8202
+     }
+    ],
+    "items": [
+     {
+      "code": "hp1",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 4
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "hp1",
+     "hp1"
+    ]
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "sail_east"
+    ]
+   },
+   "budget": {
+    "virtual_min": 30
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: level 24, gold, quest 6 set to 0x200a (kill word, bit 1; bit 0 = reward taken stays CLEAR) by SETUP verbs. Mechanics only: the evidence is that no travel click is made, not that a played hero reaches this state.",
+   "notes": "Card W-HOP (docs/process/didle-0.1.8-group1-cards-2026-12-10.md): without quest 6 bit 0 the Warriv menu has 2 lines and the bottom-anchored Go East click lands on Talk. Expected: no pick click, the step ends not ready (ErrHopRowAbsent), the hero stays in Act 1. Log strings are the card's and the night plan's, U until the first run; the pre-fix bot is expected to fail the max 0 lines. Normal path: drill.act1.kill-to-sail.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "pick go east",
+     "max": 0,
+     "why": "U card W-HOP: no click on the travel line when bit 0 is missing"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "ErrHopRowAbsent",
+     "min": 1,
+     "why": "U card W-HOP: the hop ends as not ready, not as a failed try"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "Entered Lut Gholein",
+     "max": 0,
+     "why": "the hero did not sail"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "drill.act1.warriv-nightmare",
+   "title": "Warriv hop difficulty: Nightmare hero, Normal bit 0 set, Nightmare bit 0 clear, the bot must read the live difficulty (board-driven)",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "act1_done",
+    "chunk": "sail_east"
+   },
+   "step": {
+    "action": "talk",
+    "target": "Warriv",
+    "nodes": [
+     "travel_town",
+     "talk_warriv"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "data/questspec/"
+   ],
+   "covers": [
+    "quest.act1_done.sail_east"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "level": 45,
+    "gold": 3000,
+    "waypoints": [
+     1
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 8193
+     }
+    ],
+    "items": [
+     {
+      "code": "hp1",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 4
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "hp1",
+     "hp1"
+    ],
+    "difficulty": "nightmare"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "sail_east"
+    ]
+   },
+   "budget": {
+    "virtual_min": 30
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: Nightmare difficulty by the fork debug difficulty verb, level 45, gold, quest 6 set to 0x2001 (bit 0 set) by SETUP verbs. Mechanics only. U: the quest verb writes the Normal or the Nightmare record; the row is meant to leave Normal bit 0 set and Nightmare bit 0 clear. If the verb writes the current difficulty the hero sails and the no-sail lines fail (row red, fixture wrong, not the bot).",
+   "notes": "Card W-HOP: the old Status(0, quest) call read Normal's word at every difficulty, so Done held at once and the click landed on Talk. Expected after the fix: a logged quest 6 word for difficulty 1, no click on Talk, ErrHopRowAbsent. U whether the runner can start a Nightmare hero; if not the unit test TestHopGateReadsCurrentDifficulty is the only proof and the report must say so.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "quest 6 word",
+     "min": 1,
+     "why": "U card W-HOP (D67 B6): the Warriv word is logged"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "pick go east",
+     "max": 0,
+     "why": "U card W-HOP: no click on Talk"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "ErrHopRowAbsent",
+     "min": 1,
+     "why": "U card W-HOP"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "Entered Lut Gholein",
+     "max": 0,
+     "why": "the hero did not sail"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "drill.act2.sail",
+   "title": "Act 2 hop: Duriel dead, Meshif sails the hero east to the Kurast Docks (board-driven hand-in)",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "act2_done",
+    "chunk": "sail_east"
+   },
+   "step": {
+    "action": "talk",
+    "target": "Meshif",
+    "nodes": [
+     "travel_harbor",
+     "talk_meshif"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [
+    "quest.act2_done.sail_east"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 40,
+    "level": 30,
+    "gold": 6000,
+    "waypoints": [
+     1,
+     -1
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 9,
+      "word": 1
+     },
+     {
+      "record": 10,
+      "word": 3080
+     },
+     {
+      "record": 11,
+      "word": 1
+     },
+     {
+      "record": 13,
+      "word": 1
+     },
+     {
+      "record": 14,
+      "word": 1
+     },
+     {
+      "record": 15,
+      "word": 1
+     },
+     {
+      "record": 4,
+      "word": 8209
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ],
+    "merc": 0,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 90
+     },
+     {
+      "stat": 2,
+      "value": 60
+     },
+     {
+      "stat": 7,
+      "value": 307200
+     },
+     {
+      "stat": 6,
+      "value": 307200
+     }
+    ],
+    "rooms_up": true
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "sail_east"
+    ]
+   },
+   "budget": {
+    "virtual_min": 30
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: start in Lut Gholein (area 40, rooms up so Meshif exists), level 30, gold, the Act 1 and 2 quest words including Duriel and the Seven Tombs by SETUP verbs. Mechanics only. U: the exact record numbers (copied from drill.act2.duriel and drill.act3.council plus 14).",
+   "notes": "Card W-HOP and hopreview (docs/probes/act-hop-review-2026-12-10.md): the Meshif hop had no dedicated drill. Also settles hopgate G2/G3 when run with a probe: whether Tyrael's talk in the tomb sets quest 14 bit 0 (set 0x200a on record 14, open Meshif, read the row) is NOT tested here, needs a fork drill. The earned proof of the Act 1 to Act 2 sail is level.fresh-act2 (and level.fresh-act2-sorc), not this row.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "sail east",
+     "min": 1,
+     "why": "U night plan row 4: the Meshif pick is logged"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Kurast Docktown",
+     "min": 1,
+     "why": "the hero reached Act 3 (live act read; same string as drill.act3.council)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "drill.act3.orb-stairs",
+   "title": "Act 3: smash the Compelling Orb, wait for the Durance stairs (object 386) to open, enter Durance of Hate 1",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "khalims_will",
+    "chunk": "orb"
+   },
+   "step": {
+    "action": "interact",
+    "target": "Compelling Orb",
+    "nodes": [
+     "wp",
+     "to",
+     "orb"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [
+    "quest.khalims_will.orb"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 83,
+    "level": 30,
+    "gold": 6000,
+    "waypoints": [
+     1,
+     -1
+    ],
+    "quests": [
+     {
+      "record": 4,
+      "word": 8209
+     },
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 15,
+      "word": 1
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     },
+     {
+      "code": "qf2",
+      "count": 1
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ],
+    "merc": 0,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 90
+     },
+     {
+      "stat": 2,
+      "value": 60
+     },
+     {
+      "stat": 7,
+      "value": 307200
+     },
+     {
+      "stat": 6,
+      "value": 307200
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "orb"
+    ]
+   },
+   "budget": {
+    "virtual_min": 45
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: start in Travincal (area 83), level 30, gold, Act 1 and 2 quest words, Khalim's Will (qf2) given into the pack by SETUP verbs. Mechanics only: the evidence is the click sequence against the lab d2d (orb twice, poll 386 to mode 2, click, area 100), not that a played hero holds the Will.",
+   "notes": "Card W-ORB (C07, decomp74): the old bot never clicked 386. Stairs take no click in modes 0 and 1, mode 2 only, about 219 frames after the orb breaks. U: log strings, Will placement in the pack, and whether the first wait of 2.5 s changes.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "interact:Durance stairs",
+     "min": 1,
+     "why": "U card W-ORB: the bot clicks object 386 once it reports mode 2"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Durance of Hate Level 1",
+     "min": 1,
+     "why": "U card W-ORB: area 100 entered (exact string unverified)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "drill.act4.hop",
+   "title": "Act 4 hop: Tyrael's talk, then the Harrogath portal (object 566), arrive in Harrogath",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "act4_done",
+    "chunk": "portal"
+   },
+   "step": {
+    "action": "talk",
+    "target": "Tyrael",
+    "nodes": [
+     "talk_tyrael",
+     "take_portal"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [
+    "quest.act4_done.portal"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 103,
+    "level": 60,
+    "gold": 20000,
+    "waypoints": [
+     1,
+     -1
+    ],
+    "quests": [
+     {
+      "record": 4,
+      "word": 8209
+     },
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 15,
+      "word": 1
+     },
+     {
+      "record": 22,
+      "word": 1
+     },
+     {
+      "record": 23,
+      "word": 1
+     },
+     {
+      "record": 25,
+      "word": 1
+     },
+     {
+      "record": 26,
+      "word": 8193
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ],
+    "merc": 12,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 150
+     },
+     {
+      "stat": 2,
+      "value": 100
+     },
+     {
+      "stat": 7,
+      "value": 768000
+     },
+     {
+      "stat": 6,
+      "value": 768000
+     },
+     {
+      "stat": 4,
+      "value": 0
+     },
+     {
+      "stat": 5,
+      "value": 0
+     }
+    ],
+    "merc_level": 40
+   },
+   "trigger": {
+    "goals": "reach:90",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "portal"
+    ]
+   },
+   "budget": {
+    "virtual_min": 20
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "provenance": "CHEATED: start in the Pandemonium Fortress (area 103), level 60, gold, waypoints, quest words of Acts 1 to 3, Izual (25) and word 26 = 0x2001 (Diablo's word, D73: word 26 is Terror's End) by SETUP verbs; the Expansion character is the hero library default (U). Mechanics only. To be listed in docs/probes/test-characters.md when a character is created for it.",
+   "notes": "Card W-ACT4PORTAL (C11, A4P section 4 run 1, seed 11): the old hop talked and stalled in the Fortress because nothing clicked object 566. Negative case (portal click without the talk is refused) is the unit test TestAct4HopPortalClickWithoutTalkIsRefused, not a drill.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "talk:Tyrael:harrogath",
+     "min": 1,
+     "why": "U card W-ACT4PORTAL: the talk node ran"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "interact:Harrogath portal",
+     "min": 1,
+     "why": "U card W-ACT4PORTAL: the portal click (object 566) after the talk"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Harrogath",
+     "min": 1,
+     "why": "U: the hero stands in Act 5 town (exact string unverified)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "drill.act5.summit-stairs",
+   "title": "Act 5: after the Ancients, the Summit stairs (object 547) open and the hero enters the Worldstone Keep",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "rite_of_passage",
+    "chunk": "ancients"
+   },
+   "step": {
+    "action": "talk",
+    "target": "rite_of_passage",
+    "nodes": [
+     "ancients"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [
+    "quest.rite_of_passage.ancients"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 120,
+    "level": 60,
+    "gold": 20000,
+    "waypoints": [
+     1,
+     -1
+    ],
+    "quests": [
+     {
+      "record": 4,
+      "word": 8209
+     },
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 15,
+      "word": 1
+     },
+     {
+      "record": 22,
+      "word": 1
+     },
+     {
+      "record": 23,
+      "word": 1
+     },
+     {
+      "record": 25,
+      "word": 1
+     },
+     {
+      "record": 27,
+      "word": 1
+     },
+     {
+      "record": 28,
+      "word": 1
+     },
+     {
+      "record": 35,
+      "word": 1
+     },
+     {
+      "record": 37,
+      "word": 1
+     },
+     {
+      "record": 38,
+      "word": 1
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ],
+    "merc": 12,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 150
+     },
+     {
+      "stat": 2,
+      "value": 100
+     },
+     {
+      "stat": 7,
+      "value": 768000
+     },
+     {
+      "stat": 6,
+      "value": 768000
+     },
+     {
+      "stat": 4,
+      "value": 0
+     },
+     {
+      "stat": 5,
+      "value": 0
+     }
+    ],
+    "merc_level": 40
+   },
+   "trigger": {
+    "goals": "reach:90",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "ancients"
+    ]
+   },
+   "budget": {
+    "virtual_min": 90
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: start on the Arreat Summit (area 120), level 60 (credit gate: clvl at the last Ancient kill >= (difficulty+1) x 20), gold, waypoints and quest words of the earlier acts by SETUP verbs. Mechanics only. Rite credit comes from the real Ancients kill inside the run, never from a written word.",
+   "notes": "Card W-STAIRS (C16, D72 B2/Q4-Q6): nothing clicked object 547 before. Companion of drill.act5.ancients (starts in Harrogath); this row starts on the Summit so the stairs leg is reached sooner. Log strings are U until the first run.",
+   "assert": [
+    {
+     "kind": "quest_bits",
+     "record": 39,
+     "set": 1,
+     "why": "U docs/progression/quests.md: Rite of Passage done"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "summit stairs",
+     "min": 1,
+     "why": "U card W-STAIRS (C16): the stairs helper ran (mode read, two clicks about 3 s apart); a refusal without credit is logged as no credit"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered The Worldstone Keep",
+     "min": 1,
+     "why": "U card W-STAIRS: area 128 entered (exact string unverified)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "drill.act4.seals",
+   "title": "Act 4 seals: a seal boss left alive is retried, never skipped (ErrSealBossAlive), and Diablo is waited for only once no boss was seen alive",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "terrors_end",
+    "chunk": "diablo"
+   },
+   "step": {
+    "action": "kill",
+    "target": "Diablo",
+    "nodes": [
+     "open_seals",
+     "kill_diablo"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [
+    "quest.terrors_end.diablo"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 103,
+    "level": 60,
+    "gold": 20000,
+    "waypoints": [
+     1,
+     -1
+    ],
+    "quests": [
+     {
+      "record": 4,
+      "word": 8209
+     },
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 15,
+      "word": 1
+     },
+     {
+      "record": 22,
+      "word": 1
+     },
+     {
+      "record": 23,
+      "word": 1
+     },
+     {
+      "record": 25,
+      "word": 1
+     },
+     {
+      "record": 26,
+      "word": 1
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ],
+    "merc": 12,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 150
+     },
+     {
+      "stat": 2,
+      "value": 100
+     },
+     {
+      "stat": 7,
+      "value": 768000
+     },
+     {
+      "stat": 6,
+      "value": 768000
+     },
+     {
+      "stat": 4,
+      "value": 0
+     },
+     {
+      "stat": 5,
+      "value": 0
+     }
+    ],
+    "merc_level": 40
+   },
+   "trigger": {
+    "goals": "reach:90",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "diablo"
+    ]
+   },
+   "budget": {
+    "virtual_min": 60
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: start in the Pandemonium Fortress (area 103), level 60, gold, waypoints, quest words of Acts 1 to 3 plus Izual (25) and Terror's End started (26 = 1) by SETUP verbs. Mechanics only. Seal progress has no durable evidence (data/questboard/act4.json), so the diablo chunk runs the five seals itself; nothing is written after the start.",
+   "notes": "Card W-ACT4SEALS (branch agent/w-seals 1d93024aa, held): a seal boss not confirmed dead gets RetryRounds (3) rounds then ErrSealBossAlive (maps to the boss retry in cmd/d2bot); no Diablo poll while a boss was seen alive; a boss killed unseen is accepted when Diablo is here (D73 Q15). The two refusal paths are unit tests (TestOpenSealsBossNeverDiesReturnsSealBossAlive, TestOpenSealsBossDiedUnseenButDiabloIsHereContinues), not drills. Log strings are U until the first run.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "ErrSealBossAlive",
+     "max": 0,
+     "why": "U card W-ACT4SEALS: every seal boss died inside the retry rounds (the refusal path is a unit test)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "seals already open, boss presumed dead",
+     "max": 0,
+     "why": "U card W-ACT4SEALS: the old presumption is gone; an open group is revisited"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "Diablo",
+     "min": 1,
+     "why": "U card W-ACT4SEALS: Diablo was waited for and fought after the three seal bosses (exact string unverified)"
+    },
+    {
+     "kind": "quest_bits",
+     "record": 26,
+     "set": 1,
+     "why": "U docs/progression/quests.md: Terror's End record touched"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "drill.act5.baal-restart",
+   "title": "Baal restart: a hero past Baal (progression byte >= 5) restarts, the character select difficulty box is answered and the hero reaches ingame in Nightmare",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "eve_of_destruction",
+    "chunk": "baal"
+   },
+   "step": {
+    "action": "talk",
+    "target": "character select",
+    "nodes": [
+     "difficulty_box"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "town",
+    "level": 60,
+    "gold": 20000,
+    "difficulty": "normal",
+    "quests": [
+     {
+      "record": 40,
+      "word": 32769
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "reach:90",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "restart_at_s": 60
+   },
+   "budget": {
+    "virtual_min": 15
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "provenance": "CHEATED/IMPOSSIBLE as a Baal kill: Eve of Destruction (record 40) set to 0x8001 by a SETUP verb, level 60, gold. The faithful fixture is the synthetic save of cmd/d2bot/automation_baal_synth_test.go (word 0x2001 plus progression byte 5*(d+1), hand-written, no game); U whether the setup verbs can set the header progression byte, if not the row is red as a fixture fault and the unit test TestLoadSavedDifficultyBox is the only proof. Mechanics only: never evidence about game behaviour.",
+   "notes": "Card baalrestart (branch agent/w-baalrestart 769efe3be, held; decomp76 B1, B2): d2dinput.LoadSaved sends the pick key at the box for progression >= 5 (classic 4); pick = the requested hop target or the hero's last played difficulty. Success: the restarted hero reaches ingame in Nightmare after the Baal kill. The box name and keys are U until the first run. Hell only from progression 10 (ErrUnsupported otherwise).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "difficulty box",
+     "min": 1,
+     "why": "U card baalrestart: the box at character select was answered (exact string unverified)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "state ingame",
+     "min": 1,
+     "why": "U card baalrestart: the hero reached ingame after the restart (exact string unverified)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "ErrUnsupported",
+     "max": 0,
+     "why": "U card baalrestart: no refused difficulty on a Normal-past-Baal hero"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
   }
  ]
 }

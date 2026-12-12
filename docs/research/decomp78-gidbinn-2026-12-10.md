@@ -1,5 +1,7 @@
 # decomp78: the Gidbinn guardian pack (Blade of the Old Religion), game.exe vs d2d vs bot (2026-12-10)
 
+> status: PARTLY RETRACTED 2026-12-10: the drop-trigger claim (section 0 item 3, Q3, D1, B3, section 6 text, "first flagged death anywhere") is false; see [decomp78-correction-2026-12-10.md](decomp78-correction-2026-12-10.md). Pack class and count, timer, hand-in and the skip decision survive.
+
 > status: current, 2026-12-10 (card decomp78, Sonnet; docs, `tools/emu/d78_*` and `docs/research/data/decomp78-*` only: no game, no Go change, no fork change, nothing pushed or posted). Closes Q8 left open by [decomp77](decomp77-act3-chain-2026-12-10.md). Method as [decomp58c](decomp58c-duriel-hf-verify-2026-12-10.md) and decomp74/77: the oracle starts at the real entry of the function whose behaviour is claimed (the death event dispatcher `FUN_00543a30`, the timer callback `FUN_005b9a30`), on the decomp74 rig with the real 1.14d tables booted.
 
 Tags: **V run** game.exe's own code under the emulator; **V read** disassembly; **D** tables from the MPQs (`mpq-cat`); **S** an upstream trace (`docs/research/re/quests-act3.md` of the upstream checkout) or the d2d source of that checkout; **I** inferred; **U** unverified. Level data (altar spot, distances) is decomp77's V run, quoted.

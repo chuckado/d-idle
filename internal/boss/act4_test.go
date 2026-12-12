@@ -238,8 +238,8 @@ func TestOpenSealsResumesAndSkipsOpenGroups(t *testing.T) {
 			t.Fatalf("reopened a vizier seal: %v", o.uses)
 		}
 	}
-	if gotoLogged(o.fake, Pt{7662, 5314}) {
-		t.Fatal("walked into the open vizier room")
+	if !gotoLogged(o.fake, Pt{7662, 5314}) {
+		t.Fatal("did not revisit the open vizier room to confirm its boss")
 	}
 }
 

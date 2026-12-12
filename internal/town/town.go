@@ -111,6 +111,7 @@ type Town struct {
 	ammoPath       string                                   // "bow" or "javelin" for an Amazon (SetAmmoPath)
 	noManaGold     int                                      // gold+1 at the last "caster: no mana" log line, 0 = none (logged once per change)
 	emptyHPLogged  bool                                     // the "belt has no healing potion, gold buys none" line was logged (reset when a potion is back)
+	manaHealDue    bool                                     // this visit started with a mana pool below max and the healer chore planned (L1: the shop then buys less mana once the pool is full)
 	build          string                                   // leveler build name, picks the mana-heavy belt columns (SetBuild)
 	stashFull      bool                                     // stash gold is at the cap (one log line per fill)
 	stashCapSeen   int                                      // stash gold at the last refused deposit (0 = none seen)

@@ -138,6 +138,7 @@ func TestLadderWatchOnTheBot(t *testing.T) {
 				if err != nil || rig == nil || rig.Hub == nil || called != 1 {
 					t.Fatalf("%v %v %d", rig, err, called)
 				}
+				t.Cleanup(func() { cancel(); rig.Wait() }) // after the manager dir: runs before its removal
 				view, ans := "http://"+rig.Served.View.String(), "http://"+rig.Served.Answer.String()
 				askRetreat(t, rig.Ladder, b.hero, b.life)
 				var tv watch.ThoughtsView
@@ -295,6 +296,7 @@ func TestWatchServeTokenRule(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { cancel(); rig.Wait() }) // registered after the manager dir: runs before its removal
 	_, port, _ := net.SplitHostPort(rig.Served.View.String())
 	url := "http://127.0.0.1:" + port + "/api/thoughts"
 	if code := httpDo(t, "GET", url, nil, nil); code != 401 {
@@ -342,6 +344,7 @@ func TestWatchServePasscodeAccess(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { cancel(); rig.Wait() }) // registered after the manager dir: runs before its removal
 	_, port, _ := net.SplitHostPort(rig.Served.View.String())
 	_, aport, _ := net.SplitHostPort(rig.Served.Answer.String())
 	jar, _ := cookiejar.New(nil)

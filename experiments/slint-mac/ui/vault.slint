@@ -1,0 +1,236 @@
+// VAULT view: tabs, a virtualised grid of every kept item, the item tooltip, bulk actions.
+import { ListView } from "std-widgets.slint";
+import { Palette, Type, Space, Radius, Icons } from "theme.slint";
+import { Icon, Card, SectionLabel, Button, Chip, Meter } from "components.slint";
+import { VaultItem, VaultRow, TipLine } from "data.slint";
+
+export global Quality {
+    public pure function color(q: int) -> color {
+        if (q == 1) { return Palette.q-low; }
+        if (q == 4) { return Palette.q-magic; }
+        if (q == 5) { return Palette.q-set; }
+        if (q == 6) { return Palette.q-rare; }
+        if (q == 7) { return Palette.q-unique; }
+        if (q == 8) { return Palette.q-crafted; }
+        return Palette.q-normal;
+    }
+    public pure function tip(tone: int) -> color {
+        if (tone == 10) { return #f4efe2; }
+        if (tone == 11) { return Palette.tip-dim; }
+        if (tone == 12) { return Palette.bad; }
+        if (tone == 13) { return Palette.gold-bright; }
+        return color(tone);
+    }
+    public pure function icon(kind: string) -> string {
+        if (kind == "sword") { return Icons.sword; }
+        if (kind == "axe") { return Icons.axe; }
+        if (kind == "shield") { return Icons.shield; }
+        if (kind == "helm") { return Icons.helm; }
+        if (kind == "glove") { return Icons.glove; }
+        if (kind == "ring") { return Icons.ring; }
+        if (kind == "amulet") { return Icons.amulet; }
+        return Icons.gem;
+    }
+}
+
+component Tab inherits Rectangle {
+    in property <string> label;
+    in property <string> count;
+    in property <bool> active;
+    callback clicked();
+    property <bool> hot: ta.has-hover;
+    height: 34px;
+    width: lay.preferred-width;
+    border-radius: 17px;
+    background: active ? @linear-gradient(180deg, #3a2c16 0%, #2a2012 100%) : hot ? Palette.surface-2 : transparent;
+    border-width: 1px;
+    border-color: active ? Palette.gold : hot ? Palette.line-control : Palette.line;
+    accessible-role: tab;
+    accessible-label: label;
+    accessible-item-selected: active;
+    lay := HorizontalLayout {
+        padding-left: 14px; padding-right: 14px; spacing: 7px;
+        Text { text: label; font-family: Type.body; font-size: Type.md; font-weight: active ? 600 : 500; color: active ? Palette.gold-bright : Palette.text-2; vertical-alignment: center; }
+        Text { text: count; font-family: Type.figures; font-size: Type.sm; color: active ? Palette.gold : Palette.text-3; vertical-alignment: center; }
+    }
+    ta := TouchArea { clicked => { root.clicked(); } }
+}
+
+component ItemCell inherits Rectangle {
+    in property <VaultItem> item;
+    callback hovered(VaultItem, length, length, bool);
+    property <color> qc: Quality.color(item.q);
+    property <bool> hot: ta.has-hover;
+    border-radius: Radius.md;
+    background: hot ? @linear-gradient(180deg, Palette.surface-3 0%, Palette.surface-2 100%) : @linear-gradient(180deg, Palette.surface-2 0%, Palette.surface 100%);
+    border-width: 1px;
+    border-color: hot ? qc.with-alpha(0.9) : Palette.line;
+    drop-shadow-blur: hot ? 14px : 0px;
+    drop-shadow-color: qc.with-alpha(0.25);
+    accessible-role: list-item;
+    accessible-label: item.name;
+    accessible-description: item.identified ? item.base : "not identified";
+
+    // the slot, lit from inside in the item's quality colour
+    slot := Rectangle {
+        y: 10px;
+        width: 48px; height: 48px;
+        border-radius: 24px;
+        background: @radial-gradient(circle, qc.with-alpha(item.q >= 4 ? 0.30 : 0.12) 0%, qc.with-alpha(0.0) 100%);
+        Icon {
+            commands: Quality.icon(item.kind);
+            size: 30px;
+            tint: qc;
+            stroke-width: 1.5px;
+            opacity: item.ethereal ? 0.5 : 1;
+        }
+    }
+    Text {
+        x: 6px; y: 62px;
+        width: parent.width - 12px;
+        height: 30px;
+        text: item.name;
+        font-family: Type.body;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: qc;
+        wrap: word-wrap;
+        overflow: elide;
+        horizontal-alignment: center;
+        vertical-alignment: top;
+    }
+    if !item.identified: Rectangle {
+        x: parent.width - 22px; y: 6px; width: 16px; height: 16px; border-radius: 8px;
+        background: Palette.warn;
+        Text { text: "?"; font-family: Type.body; font-size: 11px; font-weight: 600; color: Palette.on-gold; }
+    }
+    if item.ethereal: Rectangle {
+        x: 6px; y: 6px; width: 28px; height: 15px; border-radius: 4px;
+        background: #8aa6ff22; border-width: 1px; border-color: #8aa6ff66;
+        Text { text: "ETH"; font-family: Type.body; font-size: 8.5px; font-weight: 600; letter-spacing: 0.6px; color: Palette.q-magic; }
+    }
+    ta := TouchArea {
+        changed has-hover => {
+            root.hovered(root.item, root.absolute-position.x, root.absolute-position.y, self.has-hover);
+        }
+    }
+}
+
+component ItemTip inherits Rectangle {
+    in property <[TipLine]> lines;
+    width: col.preferred-width;
+    height: col.preferred-height;
+    border-radius: 6px;
+    background: Palette.tip-bg;
+    border-width: 1px;
+    border-color: #5a5242;
+    drop-shadow-blur: 24px;
+    drop-shadow-offset-y: 10px;
+    drop-shadow-color: #000000c0;
+    accessible-role: text;
+    col := VerticalLayout {
+        padding: 14px;
+        padding-left: 22px; padding-right: 22px;
+        spacing: 3px;
+        for l[i] in lines: VerticalLayout {
+            spacing: 6px;
+            Text {
+                text: l.text;
+                color: Quality.tip(l.tone);
+                font-family: i == 0 ? Type.display : Type.body;
+                font-weight: i == 0 ? 700 : (i == 1 ? 600 : 400);
+                font-size: i == 0 ? 17px : 13.5px;
+                horizontal-alignment: center;
+            }
+            if i == 1: Rectangle { height: 1px; background: @linear-gradient(90deg, transparent 0%, #5a5242 50%, transparent 100%); }
+        }
+    }
+}
+
+export component VaultView inherits Rectangle {
+    in property <[VaultRow]> rows;
+    in property <int> total;
+    in property <int> capacity;
+    in property <int> unidentified;
+    in property <length> start-y: 0px;
+    in-out property <int> tab: 0;
+    callback identify-all();
+    callback sell-selected();
+    callback tidy();
+
+    property <bool> tip-on: false;
+    property <[TipLine]> tip-lines;
+    property <length> tip-x;
+    property <length> tip-y;
+    property <length> cell-w: (grid.width - 14px - 7 * 8px) / 8;
+
+    VerticalLayout {
+        padding: Space.s5;
+        spacing: Space.s4;
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            Tab { label: "All"; count: total; active: tab == 0; clicked => { tab = 0; } }
+            Tab { label: "Weapons"; count: "412"; active: tab == 1; clicked => { tab = 1; } }
+            Tab { label: "Armour"; count: "731"; active: tab == 2; clicked => { tab = 2; } }
+            Tab { label: "Jewellery"; count: "402"; active: tab == 3; clicked => { tab = 3; } }
+            Tab { label: "Jewels"; count: "455"; active: tab == 4; clicked => { tab = 4; } }
+            Rectangle { horizontal-stretch: 1; }
+            Rectangle {
+                width: 230px; height: 34px;
+                border-radius: 17px;
+                background: Palette.inset;
+                border-width: 1px; border-color: Palette.line-strong;
+                Icon { x: 12px; commands: Icons.search; size: 15px; tint: Palette.text-3; }
+                Text { x: 36px; text: "Search 2,000 items"; font-family: Type.body; font-size: Type.md; color: Palette.text-3; vertical-alignment: center; }
+            }
+        }
+        HorizontalLayout {
+            spacing: 14px;
+            VerticalLayout {
+                alignment: center;
+                spacing: 6px;
+                width: 300px;
+                HorizontalLayout {
+                    SectionLabel { text: "CAPACITY"; }
+                    Text { text: "2,000 / 2,400"; font-family: Type.figures; font-size: Type.sm; font-weight: 600; color: Palette.text; horizontal-alignment: right; }
+                }
+                Meter { value: total / capacity; height: 8px; tint: Palette.good; deep: #2f5a31; }
+            }
+            Rectangle { horizontal-stretch: 1; }
+            Button { label: "Identify (" + unidentified + ")"; icon: Icons.eye; kind: 0; clicked => { root.identify-all(); } }
+            Button { label: "Sell"; icon: Icons.sell; clicked => { root.sell-selected(); } }
+            Button { label: "Tidy"; icon: Icons.broom; clicked => { root.tidy(); } }
+        }
+        grid := ListView {
+            vertical-stretch: 1;
+            content-y: -root.start-y;
+            for row in rows: HorizontalLayout {
+                height: 106px;
+                spacing: 8px;
+                padding-bottom: 8px;
+                padding-right: 14px;
+                for it in row.cells: ItemCell {
+                    width: root.cell-w;
+                    item: it;
+                    hovered(item, x, y, on) => {
+                        root.tip-on = on;
+                        if (on) {
+                            root.tip-lines = item.tip;
+                            root.tip-x = x;
+                            root.tip-y = y;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if tip-on: tip := ItemTip {
+        lines: root.tip-lines;
+        // prefer the right of the cell; flip left near the edge; keep inside the view
+        x: root.tip-x - root.absolute-position.x + root.cell-w + 10px + self.width > root.width - 8px
+            ? root.tip-x - root.absolute-position.x - self.width - 10px
+            : root.tip-x - root.absolute-position.x + root.cell-w + 10px;
+        y: min(max(8px, root.tip-y - root.absolute-position.y - 20px), root.height - self.height - 8px);
+    }
+}

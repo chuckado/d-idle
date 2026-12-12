@@ -1,0 +1,62 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:didle_ui/app.dart';
+import 'package:didle_ui/data/client.dart';
+import 'package:didle_ui/data/models.dart';
+import 'package:didle_ui/data/session.dart';
+import 'package:didle_ui/data/sse.dart';
+import 'package:didle_ui/live/live_view_model.dart';
+import 'package:didle_ui/panels/quests.dart';
+import 'package:didle_ui/panels/vault.dart';
+import 'package:didle_ui/theme/tokens.dart';
+
+import 'live_support.dart';
+
+Tokens testTokens() =>
+    Tokens.parse(File('assets/tokens.json').readAsStringSync());
+
+class FakeQuests extends QuestsModel {
+  FakeQuests() : super(null);
+  bool started = false;
+  @override
+  Future<void> run() async => started = true;
+}
+
+class FakeVault extends VaultModel {
+  FakeVault() : super(null);
+  bool started = false;
+  @override
+  Future<void> run() async => started = true;
+}
+
+/// A [Session] whose config reply and SSE signals the test drives.
+class FakeWire {
+  FakeWire({String contract = '1.4', String min = '1.0'})
+    : cfg = ApiConfig({'contract': contract, 'contractMin': min}) {
+    session = Session(
+      ApiClient('http://127.0.0.1:1'),
+      retry: const Duration(milliseconds: 5),
+      config: () async => cfg,
+      events: () => sig.stream,
+    );
+  }
+  ApiConfig cfg;
+  final sig = StreamController<SseSignal>.broadcast();
+  late final Session session;
+  final changes = <Change>[];
+}
+
+Services testServices({FakeWire? wire, FakeVault? vault, FakeQuests? quests}) {
+  final w = wire ?? FakeWire();
+  final base = TestBase()..load();
+  final v = vault ?? FakeVault();
+  return Services(
+    api: w.session.api,
+    session: w.session,
+    live: base,
+    liveVm: LiveViewModel(base, FakeLiveApi()),
+    makeVault: () => v,
+    makeQuests: () => quests ?? FakeQuests(),
+  );
+}

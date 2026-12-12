@@ -1,6 +1,7 @@
 package bot
 
 import (
+	"context"
 	"testing"
 	"time"
 
@@ -36,5 +37,30 @@ func TestSynthParkedHeroWaitsInTownAndQueuedErrandsWait(t *testing.T) {
 		gate.parked.Store(false) // a tap released the gate
 		g.waitFor("queued errand runs", func() bool { return vk.runs.Load() >= 1 && vk.Pending() == 0 })
 		g.finish()
+	}
+}
+
+// A chores trip that runs while parked (potions, repair) must not run the player's queued vault errands in its settle stage:
+// they wait for a tap (owner decision 2026-12-10). Sorceress and Paladin; the same trip unparked still runs them.
+func TestParkedChoresTripDoesNotRunQueuedVaultErrands(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		g := newRig(t)
+		g.w.set(func(w *world) { w.class, w.area = class, 1 })
+		g.r.poll()
+		vk := &fakeVaultKeep{w: g.w, per: 2}
+		vk.n.Store(1)
+		g.r.d.VaultKeep = vk
+		g.r.capParked.Store(true)
+		g.r.loop.trip = &trip{plan: ChorePlan{Reason: "pack 85% full"}, returnTo: 2, stage: 2}
+		g.r.advanceTrip(context.Background(), g.r.latest(), control{})
+		if vk.runs.Load() != 0 || vk.Pending() != 1 {
+			t.Fatalf("%v: a queued vault errand ran in a parked chores trip (runs %d)", class, vk.runs.Load())
+		}
+		g.r.capParked.Store(false)
+		g.r.loop.trip = &trip{plan: ChorePlan{Reason: "pack 85% full"}, returnTo: 2, stage: 2}
+		g.r.advanceTrip(context.Background(), g.r.latest(), control{})
+		if vk.runs.Load() != 1 {
+			t.Fatalf("%v: unparked, the errand must run (runs %d)", class, vk.runs.Load())
+		}
 	}
 }

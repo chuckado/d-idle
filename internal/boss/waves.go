@@ -2,6 +2,7 @@ package boss
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 )
@@ -32,6 +33,21 @@ var (
 	ThroneClearNodes = pts(15097, 5054, 15079, 5014, 15085, 5053, 15085, 5040, 15098, 5040, 15099, 5022, 15086, 5024, 15079, 5014)
 )
 
+// ErrWaveStalled is raised when Baal stands in the throne and no wave has come for WaveOpts.StallAfter although nothing
+// is left to fight. It wraps ErrTimeout so the callers' retry class does not change.
+var ErrWaveStalled = fmt.Errorf("%w: wave stalled", ErrTimeout)
+
+// blocksWave is the game's wave gate (V run decomp72 Q7..Q10): a living hostile within octagonal distance 63 of Baal
+// (max(|dx|,|dy|) + min/2 < 64) keeps the next wave, and the change to class 559, from starting. It reaches x 15026..15154,
+// wider than the throne rectangle.
+func blocksWave(p Pt) bool {
+	dx, dy := abs(p.X-ThroneBaalSpot.X), abs(p.Y-ThroneBaalSpot.Y)
+	return max(dx, dy)+min(dx, dy)/2 < 64
+}
+
+// isBaalClass is the throne Baal and the form he takes after wave 5 (not killable, walks to the portal, V decomp72 B3).
+func isBaalClass(c int) bool { return c == ClassBaalThrone || c == ClassBaalToStairs }
+
 // InThrone reports whether p is inside the throne rectangle.
 func InThrone(p Pt) bool { return p.X >= throneX0 && p.X <= throneX1 && p.Y < throneYMax }
 
@@ -45,6 +61,9 @@ type WaveOpts struct {
 	Poll         time.Duration // default 250 ms
 	BaalGoneWait time.Duration // wait for the throne Baal to leave after wave 5 (default 3 min, S)
 	SeenWait     time.Duration // without a throne Baal in view after this long the loop assumes the waves are over (default 10 s)
+	StallAfter   time.Duration // Baal in view, no foe and no new wave for this long raises ErrWaveStalled (default 60 s; the game's lull is 14 s, V decomp72 B4)
+	PortalWait   time.Duration // the Chamber portal is clicked every PortalRetry for this long (default 30 s, V read decomp72 Q12)
+	PortalRetry  time.Duration // default 2 s
 	DrinkPct     int           // default: the Baal row of scriptlines.json
 	ChickenPct   int           // default: the Baal row of scriptlines.json
 	// AbortClasses end the run when one is in view: souls and dolls in the throne (S Kolbot quits on them; ids U).
@@ -76,6 +95,15 @@ func (o WaveOpts) withDefaults() WaveOpts {
 	if o.SeenWait <= 0 {
 		o.SeenWait = 10 * time.Second
 	}
+	if o.StallAfter <= 0 {
+		o.StallAfter = 60 * time.Second
+	}
+	if o.PortalWait <= 0 {
+		o.PortalWait = 30 * time.Second
+	}
+	if o.PortalRetry <= 0 {
+		o.PortalRetry = 2 * time.Second
+	}
 	if o.DrinkPct <= 0 || o.ChickenPct <= 0 { // the wave loop is Baal's fight: his script row owns the lines
 		l, err := ScriptLines(NameBaal)
 		if err != nil {
@@ -99,7 +127,7 @@ type WaveResult struct {
 	Notes    []string
 }
 
-// RunWaves fights the five waves from the throne until the throne Baal (class 543) has left, then steps to the
+// RunWaves fights the five waves from the throne until the throne Baal (class 543, then 559 on his way to the portal) has left, then steps to the
 // pre-portal point. It must be called inside the Throne of Destruction. The loop: attack the nearest living hostile in
 // the rectangle; when none is left, every ClearEvery visit the clear nodes that still hold monsters; drink and chicken
 // by life. Errors: ErrDead, ErrChicken, ErrLeftArena, ErrAborted (abort class seen), ErrTimeout.
@@ -112,6 +140,7 @@ func RunWaves(ctx context.Context, w World, a Actions, o WaveOpts) (WaveResult, 
 	var lastClear, lastDrink time.Time
 	var baalSeen bool
 	var lister5 time.Time // when wave 5 was last seen cleared while the throne Baal still stands
+	var quiet time.Time   // since when Baal has stood in view with nothing to fight
 	fighting := false
 	if err := a.GoTo(ctx, ThroneWait); err != nil {
 		if fe := passFatal(err); fe != nil {
@@ -159,9 +188,9 @@ func RunWaves(ctx context.Context, w World, a Actions, o WaveOpts) (WaveResult, 
 		var foes []Mon
 		for _, m := range v.Hostiles() {
 			switch {
-			case m.Class == ClassBaalThrone:
+			case isBaalClass(m.Class):
 				baal, baalHere = m, true
-			case InThrone(m.Pos):
+			case InThrone(m.Pos) || blocksWave(m.Pos):
 				foes = append(foes, m)
 			}
 		}
@@ -169,6 +198,7 @@ func RunWaves(ctx context.Context, w World, a Actions, o WaveOpts) (WaveResult, 
 			baalSeen = true
 		}
 		if len(foes) > 0 {
+			quiet = time.Time{}
 			if !fighting {
 				fighting = true
 				res.Waves++
@@ -187,6 +217,16 @@ func RunWaves(ctx context.Context, w World, a Actions, o WaveOpts) (WaveResult, 
 			continue
 		}
 		fighting = false
+		if baalHere && baal.Class == ClassBaalThrone {
+			if quiet.IsZero() {
+				quiet = w.Now()
+			} else if w.Now().Sub(quiet) >= o.StallAfter {
+				res.Notes = append(res.Notes, fmt.Sprintf("wave stalled: Baal at %v, nothing in reach for %v", baal.Pos, o.StallAfter))
+				return res, ErrWaveStalled
+			}
+		} else {
+			quiet = time.Time{}
+		}
 		if !baalHere {
 			if baalSeen || w.Now().Sub(start) >= o.SeenWait {
 				if !baalSeen {
@@ -253,7 +293,7 @@ func sweep(ctx context.Context, w World, a Actions, v View, o WaveOpts) error {
 	for _, n := range ThroneClearNodes {
 		busy := false
 		for _, m := range v.Hostiles() {
-			if m.Class != ClassBaalThrone && m.Pos.Dist(n) <= o.NodeRadius {
+			if !isBaalClass(m.Class) && m.Pos.Dist(n) <= o.NodeRadius {
 				busy = true
 				break
 			}
@@ -321,10 +361,7 @@ func RunBaal(ctx context.Context, w World, a Actions, ops ObjectOps, wo WaveOpts
 				return out, fe
 			}
 		}
-		if err := ops.UseObject(ctx, objBaalPortal, at); err != nil {
-			return out, fmt.Errorf("boss: Baal portal: %w", err)
-		}
-		if err := waitArea(ctx, w, AreaWorldstoneChamb, 10*time.Second); err != nil {
+		if err := useBaalPortal(ctx, w, ops, at, wo.withDefaults()); err != nil {
 			return out, err
 		}
 		out.Phases = append(out.Phases, "portal")
@@ -350,6 +387,21 @@ func waitArea(ctx context.Context, w World, area int, d time.Duration) error {
 			return fmt.Errorf("%w: wanted area %d, in %d", ErrLeftArena, area, v.Area)
 		}
 		if err := w.Sleep(ctx, 250*time.Millisecond); err != nil {
+			return err
+		}
+	}
+}
+
+// useBaalPortal clicks the Chamber portal every PortalRetry until the area changes or PortalWait ran out: before Baal
+// (559) walks in the portal ignores clicks without a word (V read decomp72 Q12).
+func useBaalPortal(ctx context.Context, w World, ops ObjectOps, at Pt, o WaveOpts) error {
+	end := w.Now().Add(o.PortalWait)
+	for {
+		if err := ops.UseObject(ctx, objBaalPortal, at); err != nil {
+			return fmt.Errorf("boss: Baal portal: %w", err)
+		}
+		err := waitArea(ctx, w, AreaWorldstoneChamb, o.PortalRetry)
+		if err == nil || !errors.Is(err, ErrLeftArena) || !w.Now().Before(end) {
 			return err
 		}
 	}

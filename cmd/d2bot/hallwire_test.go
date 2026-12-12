@@ -23,19 +23,21 @@ func TestHallWiredThroughFeedHub(t *testing.T) {
 				old := stopSelf
 				stopSelf = func() error { stops.Add(1); return nil }
 				t.Cleanup(func() { stopSelf = old })
-				ctx, cancel := context.WithCancel(context.Background())
-				t.Cleanup(cancel)
-				m := goalManager(t)
+				m := goalManager(t) // dirs first: cleanup is LIFO, so the stop runs before they are removed
 				const tok = "s3cret-watch-token"
 				lo := ladderOptions{on: true, watch: true, viewAddr: "127.0.0.1:0", answerAddr: "127.0.0.1:0", watchToken: tok,
 					currencyDir: filepath.Join(t.TempDir(), "currency")}
 				status := func() goals.Status {
 					return goals.Status{State: goals.RunnerRunning, Character: goals.Character{Name: c.name, Class: c.class, Level: 30, Area: "Catacombs Level 4"}}
 				}
-				rig, err := startLadder(ctx, lo, "", t.TempDir(), fakeEnableFirsts(t, &watch.SimClock{}), m, status, func() string { return "x" }, nil)
+				state := t.TempDir()
+				ctx, cancel := context.WithCancel(context.Background())
+				t.Cleanup(cancel)
+				rig, err := startLadder(ctx, lo, "", state, fakeEnableFirsts(t, &watch.SimClock{}), m, status, func() string { return "x" }, nil)
 				if err != nil || rig == nil || rig.Fun == nil || rig.Fun.Hall == nil {
 					t.Fatalf("Hall not mounted: %v %v", rig, err)
 				}
+				t.Cleanup(func() { cancel(); rig.Wait() })
 				view, ans := "http://"+rig.Served.View.String(), "http://"+rig.Served.Answer.String()
 				hdr := map[string]string{"Authorization": "Bearer " + tok}
 				for _, p := range []string{"/watch/hall", "/api/hall"} {

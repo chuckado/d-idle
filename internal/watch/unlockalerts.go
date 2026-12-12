@@ -716,6 +716,9 @@ type NotifyView struct {
 	Background string `json:"background"`
 }
 
+// Seq is the sequence number of the newest alert (0 for none): the probe of the "alerts" event topic.
+func (a *Alerts) Seq() uint64 { a.mu.Lock(); defer a.mu.Unlock(); return a.seq }
+
 // View returns the alerts with Seq above since.
 func (a *Alerts) View(since uint64) AlertsView {
 	v := AlertsView{Schema: alertsSchema, Alerts: []Alert{}, Open: a.Open(),

@@ -16,12 +16,13 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/d2dsrc"
 	"d2lod-bot/internal/merc"
 )
 
-// ErrNoOffers: d2d has no hire window reader; the rows are only visible on screen (docs/d2d-probes.md section 4).
-var ErrNoOffers = errors.New("d2dmerc: hire window rows are not readable on d2d")
+// ErrNoOffers: no offer rows were read (no Menu source, or the menu shows no hire row).
+var ErrNoOffers = errors.New("d2dmerc: no hire window rows read")
 
 // Reader implements merc.Reader over a d2dsrc read.
 type Reader struct {
@@ -32,6 +33,9 @@ type Reader struct {
 	LevelEstimate func(s *d2.Snapshot) int
 	// Timeout per read, 0 = 10 s.
 	Timeout time.Duration
+	// Menu returns the lines of the open NPC menu (the "menu" verb: (*d2dctl.Client).Menu). With the hire window open
+	// they are the offer rows. Nil keeps Offers failing with ErrNoOffers.
+	Menu func(ctx context.Context) ([]d2dctl.MenuLine, error)
 }
 
 var _ merc.Reader = (*Reader)(nil)
@@ -55,8 +59,23 @@ func (r *Reader) State() (merc.MercState, error) {
 	return st, nil
 }
 
-// Offers always fails: see ErrNoOffers.
-func (r *Reader) Offers() ([]merc.HireOffer, error) { return nil, ErrNoOffers }
+// Offers reads the open hire window through the menu verb: see ParseOffers. It is a reader only and clicks nothing.
+func (r *Reader) Offers() ([]merc.HireOffer, error) {
+	if r.Menu == nil {
+		return nil, ErrNoOffers
+	}
+	d := r.Timeout
+	if d == 0 {
+		d = 10 * time.Second
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), d)
+	defer cancel()
+	lines, err := r.Menu(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOffers(lines)
+}
 
 // FromResult converts one d2dsrc snapshot. Known needs the dump's merc.present flag: on stock d2d (no dump) the
 // merc section is unknown and so is the answer, which keeps "no merc" apart from "cannot tell".

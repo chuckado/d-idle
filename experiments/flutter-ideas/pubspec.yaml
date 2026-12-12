@@ -1,0 +1,19 @@
+name: didle_ui
+description: "Four-ideas spike: inventory art grid, minimap with heatmap, MJPEG game feed, idle-mode corner window."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.2
+
+# Flutter SDK only: no pub.dev package (the idle window is a 100-line Swift channel in macos/Runner, not window_manager).
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: false

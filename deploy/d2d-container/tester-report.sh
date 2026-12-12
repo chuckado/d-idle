@@ -187,7 +187,7 @@ d2dlogs=$(find "$data/instances" -name d2d.out -type f 2>/dev/null | sort || tru
 
 # ladder journal and decisions: every json/jsonl file under a ladder directory
 find "$data/instances" "$data/ladder" -path '*ladder*' -type f \( -name '*.jsonl' -o -name '*.json' \) 2>/dev/null | sort | while IFS= read -r f; do
-	rel=$(printf '%s' "$f" | sed 's#^/##; s#[^A-Za-z0-9._-]#_#g')
+	rel=$(printf '%s' "${f#"$data"/}" | sed 's#^/##; s#[^A-Za-z0-9._-]#_#g')
 	tail -n "$tail_n" "$f" | scrub >"$b/ladder/$rel"
 done || true
 

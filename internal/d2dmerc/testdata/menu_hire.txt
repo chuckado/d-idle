@@ -1,0 +1,9 @@
+# d2d "menu" verb output with the hire window open: one "<text> <x> <y>" line per row (internal/d2dctl ParseMenuLine).
+# Rows 1 and 2 are copied from docs/d2d-spike.md (captured earlier, S). The other rows and the clicks are derived
+# from the formatter text in docs/research/hirereader-trace.md (store.cpp:41, "format derived from code, not captured
+# live: U"); the title and Cancel lines are shaped like the NPC menu lines and are U as well.
+Kashya 300 120
+Aliza - Lvl: 5  Life: 63  Def: 31  Cost: 130   400 164
+Amplisa - Lvl: 5  Life: 63  Def: 31  Cost: 195 400 199
+Greiz - Lvl: 9  Life: 120  Def: 47  Cost: 350  400 233
+Cancel 300 300

@@ -1,0 +1,27 @@
+import os, shutil, sys
+A = "tip/components/game/world/quests/act3.cpp"; H = "tip/components/rules/quests/quests_act3.hpp"
+a0, h0 = open(A).read(), open(H).read()
+def must(s, old, new):
+    assert s.count(old) == 1, old
+    return s.replace(old, new)
+V = {}
+V["M1"] = (must(a0, "if (!temple.flail_dropped || !temple.cube_dropped) {", "if (!temple.flail_dropped) {"), h0)
+m2 = must(a0, "each_in_game([&](Player&, int act) {", "each_player([&](Player&) { const int act = d2d::rules::level_act(level->id);")
+V["M2"] = (m2, h0)
+V["M3"] = (must(a0, "temple.flail_dropped = landed > 0;", "temple.flail_dropped = true;"), h0)
+V["M4"] = (must(a0, "each_in_game([&](Player&, int act) {", "each_in_game([&](Player&, int) { const int act = d2d::rules::level_act(level->id);"), h0)
+V["M5"] = (must(a0, "Temple::wants_flail(act == 2, d2d::rules::quest::bit(quests(), K::kQuest, 0),", "Temple::wants_flail(act == 2, false,"), h0)
+# M6a: the Cube round is done only if a Cube landed (strict)
+m6 = must(a0, "const auto death = temple.council_died(game_bits);", "const bool cube_round = temple.flail_dropped && !temple.cube_dropped;\n            const auto death = temple.council_died(game_bits);")
+m6a = must(m6, "for (int copy = 0; copy < death.cubes; ++copy) loot.put({ .code = Temple::kCube }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);",
+          "int cubes_landed = 0; for (int copy = 0; copy < death.cubes; ++copy) cubes_landed += loot.put({ .code = Temple::kCube }, kill.x, kill.y, kill.level, fight.spawning.game, now_ms);\n            if (cube_round) temple.cube_dropped = cubes_landed > 0;")
+V["M6a"] = (m6a, h0)
+# M6b: done unless a wanted Cube failed to land
+V["M6b"] = (m6a.replace("temple.cube_dropped = cubes_landed > 0;", "temple.cube_dropped = death.cubes == 0 || cubes_landed > 0;"), h0)
+V["M7"] = (must(a0, "carries(K::kFlailCode) || carries(K::kWillCode))", "carries(K::kWillCode))"), h0)
+V["tip"] = (a0, h0)
+V["parent"] = (open("parent/components/game/world/quests/act3.cpp").read(), open("parent/components/rules/quests/quests_act3.hpp").read())
+for k, (a, h) in V.items():
+    os.makedirs(f"var/{k}", exist_ok=True)
+    open(f"var/{k}/act3.cpp", "w").write(a); open(f"var/{k}/quests_act3.hpp", "w").write(h)
+print(sorted(V))

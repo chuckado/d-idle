@@ -21,16 +21,17 @@ const (
 
 // Monster classes (V monstats hcIdx) and super unique numbers (V superuniques).
 const (
-	ClassShenk      = 479
-	ClassNihlathak  = 526
-	ClassTalic      = 540
-	ClassMadawc     = 541
-	ClassKorlic     = 542
-	ClassBaalThrone = 543
-	ClassBaal       = 544
-	ClassBaalClone  = 570 // V exists (`baalclone`)
-	ClassCouncilA5  = 557 // wave 3 (S)
-	ClassLister     = 571 // wave 5, with minions 572/573 (S)
+	ClassShenk        = 479
+	ClassNihlathak    = 526
+	ClassTalic        = 540
+	ClassMadawc       = 541
+	ClassKorlic       = 542
+	ClassBaalThrone   = 543
+	ClassBaal         = 544
+	ClassBaalToStairs = 559 // V decomp72 B3: the throne Baal after wave 5; not killable, walks to portal 563
+	ClassBaalClone    = 570 // V exists (`baalclone`)
+	ClassCouncilA5    = 557 // wave 3 (S)
+	ClassLister       = 571 // wave 5, with minions 572/573 (S)
 
 	uniqueShenk     = 42
 	uniqueNihlathak = 60

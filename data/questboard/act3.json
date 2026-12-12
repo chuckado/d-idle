@@ -90,7 +90,7 @@
    "id": "blade_old_religion",
    "taskId": "",
    "title": "Blade of the Old Religion",
-   "blurb": "Hratli wants Gidbinn from the Flayer Jungle altar.",
+   "blurb": "Hratli opens it; kill the altar's guardian pack for Gidbinn, give it to Ormus.",
    "act": 3,
    "difficulties": [
     "normal",
@@ -101,19 +101,19 @@
    "chunks": [
     {
      "id": "gidbinn",
-     "title": "Take Gidbinn from the Flayer altar, give it to Hratli",
+     "title": "Take Gidbinn from the Flayer altar, give it to Ormus",
      "ends": "handin",
      "minutes": [
       15,
       30
      ],
      "handin": {
-      "npc": "Hratli"
+      "npc": "Ormus"
      },
      "steps": [
       "travel_flayer_jungle",
       "take_gidbinn",
-      "talk_hratli"
+      "talk_ormus"
      ],
      "risk": "routine",
      "meta": {
@@ -121,7 +121,7 @@
       "nm": 2,
       "hell": 3
      },
-     "handInStep": "hratli"
+     "handInStep": "ormus"
     }
    ],
    "minutes": [
@@ -129,7 +129,7 @@
     30
    ],
    "risk": "routine",
-   "autoStart": "allowed",
+   "autoStart": "never",
    "tags": {
     "requires": "S docs/goals/execution.md s3",
     "steps": "V internal/task/act3.go bladeNodes; the flow is U there",

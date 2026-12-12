@@ -67,6 +67,7 @@ var Hops = []Hop{
 			{Kind: KGoNPC, NPC: Tyrael},
 			{Kind: KTalk, NPC: Tyrael},
 			{Kind: KPick, NPC: Tyrael, Labels: []string{"Travel to Harrogath"}, Tag: "U"},
+			{Kind: KUseObject, Obj: ObjHarrogath, Area: AreaFortress, Tag: "V run decomp73 Q7-Q10: the talk opens portal 566, the click moves the hero"},
 			{Kind: KWaitArea, Area: AreaHarrogath, Tag: "U"},
 			{Kind: KTouchWP},
 		}, Tag: "U (needs the expansion flag)"},

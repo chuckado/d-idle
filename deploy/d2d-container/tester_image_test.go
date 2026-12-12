@@ -259,3 +259,33 @@ func TestEntrypointCharacterSwitchSupport(t *testing.T) {
 		}
 	}
 }
+
+// Resume the last played hero on the packaged app: d2d keeps its saves in <D2D_USER_DIR>/save (and the data folder's
+// save/), not under instances/*/d2d, so the active-char check must look there too, else a restart plays the env hero (the
+// first one ever created). Both the --char and the "has a save" (--d2d-class -1) decision follow it.
+func TestEntrypointActiveCharUserDirSave(t *testing.T) {
+	data := t.TempDir()
+	inst := filepath.Join(data, "instances", "main")
+	if err := os.MkdirAll(inst, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct{ name, rel string }{{"userdir", "ud/save"}, {"datasave", "save"}} {
+		t.Run(c.name, func(t *testing.T) {
+			dir := filepath.Join(data, c.rel)
+			if err := os.MkdirAll(dir, 0o755); err != nil {
+				t.Fatal(err)
+			}
+			for _, n := range []string{"Holy", "Barb"} { // Paladin created first, Barbarian played last
+				os.WriteFile(filepath.Join(dir, n+".d2s"), []byte("x"), 0o600)
+			}
+			os.WriteFile(filepath.Join(inst, "active-char"), []byte("Barb\n"), 0o600)
+			env := []string{"D2BOT_DATA=" + data, "D2D_NAME=Holy"}
+			if c.name == "userdir" {
+				env = append(env, "D2D_USER_DIR="+filepath.Join(data, "ud"))
+			}
+			if o := dry(t, "bot", env...); !strings.Contains(o, "--char Barb ") || !strings.Contains(o, "--d2d-class -1") {
+				t.Errorf("last played hero not resumed:\n%s", o)
+			}
+		})
+	}
+}

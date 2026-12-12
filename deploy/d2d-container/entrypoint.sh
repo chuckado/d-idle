@@ -49,7 +49,9 @@ for f in "${D2BOT_DATA:-/data}"/instances/*/active-char; do
 	'' | *[!A-Za-z_-]* | [-_]* | *[-_]) continue ;;
 	esac
 	[ ${#n} -ge 2 ] && [ ${#n} -le 15 ] || continue
-	for sv in "${D2BOT_DATA:-/data}"/instances/*/d2d/config/d2d/save/"$n".d2s "$XDG_CONFIG_HOME/d2d/save/$n.d2s"; do
+	# the packaged app keeps saves in $D2D_USER_DIR/save (or <data>/save), not under instances/*: check those too, else a
+	# restart ignores active-char and plays the env hero (the first one ever created)
+	for sv in "${D2BOT_DATA:-/data}"/instances/*/d2d/config/d2d/save/"$n".d2s "$XDG_CONFIG_HOME/d2d/save/$n.d2s" "${D2D_USER_DIR:-/nonexistent}/save/$n.d2s" "${D2BOT_DATA:-/data}/save/$n.d2s"; do
 		if [ -f "$sv" ]; then name=$n; break; fi
 	done
 done
@@ -97,7 +99,7 @@ esac
 # (bare d2d keeps its saves under XDG_CONFIG_HOME; the managed d2d of d2bot under <data>/instances/<inst>/d2d/config: TASK-25 live
 # defect, only the first was checked, so every restart created a NEW character over the saved one)
 saved=
-for f in "$XDG_CONFIG_HOME/d2d/save/$name.d2s" "${D2BOT_DATA:-/data}"/instances/*/d2d/config/d2d/save/"$name".d2s; do
+for f in "$XDG_CONFIG_HOME/d2d/save/$name.d2s" "${D2BOT_DATA:-/data}"/instances/*/d2d/config/d2d/save/"$name".d2s "${D2D_USER_DIR:-/nonexistent}/save/$name.d2s" "${D2BOT_DATA:-/data}/save/$name.d2s"; do
 	[ -f "$f" ] && saved=1
 done
 

@@ -110,7 +110,13 @@ func TestCampaignDoesNotRedoDenAfterRestart(t *testing.T) {
 	g.run()
 	defer g.finish()
 	g.r.Start(campaign())
-	time.Sleep(150 * time.Millisecond)
+	// Wait for the campaign to report the Den done (a fixed sleep raced the first tick under load), then give a
+	// redo a moment to show up.
+	g.waitFor("Den reported done", func() bool {
+		p, ok := g.r.Progress()
+		return ok && p.Current >= 1 && len(p.Steps) > 0 && p.Steps[0].State == goals.StateDone
+	})
+	time.Sleep(50 * time.Millisecond)
 	log := g.w.log()
 	if strings.Contains(log, "talk Akara") {
 		t.Fatalf("Den was redone: %s", log)

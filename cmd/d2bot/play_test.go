@@ -63,6 +63,7 @@ func TestPlaySessionWiring(t *testing.T) {
 			if err != nil || rig == nil || rig.Rec == nil {
 				t.Fatalf("%v %v", rig, err)
 			}
+			t.Cleanup(func() { cancel(); rig.Wait() }) // after the TempDirs and the manager: runs before their removal
 			m.Handle(goals.Event{Type: goals.EvDeath})
 			if rig.Fun.Return.Notes == nil {
 				t.Error("notes box not wired")

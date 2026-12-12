@@ -97,12 +97,35 @@ type SwitchView struct {
 	Since    string `json:"since"`
 }
 
+// EngineView says the engine is about to restart (a switch or create has left the game and the supervisor starts the next
+// character). It is absent while the engine runs; a client shows "switching to X" and retries instead of reading the gap as a failure.
+type EngineView struct {
+	State  string `json:"state"`  // "restarting"
+	Reason string `json:"reason"` // "switch" or "create"
+	To     string `json:"to"`
+	Since  string `json:"since"` // RFC 3339
+}
+
+// Engine is the restart in flight, or nil.
+func (m *Manager) Engine() *EngineView {
+	in, ok := m.pending()
+	if !ok {
+		return nil
+	}
+	r := "switch"
+	if in.Create {
+		r = "create"
+	}
+	return &EngineView{State: "restarting", Reason: r, To: in.To, Since: in.At}
+}
+
 // ListView is GET /api/characters (watch.characters/1).
 type ListView struct {
 	Schema     string       `json:"schema"`
 	Active     string       `json:"active"`
 	Caps       Caps         `json:"caps"`
 	Switch     *SwitchView  `json:"switch,omitempty"`
+	Engine     *EngineView  `json:"engine,omitempty"`
 	Characters []Entry      `json:"characters"`
 	Deleted    []ArchiveRef `json:"deleted"`           // archives of characters that are no longer in the folder (restorable)
 	Unsaved    []string     `json:"unsaved,omitempty"` // parked heroes with no .d2s yet (the first save lists them)
@@ -193,6 +216,7 @@ func (m *Manager) List() (any, *Refusal) {
 	v := ListView{Schema: ListSchema, Active: m.active(), Caps: m.caps(), Characters: es, Deleted: del, Unsaved: m.Store.Unsaved(m.active(), es)}
 	if in, ok := m.pending(); ok {
 		v.Switch = &SwitchView{From: in.From, To: in.To, Creating: in.Create, Since: in.At}
+		v.Engine = m.Engine()
 	}
 	return v, nil
 }

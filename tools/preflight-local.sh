@@ -59,6 +59,11 @@ fi
 step "leakcheck (changed files vs $base; the queue runs the full scan)" tools/leakcheck.sh -mode fail -base "$base"
 step "hygiene (tools/ci/check.sh --hygiene-only)" tools/ci/check.sh --hygiene-only
 # a bad card this branch does not touch is a WARN (as in the queue); one it changes fails
+# Windows build gate (red main 2026-12-11): a NEW unix-only API or a test file that does not compile on Windows. The hygiene
+# step above runs it too; this line names it when it is the one that fails.
+if [ -n "$(git diff --name-only "$(git merge-base "$base" HEAD 2>/dev/null || echo HEAD)" HEAD 2>/dev/null | grep -E '\.go$')" ]; then
+	step "windows-check (GOOS=windows go vet + test compile)" env WINCHECK_BASE="$base" tools/ci/windows-check.sh
+fi
 step "backlog check" env CHECK_BASE="$base" python3 -I tools/backlog/check.py
 step "contracts check" python3 -I tools/contracts/check.py
 changed=$(git diff --name-only "$(git merge-base "$base" HEAD 2>/dev/null || echo HEAD)" HEAD 2>/dev/null)

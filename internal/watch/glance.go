@@ -28,6 +28,7 @@ const (
 	glanceEvery   = time.Minute     // spacing of two samples
 	glanceMaxNeed = 20              // rows of "needs you" kept
 	glanceTextMax = 120             // bound of a reply text
+	glanceSubMax  = 200             // bound of a need's sub line (the longest park hint is 169; display only, no contract)
 	glanceWarm    = 2 * time.Minute // a rate over less time is noise (same as xpRateWarm)
 )
 
@@ -426,7 +427,7 @@ func (h *Hub) glanceProgress(hv HeroView) GlanceProgress {
 
 func cleanNeed(n GlanceNeed) GlanceNeed {
 	n.ID, n.Kind = safeText(n.ID, 40), safeText(n.Kind, 40)
-	n.Text, n.Sub = safeText(n.Text, glanceTextMax), safeText(n.Sub, glanceTextMax)
+	n.Text, n.Sub = safeText(n.Text, glanceTextMax), safeWords(n.Sub, glanceSubMax)
 	switch n.Sev {
 	case "info", "warn", "danger":
 	default:

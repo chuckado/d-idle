@@ -55,7 +55,7 @@ func TestTrayRunEndToEnd(t *testing.T) {
 		return p == 4242 && err != nil
 	}
 	_, _ = sp.spawn("x", nil, "")
-	dir, err := os.MkdirTemp("", "dbt")
+	dir, err := os.MkdirTemp("/tmp", "dbt") // short base: unix socket paths are limited to about 100 bytes
 	if err != nil {
 		t.Fatal(err)
 	}

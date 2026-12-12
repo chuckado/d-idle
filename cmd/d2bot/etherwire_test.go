@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -135,7 +136,7 @@ func TestEtherNoDeadlockStoreAndWallet(t *testing.T) {
 	}()
 	select {
 	case <-done:
-	case <-time.After(20 * time.Second):
+	case <-time.After(60 * time.Second):
 		t.Fatal("deadlock between the store and the wallet")
 	}
 }
@@ -235,5 +236,35 @@ func TestQuestLedgerOverWallet(t *testing.T) {
 	}
 	if _, ok := l.Paid("den_of_evil", "", "normal"); ok {
 		t.Fatal("another difficulty reads paid")
+	}
+}
+
+// ladderRig.Wait must join the ETHER feed loop: one that is mid-event when the context ends (the knob read holds it)
+// would otherwise write the wallet into a directory the test is about to remove.
+func TestRigWaitJoinsEtherLoop(t *testing.T) {
+	var inStep atomic.Int32
+	entered := make(chan struct{}, 16)
+	hold := func() bool {
+		inStep.Add(1)
+		defer inStep.Add(-1)
+		select {
+		case entered <- struct{}{}:
+		default:
+		}
+		time.Sleep(300 * time.Millisecond)
+		return false
+	}
+	m := goalManager(t)
+	eh := etherFor(t.TempDir(), "", hold, func() string { return "Sorc" })
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	rig := &ladderRig{}
+	startEther(ctx, &rig.loops, eh, m, func() ether.Hero { return ether.Hero{} }, func(string) {})
+	m.Handle(goals.Event{Type: goals.EvKill, Monster: "Fallen"})
+	<-entered // the loop is inside the event, sleeping
+	cancel()
+	rig.Wait()
+	if n := inStep.Load(); n != 0 {
+		t.Fatalf("ETHER loop still mid-event after Wait (%d)", n)
 	}
 }

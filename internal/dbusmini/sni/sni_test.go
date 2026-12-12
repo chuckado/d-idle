@@ -40,9 +40,23 @@ func newWatcher(t *testing.T, b *fakebus.Bus) *fakeWatcher {
 
 func (w *fakeWatcher) count() int { w.mu.Lock(); defer w.mu.Unlock(); return len(w.regs) }
 
+// registeredOnly reports whether the watcher got at least one registration and every one named name. More than one
+// is legal: the NameOwnerChanged signal for the new watcher can arrive after the retry tick already registered, and
+// the item then registers again (observed under load, the old "== 1" wait then never became true).
+func (w *fakeWatcher) registeredOnly(name string) bool {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	for _, r := range w.regs {
+		if r != name {
+			return false
+		}
+	}
+	return len(w.regs) > 0
+}
+
 func waitFor(t *testing.T, what string, ok func() bool) {
 	t.Helper()
-	for i := 0; i < 400; i++ {
+	for i := 0; i < 3000; i++ {
 		if ok() {
 			return
 		}
@@ -89,15 +103,12 @@ func TestRegistersAndReregisters(t *testing.T) {
 		t.Fatal("registered without a watcher")
 	}
 	w := newWatcher(t, b)
-	waitFor(t, "registration after the watcher appeared", func() bool { return w.count() == 1 && it.Registered() })
-	if w.regs[0] != it.ServiceName() {
-		t.Fatalf("registered %q, own name %q", w.regs[0], it.ServiceName())
-	}
+	waitFor(t, "registration after the watcher appeared", func() bool { return w.registeredOnly(it.ServiceName()) && it.Registered() })
 	// the watcher goes away and a new one comes: the item registers again
 	w.c.Close()
 	waitFor(t, "the watcher to vanish", func() bool { return b.Owner(watcherName) == "" })
 	w2 := newWatcher(t, b)
-	waitFor(t, "re-registration", func() bool { return w2.count() == 1 })
+	waitFor(t, "re-registration", func() bool { return w2.registeredOnly(it.ServiceName()) })
 }
 
 func TestItemProperties(t *testing.T) {

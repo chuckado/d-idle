@@ -292,3 +292,17 @@ func TestGlanceIntake(t *testing.T) {
 		}
 	}
 }
+
+// A park hint (the longest of the 31 quests is 169 characters) keeps its "Tap Start" instruction in the need's sub line, and a
+// line that is still too long is cut at a word boundary with an ellipsis (it used to be cut at 120, mid-word).
+func TestCleanNeedSubKeepsParkHintAndCutsAtWord(t *testing.T) {
+	hint := "Next: The Khalim's Will. Find the three parts of Khalim in the Kurast dungeons and bring them back to the old man in the town. Tap Start on it, or give any order, to send the hero on."
+	if n := cleanNeed(GlanceNeed{Sub: hint}); n.Sub != hint {
+		t.Errorf("hint cut: %q", n.Sub)
+	}
+	long := strings.Repeat("word ", 60)
+	n := cleanNeed(GlanceNeed{Sub: long})
+	if r := []rune(n.Sub); len(r) > glanceSubMax || !strings.HasSuffix(n.Sub, "word…") {
+		t.Errorf("not cut at a word boundary: %q", n.Sub)
+	}
+}

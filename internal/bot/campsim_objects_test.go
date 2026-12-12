@@ -51,7 +51,7 @@ func TestHandlerObjectsAreKnownToTheAdapter(t *testing.T) {
 		known[o] = true
 	}
 	plain := map[string]string{}
-	for _, o := range []string{"Anya's portal", "Arcane Sanctuary portal", "Cain's Cage", "cage", "duriel-door", "red portal", "Summoner's journal"} {
+	for _, o := range []string{"Anya's portal", "Arcane Sanctuary portal", "Cain's Cage", "Durance stairs", "cage", "duriel-door", "Harrogath portal", "red portal", "Summoner's journal"} {
 		plain[o] = "door, portal or cage: the area or quest word shows the effect"
 	}
 	for _, o := range []string{"Horadric Cube chest", "Horadric Scroll chest", "Malus stand", "Khalim's Brain chest", "Khalim's Eye chest", "Khalim's Heart chest", "Staff of Kings chest", "taintedsunaltar"} {

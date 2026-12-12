@@ -12,14 +12,33 @@ var tombAreas = []int{66, 67, 68, 69, 70, 71, 72}
 
 const canyonOfMagi = 46
 
+// scanOrder is the tombs in scan order: the tomb the game's act record names (hint, 0 when unreadable) first, the others
+// behind it in level order as the fallback. V run decomp79: that value is the orifice tomb in 40 of 40 seeds.
+func scanOrder(hint func() int) []int {
+	h := 0
+	if hint != nil {
+		h = hint()
+	}
+	if h < tombAreas[0] || h > tombAreas[len(tombAreas)-1] {
+		return tombAreas
+	}
+	out := []int{h}
+	for _, t := range tombAreas {
+		if t != h {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
 // findTrueTomb walks the tombs from the Canyon, one after the other, and stops in the one that has the orifice. area reads
 // the current level, exitTo takes an adjacent level, hasOrifice looks for the object in the current level's map, explore builds the level for a while (stopping when hasOrifice turns true). Standing in
-// the true tomb or a tomb that has it already is the end at once; any other level is an error (the scan starts in the Canyon).
-func findTrueTomb(ctx context.Context, area func() int, exitTo func(context.Context, int) error, hasOrifice func() bool, explore func(context.Context, func() bool) error) error {
+// the true tomb or a tomb that has it already is the end at once; any other level is an error (the scan starts in the Canyon). hint (nil allowed) reads the true tomb from the game, see scanOrder.
+func findTrueTomb(ctx context.Context, area func() int, exitTo func(context.Context, int) error, hasOrifice func() bool, explore func(context.Context, func() bool) error, hint func() int) error {
 	if a := area(); a >= tombAreas[0] && a <= tombAreas[len(tombAreas)-1] && hasOrifice() {
 		return nil
 	}
-	for _, t := range tombAreas {
+	for _, t := range scanOrder(hint) {
 		if a := area(); a != canyonOfMagi {
 			if a < tombAreas[0] || a > tombAreas[len(tombAreas)-1] {
 				return fmt.Errorf("tomb scan from level %d: not the Canyon of the Magi", a)

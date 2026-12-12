@@ -2,14 +2,15 @@
  "name": "respec.planSwitch",
  "built_by": "planrespecgo (player plan switch: free Akara respec first, else gold; POST /api/respec)",
  "dark_since": "2026-12-08",
- "why_off": "Irreversible hero effect (the one free token per difficulty or stash gold) on a path no live run has driven yet; the gold reset verb does not exist (the fork verb debug respec needs and consumes the open token).",
+ "why_off": "Irreversible hero effect (the one free token per difficulty or stash gold) on a path no live run has driven yet; the gold reset verb does not exist (the fork verb debug respec needs and consumes the open token). Weekly dark-launch review 2026-12-11: still dark in the lab (the d.idle app preset is on per the 2026-12-08 decision); the played-clone lab run has not been done; review extended one week.",
  "enable_criteria": "DECIDED 2026-12-08 (user): ON in the d.idle app preset with the free Akara token only; the gold half shows \"not available yet\" until the fork lists hero.respecgold. Lab default stays 0. Original criteria: go test ./internal/points ./internal/bot ./internal/watch ./cmd/d2bot green; one lab run on a played-clone hero (not CHEATED): lock plan A, press Switch on plan B, word 41 goes 0x2002 to 0x2001, base skills zero then re-spent per plan B, writes after start 0",
  "owner": "coordinator",
- "review_by": "2026-12-11",
+ "review_by": "2026-12-18",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "respec",
   "window": "2h"
  },
- "status": "dark"
+ "status": "dark",
+ "reviewed_on": "2026-12-11"
 }

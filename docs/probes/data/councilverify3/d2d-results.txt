@@ -1,0 +1,16 @@
+parent rc=1 rows 211, mismatches 353
+r1 rc=1 rows 211, mismatches 9
+r2 rc=0 rows 211, mismatches 0
+M1 rc=1 rows 211, mismatches 40
+M2 rc=1 rows 211, mismatches 69
+M4 rc=1 rows 211, mismatches 69
+M5 rc=1 rows 211, mismatches 96
+M6a rc=1 rows 211, mismatches 72
+M6b rc=0 rows 211, mismatches 0
+M7 rc=1 rows 211, mismatches 252
+M3 rc=1 rows 211, mismatches 309
+tip rc=0 rows 211, mismatches 0 (first, after the mutants, after M3)
+r2 header + r3 test_temple_log: rc=134, assertion at test_temple_log.cpp:91 (death.flail_round && death.flails == 2 && !temple.flail_dropped) failed
+tip test_temple_log, test_council_a1, test_council_s1: rc 0
+rebased onto upstream/main fb5e7f041: test_council_rounds rows 211, mismatches 0; test_temple_log, test_council_a1, test_council_s1 rc 0
+tip without data: SKIP, rc 77

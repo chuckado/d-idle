@@ -1,0 +1,3 @@
+.schema:string
+.seq:number
+:object
