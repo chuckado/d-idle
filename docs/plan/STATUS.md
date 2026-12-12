@@ -559,7 +559,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 89ec0a41f 12-12 11:11 `Merge agent/spgear: Merge branch 'main' into 2003` (spgear)
 - 2d90d1f90 12-12 11:11 `Merge agent/durielhp: Merge branch 'main' into 1871` (durielhp)
+- d319f75fb 12-12 11:09 `Merge branch 'main' into 2003` (-)
 - 3c4fdc8c3 12-12 11:09 `Merge branch 'main' into 1871` (-)
 - 233d6b4c7 12-12 11:04 `Merge agent/spbuilds: Merge branch 'main' into 2002` (spbuilds)
 - 6f5437804 12-12 11:03 `Merge agent/pinfight: Merge branch 'main' into 2241` (pinfight)
@@ -567,6 +569,4 @@
 - 8c2d95764 12-12 11:03 `Merge agent/uisettings: Merge branch 'main' into flsettings` (uisettings)
 - 865697520 12-12 11:00 `Merge branch 'main' into 2002` (-)
 - 03e7cb61f 12-12 11:00 `Merge branch 'main' into 2241` (-)
-- 8a8c54f86 12-12 11:00 `Merge branch 'main' into 2240` (-)
-- 14e95ba7f 12-12 11:00 `Merge branch 'main' into flsettings` (-)
 <!-- statusgen:end -->
