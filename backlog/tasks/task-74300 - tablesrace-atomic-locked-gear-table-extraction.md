@@ -23,6 +23,7 @@ owns:
   - "internal/gear/tables_race_test.go"
 exclusive: []
 contracts: []
+result: "Temp+rename writes and an advisory extract.lock with a recheck under it; race tests pass on the worker host; reader test fails on the old code; not verified live."
 ---
 
 ## Description
