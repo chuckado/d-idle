@@ -898,6 +898,8 @@ internal/bot/engaged_test.go  live-agent  engagefix
 internal/bot/failcause.go  credit-runner  navbot
 internal/bot/failcause_test.go  credit-runner  navbot
 internal/bot/failhazard_test.go  credit-runner  navbot
+internal/bot/failsafe_test.go  credit-runner  flakeclear
+internal/bot/fakes_test.go  credit-runner  flakeclear
 internal/bot/fieldstall.go  credit-runner  wiredeliv
 internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
