@@ -126,9 +126,11 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
+.github/workflows/app-release.yml  credit-runner  relreviewer
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
 .github/workflows/didle-release.yml  credit-runner  relfix
+.github/workflows/didle-release.yml  credit-runner  relreviewer
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
@@ -360,6 +362,7 @@ docs/contracts/watch-api/vq.md  credit-runner  apiresume
 docs/decisions.md  credit-runner  adr38
 docs/decisions.md  user  decisions1210
 docs/decisions.md  user  decisions1210b
+docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  relreviewer
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -385,6 +388,7 @@ docs/knobs.md  credit-runner  planrespecgold
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
+docs/live-checks.md  credit-runner  relreviewer
 docs/modevars.md  credit-runner  hcwire
 docs/nav-transitions.md  credit-runner  navexec
 docs/probes/  credit-runner  skb-unsupported
@@ -760,6 +764,7 @@ docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/scenario-overrides-and-hash-2026-12-11.md  credit-runner  archash
+docs/research/self-update-design.md  credit-runner  relreviewer
 docs/research/setup-failures-fable-review-2026-12-09.md  credit-runner  setupfail
 docs/research/slint-decision-pack-2026-12-10.md  credit-runner  slintpack
 docs/research/softened-arm-experiment-2026-12-12.md  credit-runner  softarm
@@ -774,6 +779,8 @@ docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
+docs/self-update-didle.md  credit-runner  relreviewer
+docs/self-update-release.md  credit-runner  relreviewer
 docs/sme/class-necromancer.md  credit-runner  andypoison
 docs/sme/monastery-road-monsters-normal-2026-12-11.md  credit-runner  barracksdata
 docs/sme/pit-tamoe-monsters-normal-2026-12-11.md  credit-runner  pitdata
