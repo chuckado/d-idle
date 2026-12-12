@@ -150,6 +150,7 @@ func TestBossKitIsAskedFromTheActGateLevelWithTheBoardOn(t *testing.T) {
 		}{{10, kitProfile}, {20, "andariel"}} {
 			g := newRig(t)
 			g.r.e.Tune.Quests.Board = 1
+			g.r.e.Tune.Quests.AndarielGateLevel = 0 // the data row: the default gate level is 11 since card deathrules
 			g.r.e.Tune.Boss.AndarielHold = 1
 			var got string
 			g.r.d.Town = profilePlanner{Townsman: g.r.d.Town, got: &got}

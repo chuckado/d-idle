@@ -23,7 +23,6 @@ owns:
   - "data/questboard/act1.json"
   - "data/darklaunch"
   - "docs/knobs.md"
-  - "docs/research/death-is-inevitable-act1-2026-12-11.md"
 exclusive: []
 contracts: []
 ---
@@ -31,7 +30,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: owner decision 2026-12-11 (death is inevitable): remove R2 and R3, soften R1, R5, R11, drop the clvl 18 Andariel gate (R4), for the HELD 0.1.9 stack. Done when: each rule changed with a Sorceress and Paladin test, the old and new defaults are in the result, and the new effcfg hash is reported.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

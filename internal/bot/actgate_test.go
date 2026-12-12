@@ -109,7 +109,7 @@ func TestActGateMetLiftsTheMarginWall(t *testing.T) {
 				level int
 				knob  int
 				want  questboard.Word
-			}{{"gate met", 20, 1, questboard.ReadyRisky}, {"under gate", 12, 1, questboard.ReadyTooHard}, {"knob off", 20, 0, questboard.ReadyTooHard}} {
+			}{{"gate met", 20, 1, questboard.ReadyRisky}, {"under gate", 10, 1, questboard.ReadyTooHard}, {"knob off", 20, 0, questboard.ReadyTooHard}} {
 				t.Run(class.String()+"/"+mc.name+"/"+tc.name, func(t *testing.T) {
 					g, _, _ := smBoardRig(t, class, func(tn *env.Tuning) { tn.Quests.GateOverWall = tc.knob })
 					g.w.set(func(w *world) { w.level, w.maxL, w.life = tc.level, 1400, 1400 })
