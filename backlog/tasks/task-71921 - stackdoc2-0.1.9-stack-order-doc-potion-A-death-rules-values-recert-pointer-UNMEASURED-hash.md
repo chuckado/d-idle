@@ -16,6 +16,7 @@ no_milestone: "docs-only planning note"
 branch: agent/stackdoc2
 lane: next
 verified: U
+result: "docs only: stack-0.1.9 order doc updated (potion A branch eb3e6c395, death-rules R4 gate 11 and R5 levels 2 to 1, recert plan pointer, combined hash UNMEASURED); nothing built or run live (not verified live)"
 owns:
   - "docs/process/stack-0.1.9-order-2026-12-12.md"
 exclusive: []
