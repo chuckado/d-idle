@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../data/client.dart';
+import '../data/token.dart';
 import '../shot.dart';
 import '../state/live_model.dart';
 import '../theme/tokens.dart';
@@ -20,7 +21,7 @@ Future<void> main() async {
     await rootBundle.loadString('assets/tokens.json'),
   );
   final client = ApiClient(
-    env['D2_API'] ?? 'http://127.0.0.1:8890',
+    env['D2_API'] ?? defaultAddr,
     token: env['D2_TOKEN'] ?? '',
   );
   final base = LiveModel(client);

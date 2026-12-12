@@ -26,6 +26,10 @@
 ## Always (details in AGENTS.md)
 8. Own worktree and branch `agent/<name>`; commit often; never push, never `git stash`, never pkill, never edit docs/adr, GLOSSARY.md, docs/decisions.md unless named.
 9. Commit trailers: Co-Authored-By (the model that ran the work), Claude-Session, Change. Shared files (BACKLOG, CHANGELOG, INDEX, OWNERS, STATUS) are generated at merge from your card; write no lines for them (a `backlog/merge-lines/<branch>.txt` is optional and legacy).
-10. Processes only through `tools/agentrun.sh`; reap before the report. Whole-repo go test/vet only via `labrun` on the worker host. Before the report run `tools/preflight-local.sh` (one command, the queue's own preflight set) and paste its last line.
+10. Processes only through `tools/agentrun.sh`; reap before the report. Whole-repo go test/vet and stress runs go to the builder's long lane (rule 13), never its main lane. Before the report run `tools/preflight-local.sh` (one command, the queue's own preflight set) and paste its last line.
 11. Tag claims V (say how), S or U. No live game unless the brief names the instance.
 12. No agent cap; keep at least 3 running; the real limits are worker-host capacity checks (`tools/capacity.sh`) and merge queue depth.
+
+## Where whole-repo and stress runs go (2026-12-12)
+13. The builder's MAIN lane is shared with the merge gate. Agent runs stay out of it: no whole-repo `go vet ./...` or `go test ./...` (lockrun refuses them from agent branches unless the coordinator sets `BLDR_ALLOW_WHOLE=1`), and no `-count`/`-cpu` loops, `-race` or stress runs. Those go to the long lane: `labrun <builder> --lane long -- ...` (own lock, beside main, nice 12, 150 min limit; `<builder>` is the builder host name, see `labrun hosts`). Main is for short single-package `go test -p 1` runs and the gate; read-only probes use `labrun <builder> --light`.
+14. Why: a wall-clock test (for example TestClearIdleQuietWhileMoving) flakes when the gate is crowded. Agent stress loops in main queued ahead of the gate and made it slow and flaky (analysis 2026-12-12). A flaky test found in a gate is reported in your result, not looped in main.

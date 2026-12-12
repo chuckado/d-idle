@@ -7,6 +7,7 @@ import 'package:didle_ui/data/models.dart';
 import 'package:didle_ui/data/session.dart';
 import 'package:didle_ui/data/sse.dart';
 import 'package:didle_ui/live/live_view_model.dart';
+import 'package:didle_ui/panels/quests.dart';
 import 'package:didle_ui/panels/vault.dart';
 import 'package:didle_ui/theme/tokens.dart';
 
@@ -14,6 +15,13 @@ import 'live_support.dart';
 
 Tokens testTokens() =>
     Tokens.parse(File('assets/tokens.json').readAsStringSync());
+
+class FakeQuests extends QuestsModel {
+  FakeQuests() : super(null);
+  bool started = false;
+  @override
+  Future<void> run() async => started = true;
+}
 
 class FakeVault extends VaultModel {
   FakeVault() : super(null);
@@ -39,7 +47,7 @@ class FakeWire {
   final changes = <Change>[];
 }
 
-Services testServices({FakeWire? wire, FakeVault? vault}) {
+Services testServices({FakeWire? wire, FakeVault? vault, FakeQuests? quests}) {
   final w = wire ?? FakeWire();
   final base = TestBase()..load();
   final v = vault ?? FakeVault();
@@ -49,5 +57,6 @@ Services testServices({FakeWire? wire, FakeVault? vault}) {
     live: base,
     liveVm: LiveViewModel(base, FakeLiveApi()),
     makeVault: () => v,
+    makeQuests: () => quests ?? FakeQuests(),
   );
 }
