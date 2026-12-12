@@ -490,6 +490,7 @@
 | relreviewer | proposed | - | `.github/workflows/didle-release.yml`<br>`.github/workflows/app-release.yml`<br>`docs/self-update-didle.md`<br>`docs/self-update-release.md`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`docs/research/self-update-design.md`<br>`docs/live-checks.md` | - |
 | rel017main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.7.md`<br>`docs/probes/waiver-G1-0.1.7-2026-12-11.md`<br>`docs/probes/waiver-G2-0.1.7-2026-12-11.md`<br>`docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md`<br>`docs/probes/update-drill-real-2026-12-11-macos.md` | - |
 | soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| adr38b | proposed | - | `docs/adr/0038-flutter-second-toolchain.md` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -550,14 +551,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 43f8f9a13 12-12 10:34 `Merge agent/adr38b: Merge branch 'main' into TASK-74309` (adr38b)
 - 6a37e0a7b 12-12 10:33 `Merge agent/uiquests: Merge branch 'main' into 71918` (uiquests)
+- 66e651fe8 12-12 10:31 `Merge branch 'main' into TASK-74309` (-)
 - f0ac463f7 12-12 10:31 `Merge branch 'main' into 71918` (-)
 - 1eebb74bd 12-12 10:15 `Merge agent/relmetafix: relmetafix: release-meta dry-run test follows release.json` (relmetafix)
+- 4bedd10a9 12-12 09:25 `Merge branch 'main' into TASK-74309` (-)
 - 42c27e3a6 12-12 09:25 `Merge branch 'main' into 71918` (-)
 - bbaac2a09 12-12 09:19 `Merge agent/tablesrace: Merge branch 'main' into 74300` (tablesrace)
 - 052ebfe07 12-12 09:18 `Merge branch 'main' into 74300` (-)
 - d33ff4f60 12-12 09:07 `Merge agent/rel017main: Merge branch 'main' into TASK-74306` (rel017main)
-- dea7d3f1c 12-12 09:07 `Merge agent/soakmerc: Merge branch 'main' into 74307` (soakmerc)
-- 55f44dbf3 12-12 09:06 `Merge branch 'main' into TASK-74306` (-)
-- 4fa0ce95f 12-12 09:06 `Merge branch 'main' into 74307` (-)
 <!-- statusgen:end -->

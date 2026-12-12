@@ -351,6 +351,7 @@ docs/act3.md  credit-runner  act3portal
 docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
 docs/adr/0037-release-gates-and-night-window.md  user  decisions1210
 docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38
+docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38b
 docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
 docs/contracts/combat-loop.md  live-agent  engagefix
