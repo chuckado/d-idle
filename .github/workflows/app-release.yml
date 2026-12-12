@@ -4,9 +4,9 @@
 #   - every job needs the repository variable APP_RELEASE_ENABLED=true, which nobody sets until the steps in
 #     docs/self-update-release.md ("Turning it on", card TASK-124) are done;
 #   - the file holds no secret: the signing key is the environment secret D2SIGN_PRIVATE_KEY of the environment
-#     `app-release`, which needs the user as required reviewer (a GitHub setting this file cannot create).
+#     `app-release`; it has NO required reviewer today (V, 2026-12-12; owner TODO, a GitHub setting this file cannot create).
 # Warning: GitHub creates a missing environment on first use WITHOUT reviewers. Do not set the variable before the
-# environment, its reviewer, the secret and the tag rulesets exist.
+# environment, the secret and the tag rulesets exist (and, once the owner adds one, its reviewer).
 name: app-release
 on:
   workflow_dispatch:
@@ -74,7 +74,7 @@ jobs:
     needs: build
     if: ${{ vars.APP_RELEASE_ENABLED == 'true' }}
     runs-on: ubuntu-latest
-    # Required reviewer lives on this environment; the key is an environment secret, never a repo secret.
+    # No required reviewer is set on this environment today (V); the key is an environment secret, never a repo secret.
     environment: app-release
     timeout-minutes: 10
     steps:

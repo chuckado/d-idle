@@ -1,8 +1,9 @@
 // Server-Sent Events: a chunk-safe parser and a reconnecting stream with a resume cursor.
 // The server (internal/watch/http_view.go events) sends `retry: 2000`, a `hello` event with the current seq, `change`
-// events with `id: <seq>` and `: keepalive` comments every 15 s. It does not replay events after a reconnect (U: it
-// ignores Last-Event-ID), so the cursor is used to DETECT a gap: a `hello` seq above the last seq seen means changes
-// were missed and the caller must re-fetch everything.
+// events with `id: <seq>` and `: keepalive` comments every 15 s. From contract 1.4 it replays the missed changes after a
+// `Last-Event-ID` (hello `resumed:true`) or says `gap:true` (docs/watch.md); an older server ignores the header, so the
+// cursor also DETECTS a gap: a `hello` seq that differs from the last seq seen means the caller must re-fetch everything.
+// The cursor moves only after a signal was handed to the listener, and a resumed hello does not move it (the replay does).
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
@@ -112,10 +113,14 @@ class SseChange extends SseSignal {
 
 /// The stream (re)connected. [gap] is true when the hello seq is above the last seq seen, or below it (the engine
 /// restarted and its counter began again): either way the caller re-fetches every view.
+///
+/// Contract 1.4 servers say it themselves: `resumed:true` (the missed changes follow as `change` events, no gap) or
+/// `gap:true` (the cursor is out of the ring or ahead of the head). Without those keys (a first connect, an older
+/// server) the seq comparison above decides.
 class SseHello extends SseSignal {
-  const SseHello(this.seq, {required this.gap});
+  const SseHello(this.seq, {required this.gap, this.resumed = false});
   final int seq;
-  final bool gap;
+  final bool gap, resumed;
 }
 
 /// The connection broke; a retry is scheduled after [wait].
@@ -130,12 +135,17 @@ class SseReconnecting extends SseSignal {
 /// returned stream ends or errors when the connection breaks; cancelling its subscription must close the connection.
 typedef SseConnect = Stream<List<int>> Function(String? lastEventId);
 
+/// Reconnect schedule shared by the SSE loop and the session's config retry (data, not literals at the call sites).
+const sseBackoffBase = Duration(seconds: 1);
+const sseBackoffCap = Duration(seconds: 30);
+const sseBackoffJitter = 0.5;
+
 /// Backoff: base * 2^(attempt-1), capped, plus up to [jitter] of the step so many clients do not reconnect in step.
 Duration backoff(
   int attempt, {
   required Duration base,
   required Duration cap,
-  double jitter = 0.5,
+  double jitter = sseBackoffJitter,
   required double roll, // 0..1, from a Random
 }) {
   final exp = base.inMilliseconds * (1 << min(attempt - 1, 16));
@@ -147,8 +157,8 @@ Duration backoff(
 /// connection, stops the retry timer and ends the stream; nothing keeps running afterwards.
 Stream<SseSignal> reconnectingEvents(
   SseConnect connect, {
-  Duration base = const Duration(seconds: 1),
-  Duration cap = const Duration(seconds: 30),
+  Duration base = sseBackoffBase,
+  Duration cap = sseBackoffCap,
   Random? random,
   Duration idleTimeout = const Duration(seconds: 45),
   Future<void> Function(Duration)? sleep,
@@ -182,6 +192,7 @@ Stream<SseSignal> reconnectingEvents(
   Future<void> loop() async {
     while (!stopped) {
       final parser = SseParser();
+      var resumedConn = false;
       final done = curDone = Completer<Object?>();
       try {
         final bytes = connect(lastSeq < 0 ? null : '$lastSeq');
@@ -199,10 +210,19 @@ Stream<SseSignal> reconnectingEvents(
                 for (final e in parser.add(t)) {
                   final sig = _signal(e, lastSeq);
                   if (sig == null) continue;
+                  if (sig is SseHello) resumedConn = sig.resumed;
+                  // A replay may start at or below the cursor (already delivered): drop those.
+                  if (sig is SseChange && resumedConn && sig.seq <= lastSeq) {
+                    continue;
+                  }
                   attempt = 0;
-                  if (sig is SseChange) lastSeq = sig.seq;
-                  if (sig is SseHello) lastSeq = sig.seq;
-                  if (!ctl.isClosed) ctl.add(sig);
+                  if (ctl.isClosed) continue;
+                  ctl.add(sig);
+                  // After delivery. A resumed hello leaves the cursor: the replayed changes move it, so a drop
+                  // before the replay asks again from the old place. Any other hello starts a new counter (the
+                  // engine may have restarted); within a connection the cursor never goes back.
+                  if (sig is SseHello && !sig.resumed) lastSeq = sig.seq;
+                  if (sig is SseChange) lastSeq = max(lastSeq, sig.seq);
                 }
               },
               onError: (Object e) {
@@ -263,7 +283,10 @@ SseSignal? _signal(SseEvent e, int lastSeq) {
   final seq = (j?['seq'] as num?)?.toInt() ?? int.tryParse(e.id) ?? 0;
   switch (e.event) {
     case 'hello':
-      return SseHello(seq, gap: lastSeq >= 0 && seq != lastSeq);
+      final resumed = j?['resumed'] == true;
+      final gap =
+          j?['gap'] == true || (!resumed && lastSeq >= 0 && seq != lastSeq);
+      return SseHello(seq, gap: gap, resumed: resumed);
     case 'change':
       final t = j?['topics'];
       return SseChange(seq, [
