@@ -34,6 +34,9 @@ func advChain(n int) []ent {
 }
 
 func TestExtractAdversarialLinks(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("symlinks need a privilege on Windows; links are darwin-only")
+	}
 	nfc, nfd := "caf\u00e9", "cafe\u0301"
 	cases := []struct {
 		name  string

@@ -25,6 +25,7 @@ owns:
   - "docs/ui-build.md"
 exclusive: []
 contracts: []
+result: "uisign: didlepack --ui-dir (tar keeps checked in-bundle symlinks), macsign --stamp-ui/--app/--verify-app (inside-out, ad hoc), optional macapp --ui-app/--build-ui (off by default, default plan unchanged, config hash bfaf8094fdc6 unchanged). Verified on the lab Mac mini: stamped+signed Flutter app packs, extracts through the card-3 extractor, codesign --strict --deep exits 0, a touched file fails; UI-only change changes BUILD (Go test with fakes). NOT verified: notarisation, Gatekeeper, launch, owner update drill. Owner notarisation commands in docs/ui-build.md."
 ---
 
 ## Description
@@ -35,7 +36,7 @@ Week-one card 10 of 10. Collides with release work in tools/macapp.sh and cmd/di
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 didlepack --ui-dir packs the app tree and keeps symlink entries; extract through the card-3 extractor then codesign --verify --strict --deep exits 0 on the lab Mac; a deliberately touched file makes it fail
-- [ ] #2 signing runs inside-out (frameworks, App.framework, FlutterMacOS.framework, then the app); a UI-only change at an equal VERSION changes the BUILD stamp (test)
-- [ ] #3 notarization stays the owner's click: result lists exactly what the owner must run
+- [x] #1 didlepack --ui-dir packs the app tree and keeps symlink entries; extract through the card-3 extractor then codesign --verify --strict --deep exits 0 on the lab Mac; a deliberately touched file makes it fail
+- [x] #2 signing runs inside-out (frameworks, App.framework, FlutterMacOS.framework, then the app); a UI-only change at an equal VERSION changes the BUILD stamp (test)
+- [x] #3 notarization stays the owner's click: result lists exactly what the owner must run
 <!-- AC:END -->

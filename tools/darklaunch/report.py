@@ -6,9 +6,10 @@ Merged view: the design rows in git plus the runtime state of the flip tool's st
 import argparse
 import os
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import expiring as X  # noqa: E402
 import ledger as L  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -45,6 +46,8 @@ def main(argv=None):
     print(f"by design (not counted): {', '.join(bd) or 'none'}")
     if lag:
         print(f"closed clean but still dark in git ({len(lag)}): {L.status_line('enabled', lag)}")
+    soon = X.expiring(ROOT, datetime.now(timezone.utc))
+    print(f"dated gates in 72 h: {len(soon)}" + "".join("\n  " + line for line in soon))
     print(f"runtime state: {a.state if a.state and os.path.exists(a.state) else 'none (git only)'}")
 
 

@@ -3,8 +3,12 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
+import 'errors.dart';
 import 'models.dart';
+import 'sse.dart';
+import 'token.dart';
 
 /// The contract this client was written against (internal/watch/views.go Contract). Server majors must match and the
 /// server must still honour our minor (its contractMin <= ours).
@@ -24,14 +28,23 @@ class ContractMismatch implements Exception {
   return (int.parse(p[0]), int.parse(p[1]));
 }
 
+/// How a server that this client may talk to relates to it. A server minor above ours is fine (additive); the UI may
+/// show a hint that a newer app exists.
+enum ContractStatus { ok, serverNewer }
+
 /// Throws [ContractMismatch] when the server contract cannot serve this client.
-void checkContract(ApiConfig c) {
+void checkContract(ApiConfig c) => contractStatus(c);
+
+ContractStatus contractStatus(ApiConfig c) {
   final (sMaj, _) = _ver(c.contract);
   final (cMaj, cMin) = _ver(clientContract);
   final (mMaj, mMin) = _ver(c.contractMin);
   if (sMaj != cMaj || mMaj > cMaj || (mMaj == cMaj && mMin > cMin)) {
     throw ContractMismatch(c.contract, c.contractMin);
   }
+  return sMaj == cMaj && _ver(c.contract).$2 > cMin
+      ? ContractStatus.serverNewer
+      : ContractStatus.ok;
 }
 
 const _scheme = 'Bearer';
@@ -40,48 +53,171 @@ const _hdr =
     'orization'; // spelled in two parts: the repo leak scan flags the bare word
 
 class ApiClient {
-  ApiClient(this.base, {this.token = ''})
-    : _http = HttpClient()..connectionTimeout = const Duration(seconds: 3);
+  /// [token] is the fixed-token shorthand; [tokenSource] wins when given (it is asked again after a 401).
+  ApiClient(
+    this.base, {
+    String token = '',
+    TokenSource? tokenSource,
+    this.timeout = const Duration(seconds: 10),
+  }) : _source = tokenSource ?? fixedToken(token),
+       _http = HttpClient()..connectionTimeout = const Duration(seconds: 3);
   final String base;
-  final String token;
+  final Duration timeout;
+  final TokenSource _source;
   final HttpClient _http;
+  bool _closed = false;
 
-  Future<HttpClientRequest> _get(
-    String path, {
-    String accept = 'application/json',
-  }) async {
-    final rq = await _http.getUrl(Uri.parse('$base$path'));
+  /// The token goes only in the request header, never in the URL, so no proxy or access log of the URL has it.
+  Future<HttpClientResponse> _open(
+    String path,
+    Map<String, String>? query,
+    String accept,
+    Secret tok,
+    String? lastEventId,
+  ) async {
+    final b = Uri.parse(base);
+    final uri = b.replace(
+      path: path,
+      queryParameters: query == null || query.isEmpty ? null : query,
+    );
+    final rq = await _http.getUrl(uri);
     rq.headers.set('Accept', accept);
-    if (token.isNotEmpty) rq.headers.set(_hdr, '$_scheme $token');
-    return rq;
+    if (lastEventId != null) rq.headers.set('Last-Event-ID', lastEventId);
+    if (!tok.isEmpty) rq.headers.set(_hdr, '$_scheme ${tok.reveal()}');
+    return rq.close();
   }
 
-  Future<Map<String, dynamic>> _json(String path) async {
-    final rs = await (await _get(path)).close();
-    final body = await rs.transform(utf8.decoder).join();
-    if (rs.statusCode != 200) {
-      throw HttpException('GET $path: ${rs.statusCode}');
+  /// GET with the 401 rule: re-read the token once; retry only when it changed; a second 401 is [unauthorized].
+  Future<HttpClientResponse> _send(
+    String path,
+    Map<String, String>? query,
+    String accept,
+    String? lastEventId,
+  ) async {
+    var tok = _source();
+    var rs = await _open(path, query, accept, tok, lastEventId);
+    if (rs.statusCode == 401) {
+      final again = _source();
+      if (again != tok) {
+        await rs.drain<void>();
+        tok = again;
+        rs = await _open(path, query, accept, tok, lastEventId);
+      }
     }
-    return jsonDecode(body) as Map<String, dynamic>;
+    if (rs.statusCode != 200) {
+      final st = rs.statusCode;
+      await rs.drain<void>();
+      throw errorForStatus(path, st);
+    }
+    return rs;
   }
+
+  Future<Map<String, dynamic>> _json(
+    String path, [
+    Map<String, String>? query,
+  ]) async {
+    try {
+      return await (() async {
+        final rs = await _send(path, query, 'application/json', null);
+        final body = await rs.transform(utf8.decoder).join();
+        final j = jsonDecode(body);
+        if (j is! Map<String, dynamic>) {
+          throw ApiError(ApiErrorKind.badBody, 'GET $path: not a JSON object');
+        }
+        return j;
+      })().timeout(timeout);
+    } on ApiError {
+      rethrow;
+    } on FormatException catch (e) {
+      throw ApiError(ApiErrorKind.badBody, 'GET $path: ${e.message}');
+    } on TimeoutException {
+      throw ApiError(ApiErrorKind.offline, 'GET $path: timed out');
+    } on IOException catch (e) {
+      throw ApiError(ApiErrorKind.offline, 'GET $path: ${e.runtimeType}');
+    }
+  }
+
+  /// GET a JSON object (panels with their own models).
+  Future<Map<String, dynamic>> getJson(String path) => _json(path);
 
   Future<ApiConfig> config() async => ApiConfig(await _json('/api/config'));
   Future<HeroStatus> hero() async => HeroStatus(await _json('/api/hero'));
   Future<Glance> glance() async => Glance(await _json('/api/glance'));
   Future<Uptime> uptime() async => Uptime(await _json('/api/uptime'));
+  Future<Quests> quests() async => Quests(await _json('/api/quests'));
+  Future<Alerts> alerts({int since = 0}) async =>
+      Alerts(await _json('/api/alerts', {if (since > 0) 'since': '$since'}));
+
+  /// A page of the vault (docs/watch-api.md "Vault list query"); [query] holds the documented parameters.
+  Future<Vault> vault({
+    int offset = 0,
+    int limit = 60,
+    Map<String, String>? query,
+  }) async => Vault(
+    await _json('/api/vault', {
+      'offset': '$offset',
+      'limit': '$limit',
+      ...?query,
+    }),
+  );
+
+  /// One tab of the game feed; pass the previous reply's `seq` as [since] to get only newer rows.
+  Future<GameLog> log({String tab = 'now', int since = 0}) async => GameLog(
+    await _json('/api/log', {'tab': tab, if (since > 0) 'since': '$since'}),
+  );
+
+  /// The raw bytes of one SSE connection (see [events] for the reconnecting stream).
+  Stream<List<int>> _eventBytes(String? lastEventId) {
+    late StreamController<List<int>> c;
+    StreamSubscription<List<int>>? sub;
+    c = StreamController<List<int>>(
+      onListen: () async {
+        try {
+          final rs = await _send(
+            '/api/events',
+            null,
+            'text/event-stream',
+            lastEventId,
+          );
+          if (c.isClosed) {
+            await rs.listen(null).cancel();
+            return;
+          }
+          sub = rs.listen(
+            c.add,
+            onError: (Object e) {
+              if (_closed) {
+                c.close();
+              } else {
+                c.addError(e);
+              }
+            },
+            onDone: c.close,
+          );
+        } catch (e) {
+          if (!c.isClosed && !_closed) {
+            c.addError(e);
+            await c.close();
+          }
+        }
+      },
+      onCancel: () => sub?.cancel(),
+    );
+    return c.stream;
+  }
+
+  /// Change events with reconnect, backoff and gap detection. Cancel the subscription to stop; [close] does too.
+  Stream<SseSignal> events({
+    Random? random,
+    Future<void> Function(Duration)? sleep,
+  }) => reconnectingEvents(_eventBytes, random: random, sleep: sleep);
 
   /// Yields the seq of every SSE `change` event. Ends when the stream breaks; the caller reconnects.
   Stream<int> changes() async* {
-    final rs = await (await _get(
-      '/api/events',
-      accept: 'text/event-stream',
-    )).close();
-    if (rs.statusCode != 200) {
-      throw HttpException('GET /api/events: ${rs.statusCode}');
-    }
     var ev = '', data = '';
-    await for (final line
-        in rs.transform(utf8.decoder).transform(const LineSplitter())) {
+    await for (final line in _eventBytes(
+      null,
+    ).transform(utf8.decoder).transform(const LineSplitter())) {
       if (line.startsWith('event:')) {
         ev = line.substring(6).trim();
       } else if (line.startsWith('data:')) {
@@ -100,5 +236,9 @@ class ApiClient {
     }
   }
 
-  void close() => _http.close(force: true);
+  void close() {
+    if (_closed) return;
+    _closed = true;
+    _http.close(force: true);
+  }
 }

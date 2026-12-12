@@ -18,3 +18,5 @@ dev_dependencies:
 flutter:
   assets:
     - assets/tokens.json
+  shaders:
+    - assets/shaders/glow.frag

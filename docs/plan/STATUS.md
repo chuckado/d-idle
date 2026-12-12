@@ -433,11 +433,11 @@
 | uisdk | proposed | - | `ui/`<br>`docs/ui-build.md`<br>`docs/research/data/flutter-slice1/`<br>`CHANGELOG.md`<br>`backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md`<br>`backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md`<br>`backlog/tasks/task-69110 - uiextract-update-extractor-admits-safe-in-bundle-symlinks-darwin.md`<br>`backlog/tasks/task-69111 - uiclient-Dart-JSON-and-SSE-client-with-token-handling.md`<br>`backlog/tasks/task-69112 - uishell-window-shell-sidebar-and-effects-budget.md`<br>`backlog/tasks/task-69113 - uigates-UI-gate-scripts-idle-CPU-RSS-analyzer-pixel-diff.md`<br>`backlog/tasks/task-69114 - uilive-Live-view-with-quest-strip.md`<br>`backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md`<br>`backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md`<br>`backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md`<br>`backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md`<br>`docs/research/flutter-app-week-one-plan-2026-12-11.md` | - |
 | apicontract | in-progress | - | `internal/watch/views.go`<br>`internal/watch/views_test.go`<br>`internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/`<br>`docs/contracts/watch-api/` | - |
 | uiextract | in-progress | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go` | - |
-| uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/` | - |
-| uishell | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/macos/` | - |
+| uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
+| uishell | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/macos/`<br>`ui/test/effects_budget_test.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/shell_golden_test.dart`<br>`ui/test/hero_panel_golden_test.dart`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png`<br>`ui/test/goldens/macos/shell_focus_ring.png` | - |
 | uigates | proposed | - | `ui/tools/`<br>`tools/ci/ui-gates.sh` | - |
-| uilive | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/quest_strip.dart` | - |
-| fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/` | - |
+| uilive | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/quest_strip.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/live/live_app.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/live_support.dart`<br>`ui/test/live_golden_test.dart`<br>`ui/test/fixtures/quests_running.json`<br>`ui/test/fixtures/log_now.json`<br>`ui/test/goldens/macos/live_data.png`<br>`ui/test/goldens/macos/live_loading.png`<br>`ui/test/goldens/macos/live_empty.png`<br>`ui/test/goldens/macos/live_error.png`<br>`ui/test/goldens/macos/live_disconnected.png`<br>`ui/test/goldens/macos/live_noquests.png` | - |
+| fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/`<br>`ui/assets/tokens.json`<br>`ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/data/client.dart`<br>`ui/test/vault_golden_test.dart`<br>`ui/test/fixtures/vault.json`<br>`ui/test/fixtures/vault_grid.json`<br>`ui/test/fixtures/vault_item_tipview.json`<br>`ui/test/goldens/macos/vault_`<br>`ui/test/goldens/macos/vault_empty.png`<br>`ui/test/goldens/macos/vault_error.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_loading.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png`<br>`ui/test/goldens/linux/vault_`<br>`ui/tools/measure.py`<br>`data/ui-flutter-vault-tooltip.png` | - |
 | apisse | in-progress | - | `internal/watch/http_view.go`<br>`internal/watch/hub.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`internal/watch/charactersapi.go`<br>`internal/watch/http_view_test.go` | - |
 | uisign | proposed | - | `tools/macapp.sh`<br>`tools/macsign.sh`<br>`cmd/didlepack/`<br>`docs/ui-build.md` | - |
 | flutterweek1 | proposed | - | `docs/research/flutter-app-week-one-plan-2026-12-11.md`<br>`backlog/tasks/task-69108*`<br>`backlog/tasks/task-69109*`<br>`backlog/tasks/task-69110*`<br>`backlog/tasks/task-69111*`<br>`backlog/tasks/task-69112*`<br>`backlog/tasks/task-69113*`<br>`backlog/tasks/task-69114*`<br>`backlog/tasks/task-69116*`<br>`backlog/tasks/task-69117*`<br>`backlog/tasks/task-69118*` | - |
@@ -449,6 +449,24 @@
 | extractmac | proposed | - | `internal/didleupdate/darwin_apfs_links_test.go`<br>`docs/probes/extract-apfs-codesign-2026-12-11.md` | - |
 | cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
+| decompnext2 | proposed | - | `docs/probes/vendor-restock-2026-12-11.md`<br>`tools/emu/dp2_restock.py`<br>`tools/emu/dp2_restock.expect` | - |
+| decompnext3 | proposed | - | `docs/probes/el-slot-numbers-2026-12-11.md`<br>`docs/upstream/drafts/el-slot-numbers.md`<br>`tools/emu/dn3_drain.py`<br>`tools/emu/dn3_chain.py` | - |
+| winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
+| redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
+| apiresume | proposed | - | `internal/watch/hub.go`<br>`internal/watch/http_view.go`<br>`internal/watch/views.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/contracts/watch-api/vq.md` | - |
+| elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
+| 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| g5tool2 | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
+| winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
+| flakefix2 | proposed | - | `internal/viewport/stream.go`<br>`internal/viewport/viewport_test.go` | - |
+| redfix | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/windows-skip.txt`<br>`tools/ci/test_windows_check.py`<br>`tools/darklaunch/expiring.py`<br>`tools/darklaunch/test_expiring.py`<br>`tools/darklaunch/report.py`<br>`tools/ci/check.sh`<br>`tools/preflight-local.sh` | - |
+| slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
+| palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
+| utcdate | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`tools/ci/docs_hygiene.py`<br>`tools/ci/ownscheck.py` | - |
+| deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
+| archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
+| stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
+| uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -512,14 +530,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 83926b250 12-11 20:57 `Merge agent/flutterslice1: Merge branch 'main' into 69108` (flutterslice1)
-- 8f4da9db5 12-11 20:57 `Merge agent/extractmac: Merge branch 'main' into extractmac` (extractmac)
-- eb56fc66c 12-11 20:56 `Merge branch 'main' into 69108` (-)
-- d57cf4a27 12-11 20:56 `Merge branch 'main' into extractmac` (-)
-- 875d00356 12-11 20:54 `Merge agent/extractsec: Merge branch 'main' into extractsec` (extractsec)
-- f04af4997 12-11 20:52 `Merge branch 'main' into extractsec` (-)
-- 07e8ceb94 12-11 20:52 `Merge agent/extractreview: Merge branch 'main' into extractreview` (extractreview)
-- 773446026 12-11 20:51 `Merge remote-tracking branch 'origin/main' into agent/flutterslice1` (-)
-- 8f4bd7b36 12-11 20:50 `Merge branch 'main' into extractreview` (-)
-- 44ff5f49f 12-11 20:50 `Merge agent/flutterweek1: Merge branch 'main' into 69119` (flutterweek1)
+- 46a255660 12-12 00:34 `Merge agent/uisignfix: uisignfix: clear CI env in TestMacappUIIsOptional` (uisignfix)
+- 1f3bd806c 12-11 23:34 `Merge agent/fwvault: Merge branch 'main' into 69116` (fwvault)
+- 46125f6de 12-11 23:32 `Merge branch 'main' into 69116` (-)
+- a5a51e725 12-11 23:32 `Merge agent/stack19c: Merge branch 'main' into stack19c` (stack19c)
+- 0dfea3bf4 12-11 23:31 `Merge branch 'main' into stack19c` (-)
+- c7403ca96 12-11 23:24 `Merge agent/flakefix: Merge branch 'main' into flakefix` (flakefix)
+- b9860e114 12-11 23:24 `Merge agent/utcdate: compute today in UTC in the date gates` (utcdate)
+- 56e6bca05 12-11 23:24 `Merge agent/redfix: Merge branch 'main' into redfix` (redfix)
+- 5a2a351ac 12-11 23:23 `Merge agent/uisign: Merge branch 'main' into uisign` (uisign)
+- f547089f4 12-11 23:21 `Merge branch 'main' into flakefix` (-)
 <!-- statusgen:end -->

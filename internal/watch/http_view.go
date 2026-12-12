@@ -185,8 +185,36 @@ func (h *Hub) events(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
-	seq, ch := h.Changed()
-	fmt.Fprintf(w, "retry: 2000\nevent: hello\ndata: {\"schema\":\"watch.event/1\",\"seq\":%d}\n\n", seq)
+	cursor, hasCursor := eventCursor(r)
+	var (
+		seq       uint64
+		ch        <-chan struct{}
+		replay    []topicRec
+		gap       bool
+		gapTopics []string
+	)
+	if hasCursor {
+		seq, ch, replay, gap, gapTopics = h.resume(cursor)
+	} else {
+		seq, ch = h.Changed()
+	}
+	// Contract 1.4: a reconnect with a cursor adds "resumed" (the bumps after it follow, one change event each) or
+	// "gap" (the cursor is out of the ring: one change event naming every topic follows). Without a cursor hello is as before.
+	extra := ""
+	switch {
+	case hasCursor && gap:
+		extra = ",\"gap\":true"
+	case hasCursor:
+		extra = ",\"resumed\":true"
+	}
+	fmt.Fprintf(w, "retry: 2000\nevent: hello\ndata: {\"schema\":\"watch.event/1\",\"seq\":%d%s}\n\n", seq, extra)
+	for _, rec := range replay {
+		fmt.Fprintf(w, "event: change\nid: %d\ndata: {\"schema\":\"watch.event/1\",\"seq\":%d,\"topics\":[%q]}\n\n", rec.seq, rec.seq, rec.topics)
+	}
+	if gap {
+		tp, _ := json.Marshal(gapTopics)
+		fmt.Fprintf(w, "event: change\nid: %d\ndata: {\"schema\":\"watch.event/1\",\"seq\":%d,\"topics\":%s}\n\n", seq, seq, tp)
+	}
 	fl.Flush()
 	ka := time.NewTicker(SSEKeepAlive)
 	defer ka.Stop()
@@ -209,6 +237,17 @@ func (h *Hub) events(w http.ResponseWriter, r *http.Request) {
 		}
 		fl.Flush()
 	}
+}
+
+// eventCursor reads where a reconnecting client left off: the Last-Event-ID header (what EventSource sends by itself),
+// else ?since=N (for clients that cannot set headers). Anything that is not a decimal number is no cursor.
+func eventCursor(r *http.Request) (uint64, bool) {
+	for _, v := range []string{r.Header.Get("Last-Event-ID"), r.URL.Query().Get("since")} {
+		if n, err := strconv.ParseUint(strings.TrimSpace(v), 10, 64); err == nil {
+			return n, true
+		}
+	}
+	return 0, false
 }
 
 // RunTicker fades thoughts on the Hub's clock every period until ctx ends. It belongs to the bot side (it writes).

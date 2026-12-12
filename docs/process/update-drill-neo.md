@@ -20,6 +20,7 @@ sums() { ( cd "$D" && { find save -type f | sort; ls instances/*/active-char did
 echo "@@ platform"; sw_vers 2>/dev/null | tr '\n' ' '; uname -m
 echo "@@ version-before"; "$B/didle" --version
 echo "@@ channel"; grep update_channel "$D/didle.json"
+echo "@@ active-char"; cat "$D"/instances/main/active-char; echo
 echo "@@ shasum-before"; sums
 echo "@@ check"; "$B/didle" --update --check
 echo "@@ update"; printf 'y\n' | "$B/didle" --update
@@ -44,7 +45,9 @@ tools/updatedrill-evidence.sh ~/didle-update-drill.txt --host macos [--date 2026
 ```
 
 - Writes `docs/probes/update-drill-real-<date>-<host>.md`, exit 0 only for MET.
-- `GATE G5: MET` needs ALL of: platform line; old version; `"rc"` in the channel line; `--update --check` output naming a version other than the old one; a line with "verified" in the `--update` output; version after update differs from old; non-empty rollback output; version after rollback equals the old one; the before list names `save`, `active-char` and `didle.json`; the sorted hash lists after update and after rollback are equal to the before list. Anything else gives `GATE G5: PARTIAL (...)` and a FAIL list in the doc.
+- `GATE G5: MET` needs ALL of: platform line; old version; `"rc"` in the channel line; `--update --check` output naming a version other than the old one; a line with "verified" in the `--update` output; version after update differs from old; non-empty rollback output; version after rollback equals the old one; the before list names `save`, `active-char` and `didle.json`; and the DATA RULE below. Anything else gives `GATE G5: PARTIAL (...)` and a FAIL list in the doc.
+- DATA RULE (owner decision 2026-12-11; replaces "the hash lists stay equal", because the first real start of the new version saves the ACTIVE hero at stop; real Neo run: `Doofette.d2s` and `.ma0` changed, the old `.d2s` content became `.d2s.bak`): every file in the before list still exists after the update and after the rollback; `didle.json` and every `instances/*/active-char` are identical; every `save/` file outside the active hero is identical; the active hero (the name in `active-char`, taken from an optional `@@ active-char` section of the paste, else inferred as the single hero whose files changed, tag U) may change only `<Name>.d2s`, `<Name>.ma0` and `<Name>.d2s.bak`, and a changed `<Name>.d2s` needs its old content kept as `<Name>.d2s.bak` (before-hash of `.d2s` equals after-hash of `.bak`); its `.key` and `.map` stay identical; the after-rollback list equals the after-update list (rollback must not touch data). A lost file, a changed other-hero file, a changed `active-char` or `didle.json`, an active hero `.d2s` without its `.bak`, or a rollback that changes data stays PARTIAL.
+- `--note TEXT` puts an operator note in the evidence file (e.g. that the pause was automated and `active-char` was seeded by the operator as a setup write, because 0.1.5 does not create one).
 - Lines containing `token=` (the dashboard login link) are replaced by a marker and the user name in a home path becomes `USER`, in the doc and its embedded verbatim paste. The pasted file itself is never copied elsewhere.
 - U: the exact wording of the real client's check and "verified" lines is from the harness fake and the Go tests, not from a real run; if the Neo prints other words the parser says PARTIAL and names the section, then adjust the parser rather than the paste.
-- Self-test: `bash tools/updatedrill-evidence_test.sh` (V: good, missing rollback, hash mismatch, token line, empty paste).
+- Self-test: `bash tools/updatedrill-evidence_test.sh` (V: good, real shape, corrupt active hero, lost file, other-hero change, active-char change, key change, rollback differs, missing rollback, token line, empty paste).

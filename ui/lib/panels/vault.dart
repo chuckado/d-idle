@@ -1,0 +1,647 @@
+// Vault grid: every vaulted item as a cell (virtualised), a keyboard cursor, an item tooltip after 400 ms on the cursor and a
+// rarity glow on the cell under it. Data: GET /api/vault (pages of 200) and GET /api/vault/item/<id> `tipView`
+// (docs/watch.md "First Flutter slice map"). Placeholder glyphs only: no game art.
+import 'dart:async';
+import 'dart:io' show Platform;
+import 'dart:math' as math;
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+
+import '../data/client.dart';
+import '../effects/glow.dart';
+import '../theme/tokens.dart';
+
+class VaultItem {
+  VaultItem(Map<String, dynamic> j)
+    : id = j['id'] as String? ?? '',
+      code = j['code'] as String? ?? '',
+      name = j['name'] as String? ?? '',
+      quality = j['quality'] as String? ?? 'normal',
+      ilvl = (j['ilvl'] as num?)?.toInt() ?? 0,
+      identified = j['identified'] as bool? ?? true,
+      baseName = ((j['base'] as Map?)?['name']) as String? ?? '',
+      props = [for (final p in (j['props'] as List?) ?? const []) '$p'],
+      sockets = (j['sockets'] as num?)?.toInt() ?? 0,
+      sellPrice = (j['sellPrice'] as num?)?.toInt() ?? 0;
+  final String id, code, name, quality, baseName;
+  final int ilvl, sockets, sellPrice;
+  final bool identified;
+  final List<String> props;
+  Rarity get rarity => rarityOf(quality);
+  String get glyph => (name.isEmpty ? code : name).characters.first;
+}
+
+class TipLine {
+  const TipLine(this.k, this.t);
+  final String k, t;
+}
+
+/// The finished tooltip: `tipView` of the item reply, or [VaultTip.fromItem] when the server has none.
+class VaultTip {
+  const VaultTip(this.rarity, this.title, this.lines, this.badges);
+  factory VaultTip.fromJson(Map<String, dynamic> j) => VaultTip(
+    rarityOf(((j['cls'] as String?) ?? '').replaceFirst('q-', '')),
+    j['title'] as String? ?? '',
+    [
+      for (final l in (j['lines'] as List?) ?? const [])
+        TipLine((l as Map)['k'] as String? ?? '', l['t'] as String? ?? ''),
+    ],
+    [for (final b in (j['badges'] as List?) ?? const []) '$b'],
+  );
+
+  /// Fallback from the list row (name, base, sockets, properties, level, price); a short port of the server's builder.
+  factory VaultTip.fromItem(VaultItem it) => VaultTip(
+    it.rarity,
+    it.name.isEmpty ? it.code : it.name,
+    [
+      if (it.baseName.isNotEmpty && it.baseName != it.name)
+        TipLine('type', it.baseName),
+      if (it.sockets > 0) TipLine('sock', 'Socketed (0/${it.sockets})'),
+      for (final p in it.props) TipLine('prop', p),
+      if (!it.identified) const TipLine('bad', 'Unidentified'),
+      if (it.ilvl > 0) TipLine('meta', 'Item level: ${it.ilvl}'),
+      if (it.sellPrice > 0) TipLine('meta', 'Base price ${it.sellPrice} gold'),
+    ],
+    const [],
+  );
+  final Rarity rarity;
+  final String title;
+  final List<TipLine> lines;
+  final List<String> badges;
+}
+
+enum VaultState { loading, ok, empty, error }
+
+class VaultModel extends ChangeNotifier {
+  VaultModel(
+    this.api, {
+    this.retry = const Duration(seconds: 2),
+    this.initialCursor,
+  });
+  final ApiClient? api;
+
+  /// Cell to put the cursor on at first paint (screenshot and measurement harness, env D2_HOVER).
+  final int? initialCursor;
+  final Duration retry;
+  VaultState state = VaultState.loading;
+  String error = '';
+  List<VaultItem> items = const [];
+  int total = 0;
+  final _tips = <String, VaultTip>{};
+  bool _stop = false;
+  Timer? _debounce;
+
+  @visibleForTesting
+  void seed(List<VaultItem> its, {int? total}) {
+    items = its;
+    this.total = total ?? its.length;
+    state = its.isEmpty ? VaultState.empty : VaultState.ok;
+    notifyListeners();
+  }
+
+  @visibleForTesting
+  void fail(String e) {
+    error = e;
+    state = VaultState.error;
+    notifyListeners();
+  }
+
+  /// Loads, then re-loads on every SSE change; reconnects after [retry]. Never throws.
+  Future<void> run() async {
+    while (!_stop) {
+      try {
+        await load();
+        await for (final _ in api!.changes()) {
+          _debounce?.cancel();
+          _debounce = Timer(
+            const Duration(milliseconds: 300),
+            () => load().catchError((_) {}),
+          );
+        }
+      } catch (e) {
+        if (items.isEmpty) fail('$e');
+      }
+      if (!_stop) await Future<void>.delayed(retry);
+    }
+  }
+
+  Future<void> load() async {
+    final out = <VaultItem>[];
+    var total = 0;
+    // 2000 cells is the planned ceiling of the grid (card 69116): stop paging there.
+    while (out.length < 2000) {
+      final j = await api!.getJson('/api/vault?limit=200&offset=${out.length}');
+      total = (j['total'] as num?)?.toInt() ?? 0;
+      final page = [
+        for (final m in (j['items'] as List?) ?? const [])
+          VaultItem(m as Map<String, dynamic>),
+      ];
+      out.addAll(page);
+      if (page.isEmpty || out.length >= total) break;
+    }
+    seed(out, total: total);
+  }
+
+  Future<VaultTip> tip(VaultItem it) async {
+    final c = _tips[it.id];
+    if (c != null) return c;
+    var t = VaultTip.fromItem(it);
+    try {
+      final j = await api?.getJson('/api/vault/item/${it.id}');
+      final tv = j?['tipView'];
+      if (tv is Map<String, dynamic>) t = VaultTip.fromJson(tv);
+    } catch (_) {}
+    return _tips[it.id] = t;
+  }
+
+  @override
+  void dispose() {
+    _stop = true;
+    _debounce?.cancel();
+    api?.close();
+    super.dispose();
+  }
+}
+
+const _cell = 60.0, _gap = 6.0, _tipDelay = Duration(milliseconds: 400);
+
+class VaultPanel extends StatefulWidget {
+  const VaultPanel({
+    super.key,
+    required this.model,
+    this.frozenGlow,
+    this.scroll,
+  });
+  final VaultModel model;
+
+  /// Optional outside controller (the scroll bench drives it).
+  final ScrollController? scroll;
+
+  /// Fixed glow phase for goldens.
+  final double? frozenGlow;
+  @override
+  State<VaultPanel> createState() => _VaultPanelState();
+}
+
+class _VaultPanelState extends State<VaultPanel> {
+  final _focus = FocusNode(debugLabel: 'vault grid');
+  late final _scroll = widget.scroll ?? ScrollController();
+  final _cursor = ValueNotifier<int?>(null);
+  int _cols = 1;
+  int? _tipIndex;
+  bool _initDone = false;
+  VaultTip? _tip;
+  Timer? _timer;
+
+  VaultModel get m => widget.model;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _focus.dispose();
+    if (widget.scroll == null) _scroll.dispose();
+    _cursor.dispose();
+    super.dispose();
+  }
+
+  /// Moves the cursor (pointer or keyboard); the tooltip follows 400 ms later and goes away at once on a move.
+  void _setCursor(int? i) {
+    if (_cursor.value == i) return;
+    _cursor.value = i;
+    _timer?.cancel();
+    if (_tipIndex != null) setState(() => _tipIndex = _tip = null);
+    if (i == null || i >= m.items.length) return;
+    _timer = Timer(_tipDelay, () async {
+      final t = await m.tip(m.items[i]);
+      if (mounted && _cursor.value == i) {
+        setState(() {
+          _tipIndex = i;
+          _tip = t;
+        });
+      }
+    });
+  }
+
+  KeyEventResult _key(FocusNode n, KeyEvent e) {
+    if (e is KeyUpEvent) return KeyEventResult.ignored;
+    BudgetScope.of(context).poke();
+    final count = m.items.length;
+    if (count == 0) return KeyEventResult.ignored;
+    final cur = _cursor.value ?? -1;
+    final k = e.logicalKey;
+    int? next;
+    if (k == LogicalKeyboardKey.arrowRight) next = cur + 1;
+    if (k == LogicalKeyboardKey.arrowLeft) next = cur - 1;
+    if (k == LogicalKeyboardKey.arrowDown) next = cur < 0 ? 0 : cur + _cols;
+    if (k == LogicalKeyboardKey.arrowUp) next = cur - _cols;
+    if (k == LogicalKeyboardKey.home) next = 0;
+    if (k == LogicalKeyboardKey.end) next = count - 1;
+    if (k == LogicalKeyboardKey.escape) {
+      _setCursor(null);
+      return KeyEventResult.handled;
+    }
+    if (next == null) return KeyEventResult.ignored;
+    next = next.clamp(0, count - 1);
+    _setCursor(next);
+    _reveal(next);
+    return KeyEventResult.handled;
+  }
+
+  void _reveal(int i) {
+    if (!_scroll.hasClients) return;
+    final top = (i ~/ _cols) * (_cell + _gap);
+    final view = _scroll.position.viewportDimension;
+    final off = _scroll.offset;
+    if (top < off) {
+      _scroll.jumpTo(top);
+    } else if (top + _cell > off + view) {
+      _scroll.jumpTo(top + _cell - view);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    return DefaultTextStyle(
+      style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+      child: Container(
+        padding: EdgeInsets.all(t.space('x4')),
+        decoration: BoxDecoration(
+          color: t.color('panel'),
+          borderRadius: BorderRadius.circular(t.radius('lg')),
+          border: Border.all(color: t.color('line')),
+        ),
+        child: ListenableBuilder(
+          listenable: m,
+          builder: (c, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _header(t),
+              SizedBox(height: t.space('x3')),
+              Expanded(child: _body(t)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _header(Tokens t) => Row(
+    children: [
+      Text(
+        'Vault',
+        style: TextStyle(
+          color: t.color('gold'),
+          fontSize: t.type('title'),
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      const Spacer(),
+      if (m.state == VaultState.ok)
+        Text(
+          '${m.total} items',
+          style: TextStyle(
+            color: t.color('textDim'),
+            fontSize: t.type('small'),
+          ),
+        ),
+    ],
+  );
+
+  Widget _note(Tokens t, String s, {Color? color, bool retry = false}) =>
+      Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              s,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: color ?? t.color('textDim'),
+                fontSize: t.type('body'),
+              ),
+            ),
+            if (retry) ...[
+              SizedBox(height: t.space('x3')),
+              _RetryButton(onTap: () => m.load().catchError((_) {})),
+            ],
+          ],
+        ),
+      );
+
+  Widget _body(Tokens t) => switch (m.state) {
+    VaultState.loading => _note(t, 'Loading the vault...'),
+    VaultState.empty => _note(t, 'The vault is empty.'),
+    VaultState.error => _note(
+      t,
+      'Could not read the vault: ${m.error}',
+      color: t.color('bad'),
+      retry: true,
+    ),
+    VaultState.ok => _grid(t),
+  };
+
+  Widget _grid(Tokens t) {
+    return LayoutBuilder(
+      builder: (c, box) {
+        _cols = math.max(1, ((box.maxWidth + _gap) / (_cell + _gap)).floor());
+        final w = _cols * (_cell + _gap) - _gap;
+        if (!_initDone && m.initialCursor != null) {
+          _initDone = true;
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => _setCursor(m.initialCursor),
+          );
+        }
+        return Focus(
+          focusNode: _focus,
+          autofocus: true,
+          onKeyEvent: _key,
+          child: Listener(
+            onPointerHover: (_) => BudgetScope.of(c).poke(),
+            onPointerDown: (_) => _focus.requestFocus(),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: SizedBox(
+                    width: w,
+                    child: ListenableBuilder(
+                      listenable: _focus,
+                      builder: (c, _) => GridView.builder(
+                        controller: _scroll,
+                        padding: EdgeInsets.zero,
+                        itemCount: m.items.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: _cols,
+                          mainAxisExtent: _cell,
+                          mainAxisSpacing: _gap,
+                          crossAxisSpacing: _gap,
+                        ),
+                        itemBuilder: (c, i) => _CellView(
+                          item: m.items[i],
+                          index: i,
+                          cursor: _cursor,
+                          focused: _focus.hasFocus,
+                          frozen: widget.frozenGlow,
+                          onHover: _setCursor,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (_tip != null) _tooltip(t, box, _tipIndex!, _tip!),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _tooltip(Tokens t, BoxConstraints box, int i, VaultTip tip) {
+    const tw = 270.0;
+    final off = _scroll.hasClients ? _scroll.offset : 0.0;
+    final x = (i % _cols) * (_cell + _gap),
+        y = (i ~/ _cols) * (_cell + _gap) - off;
+    final right = x + _cell + 12 + tw <= box.maxWidth;
+    final left = right ? x + _cell + 12 : math.max(0.0, x - 12 - tw);
+    return Positioned(
+      left: left,
+      top: y.clamp(0.0, math.max(0.0, box.maxHeight - 40)),
+      width: tw,
+      child: IgnorePointer(
+        child: _TipCard(tip: tip, frozen: widget.frozenGlow),
+      ),
+    );
+  }
+}
+
+class _CellView extends StatelessWidget {
+  const _CellView({
+    required this.item,
+    required this.index,
+    required this.cursor,
+    required this.focused,
+    required this.onHover,
+    this.frozen,
+  });
+  final VaultItem item;
+  final int index;
+  final ValueNotifier<int?> cursor;
+  final bool focused;
+  final void Function(int?) onHover;
+  final double? frozen;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final r = item.rarity;
+    final col = rarityColor(t, r);
+    return MouseRegion(
+      onEnter: (_) => onHover(index),
+      onExit: (_) => onHover(null),
+      child: ValueListenableBuilder<int?>(
+        valueListenable: cursor,
+        builder: (c, cur, _) {
+          final on = cur == index;
+          final cell = Container(
+            decoration: BoxDecoration(
+              color: t.color('cell'),
+              borderRadius: BorderRadius.circular(t.radius('md')),
+              border: Border.all(
+                color: on && focused
+                    ? t.color('focus')
+                    : (hasGlow(r)
+                          ? col.withValues(alpha: 0.7)
+                          : t.color('line')),
+                width: on && focused ? 2 : 1,
+              ),
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              item.glyph,
+              style: TextStyle(
+                color: col,
+                fontSize: t.type('title'),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          );
+          // Only the cell under the cursor gets the shader; every other cell is a plain border.
+          return on
+              ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: cell)
+              : cell;
+        },
+      ),
+    );
+  }
+}
+
+class _TipCard extends StatelessWidget {
+  const _TipCard({required this.tip, this.frozen});
+  final VaultTip tip;
+  final double? frozen;
+
+  Color _line(Tokens t, String k) => switch (k) {
+    'prop' => t.color('rarityMagic'),
+    'bad' => t.color('bad'),
+    'eth' => t.color('textDim'),
+    'sock' => t.color('textDim'),
+    'base' || 'type' => t.color('textDim'),
+    'req' || 'meta' || 'note' => t.color('textMute'),
+    _ => t.color('text'),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final col = rarityColor(t, tip.rarity);
+    return RarityGlow(
+      rarity: tip.rarity,
+      frozenAt: frozen,
+      pad: 26,
+      child: Container(
+        padding: EdgeInsets.all(t.space('x3')),
+        decoration: BoxDecoration(
+          color: t.color('inset'),
+          borderRadius: BorderRadius.circular(t.radius('md')),
+          border: Border.all(
+            color: hasGlow(tip.rarity) ? col : t.color('line'),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              tip.title,
+              style: TextStyle(
+                color: col,
+                fontSize: t.type('body'),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            for (final l in tip.lines)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  l.t,
+                  style: TextStyle(
+                    color: _line(t, l.k),
+                    fontSize: t.type('small'),
+                  ),
+                ),
+              ),
+            if (tip.badges.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  tip.badges.join('  '),
+                  style: TextStyle(
+                    color: t.color('gold'),
+                    fontSize: t.type('small'),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RetryButton extends StatelessWidget {
+  const _RetryButton({required this.onTap});
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    return GestureDetector(
+      onTap: onTap,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: t.space('x4'),
+            vertical: t.space('x2'),
+          ),
+          decoration: BoxDecoration(
+            border: Border.all(color: t.color('gold')),
+            borderRadius: BorderRadius.circular(t.radius('md')),
+          ),
+          child: Text(
+            'Retry',
+            style: TextStyle(color: t.color('gold'), fontSize: t.type('body')),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The window of the Vault view (env D2_VIEW=vault): panel over the app background, with the effects budget.
+class VaultApp extends StatefulWidget {
+  const VaultApp({
+    super.key,
+    required this.tokens,
+    required this.model,
+    this.scroll,
+  });
+  final Tokens tokens;
+  final VaultModel model;
+  final ScrollController? scroll;
+  @override
+  State<VaultApp> createState() => _VaultAppState();
+}
+
+class _VaultAppState extends State<VaultApp> {
+  final budget = EffectsBudget();
+
+  // Measurement only (env D2_POKE=1): a synthetic input every second keeps the budget "active", so the hover glow can be
+  // measured as foreground use. Never set in normal runs.
+  late final Timer? _poke = Platform.environment['D2_POKE'] == '1'
+      ? Timer.periodic(const Duration(seconds: 1), (_) => budget.poke())
+      : null;
+
+  @override
+  void initState() {
+    super.initState();
+    _poke;
+  }
+
+  @override
+  void dispose() {
+    _poke?.cancel();
+    budget.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.tokens;
+    return TokenScope(
+      tokens: t,
+      child: BudgetScope(
+        budget: budget,
+        child: WidgetsApp(
+          color: t.color('bg'),
+          title: 'd.idle',
+          debugShowCheckedModeBanner: false,
+          pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+            settings: settings,
+            pageBuilder: (c, _, _) => builder(c),
+          ),
+          builder: (c, _) => ColoredBox(
+            color: t.color('bg'),
+            child: Padding(
+              padding: EdgeInsets.all(t.space('x6')),
+              child: VaultPanel(model: widget.model, scroll: widget.scroll),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

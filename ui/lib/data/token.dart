@@ -1,0 +1,43 @@
+// Where the client gets the access token and how it is kept.
+// Rules (card uiclient): the token comes from the environment, never from argv, is never written to disk, never goes
+// into a URL, and prints as "***" so a stray log line cannot leak it.
+import 'dart:io';
+
+const envToken = 'DIDLE_UI_TOKEN';
+const envAddr = 'DIDLE_UI_ADDR';
+const defaultAddr = 'http://127.0.0.1:8890';
+
+/// A token that redacts itself. Use [reveal] only where the header is set.
+class Secret {
+  const Secret(this._v);
+  final String _v;
+  bool get isEmpty => _v.isEmpty;
+  String reveal() => _v;
+  @override
+  String toString() => _v.isEmpty ? '(none)' : '***';
+  @override
+  bool operator ==(Object other) => other is Secret && other._v == _v;
+  @override
+  int get hashCode => _v.hashCode;
+}
+
+/// Returns the current token. Called again after a 401, so a provider that reads a changing source (a keychain item,
+/// a file the user rotated) picks up the new value; a fixed one just returns the same.
+typedef TokenSource = Secret Function();
+
+Secret Function() fixedToken(String t) =>
+    () => Secret(t);
+
+class ClientEnv {
+  const ClientEnv(this.addr, this.token);
+  final String addr;
+  final TokenSource token;
+
+  /// Reads DIDLE_UI_ADDR and DIDLE_UI_TOKEN. [env] defaults to the process environment (tests pass a map). The token
+  /// is re-read from [env] on every call of the source, so a changed value is seen after a 401.
+  factory ClientEnv.fromEnv([Map<String, String>? env]) {
+    String get(String k) => (env ?? Platform.environment)[k] ?? '';
+    final a = get(envAddr);
+    return ClientEnv(a.isEmpty ? defaultAddr : a, () => Secret(get(envToken)));
+  }
+}

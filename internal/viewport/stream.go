@@ -31,6 +31,7 @@ type Config struct {
 type Stream struct {
 	cfg    Config
 	period time.Duration
+	now    func() time.Time // idle clock; tests replace it
 
 	mu      sync.Mutex
 	running bool
@@ -52,7 +53,7 @@ func New(cfg Config) *Stream {
 	if cfg.Idle <= 0 {
 		cfg.Idle = 3 * time.Second
 	}
-	return &Stream{cfg: cfg, period: time.Duration(float64(time.Second) / cfg.FPS), notify: make(chan struct{})}
+	return &Stream{cfg: cfg, period: time.Duration(float64(time.Second) / cfg.FPS), now: time.Now, notify: make(chan struct{})}
 }
 
 // Close stops the capture and makes later requests fail.
@@ -147,7 +148,7 @@ func (s *Stream) Watch() func() {
 		once.Do(func() {
 			s.mu.Lock()
 			s.viewers--
-			s.wantAt = time.Now()
+			s.wantAt = s.now()
 			s.mu.Unlock()
 		})
 	}
@@ -186,7 +187,7 @@ func (s *Stream) Next(ctx context.Context, seq uint64) (Frame, error) {
 
 func (s *Stream) touch() {
 	s.mu.Lock()
-	s.wantAt = time.Now()
+	s.wantAt = s.now()
 	if s.running || s.closed {
 		s.mu.Unlock()
 		return
@@ -201,7 +202,7 @@ func (s *Stream) touch() {
 func (s *Stream) wanted() bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return !s.closed && (s.viewers > 0 || time.Since(s.wantAt) < s.cfg.Idle)
+	return !s.closed && (s.viewers > 0 || s.now().Sub(s.wantAt) < s.cfg.Idle)
 }
 
 func (s *Stream) publish(f Frame, err error) {

@@ -25,6 +25,7 @@ type Inputs struct {
 	Didle, D2Bot, D2DView, D2D string
 	Libs                       []string
 	Licenses                   string
+	UIDir                      string // optional (darwin only): a built, signed Flutter didle-ui.app tree; goes to bin/didle-ui.app with its symlinks
 	Overlay                    string // folder with excel/*.txt: the d.idle table fragments (data/overlay/didle-v1), goes to d2d/overlay
 	D2DRepo, D2DCommit, D2DTag string
 	BotRepo, BotCommit, BotTag string
@@ -77,6 +78,9 @@ func (in Inputs) validate() error {
 		if fi, err := os.Stat(l); err != nil || !fi.Mode().IsRegular() {
 			return fmt.Errorf("--lib %q is not a file", l)
 		}
+	}
+	if err := in.validateUI(); err != nil {
+		return err
 	}
 	if fi, err := os.Stat(filepath.Join(in.Licenses, "GPL-3.0.txt")); err != nil || !fi.Mode().IsRegular() {
 		return fmt.Errorf("--licenses %q must hold GPL-3.0.txt (the bundle ships GPL programs)", in.Licenses)
@@ -147,6 +151,11 @@ func Assemble(in Inputs) (err error) {
 			return err
 		}
 	}
+	if in.UIDir != "" {
+		if err = copyUIApp(in.UIDir, filepath.Join(in.Out, relUIApp)); err != nil {
+			return err
+		}
+	}
 	if err = os.WriteFile(filepath.Join(in.Out, "SOURCE.txt"), []byte(SourceText(in)), 0o644); err != nil {
 		return err
 	}
@@ -211,12 +220,13 @@ func copyFile(src, dst string, mode os.FileMode) error {
 type entry struct {
 	path, name string // on disk; inside the archive under the top folder, slash separated, no trailing slash
 	dir        bool
+	link       string // symlink target, only inside bin/didle-ui.app and only in a tar
 	size       int64
 	perm       os.FileMode
 }
 
 // entries lists dir sorted by path, refusing anything that is not a plain file or folder.
-func entries(dir, top string) ([]entry, error) {
+func entries(dir, top string, links bool) ([]entry, error) {
 	var names []string
 	err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
@@ -239,7 +249,16 @@ func entries(dir, top string) ([]entry, error) {
 		}
 		rel, _ := filepath.Rel(dir, p)
 		e := entry{path: p, name: top + "/" + filepath.ToSlash(rel), dir: fi.IsDir(), size: fi.Size(), perm: fi.Mode().Perm()}
-		if !e.dir && !fi.Mode().IsRegular() {
+		if fi.Mode()&os.ModeSymlink != 0 && links {
+			target, err := os.Readlink(p)
+			if err != nil {
+				return nil, err
+			}
+			if err := checkUILink(filepath.ToSlash(rel), target); err != nil {
+				return nil, err
+			}
+			e.link, e.size, e.perm = target, 0, 0o777
+		} else if !e.dir && !fi.Mode().IsRegular() {
 			return nil, fmt.Errorf("%s is not a plain file or folder", p)
 		}
 		out = append(out, e)
@@ -249,7 +268,7 @@ func entries(dir, top string) ([]entry, error) {
 
 // WriteTarGz packs dir under top/ with sorted names, fixed times and owners, so the same inputs give the same bytes.
 func WriteTarGz(dir, top, dest string) error {
-	es, err := entries(dir, top)
+	es, err := entries(dir, top, true)
 	if err != nil {
 		return err
 	}
@@ -267,13 +286,15 @@ func WriteTarGz(dir, top, dest string) error {
 		h := &tar.Header{Name: e.name, ModTime: time.Unix(0, 0), Format: tar.FormatPAX}
 		if e.dir {
 			h.Typeflag, h.Name, h.Mode = tar.TypeDir, h.Name+"/", 0o755
+		} else if e.link != "" {
+			h.Typeflag, h.Linkname, h.Mode = tar.TypeSymlink, e.link, 0o755
 		} else {
 			h.Typeflag, h.Size, h.Mode = tar.TypeReg, e.size, int64(e.perm)
 		}
 		if err := tw.WriteHeader(h); err != nil {
 			return err
 		}
-		if !e.dir {
+		if !e.dir && e.link == "" {
 			if err := copyInto(tw, e.path); err != nil {
 				return err
 			}
@@ -294,7 +315,7 @@ var zipEpoch = time.Date(1980, 1, 1, 0, 0, 0, 0, time.UTC)
 // WriteZip packs dir under top/ as a .zip (the Windows download) with sorted names, a fixed time and modes 0755 for
 // folders, so the same inputs give the same bytes. Entries are deflated; names use slashes as the format requires.
 func WriteZip(dir, top, dest string) error {
-	es, err := entries(dir, top)
+	es, err := entries(dir, top, false)
 	if err != nil {
 		return err
 	}

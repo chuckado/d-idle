@@ -2,20 +2,22 @@
 # Build d.idle.app (and a dmg) from a d.idle bundle folder. Runs on a Mac. Design: docs/research/mac-installer-2026-12-04.md.
 #
 #   MACSIGN_IDENTITY=<Developer ID Application identity> MACSIGN_NOTARY_PROFILE=<notarytool keychain profile> \
-#     tools/macapp.sh [--dry-run] [--adhoc-test] [--notarize] [--dmg] [--launcher BIN] [--menubar BIN] [--icon PNG] [--out DIR] BUNDLE_DIR
+#     tools/macapp.sh [--dry-run] [--adhoc-test] [--notarize] [--dmg] [--launcher BIN] [--menubar BIN] [--icon PNG] [--out DIR] [--ui-app APP | --build-ui] BUNDLE_DIR
 #
 # BUNDLE_DIR is a bundle folder (didle, bin/, d2d/, licenses/, VERSION); it is COPIED into the app and signed inside the
 # app, the folder itself is not changed. Without --launcher the Go launcher cmd/didleapp is built with `go` for arm64. Without
 # --menubar the menu bar helper release/macos/menubar/main.swift is compiled with `swiftc` (it goes to Contents/MacOS/d.idle-menubar).
+# --ui-app APP / --build-ui (OPTIONAL, off by default; docs/ui-build.md): also carry the Flutter window as bin/didle-ui.app in the bundle,
+# stamped (macsign.sh --stamp-ui) and signed inside-out with the rest. --build-ui runs `flutter build macos --release` in ui/ first.
 # --notarize: notarize and staple the app, then (with --dmg) the dmg too. Never reads or prints a certificate, key or
 # password. Bash 3.2 compatible (macOS /bin/bash).
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/.." && pwd)
-dry=0 adhoc=0 notarize=0 dmg=0 launcher="" menubar="" icon="$repo/assets/branding/final/icon-512.png" out="" bundle=""
+dry=0 adhoc=0 notarize=0 dmg=0 uiapp="" buildui=0 launcher="" menubar="" icon="$repo/assets/branding/final/icon-512.png" out="" bundle=""
 
-usage() { sed -n 2,11p "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
+usage() { sed -n 2,13p "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
 die() { echo "macapp: $*" >&2; exit 1; }
 
 while [ $# -gt 0 ]; do
@@ -24,6 +26,8 @@ while [ $# -gt 0 ]; do
     --adhoc-test) adhoc=1 ;;
     --notarize) notarize=1 ;;
     --dmg) dmg=1 ;;
+    --ui-app) shift; uiapp=${1:?--ui-app needs an app folder} ;;
+    --build-ui) buildui=1 ;;
     --launcher) shift; launcher=${1:?--launcher needs a file} ;;
     --menubar) shift; menubar=${1:?--menubar needs a file} ;;
     --icon) shift; icon=${1:?--icon needs a png} ;;
@@ -35,6 +39,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 [ -n "$bundle" ] || usage
+[ "$buildui" = 0 ] || [ -z "$uiapp" ] || die "--ui-app and --build-ui exclude each other"
 [ -d "$bundle" ] || die "$bundle is not a folder"
 bundle=$(cd "$bundle" && pwd)
 [ -f "$bundle/VERSION" ] || die "$bundle/VERSION is missing"
@@ -88,12 +93,32 @@ echo "+ sed s/@VERSION@/$version/ release/macos/Info.plist.in > $app/Contents/In
 echo "+ printf APPL???? > $app/Contents/PkgInfo"
 [ "$dry" = 1 ] || printf 'APPL????' > "$app/Contents/PkgInfo"
 run ditto "$bundle" "$app/Contents/Resources/bundle"
+# --- the optional Flutter window: staged copy, stamped, then placed in the bundle copy before BUILD and signing
+uistage=""
+if [ "$buildui" = 1 ] || [ -n "$uiapp" ]; then
+  if [ "$buildui" = 1 ]; then
+    uiapp="$repo/ui/build/macos/Build/Products/Release/didle_ui.app"
+    echo "+ (cd ui && flutter build macos --release)"
+    [ "$dry" = 1 ] || (cd "$repo/ui" && flutter build macos --release)
+  fi
+  uistage="$out/ui-stage/didle-ui.app"
+  [ "$dry" = 1 ] || [ -d "$uiapp/Contents" ] || die "$uiapp is not an app bundle"
+  run rm -rf "$out/ui-stage"
+  run mkdir -p "$out/ui-stage"
+  run ditto "$uiapp" "$uistage"
+  run "$here/macsign.sh" --stamp-ui "$uistage"
+  run mkdir -p "$app/Contents/Resources/bundle/bin"
+  run ditto "$uistage" "$app/Contents/Resources/bundle/bin/didle-ui.app"
+  run rm -rf "$out/ui-stage"
+fi
 # BUILD stamp: the launcher refreshes the working copy when VERSION is equal but BUILD differs (cmd/didleapp/install.go).
 # Computed from the UNSIGNED input bundle (signing changes the bytes) and written before the app is sealed.
 if [ "$dry" = 1 ]; then
   echo "+ BUILD = tools/buildstamp.sh (sha256 over every file and symlink of the bundle) > $app/Contents/Resources/bundle/BUILD"
 else
-  "$here/buildstamp.sh" "$bundle" > "$app/Contents/Resources/bundle/BUILD"
+  # with the UI app in the copy, the stamp covers the copy (which holds the app); otherwise the input folder, as always
+  if [ -n "$uistage" ]; then src="$app/Contents/Resources/bundle"; else src="$bundle"; fi
+  "$here/buildstamp.sh" "$src" > "$app/Contents/Resources/bundle/BUILD"
 fi
 
 # --- the icon: the project's own icon-512.png, resized into an iconset (no @2x 512 entry: the source is 512 px)

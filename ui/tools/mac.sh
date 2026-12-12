@@ -20,6 +20,6 @@ fake-start) # TTL 40 min each; pid files under $R/run
 fake-stop) M "cd $R && for f in run/proxy.pid run/fake.pid; do [ -f \$f ] && kill \$(cat \$f) 2>/dev/null; rm -f \$f; done; true" ;;
 shot) M "cd $R/ui && mkdir -p run && SHOT_OUT=\$PWD/run/${2:-shot.png} D2_API=http://127.0.0.1:18942 perl -e 'alarm 30; exec @ARGV' $APP/Contents/MacOS/didle_ui" ;;
 pull-shot) scp -q "$MACLAB_M4_SSH:$R/ui/run/${2:?file}" "${3:?dest}" ;;
-measure) M "cd $R/ui && python3 tools/measure.py $APP http://127.0.0.1:18942 ${SETTLE:-45} ${WINDOW:-30}" ;;
+measure) M "cd $R/ui && python3 tools/measure.py $APP http://127.0.0.1:18942 ${SETTLE:-60} ${WINDOW:-30}" ;;
 *) echo "usage: $0 sync|pub|check|build|fake-start|fake-stop|shot|pull-shot|measure" >&2; exit 2 ;;
 esac

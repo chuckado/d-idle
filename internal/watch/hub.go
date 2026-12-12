@@ -259,18 +259,7 @@ func (h *Hub) topicsSince(seq uint64) []string {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if h.seq-seq >= topicRing {
-		set := map[string]bool{TopicGlance: true, TopicHero: true, TopicOrders: true}
-		h.pmu.Lock()
-		for _, p := range h.probes {
-			set[p.topic] = true
-		}
-		h.pmu.Unlock()
-		all := make([]string, 0, len(set))
-		for t := range set {
-			all = append(all, t)
-		}
-		sort.Strings(all)
-		return all
+		return h.allTopicsLocked()
 	}
 	set := map[string]bool{}
 	for s := seq + 1; s <= h.seq; s++ {
@@ -284,6 +273,43 @@ func (h *Hub) topicsSince(seq uint64) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// allTopicsLocked names every topic a client can have missed (the answer to a gap). h.mu is held.
+func (h *Hub) allTopicsLocked() []string {
+	set := map[string]bool{TopicGlance: true, TopicHero: true, TopicOrders: true}
+	h.pmu.Lock()
+	for _, p := range h.probes {
+		set[p.topic] = true
+	}
+	h.pmu.Unlock()
+	all := make([]string, 0, len(set))
+	for t := range set {
+		all = append(all, t)
+	}
+	sort.Strings(all)
+	return all
+}
+
+// resume is what a reconnecting event stream needs, read under one lock so no bump slips between the replay and the
+// live channel: the head, the channel of the next change, and for the cursor either the retained bumps after it (in
+// order) or gap (the cursor fell out of the ring, or is ahead of the head after an engine restart: the client must
+// re-read everything, gapTopics names the views).
+func (h *Hub) resume(cursor uint64) (head uint64, ch <-chan struct{}, replay []topicRec, gap bool, gapTopics []string) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	head, ch = h.seq, h.ch
+	if cursor > head || head-cursor >= topicRing {
+		return head, ch, nil, true, h.allTopicsLocked()
+	}
+	for s := cursor + 1; s <= head; s++ {
+		r := h.topics[s%topicRing]
+		if r.seq != s {
+			return head, ch, nil, true, h.allTopicsLocked()
+		}
+		replay = append(replay, r)
+	}
+	return head, ch, replay, false, nil
 }
 
 // Seq is the change counter every GET response carries.

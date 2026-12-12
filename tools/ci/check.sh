@@ -123,6 +123,15 @@ if ! out=$(go test -count=1 ./internal/plandata -run TestBuildTablesConsistent 2
 if ! out=$(go run ./cmd/effcfg --app --check 2>&1 >/dev/null); then bad "effective config (release/features.json):"$'\n'"$out"; fi
 if ! out=$(go test -count=1 ./internal/effcfg 2>&1); then bad "effective config tests (internal/effcfg):"$'\n'"$out"; fi
 
+# --- Windows build gate (tools/ci/windows-check.sh; docs/process/red-main-prevention-2026-12-11.md): GOOS=windows vet and test compile of the Windows job's packages and the changed ones ---
+if command -v go >/dev/null 2>&1; then
+  if ! out=$(tools/ci/windows-check.sh 2>&1); then bad "windows-check (GOOS=windows vet / test compile):"$'\n'"$out"; fi
+  python3 -I tools/ci/test_windows_check.py >/dev/null 2>&1 || bad "tools/ci/test_windows_check.py"
+fi
+# --- dated gates that trip in the next 72 h (WARN only, never a FAIL; tools/darklaunch/expiring.py) ---
+python3 -I tools/darklaunch/expiring.py || true
+python3 -I tools/darklaunch/test_expiring.py >/dev/null 2>&1 || bad "tools/darklaunch/test_expiring.py"
+
 [ "${1:-}" = "--hygiene-only" ] && { [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
 
 # --- gofmt ---

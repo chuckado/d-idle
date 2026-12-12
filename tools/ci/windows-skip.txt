@@ -1,0 +1,18 @@
+# Packages that already fail GOOS=windows go vet (linux-only code without a build tag). Generated 2026-12-11 with:
+#   GOOS=windows go vet ./... 2>&1 | grep '^# '
+# Skipped by tools/ci/windows-check.sh only when changed; remove a line when the package gets a build tag. Do not add lines for new code.
+cmd/d2drill
+cmd/d2dsoak
+cmd/d2game
+cmd/d2soak
+cmd/didleapp
+cmd/doorsprobe
+cmd/inputcal
+cmd/navinfer
+cmd/npcprobe
+internal/memfd
+internal/sentinel
+internal/setup
+internal/viewport
+tools/macshims/flock
+tools/macshims/setsid

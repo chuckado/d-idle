@@ -46,6 +46,27 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- uisignfix: clear CI env in TestMacappUIIsOptional <!--sg:agent/uisignfix-->
+- Merge branch 'main' into 69116 <!--sg:agent/fwvault-->
+- Merge branch 'main' into stack19c <!--sg:agent/stack19c-->
+- compute today in UTC in the date gates <!--sg:agent/utcdate-->
+- Merge branch 'main' into redfix <!--sg:agent/redfix-->
+- Merge branch 'main' into uisign <!--sg:agent/uisign-->
+- Merge branch 'main' into archash <!--sg:agent/archash-->
+- Merge branch 'main' into deathprice <!--sg:agent/deathprice-->
+- Merge branch 'main' into uilive <!--sg:agent/uilive-->
+- Merge branch 'main' into uishell <!--sg:agent/uishell-->
+- Merge branch 'main' into apiresume <!--sg:agent/apiresume-->
+- Merge branch 'main' into decompnext3 <!--sg:agent/decompnext3-->
+- Merge branch 'main' into uiclient <!--sg:agent/uiclient-->
+- Merge branch 'main' into 69113 <!--sg:agent/uigates-->
+- Merge branch 'main' into decompnext2 <!--sg:agent/decompnext2-->
+- Merge branch 'main' into palnight <!--sg:agent/palnight-->
+- Merge branch 'main' into slact1 <!--sg:agent/slact1-->
+- Merge branch 'main' into elverify <!--sg:agent/elverify-->
+- red-main prevention proposal (docs only) <!--sg:agent/redprevent-->
+- winfix5: refuse a link over an existing path before symlink; skip remaining Windows-only link tests (fix-forward for red Windows CI) <!--sg:agent/winfix5-->
+- winfix4: skip Windows-only symlink test cases (fix-forward for red Windows CI) <!--sg:agent/winfix4-->
 - Merge branch 'main' into 69108 <!--sg:agent/flutterslice1-->
 - Merge branch 'main' into extractmac <!--sg:agent/extractmac-->
 - Merge branch 'main' into extractsec <!--sg:agent/extractsec-->

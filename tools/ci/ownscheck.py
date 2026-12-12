@@ -137,7 +137,7 @@ def check(root, base, head, branch, warn_until=None, today=None):
     allowed = owns + [c for fm in fms for c in list_key(fm, "contracts")]
     names = "+".join(t["card"] or os.path.relpath(t["path"], root) for t in group)
     name = branch.split("/", 1)[-1]
-    soft = bool(warn_until) and (today or datetime.date.today()) < datetime.date.fromisoformat(warn_until)
+    soft = bool(warn_until) and (today or datetime.datetime.now(datetime.timezone.utc).date()) < datetime.date.fromisoformat(warn_until)
     added = set(git(root, "diff", "--name-only", "--diff-filter=A", mb, head).splitlines())
     cards = {t["card"] for t in group if t["card"]}
     for f in changed:

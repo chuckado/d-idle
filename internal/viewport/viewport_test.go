@@ -141,22 +141,51 @@ func TestGlobalConcurrencyCap(t *testing.T) {
 	}
 }
 
+// fakeClock is the stream's idle clock: idle expiry is driven by the test, never by scheduling delays.
+type fakeClock struct {
+	mu sync.Mutex
+	t  time.Time
+}
+
+func (c *fakeClock) Now() time.Time {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.t
+}
+
+func (c *fakeClock) Advance(d time.Duration) {
+	c.mu.Lock()
+	c.t = c.t.Add(d)
+	c.mu.Unlock()
+}
+
 func TestPersistentHoldsSlotAndClosesWhenIdle(t *testing.T) {
-	fc := &fakeCap{persistent: true, delay: 10 * time.Millisecond}
+	fc := &fakeCap{persistent: true, delay: time.Millisecond}
 	lim := NewLimiter(1)
+	clk := &fakeClock{t: time.Unix(1000, 0)}
 	s := New(Config{Capturer: fc, Target: target, FPS: 50, Limiter: lim, Idle: 50 * time.Millisecond})
+	s.now = clk.Now
 	defer s.Close()
-	if _, err := s.Frame(context.Background(), time.Second); err != nil {
+	if _, err := s.Frame(context.Background(), time.Hour); err != nil {
 		t.Fatal(err)
 	}
+	// the clock is frozen, so nobody can have gone idle yet however slow the scheduler is
 	if lim.InUse() != 1 || fc.opens.Load() != 1 {
 		t.Fatalf("slot %d opens %d", lim.InUse(), fc.opens.Load())
 	}
-	time.Sleep(300 * time.Millisecond)
-	if lim.InUse() != 0 || s.Status().Running {
-		t.Fatal("session kept open with nobody watching")
+	clk.Advance(time.Second)
+	deadline := time.Now().Add(30 * time.Second) // a bound against a hang, not a timing assertion
+	for lim.InUse() != 0 || s.Status().Running {
+		if time.Now().After(deadline) {
+			t.Fatal("session kept open with nobody watching")
+		}
+		time.Sleep(time.Millisecond)
 	}
-	if _, err := s.Frame(context.Background(), time.Millisecond); err != nil || fc.opens.Load() != 2 {
+	// a request after the idle close reopens the session and gets a newer frame
+	last, _ := s.Latest()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second) // hang bound only
+	defer cancel()
+	if f, err := s.Next(ctx, last.Seq); err != nil || f.Seq <= last.Seq || fc.opens.Load() != 2 {
 		t.Fatalf("reopen: %v opens %d", err, fc.opens.Load())
 	}
 }

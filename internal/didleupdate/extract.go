@@ -266,7 +266,11 @@ func (t *tree) symlink(name, target string) error {
 	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
 		return err
 	}
-	if err := os.Symlink(target, p); err != nil {
+	// Explicit check: Windows reports a missing privilege, not EEXIST, so the error alone cannot be relied on.
+	if _, err := os.Lstat(p); err == nil {
+		return refuse(name, "a link over an existing path")
+	}
+	if err := makeSymlink(target, p); err != nil {
 		if os.IsExist(err) {
 			return refuse(name, "a link over an existing path")
 		}
@@ -283,6 +287,9 @@ func (t *tree) mkdir(name string) error {
 	}
 	return os.MkdirAll(p, 0o755)
 }
+
+// makeSymlink is a seam so tests can make link creation fail the way Windows does.
+var makeSymlink = os.Symlink
 
 // createFile is a seam so tests can inject ENOSPC.
 var createFile = func(path string, mode os.FileMode) (io.WriteCloser, error) {

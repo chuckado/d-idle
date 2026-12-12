@@ -6,6 +6,8 @@ import shutil
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
+from unittest import mock
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -236,6 +238,20 @@ class SplitTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             L.load_state(self.state)
         self.assertEqual(L.load_state(self.state + ".absent")["rows"], {})
+
+
+class UTCToday(unittest.TestCase):
+    def test_today_is_the_utc_date(self):
+        # 00:30 UTC on 12-12 is still 12-11 at UTC-5; the gate must use the UTC date.
+        fixed = datetime(2026, 12, 12, 0, 30, tzinfo=timezone.utc)
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return fixed.astimezone(tz) if tz else fixed.astimezone(timezone(timedelta(hours=-5))).replace(tzinfo=None)
+
+        with mock.patch.object(check, "datetime", Clock):
+            self.assertEqual(check.utc_today().isoformat(), "2026-12-12")
 
 
 if __name__ == "__main__":

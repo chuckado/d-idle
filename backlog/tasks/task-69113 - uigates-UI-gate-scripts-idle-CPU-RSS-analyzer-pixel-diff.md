@@ -17,6 +17,9 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, paralle
 branch: agent/uigates
 lane: next
 verified: U
+partial: true
+partial_reason: "Not run on the lab Mac in this branch (re-queue recovery); docs/ui-build.md entry and the Mac numbers (AC 4) and live runs of measure/pixel diff not confirmed here"
+result: "Gate scripts (ui/tools/gates.sh, gates_lib.py, gates_cli.py, gates.conf, test_gates.py, tools/ci/ui-gates.sh) committed after re-queue; python unit tests pass offline; Mac measurement not repeated by the recovery run, so not verified live. Tolerance left unset (owner decision pending)."
 owns:
   - "ui/tools/"
   - "tools/ci/ui-gates.sh"

@@ -17,9 +17,14 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, paralle
 branch: agent/uiclient
 lane: next
 verified: U
+partial: true
+partial_reason: "client layer done and tested on the lab Mac (unknown fields, schema-too-new error, SSE reconnect and gap detection, token rules, 401 re-read); the update-the-app screen, the hero-switch gap window and the live/model wiring of vault and quests live in ui/lib/state and ui/lib/app.dart, which this card does not own"
+result: "Dart client in ui/lib/data: typed models (hero, glance, uptime, vault, quests, log, alerts), contract negotiation, SSE parser plus reconnecting stream (backoff, jitter, server retry, cursor via Last-Event-ID, gap on hello), error mapping, 401 re-read once. 49 flutter tests pass on the lab Mac with check; six mutations (token in URL, version check, CRLF, cursor, 401 retry, schema) each fail a test. Not verified against the live API or the real viewer port."
 owns:
   - "ui/lib/data/"
   - "ui/test/fixtures/"
+  - "ui/test/api_client_test.dart"
+  - "ui/test/sse_test.dart"
 exclusive: []
 contracts: []
 ---
@@ -34,6 +39,6 @@ Week-one card 4 of 10. Dart tests run on the lab Mac (not the worker host, not t
 <!-- AC:BEGIN -->
 - [ ] #1 reads hero, vault and quests from the fake uishots server and renders models; unknown fields ignored (test); schema higher than known renders an update-the-app state (test)
 - [ ] #2 SSE: re-fetch on change, reconnect after a server restart within a test, a hero switch gap treated as expected for a bounded time
-- [ ] #3 token from the environment (DIDLE_UI_TOKEN, DIDLE_UI_ADDR proposed names), never argv, never written to disk; a 401 re-reads the token once then shows not-connected (test)
-- [ ] #4 flutter analyze, dart format --set-exit-if-changed and flutter test exit 0 on the lab Mac
+- [x] #3 token from the environment (DIDLE_UI_TOKEN, DIDLE_UI_ADDR proposed names), never argv, never written to disk; a 401 re-reads the token once then shows not-connected (test)
+- [x] #4 flutter analyze, dart format --set-exit-if-changed and flutter test exit 0 on the lab Mac
 <!-- AC:END -->
