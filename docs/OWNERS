@@ -864,9 +864,11 @@ internal/boss/act5.go  credit-runner  w-act5
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  hcwire
+internal/boss/encounter.go  credit-runner  smithbudget
 internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounters.json  credit-runner  andystage
 internal/boss/encounters.json  credit-runner  bossnotes57
+internal/boss/encounters.json  credit-runner  smithbudget
 internal/boss/encounters.json  credit-runner  townbuycure
 internal/boss/hcwire_test.go  credit-runner  hcwire
 internal/boss/preantidote_test.go  credit-runner  antidotestack
@@ -948,6 +950,7 @@ internal/bot/povertyfarm.go  credit-runner  leanloop
 internal/bot/questboard.go  credit-runner  act34auto
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
+internal/bot/questboard.go  credit-runner  smithbudget
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/resource.go  credit-runner  leanloop
 internal/bot/respec.go  credit-runner  planrespecgold
@@ -969,6 +972,7 @@ internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  navstall
 internal/bot/runner.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  roamloop
+internal/bot/runner.go  credit-runner  smithbudget
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/runner.go  credit-runner  w-rogue
 internal/bot/runner.go  credit-runner  wiredeliv
@@ -980,6 +984,8 @@ internal/bot/shrinerules.json  credit-runner  shrinewell
 internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
+internal/bot/smithbudget_test.go  credit-runner  smithbudget
+internal/bot/task.go  credit-runner  smithbudget
 internal/bot/task.go  live-agent  w-brcount
 internal/bot/task_test.go  credit-runner  campaignflake
 internal/bot/townloop.go  credit-runner  stage2
@@ -1191,7 +1197,9 @@ internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/def.go  credit-runner  act34auto
 internal/questboard/desk.go  credit-runner  act34auto
 internal/questboard/exec.go  credit-runner  navstall
+internal/questboard/exec.go  credit-runner  smithbudget
 internal/questboard/exec_sm.go  credit-runner  navstall
+internal/questboard/exec_test.go  credit-runner  smithbudget
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall

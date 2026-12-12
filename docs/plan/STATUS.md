@@ -510,6 +510,7 @@
 | flalerts | proposed | - | `ui/lib/panels/alerts.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/alerts_test.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
 | rel018main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.8.md`<br>`docs/probes/waiver-G1-0.1.8-2026-12-12.md` | - |
 | brgate | proposed | - | `internal/task/gate.go`<br>`internal/task/gate_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`internal/bot/broke_test.go` | - |
+| smithbudget | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/bot/task.go`<br>`internal/bot/questboard.go`<br>`internal/bot/runner.go`<br>`internal/bot/smithbudget_test.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -569,6 +570,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- feb9ba4e7 12-12 12:27 `Merge agent/smithbudget: smithbudget: card result with old-code failures` (smithbudget)
 - 8c9803254 12-12 12:26 `Merge agent/rel018main: Merge branch 'main' into 74326` (rel018main)
 - 003359468 12-12 12:26 `Merge agent/brgate: Merge branch 'main' into 74328` (brgate)
 - f9f1a1b5a 12-12 12:23 `Merge branch 'main' into 74326` (-)
@@ -578,5 +580,4 @@
 - 751417866 12-12 11:45 `Merge agent/earlyrules: Merge branch 'main' into 2049` (earlyrules)
 - 54df8b98f 12-12 11:44 `Merge agent/progresswatch: Merge branch 'main' into 2046` (progresswatch)
 - 6a44ced86 12-12 11:41 `Merge branch 'main' into flalerts` (-)
-- 928d4ff92 12-12 11:41 `Merge branch 'main' into 2050` (-)
 <!-- statusgen:end -->
