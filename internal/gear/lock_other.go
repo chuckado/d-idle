@@ -8,6 +8,8 @@ import (
 	"time"
 )
 
+// Known gaps (non-unix, no behaviour change): the stale break below is Stat then Remove, so two waiters can race and
+// delete a fresh lock, and a holder is never touched, so an extraction over two minutes loses its lock.
 // lockDir is a create-exclusive lock file with a bounded wait (no flock off unix). A lock older than two minutes is
 // taken for a crashed extractor's and removed.
 func lockDir(dir string) (func(), error) {
