@@ -297,6 +297,9 @@ func toolsNodes() []Node {
 	return []Node{
 		{Step: charsi},
 		{Step: StepWaypoint(id(q, "wp-cold-plains"), ColdPlains, cleared)},
+		// The Cloister waypoints open the Catacombs road (Inner Cloister: 2 to 4 hops to Catacombs 1 to 3, V docs/probes/
+		// act1-waypoints-reachability-2026-12-11.md). Optional: a failed or refused step is skipped, never the chunk.
+		{Step: StepWaypoint(id(q, "wp-outer-cloister"), OuterCloister, cleared)},
 		{Step: withReady(StepTravel(id(q, "to-barracks"), "Go to the Barracks", Barracks, cleared), lvl)},
 		req(Node{Step: StepKill(id(q, "kill"), BossSmith, Barracks, func(w World) bool { return w.Killed[BossSmith] || cleared(w) }, 8*time.Minute)}, id(q, "to-barracks")),
 		// The Malus drops from a click on the Malus stand of the Smith's room (object 108), not from the Smith (V fork code and lab,
@@ -304,6 +307,8 @@ func toolsNodes() []Node {
 		// it stays optional as before (without a quest word reader nothing tells "handed in" after the hand-in empties the pack, and a
 		// required step would click the stand for ever); Charsi's imbue talk needs hdm in the pack anyway.
 		{Step: optional(StepStandPickUp(id(q, "malus"), "Malus stand", ItemMalus, stageAtLeast(q, StageDone), func(w World) bool { return w.Killed[BossSmith] || w.Area == Barracks }))},
+		{Step: StepWaypoint(id(q, "wp-jail1"), JailLevel1, stageAtLeast(q, StageDone))},
+		{Step: StepWaypoint(id(q, "wp-inner-cloister"), InnerCloister, stageAtLeast(q, StageDone))},
 		{Step: StepTravel(id(q, "home"), "Return to camp", RogueEncampment, not(turnIn(q)))},
 		{Step: StepTalk(id(q, "reward"), "Give the Malus to Charsi", NPCCharsi, PickImbueChoice, not(turnIn(q)), nil)},
 	}

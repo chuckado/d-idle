@@ -16,7 +16,10 @@ const (
 	BurialGrounds   Area = 17
 	ForgottenTower  Area = 20
 	TowerCellar5    Area = 25
+	OuterCloister   Area = 27
 	Barracks        Area = 28
+	JailLevel1      Area = 29
+	InnerCloister   Area = 32
 	Catacombs4      Area = 37
 	Tristram        Area = 38
 	LutGholein      Area = 40
