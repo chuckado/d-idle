@@ -514,7 +514,8 @@ func (g *rig) events(typ goals.EventType) []goals.Event {
 
 func (g *rig) waitFor(what string, cond func() bool) {
 	g.t.Helper()
-	deadline := time.Now().Add(30 * time.Second)
+	// A ceiling for a truly broken test only: under a loaded gate host (package took 4 min) 30 s expired on healthy runs.
+	deadline := time.Now().Add(3 * time.Minute)
 	for time.Now().Before(deadline) {
 		if cond() {
 			return

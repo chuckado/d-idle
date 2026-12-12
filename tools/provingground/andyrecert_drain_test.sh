@@ -31,4 +31,25 @@ out=$(ts env ANDY_TAPSKIP=1 ANDY_TAPSKIP_SEEDS=6112:0,6110:3); echo "$out" | gre
 for v in 6112 6112:x :0 6112:0:1 a:1; do out=$(ts env ANDY_TAPSKIP_SEEDS=$v); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'ANDY_TAPSKIP_SEEDS must be' && ! echo "$out" | grep -q 'would run' && ok "invalid '$v' refused" || bad "invalid $v: $rc $out"; done
 d=$T/pipe; mkdir -p "$d"; ANDY_OUT=$d ANDY_SLOTS=3 PG_D2D_BIN=/x/d2d.e882f88b ANDY_END_EPOCH=$(( $(date +%s) + 5000 * 60 )) "$A" drain --dry 2>&1 | head -1 >/dev/null; sleep 1
 [ -z "$(ls -A "$d")" ] && ok "drain --dry | head -1 leaves no .claim dirs" || bad "stale claims: $(ls "$d")"
+# circuit breaker: a fake run command that dies at once (rc 3). 3 fast failures stop the drain, the seed stays reusable, the 4th seed is never claimed
+pin=$(sed -n 's/.*"commit": *"\([0-9a-f]\{8\}\).*/\1/p' "$here/../../release/fork-pins.json" | head -1)
+printf '#!/bin/sh\necho x >> "%s/calls"\nexit ${FAKE_RC:-3}\n' "$T" > "$T/fakerun"; chmod +x "$T/fakerun"; : > "$T/fakebin"; chmod +x "$T/fakebin"; cp "$T/fakebin" "$T/d2d.$pin"
+real() { ANDY_SLOTS=${SLOTS:-1} PG_D2D_BIN=$T/d2d.$pin ANDY_CLASS=sorceress ANDY_RUN_CMD=$T/fakerun ANDY_STALL_POLL=1 ANDY_END_EPOCH=$(( $(date +%s) + 600 * 60 )) "$@" "$A" drain 2>&1; }
+o=$T/brk; rm -f "$T/calls"; out=$(real env ANDY_OUT=$o); calls=$(wc -l < "$T/calls")
+echo "$out" | grep -q 'BREAKER OPEN: 3 consecutive runs ended rc != 0 within 10 min' && [ -s "$o/BREAKER" ] && ok "3 fast failures: BREAKER OPEN line and marker file" || bad "breaker: $out"
+[ "$calls" = 3 ] && ok "no new seed after the third failure (3 run commands)" || bad "calls $calls"
+ls "$o" | grep -q '6111' && bad "2nd seed touched: $(ls "$o")" || ok "seed 6111 (the next in the queue) never claimed"
+ls "$o" | grep -q '\.claim$' && bad "claim left: $(ls "$o")" || ok "no claim left behind"
+! grep -q '^rc ' "$o"/level.*-6110/RUN.txt && grep -q '^VOID fast-fail rc 3' "$o"/level.*-6110/RUN.txt && ok "VOID row instead of rc: the seed is not consumed" || bad "RUN.txt: $(cat "$o"/level.*-6110/RUN.txt)"
+[ "$(grep -c '^VOID fast-fail' "$o/voids.log")" = 3 ] && ok "voids.log keeps every VOID row" || bad "voids.log"
+# removing ONLY the BREAKER file must not re-open it at once: the fast-failure window was cleared when it opened
+rm -f "$o/BREAKER" "$T/calls"; out=$(ANDY_OUT=$o FAKE_RC=0 real env); [ ! -e "$o/BREAKER" ] && ! echo "$out" | grep -q 'BREAKER OPEN' && [ "$(wc -l < "$T/calls" 2>/dev/null || echo 0)" -ge 1 ] && ok "BREAKER removed alone: the drain goes on (window cleared)" || bad "reopen: $out"
+# a VOID row is reusable: the next drain (breaker marker removed) starts seed 6110 again
+rm -f "$o/BREAKER" "$o/.recent" "$T/calls"; out=$(ANDY_OUT=$o ANDY_BREAKER_N=0 FAKE_RC=0 real env); ls "$o"/level.*-6110/RUN.txt >/dev/null && grep -q '^rc 0' "$o"/level.*-6110/RUN.txt && ok "same seed reran after the VOID (rc 0 now recorded)" || bad "rerun: $out"
+# slow failure and success never open it; N=0 disables it
+o=$T/brk2; out=$(real env ANDY_OUT=$o ANDY_BREAKER_MIN=0); [ ! -e "$o/BREAKER" ] && ! echo "$out" | grep -q 'BREAKER OPEN' && grep -q '^rc 3' "$o"/level.*-6110/RUN.txt && ok "ANDY_BREAKER_MIN=0: failures are tries, no breaker" || bad "min0: $out"
+o=$T/brk3; out=$(real env ANDY_OUT=$o ANDY_BREAKER_N=0); [ ! -e "$o/BREAKER" ] && ok "ANDY_BREAKER_N=0: breaker off" || bad "n0"
+# a judged RED run (rc 3 plus a results.json) is a result, not a fast failure: no VOID row, no breaker
+printf '#!/bin/bash\nwhile [ $# -gt 0 ]; do [ "$1" = -out ] && d=$2; shift; done\nmkdir -p "$d/r"; echo "{}" > "$d/r/results.json"\nexit 3\n' > "$T/fakered"; chmod +x "$T/fakered"
+o=$T/brk4; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakered SLOTS=1); [ ! -e "$o/BREAKER" ] && ! echo "$out" | grep -q 'BREAKER OPEN' && grep -q '^rc 3' "$o"/level.*-6110/RUN.txt && ! grep -q '^VOID' "$o"/level.*-6110/RUN.txt && ok "short RED run (rc 3 + results.json): a try, not a fast failure" || bad "red: $out"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }
