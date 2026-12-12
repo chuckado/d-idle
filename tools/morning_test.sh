@@ -35,6 +35,16 @@ echo "$out" | grep -q 'INVALID-STALLED' && bad "stalled shown without a stalled 
 mkdir -p "$A/level.x-sorc-b-recert-6112/out"; printf 'row r class Sorceress seed 6112\nSTALLED: virtual clock frozen at 42524 s since 2026-12-11 03:08:21 EST (unchanged for 600 s wall)\nINVALID-STALLED exit 75, not a try, not a pass\n' > "$A/level.x-sorc-b-recert-6112/RUN.txt"
 out2=$(run); echo "$out2" | grep -q 'STALLED ROWS' && echo "$out2" | grep -q 'INVALID-STALLED 6112: STALLED: virtual clock frozen at 42524 s' && ok "stalled row printed prominently" || bad "stalled: $out2"
 rm -rf "$A/level.x-sorc-b-recert-6112"
+# VOID label: rc 3 with no boss_killed assert, the breaker's VOID row, and a BREAKER marker
+V=$A/level.x-sorc-b-recert-6113; mkdir -p "$V/out"; printf 'row r class Sorceress seed 6113\nstart x\nrc 3\n' > "$V/RUN.txt"
+V2=$A/level.x-sorc-b-recert-6114; mkdir -p "$V2/out"; printf 'row r class Sorceress seed 6114\nVOID fast-fail rc 3 after 41 s (not a try)\n' > "$V2/RUN.txt"
+echo 'boom' > "$A/BREAKER"
+out=$(run)
+echo "$out" | grep -q '6113  VOID (bot crashed: see out/\*.bot.log' && ! echo "$out" | grep '6113' | grep -q 'no assert' && ok "rc 3 without a measured event reads VOID" || bad "void rc3: $out"
+echo "$out" | grep -q '6114  VOID (bot crashed' && echo "$out" | grep -q 'VOID rows: 2' && ok "fast-fail VOID row counted" || bad "void row: $out"
+echo "$out" | grep -q 'BREAKER OPEN: boom' && ok "BREAKER marker shown" || bad "breaker: $out"
+echo "$out" | grep -q '6110  finished rc 0; boss_killed: KILL' && ok "a real finished run is unchanged" || bad "regress: $out"
+rm -rf "$V" "$V2" "$A/BREAKER"
 echo "$out" | grep -q 'running: 2/48 samples' && ok "soak sample count" || bad "soak: $out"
 echo "$out" | grep -q 'samples 30/48' && ok "Mac sample count" || bad "mac: $out"
 echo "$out" | grep -q '#1 failed' && ok "mergeq failed list" || bad "mergeq: $out"

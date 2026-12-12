@@ -19,6 +19,8 @@ verified: U
 owns:
   - "docs/research/arrivalcrowd-2026-12-05.md"
 exclusive: []
+branch: agent/arrivalcrowd
+result: "Research doc docs/research/arrivalcrowd-2026-12-05.md (source-read, not live): a hold is warranted; the kit-rebuilt lift of the stale-pack hold ignores a pack that is still there; owner is internal/bot trip return and earlyexit; whether the pack was noted is U (log lines needed)."
 contracts: []
 ---
 
@@ -30,5 +32,5 @@ Why: docs/probes/neo-incident-2026-12-05.md. Back to field at 12:29:59 returned 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Read the return-trip rules (town trip, back-to-field, route guard) and the incident minutes 12:29:59 to 12:30:10; say whether the hero should wait for life and the pack, with the owner of the rules named
+- [x] #1 Read the return-trip rules (town trip, back-to-field, route guard) and the incident minutes 12:29:59 to 12:30:10; say whether the hero should wait for life and the pack, with the owner of the rules named
 <!-- AC:END -->
