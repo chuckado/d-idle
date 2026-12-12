@@ -234,21 +234,26 @@ func TestClearIdleCatchesStallEarly(t *testing.T) {
 
 func TestClearIdleQuietWhileMoving(t *testing.T) {
 	g := failsafeRig(t, func(c *Config, d *Deps, tu *env.Tuning) { c.StuckAfterSec, c.ClearIdleSec = 1000, 20 })
-	g.mover.exploreFn = func(ctx context.Context, done func() bool) error {
+	// No Run goroutine and no wall clock: the fake clock and the hero advance together, and the observer and the
+	// watchdog are called directly, so scheduling cannot change the outcome.
+	g.w.set(func(w *world) { w.area = 2 })
+	g.r.Start(farm("Blood Moor"))
+	g.r.setState(StateClearing, "fight")
+	now := g.clock.Now()
+	g.observeAt(now)
+	for i := 0; i < 100; i++ {
 		g.w.set(func(w *world) { w.x += 20 })
 		g.e.Clock.Sleep(time.Second)
-		return nil
+		now = g.clock.Now()
+		g.observeAt(now)
+		if why := g.r.stuckCheck(now); why != "" {
+			t.Fatalf("step %d: watchdog fired while the hero moves: %s", i, why)
+		}
 	}
-	g.w.set(func(w *world) { w.area = 2 })
-	g.run()
-	defer g.finish()
-	g.r.Start(farm("Blood Moor"))
-	g.waitFor("exploring", func() bool { return g.w.count("explore") > 3 })
-	for i := 0; i < 100; i++ {
-		g.e.Clock.Sleep(time.Second)
-	}
-	if h := g.r.Health(); h.LadderStep != 0 {
-		t.Fatalf("ladder %d while moving", h.LadderStep)
+	// the same clock without movement must trip the ClearIdle limit
+	g.e.Clock.Sleep(21 * time.Second)
+	if why := g.r.stuckCheck(g.clock.Now()); why == "" {
+		t.Fatal("watchdog did not fire after 21 idle seconds in clearing")
 	}
 }
 
