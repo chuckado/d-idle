@@ -1379,10 +1379,12 @@ tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  parkstuck
 tools/macsoak.sh  credit-runner  soakfreeze
 tools/macsoak.sh  credit-runner  soakh4
+tools/macsoak.sh  credit-runner  soakmerc
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak.sh  live-agent  macsoakfix2
 tools/macsoak_test.sh  credit-runner  parkstuck
 tools/macsoak_test.sh  credit-runner  soakh4
+tools/macsoak_test.sh  credit-runner  soakmerc
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/morning.sh  credit-runner  morning0117

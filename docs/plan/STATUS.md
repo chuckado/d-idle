@@ -486,6 +486,7 @@
 | adr38 | proposed | - | `docs/adr/0038-flutter-second-toolchain.md`<br>`docs/decisions.md` | - |
 | chickenarm | proposed | - | `docs/research/chicken-arm-experiment-2026-12-12.md` | - |
 | relreviewer | proposed | - | `.github/workflows/didle-release.yml`<br>`.github/workflows/app-release.yml`<br>`docs/self-update-didle.md`<br>`docs/self-update-release.md`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`docs/research/self-update-design.md`<br>`docs/live-checks.md` | - |
+| soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -545,6 +546,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dea7d3f1c 12-12 09:07 `Merge agent/soakmerc: Merge branch 'main' into 74307` (soakmerc)
+- 4fa0ce95f 12-12 09:06 `Merge branch 'main' into 74307` (-)
 - 6f32c67ed 12-12 09:05 `Merge agent/relreviewer: Merge branch 'main' into 74305` (relreviewer)
 - 5a0e62590 12-12 09:04 `Merge agent/chickenarm: Merge branch 'main' into 74304` (chickenarm)
 - ff8f3cad8 12-12 09:04 `Merge agent/tripprobe: Merge branch 'main' into 69136` (tripprobe)
@@ -553,6 +556,4 @@
 - 1931d59ae 12-12 09:02 `Merge branch 'main' into 74304` (-)
 - dac918cce 12-12 09:02 `Merge branch 'main' into 69136` (-)
 - 3b444a3af 12-12 09:02 `Merge branch 'main' into 71914` (-)
-- 86c439497 12-12 08:53 `Merge agent/reportutc: Merge branch 'main' into reportutc` (reportutc)
-- 8f844762e 12-12 08:53 `Merge agent/evidmask: Merge branch 'main' into 71912` (evidmask)
 <!-- statusgen:end -->
