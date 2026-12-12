@@ -1,11 +1,13 @@
 ---
 id: TASK-2008
-title: 'phrozenkb: read Phrozen Keep knowledge base for monster AI, hit recovery and formulas'
-status: To Do
+title: >-
+  phrozenkb: read Phrozen Keep knowledge base for monster AI, hit recovery and
+  formulas
+status: In Progress
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
-updated_date: '2026-12-05T12:00:00Z'
+updated_date: '2026-12-12T15:53:00Z'
 labels:
   - docs
   - research
@@ -17,8 +19,9 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/phrozenkb.md"
-result: "Read the Phrozen Keep knowledge base through a fetch tool (summaries only); it is modder file guides with no AI or hit recovery article; note section 4. Forum threads not read."
-verified: U
+result: "Fetched the raw Phrozen Keep KB pages (index plus MonStats, MonStats2, Formulae, Missile Distance and others); no AI, aggro or hit recovery article exists; two decomposition candidates (aidel, threat); register changes proposed in the note. Not verified live; forum and AI Compendium not read."
+verified: S
+branch: agent/phrozenkb
 exclusive: []
 contracts: []
 ---
