@@ -17,6 +17,8 @@ no_milestone: "from the trace detector findings (docs/probes/trace-detectors-202
 branch: agent/pinfight
 lane: next
 verified: U
+partial: true
+partial_reason: "helper only; wiring into fight.go is outside owns"
 result: "pinFight helper + unit tests (swing within 5 s when wedged by 8 monsters, no mana, idle window, contact) in pinfight.go, offline only. NOT wired: the call belongs after castFirst in fight.go (not in owns); follow-up card needs fight.go. AC1 test is at helper level; AC2 not run."
 owns:
   - "internal/combat/pinfight.go"
