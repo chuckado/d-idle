@@ -1530,15 +1530,18 @@ ui/lib/data/client.dart  credit-runner  fwvault
 ui/lib/data/client.dart  credit-runner  uiwire2
 ui/lib/data/session.dart  credit-runner  uiwire2
 ui/lib/data/sse.dart  credit-runner  uiwire2
+ui/lib/data/token.dart  credit-runner  uiports
 ui/lib/data/token.dart  credit-runner  uiwire2
 ui/lib/effects/budget.dart  credit-runner  uishell
 ui/lib/effects/budget.dart  credit-runner  uiwire2
 ui/lib/effects/glow.dart  credit-runner  fwvault
 ui/lib/effects/glow.dart  credit-runner  uiwire2
 ui/lib/live/live_api.dart  credit-runner  uilive
+ui/lib/live/live_api.dart  credit-runner  uiports
 ui/lib/live/live_api.dart  credit-runner  uiwire2
 ui/lib/live/live_app.dart  credit-runner  uilive
 ui/lib/live/live_main.dart  credit-runner  uilive
+ui/lib/live/live_main.dart  credit-runner  uiports
 ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uiwire2
@@ -1590,6 +1593,7 @@ ui/test/hero_panel_golden_test.dart  credit-runner  uishell
 ui/test/live_golden_test.dart  credit-runner  uilive
 ui/test/live_support.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uilive
+ui/test/live_test.dart  credit-runner  uiports
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
 ui/test/quests_test.dart  credit-runner  uiquests
@@ -1602,6 +1606,7 @@ ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/vault_golden_test.dart  credit-runner  fwvault
 ui/test/wire_support.dart  credit-runner  uiquests
 ui/test/wire_support.dart  credit-runner  uiwire2
+ui/test/wire_test.dart  credit-runner  uiports
 ui/test/wire_test.dart  credit-runner  uiquests
 ui/test/wire_test.dart  credit-runner  uiwire2
 ui/tools/  credit-runner  uigates
