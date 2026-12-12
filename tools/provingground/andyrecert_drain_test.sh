@@ -42,9 +42,14 @@ ls "$o" | grep -q '6111' && bad "2nd seed touched: $(ls "$o")" || ok "seed 6111 
 ls "$o" | grep -q '\.claim$' && bad "claim left: $(ls "$o")" || ok "no claim left behind"
 ! grep -q '^rc ' "$o"/level.*-6110/RUN.txt && grep -q '^VOID fast-fail rc 3' "$o"/level.*-6110/RUN.txt && ok "VOID row instead of rc: the seed is not consumed" || bad "RUN.txt: $(cat "$o"/level.*-6110/RUN.txt)"
 [ "$(grep -c '^VOID fast-fail' "$o/voids.log")" = 3 ] && ok "voids.log keeps every VOID row" || bad "voids.log"
+# removing ONLY the BREAKER file must not re-open it at once: the fast-failure window was cleared when it opened
+rm -f "$o/BREAKER" "$T/calls"; out=$(ANDY_OUT=$o FAKE_RC=0 real env); [ ! -e "$o/BREAKER" ] && ! echo "$out" | grep -q 'BREAKER OPEN' && [ "$(wc -l < "$T/calls" 2>/dev/null || echo 0)" -ge 1 ] && ok "BREAKER removed alone: the drain goes on (window cleared)" || bad "reopen: $out"
 # a VOID row is reusable: the next drain (breaker marker removed) starts seed 6110 again
 rm -f "$o/BREAKER" "$o/.recent" "$T/calls"; out=$(ANDY_OUT=$o ANDY_BREAKER_N=0 FAKE_RC=0 real env); ls "$o"/level.*-6110/RUN.txt >/dev/null && grep -q '^rc 0' "$o"/level.*-6110/RUN.txt && ok "same seed reran after the VOID (rc 0 now recorded)" || bad "rerun: $out"
 # slow failure and success never open it; N=0 disables it
 o=$T/brk2; out=$(real env ANDY_OUT=$o ANDY_BREAKER_MIN=0); [ ! -e "$o/BREAKER" ] && ! echo "$out" | grep -q 'BREAKER OPEN' && grep -q '^rc 3' "$o"/level.*-6110/RUN.txt && ok "ANDY_BREAKER_MIN=0: failures are tries, no breaker" || bad "min0: $out"
 o=$T/brk3; out=$(real env ANDY_OUT=$o ANDY_BREAKER_N=0); [ ! -e "$o/BREAKER" ] && ok "ANDY_BREAKER_N=0: breaker off" || bad "n0"
+# a judged RED run (rc 3 plus a results.json) is a result, not a fast failure: no VOID row, no breaker
+printf '#!/bin/bash\nwhile [ $# -gt 0 ]; do [ "$1" = -out ] && d=$2; shift; done\nmkdir -p "$d/r"; echo "{}" > "$d/r/results.json"\nexit 3\n' > "$T/fakered"; chmod +x "$T/fakered"
+o=$T/brk4; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakered SLOTS=1); [ ! -e "$o/BREAKER" ] && ! echo "$out" | grep -q 'BREAKER OPEN' && grep -q '^rc 3' "$o"/level.*-6110/RUN.txt && ! grep -q '^VOID' "$o"/level.*-6110/RUN.txt && ok "short RED run (rc 3 + results.json): a try, not a fast failure" || bad "red: $out"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }

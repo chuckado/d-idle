@@ -146,8 +146,11 @@ prewarm() {
 	local stamp=${D2_TABLES_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/d2lod/tables}/stamp.json
 	export D2_DATA_DIR=${D2_DATA_DIR:-${PG_DATA:-}}
 	say "pre-warm: ${NIGHT_WARM_CMD:-go run ./cmd/d2tables --data $D2_DATA_DIR}"
-	( cd "$NIGHT_WT" && eval "${NIGHT_WARM_CMD:-go run ./cmd/d2tables --data \"\$D2_DATA_DIR\"}" ) || die "tables pre-warm failed (nothing started; ANDY_PREWARM=0 skips it)"
-	[ -s "$stamp" ] || die "tables pre-warm left no $stamp (nothing started)"
+	[ -n "$D2_DATA_DIR" ] || { say "WARN pre-warm: PG_DATA/D2_DATA_DIR is empty, slots extract the tables on their own"; return; }
+	local wt=${NIGHT_WARM_TIMEOUT:-300} rc=0
+	( cd "$NIGHT_WT" && pt_timeout -k 10 "$wt" bash -c "${NIGHT_WARM_CMD:-go run ./cmd/d2tables --data \"\$D2_DATA_DIR\"}" ) || rc=$?
+	if [ "$rc" != 0 ]; then say "WARN pre-warm failed (rc $rc, limit ${wt}s), slots extract the tables on their own"; return; fi
+	[ -s "$stamp" ] || { say "WARN pre-warm left no $stamp, slots extract the tables on their own"; return; }
 	python3 -I -c 'import json,sys; json.load(open(sys.argv[1]))' "$stamp" 2>/dev/null || die "$stamp is not valid JSON (nothing started)"
 	say "pre-warm ok: $stamp"
 }
