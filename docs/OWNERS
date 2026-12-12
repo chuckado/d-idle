@@ -1508,6 +1508,7 @@ tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entry
+tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
 tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
@@ -1548,6 +1549,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
+tools/provingground/scenarios/stepexec-act2.json  credit-runner  act2sorckit
 tools/provingground/scenarios/tiers.json  credit-runner  act2entry
 tools/provingground/scenarios/tiers.json  credit-runner  nightv2
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
@@ -1591,6 +1593,7 @@ ui/lib/app.dart  credit-runner  uishell
 ui/lib/app.dart  credit-runner  uiwire2
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
+ui/lib/data/client.dart  credit-runner  uiqueryfix
 ui/lib/data/client.dart  credit-runner  uiwire2
 ui/lib/data/session.dart  credit-runner  uiwire2
 ui/lib/data/sse.dart  credit-runner  uiwire2
@@ -1629,6 +1632,7 @@ ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
 ui/test/alerts_test.dart  credit-runner  flalerts
 ui/test/api_client_test.dart  credit-runner  uiclient
+ui/test/api_client_test.dart  credit-runner  uiqueryfix
 ui/test/effects_budget_test.dart  credit-runner  uishell
 ui/test/effects_budget_test.dart  credit-runner  uiwire2
 ui/test/fixtures/  credit-runner  uiclient
