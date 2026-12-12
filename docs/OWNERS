@@ -132,6 +132,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  credit-runner  relreviewer
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
+AGENTS.md  credit-runner  agentsadr38
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
@@ -141,7 +142,10 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
+backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md  credit-runner  cardclose3
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
+backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md  credit-runner  cardclose3
+backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md  credit-runner  cardclose3
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  parkstuck
 backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md  pro-runner  gatelaunch
@@ -1532,6 +1536,7 @@ tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uisdk
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
+ui/lib/app.dart  credit-runner  flalerts
 ui/lib/app.dart  credit-runner  uiquests
 ui/lib/app.dart  credit-runner  uishell
 ui/lib/app.dart  credit-runner  uiwire2
@@ -1555,18 +1560,22 @@ ui/lib/live/live_main.dart  credit-runner  uiports
 ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uiwire2
+ui/lib/panels/alerts.dart  credit-runner  flalerts
 ui/lib/panels/live.dart  credit-runner  uilive
 ui/lib/panels/quest_strip.dart  credit-runner  uilive
 ui/lib/panels/quests.dart  credit-runner  uiquests
+ui/lib/panels/shell.dart  credit-runner  flalerts
 ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/shell.dart  credit-runner  uiwire2
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uiwire2
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
+ui/lib/state/alerts_model.dart  credit-runner  flalerts
 ui/lib/state/live_model.dart  credit-runner  uiwire2
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
+ui/test/alerts_test.dart  credit-runner  flalerts
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/effects_budget_test.dart  credit-runner  uishell
 ui/test/effects_budget_test.dart  credit-runner  uiwire2
@@ -1583,6 +1592,7 @@ ui/test/goldens/macos/live_empty.png  credit-runner  uilive
 ui/test/goldens/macos/live_error.png  credit-runner  uilive
 ui/test/goldens/macos/live_loading.png  credit-runner  uilive
 ui/test/goldens/macos/live_noquests.png  credit-runner  uilive
+ui/test/goldens/macos/shell_*.png  credit-runner  flalerts
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uishell
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uiwire2
 ui/test/goldens/macos/shell_expanded_1280.png  credit-runner  uishell
@@ -1609,11 +1619,13 @@ ui/test/probe_text_test.dart  credit-runner  tripprobe
 ui/test/quests_test.dart  credit-runner  uiquests
 ui/test/shell_golden_test.dart  credit-runner  uishell
 ui/test/shell_golden_test.dart  credit-runner  uiwire2
+ui/test/shell_test.dart  credit-runner  flalerts
 ui/test/shell_test.dart  credit-runner  uiquests
 ui/test/shell_test.dart  credit-runner  uishell
 ui/test/shell_test.dart  credit-runner  uiwire2
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/vault_golden_test.dart  credit-runner  fwvault
+ui/test/wire_support.dart  credit-runner  flalerts
 ui/test/wire_support.dart  credit-runner  uiquests
 ui/test/wire_support.dart  credit-runner  uiwire2
 ui/test/wire_test.dart  credit-runner  uiports

@@ -8,6 +8,7 @@ import 'package:didle_ui/data/session.dart';
 import 'package:didle_ui/data/sse.dart';
 import 'package:didle_ui/live/live_view_model.dart';
 import 'package:didle_ui/panels/quests.dart';
+import 'package:didle_ui/state/alerts_model.dart';
 import 'package:didle_ui/panels/vault.dart';
 import 'package:didle_ui/theme/tokens.dart';
 
@@ -21,6 +22,12 @@ class FakeQuests extends QuestsModel {
   bool started = false;
   @override
   Future<void> run() async => started = true;
+}
+
+class FakeAlerts extends AlertsModel {
+  FakeAlerts() : super(null);
+  @override
+  Future<void> run() async {}
 }
 
 class FakeVault extends VaultModel {
@@ -58,5 +65,6 @@ Services testServices({FakeWire? wire, FakeVault? vault, FakeQuests? quests}) {
     liveVm: LiveViewModel(base, FakeLiveApi()),
     makeVault: () => v,
     makeQuests: () => quests ?? FakeQuests(),
+    makeAlerts: FakeAlerts.new,
   );
 }
