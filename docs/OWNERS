@@ -1111,6 +1111,10 @@ internal/env/tuning_route.go  credit-runner  gatekn2
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/gear  credit-runner  w-dualwield
+internal/gear/lock_other.go  credit-runner  tablesrace
+internal/gear/lock_unix.go  credit-runner  tablesrace
+internal/gear/tables.go  credit-runner  tablesrace
+internal/gear/tables_race_test.go  credit-runner  tablesrace
 internal/input/evasive.go  credit-runner  wiredeliv
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
