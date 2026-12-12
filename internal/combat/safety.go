@@ -237,3 +237,20 @@ func decideBase(in SafetyInput) SafetyAction {
 	}
 	return SafetyNone
 }
+
+// ElSideHit is the expected life and mana a landed hit of the monster row costs the hero through its El side parts
+// (poison, lightning, fire, cold, magic, life and mana drain) after the hero's resists. The row's type words come from
+// the table, so no monster name or class is checked here. Poison is taken as direct damage (U: its damage over time
+// totals the same points), and stamina drain costs neither pool.
+func ElSideHit(m *data.Monster, p *d2.Player) (life, mana float64, err error) {
+	rows, err := resource.ElSideRows(m)
+	if err != nil {
+		return 0, 0, err
+	}
+	res := map[string]int{}
+	for _, r := range rows {
+		res[r.Type] = elemResist(r.Type, p)
+	}
+	life, mana = resource.ElSideLoss(rows, res)
+	return life, mana, nil
+}
