@@ -1280,7 +1280,9 @@ tools/darklaunch/check.py  credit-runner  darkext
 tools/darklaunch/check.py  credit-runner  utcdate
 tools/darklaunch/expiring.py  credit-runner  redfix
 tools/darklaunch/report.py  credit-runner  redfix
+tools/darklaunch/report.py  credit-runner  reportutc
 tools/darklaunch/test_check.py  credit-runner  darkext
+tools/darklaunch/test_check.py  credit-runner  reportutc
 tools/darklaunch/test_check.py  credit-runner  utcdate
 tools/darklaunch/test_expiring.py  credit-runner  redfix
 tools/didle-gate-check.sh  pro-runner  gatelaunch

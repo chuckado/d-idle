@@ -467,6 +467,7 @@
 | archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
 | stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
 | evidmask | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
+| reportutc | proposed | - | `tools/darklaunch/report.py`<br>`tools/darklaunch/test_check.py` | - |
 | recert19 | proposed | - | `docs/process/recert-plan-0.1.9-2026-12-12.md` | - |
 | den-of-evil-arm | proposed | - | `docs/probes/den-of-evil-arm-2026-12-12.md` | - |
 | gateown2 | proposed | - | `docs/research/gate-conflicts-owner-2026-12-12.md` | - |
@@ -540,14 +541,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 86c439497 12-12 08:53 `Merge agent/reportutc: Merge branch 'main' into reportutc` (reportutc)
 - 8f844762e 12-12 08:53 `Merge agent/evidmask: Merge branch 'main' into 71912` (evidmask)
 - 6d1aed4a2 12-12 08:53 `Merge agent/deskpanic: Merge branch 'main' into 74301` (deskpanic)
+- 415264d8c 12-12 08:50 `Merge branch 'main' into reportutc` (-)
 - 283195179 12-12 08:50 `Merge branch 'main' into 71912` (-)
 - bbd5402b9 12-12 08:50 `Merge branch 'main' into 74301` (-)
 - f989b866e 12-12 08:49 `Merge agent/adr38: Merge branch 'main' into 74303` (adr38)
 - 16feb3989 12-12 08:49 `Merge agent/stackdoc2: Merge branch 'main' into stackdoc2` (stackdoc2)
 - aab773607 12-12 08:49 `Merge agent/denarm: Merge branch 'main' into 71916` (denarm)
 - d39540db7 12-12 08:49 `Merge agent/gateown: Merge branch 'main' into TASK-71917` (gateown)
-- 8e513f9ee 12-12 08:48 `Merge agent/softarm: Merge branch 'main' into softarm` (softarm)
-- 01f44f245 12-12 08:48 `Merge agent/uiwinlin: Merge branch 'main' into uiwinlin` (uiwinlin)
 <!-- statusgen:end -->

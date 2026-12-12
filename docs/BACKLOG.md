@@ -2925,6 +2925,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - adr38: ADR 0038 Dart and Flutter as the second toolchain (TASK-74303, merged 2026-12-12, acceptance 1 of 1): ADR 0038 filed (accepted, owner 2026-12-12) and indexed in docs/decisions.md; docs only, nothing run. <!--sg:agent/adr38-->
 - deskpanic: points desk read-back survives a nil player (TASK-74301, merged 2026-12-12, acceptance 2 of 2): Desk.fresh skips nil read-backs and errors if none arrives (no panic in SpendStat/SpendSkill); test fails on old code. Not verified live. <!--sg:agent/deskpanic-->
 - evidmask: updatedrill evidence emits HOME not masked user dir (TASK-71912, merged 2026-12-12, acceptance 1 of 1): home paths now $HOME / %USERPROFILE% in doc and embedded paste; new paths test fails on old tool, passes on new; not verified live <!--sg:agent/evidmask-->
+- reportutc: darklaunch report uses the UTC date like check.py (TASK-71913, merged 2026-12-12, acceptance 2 of 2): report.py uses check.utc_today() when --today is absent; test_check.py ReportToday fails on the old date.today() code and passes now. Python only, not live. <!--sg:agent/reportutc-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
