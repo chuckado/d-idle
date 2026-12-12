@@ -505,6 +505,7 @@
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | tapflake | proposed | - | `internal/watch/tapcapture.go`<br>`internal/watch/tapcapture_test.go` | - |
 | timingwave2 | proposed | - | `internal/watch/vaultapi_test.go`<br>`internal/nav/fixemptyplan_test.go`<br>`internal/viewport/viewport_test.go`<br>`cmd/d2bot/bus_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/etherwire_test.go` | - |
+| agentsadr38 | proposed | - | `AGENTS.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -564,7 +565,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fdd7b8c71 12-12 11:40 `Merge agent/agentsadr38: Merge branch 'main' into 74322` (agentsadr38)
 - 381e3cb55 12-12 11:40 `Merge agent/planswitchdrill: Merge branch 'main' into planswitchdrill` (planswitchdrill)
+- 737cc74e6 12-12 11:37 `Merge branch 'main' into 74322` (-)
 - 5902a2118 12-12 11:37 `Merge branch 'main' into planswitchdrill` (-)
 - 7caf2e71e 12-12 11:23 `Merge agent/timingwave2: Merge branch 'main' into 74320` (timingwave2)
 - 0c2462f9f 12-12 11:22 `Merge branch 'main' into 74320` (-)
@@ -572,6 +575,4 @@
 - 86812f05b 12-12 11:20 `Merge agent/codexchecks: Merge branch 'main' into 2009` (codexchecks)
 - eb659b834 12-12 11:20 `Merge agent/phrozenkb: Merge branch 'main' into 2008` (phrozenkb)
 - 025fd96c7 12-12 11:20 `Merge agent/kooloroutes: Merge branch 'main' into 2007` (kooloroutes)
-- f55b93faa 12-12 11:20 `Merge agent/spissues: Merge branch 'main' into 2006` (spissues)
-- 1e91104c8 12-12 11:16 `Merge branch 'main' into 1731` (-)
 <!-- statusgen:end -->
