@@ -25,9 +25,12 @@ quest.search_for_cain/home
 # tools_of_the_trade
 quest.tools_of_the_trade/talk-charsi
 quest.tools_of_the_trade/wp-cold-plains
+quest.tools_of_the_trade/wp-outer-cloister
 quest.tools_of_the_trade/to-barracks
 quest.tools_of_the_trade/kill <- quest.tools_of_the_trade/to-barracks
 quest.tools_of_the_trade/malus
+quest.tools_of_the_trade/wp-jail1
+quest.tools_of_the_trade/wp-inner-cloister
 quest.tools_of_the_trade/home
 quest.tools_of_the_trade/reward
 # forgotten_tower

@@ -61,7 +61,7 @@ func TestToolsChunkActivatesCloisterWaypoints(t *testing.T) {
 // A waypoint that is already active removes its step.
 func TestActiveCloisterWaypointRemovesItsStep(t *testing.T) {
 	for _, tc := range cloisterBuilds {
-		g := driveCloister(t, tc.caster, func(g *sim.Game) { g.W.WPs[task.InnerCloister] = true })
+		g := driveCloister(t, tc.caster, func(g *sim.Game) { g.W.WPs[task.Area(32)] = true })
 		if logIdx(g, "wp:32") >= 0 {
 			t.Errorf("%s: active Inner Cloister waypoint was activated again: %v", tc.name, g.Log)
 		}

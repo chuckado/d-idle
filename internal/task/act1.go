@@ -309,6 +309,8 @@ func toolsNodes() []Node {
 		// it stays optional as before (without a quest word reader nothing tells "handed in" after the hand-in empties the pack, and a
 		// required step would click the stand for ever); Charsi's imbue talk needs hdm in the pack anyway.
 		{Step: optional(StepStandPickUp(id(q, "malus"), "Malus stand", ItemMalus, stageAtLeast(q, StageDone), func(w World) bool { return w.Killed[BossSmith] || w.Area == Barracks }))},
+		{Step: StepWaypoint(id(q, "wp-jail1"), JailLevel1, stageAtLeast(q, StageDone))},
+		{Step: StepWaypoint(id(q, "wp-inner-cloister"), InnerCloister, stageAtLeast(q, StageDone))},
 		{Step: StepTravel(id(q, "home"), "Return to camp", RogueEncampment, not(turnIn(q)))},
 		{Step: StepTalk(id(q, "reward"), "Give the Malus to Charsi", NPCCharsi, PickImbueChoice, not(turnIn(q)), nil)},
 	}
