@@ -1160,6 +1160,7 @@ internal/merc/  credit-runner  mercplayer
 internal/merc/gear_test.go  credit-runner  andystage
 internal/merc/logs_test.go  credit-runner  andystage
 internal/nav/  credit-runner  navexec
+internal/nav/act2plan_test.go  credit-runner  act2nav
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
 internal/nav/coverage_test.go  credit-runner  navracefast

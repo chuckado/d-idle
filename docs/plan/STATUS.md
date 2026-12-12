@@ -505,6 +505,7 @@
 | smithbudget | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/bot/task.go`<br>`internal/bot/questboard.go`<br>`internal/bot/runner.go`<br>`internal/bot/smithbudget_test.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_test.go` | - |
 | wpsteps | in-progress | - | `internal/task/act1.go`<br>`internal/task/world.go`<br>`internal/task/cloisterwp_test.go`<br>`internal/task/testdata/plans/act1.txt` | - |
 | act2entry | proposed | - | `internal/splits/splits.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/test-characters.md`<br>`docs/probes/act2-entry-2026-12-12.md`<br>`data/seeds/heldout.d/act2entry.json` | - |
+| act2nav | proposed | - | `internal/nav/act2plan_test.go` | - |
 | splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
 | act2promote | proposed | - | `docs/probes/test-characters.md` | - |
 | fljournal | in-progress | - | `ui/lib/panels/journal.dart`<br>`ui/lib/state/journal_model.dart`<br>`ui/test/journal_test.dart`<br>`ui/test/fixtures/journal.json`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
@@ -571,14 +572,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fbf79788f 12-12 17:32 `Merge agent/act2nav: Merge branch 'main' into 74333` (act2nav)
+- d20723edb 12-12 17:31 `Merge branch 'main' into 74333` (-)
 - 443e639e8 12-12 17:17 `Merge agent/act2fix: act2sorckit: Sorceress mana kit in the Duriel stepexec drill (data only)` (act2fix)
 - cf63d2c11 12-12 17:15 `Merge branch 'main' into act2sorckit` (-)
 - 2b9d103db 12-12 17:13 `Merge agent/uigates: uiqueryfix: ApiClient.getJson keeps the query string; Vault and Journal 404 on a live bot` (uigates)
+- ed96c5623 12-12 16:40 `Merge branch 'main' into 74333` (-)
 - 7c56755c7 12-12 16:12 `Merge agent/navracefast: navracefast: card result` (navracefast)
 - 60e131645 12-12 15:24 `Merge agent/tyraeldoor: tyraeldoor: decomp of Tyrael's door (object 153), game.exe vs d2d` (tyraeldoor)
+- c8b24e810 12-12 15:03 `Merge branch 'main' into 74333` (-)
 - c46f968f4 12-12 15:02 `Merge agent/uijournal: fljournal: read-only Journal section, goldens regenerated on the Mac` (uijournal)
-- 14fa46f99 12-12 14:34 `Merge agent/act2promote: act2promote: act2_entry corpus sets promoted, rows recorded` (act2promote)
-- 73482f50e 12-12 14:13 `Merge agent/splitpromote: Merge branch 'main' into splitpromote` (splitpromote)
-- faa33735a 12-12 14:12 `Merge branch 'main' into splitpromote` (-)
-- f039f832d 12-12 14:06 `Merge agent/act2entry: act2entry: both classes reached Lut Gholein; probe doc, test-characters rows, card result` (act2entry)
 <!-- statusgen:end -->
