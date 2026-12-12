@@ -466,10 +466,22 @@
 | deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
 | archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
 | stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
+| evidmask | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
+| reportutc | proposed | - | `tools/darklaunch/report.py`<br>`tools/darklaunch/test_check.py` | - |
+| recert19 | proposed | - | `docs/process/recert-plan-0.1.9-2026-12-12.md` | - |
+| den-of-evil-arm | proposed | - | `docs/probes/den-of-evil-arm-2026-12-12.md` | - |
+| gateown2 | proposed | - | `docs/research/gate-conflicts-owner-2026-12-12.md` | - |
+| uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
+| softarm | proposed | - | `docs/research/softened-arm-experiment-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
+| uiwinlin | proposed | - | `docs/research/flutter-windows-linux-plan-2026-12-12.md` | - |
+| handoff3 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| deskpanic | proposed | - | `internal/points/desk.go`<br>`internal/points/points_test.go`<br>`internal/points/autoalloc.go`<br>`internal/points/legal.go`<br>`internal/points/readback_test.go` | - |
+| relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
+| adr38 | proposed | - | `docs/adr/0038-flutter-second-toolchain.md`<br>`docs/decisions.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -529,14 +541,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 1f3bd806c 12-11 23:34 `Merge agent/fwvault: Merge branch 'main' into 69116` (fwvault)
-- 46125f6de 12-11 23:32 `Merge branch 'main' into 69116` (-)
-- a5a51e725 12-11 23:32 `Merge agent/stack19c: Merge branch 'main' into stack19c` (stack19c)
-- 0dfea3bf4 12-11 23:31 `Merge branch 'main' into stack19c` (-)
-- c7403ca96 12-11 23:24 `Merge agent/flakefix: Merge branch 'main' into flakefix` (flakefix)
-- b9860e114 12-11 23:24 `Merge agent/utcdate: compute today in UTC in the date gates` (utcdate)
-- 56e6bca05 12-11 23:24 `Merge agent/redfix: Merge branch 'main' into redfix` (redfix)
-- 5a2a351ac 12-11 23:23 `Merge agent/uisign: Merge branch 'main' into uisign` (uisign)
-- f547089f4 12-11 23:21 `Merge branch 'main' into flakefix` (-)
-- 609eb2dff 12-11 23:21 `Merge branch 'main' into utcdate` (-)
+- 86c439497 12-12 08:53 `Merge agent/reportutc: Merge branch 'main' into reportutc` (reportutc)
+- 8f844762e 12-12 08:53 `Merge agent/evidmask: Merge branch 'main' into 71912` (evidmask)
+- 6d1aed4a2 12-12 08:53 `Merge agent/deskpanic: Merge branch 'main' into 74301` (deskpanic)
+- 415264d8c 12-12 08:50 `Merge branch 'main' into reportutc` (-)
+- 283195179 12-12 08:50 `Merge branch 'main' into 71912` (-)
+- bbd5402b9 12-12 08:50 `Merge branch 'main' into 74301` (-)
+- f989b866e 12-12 08:49 `Merge agent/adr38: Merge branch 'main' into 74303` (adr38)
+- 16feb3989 12-12 08:49 `Merge agent/stackdoc2: Merge branch 'main' into stackdoc2` (stackdoc2)
+- aab773607 12-12 08:49 `Merge agent/denarm: Merge branch 'main' into 71916` (denarm)
+- d39540db7 12-12 08:49 `Merge agent/gateown: Merge branch 'main' into TASK-71917` (gateown)
 <!-- statusgen:end -->

@@ -46,6 +46,17 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into reportutc <!--sg:agent/reportutc-->
+- Merge branch 'main' into 71912 <!--sg:agent/evidmask-->
+- Merge branch 'main' into 74301 <!--sg:agent/deskpanic-->
+- Merge branch 'main' into 74303 <!--sg:agent/adr38-->
+- Merge branch 'main' into stackdoc2 <!--sg:agent/stackdoc2-->
+- Merge branch 'main' into softarm <!--sg:agent/softarm-->
+- Merge branch 'main' into uiwinlin <!--sg:agent/uiwinlin-->
+- Merge branch 'main' into handoff3 <!--sg:agent/handoff3-->
+- Merge branch 'main' into recert19 <!--sg:agent/recert19-->
+- didle-release: sign and draft run when mac is skipped <!--sg:agent/relfix-->
+- uisignfix: clear CI env in TestMacappUIIsOptional <!--sg:agent/uisignfix-->
 - Merge branch 'main' into 69116 <!--sg:agent/fwvault-->
 - Merge branch 'main' into stack19c <!--sg:agent/stack19c-->
 - compute today in UTC in the date gates <!--sg:agent/utcdate-->
