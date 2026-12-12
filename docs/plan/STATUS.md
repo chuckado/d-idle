@@ -468,6 +468,7 @@
 | stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
 | evidmask | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | reportutc | proposed | - | `tools/darklaunch/report.py`<br>`tools/darklaunch/test_check.py` | - |
+| uiwire2 | proposed | - | `ui/lib/app.dart`<br>`ui/lib/main.dart`<br>`ui/lib/data/session.dart`<br>`ui/lib/data/client.dart`<br>`ui/lib/data/sse.dart`<br>`ui/lib/data/token.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/state/live_model.dart`<br>`ui/test/wire_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/shell_golden_test.dart`<br>`ui/test/effects_budget_test.dart`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_focus_ring.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png`<br>`ui/tools/mac.sh`<br>`ui/tools/measure.py` | - |
 | recert19 | proposed | - | `docs/process/recert-plan-0.1.9-2026-12-12.md` | - |
 | den-of-evil-arm | proposed | - | `docs/probes/den-of-evil-arm-2026-12-12.md` | - |
 | gateown2 | proposed | - | `docs/research/gate-conflicts-owner-2026-12-12.md` | - |
@@ -541,6 +542,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2c2cb35ef 12-12 09:04 `Merge agent/uiwire: Merge branch 'main' into 71914` (uiwire)
+- 3b444a3af 12-12 09:02 `Merge branch 'main' into 71914` (-)
 - 86c439497 12-12 08:53 `Merge agent/reportutc: Merge branch 'main' into reportutc` (reportutc)
 - 8f844762e 12-12 08:53 `Merge agent/evidmask: Merge branch 'main' into 71912` (evidmask)
 - 6d1aed4a2 12-12 08:53 `Merge agent/deskpanic: Merge branch 'main' into 74301` (deskpanic)
@@ -549,6 +552,4 @@
 - bbd5402b9 12-12 08:50 `Merge branch 'main' into 74301` (-)
 - f989b866e 12-12 08:49 `Merge agent/adr38: Merge branch 'main' into 74303` (adr38)
 - 16feb3989 12-12 08:49 `Merge agent/stackdoc2: Merge branch 'main' into stackdoc2` (stackdoc2)
-- aab773607 12-12 08:49 `Merge agent/denarm: Merge branch 'main' into 71916` (denarm)
-- d39540db7 12-12 08:49 `Merge agent/gateown: Merge branch 'main' into TASK-71917` (gateown)
 <!-- statusgen:end -->
