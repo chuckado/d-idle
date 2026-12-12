@@ -13,6 +13,7 @@ import 'package:didle_ui/data/sse.dart';
 import 'package:didle_ui/data/token.dart';
 import 'package:didle_ui/effects/budget.dart';
 import 'package:didle_ui/panels/live.dart';
+import 'package:didle_ui/panels/quests.dart';
 import 'package:didle_ui/panels/vault.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -325,7 +326,7 @@ void main() {
       expect(v.started, isTrue);
       await t.tap(find.text('Quests'));
       await t.pump(const Duration(milliseconds: 300));
-      expect(find.text('Quests: coming soon'), findsOneWidget);
+      expect(find.byType(QuestsPanel), findsOneWidget);
     });
 
     testWidgets('closing the window disposes the services once', (t) async {
