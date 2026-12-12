@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native UI week one"
 branch: agent/uijournal
 lane: next
 verified: U
+result: "Read-only Journal section (nav entry, panel, model on GET /api/journal lines newest first, re-read on SSE topic glance because the bot has no journal topic); 5 widget tests (stub proof: unreversed order fails); mac.sh check green (174 tests); 5 shell goldens regenerated on the Mac. Progress sparkline NOT done (it edits the Live view and its goldens). Not run against the live bot."
 owns:
   - "ui/lib/panels/journal.dart"
   - "ui/lib/state/journal_model.dart"
@@ -38,6 +39,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Journal section: nav entry, panel (newest first, kind, text, time; loading/empty/error), model on GET /api/journal
-- [ ] #2 Widget tests fail on a stub; mac.sh check green; goldens regenerated on the Mac
+- [x] #1 Journal section: nav entry, panel (newest first, kind, text, time; loading/empty/error), model on GET /api/journal
+- [x] #2 Widget tests fail on a stub; mac.sh check green; goldens regenerated on the Mac
 <!-- AC:END -->

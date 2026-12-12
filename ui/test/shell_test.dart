@@ -38,7 +38,14 @@ void main() {
     tester,
   ) async {
     await pumpShell(tester, const Size(1280, 800));
-    for (final l in ['Live', 'Vault', 'Quests', 'Alerts', 'Journal', 'Settings']) {
+    for (final l in [
+      'Live',
+      'Vault',
+      'Quests',
+      'Alerts',
+      'Journal',
+      'Settings',
+    ]) {
       expect(find.text(l), findsOneWidget);
     }
   });
