@@ -537,14 +537,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 16feb3989 12-12 08:49 `Merge agent/stackdoc2: Merge branch 'main' into stackdoc2` (stackdoc2)
 - aab773607 12-12 08:49 `Merge agent/denarm: Merge branch 'main' into 71916` (denarm)
 - d39540db7 12-12 08:49 `Merge agent/gateown: Merge branch 'main' into TASK-71917` (gateown)
 - 8e513f9ee 12-12 08:48 `Merge agent/softarm: Merge branch 'main' into softarm` (softarm)
 - 01f44f245 12-12 08:48 `Merge agent/uiwinlin: Merge branch 'main' into uiwinlin` (uiwinlin)
 - 6419ed60a 12-12 08:48 `Merge agent/handoff3: Merge branch 'main' into handoff3` (handoff3)
 - e8b471672 12-12 08:48 `Merge agent/recert19: Merge branch 'main' into recert19` (recert19)
+- b8593cb61 12-12 08:43 `Merge branch 'main' into stackdoc2` (-)
 - 27f863716 12-12 08:43 `Merge branch 'main' into 71916` (-)
 - ded66ae3e 12-12 08:43 `Merge branch 'main' into TASK-71917` (-)
-- 34dfcdbb5 12-12 08:43 `Merge branch 'main' into softarm` (-)
-- d2c61486d 12-12 08:43 `Merge branch 'main' into uiwinlin` (-)
 <!-- statusgen:end -->
