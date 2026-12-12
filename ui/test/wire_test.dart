@@ -147,6 +147,15 @@ void main() {
       expect(notes, isEmpty);
     });
 
+    test('the default address is the watch API, 8891, not the dashboard', () {
+      expect(defaultAddr, 'http://127.0.0.1:8891');
+      expect(
+        answerAddrFromEnv({'DIDLE_UI_ANSWER_ADDR': 'http://h:2'}),
+        'http://h:2',
+      );
+      expect(answerAddrFromEnv({}), '');
+    });
+
     test('the injected client reaches every model', () {
       final sv = Services.fromEnv(
         ClientEnv('http://example.invalid:9', fixedToken('t')),
