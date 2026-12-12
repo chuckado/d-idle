@@ -2932,6 +2932,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - soakmerc: merc tripwire counts a dead merc as hired, waiver switch (TASK-74307, merged 2026-12-12, acceptance 3 of 3): tools/macsoak_test.sh passes offline (mrdead fails on old code); SOAK_MERC_TRIPWIRE=0 waiver; not run on a live soak <!--sg:agent/soakmerc-->
 - rel017main: 0.1.7 release docs and metadata onto main (TASK-74306, merged 2026-12-12, acceptance 1 of 1): Brought the 0.1.7 notes, G1/G2 waivers, Mac soak and update drill evidence, the release.json bump (0.1.7, seq 8, stable) and the G1-G3 gate edits onto main. Not verified live (docs only). <!--sg:agent/rel017main-->
 - tablesrace: atomic, locked gear table extraction (TASK-74300, merged 2026-12-12, acceptance 2 of 2): Temp+rename writes and an advisory extract.lock with a recheck under it; race tests pass on the worker host; reader test fails on the old code; not verified live. <!--sg:agent/tablesrace-->
+- relmetafix: release-meta dry-run test follows release.json (TASK-74316, merged 2026-12-12, acceptance 1 of 1): test derives tag from release.json, mismatch negative kept; red on old main test, green here; verified locally, not live <!--sg:agent/relmetafix-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

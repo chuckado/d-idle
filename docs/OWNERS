@@ -1314,6 +1314,7 @@ tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  relfix
 tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
+tools/didle-release-meta_test.sh  credit-runner  relmetafix
 tools/emu/cf_council.py  credit-runner  councilfix
 tools/emu/cf_run.sh  credit-runner  councilfix
 tools/emu/council_rounds.expect  credit-runner  prnext3
