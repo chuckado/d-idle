@@ -1591,6 +1591,7 @@ ui/lib/app.dart  credit-runner  uishell
 ui/lib/app.dart  credit-runner  uiwire2
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
+ui/lib/data/client.dart  credit-runner  uiqueryfix
 ui/lib/data/client.dart  credit-runner  uiwire2
 ui/lib/data/session.dart  credit-runner  uiwire2
 ui/lib/data/sse.dart  credit-runner  uiwire2
@@ -1629,6 +1630,7 @@ ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
 ui/test/alerts_test.dart  credit-runner  flalerts
 ui/test/api_client_test.dart  credit-runner  uiclient
+ui/test/api_client_test.dart  credit-runner  uiqueryfix
 ui/test/effects_budget_test.dart  credit-runner  uishell
 ui/test/effects_budget_test.dart  credit-runner  uiwire2
 ui/test/fixtures/  credit-runner  uiclient
