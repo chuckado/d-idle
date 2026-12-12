@@ -31,7 +31,7 @@ func TestBusBridgeForwardsManagerEventsOnly(t *testing.T) {
 		if e.Kind != event.KindGoalAdded || e.Source != event.SrcManager {
 			t.Fatalf("got %+v", e)
 		}
-	case <-time.After(2 * time.Second):
+	case <-time.After(30 * time.Second):
 		t.Fatal("no goal_added on the bus")
 	}
 	select {

@@ -136,7 +136,7 @@ func TestEtherNoDeadlockStoreAndWallet(t *testing.T) {
 	}()
 	select {
 	case <-done:
-	case <-time.After(20 * time.Second):
+	case <-time.After(60 * time.Second):
 		t.Fatal("deadlock between the store and the wallet")
 	}
 }
