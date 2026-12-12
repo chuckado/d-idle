@@ -1,7 +1,7 @@
 ---
 id: TASK-2009
 title: 'codexchecks: read the d2-114d-codex behaviour check corpus and trace recorder'
-status: In Progress
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -18,10 +18,12 @@ lane: next
 branch: agent/codexchecks
 owns:
   - "docs/research/priorart/codexchecks.md"
-result: "Note docs/research/priorart/codexchecks.md: check format (script, no expected values), corpus counts from the tree, licences (MIT tools, CC BY 4.0 checks), about 20 combat checks, ten rebuild candidates for card 2259. Read through the GitHub API only; nothing run, no clone, nothing copied. Not verified live."
-verified: U
+result: "Closed by owner popup 2026-12-12 (all criteria evidenced on main): Note docs/research/priorart/codexchecks.md: check format (script, no expected values), corpus counts from the tree, licences (MIT tools, CC BY 4.0 checks), about 20 combat checks, ten rebuild candidates for card 2259. Read through the GitHub API only; nothing run, no clone, nothing copied. Not verified live."
 exclusive: []
 contracts: []
+evidence: "docs/research/priorart/codexchecks.md; merge 'Merge agent/codexchecks' 86812f05b"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description

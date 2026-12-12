@@ -3,7 +3,7 @@ id: TASK-2008
 title: >-
   phrozenkb: read Phrozen Keep knowledge base for monster AI, hit recovery and
   formulas
-status: In Progress
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -19,11 +19,13 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/phrozenkb.md"
-result: "Fetched the raw Phrozen Keep KB pages (index plus MonStats, MonStats2, Formulae, Missile Distance and others); no AI, aggro or hit recovery article exists; two decomposition candidates (aidel, threat); register changes proposed in the note. Not verified live; forum and AI Compendium not read."
-verified: S
+result: "Closed by owner popup 2026-12-12 (all criteria evidenced on main): Fetched the raw Phrozen Keep KB pages (index plus MonStats, MonStats2, Formulae, Missile Distance and others); no AI, aggro or hit recovery article exists; two decomposition candidates (aidel, threat); register changes proposed in the note. Not verified live; forum and AI Compendium not read."
 branch: agent/phrozenkb
 exclusive: []
 contracts: []
+evidence: "docs/research/priorart/phrozenkb.md; merge 'Merge agent/phrozenkb' eb659b834"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description

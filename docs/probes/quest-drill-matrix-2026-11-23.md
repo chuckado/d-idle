@@ -1,5 +1,7 @@
 # Quest drill matrix, 2026-11-23 (card qdmatrix)
 
+> status: HISTORY since 2026-12-12 (the matrix was last updated on 2026-11-22 and every row is a CHEATED lab drill): for the current Act 1 state read docs/probes/recert-stall-diagnosis-2026-12-11.md and docs/probes/g1-recert-meaning-2026-12-10.md.
+
 > status: current, kept up to date through the night of 2026-11-22. Tags: V verified (named run), S secondary (source reading), U unverified. Every setup is CHEATED (level, gold, waypoints, quest words, items, merc by SETUP verbs): lab mechanics only, never a statement about the live hero. Scenario file: `tools/provingground/scenarios/questdrill.json`. Runs: the builder long lane, lab d2d, `tools/provingground/run.sh -id <id> -class <C> -seed <n>`.
 
 ## What is proven and what is not (updated 2026-11-25, devp30 sweep: notes 68 to 70)

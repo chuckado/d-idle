@@ -1,7 +1,7 @@
 ---
 id: TASK-26210
 title: 'andypoison: Andariel poison numbers in the Necromancer SME file'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T12:00:00Z'
@@ -19,7 +19,10 @@ owns:
   - "docs/sme/class-necromancer.md"
 exclusive: []
 contracts: []
-result: "docs/sme/class-necromancer.md gains an Andariel poison numbers (Normal) section from repo data plus an estimate for 3/5/8 skeletons. Docs only, not run live."
+result: "Closed by owner popup 2026-12-12 (all criteria evidenced on main): docs/sme/class-necromancer.md gains an Andariel poison numbers (Normal) section from repo data plus an estimate for 3/5/8 skeletons. Docs only, not run live."
+evidence: "docs/sme/class-necromancer.md:220 (Andariel poison numbers (Normal))"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description
