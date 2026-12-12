@@ -490,11 +490,14 @@
 | relreviewer | proposed | - | `.github/workflows/didle-release.yml`<br>`.github/workflows/app-release.yml`<br>`docs/self-update-didle.md`<br>`docs/self-update-release.md`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`docs/research/self-update-design.md`<br>`docs/live-checks.md` | - |
 | rel017main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.7.md`<br>`docs/probes/waiver-G1-0.1.7-2026-12-11.md`<br>`docs/probes/waiver-G2-0.1.7-2026-12-11.md`<br>`docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md`<br>`docs/probes/update-drill-real-2026-12-11-macos.md` | - |
 | soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
 | adr38b | proposed | - | `docs/adr/0038-flutter-second-toolchain.md` | - |
 | 75300 | in-progress | - | `docs/releases/0.1.7.md` | - |
+| nightharden | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
 | apifields | proposed | - | `internal/selfupdate/engine.go`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/vq.md` | - |
 | uiports | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/wire_test.dart` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
+| tapflake | proposed | - | `internal/watch/tapcapture.go`<br>`internal/watch/tapcapture_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -554,14 +557,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4f39c504e 12-12 10:50 `Merge agent/arrivalcrowd: Merge branch 'main' into 1894` (arrivalcrowd)
+- 331806141 12-12 10:50 `Merge agent/tapflake: Merge branch 'main' into 74318` (tapflake)
+- ed25cf532 12-12 10:49 `Merge agent/nightharden: Merge branch 'main' into 74313` (nightharden)
+- d529775d6 12-12 10:49 `Merge agent/flakeclear: Merge branch 'main' into 74308` (flakeclear)
+- b47de6eb6 12-12 10:46 `Merge branch 'main' into 1894` (-)
+- 053454598 12-12 10:46 `Merge branch 'main' into 74318` (-)
+- 4b16baf9a 12-12 10:46 `Merge branch 'main' into 74313` (-)
+- d9b960e7e 12-12 10:46 `Merge branch 'main' into 74308` (-)
 - 7c1d97fab 12-12 10:40 `Merge agent/lanedoc: Merge branch 'main' into lanedoc` (lanedoc)
 - 68b2529f4 12-12 10:40 `Merge agent/apifields: Merge branch 'main' into 74314` (apifields)
-- 8893d0af2 12-12 10:39 `Merge agent/uiports: Merge branch 'main' into 74315` (uiports)
-- 5611413d0 12-12 10:35 `Merge branch 'main' into lanedoc` (-)
-- 8b570746d 12-12 10:35 `Merge branch 'main' into 74314` (-)
-- 8f2ae1d94 12-12 10:35 `Merge branch 'main' into 74315` (-)
-- 98fae49ae 12-12 10:34 `Merge agent/relbanner: Merge branch 'main' into 75300` (relbanner)
-- 43f8f9a13 12-12 10:34 `Merge agent/adr38b: Merge branch 'main' into TASK-74309` (adr38b)
-- 6a37e0a7b 12-12 10:33 `Merge agent/uiquests: Merge branch 'main' into 71918` (uiquests)
-- 6d174837c 12-12 10:31 `Merge branch 'main' into 75300` (-)
 <!-- statusgen:end -->
