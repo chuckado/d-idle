@@ -409,7 +409,7 @@ func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
 				d.countSpent()
 				d.logf("auto-alloc: clvl "+fmt.Sprint(p.Level)+" -> +1 "+st.Stat+" (build "+s.Build+")", "build", s.Build)
 				return "stat " + st.Stat
-			} else if r.Code == "busy" || r.Code == "no_verb" || r.Code == "verb_failed" || r.Code == "not_taken" {
+			} else if r.Code == "busy" || r.Code == "no_verb" || r.Code == "verb_failed" || r.Code == "not_taken" || r.Code == "read_failed" || r.Code == CodeNotReady {
 				return ""
 			}
 		case "skill":
@@ -423,7 +423,7 @@ func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
 				return "skill " + st.Name
 			}
 			switch r.Code {
-			case "busy", "no_verb", "verb_failed", "not_taken", "read_failed":
+			case "busy", "no_verb", "verb_failed", "not_taken", "read_failed", CodeNotReady:
 				return ""
 			}
 			reason := r.Reason
