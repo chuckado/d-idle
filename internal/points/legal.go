@@ -12,6 +12,7 @@ import (
 // Skill verdict codes (the `code` of a refused POST).
 const (
 	CodeUnknownSkill = "unknown_skill"
+	CodeNotReady     = "not_ready"
 	CodeOtherClass   = "other_class"
 	CodeRule         = "rule"    // the game's own rule: points, max level, required level, prerequisites
 	CodeConfirm      = "confirm" // an attack skill the hero cannot use yet: one confirmation

@@ -48,6 +48,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0035-one-system-mode-keyed-variables.md](adr/0035-one-system-mode-keyed-variables.md): 0035: One difficulty-agnostic system, mode-keyed variables (hardcore)
 - [0036-idle-vs-play-balance.md](adr/0036-idle-vs-play-balance.md): 0036: The agency contract: the hero survives on its own, the choices are the player's until earned
 - [0037-release-gates-and-night-window.md](adr/0037-release-gates-and-night-window.md): 0037: Release gates for the soaks and the night window
+- [0038-flutter-second-toolchain.md](adr/0038-flutter-second-toolchain.md): 0038: Dart and Flutter as the second toolchain, for the d.idle native UI only
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -1198,7 +1199,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [guarded-proposals.md](process/guarded-proposals.md): Guarded-file proposals from the roadmap decisions (2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
 - [gui-drill-isolation.md](process/gui-drill-isolation.md): GUI drill isolation
 - [hammerdin-support.md](process/hammerdin-support.md): Paladin Hammerdin: what the engine plays, and what a later card must build (status: current (card hammer1, 2026-11-20; Fable roadmap Q8, class 3 after the Sorceress fire build and the...)
-- [handoff-2026-12-12.md](process/handoff-2026-12-12.md): Handoff for Saturday 2026-12-12 (read this first) (status: current, docs only. Rewritten Friday 2026-12-11 about 22:30 EST from the coordinator log...)
+- [handoff-2026-12-12.md](process/handoff-2026-12-12.md): Handoff for Saturday 2026-12-12 (read this first) (status: current, docs only. Refreshed Saturday 2026-12-12 at about 01:00 EST from the coordinator log...)
 - [held-merge-rehearsal-2026-12-10.md](process/held-merge-rehearsal-2026-12-10.md): Held 0.1.8 merge rehearsal, 2026-12-10 (status: one-off record. Rehearsed on a throwaway branch off origin/main (e1fc1b206), never pushed or queued; held...)
 - [hooks.md](process/hooks.md): Hooks (change card `hooks`) (status: current since OpenSpec removal stage 5 (2026-11-04): changecheck and `openspec/` are gone; the pre-push...)
 - [input-verbs2.md](process/input-verbs2.md): Input verbs, second set: buy, sell, waypoint, portal, pickup (Q13, ADR 0021; 2026-11-21) (status: candidate. Fork branch `didle/input-verbs2-20261121` (private remote only, never upstream without the...)
@@ -1251,6 +1252,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [queuespeed.md](process/queuespeed.md): Queue speed changes (TASK-312) (status: current. Source: docs/research/merge-queue-profile-2026-11-11.md. Code lives in the ops repo...)
 - [quiet-worker-gaming-mode.md](process/quiet-worker-gaming-mode.md): Gaming mode for the worker host (options A and D of the quiet-worker analysis) (status: current. Follows `docs/process/quiet-worker-options-2026-12-11.md` (owner decision 2026-12-11).)
 - [quiet-worker-options-2026-12-11.md](process/quiet-worker-options-2026-12-11.md): Keeping the worker host quiet while the owner plays (options, 2026-12-11) (status: analysis only, nothing was changed. Tags: V = read in the ops repo or on the host during this run, S =...)
+- [recert-plan-0.1.9-2026-12-12.md](process/recert-plan-0.1.9-2026-12-12.md): Recert plan for the 0.1.9 stack: proving the "death is inevitable" design (2026-12-12) (status: PLAN, docs only (card recert19, task 71915; brief asked id 73500, `new_task.py` allocated the next free...)
 - [red-main-prevention-2026-12-11.md](process/red-main-prevention-2026-12-11.md): Red-main prevention: two deadlocks on 2026-12-11 and what to change (status: PROPOSAL (card redprevent). Nothing here is implemented; every item needs an owner or coordinator...)
 - [retired-terms-20261104.md](process/retired-terms-20261104.md): Retired-terms banner pass (2026-11-04) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [route-sweeps.md](process/route-sweeps.md): Standing route sweeps: prove every Act 1 and Act 2 quest and area (status: current (card sweepnight, owner decision 2026-12-04). Tags: V = seen working in this run or a log, S =...)
@@ -1439,6 +1441,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [darklaunch-ready-combat-2026-12-03.md](probes/darklaunch-ready-combat-2026-12-03.md): Dark-launch readiness test, four combat switches (2026-12-03) (status: current (card readycombat, TASK-1603; docs, scenario data and one stats script; no code, no default and no...)
 - [darklaunch-ready-town-quests-vault-2026-12-03.md](probes/darklaunch-ready-town-quests-vault-2026-12-03.md): Dark-launch readiness test: town.plan, quests.stepExec, loot.vaultTabs, items.advisor (card readytown,... (status: current (TASK-1602). Test and report only: no default, knob row or data file was changed. Owner approved...)
 - [delivery-upkeep-scenario-2026-12-04.md](probes/delivery-upkeep-scenario-2026-12-04.md): combat.deliveryUpkeep, buffs-stay-up scenario on the Mac lab (2026-12-04) (status: current (card dlcheck, owner hold on the graduation of branch agent/dlgrad1, TASK-1657). Tags: V = read in...)
+- [den-of-evil-arm-2026-12-12.md](probes/den-of-evil-arm-2026-12-12.md): Den of Evil paired arm: plan for the night slots (2026-12-12) (status: proposal, docs only, nothing run. Card den-of-evil-arm. Owner decides. Tags: V = read in a repo file...)
 - [deploy-cockpit-2026-11-15.md](probes/deploy-cockpit-2026-11-15.md): Deploy record: cockpit UI to the sandbox, 2026-11-15 (status: record. Task TASK-490. Tags: V = verified in this run (command named), U = not verified.)
 - [devp8-2026-11-15.md](probes/devp8-2026-11-15.md): Sandbox image devp8: hero stats and merc item verbs (2026-11-15) (status: result record, deployed. Tags: V = run and seen (command named), S = read, U = unverified. Task: TASK-516....)
 - [doors-verb-2026-12-04.md](probes/doors-verb-2026-12-04.md): The fork verb `debug doors`, and what it answered about the Cathedral door (2026-12-04) (status: current (card doorsverb, TASK-1702). Tags: V = seen live or by a test this session (how is named), S =...)
