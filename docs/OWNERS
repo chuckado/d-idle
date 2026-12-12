@@ -383,6 +383,7 @@ docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/items.md  credit-runner  mercprice
 docs/knobs.md  credit-runner  andystage
+docs/knobs.md  credit-runner  brgate
 docs/knobs.md  credit-runner  dangerscore
 docs/knobs.md  credit-runner  gatekn2
 docs/knobs.md  credit-runner  planrespecgold
@@ -887,6 +888,7 @@ internal/bot/actgate.go  credit-runner  hcwire
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
 internal/bot/broke.go  live-agent  w-brcount
+internal/bot/broke_test.go  credit-runner  brgate
 internal/bot/broke_test.go  live-agent  w-brcount
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
 internal/bot/campsim_objects_test.go  credit-runner  w-act3b
@@ -1102,6 +1104,7 @@ internal/didleupdate/extract_links_adv_test.go  credit-runner  winfix4
 internal/didleupdate/extract_links_test.go  credit-runner  winfix4
 internal/didleupdate/extract_links_test.go  credit-runner  winfix5
 internal/env/tuning_boss.go  credit-runner  andystage
+internal/env/tuning_boss.go  credit-runner  brgate
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stage2
@@ -1228,6 +1231,8 @@ internal/task/act3_test.go  credit-runner  act3portal
 internal/task/act3_test.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  w-act3b
 internal/task/act3town_test.go  credit-runner  act3portal
+internal/task/gate.go  credit-runner  brgate
+internal/task/gate_test.go  credit-runner  brgate
 internal/task/openandtake_test.go  live-agent  act2chain
 internal/town  credit-runner  akaraheal
 internal/town/acts.go  credit-runner  townnpcpreset

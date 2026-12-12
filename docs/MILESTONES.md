@@ -48,6 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 866 | 207 | 51 | 5 | 360 | 0 | 243 | 24% | 2026-12-12 | 220 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-10 Backlog and merge tooling | 37 | 27 | 3 | 0 | 5 | 0 | 2 | 73% | 2026-12-12 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
+| m-16 Quests and navigation | 137 | 109 | 7 | 0 | 7 | 0 | 13 | 80% | 2026-12-12 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
 | m-18 Upstream PRs (decomp) | 159 | 109 | 27 | 1 | 3 | 0 | 19 | 69% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 131 | 122 | 0 | 0 | 2 | 0 | 7 | 93% | 2026-12-12 | 5 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-54703 raylibmac |
 | m-21 Bot core and arbiter | 167 | 133 | 3 | 1 | 16 | 0 | 11 | 80% | 2026-12-12 | 20 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
@@ -56,7 +57,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-1 Friends build | 58 | 50 | 0 | 0 | 1 | 0 | 3 | 86% | 2026-12-11 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-14 Proving Ground and lab | 138 | 119 | 5 | 0 | 8 | 0 | 4 | 86% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-15 Town and economy | 67 | 51 | 0 | 0 | 3 | 0 | 9 | 76% | 2026-12-11 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-16 Quests and navigation | 136 | 109 | 7 | 0 | 7 | 0 | 12 | 80% | 2026-12-11 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
 | m-25 Fidelity gates | 32 | 21 | 0 | 0 | 1 | 0 | 3 | 66% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
 | m-5 Vault tabs | 43 | 34 | 2 | 0 | 5 | 0 | 2 | 79% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-52600 w-act3b, TASK-44200 runegap |
