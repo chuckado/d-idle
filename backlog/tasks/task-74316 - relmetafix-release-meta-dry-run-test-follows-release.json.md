@@ -16,6 +16,7 @@ no_milestone: "CI hotfix"
 branch: agent/relmetafix
 lane: next
 verified: U
+result: "test derives tag from release.json, mismatch negative kept; red on old main test, green here; verified locally, not live"
 owns:
   - "tools/didle-release-meta_test.sh"
 exclusive: []
@@ -25,7 +26,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: main CI red, test hard-coded didle-v0.1.6. Done when: test follows release.json.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
