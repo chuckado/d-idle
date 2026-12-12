@@ -481,6 +481,7 @@
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
 | uiwinlin | proposed | - | `docs/research/flutter-windows-linux-plan-2026-12-12.md` | - |
 | handoff3 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| tablesrace | proposed | - | `internal/gear/tables.go`<br>`internal/gear/lock_unix.go`<br>`internal/gear/lock_other.go`<br>`internal/gear/tables_race_test.go` | - |
 | deskpanic | proposed | - | `internal/points/desk.go`<br>`internal/points/points_test.go`<br>`internal/points/autoalloc.go`<br>`internal/points/legal.go`<br>`internal/points/readback_test.go` | - |
 | relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
 | adr38 | proposed | - | `docs/adr/0038-flutter-second-toolchain.md`<br>`docs/decisions.md` | - |
@@ -488,6 +489,7 @@
 | relreviewer | proposed | - | `.github/workflows/didle-release.yml`<br>`.github/workflows/app-release.yml`<br>`docs/self-update-didle.md`<br>`docs/self-update-release.md`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`docs/research/self-update-design.md`<br>`docs/live-checks.md` | - |
 | rel017main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.7.md`<br>`docs/probes/waiver-G1-0.1.7-2026-12-11.md`<br>`docs/probes/waiver-G2-0.1.7-2026-12-11.md`<br>`docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md`<br>`docs/probes/update-drill-real-2026-12-11-macos.md` | - |
 | soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -547,6 +549,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1eebb74bd 12-12 10:15 `Merge agent/relmetafix: relmetafix: release-meta dry-run test follows release.json` (relmetafix)
+- bbaac2a09 12-12 09:19 `Merge agent/tablesrace: Merge branch 'main' into 74300` (tablesrace)
+- 052ebfe07 12-12 09:18 `Merge branch 'main' into 74300` (-)
 - d33ff4f60 12-12 09:07 `Merge agent/rel017main: Merge branch 'main' into TASK-74306` (rel017main)
 - dea7d3f1c 12-12 09:07 `Merge agent/soakmerc: Merge branch 'main' into 74307` (soakmerc)
 - 55f44dbf3 12-12 09:06 `Merge branch 'main' into TASK-74306` (-)
@@ -554,7 +559,4 @@
 - 6f32c67ed 12-12 09:05 `Merge agent/relreviewer: Merge branch 'main' into 74305` (relreviewer)
 - 5a0e62590 12-12 09:04 `Merge agent/chickenarm: Merge branch 'main' into 74304` (chickenarm)
 - ff8f3cad8 12-12 09:04 `Merge agent/tripprobe: Merge branch 'main' into 69136` (tripprobe)
-- 2c2cb35ef 12-12 09:04 `Merge agent/uiwire: Merge branch 'main' into 71914` (uiwire)
-- 2dee94eb0 12-12 09:02 `Merge branch 'main' into 74305` (-)
-- 1931d59ae 12-12 09:02 `Merge branch 'main' into 74304` (-)
 <!-- statusgen:end -->
