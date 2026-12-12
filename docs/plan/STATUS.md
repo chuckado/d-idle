@@ -492,6 +492,8 @@
 | soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | adr38b | proposed | - | `docs/adr/0038-flutter-second-toolchain.md` | - |
 | 75300 | in-progress | - | `docs/releases/0.1.7.md` | - |
+| apifields | proposed | - | `internal/selfupdate/engine.go`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/vq.md` | - |
+| uiports | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/wire_test.dart` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -552,14 +554,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7c1d97fab 12-12 10:40 `Merge agent/lanedoc: Merge branch 'main' into lanedoc` (lanedoc)
+- 68b2529f4 12-12 10:40 `Merge agent/apifields: Merge branch 'main' into 74314` (apifields)
+- 8893d0af2 12-12 10:39 `Merge agent/uiports: Merge branch 'main' into 74315` (uiports)
+- 5611413d0 12-12 10:35 `Merge branch 'main' into lanedoc` (-)
+- 8b570746d 12-12 10:35 `Merge branch 'main' into 74314` (-)
+- 8f2ae1d94 12-12 10:35 `Merge branch 'main' into 74315` (-)
 - 98fae49ae 12-12 10:34 `Merge agent/relbanner: Merge branch 'main' into 75300` (relbanner)
 - 43f8f9a13 12-12 10:34 `Merge agent/adr38b: Merge branch 'main' into TASK-74309` (adr38b)
 - 6a37e0a7b 12-12 10:33 `Merge agent/uiquests: Merge branch 'main' into 71918` (uiquests)
 - 6d174837c 12-12 10:31 `Merge branch 'main' into 75300` (-)
-- 66e651fe8 12-12 10:31 `Merge branch 'main' into TASK-74309` (-)
-- f0ac463f7 12-12 10:31 `Merge branch 'main' into 71918` (-)
-- 1eebb74bd 12-12 10:15 `Merge agent/relmetafix: relmetafix: release-meta dry-run test follows release.json` (relmetafix)
-- 4bedd10a9 12-12 09:25 `Merge branch 'main' into TASK-74309` (-)
-- 42c27e3a6 12-12 09:25 `Merge branch 'main' into 71918` (-)
-- bbaac2a09 12-12 09:19 `Merge agent/tablesrace: Merge branch 'main' into 74300` (tablesrace)
 <!-- statusgen:end -->
