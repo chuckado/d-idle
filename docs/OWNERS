@@ -187,9 +187,12 @@ cmd/d2bot/boss.go  live-agent  w-brcount
 cmd/d2bot/bossstage.go  credit-runner  hcwire
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/burialword_test.go  credit-runner  w-rogue
+cmd/d2bot/bus_test.go  credit-runner  timingwave2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
+cmd/d2bot/d2dbackend_test.go  credit-runner  timingwave2
+cmd/d2bot/etherwire_test.go  credit-runner  timingwave2
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/ladder.go  credit-runner  orderflake
@@ -216,6 +219,7 @@ cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  planrespecgold
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
 cmd/d2bot/startrun_test.go  credit-runner  cleanupmed
+cmd/d2bot/startrun_test.go  credit-runner  timingwave2
 cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/tombscan.go  live-agent  act2chain
@@ -1137,6 +1141,7 @@ internal/nav/evasive_test.go  credit-runner  wiredeliv
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/farside_test.go  credit-runner  navbot
+internal/nav/fixemptyplan_test.go  credit-runner  timingwave2
 internal/nav/gatedoor.go  credit-runner  navsweep
 internal/nav/gatedoor.go  live-agent  monkgatenav
 internal/nav/monkgate_test.go  live-agent  monkgatenav
@@ -1239,6 +1244,7 @@ internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/viewport/stream.go  credit-runner  flakefix2
 internal/viewport/viewport_test.go  credit-runner  flakefix2
+internal/viewport/viewport_test.go  credit-runner  timingwave2
 internal/watch  credit-runner  apiadd
 internal/watch  credit-runner  apiadd2
 internal/watch/apiadd_test.go  credit-runner  apifields
@@ -1272,6 +1278,7 @@ internal/watch/testdata/contract/  credit-runner  apicontract
 internal/watch/testdata/quests/  credit-runner  act34auto
 internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
+internal/watch/vaultapi_test.go  credit-runner  timingwave2
 internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/videofps_test.go  credit-runner  videofpsfix
 internal/watch/videofps_test.go  credit-runner  videonq
