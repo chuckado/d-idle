@@ -9,6 +9,7 @@ import 'effects/budget.dart';
 import 'live/live_api.dart';
 import 'live/live_view_model.dart';
 import 'panels/live.dart';
+import 'panels/settings.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
 import 'panels/vault.dart';
@@ -166,6 +167,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
             content: (c, section) => switch (section) {
               'live' => LivePanel(vm: sv.liveVm),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
+              'settings' => SettingsPanel(client: sv.api, session: sv.session),
               'quests' => QuestsPanel(model: sv.quests),
               _ => SectionStub(
                 title: sections.firstWhere((s) => s.id == section).label,
