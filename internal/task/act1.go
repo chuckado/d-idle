@@ -180,6 +180,8 @@ func denNodes() []Node {
 		{Step: StepWaypoint(id(q, "wp-cold-plains"), ColdPlains, done)},
 		{Step: StepTravel(id(q, "to-den"), "Go to the Den of Evil", DenOfEvil, done)},
 		req(Node{Step: StepClear(id(q, "clear"), "Clear the Den of Evil", DenOfEvil, done, 15*time.Minute)}, id(q, "to-den")),
+		{Step: StepWaypoint(id(q, "wp-jail1"), JailLevel1, stageAtLeast(q, StageDone))},
+		{Step: StepWaypoint(id(q, "wp-inner-cloister"), InnerCloister, stageAtLeast(q, StageDone))},
 		{Step: StepTravel(id(q, "home"), "Return to camp", RogueEncampment, not(turnIn(q)))},
 		{Step: StepTalk(id(q, "reward"), "Claim the Den reward", NPCAkara, "reward", not(turnIn(q)), nil)},
 	}
@@ -297,6 +299,9 @@ func toolsNodes() []Node {
 	return []Node{
 		{Step: charsi},
 		{Step: StepWaypoint(id(q, "wp-cold-plains"), ColdPlains, cleared)},
+		// The Cloister waypoints open the Catacombs road (Inner Cloister: 2 to 4 hops to Catacombs 1 to 3, V docs/probes/
+		// act1-waypoints-reachability-2026-12-11.md). Optional: a failed or refused step is skipped, never the chunk.
+		{Step: StepWaypoint(id(q, "wp-outer-cloister"), OuterCloister, cleared)},
 		{Step: withReady(StepTravel(id(q, "to-barracks"), "Go to the Barracks", Barracks, cleared), lvl)},
 		req(Node{Step: StepKill(id(q, "kill"), BossSmith, Barracks, func(w World) bool { return w.Killed[BossSmith] || cleared(w) }, 8*time.Minute)}, id(q, "to-barracks")),
 		// The Malus drops from a click on the Malus stand of the Smith's room (object 108), not from the Smith (V fork code and lab,
