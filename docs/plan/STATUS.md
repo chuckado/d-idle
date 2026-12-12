@@ -508,6 +508,7 @@
 | agentsadr38 | proposed | - | `AGENTS.md` | - |
 | cardclose3 | proposed | - | `backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md`<br>`backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md`<br>`backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md` | - |
 | flalerts | proposed | - | `ui/lib/panels/alerts.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/alerts_test.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
+| rel018main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.8.md`<br>`docs/probes/waiver-G1-0.1.8-2026-12-12.md` | - |
 | brgate | proposed | - | `internal/task/gate.go`<br>`internal/task/gate_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`internal/bot/broke_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -568,7 +569,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8c9803254 12-12 12:26 `Merge agent/rel018main: Merge branch 'main' into 74326` (rel018main)
 - 003359468 12-12 12:26 `Merge agent/brgate: Merge branch 'main' into 74328` (brgate)
+- f9f1a1b5a 12-12 12:23 `Merge branch 'main' into 74326` (-)
 - a1cb60d59 12-12 12:23 `Merge branch 'main' into 74328` (-)
 - 4c3acf122 12-12 11:45 `Merge agent/uialerts: Merge branch 'main' into flalerts` (uialerts)
 - cbe3d27ab 12-12 11:45 `Merge agent/enginehaz: Merge branch 'main' into 2050` (enginehaz)
@@ -576,6 +579,4 @@
 - 54df8b98f 12-12 11:44 `Merge agent/progresswatch: Merge branch 'main' into 2046` (progresswatch)
 - 6a44ced86 12-12 11:41 `Merge branch 'main' into flalerts` (-)
 - 928d4ff92 12-12 11:41 `Merge branch 'main' into 2050` (-)
-- 04415dbba 12-12 11:41 `Merge branch 'main' into 2049` (-)
-- 372fa6062 12-12 11:41 `Merge branch 'main' into 2046` (-)
 <!-- statusgen:end -->
