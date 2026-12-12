@@ -57,9 +57,9 @@ func TestRecoveryOffKeepsOldBehaviour(t *testing.T) {
 	}
 }
 
-// brWorld is a world that passes the Blood Raven gate at the given level (melee floor 8, caster floor 9).
+// brWorld is a world that passes the Blood Raven gate at the given level (melee floor 8, caster floor 11).
 func brWorld(level int) task.World {
-	return task.World{Level: level, Gold: 400, Potions: 5, HasTP: true, ManaPotions: 3, Caster: true, BRHigh: true}
+	return task.World{Level: level, Gold: 400, Potions: 5, HasTP: true, ManaPotions: 4, Caster: true, BRHigh: true}
 }
 
 // finish an attempt the way KillBoss does: the character failed and is at level lvl.
@@ -70,7 +70,7 @@ func TestBloodRavenAttemptBudget(t *testing.T) {
 	buf := &lockedBuf{}
 	g.e.Log = slog.New(slog.NewTextHandler(buf, nil))
 	g.e.Tune.Resource.BRLevelGap = 2
-	lvl := 9
+	lvl := 11
 	for i := 0; i < 3; i++ {
 		if err := g.r.brAttempt(brWorld(lvl)); err != nil {
 			t.Fatalf("attempt %d refused: %v", i+1, err)
@@ -107,14 +107,15 @@ func TestBloodRavenKitGate(t *testing.T) {
 	}{
 		{"short of potions", func(w *task.World) { w.Potions = 3 }, "short(3 healing potions < 4)"},
 		{"gold", func(w *task.World) { w.Gold = 100 }, "short(gold 100 < 250)"},
-		{"no mana potions", func(w *task.World) { w.ManaPotions = 1 }, "short(1 mana potions < 2 (caster))"},
-		{"caster below 9", func(w *task.World) { w.Level = 8 }, ""},
+		{"no mana potions", func(w *task.World) { w.ManaPotions = 1 }, "short(1 mana potions < 4 (caster))"},
+		{"three mana potions", func(w *task.World) { w.ManaPotions = 3 }, "short(3 mana potions < 4 (caster))"},
+		{"caster below 11", func(w *task.World) { w.Level = 10 }, ""},
 	}
 	for _, c := range cases {
 		g := newRig(t)
 		buf := &lockedBuf{}
 		g.e.Log = slog.New(slog.NewTextHandler(buf, nil))
-		w := brWorld(9)
+		w := brWorld(11)
 		c.mut(&w)
 		if err := g.r.brAttempt(w); !errors.Is(err, errAreaGated) {
 			t.Fatalf("%s: err %v, want a planning block", c.name, err)
@@ -129,7 +130,7 @@ func TestBloodRavenKitGate(t *testing.T) {
 	g := newRig(t)
 	buf := &lockedBuf{}
 	g.e.Log = slog.New(slog.NewTextHandler(buf, nil))
-	if err := g.r.brAttempt(brWorld(9)); err != nil || !strings.Contains(buf.String(), "gate clvl=9 kit=ok") {
+	if err := g.r.brAttempt(brWorld(11)); err != nil || !strings.Contains(buf.String(), "gate clvl=11 kit=ok") {
 		t.Fatalf("full kit refused: %v %s", err, buf.String())
 	}
 }
@@ -140,24 +141,24 @@ func TestBloodRavenFailureWaitsForLevels(t *testing.T) {
 	g := newRig(t)
 	buf := &lockedBuf{}
 	g.e.Log = slog.New(slog.NewTextHandler(buf, nil))
-	if err := g.r.brAttempt(brWorld(9)); err != nil {
+	if err := g.r.brAttempt(brWorld(11)); err != nil {
 		t.Fatal(err)
 	}
-	g.brFail(9)
-	if g.r.loop.br.waitLvl != 10 {
-		t.Fatalf("wait level %d, want 10", g.r.loop.br.waitLvl)
-	}
-	if err := g.r.brAttempt(brWorld(9)); err == nil {
-		t.Fatal("same-level retry started")
-	}
-	if err := g.r.brAttempt(brWorld(10)); err != nil {
-		t.Fatalf("clvl+1 refused: %v", err)
-	}
-	g.brFail(10)
+	g.brFail(11)
 	if g.r.loop.br.waitLvl != 12 {
-		t.Fatalf("wait level %d, want 12 after the second failure", g.r.loop.br.waitLvl)
+		t.Fatalf("wait level %d, want 12", g.r.loop.br.waitLvl)
 	}
 	if err := g.r.brAttempt(brWorld(11)); err == nil {
+		t.Fatal("same-level retry started")
+	}
+	if err := g.r.brAttempt(brWorld(12)); err != nil {
+		t.Fatalf("clvl+1 refused: %v", err)
+	}
+	g.brFail(12)
+	if g.r.loop.br.waitLvl != 14 {
+		t.Fatalf("wait level %d, want 14 after the second failure", g.r.loop.br.waitLvl)
+	}
+	if err := g.r.brAttempt(brWorld(13)); err == nil {
 		t.Fatal("clvl+1 after the second failure started")
 	}
 	if !strings.Contains(buf.String(), "blood raven: attempt 2/3 end(retreat (town portal))") || !strings.Contains(buf.String(), "goldBefore=400 goldAfter=300") {
@@ -172,7 +173,7 @@ func TestBloodRavenFailureWaitsForLevels(t *testing.T) {
 	if g.r.loop.br.attempts != n-1 {
 		t.Fatalf("cancel did not refund the attempt")
 	}
-	if g.r.loop.br.waitLvl != 12 {
+	if g.r.loop.br.waitLvl != 14 {
 		t.Fatalf("cancel moved the wait level to %d", g.r.loop.br.waitLvl)
 	}
 }
@@ -229,12 +230,12 @@ func TestBloodRavenOwnExitCounts(t *testing.T) {
 		}
 		for name, cause := range own {
 			g := newRig(t)
-			if err := g.r.brAttempt(w(10)); err != nil {
+			if err := g.r.brAttempt(w(12)); err != nil {
 				t.Fatal(err)
 			}
-			g.r.brEnd(brOutcome(context.Canceled, cause), 10, 300)
-			if g.r.loop.br.attempts != 1 || g.r.loop.br.waitLvl != 11 {
-				t.Errorf("%s caster=%v: attempts %d wait %d, want 1 and 11", name, caster, g.r.loop.br.attempts, g.r.loop.br.waitLvl)
+			g.r.brEnd(brOutcome(context.Canceled, cause), 12, 300)
+			if g.r.loop.br.attempts != 1 || g.r.loop.br.waitLvl != 13 {
+				t.Errorf("%s caster=%v: attempts %d wait %d, want 1 and 13", name, caster, g.r.loop.br.attempts, g.r.loop.br.waitLvl)
 			}
 		}
 		outside := map[string]error{
@@ -243,10 +244,10 @@ func TestBloodRavenOwnExitCounts(t *testing.T) {
 		}
 		for name, cause := range outside {
 			g := newRig(t)
-			if err := g.r.brAttempt(w(10)); err != nil {
+			if err := g.r.brAttempt(w(12)); err != nil {
 				t.Fatal(err)
 			}
-			g.r.brEnd(brOutcome(context.Canceled, cause), 10, 300)
+			g.r.brEnd(brOutcome(context.Canceled, cause), 12, 300)
 			if g.r.loop.br.attempts != 0 || g.r.loop.br.waitLvl != 0 {
 				t.Errorf("%s caster=%v: attempts %d wait %d, want a refund", name, caster, g.r.loop.br.attempts, g.r.loop.br.waitLvl)
 			}
@@ -257,7 +258,7 @@ func TestBloodRavenOwnExitCounts(t *testing.T) {
 // The run-G loop: portal-ended attempts at falling gold. They now spend the budget, so the third parks the quest.
 func TestBloodRavenOwnExitLoopParks(t *testing.T) {
 	g := newRig(t)
-	lvl := 10
+	lvl := 12
 	for i := 0; i < 3; i++ {
 		if err := g.r.brAttempt(brWorld(lvl)); err != nil {
 			t.Fatalf("attempt %d refused: %v", i+1, err)
@@ -291,7 +292,7 @@ func TestKillBossBRCancelCauseThroughKillBoss(t *testing.T) {
 		}
 		for _, c := range cases {
 			g := newRig(t)
-			w := brWorld(10)
+			w := brWorld(12)
 			w.Caster = caster
 			g.r.loop.brWorldFn = func(context.Context) (task.World, error) { return w, nil }
 			g.r.d.Task = &TaskDeps{Boss: func(ctx context.Context, name string) error { return ctx.Err() }}
