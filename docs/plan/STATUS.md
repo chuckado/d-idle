@@ -468,6 +468,7 @@
 | stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
 | recert19 | proposed | - | `docs/process/recert-plan-0.1.9-2026-12-12.md` | - |
 | uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
+| softarm | proposed | - | `docs/research/softened-arm-experiment-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -534,14 +535,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8e513f9ee 12-12 08:48 `Merge agent/softarm: Merge branch 'main' into softarm` (softarm)
 - 01f44f245 12-12 08:48 `Merge agent/uiwinlin: Merge branch 'main' into uiwinlin` (uiwinlin)
 - 6419ed60a 12-12 08:48 `Merge agent/handoff3: Merge branch 'main' into handoff3` (handoff3)
 - e8b471672 12-12 08:48 `Merge agent/recert19: Merge branch 'main' into recert19` (recert19)
+- 34dfcdbb5 12-12 08:43 `Merge branch 'main' into softarm` (-)
 - d2c61486d 12-12 08:43 `Merge branch 'main' into uiwinlin` (-)
 - bebd3e8e2 12-12 08:43 `Merge branch 'main' into handoff3` (-)
 - b5d26c7d3 12-12 08:43 `Merge branch 'main' into recert19` (-)
 - e4253bb83 12-12 00:55 `Merge agent/relfix: didle-release: sign and draft run when mac is skipped` (relfix)
 - 46a255660 12-12 00:34 `Merge agent/uisignfix: uisignfix: clear CI env in TestMacappUIIsOptional` (uisignfix)
-- 1f3bd806c 12-11 23:34 `Merge agent/fwvault: Merge branch 'main' into 69116` (fwvault)
-- 46125f6de 12-11 23:32 `Merge branch 'main' into 69116` (-)
 <!-- statusgen:end -->
