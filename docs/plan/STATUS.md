@@ -493,6 +493,7 @@
 | flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
 | adr38b | proposed | - | `docs/adr/0038-flutter-second-toolchain.md` | - |
 | 75300 | in-progress | - | `docs/releases/0.1.7.md` | - |
+| nightharden | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
 | apifields | proposed | - | `internal/selfupdate/engine.go`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/vq.md` | - |
 | uiports | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/wire_test.dart` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
@@ -555,7 +556,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ed25cf532 12-12 10:49 `Merge agent/nightharden: Merge branch 'main' into 74313` (nightharden)
 - d529775d6 12-12 10:49 `Merge agent/flakeclear: Merge branch 'main' into 74308` (flakeclear)
+- 4b16baf9a 12-12 10:46 `Merge branch 'main' into 74313` (-)
 - d9b960e7e 12-12 10:46 `Merge branch 'main' into 74308` (-)
 - 7c1d97fab 12-12 10:40 `Merge agent/lanedoc: Merge branch 'main' into lanedoc` (lanedoc)
 - 68b2529f4 12-12 10:40 `Merge agent/apifields: Merge branch 'main' into 74314` (apifields)
@@ -563,6 +566,4 @@
 - 5611413d0 12-12 10:35 `Merge branch 'main' into lanedoc` (-)
 - 8b570746d 12-12 10:35 `Merge branch 'main' into 74314` (-)
 - 8f2ae1d94 12-12 10:35 `Merge branch 'main' into 74315` (-)
-- 98fae49ae 12-12 10:34 `Merge agent/relbanner: Merge branch 'main' into 75300` (relbanner)
-- 43f8f9a13 12-12 10:34 `Merge agent/adr38b: Merge branch 'main' into TASK-74309` (adr38b)
 <!-- statusgen:end -->
