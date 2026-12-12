@@ -45,11 +45,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 863 | 204 | 51 | 5 | 360 | 0 | 243 | 24% | 2026-12-12 | 238 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 866 | 207 | 51 | 5 | 360 | 0 | 243 | 24% | 2026-12-12 | 220 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-10 Backlog and merge tooling | 37 | 27 | 3 | 0 | 5 | 0 | 2 | 73% | 2026-12-12 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 109 | 27 | 1 | 3 | 0 | 19 | 69% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
-| m-19 Watch screen and UI | 130 | 122 | 0 | 0 | 2 | 0 | 6 | 94% | 2026-12-12 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac, TASK-65216 videofpsfix |
+| m-19 Watch screen and UI | 131 | 122 | 0 | 0 | 2 | 0 | 7 | 93% | 2026-12-12 | 5 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-54703 raylibmac |
 | m-21 Bot core and arbiter | 167 | 133 | 3 | 1 | 16 | 0 | 11 | 80% | 2026-12-12 | 20 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 67 | 25 | 3 | 1 | 2 | 0 | 36 | 37% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
 | m-24 Research and reviews | 94 | 63 | 7 | 3 | 4 | 0 | 16 | 67% | 2026-12-12 | 5 | TASK-25738 setupfail, TASK-50100 brokehero, TASK-32631 cfgscope |
