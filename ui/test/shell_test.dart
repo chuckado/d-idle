@@ -4,6 +4,7 @@ import 'package:didle_ui/app.dart';
 import 'package:didle_ui/effects/budget.dart';
 import 'package:didle_ui/panels/live.dart';
 import 'package:didle_ui/panels/settings.dart';
+import 'package:didle_ui/panels/alerts.dart';
 import 'package:didle_ui/panels/quests.dart';
 import 'package:didle_ui/panels/vault.dart';
 import 'package:didle_ui/theme/tokens.dart';
@@ -32,9 +33,11 @@ Future<void> pumpShell(WidgetTester tester, Size size) async {
 }
 
 void main() {
-  testWidgets('sidebar shows Live, Vault, Quests, Settings', (tester) async {
+  testWidgets('sidebar shows Live, Vault, Quests, Alerts, Settings', (
+    tester,
+  ) async {
     await pumpShell(tester, const Size(1280, 800));
-    for (final l in ['Live', 'Vault', 'Quests', 'Settings']) {
+    for (final l in ['Live', 'Vault', 'Quests', 'Alerts', 'Settings']) {
       expect(find.text(l), findsOneWidget);
     }
   });
@@ -52,6 +55,9 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(QuestsPanel), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(AlertsPanel), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(SettingsPanel), findsOneWidget);
