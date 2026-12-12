@@ -20,6 +20,7 @@ owns:
   - "internal/nav/transition_acts_test.go"
   - "internal/nav/coverage_test.go"
   - "internal/nav/execpairs_test.go"
+  - "internal/nav/transition_test.go"
 exclusive: []
 contracts: []
 ---
