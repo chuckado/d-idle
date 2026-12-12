@@ -32,16 +32,22 @@ echo "-- Andariel drain (recert, ${MORNING_ANDY_OUT:-no night state})"
 agents=$($MORNING_AGENTS 2>&1 || true)
 alive=$(printf '%s\n' "$agents" | awk '$1=="andyrecert" && $NF=="alive"' | wc -l | tr -d " ")
 echo "slots alive: $alive"
-drain_done=0; ndirs=0
+drain_done=0; ndirs=0; void_n=0
 for d in ${MORNING_ANDY_OUT:+"$MORNING_ANDY_OUT"/level.*-[0-9]*}; do
 	[ -d "$d" ] && [ -f "$d/RUN.txt" ] || continue
 	ndirs=$((ndirs + 1)); id=$(basename "$d"); seed=${id##*-}; cls=$(sed -n 's/.* class \([A-Za-z]*\) seed.*/\1/p' "$d/RUN.txt" | head -1)
-	if grep -q '^rc ' "$d/RUN.txt"; then st="finished $(grep '^rc ' "$d/RUN.txt" | tail -1)"; drain_done=$((drain_done + 1))
+	r=$(find "$d/out" -name results.json 2>/dev/null | head -1)
+	# VOID: the breaker's fast-fail row, or rc 3 with no measured event (no boss_killed assert, or status VOID): the bot or the tooling died, not a try
+	void=
+	if grep -q '^VOID' "$d/RUN.txt"; then void=1
+	elif grep -q '^rc 3$' "$d/RUN.txt" && { [ -z "$r" ] || [ "$(jq -r '[.. | objects | select(.kind? == "boss_killed")] | length' "$r" 2>/dev/null || echo 0)" = 0 ] || jq -e '[.. | objects | select(.status? == "VOID")] | length > 0' "$r" >/dev/null 2>&1; }; then void=1; fi
+	if [ -n "$void" ]; then st="VOID (bot crashed: see out/*.bot.log; not a try, the seed can be rerun)"; void_n=$((void_n + 1)); grep -q '^rc ' "$d/RUN.txt" && drain_done=$((drain_done + 1))
+	elif grep -q '^rc ' "$d/RUN.txt"; then st="finished $(grep '^rc ' "$d/RUN.txt" | tail -1)"; drain_done=$((drain_done + 1))
 	elif grep -q '^ttl' "$d/RUN.txt"; then st="killed at window end (not a try)"
 	else st="running"; fi
 	kill="kill result: not yet"
-	r=$(find "$d/out" -name results.json 2>/dev/null | head -1)
-	if [ -n "$r" ]; then
+	[ -z "$void" ] || kill="no measured event"
+	if [ -n "$r" ] && [ -z "$void" ]; then
 		kill="boss_killed: $(jq -r '[.. | objects | select(.kind? == "boss_killed")] | first | (if . == null then "no assert" elif .ok then "KILL" else "MISS (" + ((.got // "?") | tostring) + ")" end)' "$r" 2>/dev/null || echo "unreadable")"
 		l=$(find "$d" -name ledger.jsonl 2>/dev/null | head -1); [ -z "$l" ] || kill="$kill, ledger $(jq -rs '[.[] | .run_label // empty] | last // "no label"' "$l" 2>/dev/null)"
 	fi
@@ -50,6 +56,8 @@ for d in ${MORNING_ANDY_OUT:+"$MORNING_ANDY_OUT"/level.*-[0-9]*}; do
 	printf '            metrics: python3 -I tools/provingground/rowmetrics.py %s\n' "$d"
 done
 [ "$ndirs" -gt 0 ] || echo "  no run folders yet"
+[ "$void_n" -eq 0 ] || echo "  VOID rows: $void_n (not tries; see RUN.txt and out/*.bot.log)"
+[ -z "${MORNING_ANDY_OUT:-}" ] || [ ! -f "$MORNING_ANDY_OUT/BREAKER" ] || echo "  *** BREAKER OPEN: $(cut -c1-200 "$MORNING_ANDY_OUT/BREAKER")"
 # INVALID-STALLED rows (tools/provingground/stallwatch.sh): shown prominently, they are neither a try nor a pass
 stalled=$(for d in ${MORNING_ANDY_OUT:+"$MORNING_ANDY_OUT"/level.*-[0-9]*}; do [ -f "$d/RUN.txt" ] && grep -q '^INVALID-STALLED' "$d/RUN.txt" && echo "  *** INVALID-STALLED ${d##*-}: $(grep -m1 '^STALLED' "$d/RUN.txt" | cut -c1-140)"; done)
 [ -z "$stalled" ] || { echo "!!!!!!!! STALLED ROWS (bot froze the virtual clock; not a try, not a pass) !!!!!!!!"; echo "$stalled"; }

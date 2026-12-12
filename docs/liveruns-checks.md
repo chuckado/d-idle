@@ -122,7 +122,7 @@ Now: the 2 h gate is running on i4 (liveruns.md s1). Do NOT start a second soak 
   object 152 mode changed; the Staff gone from the pack (`act2live state`).
 - Second run (new god chain; the first ends and Navi is unprotected, so enter the portal inside one chain if the 40 min allow; else restart the chain from `wp 46`):
   `L --bg --max 1800 lr1 act2live god 1500 clickobj 100 -- hold 3 -- state -- kill 211 -- hold 2 -- units 251 -- talk 251` [V subs; Duriel class 211 V boss/act2.go; Tyrael 251 S].
-  Expect area 73 (Duriel's Lair), no teleport by the bot (V syncTele off in 73), Duriel life readings vs table (4757, cold resist 50), `Tyrael` unit appears after the kill, talk
+  Expect area 73 (Duriel's Lair), no teleport by the bot (V syncTele off in 73), Duriel life readings vs 3,995 (4,757 is the MonStats HP percent column, not life; ScaledHP at level 22 = 3,995, V run; cold resist 50), `Tyrael` unit appears after the kill, talk
   opens a menu; quest word 14 done (check with `d2cheat qdump` after `oog leave`).
 - Pass: staff placed, area 73 reached. Stretch: Duriel dead and Tyrael talked. Fail: record the first failing step with `tools/shot.sh` and the log line; do not retry more than once per game.
 - Leave: after Tyrael the portal leads to the Harem/town; walk or `wp 40` to Lut Gholein; check area 40; `key esc`. Record: docs/act2.md "Live results 7" (T1 to T3, D1, D2).
