@@ -12,6 +12,7 @@ import 'package:didle_ui/effects/budget.dart';
 import 'package:didle_ui/panels/video_panel.dart';
 import 'package:didle_ui/state/video_model.dart';
 import 'package:didle_ui/theme/tokens.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -261,6 +262,85 @@ void main() {
     expect(r.decoded.length, 2);
     expect(find.byType(RawImage), findsOneWidget);
   });
+
+  testWidgets(
+    'a real decoded 800x600 frame fills the 4:3 box without stretch or letterbox',
+    (t) async {
+      // a real picture through the real codec: draw, encode as PNG, decode with the default decoder
+      final img = await t.runAsync(() async {
+        final rec = ui.PictureRecorder();
+        final cv = Canvas(rec);
+        cv.drawRect(
+          const Rect.fromLTWH(0, 0, 800, 600),
+          Paint()..color = const Color(0xFF204060),
+        );
+        cv.drawCircle(
+          const Offset(400, 300),
+          150,
+          Paint()..color = const Color(0xFFC9A24B),
+        );
+        final pic = rec.endRecording().toImage(800, 600);
+        final png = await (await pic).toByteData(
+          format: ui.ImageByteFormat.png,
+        );
+        return decodeImageFromList(png!.buffer.asUint8List());
+      });
+      final src = FakeSource();
+      final shot = GlobalKey();
+      t.view.physicalSize = const Size(600, 500);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        TokenScope(
+          tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: RepaintBoundary(
+                key: shot,
+                child: SizedBox(
+                  width: 480,
+                  child: VideoPanel(
+                    source: src,
+                    policy: calm,
+                    decoder: (_) async => img!,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      src.c!.add(frameOf(1));
+      await t.pump();
+      await t.pump();
+      final raw = t.renderObject<RenderBox>(find.byType(RawImage));
+      final box = t.getSize(find.byKey(const ValueKey('video-box')));
+      expect(img!.width / img.height, closeTo(4 / 3, 0.001));
+      expect(raw.size.width / raw.size.height, closeTo(4 / 3, 0.01));
+      expect(
+        raw.size.width,
+        closeTo(box.width - 2, 1.5),
+        reason: 'no side bars (border is 1 px)',
+      );
+      expect(
+        raw.size.height,
+        closeTo(box.height - 2, 1.5),
+        reason: 'no top bars',
+      );
+      final out = Platform.environment['VIDEO_SHOT_OUT'];
+      if (out != null) {
+        await t.runAsync(() async {
+          final b =
+              shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final i = await b.toImage();
+          final d = await i.toByteData(format: ui.ImageByteFormat.png);
+          await File(out).writeAsBytes(d!.buffer.asUint8List());
+        });
+      }
+    },
+  );
 
   testWidgets('stopped: the decoded picture is released', (t) async {
     final r = Rig(t);
