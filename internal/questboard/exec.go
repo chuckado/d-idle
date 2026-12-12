@@ -708,6 +708,7 @@ func (e *Exec) UnblockRuns(quest, chunk string) []Ref {
 	defer e.mu.Unlock()
 	delete(e.rs, ChunkKey(quest, chunk))
 	e.lastChanged = nil
+	e.clearSpend(quest)
 	if !e.boardLegacy() {
 		e.smRetry(quest, chunk)
 		return e.lastChanged
@@ -873,6 +874,7 @@ func (e *Exec) Report(d Decision, res StepResult) {
 			}
 			rs.pathWhy, rs.pathAt = res.Why, now
 		}
+		e.noteSpendFail(d.Quest)
 		rs.failures++
 		if res.Code == CodeOwnExitBudget {
 			rs.blocked = fmt.Sprintf("gave up: %s", nonEmpty(res.Why, "the attempt budget is spent"))
@@ -894,6 +896,7 @@ func (e *Exec) Report(d Decision, res StepResult) {
 			e.o.Log("override: try anyway ended: the hero died", "chunk", k)
 		}
 		rs.started = true
+		e.noteSpendFail(d.Quest)
 		rs.deaths++
 		rs.lastWhy = nonEmpty(res.Why, "died")
 		if rs.deaths >= e.o.MaxDeaths {

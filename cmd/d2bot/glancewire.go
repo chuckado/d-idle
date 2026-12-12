@@ -29,15 +29,20 @@ var glanceExtra []func(*watch.GlanceSources, glanceDeps)
 
 // glanceDeps is what an extension may read: the runner status, the pause and reset views and the quest board desk.
 type glanceDeps struct {
-	Status     func() goals.Status
-	Pause      func() string // the player pause state (bot.PauseRunning, PauseGoingHome, PausePaused)
-	PauseV     func() bot.PlayerPauseView
-	Reset      func() bot.ResetView
-	Stuck      func() time.Duration           // how long the bot made no progress (the stall detector), 0 = not stuck
-	Beat       func() time.Time               // the loop's last finished iteration
-	Quests     func() *questboard.Desk        // the quest board desk (questwire.go); nil result: none
-	Points     func() *points.Desk            // the points desk (pointswire.go); nil result: none
-	PlayCap    func() *playcap.Cap            // the play-time cap (playcapwire.go); nil result: none
+	Status  func() goals.Status
+	Pause   func() string // the player pause state (bot.PauseRunning, PauseGoingHome, PausePaused)
+	PauseV  func() bot.PlayerPauseView
+	Reset   func() bot.ResetView
+	Stuck   func() time.Duration    // how long the bot made no progress (the stall detector), 0 = not stuck
+	Beat    func() time.Time        // the loop's last finished iteration
+	Quests  func() *questboard.Desk // the quest board desk (questwire.go); nil result: none
+	Points  func() *points.Desk     // the points desk (pointswire.go); nil result: none
+	PlayCap func() *playcap.Cap     // the play-time cap (playcapwire.go); nil result: none
+	// MercClaimOffer: the free Rogue is on offer and the bot waits for the player (merc.auto 0, mercrows.go).
+	MercClaimOffer func() bool
+	// MercManual and MercView: the dead merc's row (mercrows.go).
+	MercManual func() bool
+	MercView   func() (merc.PlayerView, *mercWire)
 	RouteLevel func() (task.RouteLevel, bool) // the road guard's level numbers (traininghold.go)
 }
 
@@ -75,7 +80,9 @@ func useGlance(rig *ladderRig, r *bot.Runner, db *data.DB, levelerBuild string, 
 				return nil
 			}
 			return ref.pc
-		}}
+		}, MercClaimOffer: r.MercClaimOffer, MercManual: r.MercManual, MercView: mercAPIAdapter{}.view}
+	order := r.OrderMercClaim
+	mercClaimFn.Store(&order)
 	for _, f := range glanceExtra {
 		f(&src, deps)
 	}

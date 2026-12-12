@@ -40,4 +40,7 @@ var DIdleTuning = map[string]float64{
 	// Gear decisions, the gear score and quest auto-start are NOT here: they are earned unlocks (data/unlocks/automations.json,
 	// internal/automation), laid per hero when unlocked. Lab and Proving Ground runs keep them on as the player stand-in.
 	"resource.pointsDecisions": 1,
+	// The mercenary is the player's until the Andariel kill (owner 2026-12-10, card mercplayer): the bot neither claims, hires
+	// nor revives by itself. The earned automation auto_merc lays 1 (automationPost knows this key is a preset default).
+	"merc.auto": 0,
 }

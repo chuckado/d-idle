@@ -497,11 +497,14 @@ func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c contro
 	if p == nil || p.Difficulty != 0 || p.Area != areaRogueEncampment {
 		return false
 	}
+	order := MercClaimOrder.Load() // the player's claim order (the Claim row) overrides merc.enabled 0 and merc.auto 0
 	switch {
 	case td == nil || td.ClaimMerc == nil:
 		return r.rogueGate("no claim backend wired")
-	case r.e.Tune == nil || r.e.Tune.Merc.Enabled == 0:
+	case (r.e.Tune == nil || r.e.Tune.Merc.Enabled == 0) && !order:
 		return r.rogueGate("merc.enabled is 0")
+	case r.mercManual() && !order:
+		return r.rogueGate("merc.auto is 0: waiting for the player's claim order")
 	case r.e.Clock.Now().Before(r.loop.rogueClaimUntil):
 		return false
 	}
@@ -518,7 +521,13 @@ func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c contro
 	}
 	r.loop.rogueClaimUntil = r.e.Clock.Now().Add(claimBackoff)
 	r.e.Log.Info("merc: claiming the free rogue", "clvl", p.Level, "class", p.Class.String())
-	r.do(ctx, c, StateInTown, "Claiming the free Rogue", sec(r.cfg.TownTimeoutSec), "claim merc", td.ClaimMerc)
+	r.do(ctx, c, StateInTown, "Claiming the free Rogue", sec(r.cfg.TownTimeoutSec), "claim merc", func(ctx context.Context) error {
+		err := td.ClaimMerc(ctx)
+		if err == nil {
+			MercClaimOrder.Store(false)
+		}
+		return err
+	})
 	return true
 }
 

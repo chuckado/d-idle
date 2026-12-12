@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"strings"
+	"sync/atomic"
 
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/d2"
@@ -76,7 +77,9 @@ func (w *mercWire) runPlayerRevive(ctx context.Context) []string {
 		pr.Postpone()
 		return nil
 	}
+	w.order.Store(true)
 	what := w.reviveStep(ctx, s, false)
+	w.order.Store(false)
 	line := "revive mercenary (your request): "
 	switch {
 	case ctx.Err() != nil:
@@ -226,6 +229,18 @@ func (a mercAPIAdapter) Cancel() error {
 		return &merc.Refusal{Code: "off", Reason: "the mercenary policy is not running"}
 	}
 	return w.player().Cancel()
+}
+
+// mercClaimFn is the runner's side of the claim order (bot.Runner.OrderMercClaim), set where the glance sources are bound.
+var mercClaimFn atomic.Pointer[func() bool]
+
+// Claim is POST /api/merc/claim: the player asks for the free Rogue; the claim step runs at the next safe moment in town.
+func (mercAPIAdapter) Claim() (any, error) {
+	f := mercClaimFn.Load()
+	if f == nil || !(*f)() {
+		return nil, &merc.Refusal{Code: "state", Reason: "the free Rogue is not on offer: Blood Raven is not dead on Normal, or a mercenary was already hired"}
+	}
+	return map[string]string{"state": "queued"}, nil
 }
 
 // mercAPI is what newFun's caller mounts: the routes are always there, the adapter answers `off` without a wiring.
