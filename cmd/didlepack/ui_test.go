@@ -194,6 +194,9 @@ func TestUIStamp(t *testing.T) {
 
 // Default behaviour of tools/macapp.sh is unchanged: the plan carries no UI step unless --ui-app is given.
 func TestMacappUIIsOptional(t *testing.T) {
+	// macapp.sh refuses --adhoc-test when CI or GITHUB_ACTIONS is set (the guard is right); this test is a local mechanics test.
+	t.Setenv("CI", "")
+	t.Setenv("GITHUB_ACTIONS", "")
 	d := t.TempDir()
 	write(t, d+"/b/VERSION", "bundle 0.1.0\n")
 	write(t, d+"/launcher", "x")
