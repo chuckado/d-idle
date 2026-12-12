@@ -123,6 +123,38 @@ func TablesCurrent(dataDir, cacheDir string) bool {
 // ExtractTables reads the tables from the MPQs in dataDir (Patch_D2 over d2exp over d2data) and writes gear.json,
 // armor.json and stamp.json (last, so a partial extraction is never taken for a valid one) into cacheDir.
 func ExtractTables(dataDir, cacheDir string) error {
+	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
+		return err
+	}
+	unlock, err := lockDir(cacheDir)
+	if err != nil {
+		return err
+	}
+	defer unlock()
+	return extractLocked(dataDir, cacheDir)
+}
+
+// ensureTables extracts only when the cache is stale, serialised across processes by a lock in cacheDir; the staleness
+// check is repeated under the lock so a concurrent extractor's work is not redone.
+func ensureTables(cacheDir string, current func() bool, extract func() error) error {
+	if current() {
+		return nil
+	}
+	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
+		return err
+	}
+	unlock, err := lockDir(cacheDir)
+	if err != nil {
+		return err
+	}
+	defer unlock()
+	if current() {
+		return nil
+	}
+	return extract()
+}
+
+func extractLocked(dataDir, cacheDir string) error {
 	stamp, err := sourceStamp(dataDir, true)
 	if err != nil {
 		return err
@@ -170,12 +202,34 @@ func writeTables(read func(string) ([]byte, error), stamp TablesStamp, cacheDir 
 		if err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(cacheDir, name), b, 0o644); err != nil {
+		if err := writeAtomic(filepath.Join(cacheDir, name), b); err != nil {
 			return err
 		}
 	}
 	b, _ := json.Marshal(stamp)
-	return os.WriteFile(filepath.Join(cacheDir, "stamp.json"), b, 0o644)
+	return writeAtomic(filepath.Join(cacheDir, "stamp.json"), b)
+}
+
+// writeAtomic renames a finished temp file into place, so a concurrent reader sees the old or the new file, never half.
+func writeAtomic(path string, b []byte) error {
+	f, err := os.CreateTemp(filepath.Dir(path), filepath.Base(path)+".tmp*")
+	if err != nil {
+		return err
+	}
+	_, err = f.Write(b)
+	if cerr := f.Close(); err == nil {
+		err = cerr
+	}
+	if err == nil {
+		err = os.Chmod(f.Name(), 0o644)
+	}
+	if err == nil {
+		err = os.Rename(f.Name(), path)
+	}
+	if err != nil {
+		os.Remove(f.Name())
+	}
+	return err
 }
 
 // rows parses a raw table into header-keyed rows. firstWins picks the first column of a duplicated header (armor.txt),
@@ -409,8 +463,10 @@ func loadAll() {
 }
 
 func loadTables(dataDir, cacheDir string) error {
-	if dataDir != "" && !TablesCurrent(dataDir, cacheDir) {
-		if err := ExtractTables(dataDir, cacheDir); err != nil {
+	if dataDir != "" {
+		err := ensureTables(cacheDir, func() bool { return TablesCurrent(dataDir, cacheDir) },
+			func() error { return extractLocked(dataDir, cacheDir) })
+		if err != nil {
 			return err
 		}
 	}
