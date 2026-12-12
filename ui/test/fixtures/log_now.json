@@ -1,0 +1,42 @@
+{
+    "schema": "watch.log/1",
+    "tab": "now",
+    "rows": [
+        {
+            "id": "X1",
+            "ago": 0,
+            "kind": "order",
+            "text": "Order given: Farm Cold Plains for 30 min"
+        },
+        {
+            "id": "X2",
+            "ago": 0,
+            "kind": "order",
+            "text": "Order started: Farm Cold Plains for 30 min"
+        },
+        {
+            "id": "X3",
+            "ago": 0,
+            "kind": "order",
+            "text": "Order given: Farm Stony Field for 20 min"
+        },
+        {
+            "id": "X4",
+            "ago": 0,
+            "kind": "order",
+            "text": "Order given: Farm Dark Wood for 20 min"
+        },
+        {
+            "id": "X5",
+            "ago": 0,
+            "kind": "order",
+            "text": "Order given: Farm Burial Grounds for 20 min"
+        },
+        {
+            "id": "X6",
+            "ago": 0,
+            "kind": "order",
+            "text": "Order failed: Farm Burial Grounds for 20 min (the hero's guard turned it down)"
+        }
+    ]
+}

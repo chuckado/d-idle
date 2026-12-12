@@ -1,0 +1,337 @@
+// The Live view: hero header (class, level, life/mana/xp bars), activity line, quest strip, Needs-you row, recent feed.
+// States: loading, empty, error, disconnected (data kept, banner over it). No animation: an idle window costs no frames,
+// so the effects budget is not touched.
+import 'package:flutter/widgets.dart';
+
+import '../data/models.dart';
+import '../live/live_view_model.dart';
+import '../theme/tokens.dart';
+import 'quest_strip.dart';
+
+String agoWord(double s) => s < 5
+    ? 'now'
+    : s < 90
+    ? '${s.round()}s'
+    : s < 5400
+    ? '${(s / 60).round()}m'
+    : '${(s / 3600).round()}h';
+
+class LivePanel extends StatelessWidget {
+  const LivePanel({super.key, required this.vm});
+  final LiveViewModel vm;
+
+  @override
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: vm, builder: (c, _) => _body(c));
+
+  Widget _body(BuildContext c) {
+    final t = TokenScope.of(c);
+    return DefaultTextStyle(
+      style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+      child: Container(
+        width: 520,
+        padding: EdgeInsets.all(t.space('x4')),
+        decoration: BoxDecoration(
+          color: t.color('panel'),
+          borderRadius: BorderRadius.circular(t.radius('lg')),
+          border: Border.all(color: t.color('line')),
+        ),
+        child: switch (vm.status) {
+          LiveStatus.loading => _note(t, 'Connecting to the bot...'),
+          LiveStatus.empty => _note(t, 'No hero is running yet.'),
+          LiveStatus.error => _note(t, 'Update needed: ${vm.base.error}'),
+          LiveStatus.disconnected when vm.base.hero == null => _note(
+            t,
+            'Bot not reachable. Retrying...',
+          ),
+          _ => _data(t, vm.base.hero!),
+        },
+      ),
+    );
+  }
+
+  Widget _note(Tokens t, String msg) => Semantics(
+    liveRegion: true,
+    label: msg,
+    child: ExcludeSemantics(
+      child: Text(
+        msg,
+        style: TextStyle(color: t.color('textDim'), fontSize: t.type('body')),
+      ),
+    ),
+  );
+
+  Widget _data(Tokens t, HeroStatus h) {
+    final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
+    final gap = SizedBox(height: t.space('x3'));
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (vm.stale) ...[
+          Semantics(
+            liveRegion: true,
+            label: 'Disconnected. Showing the last data.',
+            child: ExcludeSemantics(
+              child: Text(
+                'Disconnected: showing the last data, reconnecting...',
+                style: TextStyle(
+                  color: t.color('warn'),
+                  fontSize: t.type('small'),
+                ),
+              ),
+            ),
+          ),
+          gap,
+        ],
+        _header(t, h, dim),
+        gap,
+        Text(
+          h.activity,
+          style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+        ),
+        gap,
+        QuestStrip(board: vm.board, error: vm.boardError),
+        if (vm.needs.isNotEmpty) ...[gap, _needs(t)],
+        if (vm.actionMsg.isNotEmpty) ...[
+          SizedBox(height: t.space('x1')),
+          Text(vm.actionMsg, style: dim),
+        ],
+        gap,
+        _feed(t, dim),
+      ],
+    );
+  }
+
+  Widget _header(Tokens t, HeroStatus h, TextStyle dim) {
+    return Semantics(
+      container: true,
+      label:
+          'Hero ${h.name}, level ${h.level} ${h.cls}. Life ${h.life} of ${h.maxLife}. Mana ${h.mana} of ${h.maxMana}. Experience ${(h.xpFrac * 100).round()} percent.',
+      child: ExcludeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: t.color('inset'),
+                    border: Border.all(color: t.color('gold'), width: 2),
+                  ),
+                  child: Text(
+                    h.cls.isEmpty ? '?' : h.cls[0],
+                    style: TextStyle(
+                      color: t.color('gold'),
+                      fontSize: t.type('title'),
+                    ),
+                  ),
+                ),
+                SizedBox(width: t.space('x3')),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        h.name,
+                        style: TextStyle(
+                          color: t.color('gold'),
+                          fontSize: t.type('title'),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        'Level ${h.level} ${h.cls}  -  ${h.area}',
+                        style: dim,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: t.space('x3')),
+            _Meter(
+              'Life',
+              '${h.life}/${h.maxLife}',
+              h.lifeFrac,
+              t.color('life'),
+              t.color('lifeDeep'),
+              t,
+            ),
+            SizedBox(height: t.space('x1')),
+            _Meter(
+              'Mana',
+              '${h.mana}/${h.maxMana}',
+              h.manaFrac,
+              t.color('mana'),
+              t.color('manaDeep'),
+              t,
+            ),
+            SizedBox(height: t.space('x1')),
+            _Meter(
+              'XP',
+              '${(h.xpFrac * 100).round()}%',
+              h.xpFrac,
+              t.color('xp'),
+              t.color('inset'),
+              t,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _needs(Tokens t) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (final n in vm.needs)
+        Padding(
+          padding: EdgeInsets.only(bottom: t.space('x2')),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${n.sev == 'danger' ? '!' : '-'} ${n.text}',
+                  style: TextStyle(
+                    color: t.color(n.sev == 'danger' ? 'bad' : 'warn'),
+                    fontSize: t.type('small'),
+                  ),
+                ),
+              ),
+              for (final a in n.actions)
+                Padding(
+                  padding: EdgeInsets.only(left: t.space('x2')),
+                  child: _Button(a.label, t, () => vm.press(a)),
+                ),
+            ],
+          ),
+        ),
+    ],
+  );
+
+  Widget _feed(Tokens t, TextStyle dim) {
+    final rows = vm.feed;
+    if (rows.isEmpty) {
+      final msg = vm.feedError.isNotEmpty
+          ? 'Feed unavailable'
+          : (vm.feedNote.isEmpty ? 'Nothing yet.' : vm.feedNote);
+      return Text(msg, style: dim);
+    }
+    return Semantics(
+      container: true,
+      label: 'Recent events, newest first',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final r in rows.take(8))
+            Padding(
+              padding: EdgeInsets.only(bottom: t.space('x1')),
+              child: Row(
+                children: [
+                  SizedBox(width: 40, child: Text(agoWord(r.ago), style: dim)),
+                  Expanded(
+                    child: Text(
+                      r.text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: t.color('text'),
+                        fontSize: t.type('small'),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Meter extends StatelessWidget {
+  const _Meter(this.label, this.text, this.frac, this.fill, this.back, this.t);
+  final String label, text;
+  final double frac;
+  final Color fill, back;
+  final Tokens t;
+  @override
+  Widget build(BuildContext context) {
+    final small = TextStyle(
+      color: t.color('textDim'),
+      fontSize: t.type('small'),
+    );
+    return Row(
+      children: [
+        SizedBox(width: 44, child: Text(label, style: small)),
+        Expanded(
+          child: Container(
+            height: 12,
+            decoration: BoxDecoration(
+              color: back,
+              borderRadius: BorderRadius.circular(t.radius('sm')),
+            ),
+            alignment: Alignment.centerLeft,
+            child: FractionallySizedBox(
+              widthFactor: frac,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: fill,
+                  borderRadius: BorderRadius.circular(t.radius('sm')),
+                ),
+              ),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: 72,
+          child: Text(text, textAlign: TextAlign.right, style: small),
+        ),
+      ],
+    );
+  }
+}
+
+class _Button extends StatelessWidget {
+  const _Button(this.label, this.t, this.onTap);
+  final String label;
+  final Tokens t;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: label,
+    onTap: onTap,
+    child: ExcludeSemantics(
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: t.space('x3'),
+              vertical: t.space('x1'),
+            ),
+            decoration: BoxDecoration(
+              border: Border.all(color: t.color('gold')),
+              borderRadius: BorderRadius.circular(t.radius('sm')),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                color: t.color('gold'),
+                fontSize: t.type('small'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
