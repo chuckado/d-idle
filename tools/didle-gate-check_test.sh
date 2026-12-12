@@ -47,4 +47,9 @@ jq -e '.config_hash and (.gates | length == 8)' release/gates.json >/dev/null ||
 jq -e '.gates[] | select(.id=="G4") | (.files[0] | test("windows-smoke")) and (.files | length == 1)' release/gates.json >/dev/null || { echo "FAIL: G4 must need the Windows smoke only"; fail=1; }
 grep -q 'effcfg --app --check' .github/workflows/didle-release.yml || { echo "FAIL: workflow lacks effcfg check"; fail=1; }
 grep -q 'didle-gate-check.sh' .github/workflows/didle-release.yml || { echo "FAIL: workflow lacks gate check"; fail=1; }
+# sign and draft sit behind build, which runs although mac/mac-sign are skipped on a tag push: without a status function GitHub skips them too (run 48937721000)
+for j in sign draft; do
+  l=$(awk -v j="$j" '$0 == "  " j ":" {f=1; next} f && /^    if:/ {print; exit}' .github/workflows/didle-release.yml)
+  case "$l" in *"!cancelled()"*"needs.build.result == 'success'"*) ;; *) echo "FAIL: $j if lacks !cancelled() and needs.build.result"; fail=1;; esac
+done
 [ $fail = 0 ] && echo "didle-gate-check_test: ok"; exit $fail
