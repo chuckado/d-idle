@@ -1,0 +1,25 @@
+{
+"note": "Early game small rules (card earlyrules, prior art Koolo, docs/research/earlyrules-2026-12-05.md). DATA ONLY: no Go reads this file yet; wiring is a follow-up card (it needs internal/resource, outside this card's owns). Every default reproduces today's behaviour, so wiring it changes nothing until a value is changed. Class names are keys of profiles.json; a class absent from the table uses _default; an unknown class is an error in the reader, never a silent Sorceress fallback.",
+"_default": {
+  "lowManaPrimaryPct": 0,
+  "lowManaPrimaryBelowClvl": 0,
+  "immunePrimaryBelowClvl": 0,
+  "potionTripGoldMin": 30
+},
+"classes": {
+  "Sorceress": {
+    "comment": "Koolo values for reference only, NOT the defaults: lowManaPrimaryPct 15, lowManaPrimaryBelowClvl 15, immunePrimaryBelowClvl 12, potionTripGoldMin 1000. Today: economy cheapest cast below resource.economyManaPct (40), basic attack at clvl under resource.idleBasicClvl (12) only with no mana potion in the belt.",
+    "lowManaPrimaryPct": 0,
+    "lowManaPrimaryBelowClvl": 0,
+    "immunePrimaryBelowClvl": 0,
+    "potionTripGoldMin": 30
+  },
+  "Paladin": {
+    "comment": "Melee class: the primary attack is already the default attack, so the two primary rules are no-ops; only the gold line is shared.",
+    "lowManaPrimaryPct": 0,
+    "lowManaPrimaryBelowClvl": 0,
+    "immunePrimaryBelowClvl": 0,
+    "potionTripGoldMin": 30
+  }
+}
+}

@@ -17,6 +17,7 @@ no_milestone: "prior art follow-up from priorartother; the coordinator picks the
 branch: agent/progresswatch
 lane: next
 verified: U
+result: "Pure ladder state machine in internal/nav/progresswatch.go (blacklist, random step, cursor drop, restart, in-fight watch, exemptions as data), unwired so no bot behaviour change; offline tests only, not verified live."
 owns:
   - "internal/nav/progresswatch.go"
   - "internal/nav/progresswatch_test.go"
@@ -32,7 +33,7 @@ Why: the neo incident (docs/probes/neo-incident-2026-12-05.md on agent/neoincide
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 State machine and tests for the ladder
-- [ ] #2 Scenario: wedged by eight monsters triggers fight in place within the bound, no fight nested deeper than one
-- [ ] #3 Exemptions list as data
+- [x] #1 State machine and tests for the ladder
+- [x] #2 Scenario: wedged by eight monsters triggers fight in place within the bound, no fight nested deeper than one
+- [x] #3 Exemptions list as data
 <!-- AC:END -->

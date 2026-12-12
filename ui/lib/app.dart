@@ -8,11 +8,13 @@ import 'data/token.dart';
 import 'effects/budget.dart';
 import 'live/live_api.dart';
 import 'live/live_view_model.dart';
+import 'panels/alerts.dart';
 import 'panels/live.dart';
 import 'panels/settings.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
 import 'panels/vault.dart';
+import 'state/alerts_model.dart';
 import 'state/live_model.dart';
 import 'theme/tokens.dart';
 
@@ -26,6 +28,7 @@ class Services {
     required this.liveVm,
     this.makeVault,
     this.makeQuests,
+    this.makeAlerts,
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
@@ -42,6 +45,7 @@ class Services {
       ),
       makeVault: () => VaultModel(api, session: session),
       makeQuests: () => QuestsModel(api, session: session),
+      makeAlerts: () => AlertsModel(api, session: session),
     );
   }
 
@@ -51,8 +55,10 @@ class Services {
   final LiveViewModel liveVm;
   final VaultModel Function()? makeVault;
   final QuestsModel Function()? makeQuests;
+  final AlertsModel Function()? makeAlerts;
   VaultModel? _vault;
   QuestsModel? _quests;
+  AlertsModel? _alerts;
 
   /// The Vault model, started on first use.
   VaultModel get vault {
@@ -74,6 +80,16 @@ class Services {
     return q;
   }
 
+  /// The Alerts model, started on first use.
+  AlertsModel get alerts {
+    final m = _alerts;
+    if (m != null) return m;
+    final a = (makeAlerts ?? () => AlertsModel(api, session: session))();
+    _alerts = a;
+    a.run();
+    return a;
+  }
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
@@ -88,6 +104,7 @@ class Services {
     _disposed = true;
     _vault?.dispose();
     _quests?.dispose();
+    _alerts?.dispose();
     liveVm.dispose();
     live.dispose();
     session.dispose();
@@ -169,6 +186,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
               'settings' => SettingsPanel(client: sv.api, session: sv.session),
               'quests' => QuestsPanel(model: sv.quests),
+              'alerts' => AlertsPanel(model: sv.alerts),
               _ => SectionStub(
                 title: sections.firstWhere((s) => s.id == section).label,
               ),
