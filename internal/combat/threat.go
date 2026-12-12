@@ -1,6 +1,7 @@
 package combat
 
 import (
+	"fmt"
 	"sort"
 	"strings"
 
@@ -158,8 +159,9 @@ func ShooterPeak(m *data.Monster, d d2.Difficulty) (peak int, unblockable bool) 
 	return peak, phys == 0 && elem > 0
 }
 
-// ShooterPeakPct is ShooterPeak in points: the columns read as percentages of the monlvl DM row (data.MonsterHit).
-// An unknown row or table gives (0, false): the monster is not kill-first, never a flat guess.
+// ShooterPeakPct is ShooterPeak in points: the columns read as percentages of the monlvl DM row (data.MonsterHit),
+// raised to the record sizes of the missiles and skills the row fires (ShooterPeakRecords). An unknown row or table
+// gives (0, false): the monster is not kill-first, never a flat guess.
 func ShooterPeakPct(db *data.DB, m *data.Monster, d d2.Difficulty) (peak int, unblockable bool) {
 	if m == nil || !m.Shooter() || d < 0 || int(d) > 2 {
 		return 0, false
@@ -168,18 +170,48 @@ func ShooterPeakPct(db *data.DB, m *data.Monster, d d2.Difficulty) (peak int, un
 	if err != nil {
 		return 0, false
 	}
-	return h.Peak(), h.Phys == 0 && h.Elem > 0
+	phys, elem := h.Phys, h.Elem
+	if rp, re, err := ShooterPeakRecords(db.MissileByName, db.SkillByName, m); err == nil {
+		phys, elem = max(phys, rp), max(elem, re)
+	}
+	return max(phys, elem), phys == 0 && elem > 0
 }
 
-// runnerAIs are the AI column values whose think sets a pace and runs at the player (V run, docs/research/
-// monster-ai-trace.md D1-D5; the Lancer and Arach spellings are U). A walk-away retreat does not break contact.
-var runnerAIs = map[string]bool{"zombie": true, "brute": true, "bloodhawk": true, "corruptrogue": true,
-	"corruptlancer": true, "arach": true}
-
-// Runs reports whether the monster closes on a retreating player: a runner AI, or a flyer (V: blood hawks charge).
-func Runs(m *data.Monster) bool {
-	return m != nil && (runnerAIs[strings.ToLower(m.AI)] || m.Flying)
+// ShooterPeakRecords is the largest hit in points of the missile records (missiles.txt MaxDamage, physical) and skill
+// records (skills.txt MaxDam, and EMax for an elemental skill) the row fires: vampirefireball, meteor, UnHolyBolt, pot
+// clouds that the monstats columns never list. The records are read at their base values: U, a monster skill level
+// scales them in game.exe and that scaling is not modelled. A missile or skill name the tables lack is an error that
+// names the row.
+func ShooterPeakRecords(missile func(string) *data.Missile, skill func(string) *data.Skill, m *data.Monster) (phys, elem int, err error) {
+	if m == nil {
+		return 0, 0, fmt.Errorf("combat: shooter records of an unknown monster")
+	}
+	for _, n := range m.Missiles {
+		ms := missile(n)
+		if ms == nil {
+			return 0, 0, fmt.Errorf("combat: monster %q fires missile %q which missiles.txt lacks", m.Key, n)
+		}
+		phys = max(phys, ms.MaxDamage)
+	}
+	for _, n := range m.SkillNames {
+		sk := skill(n)
+		if sk == nil {
+			return 0, 0, fmt.Errorf("combat: monster %q uses skill %q which skills.txt lacks", m.Key, n)
+		}
+		if !sk.FiresMissile {
+			continue
+		}
+		phys = max(phys, sk.MaxDam)
+		elem = max(elem, sk.EMax)
+	}
+	return phys, elem, nil
 }
+
+// Runs reports whether the monster closes on a retreating player: its monstats Run column is set (the pace its think
+// uses when it chases; Act 2 Panther Woman, Leaper, Claw Viper, Scarab, Vulture, Greater Mummy, Vampire; S, the real
+// column values are not checked against the shipped tables here, U) or it flies (V: blood hawks charge). A walk-away
+// retreat does not break contact.
+func Runs(m *data.Monster) bool { return m != nil && (m.Run > 0 || m.Flying) }
 
 // standerAIs wait for the player until it comes inside their aware distance (S: docs/research/mon-wake-trace.md),
 // so "does not approach" is normal for them.
