@@ -144,10 +144,21 @@ backlog/  credit-runner  fam-vaultv
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md  credit-runner  cardclose3
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
+backlog/tasks/task-2006 - spissues-read-the-kolbot-soloplay-issue-tracker-for-leveling-stalls-a.md  credit-runner  docdrift
+backlog/tasks/task-2007 - kooloroutes-read-koolo-leveling-routes-and-paladin-leveling-go-d2r-go.md  credit-runner  docdrift
+backlog/tasks/task-2008 - phrozenkb-read-phrozen-keep-knowledge-base-for-monster-ai-hit-recovery.md  credit-runner  docdrift
+backlog/tasks/task-2009 - codexchecks-read-the-d2-114d-codex-behaviour-check-corpus-and-trace-reco.md  credit-runner  docdrift
+backlog/tasks/task-2023 - dangerscore-expected-damage-danger-score.md  credit-runner  docdrift
 backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md  credit-runner  cardclose3
 backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md  credit-runner  cardclose3
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
-backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  parkstuck
+backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  docdrift
+backlog/tasks/task-26210 - andypoison-Andariel-poison-numbers-in-the-Necromancer-SME-file.md  credit-runner  docdrift
+backlog/tasks/task-26413 - stat35-by-time-of-day-item-stats-worded-instead-of-Unknown-property.md  credit-runner  docdrift
+backlog/tasks/task-26414 - act2off-Act-2-offline-validation-run-Paladin-and-Sorceress-results-and-live-checklist.md  credit-runner  docdrift
+backlog/tasks/task-26600 - cardtriage-triage-of-the-proposed-backlog-cards.md  credit-runner  docdrift
+backlog/tasks/task-26750 - promote-didle-rc-to-stable-checklist.md  credit-runner  docdrift
+backlog/tasks/task-27361 - soakh4-h4-clvl-floor-of-the-stand-in-soak-is-record-only-plus-the-run-E-launcher.md  credit-runner  docdrift
 backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md  pro-runner  gatelaunch
 backlog/tasks/task-27520 - andyrecert-G1-recertification-of-Andariel-kills-on-the-shipped-engine-20-control-rows.md  credit-runner  nightv2
 backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md  pro-runner  cut017
@@ -197,7 +208,6 @@ cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
 cmd/d2bot/d2dbackend_test.go  credit-runner  timingwave2
 cmd/d2bot/etherwire_test.go  credit-runner  timingwave2
-cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/ladder.go  credit-runner  orderflake
 cmd/d2bot/ladder.go  credit-runner  orderproof
@@ -212,7 +222,6 @@ cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3b
 cmd/d2bot/play_test.go  credit-runner  cleanupmed
 cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
 cmd/d2bot/playcapsynth_test.go  live-agent  wpark
-cmd/d2bot/resetwire_test.go  credit-runner  parkstuck
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
 cmd/d2bot/resource_test.go  credit-runner  stage2
@@ -238,16 +247,13 @@ cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
 cmd/d2scenario/bossarena.go  credit-runner  arenagates
 cmd/d2scenario/bossarena_test.go  credit-runner  arenagates
-cmd/d2scenario/herostage_test.go  credit-runner  dangerscore
 cmd/d2scenario/main.go  credit-runner  sweepnight
 cmd/d2scenario/run.go  credit-runner  arenagates
-cmd/d2scenario/run.go  credit-runner  dangerscore
 cmd/d2scenario/run.go  credit-runner  m4relaunch
 cmd/d2scenario/run.go  credit-runner  saveedit
 cmd/d2scenario/run.go  credit-runner  tapswitch
 cmd/d2scenario/saveedit_test.go  credit-runner  saveedit
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
-cmd/d2scenario/smokegame.go  credit-runner  dangerscore
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/tap.go  credit-runner  m4relaunch
@@ -304,7 +310,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
-data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
 data/darklaunch/loot.rulesEngineLate.json  credit-runner  darkext
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
@@ -322,7 +327,6 @@ data/seeds/heldout.d/andyrecert.json  credit-runner  nightv2
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
 data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
 data/seeds/heldout.d/beltrefill.json  credit-runner  beltrefill
-data/seeds/heldout.d/dangerscore.json  credit-runner  dangerscore
 data/seeds/heldout.d/earned17.json  credit-runner  phase2arms
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
@@ -364,6 +368,7 @@ docs/decisions.md  credit-runner  adr38
 docs/decisions.md  user  decisions1210
 docs/decisions.md  user  decisions1210b
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  relreviewer
+docs/epics/epic-act1.md  credit-runner  docdrift
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -384,7 +389,6 @@ docs/gear-score-equip.md  live-agent  slgearres
 docs/items.md  credit-runner  mercprice
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  brgate
-docs/knobs.md  credit-runner  dangerscore
 docs/knobs.md  credit-runner  gatekn2
 docs/knobs.md  credit-runner  planrespecgold
 docs/knobs.md  credit-runner  respecdriver
@@ -418,7 +422,6 @@ docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/act1-waypoints-reachability-2026-12-11.md  credit-runner  waypoints
 docs/probes/act2-earned-m4-2026-12-10.md  credit-runner  act2m4
-docs/probes/act2-offline-results-2026-12-10.md  credit-runner  act2off
 docs/probes/andyrecert-runbook.md  credit-runner  nightv2
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
@@ -434,8 +437,6 @@ docs/probes/council-follow-up-2026-12-11.md  credit-runner  councilfollow
 docs/probes/council-rounds-final-verification-2026-12-11.md  credit-runner  councilverify3
 docs/probes/council-rounds-reverification-2026-12-11.md  credit-runner  councilverify2
 docs/probes/council-rounds-verification-2026-12-11.md  credit-runner  councilverify
-docs/probes/dangerscore-2026-12.md  credit-runner  dangerscore
-docs/probes/dangerscore-2026-12.rows.json  credit-runner  dangerscore
 docs/probes/data/councilverify/  credit-runner  councilverify
 docs/probes/data/councilverify2/  credit-runner  councilverify2
 docs/probes/data/councilverify3/  credit-runner  councilverify3
@@ -495,6 +496,7 @@ docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
+docs/probes/quest-drill-matrix-2026-11-23.md  credit-runner  docdrift
 docs/probes/radament-search-rebase-addendum-2026-12-11.md  credit-runner  radfix3
 docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radverify2
 docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
@@ -512,7 +514,6 @@ docs/probes/slgear-earned-2026-12-07.md  live-agent  slgearres
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
 docs/probes/soak-h6-blood-raven-2026-12-11.md  credit-runner  h6diag
 docs/probes/standin-soak-tonight-2026-12-10.md  credit-runner  nightv2
-docs/probes/standin-soak-tonight-2026-12-10.md  credit-runner  soakh4
 docs/probes/standin-soaks-h6-stall-2026-12-11.md  credit-runner  h6stall
 docs/probes/tapskip-xp-sign-2026-12-11.md  credit-runner  tapsign
 docs/probes/test-characters.md  credit-runner  earnedandy
@@ -561,7 +562,6 @@ docs/process/dark-launch.md  credit-runner  darkext
 docs/process/day-report-2026-12-11.md  credit-runner  dayreport
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
-docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/drain-on-mac-feasibility-2026-12-11.md  credit-runner  macdrain
 docs/process/g1-evidence-options-2026-12-11.md  credit-runner  65900
@@ -649,8 +649,6 @@ docs/research/class-audit-assassin-2026-12-10.md  credit-runner  classaudit-assa
 docs/research/class-fallback-audit-2026-12-10.md  credit-runner  nofallback
 docs/research/clvl31-45-sme-answers-2026-12-10.md  credit-runner  sme3145
 docs/research/config-scope-2026-12-10.md  credit-runner  cfgscope
-docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
-docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
 docs/research/data/bake-flutter/  credit-runner  bake-flutter
 docs/research/data/bake-gio/  credit-runner  bakegio
 docs/research/data/d61d_*  credit-runner  decomp61d
@@ -759,17 +757,12 @@ docs/research/pn-meshif-boat-landing-2026-12-10.md  credit-runner  meshfix
 docs/research/pn-meshif-boat-landing-2026-12-10.md  credit-runner  prnext
 docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  gidgfix
 docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  prnext2
-docs/research/priorart/codexchecks.md  pro-runner  codexchecks
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
-docs/research/priorart/kooloroutes.md  pro-runner  kooloroutes
-docs/research/priorart/phrozenkb.md  pro-runner  phrozenkb
-docs/research/priorart/spissues.md  pro-runner  spissues
 docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  councilfix
 docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  prnext3
 docs/research/prnext4-radament-search-2026-12-11.md  credit-runner  prnext4
 docs/research/prnext5-imbue-2026-12-11.md  credit-runner  prnext5
 docs/research/prnext6-scope-2026-12-11.md  credit-runner  prnext6b
-docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
@@ -791,7 +784,6 @@ docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
 docs/self-update-didle.md  credit-runner  relreviewer
 docs/self-update-release.md  credit-runner  relreviewer
-docs/sme/class-necromancer.md  credit-runner  andypoison
 docs/sme/monastery-road-monsters-normal-2026-12-11.md  credit-runner  barracksdata
 docs/sme/pit-tamoe-monsters-normal-2026-12-11.md  credit-runner  pitdata
 docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md  credit-runner  xphour
@@ -1012,21 +1004,13 @@ internal/combat/classdata/profiles.json  live-agent  palskills
 internal/combat/commit.go  credit-runner  navstall
 internal/combat/commit.go  live-agent  engagefix
 internal/combat/commit_test.go  live-agent  engagefix
-internal/combat/crowd.go  credit-runner  dangerscore
-internal/combat/danger.go  credit-runner  dangerscore
-internal/combat/danger_test.go  credit-runner  dangerscore
-internal/combat/dangerwire.go  credit-runner  dangerscore
-internal/combat/dangerwire_test.go  credit-runner  dangerscore
-internal/combat/dodge.go  credit-runner  dangerscore
 internal/combat/escapecc_test.go  credit-runner  wiredeliv
 internal/combat/evademask.go  credit-runner  wiredeliv
 internal/combat/evademask_test.go  credit-runner  wiredeliv
-internal/combat/fight.go  credit-runner  dangerscore
 internal/combat/fight.go  credit-runner  navstall
 internal/combat/fight.go  credit-runner  wiredeliv
 internal/combat/fight.go  live-agent  engagefix
 internal/combat/fight.go  live-agent  palskills
-internal/combat/fighter.go  credit-runner  dangerscore
 internal/combat/fighter.go  credit-runner  hcwire
 internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
@@ -1050,7 +1034,6 @@ internal/combat/preset.go  live-agent  palskills
 internal/combat/pure_test.go  credit-runner  andystage
 internal/combat/reach.go  live-agent  engagefix
 internal/combat/rotation.go  live-agent  palskills
-internal/combat/safety.go  credit-runner  dangerscore
 internal/combat/safetyrule.go  live-agent  barbsmelevers
 internal/combat/safetyrule_test.go  live-agent  barbsmelevers
 internal/combat/sim_test.go  credit-runner  sorcstatic
@@ -1092,9 +1075,6 @@ internal/d2dworld/world.go  credit-runner  navbot
 internal/d2dworld/world.go  credit-runner  navsweep
 internal/d2map/static.go  credit-runner  navbot
 internal/d2map/tracker.go  credit-runner  navbot
-internal/data/statdesc.go  credit-runner  stat35
-internal/data/statdesc_real_test.go  credit-runner  stat35
-internal/data/statdesc_test.go  credit-runner  stat35
 internal/dbusmini/sni/sni_test.go  credit-runner  flakes
 internal/dbusmini/sni/sni_test.go  credit-runner  flakes2
 internal/decide/queue.go  credit-runner  qqueue
@@ -1118,7 +1098,6 @@ internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  antidotestack
-internal/env/tuning_combat.go  credit-runner  dangerscore
 internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  stage2
@@ -1189,7 +1168,6 @@ internal/quest/act3.go  credit-runner  act3portal
 internal/quest/hops.go  credit-runner  act3portal
 internal/quest/state.go  credit-runner  radfix
 internal/questboard  credit-runner  resistown
-internal/questboard/act2order_test.go  credit-runner  act2off
 internal/questboard/auto.go  credit-runner  act34auto
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_hop_test.go  credit-runner  act34auto
@@ -1421,14 +1399,10 @@ tools/macsoak-gate-evidence.sh  live-agent  macE
 tools/macsoak-gate-evidence.sh  pro-runner  g3prep
 tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
 tools/macsoak.sh  credit-runner  macdeploy
-tools/macsoak.sh  credit-runner  parkstuck
 tools/macsoak.sh  credit-runner  soakfreeze
-tools/macsoak.sh  credit-runner  soakh4
 tools/macsoak.sh  credit-runner  soakmerc
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak.sh  live-agent  macsoakfix2
-tools/macsoak_test.sh  credit-runner  parkstuck
-tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  soakmerc
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
