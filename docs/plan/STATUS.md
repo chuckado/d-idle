@@ -478,6 +478,7 @@
 | uiwinlin | proposed | - | `docs/research/flutter-windows-linux-plan-2026-12-12.md` | - |
 | handoff3 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
+| adr38 | proposed | - | `docs/adr/0038-flutter-second-toolchain.md`<br>`docs/decisions.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -537,6 +538,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f989b866e 12-12 08:49 `Merge agent/adr38: Merge branch 'main' into 74303` (adr38)
 - 16feb3989 12-12 08:49 `Merge agent/stackdoc2: Merge branch 'main' into stackdoc2` (stackdoc2)
 - aab773607 12-12 08:49 `Merge agent/denarm: Merge branch 'main' into 71916` (denarm)
 - d39540db7 12-12 08:49 `Merge agent/gateown: Merge branch 'main' into TASK-71917` (gateown)
@@ -544,7 +546,6 @@
 - 01f44f245 12-12 08:48 `Merge agent/uiwinlin: Merge branch 'main' into uiwinlin` (uiwinlin)
 - 6419ed60a 12-12 08:48 `Merge agent/handoff3: Merge branch 'main' into handoff3` (handoff3)
 - e8b471672 12-12 08:48 `Merge agent/recert19: Merge branch 'main' into recert19` (recert19)
+- 750ae25a6 12-12 08:43 `Merge branch 'main' into 74303` (-)
 - b8593cb61 12-12 08:43 `Merge branch 'main' into stackdoc2` (-)
-- 27f863716 12-12 08:43 `Merge branch 'main' into 71916` (-)
-- ded66ae3e 12-12 08:43 `Merge branch 'main' into TASK-71917` (-)
 <!-- statusgen:end -->
