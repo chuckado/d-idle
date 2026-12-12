@@ -1,6 +1,6 @@
 # Chicken line arm: combat.chickenPct 25 against 10 (and 15), shipped engine, no hash change (2026-12-12)
 
-> status: research and plan, docs only, nothing run, nothing built. Classic 1.14d Normal softcore; nothing here is D2R. Card chickenarm, task 74700. Same arm mechanics as `docs/research/softened-arm-experiment-2026-12-12.md` (branch agent/softarm, queued #3073, not yet on main).
+> status: research and plan, docs only, nothing run, nothing built. Classic 1.14d Normal softcore; nothing here is D2R. Card chickenarm, task 74304 (the id allocator gave it). Same arm mechanics as `docs/research/softened-arm-experiment-2026-12-12.md` (branch agent/softarm, queued #3073, not yet on main).
 > Tags: V = read in the repo or the named note this session, S = my inference (method stated), U = unverified or not run.
 > Inputs: the read-only parse `chicken-pricing-2026-12-12.md` (held notes, tonight's recert logs 6110, 6113, 6115; later "the pricing note"), the verify note on the softarm doc (held notes), `docs/knobs.md`, `tools/provingground/andyrecert.sh`, `levelfresh.json`, `docs/research/death-is-inevitable-act1-2026-12-11.md` (price of a death).
 
