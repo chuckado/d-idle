@@ -1,0 +1,218 @@
+import 'dart:async';
+
+import 'package:didle_ui/data/client.dart';
+import 'package:didle_ui/data/errors.dart';
+import 'package:didle_ui/panels/settings.dart';
+import 'package:didle_ui/theme/tokens.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'wire_support.dart';
+
+class FakeSettingsApi implements SettingsApi {
+  Map<String, dynamic> cfg = {
+    'schema': 'config/1',
+    'build': 'abc123',
+    'contract': '1.4',
+    'answerPort': 8081,
+    'fadeSec': 30,
+    'currency': true,
+    'surprise': 1,
+  };
+  Map<String, dynamic>? stat = {
+    'state': 'idle',
+    'running': '0.1.6',
+    'check_enabled': true,
+    'last_check': '0001-01-01T00:00:00Z',
+  };
+  Map<String, dynamic>? sett = {'available': true, 'check_on_start': false};
+  bool cfgFails = false, statFails = false;
+  Completer<CheckResult>? pending;
+  CheckResult result = const CheckResult(true, '');
+  int checks = 0;
+  bool token = true;
+
+  @override
+  bool get hasToken => token;
+  @override
+  String get base => 'http://127.0.0.1:8080';
+  @override
+  Future<ConfigSummary> config() async {
+    if (cfgFails) throw const ApiError(ApiErrorKind.offline, 'x');
+    return ConfigSummary(cfg);
+  }
+
+  @override
+  Future<UpdateStatus> status() async {
+    if (statFails) throw const ApiError(ApiErrorKind.server, 'x', status: 500);
+    final s = stat;
+    if (s == null) throw const ApiError(ApiErrorKind.notFound, 'x');
+    return UpdateStatus(s);
+  }
+
+  @override
+  Future<UpdateSettings> settings() async => UpdateSettings(sett ?? {});
+  @override
+  Future<CheckResult> checkNow(ConfigSummary c) {
+    checks++;
+    return pending?.future ?? Future.value(result);
+  }
+}
+
+Future<void> pumpPanel(WidgetTester tester, FakeSettingsApi api) async {
+  tester.view.physicalSize = const Size(1000, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final w = FakeWire();
+  addTearDown(w.session.dispose);
+  await tester.pumpWidget(
+    TokenScope(
+      tokens: testTokens(),
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: SettingsPanel(api: api, session: w.session),
+      ),
+    ),
+  );
+}
+
+Finder text(String s) => find.textContaining(s);
+
+void main() {
+  test('status parses the never-checked zero time as null', () {
+    expect(UpdateStatus({'last_check': '0001-01-01T00:00:00Z'}).lastCheck, isNull);
+    expect(UpdateStatus({}).lastCheck, isNull);
+    expect(UpdateStatus({'last_check': '2026-12-01T10:00:00Z'}).lastCheck, isNotNull);
+    expect(UpdateStatus({'state': 'checking'}).busy, isTrue);
+    expect(UpdateStatus({'state': 'brand-new'}).busy, isFalse);
+  });
+
+  testWidgets('loading shows a plain line, then the sections', (tester) async {
+    final api = FakeSettingsApi();
+    await pumpPanel(tester, api);
+    expect(text('Loading settings'), findsOneWidget);
+    await tester.pump();
+    await tester.pump();
+    expect(text('Loading settings'), findsNothing);
+    expect(text('d.idle 0.1.6'), findsOneWidget);
+    expect(text('abc123'), findsOneWidget);
+    expect(text('Not checked since this start'), findsOneWidget);
+    expect(text('Check on start'), findsOneWidget);
+    expect(text('set'), findsWidgets);
+    expect(find.byKey(const ValueKey('check-now')), findsOneWidget);
+  });
+
+  testWidgets('empty: no updater hides the Updates section', (tester) async {
+    final api = FakeSettingsApi()..stat = null;
+    await pumpPanel(tester, api);
+    await tester.pump();
+    await tester.pump();
+    expect(text('Updates'), findsNothing);
+    expect(find.byKey(const ValueKey('check-now')), findsNothing);
+    expect(text('Configuration'), findsOneWidget);
+  });
+
+  testWidgets('error: bot down shows a line and Retry reloads', (tester) async {
+    final api = FakeSettingsApi()..cfgFails = true;
+    await pumpPanel(tester, api);
+    await tester.pump();
+    await tester.pump();
+    expect(text('d.idle did not answer'), findsOneWidget);
+    api.cfgFails = false;
+    await tester.tap(find.byKey(const ValueKey('settings-retry')));
+    await tester.pump();
+    await tester.pump();
+    expect(text('Configuration'), findsOneWidget);
+  });
+
+  testWidgets('update status error keeps the rest of the page', (tester) async {
+    final api = FakeSettingsApi()..statFails = true;
+    await pumpPanel(tester, api);
+    await tester.pump();
+    await tester.pump();
+    expect(text('Update status unavailable'), findsOneWidget);
+    expect(text('Configuration'), findsOneWidget);
+  });
+
+  testWidgets('success: available, last error and container engine', (tester) async {
+    final api = FakeSettingsApi()
+      ..stat = {
+        'state': 'ready',
+        'running': '0.1.6',
+        'last_check': '2026-12-01T10:00:00Z',
+        'last_error': 'offline',
+        'available': {'version': '0.1.7', 'notes': 'fixes'},
+      }
+      ..sett = {'available': false};
+    await pumpPanel(tester, api);
+    await tester.pump();
+    await tester.pump();
+    expect(text('0.1.7: fixes'), findsOneWidget);
+    expect(text('offline'), findsOneWidget);
+    expect(text('Check on start'), findsNothing);
+  });
+
+  testWidgets('no token: the row says not set and never shows a value', (tester) async {
+    final api = FakeSettingsApi()..token = false;
+    await pumpPanel(tester, api);
+    await tester.pump();
+    await tester.pump();
+    expect(text('not set'), findsOneWidget);
+  });
+
+  testWidgets('nothing checks on its own', (tester) async {
+    final api = FakeSettingsApi();
+    await pumpPanel(tester, api);
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(minutes: 5));
+    expect(api.checks, 0);
+  });
+
+  testWidgets('check now: disabled while running, then shows the result', (tester) async {
+    final api = FakeSettingsApi()..pending = Completer();
+    await pumpPanel(tester, api);
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('check-now')));
+    await tester.pump();
+    expect(api.checks, 1);
+    expect(text('Checking...'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('check-now')), warnIfMissed: false);
+    await tester.pump();
+    expect(api.checks, 1, reason: 'second click is ignored while running');
+    api.stat = {'state': 'idle', 'running': '0.1.6', 'available': {'version': '0.1.7'}};
+    api.pending!.complete(const CheckResult(true, ''));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byKey(const ValueKey('check-line')), findsOneWidget);
+    expect(text('Update 0.1.7 is available.'), findsOneWidget);
+    expect(text('Check now'), findsOneWidget);
+  });
+
+  testWidgets('check now: up to date and refused', (tester) async {
+    final api = FakeSettingsApi();
+    await pumpPanel(tester, api);
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('check-now')));
+    await tester.pump();
+    await tester.pump();
+    expect(text('You are up to date.'), findsOneWidget);
+    api.result = const CheckResult(false, 'Access token rejected');
+    await tester.tap(find.byKey(const ValueKey('check-now')));
+    await tester.pump();
+    await tester.pump();
+    expect(text('The check failed: Access token rejected'), findsOneWidget);
+  });
+
+  testWidgets('check now is disabled while the bot is already checking', (tester) async {
+    final api = FakeSettingsApi()..stat = {'state': 'checking', 'running': '0.1.6'};
+    await pumpPanel(tester, api);
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('check-now')), warnIfMissed: false);
+    await tester.pump();
+    expect(api.checks, 0);
+  });
+}
