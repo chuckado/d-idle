@@ -409,6 +409,9 @@ func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
 				d.countSpent()
 				d.logf("auto-alloc: clvl "+fmt.Sprint(p.Level)+" -> +1 "+st.Stat+" (build "+s.Build+")", "build", s.Build)
 				return "stat " + st.Stat
+			} else if r.Code == CodeNotReady {
+				d.setWaiting("game not ready")
+				return ""
 			} else if r.Code == "busy" || r.Code == "no_verb" || r.Code == "verb_failed" || r.Code == "not_taken" || r.Code == "read_failed" || r.Code == CodeNotReady {
 				return ""
 			}

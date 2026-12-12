@@ -132,3 +132,50 @@ func TestAutoAllocSkillNoDoubleSpendAcrossRelaunch(t *testing.T) {
 		t.Fatalf("tick 2: got %q verbs=%d", got, r.verbs)
 	}
 }
+
+// staleRig gives the desk a cached player frozen at three points while the live game is reached through Fresh.
+func staleRig(t *testing.T) (*relaunchRig, context.Context) {
+	r := newRelaunchRig(t, d2.Sorceress)
+	r.f.p.StatPoints = 3
+	stale := r.f.p
+	r.d.c.Player = func() *d2.Player { q := stale; return &q }
+	r.nilAfterVerb = true
+	if rep := r.d.SpendStat(context.Background(), "vit"); rep.Code != "read_failed" || r.verbs != 1 {
+		t.Fatalf("setup: verbs=%d %+v", r.verbs, rep)
+	}
+	r.down, r.nilAfterVerb = false, false
+	return r, context.Background()
+}
+
+func TestSpendAfterReadFailedLandedVerbNotRepeated(t *testing.T) {
+	r, ctx := staleRig(t) // the fake applied the verb: the live game shows 2 points, the cache still 3
+	if rep := r.d.SpendStat(ctx, "vit"); r.verbs != 1 {
+		t.Fatalf("a point already spent must not be sent again: verbs=%d %+v", r.verbs, rep)
+	}
+}
+
+func TestSpendAfterReadFailedLostVerbRetriedOnce(t *testing.T) {
+	r, ctx := staleRig(t)
+	r.f.p.StatPoints = 3 // the verb was lost: the live game still shows the point
+	if rep := r.d.SpendStat(ctx, "vit"); !rep.OK || r.verbs != 2 {
+		t.Fatalf("a pending point is retried once: verbs=%d %+v", r.verbs, rep)
+	}
+}
+
+func TestFreshErrorInWindowRetriesUntilDeadline(t *testing.T) {
+	r := newRelaunchRig(t, d2.Sorceress)
+	r.f.p.StatPoints = 3
+	reads := 0
+	ok := r.d.c.Fresh
+	r.d.c.Fresh = func(ctx context.Context) (*d2.Player, error) {
+		reads++
+		if r.verbs > 0 {
+			return nil, context.DeadlineExceeded
+		}
+		return ok(ctx)
+	}
+	rep := r.d.SpendStat(context.Background(), "vit")
+	if rep.Code != "read_failed" || reads < 10 || r.now.Sub(time.Unix(1000, 0)) < readBackWindow {
+		t.Fatalf("an error must not end the window early: reads=%d waited=%v %+v", reads, r.now.Sub(time.Unix(1000, 0)), rep)
+	}
+}
