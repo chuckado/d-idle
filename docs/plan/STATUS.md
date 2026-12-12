@@ -554,14 +554,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7c1d97fab 12-12 10:40 `Merge agent/lanedoc: Merge branch 'main' into lanedoc` (lanedoc)
 - 68b2529f4 12-12 10:40 `Merge agent/apifields: Merge branch 'main' into 74314` (apifields)
 - 8893d0af2 12-12 10:39 `Merge agent/uiports: Merge branch 'main' into 74315` (uiports)
+- 5611413d0 12-12 10:35 `Merge branch 'main' into lanedoc` (-)
 - 8b570746d 12-12 10:35 `Merge branch 'main' into 74314` (-)
 - 8f2ae1d94 12-12 10:35 `Merge branch 'main' into 74315` (-)
 - 98fae49ae 12-12 10:34 `Merge agent/relbanner: Merge branch 'main' into 75300` (relbanner)
 - 43f8f9a13 12-12 10:34 `Merge agent/adr38b: Merge branch 'main' into TASK-74309` (adr38b)
 - 6a37e0a7b 12-12 10:33 `Merge agent/uiquests: Merge branch 'main' into 71918` (uiquests)
 - 6d174837c 12-12 10:31 `Merge branch 'main' into 75300` (-)
-- 66e651fe8 12-12 10:31 `Merge branch 'main' into TASK-74309` (-)
-- f0ac463f7 12-12 10:31 `Merge branch 'main' into 71918` (-)
 <!-- statusgen:end -->
