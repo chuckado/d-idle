@@ -46,6 +46,18 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into 1731 <!--sg:agent/monfid2-->
+- Merge branch 'main' into 2009 <!--sg:agent/codexchecks-->
+- Merge branch 'main' into 2008 <!--sg:agent/phrozenkb-->
+- Merge branch 'main' into 2007 <!--sg:agent/kooloroutes-->
+- Merge branch 'main' into 2006 <!--sg:agent/spissues-->
+- Merge branch 'main' into 2005 <!--sg:agent/kolbotclass-->
+- Merge branch 'main' into 2004 <!--sg:agent/bossscripts-->
+- Merge branch 'main' into 2003 <!--sg:agent/spgear-->
+- Merge branch 'main' into 1871 <!--sg:agent/durielhp-->
+- Merge branch 'main' into 2002 <!--sg:agent/spbuilds-->
+- Merge branch 'main' into 2241 <!--sg:agent/pinfight-->
+- Merge branch 'main' into 2240 <!--sg:agent/nestdepth-->
 - Merge branch 'main' into 1894 <!--sg:agent/arrivalcrowd-->
 - Merge branch 'main' into 74318 <!--sg:agent/tapflake-->
 - Merge branch 'main' into 74313 <!--sg:agent/nightharden-->
