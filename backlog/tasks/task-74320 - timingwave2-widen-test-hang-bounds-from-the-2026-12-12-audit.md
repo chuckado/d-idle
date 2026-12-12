@@ -16,6 +16,7 @@ card: "timingwave2"
 branch: agent/timingwave2
 lane: next
 verified: U
+result: "hang bounds widened in 7 test files (vault ratio vs control; boardmode negative settles left); count=20 passes on the worker host; vault mutation fails; not live"
 owns:
   - "internal/watch/vaultapi_test.go"
   - "internal/nav/fixemptyplan_test.go"
