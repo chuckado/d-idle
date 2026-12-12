@@ -15,9 +15,11 @@ import 'panels/settings.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
 import 'panels/vault.dart';
+import 'panels/video_panel.dart';
 import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
+import 'state/video_model.dart';
 import 'theme/tokens.dart';
 
 /// Everything the window shares: one client, one [Session] (contract check plus the one SSE stream) and the models of the
@@ -28,6 +30,7 @@ class Services {
     required this.session,
     required this.live,
     required this.liveVm,
+    this.makeVideo,
     this.makeVault,
     this.makeQuests,
     this.makeAlerts,
@@ -46,6 +49,7 @@ class Services {
         live,
         HttpLiveApi(api, questsReferer: questsReferer),
       ),
+      makeVideo: () => HttpFrameSource(api),
       makeVault: () => VaultModel(api, session: session),
       makeQuests: () => QuestsModel(api, session: session),
       makeAlerts: () => AlertsModel(api, session: session),
@@ -57,6 +61,9 @@ class Services {
   final Session session;
   final LiveModel live;
   final LiveViewModel liveVm;
+
+  /// The game video source; null leaves the Video panel out of the Live view.
+  final FrameSource Function()? makeVideo;
   final VaultModel Function()? makeVault;
   final QuestsModel Function()? makeQuests;
   final AlertsModel Function()? makeAlerts;
@@ -199,7 +206,12 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
             forceCollapsed: widget.collapsed,
             banner: LinkBanner(session: sv.session),
             content: (c, section) => switch (section) {
-              'live' => LivePanel(vm: sv.liveVm),
+              'live' => LivePanel(
+                vm: sv.liveVm,
+                video: sv.makeVideo == null
+                    ? null
+                    : VideoPanel(source: sv.makeVideo!()),
+              ),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
               'settings' => SettingsPanel(client: sv.api, session: sv.session),
               'quests' => QuestsPanel(model: sv.quests),

@@ -19,8 +19,11 @@ String agoWord(double s) => s < 5
     : '${(s / 3600).round()}h';
 
 class LivePanel extends StatelessWidget {
-  const LivePanel({super.key, required this.vm});
+  const LivePanel({super.key, required this.vm, this.video});
   final LiveViewModel vm;
+
+  /// The game video (VideoPanel); null leaves it out (tests, a bot without video wiring).
+  final Widget? video;
 
   @override
   Widget build(BuildContext context) =>
@@ -92,6 +95,7 @@ class LivePanel extends StatelessWidget {
           h.activity,
           style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
         ),
+        if (video != null) ...[gap, video!],
         gap,
         HealthStrip(health: HealthModel.from(vm.base.glance?.raw, h.raw)),
         gap,
