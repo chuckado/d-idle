@@ -75,7 +75,11 @@ class Rig {
     tester.view.physicalSize = const Size(600, 500);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    images = [for (var i = 0; i < 6; i++) await createTestImage(width: 4, height: 3)];
+    images = (await tester.runAsync(
+      () async => [
+        for (var i = 0; i < 6; i++) await createTestImage(width: 4, height: 3),
+      ],
+    ))!;
     budget = EffectsBudget(now: () => clock);
     addTearDown(budget.dispose);
     await tester.pumpWidget(
@@ -118,14 +122,15 @@ class Rig {
 }
 
 void main() {
-  testWidgets('starts when visible and focused, asks the server for the fps cap', (
-    t,
-  ) async {
-    final r = Rig(t);
-    await r.pump();
-    expect(r.src.opened, [10]);
-    expect(find.textContaining('Connecting'), findsOneWidget);
-  });
+  testWidgets(
+    'starts when visible and focused, asks the server for the fps cap',
+    (t) async {
+      final r = Rig(t);
+      await r.pump();
+      expect(r.src.opened, [10]);
+      expect(find.textContaining('Connecting'), findsOneWidget);
+    },
+  );
 
   testWidgets('shows a frame once decoded and keeps the state live', (t) async {
     final r = Rig(t);
@@ -185,6 +190,7 @@ void main() {
     await r.pump();
     r.src.c!.addError(NoFeed(404));
     await t.pump();
+    await t.pump(); // the error is delivered a microtask later
     expect(find.textContaining('No game video'), findsOneWidget);
     expect(find.byKey(const ValueKey('video-retry')), findsNothing);
     await r.elapse(const Duration(seconds: 29));
@@ -198,6 +204,7 @@ void main() {
     await r.pump();
     r.src.c!.addError(NoFeed(503));
     await t.pump();
+    await t.pump(); // the error is delivered a microtask later
     expect(find.textContaining('no picture'), findsOneWidget);
   });
 
@@ -206,6 +213,7 @@ void main() {
     await r.pump();
     r.src.c!.addError(const HttpException('video: SocketException'));
     await t.pump();
+    await t.pump(); // the error is delivered a microtask later
     expect(find.textContaining('failed'), findsOneWidget);
     expect(find.byKey(const ValueKey('video-retry')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('video-retry')));
@@ -233,14 +241,21 @@ void main() {
     r.holdDecode = true;
     await r.pump();
     for (var i = 1; i <= 20; i++) {
-      await r.elapse(const Duration(milliseconds: 200)); // slower than the cap: all accepted by the model
+      await r.elapse(
+        const Duration(milliseconds: 200),
+      ); // slower than the cap: all accepted by the model
       r.emit(i);
       await t.pump();
     }
-    expect(r.decoded, [frameOf(1)], reason: 'a second decode waits for the first');
+    expect(r.decoded, [
+      frameOf(1),
+    ], reason: 'a second decode waits for the first');
     r.gates.single.complete(r.images[0]);
     await t.pump();
-    expect(r.decoded, [frameOf(1), frameOf(20)], reason: 'only the newest waiting frame is decoded');
+    expect(r.decoded, [
+      frameOf(1),
+      frameOf(20),
+    ], reason: 'only the newest waiting frame is decoded');
     r.gates.last.complete(r.images[1]);
     await t.pump();
     expect(r.decoded.length, 2);
@@ -278,9 +293,9 @@ void main() {
   group('PartParser', () {
     const head = '--d2frame\r\nContent-Type: image/jpeg\r\nContent-Length: ';
     Uint8List msg(List<String> bodies) => Uint8List.fromList(
-      utf8.encode([
-        for (final b in bodies) '$head${b.length}\r\n\r\n$b\r\n',
-      ].join()),
+      utf8.encode(
+        [for (final b in bodies) '$head${b.length}\r\n\r\n$b\r\n'].join(),
+      ),
     );
 
     test('parts split across arbitrary chunks come out whole', () {
@@ -317,7 +332,8 @@ void main() {
     late List<HttpRequest> seen;
     late Future<void> Function(HttpRequest) handler;
     setUp(() async {
-      HttpOverrides.global = null; // flutter_test stubs HTTP; this test talks to a loopback server
+      HttpOverrides.global =
+          null; // flutter_test stubs HTTP; this test talks to a loopback server
       seen = [];
       srv = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       srv.listen((rq) {
@@ -326,10 +342,8 @@ void main() {
       });
     });
     tearDown(() => srv.close(force: true));
-    ApiClient client() => ApiClient(
-      'http://127.0.0.1:${srv.port}',
-      token: 'tok-abc',
-    );
+    ApiClient client() =>
+        ApiClient('http://127.0.0.1:${srv.port}', token: 'tok-abc');
 
     test('404 and 503 are NoFeed; other statuses are errors', () async {
       for (final (code, isNoFeed) in [(404, true), (503, true), (500, false)]) {
@@ -348,6 +362,8 @@ void main() {
     test('sends the token in the header only, asks ?fps=, yields frames, cancel closes', () async {
       final closed = Completer<void>();
       handler = (rq) async {
+        rq.response.bufferOutput =
+            false; // a streaming server: parts reach the client at once
         rq.response.headers.set(
           'Content-Type',
           'multipart/x-mixed-replace; boundary=d2frame',
@@ -375,17 +391,28 @@ void main() {
         });
       };
       final got = <String>[];
-      final sub = HttpFrameSource(client()).open(7).listen(
-        (f) => got.add(utf8.decode(f)),
-      );
+      final sub = HttpFrameSource(client())
+          .open(7)
+          .listen((f) => got.add(utf8.decode(f)));
       while (!got.contains('two')) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
       }
       final rq = seen.single;
       expect(rq.uri.path, '/stream');
       expect(rq.uri.queryParameters, {'fps': '7'});
-      expect(rq.headers.value('Auth' 'orization'), 'Bear' 'er tok-abc');
-      expect(rq.uri.toString().contains('tok-abc'), isFalse, reason: 'never in the URL');
+      expect(
+        rq.headers.value(
+          'Auth'
+          'orization',
+        ),
+        'Bear'
+        'er tok-abc',
+      );
+      expect(
+        rq.uri.toString().contains('tok-abc'),
+        isFalse,
+        reason: 'never in the URL',
+      );
       expect(got.last, 'two');
       await sub.cancel();
       await closed.future.timeout(

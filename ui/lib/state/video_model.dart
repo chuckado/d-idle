@@ -119,15 +119,21 @@ class VideoModel extends ChangeNotifier {
       return;
     }
     _armIdle();
-    if (_sub == null && state != VideoState.noFeed && state != VideoState.error) {
+    if (_sub == null &&
+        state != VideoState.noFeed &&
+        state != VideoState.error) {
       _start();
     } else if (_sub == null && _retry == null) {
       _retry = Timer(
-        state == VideoState.noFeed ? policy.noFeedRetryAfter : policy.retryAfter, () {
-        _retry = null;
-        state = VideoState.stopped;
-        _sync();
-      });
+        state == VideoState.noFeed
+            ? policy.noFeedRetryAfter
+            : policy.retryAfter,
+        () {
+          _retry = null;
+          state = VideoState.stopped;
+          _sync();
+        },
+      );
     }
   }
 
@@ -155,7 +161,9 @@ class VideoModel extends ChangeNotifier {
                   : 'The game has no picture right now.';
             } else {
               state = VideoState.error;
-              detail = e is HttpException ? e.message : e.runtimeType.toString();
+              detail = e is HttpException
+                  ? e.message
+                  : e.runtimeType.toString();
             }
             notifyListeners();
             _sync();
@@ -209,10 +217,11 @@ class PartParser {
   /// Feed bytes; returns the complete part bodies found so far. Throws [FormatException] on a part without a usable
   /// Content-Length or one larger than [maxPart].
   List<Uint8List> add(List<int> chunk) {
-    final data = (BytesBuilder(copy: false)
-          ..add(_carry)
-          ..add(chunk))
-        .takeBytes();
+    final data =
+        (BytesBuilder(copy: false)
+              ..add(_carry)
+              ..add(chunk))
+            .takeBytes();
     final out = <Uint8List>[];
     var pos = 0;
     while (true) {
@@ -266,7 +275,9 @@ class HttpFrameSource implements FrameSource {
       if (done) return;
       done = true;
       sub?.cancel();
-      http.close(force: true); // closes the socket: the server drops this viewer
+      http.close(
+        force: true,
+      ); // closes the socket: the server drops this viewer
     }
 
     c = StreamController<Uint8List>(

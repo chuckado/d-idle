@@ -58,8 +58,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
       policy: widget.policy,
       now: widget.now,
       sinceInput:
-          widget.sinceInput ??
-          () => _budget?.input.sinceInput ?? Duration.zero,
+          widget.sinceInput ?? () => _budget?.input.sinceInput ?? Duration.zero,
     )..addListener(_onModel);
     WidgetsBinding.instance.addObserver(this);
   }
@@ -77,7 +76,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
     // tickers off for reduce-motion and unfocus; there the budget and the lifecycle decide.
     _inDeps = true;
     _m.update(
-      visible: b != null || TickerMode.of(context),
+      visible: b != null || TickerMode.valuesOf(context).enabled,
       focused: _focusedNow(),
     );
     _inDeps = false;
@@ -149,10 +148,8 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
         fit: BoxFit.contain,
         filterQuality: FilterQuality.low,
       ),
-      VideoState.live || VideoState.connecting => _note(
-        t,
-        'Connecting to the game video...',
-      ),
+      VideoState.live ||
+      VideoState.connecting => _note(t, 'Connecting to the game video...'),
       VideoState.noFeed => _note(t, 'No game video. ${_m.detail}'),
       VideoState.error => Column(
         mainAxisSize: MainAxisSize.min,
@@ -165,12 +162,21 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
             child: GestureDetector(
               key: const ValueKey('video-retry'),
               onTap: _m.retry,
-              child: Text('Retry', style: TextStyle(color: t.color('gold'), fontSize: t.type('body'))),
+              child: Text(
+                'Retry',
+                style: TextStyle(
+                  color: t.color('gold'),
+                  fontSize: t.type('body'),
+                ),
+              ),
             ),
           ),
         ],
       ),
-      VideoState.stopped => _note(t, 'Game video paused while the window is inactive.'),
+      VideoState.stopped => _note(
+        t,
+        'Game video paused while the window is inactive.',
+      ),
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

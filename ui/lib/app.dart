@@ -61,6 +61,7 @@ class Services {
   final Session session;
   final LiveModel live;
   final LiveViewModel liveVm;
+
   /// The game video source; null leaves the Video panel out of the Live view.
   final FrameSource Function()? makeVideo;
   final VaultModel Function()? makeVault;
