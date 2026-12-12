@@ -32,6 +32,8 @@
 | `info` | `cmd/d2bot` training hold, pause notes | information, usually no action |
 | `stuck` | `cmd/d2bot/glancewire_reset.go` | the hero looks stuck; action: reset |
 | `journey_blocked` | `cmd/d2bot/glancewire_blocked.go` | a quest step is blocked |
+| `merc_hire` | `cmd/d2bot/mercrows.go` | the free Rogue is on offer (merc.auto 0); action: Take her (`POST /api/merc/claim`) |
+| `merc_revive` | `cmd/d2bot/mercrows.go` | the mercenary is dead; action: Revive (`POST /api/merc/revive`) when affordable |
 | `playcap` | `cmd/d2bot/playcapwire.go` | the play cap parked or will check in |
 | `points` | `cmd/d2bot/pointswire.go` | unspent points |
 | `respec` | `cmd/d2bot/respecwire.go` | a respec waits for the player |

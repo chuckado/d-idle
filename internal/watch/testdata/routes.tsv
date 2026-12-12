@@ -42,6 +42,7 @@ answer	POST	/api/lootrules/import	token
 answer	POST	/api/lootrules/preview	token
 answer	POST	/api/lootrules/undo	token
 answer	POST	/api/merc/cancel	token
+answer	POST	/api/merc/claim	token
 answer	POST	/api/merc/revive	token
 answer	POST	/api/onboarding	token
 answer	POST	/api/orderloop	token

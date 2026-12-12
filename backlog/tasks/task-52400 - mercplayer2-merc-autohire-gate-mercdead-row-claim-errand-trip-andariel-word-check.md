@@ -36,6 +36,8 @@ owns:
   - "tools/provingground/golden/"
   - "docs/automation-unlocks.md"
   - "docs/merc-wire.md"
+  - "docs/watch-api.md"
+  - "internal/watch/testdata/routes.tsv"
   - "docs/merc-revive.md"
   - "docs/knobs.md"
   - "internal/questboard/"
