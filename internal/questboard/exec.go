@@ -41,7 +41,6 @@ type StepResult struct {
 // hero ended itself (boss.Encounter.OwnExitBudget) is spent. A later StepRan of another step of the chunk cannot reset it.
 const CodeOwnExitBudget = "own_exit_budget"
 
-
 // Env is the read-only evidence of one tick. Everything is re-read each time; none of it is stored here.
 type Env interface {
 	Diff() int                        // difficulty index of the running game
