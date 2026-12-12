@@ -54,6 +54,12 @@ h2 h2miss "";    want_pass h2miss
 mk mrbr;  rec mrbr 650 3 2 80 default 3 none 6 0 $FL; rec mrbr 7250 7 3 1500 default 20 none 30 0 $FL 8000
 rec mrbr 9500 8 3 1700 default 22 none 30 0 $FL 8000;   want_pass mrbr     # 1500 s after: inside the 1800 s grace
 rec mrbr 10000 8 3 1800 default 22 none 30 0 $FL 8000;  want_fail mrbr "no merc hired 2000s after Blood Raven"
+# a merc hired then dead (merc=none again) for over the grace must NOT trip; never hired still trips (mrbr above)
+mk mrdead; rec mrdead 650 3 2 80 default 3 none 6 0 $FL; rec mrdead 9000 8 3 1500 default 22 rogue 30 0 $FL 8000
+rec mrdead 10500 9 3 1800 default 22 none 30 0 $FL 8000; rec mrdead 11000 9 3 1900 default 22 none 30 0 $FL 8000; want_pass mrdead
+# SOAK_MERC_TRIPWIRE=0 waives the check (player-managed merc policy)
+mk mrwave; rec mrwave 650 3 2 80 default 3 none 6 0 $FL; rec mrwave 7250 7 3 1500 default 20 none 30 0 $FL 8000; rec mrwave 10000 8 3 1800 default 22 none 30 0 $FL 8000
+r=$(SOAK_MERC_TRIPWIRE=0 "$here/macsoak.sh" --verdict-only "$tmp/mrwave" | sed -n 's/.* 8-tripwires=\(.*\) 9-config=.*/\1/p'); [ "$r" = PASS ] || fail "mrwave: want PASS with waiver, got $r"
 mk mrok;  rec mrok 650 3 2 80 default 3 none 6 0 $FL; rec mrok 9900 9 3 1700 default 22 rogue 30 0 $FL 8000; want_pass mrok
 mk mrmiss; rec mrmiss 650 3 2 80 default 3 none 6 0 $FL; rec mrmiss 9900 9 3 1700 default 22 "" 30 0 $FL 8000; want_fail mrmiss "merc missing"
 mk h6no;  rec h6no 650 3 2 80 default 3 none 6 0 $FL; rec h6no 21650 12 4 9000 default 60 none 30 0 $FL; want_fail h6no "Blood Raven not dead after 21600s"
