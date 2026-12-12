@@ -14,6 +14,8 @@ priority: medium
 ordinal: 1816000
 card: "priorartprocess"
 branch: agent/priorartprocess
+partial: true
+partial_reason: "REGISTER.md and the reading queue are outside owns; the sweep note proposes the changes; the next sweep card is for the coordinator"
 no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
