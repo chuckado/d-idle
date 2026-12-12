@@ -23,8 +23,8 @@ type Band struct {
 	Why      string   `json:"why"`
 }
 
-// Gates are the minimum hero stats a band needs (zero or absent means no minimum on that stat; a minimum is always
-// positive). They apply at every clvl of the band's own window. Resists are the raw values the leveler compares.
+// Gates are the minimum hero stats a band needs (absent means no minimum on that stat). Without Displayed floors a
+// zero raw minimum is a real floor; with them it means none. They apply at every clvl of the band's own window. Resists are the raw values the leveler compares.
 type Gates struct {
 	MinFire      int `json:"minFire,omitempty"`
 	MinCold      int `json:"minCold,omitempty"`
@@ -70,8 +70,10 @@ func (g *Gates) Met(h *HeroStats) bool {
 	if d := g.Displayed; d != nil && (h.Fire < d.Fire || h.Cold < d.Cold || h.Lightning < d.Lightning || h.Poison < d.Poison) {
 		return false
 	}
-	// a zero minimum is "none" (a negative displayed hero reading must not fail an unset raw floor)
-	ok := func(v, min int) bool { return min == 0 || v >= min }
+	// Raw floors stay strict (zero is a real floor: a negative resist fails the Normal minLife gates). Only a band
+	// with Displayed floors reads a zero raw minimum as unset, because its hero reading may be negative.
+	skipZero := g.Displayed != nil
+	ok := func(v, min int) bool { return (skipZero && min == 0) || v >= min }
 	return ok(h.Fire, g.MinFire) && ok(h.Cold, g.MinCold) && ok(h.Lightning, g.MinLightning) && ok(h.Poison, g.MinPoison) &&
 		ok(h.MaxLife, g.MinLife)
 }
