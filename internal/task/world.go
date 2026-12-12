@@ -1,6 +1,10 @@
 package task
 
-import "context"
+import (
+	"context"
+
+	"d2lod-bot/internal/plandata"
+)
 
 // Area is a d2 level id. Ids are from docs/goals/execution.md and catalog.md (U: verify against levels.txt at setup).
 type Area int
@@ -259,10 +263,15 @@ type Actions interface {
 	LevelTo(ctx context.Context, level int) error
 }
 
-// hireGold is the purse the merc hire step of act 2 (i 0), 3 (1) or 5 (2) waits for: the knob value when set, else def.
-func hireGold(w World, i, def int) int {
+// hireGold is the purse the merc hire step of act 2 (i 0), 3 (1) or 5 (2) waits for: the knob value when set, else
+// the dearest row the seller can show a hero of this level and difficulty (plandata.HirePriceRange).
+func hireGold(w World, i int) int {
 	if g := w.MercHireGold[i]; g > 0 {
 		return g
 	}
-	return def
+	_, hi, err := plandata.HirePriceRange([...]int{2, 3, 5}[i], w.Difficulty, w.Level)
+	if err != nil {
+		return 1 << 30 // an unknown difficulty never passes the gate; the hire step would fail on it anyway
+	}
+	return hi
 }

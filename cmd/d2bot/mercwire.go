@@ -21,6 +21,7 @@ import (
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/merc"
 	"d2lod-bot/internal/nav"
+	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/supply"
 	"d2lod-bot/internal/task"
@@ -72,10 +73,18 @@ type Hirer interface {
 	Close(ctx context.Context) error
 }
 
-const (
-	areaLutGholein  = 40  // levels.txt id (V)
-	hireQuoteNormal = 400 // Normal Desert Mercenary quote used only to size the gold farm (V docs/town.md: 360 at merc level 9)
-)
+const areaLutGholein = 40 // levels.txt id (V)
+
+// hireQuote is the Desert Mercenary price used only to size the gold farm: the dearest row a hero of this level can be
+// offered (plandata.HirePriceRange, V: Normal 350 floor, 455 at clvl 12, 875 at clvl 20). An unknown difficulty sizes
+// the farm for the Normal floor.
+func hireQuote(p *d2.Player) int {
+	_, hi, err := plandata.HirePriceRange(2, [...]string{"normal", "nightmare", "hell"}[min(max(int(p.Difficulty), 0), 2)], p.Level)
+	if err != nil {
+		return 350
+	}
+	return hi
+}
 
 // latestMercState is combat.Fighter.MercState: the state of the running wiring, an error while there is none.
 func latestMercState() (merc.MercState, error) {
@@ -482,7 +491,7 @@ func (w *mercWire) GoldFarm(s *d2.Snapshot) bool {
 		return false
 	}
 	c := mercCtx(w, s)
-	missing, price := !st.Owned, hireQuoteNormal
+	missing, price := !st.Owned, hireQuote(s.Player)
 	need := 0
 	if st.Owned && !st.Alive {
 		missing, price = true, merc.ReviveCost(max(st.Level, 1))

@@ -1,0 +1,9 @@
+{
+  "_note": "hireling.txt Version 100 rows, 1.14d (V read, docs/research/merc-hire-price-correction-2026-12-11.md section 2). price = max(gold, gold*(15*d+100)/100), d = offered level - band, offered level = max(2, clvl-5+r), r 0..4. Hell band levels are U (the Hell floors dominate at every realistic level).",
+  "acts": {
+    "1": {"normal": {"band": 3, "gold": [100, 150]}, "nightmare": {"band": 36, "gold": [6000, 7500]}, "hell": {"band": 70, "gold": [12500, 14000]}},
+    "2": {"normal": {"band": 9, "gold": [350]}, "nightmare": {"band": 43, "gold": [7900]}, "hell": {"band": 70, "gold": [15000]}},
+    "3": {"normal": {"band": 15, "gold": [1000, 1500]}, "nightmare": {"band": 49, "gold": [9500, 12000]}, "hell": {"band": 70, "gold": [21000, 27000]}},
+    "5": {"normal": {"band": 28, "gold": [9000]}, "nightmare": {"band": 58, "gold": [18000]}, "hell": {"band": 70, "gold": [32000]}}
+  }
+}
