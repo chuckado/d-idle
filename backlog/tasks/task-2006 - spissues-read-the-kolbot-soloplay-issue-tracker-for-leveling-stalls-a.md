@@ -1,11 +1,13 @@
 ---
 id: TASK-2006
-title: 'spissues: read the Kolbot-SoloPlay issue tracker for leveling stalls and deaths'
-status: To Do
+title: >-
+  spissues: read the Kolbot-SoloPlay issue tracker for leveling stalls and
+  deaths
+status: In Progress
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
-updated_date: '2026-12-05T12:00:00Z'
+updated_date: '2026-12-12T15:48:00Z'
 labels:
   - docs
   - research
@@ -17,7 +19,7 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/spissues.md"
-result: "Read all 38 tracker issues; note section 1 of reading-round2-2026-12-05.md. Mostly install and branch errors; a few stall classes (town loop, event pause, attack error) became cards 2253 and 2254. Fix commits not read. Not run in game."
+result: "Note docs/research/priorart/spissues.md: 39 issues (13 open) grouped by cause, plus fix PRs 125 (event pause, DClone hang #94/#72) and 81 read with gh; other fixes are branch moves with no commit named (U). Classes reachable by us: town loop, attack-step exception, pause without resume, build-completion predicate. Log attachments not read. Not run in game."
 verified: U
 exclusive: []
 contracts: []
