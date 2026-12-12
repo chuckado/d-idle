@@ -361,35 +361,35 @@ build-barbarian_frenzy_guide.json clvl 97: attack Frenzy|Double Swing|Attack; bu
 build-barbarian_frenzy_guide.json clvl 98: attack Frenzy|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
 build-barbarian_frenzy_guide.json clvl 99: attack Frenzy|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
 build-barbarian_frenzy_guide.json clvl 9: attack Double Swing|Attack; buffs ; auras 
-build-barbarian_melee_normal30.json clvl 10: attack Bash|Double Swing|Attack; buffs ; auras 
-build-barbarian_melee_normal30.json clvl 11: attack Bash|Double Swing|Attack; buffs ; auras 
-build-barbarian_melee_normal30.json clvl 12: attack Bash|Double Swing|Attack; buffs ; auras 
-build-barbarian_melee_normal30.json clvl 13: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 14: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 15: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 16: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 17: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 18: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 19: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 20: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 21: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 22: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 23: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-barbarian_melee_normal30.json clvl 24: attack Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
-build-barbarian_melee_normal30.json clvl 25: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
-build-barbarian_melee_normal30.json clvl 26: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
-build-barbarian_melee_normal30.json clvl 27: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
-build-barbarian_melee_normal30.json clvl 28: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
-build-barbarian_melee_normal30.json clvl 29: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-barbarian_melee_normal30.json clvl 10: attack Bash|Attack; buffs ; auras 
+build-barbarian_melee_normal30.json clvl 11: attack Bash|Attack; buffs ; auras 
+build-barbarian_melee_normal30.json clvl 12: attack Double Swing|Bash|Attack; buffs ; auras 
+build-barbarian_melee_normal30.json clvl 13: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 14: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 15: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 16: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 17: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 18: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 19: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 20: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 21: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 22: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 23: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 24: attack Frenzy|Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 25: attack Frenzy|Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 26: attack Frenzy|Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 27: attack Frenzy|Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 28: attack Frenzy|Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-barbarian_melee_normal30.json clvl 29: attack Frenzy|Double Swing|Bash|Attack; buffs [Shout]; auras 
 build-barbarian_melee_normal30.json clvl 2: attack Bash|Attack; buffs ; auras 
-build-barbarian_melee_normal30.json clvl 30: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-barbarian_melee_normal30.json clvl 30: attack Frenzy|Double Swing|Bash|Attack; buffs [Battle Orders][Shout]; auras 
 build-barbarian_melee_normal30.json clvl 3: attack Bash|Attack; buffs ; auras 
 build-barbarian_melee_normal30.json clvl 4: attack Bash|Attack; buffs ; auras 
 build-barbarian_melee_normal30.json clvl 5: attack Bash|Attack; buffs ; auras 
-build-barbarian_melee_normal30.json clvl 6: attack Bash|Double Swing|Attack; buffs ; auras 
-build-barbarian_melee_normal30.json clvl 7: attack Bash|Double Swing|Attack; buffs ; auras 
-build-barbarian_melee_normal30.json clvl 8: attack Bash|Double Swing|Attack; buffs ; auras 
-build-barbarian_melee_normal30.json clvl 9: attack Bash|Double Swing|Attack; buffs ; auras 
+build-barbarian_melee_normal30.json clvl 6: attack Bash|Attack; buffs ; auras 
+build-barbarian_melee_normal30.json clvl 7: attack Bash|Attack; buffs ; auras 
+build-barbarian_melee_normal30.json clvl 8: attack Bash|Attack; buffs ; auras 
+build-barbarian_melee_normal30.json clvl 9: attack Bash|Attack; buffs ; auras 
 build-barbarian_warcry_endgame90.json clvl 10: attack Bash|Attack; buffs ; auras 
 build-barbarian_warcry_endgame90.json clvl 11: attack Bash|Attack; buffs [Shout]; auras 
 build-barbarian_warcry_endgame90.json clvl 12: attack Bash|Attack; buffs [Shout]; auras 
@@ -2326,35 +2326,35 @@ build-sololeveling_barbarian_singer.json clvl 6: attack Attack; buffs [Shout]; a
 build-sololeveling_barbarian_singer.json clvl 7: attack Attack; buffs [Shout]; auras 
 build-sololeveling_barbarian_singer.json clvl 8: attack Attack; buffs [Shout]; auras 
 build-sololeveling_barbarian_singer.json clvl 9: attack Attack; buffs [Shout]; auras 
-build-sololeveling_barbarian_start.json clvl 10: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 11: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 12: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 13: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 14: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 15: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 16: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 17: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 18: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 19: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 20: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 21: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-sololeveling_barbarian_start.json clvl 22: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-sololeveling_barbarian_start.json clvl 23: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-sololeveling_barbarian_start.json clvl 24: attack Frenzy|Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-sololeveling_barbarian_start.json clvl 25: attack Frenzy|Bash|Double Swing|Attack; buffs [Shout]; auras 
-build-sololeveling_barbarian_start.json clvl 26: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
-build-sololeveling_barbarian_start.json clvl 27: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
-build-sololeveling_barbarian_start.json clvl 28: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
-build-sololeveling_barbarian_start.json clvl 29: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 10: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 11: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 12: attack Double Swing|Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 13: attack Double Swing|Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 14: attack Double Swing|Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 15: attack Double Swing|Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 16: attack Double Swing|Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 17: attack Double Swing|Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 18: attack Double Swing|Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 19: attack Double Swing|Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 20: attack Double Swing|Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 21: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 22: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 23: attack Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 24: attack Frenzy|Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 25: attack Frenzy|Double Swing|Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 26: attack Frenzy|Double Swing|Bash|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 27: attack Frenzy|Double Swing|Bash|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 28: attack Frenzy|Double Swing|Bash|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 29: attack Frenzy|Double Swing|Bash|Attack; buffs [Battle Orders][Shout]; auras 
 build-sololeveling_barbarian_start.json clvl 2: attack Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 30: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 30: attack Frenzy|Double Swing|Bash|Attack; buffs [Battle Orders][Shout]; auras 
 build-sololeveling_barbarian_start.json clvl 3: attack Attack; buffs ; auras 
 build-sololeveling_barbarian_start.json clvl 4: attack Attack; buffs ; auras 
 build-sololeveling_barbarian_start.json clvl 5: attack Bash|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 6: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 7: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 8: attack Bash|Double Swing|Attack; buffs ; auras 
-build-sololeveling_barbarian_start.json clvl 9: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 6: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 7: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 8: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 9: attack Bash|Attack; buffs ; auras 
 build-sololeveling_barbarian_whirlwind.json clvl 10: attack Bash|Attack; buffs [Shout]; auras 
 build-sololeveling_barbarian_whirlwind.json clvl 11: attack Bash|Attack; buffs [Shout]; auras 
 build-sololeveling_barbarian_whirlwind.json clvl 12: attack Bash|Attack; buffs [Shout]; auras 
