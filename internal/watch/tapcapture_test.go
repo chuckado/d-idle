@@ -456,36 +456,71 @@ func TestTapCaptureRelaysTheStreamAtItsOwnRate(t *testing.T) {
 	}
 }
 
-func TestTapCaptureStreamCapAndIdleEnd(t *testing.T) {
+func TestTapCaptureStreamCap(t *testing.T) {
 	frames := make(chan []byte)
 	srv, _ := streamTap(t, "", frames)
-	c, _ := TapCapture(TapOptions{URL: srv.URL, FPS: 10, Idle: 300 * time.Millisecond})
-	stop := make(chan struct{})
+	// the fake clock is read once per part (plus once at start); each read is acked so the test steps in lockstep
+	var cur atomic.Int64
+	base := time.Unix(1000, 0)
+	acks := make(chan struct{}, 1024)
+	old := tapNow
+	tapNow = func() time.Time {
+		defer func() { acks <- struct{}{} }()
+		return base.Add(time.Duration(cur.Load()))
+	}
+	t.Cleanup(func() { tapNow = old })
+	c, _ := TapCapture(TapOptions{URL: srv.URL, FPS: 10, Idle: time.Minute})
+	// a part ends where the next boundary starts, so the start needs two parts to hand over the first
 	go func() {
-		for i := 0; ; i++ {
-			select {
-			case frames <- jpegOf(t, color.RGBA{uint8(i), 0, 0, 255}):
-			case <-stop:
-				return
-			}
-			time.Sleep(10 * time.Millisecond)
-		}
+		frames <- jpegOf(t, color.RGBA{0, 0, 0, 255})
+		frames <- jpegOf(t, color.RGBA{1, 0, 0, 255})
 	}()
 	ch, err := c(t.Context())
 	if err != nil {
 		t.Fatal(err)
 	}
-	t0, n := time.Now(), 0
-	for time.Since(t0) < time.Second {
+	// the capture goroutine reads the clock once at start; part 1 is then handled when part 2 starts
+	<-acks
+	recv(t, ch)
+	const parts = 100 // a 100 fps source for one fake second against a 10 fps cap
+	got := 0
+	for i := 2; i <= parts+1; i++ {
+		cur.Store(int64(i) * int64(10*time.Millisecond))
 		select {
-		case <-ch:
-			n++
-		case <-time.After(time.Second):
+		case frames <- jpegOf(t, color.RGBA{uint8(i), 0, 0, 255}):
+		case <-time.After(30 * time.Second):
+			t.Fatal("capture stopped reading")
+		}
+		select {
+		case <-acks:
+		case <-time.After(30 * time.Second):
+			t.Fatal("capture never read the clock")
+		}
+		if i > 2 { // the ack for send i means the part before it is fully handled
+			select {
+			case <-ch:
+				got++
+			default:
+			}
 		}
 	}
-	if n > 14 || n < 6 {
-		t.Fatalf("cap 10 fps passed %d frames in 1 s", n)
+	if got < 9 || got > 11 {
+		t.Fatalf("cap 10 fps passed %d of %d parts in 1 s of fake time", got, parts)
 	}
-	close(stop) // the tap stalls: the capture ends after Idle, the page reconnects
-	waitClosed(t, ch)
+}
+
+func TestTapCaptureIdleEnd(t *testing.T) {
+	frames := make(chan []byte)
+	srv, _ := streamTap(t, "", frames)
+	c, _ := TapCapture(TapOptions{URL: srv.URL, Idle: 300 * time.Millisecond})
+	go func() {
+		frames <- jpegOf(t, color.RGBA{1, 0, 0, 255})
+		frames <- jpegOf(t, color.RGBA{2, 0, 0, 255})
+	}()
+	ch, err := c(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	recv(t, ch)
+	waitClosed(t, ch) // the tap stalls: the capture ends after Idle, the page reconnects
 }

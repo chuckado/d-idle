@@ -19,6 +19,8 @@ owns:
   - "docs/research/priorart/kolbotclass.md"
 exclusive: []
 contracts: []
+branch: "agent/kolbotclass"
+result: "docs/research/priorart/kolbotclass.md: all five per-class attack files read in full from a local kolbot clone (restructure, f74106d); answers by class with V/U tags and file lines; proposes P001 to V and two new rows; offline, not verified against the live game."
 ---
 
 ## Description
@@ -29,6 +31,6 @@ Why: register row P001 is a High relevance source we only skimmed or never opene
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
-- [ ] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
+- [x] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
+- [x] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
 <!-- AC:END -->
