@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 865 | 207 | 51 | 5 | 360 | 0 | 242 | 24% | 2026-12-12 | 225 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 865 | 207 | 51 | 5 | 360 | 0 | 242 | 24% | 2026-12-12 | 223 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-10 Backlog and merge tooling | 37 | 27 | 3 | 0 | 5 | 0 | 2 | 73% | 2026-12-12 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 109 | 27 | 1 | 3 | 0 | 19 | 69% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
