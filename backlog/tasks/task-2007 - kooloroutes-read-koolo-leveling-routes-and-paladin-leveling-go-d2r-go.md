@@ -1,11 +1,11 @@
 ---
 id: TASK-2007
 title: 'kooloroutes: read Koolo leveling routes and paladin_leveling.go (D2R, Go)'
-status: To Do
+status: In Progress
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
-updated_date: '2026-12-05T12:00:00Z'
+updated_date: '2026-12-12T15:54:00Z'
 labels:
   - docs
   - research
