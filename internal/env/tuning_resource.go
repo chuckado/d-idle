@@ -34,6 +34,7 @@ type ResourceTuning struct {
 	TripMinGold int
 	FutileStep  int
 	TripHealPct int
+	HealPortalPct int // a heal-only trip (no potion reason) goes by town portal only below this life %; above it the hero walks (near town) or rests; 0 = off (old rule: every heal trip portals)
 
 	MercDeadPack int
 
@@ -100,7 +101,7 @@ func DefaultResourceTuning() ResourceTuning {
 		RestStartManaPct: 60, CastsPerMonster: 3, RestMaxSec: 45, EngageLifePct: 65, MinEngageLifePct: 40, RetreatDanger: 2, HPReserve: 1,
 		EconomyManaPct: 40, MeleeMinLifePct: 50, MeleeMaxPack: 3, LowManaWaitMs: 700, WaitMaxSec: 8, BackoffMaxSteps: 8, IdleBasicClvl: 12,
 		PoorGold: 150, ReserveGold: 30, PotionGoldPct: 80, HPFirst: 3, MPFirst: 2,
-		TripHPMin: 1, TripMPMin: 0, TripMinGold: 60, FutileStep: 100, TripHealPct: 50,
+		TripHPMin: 1, TripMPMin: 0, TripMinGold: 60, FutileStep: 100, TripHealPct: 50, HealPortalPct: 35,
 		MercDeadPack: 2,
 		FleeLifePct:  50, KitTPGold: 100, KitPotionGold: 30, PovertyMargin: 60, PovertyLevels: 4,
 		RetreatBelt: 0, RetreatCountPack: 1, ManaPaysCasts: 3, MinFieldBeltPct: 0,
