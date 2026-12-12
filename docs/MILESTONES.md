@@ -51,7 +51,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-18 Upstream PRs (decomp) | 159 | 109 | 27 | 1 | 3 | 0 | 19 | 69% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 130 | 122 | 0 | 0 | 2 | 0 | 6 | 94% | 2026-12-12 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac, TASK-65216 videofpsfix |
 | m-21 Bot core and arbiter | 167 | 133 | 3 | 1 | 16 | 0 | 11 | 80% | 2026-12-12 | 20 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
-| m-23 Lab ops and tooling | 66 | 25 | 3 | 1 | 2 | 0 | 35 | 38% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
+| m-23 Lab ops and tooling | 67 | 25 | 3 | 1 | 2 | 0 | 36 | 37% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
 | m-24 Research and reviews | 94 | 63 | 7 | 3 | 4 | 0 | 16 | 67% | 2026-12-12 | 5 | TASK-25738 setupfail, TASK-50100 brokehero, TASK-32631 cfgscope |
 | m-1 Friends build | 58 | 50 | 0 | 0 | 1 | 0 | 3 | 86% | 2026-12-11 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-14 Proving Ground and lab | 138 | 119 | 5 | 0 | 8 | 0 | 4 | 86% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
