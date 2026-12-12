@@ -3,7 +3,10 @@ package boss
 import (
 	"context"
 	"errors"
+	"os"
 	"testing"
+
+	"d2lod-bot/internal/data"
 )
 
 func run2(t *testing.T, name string, f *fake, o Opts) (Result, error) {
@@ -167,5 +170,34 @@ func TestSummonerTeleportsToAnchorWhenAvailable(t *testing.T) {
 func TestDurielDoesNotTeleport(t *testing.T) {
 	if duriel().Anchor.Teleport {
 		t.Error("Duriel script must not use Teleport in the lair (docs/fixlair.md)")
+	}
+}
+
+// Duriel's Normal life as spawned is 3,995 (V run base row, docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md
+// R11). 4,757 is the MonStats HP percent column, not hit points. Skips where the install is absent.
+func TestDurielNormalLifeIsNotTheTablePercent(t *testing.T) {
+	const install = "/tmp/d2mpq"
+	if _, err := os.Stat(install + "/d2data.mpq"); err != nil {
+		t.Skip("no real install at " + install)
+	}
+	db, err := data.Open(install, t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := db.MonsterByClassID(ClassDuriel)
+	if m == nil {
+		t.Fatalf("class %d (Duriel) missing from monstats", ClassDuriel)
+	}
+	got := db.ScaledHP(m, data.Normal, m.Level[data.Normal])
+	t.Logf("Duriel level %d HPMax %v scaled %d", m.Level[data.Normal], m.HPMax, got)
+	if got != 3995 {
+		t.Errorf("Duriel Normal life = %d, want 3995", got)
+	}
+	if got == 4757 {
+		t.Error("4757 is the HP percent column, not life")
+	}
+	// The script timeout must not be tuned to the wrong figure: 15 minutes for 3,995 life is generous.
+	if s := duriel(); s.Timeout <= 0 {
+		t.Errorf("Duriel script has no timeout")
 	}
 }
