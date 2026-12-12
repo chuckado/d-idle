@@ -3,6 +3,7 @@ package bot
 import (
 	"strings"
 
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/readiness"
 )
 
@@ -30,7 +31,7 @@ func (r *Runner) ReadinessHero() (readiness.Hero, string, bool) {
 		Resist:     readiness.Resists{Fire: p.Resist.Fire, Cold: p.Resist.Cold, Lightning: p.Resist.Lightning, Poison: p.Resist.Poison},
 		MaxBonus:   readiness.Resists{Fire: p.MaxResist.Fire, Cold: p.MaxResist.Cold, Lightning: p.MaxResist.Lightning, Poison: p.MaxResist.Poison},
 		AbsorbPct:  readiness.Resists{Fire: p.Absorb.FirePct, Cold: p.Absorb.ColdPct, Lightning: p.Absorb.LightningPct},
-		Basis:      readiness.DefaultResistBasis,
+		Basis:      resistBasis(p),
 		Potions:    w.Potions,
 		RepairPct:  -1,
 	}, r.areaName(p.Area), true
@@ -64,4 +65,12 @@ func (r *Runner) readinessResistGap() int {
 		return 0
 	}
 	return g
+}
+
+// resistBasis is the readiness basis of p.Resist: the numbers as shown when the backend reports the char panel value.
+func resistBasis(p *d2.Player) readiness.ResistBasis {
+	if p.ResistShown {
+		return readiness.ResistWithPenalty
+	}
+	return readiness.DefaultResistBasis
 }

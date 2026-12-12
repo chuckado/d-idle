@@ -305,6 +305,7 @@ func (b *builder) playerStats(pl *d2.Player, st, p obj) {
 		rp.derived(a.name, how)
 	}
 	if res := st.sub("res"); res != nil {
+		pl.ResistShown = true // V-d2d: a no-gear Nightmare hero reads -40 (docs/research/player-resist-raw-vs-displayed-2026-12-11.md)
 		pl.Resist.Fire, _ = res.int("fire")
 		pl.Resist.Cold, _ = res.int("cold")
 		pl.Resist.Lightning, _ = res.int("light")
