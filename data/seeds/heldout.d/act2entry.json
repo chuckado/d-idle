@@ -1,0 +1,13 @@
+{
+ "act2entry_from_save": {
+  "key": "act2entry",
+  "decided": "2026-12-12 (coordinator brief, card act2entry)",
+  "registered_before_any_run": true,
+  "claim": "A hero started from its earned before_andariel save (pre.from_save, zero setup writes) kills Andariel, hops with Warriv to Lut Gholein and the act2_entry split saves the Act 2 entry state; fresh seeds",
+  "seeds": {
+   "sorc-act2entry-from-earned-save": [3620, 3621, 3622, 3623, 3624, 3625, 3626, 3627],
+   "pal-act2entry-from-earned-save": [3630, 3631, 3632, 3633, 3634, 3635, 3636, 3637]
+  },
+  "judge": "runner boss_killed and Entered Lut Gholein lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}

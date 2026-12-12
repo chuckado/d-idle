@@ -12,6 +12,7 @@
    {"id": "andariel",    "title": "Andariel",                  "quest": "sisters_to_slaughter"}
   ]},
   {"act": 2, "splits": [
+   {"id": "act2_entry", "title": "Entered Lut Gholein (Act 2 town)", "quest": "sisters_to_slaughter", "when": {"after": "sisters_to_slaughter", "before": "radament", "min_clvl": 18, "area": 40}},
    {"id": "radament",    "title": "Radament's Lair",           "quest": "radament", "optional": true},
    {"id": "staff",       "title": "The Horadric Staff",        "quest": "horadric_staff"},
    {"id": "arcane",      "title": "The Arcane Sanctuary",      "quest": "arcane_sanctuary", "optional": true},
