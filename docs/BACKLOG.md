@@ -2916,6 +2916,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - stack19c: 0.1.9 stack order with the death-rules member (TASK-71910, merged 2026-12-11, acceptance 1 of 1): docs only: 0.1.9 stack order, conflicts, recert plan; nothing built or run live (not verified live) <!--sg:agent/stack19c-->
 - fwvault: Vault grid with tooltip and rarity glow (TASK-69116, merged 2026-12-11, acceptance 3 of 3): Vault grid (ui/lib/panels/vault.dart), rarity glow FragmentProgram + effects budget (ui/lib/effects/glow.dart, assets/shaders/glow.frag), tooltip after 400 ms from /api/vault/item tipView (row fallback), keyboard cursor, loading/empty/error states, 6 goldens ... <!--sg:agent/fwvault-->
 - uisignfix: clear CI env in TestMacappUIIsOptional (TASK-71919, merged 2026-12-12, acceptance 1 of 1): test now clears CI and GITHUB_ACTIONS; old body fails and new passes with CI=true on the worker host; not live <!--sg:agent/uisignfix-->
+- relfix: didle-release sign and draft skipped when mac is skipped (TASK-74302, merged 2026-12-12, acceptance 2 of 2): sign and draft now run after build when mac is skipped (S: from run 48937721000 jobs vs dry-run 48473981981; not redispatched yet) <!--sg:agent/relfix-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

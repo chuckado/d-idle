@@ -46,7 +46,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 842 | 203 | 45 | 2 | 360 | 0 | 232 | 24% | 2026-12-12 | 254 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
-| m-10 Backlog and merge tooling | 36 | 27 | 3 | 0 | 5 | 0 | 1 | 75% | 2026-12-12 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
+| m-10 Backlog and merge tooling | 37 | 27 | 3 | 0 | 5 | 0 | 2 | 73% | 2026-12-12 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 109 | 27 | 0 | 3 | 0 | 20 | 69% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 129 | 122 | 0 | 0 | 2 | 0 | 5 | 95% | 2026-12-12 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac, TASK-65216 videofpsfix |

@@ -128,6 +128,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
+.github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
@@ -1270,6 +1271,7 @@ tools/darklaunch/test_check.py  credit-runner  utcdate
 tools/darklaunch/test_expiring.py  credit-runner  redfix
 tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  gateglobs
+tools/didle-gate-check_test.sh  credit-runner  relfix
 tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/emu/cf_council.py  credit-runner  councilfix
