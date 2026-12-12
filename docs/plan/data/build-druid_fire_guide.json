@@ -195,11 +195,6 @@
     {
      "skill": "Eruption",
      "points": 1
-    },
-    {
-     "skill": "Eruption",
-     "points": 1,
-     "quest": "radament"
     }
    ]
   },
@@ -207,6 +202,11 @@
    "clvl": 16,
    "vitality": 5,
    "skills": [
+    {
+     "skill": "Eruption",
+     "points": 1,
+     "quest": "radament"
+    },
     {
      "skill": "Oak Sage",
      "points": 1

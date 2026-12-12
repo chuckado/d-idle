@@ -1643,26 +1643,26 @@ build-paladin_hammerdin_guide.json clvl 14: attack Smite|Attack; buffs ; auras M
 build-paladin_hammerdin_guide.json clvl 15: attack Smite|Attack; buffs ; auras Might
 build-paladin_hammerdin_guide.json clvl 16: attack Smite|Attack; buffs ; auras Might
 build-paladin_hammerdin_guide.json clvl 17: attack Smite|Attack; buffs ; auras Might
-build-paladin_hammerdin_guide.json clvl 18: attack Blessed Hammer|Smite|Attack; buffs ; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 19: attack Blessed Hammer|Smite|Attack; buffs ; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 20: attack Blessed Hammer|Smite|Attack; buffs ; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 21: attack Blessed Hammer|Smite|Attack; buffs ; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 22: attack Blessed Hammer|Smite|Attack; buffs ; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 23: attack Blessed Hammer|Smite|Attack; buffs ; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 24: attack Blessed Hammer|Smite|Attack; buffs ; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 25: attack Blessed Hammer|Smite|Attack; buffs ; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 26: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 27: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 28: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 29: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
+build-paladin_hammerdin_guide.json clvl 18: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 19: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 20: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 21: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 22: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 23: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 24: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 25: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 26: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 27: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 28: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 29: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
 build-paladin_hammerdin_guide.json clvl 2: attack Attack; buffs ; auras Might
-build-paladin_hammerdin_guide.json clvl 30: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 31: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 32: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 33: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 34: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 35: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
-build-paladin_hammerdin_guide.json clvl 36: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Concentration|Might
+build-paladin_hammerdin_guide.json clvl 30: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 31: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 32: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 33: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 34: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 35: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-paladin_hammerdin_guide.json clvl 36: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
 build-paladin_hammerdin_guide.json clvl 37: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
 build-paladin_hammerdin_guide.json clvl 38: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
 build-paladin_hammerdin_guide.json clvl 39: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
