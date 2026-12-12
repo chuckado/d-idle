@@ -472,6 +472,7 @@
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
+| uiwinlin | proposed | - | `docs/research/flutter-windows-linux-plan-2026-12-12.md` | - |
 | handoff3 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -533,14 +534,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 01f44f245 12-12 08:48 `Merge agent/uiwinlin: Merge branch 'main' into uiwinlin` (uiwinlin)
 - 6419ed60a 12-12 08:48 `Merge agent/handoff3: Merge branch 'main' into handoff3` (handoff3)
 - e8b471672 12-12 08:48 `Merge agent/recert19: Merge branch 'main' into recert19` (recert19)
+- d2c61486d 12-12 08:43 `Merge branch 'main' into uiwinlin` (-)
 - bebd3e8e2 12-12 08:43 `Merge branch 'main' into handoff3` (-)
 - b5d26c7d3 12-12 08:43 `Merge branch 'main' into recert19` (-)
 - e4253bb83 12-12 00:55 `Merge agent/relfix: didle-release: sign and draft run when mac is skipped` (relfix)
 - 46a255660 12-12 00:34 `Merge agent/uisignfix: uisignfix: clear CI env in TestMacappUIIsOptional` (uisignfix)
 - 1f3bd806c 12-11 23:34 `Merge agent/fwvault: Merge branch 'main' into 69116` (fwvault)
 - 46125f6de 12-11 23:32 `Merge branch 'main' into 69116` (-)
-- a5a51e725 12-11 23:32 `Merge agent/stack19c: Merge branch 'main' into stack19c` (stack19c)
-- 0dfea3bf4 12-11 23:31 `Merge branch 'main' into stack19c` (-)
 <!-- statusgen:end -->
