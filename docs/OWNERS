@@ -466,6 +466,7 @@ docs/probes/m4-act2-arming-fix.md  credit-runner  m4relaunch
 docs/probes/m4-navstuck-2800-2026-12-10.md  credit-runner  navstuck
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
+docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md  credit-runner  rel017main
 docs/probes/mac-soak-runF-abort-2026-12-10.md  credit-runner  runfabort
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
@@ -523,8 +524,11 @@ docs/probes/town-npc-presets-2026-12-04.md  credit-runner  townnpcpreset
 docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md  pro-runner  gatelines
+docs/probes/update-drill-real-2026-12-11-macos.md  credit-runner  rel017main
 docs/probes/update-drill-standin-2026-12-10.md  pro-runner  gatelines
 docs/probes/vendor-restock-2026-12-11.md  credit-runner  decompnext2
+docs/probes/waiver-G1-0.1.7-2026-12-11.md  credit-runner  rel017main
+docs/probes/waiver-G2-0.1.7-2026-12-11.md  credit-runner  rel017main
 docs/probes/windows-smoke-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/windows-soak-0.1.6-2026-12-10.md  credit-runner  winpsfix
@@ -619,6 +623,7 @@ docs/releases/0.1.6-neo-checklist.md  credit-runner  neocheck
 docs/releases/0.1.7-draft.md  credit-runner  trayfix
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
+docs/releases/0.1.7.md  credit-runner  rel017main
 docs/releases/0.1.8-draft.md  credit-runner  notes018e
 docs/releases/0.1.8-draft.md  credit-runner  notes018f
 docs/releases/0.1.8-draft.md  credit-runner  notes018g
@@ -1272,8 +1277,10 @@ internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/vault.js  credit-runner  w-tidy1
 internal/watch/web/vault.json  credit-runner  w-tidy1
 release/gates.json  credit-runner  gateglobs
+release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
+release/release.json  credit-runner  rel017main
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
