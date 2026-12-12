@@ -19,6 +19,7 @@ owns:
   - "docs/research/priorart/spgear.md"
 exclusive: []
 contracts: []
+result: "Note docs/research/priorart/spgear.md: DynamicTiers.js read whole, ItemOverrides equip loop and 3 Config tier blocks read, CharmEquip and Mercenary only partly (listed). Offline, no live run. Owner rule respected: score usable as advisor only."
 ---
 
 ## Description
@@ -29,6 +30,6 @@ Why: register row P006 is a High relevance source we only skimmed or never opene
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
-- [ ] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
+- [x] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
+- [x] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
 <!-- AC:END -->
