@@ -39,6 +39,11 @@ type glanceDeps struct {
 	Points     func() *points.Desk            // the points desk (pointswire.go); nil result: none
 	PlayCap    func() *playcap.Cap            // the play-time cap (playcapwire.go); nil result: none
 	RouteLevel func() (task.RouteLevel, bool) // the road guard's level numbers (traininghold.go)
+	// MercClaimOffer: the free Rogue is on offer and the bot waits for the player (merc.auto 0, mercrows.go).
+	MercClaimOffer func() bool
+	// MercManual and MercView: the dead merc's row (mercrows.go).
+	MercManual func() bool
+	MercView   func() (merc.PlayerView, *mercWire)
 }
 
 // useGlance binds the bot's sources to the Hub. No rig, no Hub or no runner: nothing (the lights stay "unknown").
@@ -75,7 +80,9 @@ func useGlance(rig *ladderRig, r *bot.Runner, db *data.DB, levelerBuild string, 
 				return nil
 			}
 			return ref.pc
-		}}
+		}, MercClaimOffer: r.MercClaimOffer, MercManual: r.MercManual, MercView: mercAPIAdapter{}.view}
+	order := r.OrderMercClaim
+	mercClaimFn.Store(&order)
 	for _, f := range glanceExtra {
 		f(&src, deps)
 	}

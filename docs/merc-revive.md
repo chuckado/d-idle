@@ -20,6 +20,7 @@ Same ladder as the other player commands (`docs/inventory-actions.md`, "Priority
 ## API (`internal/watch/mercapi.go`)
 - `GET /api/merc` (viewer): `{schema: "watch.merc/1", state: alive|dead|none, price, gold, need, button {action request|cancel|none, label, enabled, reason}, request {state, reason, at}}`. `none` also covers "not read yet".
 - `POST /api/merc/revive {}` and `POST /api/merc/cancel {}` on the answer listener with the gates of the repair routes (origin list, token or passcode cookie, JSON, small body, unknown fields refused). A refusal is 409 with `code` and `error` (`state`, `queued`, `none`, `off`). 503 `off` until the desk is bound; with the merc policy off the adapter answers `state: none` and code `off`.
+- `POST /api/merc/claim {}` (card mercplayer, docs/automation-unlocks.md): the player's order for Kashya's free Rogue; 409 `state` unless Blood Raven is dead on Normal and no merc was seen; 404 if the desk has no claim part. With `merc.auto` 0 the bot revives only on `POST /api/merc/revive`; the purse share `merc.revivePursePct` and the quest spend cap never block that order (`mercWire.order`).
 - Goldens: `internal/watch/testdata/merc_*_{Paladin,Sorceress}.json`. V: `TestMercRoutesGatesAndGoldens`.
 
 ## Files and interfaces others must know

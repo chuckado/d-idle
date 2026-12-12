@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"d2lod-bot/internal/apppreset"
 	"d2lod-bot/internal/automation"
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/env"
@@ -47,12 +48,19 @@ func automationPost(g *automation.Gate, cfg bot.Config) bot.AutoPost {
 	}
 	return func(t *env.Tuning, playerSet func(string) bool) {
 		for k, v := range g.Knobs() {
-			if _, set := cfg.Tuning[k]; set || playerSet(k) {
+			// cfg carries the app preset, so a preset default of this very key (merc.auto 0) is not "the config file named it".
+			if v0, set := cfg.Tuning[k]; (set && !presetDefault(k, v0)) || playerSet(k) {
 				continue
 			}
 			_ = bot.ApplyOverrides(t, map[string]float64{k: v})
 		}
 	}
+}
+
+// presetDefault says the value is exactly what the app preset lays for the key, so an earned automation may replace it.
+func presetDefault(k string, v float64) bool {
+	p, ok := apppreset.DIdleTuning[k]
+	return ok && p == v
 }
 
 // scanSaves records the feats of every character save in dir (heroes played before this feature, or on another start of the

@@ -1,5 +1,5 @@
 // Package automation is the earned-automation framework of ADR 0036: which player choices the bot may make for a hero,
-// unlocked by a hero feat (Baal killed on a difficulty) or, once enough heroes of the account have the same feat, for every
+// unlocked by a hero feat (a boss killed on a difficulty) or, once enough heroes of the account have the same feat, for every
 // hero of the account. The catalog is data (data/unlocks/automations.json); the account ledger is an append-only file;
 // each unlocked automation is a per-hero switch, default On. docs/automation-unlocks.md.
 package automation
@@ -11,6 +11,7 @@ import (
 	"sort"
 
 	unlockdata "d2lod-bot/data/unlocks"
+	"d2lod-bot/internal/quest"
 )
 
 // Feat is what a hero has to have done. Kind boss_killed is the only one so far.
@@ -84,7 +85,7 @@ func Parse(b []byte) (Catalog, error) {
 			return c, fmt.Errorf("automation: duplicate id %q", a.ID)
 		case len(a.Knobs) == 0:
 			return c, fmt.Errorf("automation: %q turns on no knob", a.ID)
-		case a.Feat.Kind != "boss_killed" || a.Feat.Boss != "baal" || a.Feat.Difficulty < 0 || a.Feat.Difficulty > 2:
+		case a.Feat.Kind != "boss_killed" || quest.BossQuest(a.Feat.Boss) == "" || a.Feat.Difficulty < 0 || a.Feat.Difficulty > 2:
 			return c, fmt.Errorf("automation: %q has an unsupported feat %+v", a.ID, a.Feat)
 		}
 		seen[a.ID] = true

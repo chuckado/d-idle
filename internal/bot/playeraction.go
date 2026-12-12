@@ -122,8 +122,9 @@ const errandBackoff = 5 * time.Minute
 // Cain, stash moves and the identify of stash items) and the hero is in the field. It comes right after the player's own actions in runGoal, so it outranks the routine
 // chores. Once in town the same playerActionStep runs the errand. The walk home is Town.ToTown, as the claim trip's.
 func (r *Runner) errandTripStep(ctx context.Context, snap *d2.Snapshot, c control) bool {
+	claim := MercClaimOrder.Load() && r.mercManual() && r.mercClaimable() // the player's free Rogue claim is an errand too
 	k, ok := r.d.PlayerGear.(playerKinds)
-	if !ok || r.d.Town == nil || snap == nil || snap.Player == nil || snap.Player.InTown() || k.ErrandsWaiting() == 0 {
+	if r.d.Town == nil || snap == nil || snap.Player == nil || snap.Player.InTown() || !(claim || ok && k.ErrandsWaiting() > 0) {
 		return false
 	}
 	l := &r.loop
@@ -134,7 +135,9 @@ func (r *Runner) errandTripStep(ctx context.Context, snap *d2.Snapshot, c contro
 		return false
 	}
 	what := "errand"
-	if ek, ok := r.d.PlayerGear.(errandKinder); ok && ek.ErrandKind() != "" {
+	if claim {
+		what = "claim the free Rogue"
+	} else if ek, ok := r.d.PlayerGear.(errandKinder); ok && ek.ErrandKind() != "" {
 		what = ek.ErrandKind()
 	}
 	r.setWhy(WhyPlayerItems, "what", what)

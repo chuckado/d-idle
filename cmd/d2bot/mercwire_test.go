@@ -68,6 +68,7 @@ func testWire(t *testing.T, rd merc.Reader, rev Reviver) (*mercWire, *bytes.Buff
 	dt := env.DefaultTuning()
 	tune := &dt
 	tune.Merc.Enabled = 1
+	tune.Merc.AutoHire = 1          // the older tests hire by themselves; merc.autoHire 0 has its own tests
 	tune.Resource.GearDecisions = 1 // legacy: the older tests strip a geared merc; the player-only gate has its own test
 	e := &env.Env{Tune: tune, Log: slog.New(slog.NewTextHandler(&buf, nil))}
 	w := newMercWire(e, rd, rev, fakeCat{})
@@ -114,6 +115,7 @@ func TestKnobOffLeavesSeamsAndHookAlone(t *testing.T) {
 	}
 	// knob on but not a d2d env: still nothing
 	tune.Merc.Enabled = 1
+	tune.Merc.AutoHire = 1 // the older tests hire by themselves; merc.autoHire 0 has its own tests
 	if _, wrapped := s2.Town(e, nil).(*mercTown); wrapped {
 		t.Error("wrapped a non-d2d env")
 	}
@@ -717,6 +719,7 @@ func TestFighterSeamGetsTheMercStateOnlyWithTheKnob(t *testing.T) {
 		t.Error("field rules installed with the knob off")
 	}
 	tune.Merc.Enabled = 1
+	tune.Merc.AutoHire = 1 // the older tests hire by themselves; merc.autoHire 0 has its own tests
 	latestMerc.Store(nil)
 	s.Fighter(e, nil)
 	if cb.MercState == nil {

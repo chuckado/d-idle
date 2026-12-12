@@ -189,7 +189,7 @@ func (g *Gate) ObserveAs(hero string, r quest.Reader, hardcore bool, now time.Ti
 	}
 	var added []Feat
 	for _, f := range g.Cat.Feats() {
-		st, err := quest.BaalDead(r, f.Difficulty)
+		st, err := quest.BossDead(r, f.Boss, f.Difficulty)
 		if err != nil {
 			return added, err
 		}

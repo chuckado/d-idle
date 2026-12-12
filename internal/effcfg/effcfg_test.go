@@ -235,7 +235,7 @@ func TestResolveFailsClosedOnMissingPin(t *testing.T) {
 // The app dump lists the earned automations as locked by default, with every knob at its locked value; the lab dump has none.
 func TestAppDumpShowsLockedAutomations(t *testing.T) {
 	c := appConfig(t)
-	if len(c.Unlocks) != 3 {
+	if len(c.Unlocks) != 4 {
 		t.Fatalf("unlocks: %+v", c.Unlocks)
 	}
 	for _, u := range c.Unlocks {
