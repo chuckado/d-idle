@@ -1,7 +1,7 @@
 ---
 id: TASK-2041
 title: 'farmband: level banded farm schedule as data with Tal Rasha and Act 2 bridge'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -16,13 +16,16 @@ card: "farmband"
 no_milestone: "prior art follow-up from priorartother; the coordinator picks the milestone"
 branch: agent/farmband
 lane: next
-verified: U
 owns:
   - "internal/plandata/farmband.go"
   - "internal/plandata/farmband.json"
   - "internal/plandata/farmband_test.go"
 exclusive: []
 contracts: []
+result: "Closed by owner popup 2026-12-12: the farm band table is already on main; the held bandfix card refines it; not verified live."
+evidence: "internal/plandata/farmband.go, farmband.json, farmband_test.go; internal/bot/plan_farmband.go; tuning_leveler.go"
+verified: offline
+closed_by: owner popup 2026-12-12
 ---
 
 ## Description
