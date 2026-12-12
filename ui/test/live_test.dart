@@ -156,8 +156,10 @@ void main() {
     });
     tearDown(() => srv.close(force: true));
 
-    HttpLiveApi api(String token) =>
-        HttpLiveApi(ApiClient('http://127.0.0.1:${srv.port}', token: token));
+    HttpLiveApi api(String token) => HttpLiveApi(
+      ApiClient('http://127.0.0.1:${srv.port}', token: token),
+      answerAddr: 'http://127.0.0.1:${srv.port}',
+    );
 
     test('the body is the row body, the route is the row route', () async {
       await api('tok').post(
@@ -172,6 +174,45 @@ void main() {
       expect(seen.single['body'], '{"why":"gear"}');
       expect(seen.single['ctype'], 'application/json');
       expect(seen.single['auth'], '${'Bearer'} tok');
+    });
+
+    test('posts go to the answer port the server advertises', () async {
+      final view = await HttpServer.bind('127.0.0.1', 0);
+      addTearDown(() => view.close(force: true));
+      final viewSeen = <String>[];
+      view.listen((rq) async {
+        viewSeen.add('${rq.method} ${rq.uri}');
+        rq.response.statusCode = 200;
+        if (rq.uri.path == '/api/config') {
+          rq.response.write('{"answerPort":${srv.port}}');
+        }
+        await rq.response.close();
+      });
+      final a = HttpLiveApi(
+        ApiClient('http://127.0.0.1:${view.port}', token: 'tok'),
+        answerAddr: '',
+      );
+      await a.post(Verb({'label': 'x', 'post': '/api/answer'}));
+      await a.post(Verb({'label': 'x', 'post': '/api/orders'}));
+      expect(viewSeen, ['GET /api/config']);
+      expect(seen.map((e) => e['path']), ['/api/answer', '/api/orders']);
+    });
+
+    test('the answer address override wins over the server', () async {
+      final view = await HttpServer.bind('127.0.0.1', 0);
+      addTearDown(() => view.close(force: true));
+      var viewHits = 0;
+      view.listen((rq) async {
+        viewHits++;
+        await rq.response.close();
+      });
+      final a = HttpLiveApi(
+        ApiClient('http://127.0.0.1:${view.port}', token: 'tok'),
+        answerAddr: 'http://127.0.0.1:${srv.port}/',
+      );
+      await a.post(Verb({'label': 'x', 'post': '/api/confirm'}));
+      expect(viewHits, 0);
+      expect(seen.single['path'], '/api/confirm');
     });
 
     test('a row without a body sends none', () async {
