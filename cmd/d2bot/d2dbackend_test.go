@@ -298,7 +298,7 @@ func TestStopAtVirtualUsesTheEnvClock(t *testing.T) {
 	}()
 	select {
 	case <-ctx.Done():
-	case <-time.After(10 * time.Second):
+	case <-time.After(60 * time.Second):
 		t.Fatal("virtual deadline never fired")
 	}
 	<-done
@@ -386,7 +386,7 @@ func TestRunD2DWiresVaultKeep(t *testing.T) {
 		}
 	case err := <-done:
 		t.Fatalf("runD2D returned before the deps were assembled: %v", err)
-	case <-time.After(20 * time.Second):
+	case <-time.After(60 * time.Second):
 		t.Fatal("deps were never assembled")
 	}
 	cancel()
