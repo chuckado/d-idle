@@ -4,12 +4,12 @@
 import 'dart:io';
 
 import 'package:didle_ui/app.dart';
-import 'package:didle_ui/data/client.dart';
 import 'package:didle_ui/effects/budget.dart';
-import 'package:didle_ui/state/live_model.dart';
 import 'package:didle_ui/theme/tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'wire_support.dart';
 
 Future<void> shell(WidgetTester tester, Size size, {bool? collapsed}) async {
   tester.view.physicalSize = size;
@@ -22,7 +22,7 @@ Future<void> shell(WidgetTester tester, Size size, {bool? collapsed}) async {
   await tester.pumpWidget(
     DidleApp(
       tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
-      model: LiveModel(ApiClient('http://127.0.0.1:1')),
+      services: testServices(),
       budget: b,
       collapsed: collapsed,
     ),

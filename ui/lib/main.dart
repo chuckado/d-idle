@@ -1,6 +1,7 @@
-// d.idle native window, slice one: the live hero status panel over the bot's local API.
-// Env: D2_API (base URL, default the watch port), D2_TOKEN (access token, never argv), SHOT_OUT (write one PNG of the
-// window once data arrived, then exit: the in-app screenshot harness).
+// d.idle native window: the shell (Live, Vault, Quests, Settings) over one shared client and one SSE connection.
+// Env: DIDLE_UI_ADDR (base URL, default the watch port), DIDLE_UI_TOKEN (access token, never argv; D2_API and D2_TOKEN
+// still work with a deprecation note), SHOT_OUT (write one PNG of the window once the Live view has data, then exit: the
+// in-app screenshot harness), D2_VIEW=vault and D2_BENCH=vault (measurement windows of the Vault grid alone).
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -9,9 +10,10 @@ import 'package:flutter/widgets.dart';
 
 import 'app.dart';
 import 'data/client.dart';
+import 'data/token.dart';
+import 'live/live_main.dart' show shootLive;
 import 'panels/vault.dart';
 import 'shot.dart';
-import 'state/live_model.dart';
 import 'theme/tokens.dart';
 
 Future<void> main() async {
@@ -20,10 +22,7 @@ Future<void> main() async {
   final tokens = Tokens.parse(
     await rootBundle.loadString('assets/tokens.json'),
   );
-  final api = ApiClient(
-    env['D2_API'] ?? 'http://127.0.0.1:8890',
-    token: env['D2_TOKEN'] ?? '',
-  );
+  final cenv = ClientEnv.withLegacy(env, note: (m) => stderr.writeln(m));
   final out = env['SHOT_OUT'];
   if (env['D2_BENCH'] == 'vault') {
     runVaultBench(tokens);
@@ -31,7 +30,7 @@ Future<void> main() async {
   }
   if (env['D2_VIEW'] == 'vault') {
     final vm = VaultModel(
-      api,
+      ApiClient(cenv.addr, tokenSource: cenv.token),
       initialCursor: int.tryParse(env['D2_HOVER'] ?? ''),
     );
     runApp(
@@ -44,15 +43,18 @@ Future<void> main() async {
     vm.run();
     return;
   }
-  final model = LiveModel(api);
+  final sv = Services.fromEnv(
+    cenv,
+    questsReferer: env['D2_QUESTS_REF'] ?? '',
+  );
   runApp(
     RepaintBoundary(
       key: shotKey,
-      child: DidleApp(tokens: tokens, model: model),
+      child: DidleApp(tokens: tokens, services: sv),
     ),
   );
-  if (out != null && out.isNotEmpty) shootWhenReady(model, out);
-  model.run();
+  if (out != null && out.isNotEmpty) shootLive(sv.liveVm, out);
+  sv.start();
 }
 
 /// Vault shot: waits for the items, then for the tooltip of the cursor cell (400 ms delay plus the item fetch), shoots, quits.

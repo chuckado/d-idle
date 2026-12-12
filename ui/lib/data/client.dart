@@ -67,6 +67,10 @@ class ApiClient {
   final HttpClient _http;
   bool _closed = false;
 
+  /// The current token, for the few callers that build their own request (the Live view's posts). Never log it.
+  Secret get secret => _source();
+  bool get hasToken => !_source().isEmpty;
+
   /// The token goes only in the request header, never in the URL, so no proxy or access log of the URL has it.
   Future<HttpClientResponse> _open(
     String path,

@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../data/client.dart';
+import '../data/session.dart';
 import '../effects/glow.dart';
 import '../theme/tokens.dart';
 
@@ -78,8 +79,12 @@ class VaultModel extends ChangeNotifier {
     this.api, {
     this.retry = const Duration(seconds: 2),
     this.initialCursor,
+    this.session,
   });
   final ApiClient? api;
+
+  /// The window's shared connection: when given, no stream of its own and the client is not closed here.
+  final Session? session;
 
   /// Cell to put the cursor on at first paint (screenshot and measurement harness, env D2_HOVER).
   final int? initialCursor;
@@ -91,6 +96,7 @@ class VaultModel extends ChangeNotifier {
   final _tips = <String, VaultTip>{};
   bool _stop = false;
   Timer? _debounce;
+  StreamSubscription<Change>? _sub;
 
   @visibleForTesting
   void seed(List<VaultItem> its, {int? total}) {
@@ -109,6 +115,26 @@ class VaultModel extends ChangeNotifier {
 
   /// Loads, then re-loads on every SSE change; reconnects after [retry]. Never throws.
   Future<void> run() async {
+    final sess = session;
+    if (sess != null) {
+      _sub = sess.changes.listen((c) {
+        if (!c.has('vault')) return;
+        _debounce?.cancel();
+        _debounce = Timer(const Duration(milliseconds: 300), () async {
+          try {
+            await load();
+          } catch (e) {
+            if (items.isEmpty) fail('$e');
+          }
+        });
+      });
+      try {
+        await load();
+      } catch (e) {
+        if (items.isEmpty) fail('$e');
+      }
+      return;
+    }
     while (!_stop) {
       try {
         await load();
@@ -159,7 +185,8 @@ class VaultModel extends ChangeNotifier {
   void dispose() {
     _stop = true;
     _debounce?.cancel();
-    api?.close();
+    _sub?.cancel();
+    if (session == null) api?.close();
     super.dispose();
   }
 }
@@ -225,7 +252,7 @@ class _VaultPanelState extends State<VaultPanel> {
 
   KeyEventResult _key(FocusNode n, KeyEvent e) {
     if (e is KeyUpEvent) return KeyEventResult.ignored;
-    BudgetScope.of(context).poke();
+    budgetPoke(context);
     final count = m.items.length;
     if (count == 0) return KeyEventResult.ignored;
     final cur = _cursor.value ?? -1;
@@ -358,7 +385,7 @@ class _VaultPanelState extends State<VaultPanel> {
           autofocus: true,
           onKeyEvent: _key,
           child: Listener(
-            onPointerHover: (_) => BudgetScope.of(c).poke(),
+            onPointerHover: (_) => budgetPoke(c),
             onPointerDown: (_) => _focus.requestFocus(),
             child: Stack(
               clipBehavior: Clip.none,

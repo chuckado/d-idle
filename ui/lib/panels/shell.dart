@@ -28,9 +28,13 @@ class Shell extends StatefulWidget {
     required this.content,
     this.initial = 'live',
     this.forceCollapsed,
+    this.banner,
   });
   final Widget Function(BuildContext, String section) content;
   final String initial;
+
+  /// Shown above the content of every section (the link state); null or an empty box when all is well.
+  final Widget? banner;
 
   /// Tests and the screenshot harness pin the sidebar; null means by width, toggled by the user.
   final bool? forceCollapsed;
@@ -111,12 +115,20 @@ class _ShellState extends State<Shell> {
                 Expanded(
                   child: ColoredBox(
                     color: t.color('bg'),
-                    child: Align(
-                      alignment: Alignment.topLeft,
-                      child: Padding(
-                        padding: EdgeInsets.all(t.space('x6')),
-                        child: widget.content(c, _sel),
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        ?widget.banner,
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Padding(
+                              padding: EdgeInsets.all(t.space('x6')),
+                              child: widget.content(c, _sel),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

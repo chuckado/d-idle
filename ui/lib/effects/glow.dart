@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/tokens.dart';
+import 'budget.dart' as app show EffectsScope;
 
 enum Rarity { normal, low, superior, magic, rare, set, unique, crafted }
 
@@ -111,6 +112,24 @@ class BudgetScope extends InheritedNotifier<EffectsBudget> {
       c.dependOnInheritedWidgetOfExactType<BudgetScope>()!.notifier!;
 }
 
+/// The pulse may run: the standalone [BudgetScope] when there is one (the vault-only window, goldens), else the window's
+/// app-wide effects budget (idle, unfocused and reduce-motion pause it there). Depends on whichever scope answers.
+bool glowAllowed(BuildContext c) {
+  final own = c.dependOnInheritedWidgetOfExactType<BudgetScope>();
+  if (own != null) return own.notifier!.animating;
+  return app.EffectsScope.maybeOf(c)?.glowActive ?? false;
+}
+
+/// Key or pointer input that the focused widget handled itself (so the scope's own listener did not see it).
+void budgetPoke(BuildContext c) {
+  final own = c.dependOnInheritedWidgetOfExactType<BudgetScope>();
+  if (own != null) {
+    own.notifier!.poke();
+  } else {
+    app.EffectsScope.maybeOf(c)?.noteInput();
+  }
+}
+
 /// Paints a rarity glow behind [child], outside its box by [pad]. A rarity without glow, a shader that cannot load, or a
 /// reduced budget all end in the same plain rim, never an error.
 class RarityGlow extends StatefulWidget {
@@ -162,7 +181,7 @@ class _RarityGlowState extends State<RarityGlow> {
     final run =
         widget.frozenAt == null &&
         hasGlow(widget.rarity) &&
-        BudgetScope.of(context).animating;
+        glowAllowed(context);
     if (run && _timer == null) {
       const step = 1000 ~/ glowFps;
       _timer = Timer.periodic(

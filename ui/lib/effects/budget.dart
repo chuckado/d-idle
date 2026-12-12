@@ -152,6 +152,8 @@ class EffectsScope extends StatefulWidget {
 
   static EffectsBudget of(BuildContext c) =>
       c.dependOnInheritedWidgetOfExactType<_Inherited>()!.budget;
+  static EffectsBudget? maybeOf(BuildContext c) =>
+      c.dependOnInheritedWidgetOfExactType<_Inherited>()?.budget;
 
   @override
   State<EffectsScope> createState() => _EffectsScopeState();

@@ -5,6 +5,9 @@ import 'dart:io';
 
 const envToken = 'DIDLE_UI_TOKEN';
 const envAddr = 'DIDLE_UI_ADDR';
+/// The first-slice names, still honoured as a fallback.
+const legacyEnvAddr = 'D2_API';
+const legacyEnvToken = 'D2_TOKEN';
 const defaultAddr = 'http://127.0.0.1:8890';
 
 /// A token that redacts itself. Use [reveal] only where the header is set.
@@ -39,5 +42,27 @@ class ClientEnv {
     String get(String k) => (env ?? Platform.environment)[k] ?? '';
     final a = get(envAddr);
     return ClientEnv(a.isEmpty ? defaultAddr : a, () => Secret(get(envToken)));
+  }
+
+  /// [ClientEnv.fromEnv] plus the old first-slice names: D2_API and D2_TOKEN are used only where the DIDLE_UI_ name is
+  /// absent, and [note] gets one line saying so (the line never contains a value).
+  factory ClientEnv.withLegacy(
+    Map<String, String>? env, {
+    void Function(String)? note,
+  }) {
+    String get(String k) => (env ?? Platform.environment)[k] ?? '';
+    final legacyAddr = get(envAddr).isEmpty && get(legacyEnvAddr).isNotEmpty;
+    final legacyTok = get(envToken).isEmpty && get(legacyEnvToken).isNotEmpty;
+    if (legacyAddr || legacyTok) {
+      note?.call(
+        'deprecated: $legacyEnvAddr and $legacyEnvToken are read only as a fallback; set $envAddr and $envToken',
+      );
+    }
+    return ClientEnv(
+      get(envAddr).isNotEmpty
+          ? get(envAddr)
+          : (get(legacyEnvAddr).isNotEmpty ? get(legacyEnvAddr) : defaultAddr),
+      () => Secret(get(envToken).isNotEmpty ? get(envToken) : get(legacyEnvToken)),
+    );
   }
 }

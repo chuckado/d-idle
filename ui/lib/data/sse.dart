@@ -112,10 +112,14 @@ class SseChange extends SseSignal {
 
 /// The stream (re)connected. [gap] is true when the hello seq is above the last seq seen, or below it (the engine
 /// restarted and its counter began again): either way the caller re-fetches every view.
+///
+/// Contract 1.4 servers say it themselves: `resumed:true` (the missed changes follow as `change` events, no gap) or
+/// `gap:true` (the cursor is out of the ring or ahead of the head). Without those keys (a first connect, an older
+/// server) the seq comparison above decides.
 class SseHello extends SseSignal {
-  const SseHello(this.seq, {required this.gap});
+  const SseHello(this.seq, {required this.gap, this.resumed = false});
   final int seq;
-  final bool gap;
+  final bool gap, resumed;
 }
 
 /// The connection broke; a retry is scheduled after [wait].
@@ -263,7 +267,9 @@ SseSignal? _signal(SseEvent e, int lastSeq) {
   final seq = (j?['seq'] as num?)?.toInt() ?? int.tryParse(e.id) ?? 0;
   switch (e.event) {
     case 'hello':
-      return SseHello(seq, gap: lastSeq >= 0 && seq != lastSeq);
+      final resumed = j?['resumed'] == true;
+      final gap = j?['gap'] == true || (!resumed && lastSeq >= 0 && seq != lastSeq);
+      return SseHello(seq, gap: gap, resumed: resumed);
     case 'change':
       final t = j?['topics'];
       return SseChange(seq, [
