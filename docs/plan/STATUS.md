@@ -493,6 +493,7 @@
 | flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
 | adr38b | proposed | - | `docs/adr/0038-flutter-second-toolchain.md` | - |
 | 75300 | in-progress | - | `docs/releases/0.1.7.md` | - |
+| flsettings | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_test.dart` | - |
 | nightharden | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
 | apifields | proposed | - | `internal/selfupdate/engine.go`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/watch-api.md`<br>`docs/contracts/watch-api/vq.md` | - |
 | uiports | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/wire_test.dart` | - |
@@ -557,6 +558,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8c2d95764 12-12 11:03 `Merge agent/uisettings: Merge branch 'main' into flsettings` (uisettings)
+- 14e95ba7f 12-12 11:00 `Merge branch 'main' into flsettings` (-)
+- 4b50cb971 12-12 10:53 `Merge origin/main into agent/uisettings (keep Quests and Settings)` (-)
 - 4f39c504e 12-12 10:50 `Merge agent/arrivalcrowd: Merge branch 'main' into 1894` (arrivalcrowd)
 - 331806141 12-12 10:50 `Merge agent/tapflake: Merge branch 'main' into 74318` (tapflake)
 - ed25cf532 12-12 10:49 `Merge agent/nightharden: Merge branch 'main' into 74313` (nightharden)
@@ -564,7 +568,4 @@
 - b47de6eb6 12-12 10:46 `Merge branch 'main' into 1894` (-)
 - 053454598 12-12 10:46 `Merge branch 'main' into 74318` (-)
 - 4b16baf9a 12-12 10:46 `Merge branch 'main' into 74313` (-)
-- d9b960e7e 12-12 10:46 `Merge branch 'main' into 74308` (-)
-- 7c1d97fab 12-12 10:40 `Merge agent/lanedoc: Merge branch 'main' into lanedoc` (lanedoc)
-- 68b2529f4 12-12 10:40 `Merge agent/apifields: Merge branch 'main' into 74314` (apifields)
 <!-- statusgen:end -->
