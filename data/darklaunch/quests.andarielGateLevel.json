@@ -6,8 +6,8 @@
  "enable_criteria": "The paired arms level.fresh-andariel-b-andy11 and level.fresh-andariel-sorc-b-andy11 against their -b controls: kill rate not lower, deaths and vmin to the kill read per docs/research/andy11-arm-2026-12-09.md; the owner then decides the row value.",
  "owner": "coordinator",
  "review_by": "2026-12-12",
- "status": "by_design",
- "note": "Lab lever for the paired arms only (scenario knob); the actgates.json row is the shipped state. Owner decides the row value after the arms.",
+ "status": "default-on",
+ "note": "Graduated 2026-12-11 (card deathrules): the knob default is 11, owner decision for 0.1.9; 0 restores the actgates.json row (18).",
  "flip_plan": {
   "instance": "questy",
   "bundle": "andariel-gate",

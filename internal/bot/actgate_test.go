@@ -199,3 +199,35 @@ func TestActGateAndarielLevelKnob(t *testing.T) {
 		}
 	}
 }
+
+// Card deathrules R4 (owner decision 2026-12-11): at the DEFAULT tuning the Andariel gate no longer asks clvl 18; a clvl 11 hero
+// meets the level item, for a melee and a caster class.
+func TestActGateAndarielLevelDefaultIsEleven(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			g, _, _ := smBoardRig(t, class, func(*env.Tuning) {})
+			g.w.set(func(w *world) { w.level, w.maxL, w.life = 11, 1400, 1400 })
+			g.w.belt(101, 102, 103, 104, 105, 106, 107, 108)
+			g.r.SetQuestMargin(func(s *d2.Snapshot, boss, diff string, potions int) (questboard.Hero, *questboard.Encounter, bool) {
+				h := questboard.Hero{Class: class.String(), Level: s.Player.Level, MercHired: true, MercAlive: true, Potions: 8}
+				if boss == "" {
+					return h, nil, true
+				}
+				return h, &questboard.Encounter{Name: boss, Kind: "boss", Best: 3, Low: 2, Known: true}, true
+			})
+			g.run()
+			defer g.finish()
+			g.waitFor("snapshot", func() bool { return g.r.QuestClass() != "" })
+			q, c := sistersAndariel(t, g.r)
+			rd, ok := g.r.QuestReadiness(q, c)
+			if !ok {
+				t.Fatal("no readiness")
+			}
+			for _, r := range rd.Reasons {
+				if r.Code == "gate_level" {
+					t.Fatalf("clvl 11 is short of the default gate: %+v", rd.Reasons)
+				}
+			}
+		})
+	}
+}
