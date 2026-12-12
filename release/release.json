@@ -1,8 +1,9 @@
 {
-  "version": "0.1.7",
-  "seq": 8,
-  "channel": "stable",
+  "version": "0.1.8",
+  "seq": 9,
+  "channel": "rc",
   "min_updatable_from": "0.1.0",
   "data_schema": 1,
-  "notes": "Stable release. Same program, game engine and data as the 0.1.6 release candidate; only the version, update sequence and channel changed. d.idle mode on by default, gold features on, class default plans, and an Updates section in Settings and Setup (automatic checks off by default). 0.1.4 on Linux and Windows needs one manual reinstall. Linux needs glibc 2.38 or newer."
+  "notes": "Release candidate (test version) for 0.1.8. Andariel evidence is still pending and the update from 0.1.7 has not been run on a real machine; use it only on the rc update channel. Fixes a crash after a game relaunch when points are spent, and a race when the gear tables are extracted. Config hash unchanged.",
+  "prerelease": true
 }
