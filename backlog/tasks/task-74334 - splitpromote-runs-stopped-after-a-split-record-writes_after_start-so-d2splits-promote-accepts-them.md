@@ -16,6 +16,7 @@ no_milestone: "act2entry follow-up, coordinator brief 2026-12-12"
 branch: agent/splitpromote
 lane: next
 verified: U
+result: "splitStopResult (cmd/d2scenario/splitwatch.go) writes state.writes_after_start from the run ledger count (-1 unknown, never 0) on the D2SCEN_STOP_AFTER_SPLIT path; test TestSplitStopResultRecordsLedgerCount (0,1,4,-1). Unit-tested only, not verified live: promotion of the act2_entry snapshots needs a rerun with this runner."
 owns:
   - "cmd/d2scenario/splitwatch.go"
   - "cmd/d2scenario/splitwatch_test.go"
