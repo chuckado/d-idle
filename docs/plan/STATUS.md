@@ -513,6 +513,7 @@
 | tyraeldoor | proposed | - | `docs/research/decomp-tyrael-door-2026-12-12.md` | - |
 | navracefast | proposed | - | `internal/nav/transition_acts_test.go`<br>`internal/nav/coverage_test.go`<br>`internal/nav/execpairs_test.go`<br>`internal/nav/transition_test.go` | - |
 | uiqueryfix | proposed | - | `ui/lib/data/client.dart`<br>`ui/test/api_client_test.dart` | - |
+| flvideo | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/video_panel_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/macos` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -572,6 +573,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 34d21527c 12-12 18:00 `Merge agent/uivideo: Merge branch 'main' into 74341` (uivideo)
+- 2de267b1d 12-12 17:58 `Merge branch 'main' into 74341` (-)
 - fbf79788f 12-12 17:32 `Merge agent/act2nav: Merge branch 'main' into 74333` (act2nav)
 - d20723edb 12-12 17:31 `Merge branch 'main' into 74333` (-)
 - 443e639e8 12-12 17:17 `Merge agent/act2fix: act2sorckit: Sorceress mana kit in the Duriel stepexec drill (data only)` (act2fix)
@@ -580,6 +583,4 @@
 - ed96c5623 12-12 16:40 `Merge branch 'main' into 74333` (-)
 - 7c56755c7 12-12 16:12 `Merge agent/navracefast: navracefast: card result` (navracefast)
 - 60e131645 12-12 15:24 `Merge agent/tyraeldoor: tyraeldoor: decomp of Tyrael's door (object 153), game.exe vs d2d` (tyraeldoor)
-- c8b24e810 12-12 15:03 `Merge branch 'main' into 74333` (-)
-- c46f968f4 12-12 15:02 `Merge agent/uijournal: fljournal: read-only Journal section, goldens regenerated on the Mac` (uijournal)
 <!-- statusgen:end -->
