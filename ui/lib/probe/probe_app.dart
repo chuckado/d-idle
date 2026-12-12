@@ -18,7 +18,8 @@ class ProbeField extends StatefulWidget {
 }
 
 class _ProbeFieldState extends State<ProbeField> {
-  late final TextEditingController _c = widget.controller ?? TextEditingController();
+  late final TextEditingController _c =
+      widget.controller ?? TextEditingController();
   final _f = FocusNode();
   TextEditingValue? _last;
 
@@ -69,7 +70,12 @@ class _ProbeFieldState extends State<ProbeField> {
 }
 
 class ProbeApp extends StatefulWidget {
-  const ProbeApp({super.key, required this.tokens, required this.budget, this.onField});
+  const ProbeApp({
+    super.key,
+    required this.tokens,
+    required this.budget,
+    this.onField,
+  });
   final Tokens tokens;
   final EffectsBudget budget;
   final void Function(String)? onField;
@@ -97,7 +103,9 @@ class _ProbeAppState extends State<ProbeApp> {
             initial: 'settings',
             content: (c, s) => s == 'settings'
                 ? ProbeField(onEvent: widget.onField)
-                : SectionStub(title: sections.firstWhere((x) => x.id == s).label),
+                : SectionStub(
+                    title: sections.firstWhere((x) => x.id == s).label,
+                  ),
           ),
         ),
       ),

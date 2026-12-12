@@ -32,13 +32,20 @@ Future<void> main() async {
   Directory(out).createSync(recursive: true);
   final mode = envOr('PROBE_MODE', 'glow');
   final off = envOr('PROBE_BUDGET', 'on') == 'off';
-  final tokens = Tokens.parse(await rootBundle.loadString('assets/tokens.json'));
+  final tokens = Tokens.parse(
+    await rootBundle.loadString('assets/tokens.json'),
+  );
   final budget = EffectsBudget(
     policy: off
         ? const EffectsPolicy(glowIdleAfter: Duration(days: 1), maxGlowFps: 60)
         : const EffectsPolicy(),
   );
-  runApp(RepaintBoundary(key: _key, child: ProbeApp(tokens: tokens, budget: budget)));
+  runApp(
+    RepaintBoundary(
+      key: _key,
+      child: ProbeApp(tokens: tokens, budget: budget),
+    ),
+  );
   if (mode == 'glow') {
     await _glow(budget, out, off);
   } else {
@@ -52,18 +59,26 @@ Future<void> _glow(EffectsBudget b, String out, bool off) async {
   final frames = <List<Object>>[]; // phase, build us, raster us, total us
   SchedulerBinding.instance.addTimingsCallback((l) {
     for (final t in l) {
-      frames.add([phase, t.buildDuration.inMicroseconds, t.rasterDuration.inMicroseconds, t.totalSpan.inMicroseconds]);
+      frames.add([
+        phase,
+        t.buildDuration.inMicroseconds,
+        t.rasterDuration.inMicroseconds,
+        t.totalSpan.inMicroseconds,
+      ]);
     }
   });
   final flips = <List<Object>>[];
   var last = b.glowActive;
-  final poll = Stream<void>.periodic(const Duration(milliseconds: 50)).listen((_) {
-    if (b.glowActive != last) {
-      last = b.glowActive;
-      flips.add([_now(), last, phase]);
-    }
-  });
-  await Future<void>.delayed(const Duration(seconds: 4)); // window creation and resize
+  final poll = Stream<void>.periodic(const Duration(milliseconds: 50))
+      .listen((_) {
+        if (b.glowActive != last) {
+          last = b.glowActive;
+          flips.add([_now(), last, phase]);
+        }
+      });
+  await Future<void>.delayed(
+    const Duration(seconds: 4),
+  ); // window creation and resize
   final marks = <String, int>{};
   phase = 'active';
   marks['active_start'] = _now();
@@ -78,14 +93,16 @@ Future<void> _glow(EffectsBudget b, String out, bool off) async {
   marks['end'] = _now();
   await poll.cancel();
   final size = ui.PlatformDispatcher.instance.views.first;
-  File('$out/glow_${off ? 'off' : 'on'}.json').writeAsStringSync(jsonEncode({
-    'budget': off ? 'off' : 'on',
-    'marks': marks,
-    'flips': flips,
-    'frames': frames,
-    'dpr': size.devicePixelRatio,
-    'physical': [size.physicalSize.width, size.physicalSize.height],
-  }));
+  File('$out/glow_${off ? 'off' : 'on'}.json').writeAsStringSync(
+    jsonEncode({
+      'budget': off ? 'off' : 'on',
+      'marks': marks,
+      'flips': flips,
+      'frames': frames,
+      'dpr': size.devicePixelRatio,
+      'physical': [size.physicalSize.width, size.physicalSize.height],
+    }),
+  );
 }
 
 // Pixel run (hex RGB) across the divider at logical x = sidebar width, on a row inside the empty content area.
@@ -100,25 +117,45 @@ Future<Map<String, Object>> _capture(double ratio, String? png) async {
   final run = <String>[];
   for (var x = x0; x < x0 + 6; x++) {
     final o = (y * img.width + x) * 4;
-    run.add([for (var k = 0; k < 3; k++) raw.getUint8(o + k).toRadixString(16).padLeft(2, '0')].join());
+    run.add(
+      [
+        for (var k = 0; k < 3; k++)
+          raw.getUint8(o + k).toRadixString(16).padLeft(2, '0'),
+      ].join(),
+    );
   }
   if (png != null) {
     final p = await img.toByteData(format: ui.ImageByteFormat.png);
     File(png).writeAsBytesSync(p!.buffer.asUint8List());
   }
-  return {'ratio': ratio, 'img': [img.width, img.height], 'divider_x0': x0, 'run': run};
+  return {
+    'ratio': ratio,
+    'img': [img.width, img.height],
+    'divider_x0': x0,
+    'run': run,
+  };
 }
 
 Future<void> _scale(String out) async {
   final res = <Map<String, Object>>[];
   final view = ui.PlatformDispatcher.instance.views.first;
-  for (final at in [3, 5, 6.5, 8.2]) { // seconds after start: initial 1280x800, then D2_RESIZE steps
-    await Future<void>.delayed(Duration(milliseconds: (at * 1000).round()) - Duration(milliseconds: _sinceStart()));
+  for (final at in [3, 5, 6.5, 8.2]) {
+    // seconds after start: initial 1280x800, then D2_RESIZE steps
+    await Future<void>.delayed(
+      Duration(milliseconds: (at * 1000).round()) -
+          Duration(milliseconds: _sinceStart()),
+    );
     final b = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
     final w = b.size.width.round(), h = b.size.height.round();
-    final entry = <String, Object>{'logical': [w, h], 'native_dpr': view.devicePixelRatio, 'captures': []};
+    final entry = <String, Object>{
+      'logical': [w, h],
+      'native_dpr': view.devicePixelRatio,
+      'captures': [],
+    };
     for (final r in [1.0, 1.5, 2.0, view.devicePixelRatio]) {
-      (entry['captures'] as List).add(await _capture(r, r == 2.0 ? '$out/win_${w}x${h}_2x.png' : null));
+      (entry['captures'] as List).add(
+        await _capture(r, r == 2.0 ? '$out/win_${w}x${h}_2x.png' : null),
+      );
     }
     res.add(entry);
   }
