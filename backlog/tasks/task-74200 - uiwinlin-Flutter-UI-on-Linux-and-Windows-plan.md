@@ -20,6 +20,7 @@ owns:
   - "docs/research/flutter-windows-linux-plan-2026-12-12.md"
 exclusive: []
 contracts: []
+result: "Plan doc written; docs only, nothing built or run (not verified live)."
 ---
 
 ## Description
