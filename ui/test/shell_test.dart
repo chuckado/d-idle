@@ -1,12 +1,14 @@
 import 'dart:io';
 
 import 'package:didle_ui/app.dart';
-import 'package:didle_ui/data/client.dart';
 import 'package:didle_ui/effects/budget.dart';
-import 'package:didle_ui/state/live_model.dart';
+import 'package:didle_ui/panels/live.dart';
+import 'package:didle_ui/panels/vault.dart';
 import 'package:didle_ui/theme/tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'wire_support.dart';
 
 Future<void> pumpShell(WidgetTester tester, Size size) async {
   tester.view.physicalSize = size;
@@ -19,7 +21,7 @@ Future<void> pumpShell(WidgetTester tester, Size size) async {
   await tester.pumpWidget(
     DidleApp(
       tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
-      model: LiveModel(ApiClient('http://127.0.0.1:1')),
+      services: testServices(),
       budget: b,
     ),
   );
@@ -39,13 +41,21 @@ void main() {
     tester,
   ) async {
     await pumpShell(tester, const Size(1280, 800));
-    expect(find.textContaining('coming soon'), findsNothing);
+    expect(find.byType(LivePanel), findsOneWidget);
+    expect(find.byType(VaultPanel), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Vault: coming soon'), findsOneWidget);
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    expect(find.byType(VaultPanel), findsOneWidget);
+    expect(find.byType(LivePanel), findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('coming soon'), findsNothing);
+    expect(find.text('Quests: coming soon'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Settings: coming soon'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // wraps to Live
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(LivePanel), findsOneWidget);
   });
 
   testWidgets(

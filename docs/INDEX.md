@@ -48,6 +48,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0035-one-system-mode-keyed-variables.md](adr/0035-one-system-mode-keyed-variables.md): 0035: One difficulty-agnostic system, mode-keyed variables (hardcore)
 - [0036-idle-vs-play-balance.md](adr/0036-idle-vs-play-balance.md): 0036: The agency contract: the hero survives on its own, the choices are the player's until earned
 - [0037-release-gates-and-night-window.md](adr/0037-release-gates-and-night-window.md): 0037: Release gates for the soaks and the night window
+- [0038-flutter-second-toolchain.md](adr/0038-flutter-second-toolchain.md): 0038: Dart and Flutter as the second toolchain, for the d.idle native UI only
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -733,6 +734,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0.1.6-neo-checklist.md](releases/0.1.6-neo-checklist.md): 0.1.6 rc: check on the MacBook Neo before Publish (status: current for the 0.1.6 release candidate. Source: docs/releases/0.1.6.md, CHANGELOG 0.1.6,...)
 - [0.1.6.md](releases/0.1.6.md): d.idle 0.1.6 (release candidate) (status: release notes prepared for the cut; nothing is tagged or published yet. Decisions:...)
 - [0.1.7-draft.md](releases/0.1.7-draft.md): d.idle 0.1.7 (draft) (status: draft notes for the stable build; nothing is tagged or published. Replaces nothing yet: 0.1.6.md stays the...)
+- [0.1.7.md](releases/0.1.7.md): d.idle 0.1.7 (status: notes for the 0.1.7 release, prepared on the local release branch; nothing is tagged or published until...)
 - [0.1.8-draft.md](releases/0.1.8-draft.md): d.idle 0.1.8 (draft) (status: draft notes; nothing is tagged or published. Owner decision 2026-12-11: cut as a release candidate (rc),...)
 - [next-draft.md](releases/next-draft.md): Friends release notes: draft for the next cut (status: DRAFT. The version number is not chosen (the owner picks it at cut time). Covers what merged on main after...)
 - [repair.md](repair.md): Manual repair (TASK-226, repairmanual) and the repair trip (TASK-303, repairtrip) (status: since 2026-11-11 "Repair now" is a TRIP, not a wait for the next town visit (user decision, section "The...)
@@ -1198,7 +1200,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [guarded-proposals.md](process/guarded-proposals.md): Guarded-file proposals from the roadmap decisions (2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
 - [gui-drill-isolation.md](process/gui-drill-isolation.md): GUI drill isolation
 - [hammerdin-support.md](process/hammerdin-support.md): Paladin Hammerdin: what the engine plays, and what a later card must build (status: current (card hammer1, 2026-11-20; Fable roadmap Q8, class 3 after the Sorceress fire build and the...)
-- [handoff-2026-12-12.md](process/handoff-2026-12-12.md): Handoff for Saturday 2026-12-12 (read this first) (status: current, docs only. Rewritten Friday 2026-12-11 about 22:30 EST from the coordinator log...)
+- [handoff-2026-12-12.md](process/handoff-2026-12-12.md): Handoff for Saturday 2026-12-12 (read this first) (status: current, docs only. Refreshed Saturday 2026-12-12 at about 01:00 EST from the coordinator log...)
 - [held-merge-rehearsal-2026-12-10.md](process/held-merge-rehearsal-2026-12-10.md): Held 0.1.8 merge rehearsal, 2026-12-10 (status: one-off record. Rehearsed on a throwaway branch off origin/main (e1fc1b206), never pushed or queued; held...)
 - [hooks.md](process/hooks.md): Hooks (change card `hooks`) (status: current since OpenSpec removal stage 5 (2026-11-04): changecheck and `openspec/` are gone; the pre-push...)
 - [input-verbs2.md](process/input-verbs2.md): Input verbs, second set: buy, sell, waypoint, portal, pickup (Q13, ADR 0021; 2026-11-21) (status: candidate. Fork branch `didle/input-verbs2-20261121` (private remote only, never upstream without the...)
@@ -1251,6 +1253,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [queuespeed.md](process/queuespeed.md): Queue speed changes (TASK-312) (status: current. Source: docs/research/merge-queue-profile-2026-11-11.md. Code lives in the ops repo...)
 - [quiet-worker-gaming-mode.md](process/quiet-worker-gaming-mode.md): Gaming mode for the worker host (options A and D of the quiet-worker analysis) (status: current. Follows `docs/process/quiet-worker-options-2026-12-11.md` (owner decision 2026-12-11).)
 - [quiet-worker-options-2026-12-11.md](process/quiet-worker-options-2026-12-11.md): Keeping the worker host quiet while the owner plays (options, 2026-12-11) (status: analysis only, nothing was changed. Tags: V = read in the ops repo or on the host during this run, S =...)
+- [recert-plan-0.1.9-2026-12-12.md](process/recert-plan-0.1.9-2026-12-12.md): Recert plan for the 0.1.9 stack: proving the "death is inevitable" design (2026-12-12) (status: PLAN, docs only (card recert19, task 71915; brief asked id 73500, `new_task.py` allocated the next free...)
 - [red-main-prevention-2026-12-11.md](process/red-main-prevention-2026-12-11.md): Red-main prevention: two deadlocks on 2026-12-11 and what to change (status: PROPOSAL (card redprevent). Nothing here is implemented; every item needs an owner or coordinator...)
 - [retired-terms-20261104.md](process/retired-terms-20261104.md): Retired-terms banner pass (2026-11-04) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [route-sweeps.md](process/route-sweeps.md): Standing route sweeps: prove every Act 1 and Act 2 quest and area (status: current (card sweepnight, owner decision 2026-12-04). Tags: V = seen working in this run or a log, S =...)
@@ -1439,6 +1442,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [darklaunch-ready-combat-2026-12-03.md](probes/darklaunch-ready-combat-2026-12-03.md): Dark-launch readiness test, four combat switches (2026-12-03) (status: current (card readycombat, TASK-1603; docs, scenario data and one stats script; no code, no default and no...)
 - [darklaunch-ready-town-quests-vault-2026-12-03.md](probes/darklaunch-ready-town-quests-vault-2026-12-03.md): Dark-launch readiness test: town.plan, quests.stepExec, loot.vaultTabs, items.advisor (card readytown,... (status: current (TASK-1602). Test and report only: no default, knob row or data file was changed. Owner approved...)
 - [delivery-upkeep-scenario-2026-12-04.md](probes/delivery-upkeep-scenario-2026-12-04.md): combat.deliveryUpkeep, buffs-stay-up scenario on the Mac lab (2026-12-04) (status: current (card dlcheck, owner hold on the graduation of branch agent/dlgrad1, TASK-1657). Tags: V = read in...)
+- [den-of-evil-arm-2026-12-12.md](probes/den-of-evil-arm-2026-12-12.md): Den of Evil paired arm: plan for the night slots (2026-12-12) (status: proposal, docs only, nothing run. Card den-of-evil-arm. Owner decides. Tags: V = read in a repo file...)
 - [deploy-cockpit-2026-11-15.md](probes/deploy-cockpit-2026-11-15.md): Deploy record: cockpit UI to the sandbox, 2026-11-15 (status: record. Task TASK-490. Tags: V = verified in this run (command named), U = not verified.)
 - [devp8-2026-11-15.md](probes/devp8-2026-11-15.md): Sandbox image devp8: hero stats and merc item verbs (2026-11-15) (status: result record, deployed. Tags: V = run and seen (command named), S = read, U = unverified. Task: TASK-516....)
 - [doors-verb-2026-12-04.md](probes/doors-verb-2026-12-04.md): The fork verb `debug doors`, and what it answered about the Cathedral door (2026-12-04) (status: current (card doorsverb, TASK-1702). Tags: V = seen live or by a test this session (how is named), S =...)
@@ -1582,6 +1586,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [mac-run-e-gap-2026-12-10.md](probes/mac-run-e-gap-2026-12-10.md): Mac run-E sampling gap, 2026-12-10
 - [mac-soak-0.1.5-2026-12-08.md](probes/mac-soak-0.1.5-2026-12-08.md): Mac 8 hour soak of didle 0.1.5: read of the samples (2026-12-08, card macsoakread, TASK-19900) (status: current. Offline read of the copied `samples.log` of the run described in soak-mac-2026-12-08.md (card...)
 - [mac-soak-0.1.5-final-2026-12-08.md](probes/mac-soak-0.1.5-final-2026-12-08.md): Mac 8 h soak of the final signed 0.1.5 bundle (M4, 2026-12-08) (status: record. Supersedes the plumbing-only read in mac-soak-0.1.5-2026-12-08.md, whose bundle predated the...)
+- [mac-soak-0.1.6-rc-bound-2026-12-11.md](probes/mac-soak-0.1.6-rc-bound-2026-12-11.md): Mac 8 h soak of the bound 0.1.6 release candidate bundle (M4, 2026-12-11) (status: Body from tools/macsoak-gate-evidence.sh. Tags: V = verified (how), U = unverified.)
 - [mac-soak-runF-abort-2026-12-10.md](probes/mac-soak-runF-abort-2026-12-10.md): Mac stand-in soak run-F: abort by tripwire 8 (merc), diagnosis and relaunch plan (status: current note for gate G3 evidence (0.1.6 rc bundle). Read-only diagnosis; nothing on the Mac was started,...)
 - [mac-soak-runG-2026-12-10.md](probes/mac-soak-runG-2026-12-10.md): Mac stand-in soak run G: start record (merc tripwire waived) (status: current record for gate G3 evidence (0.1.6 rc bundle). Tags: V = observed on the lab Mac mini this...)
 - [macsoak-run-E-note-2026-12-10.md](probes/macsoak-run-E-note-2026-12-10.md): Mac stand-in soak run-E (0.1.6 rc), replaces run-D (status: current note for gate G3 evidence. Not the G3 evidence file (that is `docs/probes/mac-soak-0.1.6-*.md`,...)
@@ -1801,6 +1806,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [tray-quit-2026-12-05.md](probes/tray-quit-2026-12-05.md): Probe: Quit d.idle, state in the icon, fast refresh, and the rocket icon (2026-12-05) (status: current. Card `trayquit`. Host: the M4 mini (macOS 27.0.1), GUI session through `open -a Terminal...)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
 - [update-drill-0.1.5-to-0.1.6-2026-12-10.md](probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md): Update drill 0.1.5 to 0.1.6, Linux, real bundles (2026-12-10) (status: current. Tags: V = observed in this run, S = read from code, U = not run.)
+- [update-drill-real-2026-12-11-macos.md](probes/update-drill-real-2026-12-11-macos.md): Update drill on a real client, macos, 2026-12-11 (status: RECORD, generated by tools/updatedrill-evidence.sh from the owner's pasted output...)
 - [update-drill-standin-2026-12-10.md](probes/update-drill-standin-2026-12-10.md): Update drill with a STAND-IN client, Linux x86_64, 2026-12-10 (status: RECORD. The client in this drill is a STAND-IN: built from the source at tag `didle-v0.1.6` with a...)
 - [upstream-sync-2026-11-29.md](probes/upstream-sync-2026-11-29.md): d2d upstream sync and the item generator PR drafts (2026-11-29) (status: current (card upstreamsync2, TASK-1241, 2026-11-29). Read-only on upstream: `git fetch` and `git...)
 - [userlook-sweep-2026-11-28.md](probes/userlook-sweep-2026-11-28.md): User-look sweep, 2026-11-28
@@ -1820,6 +1826,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [viewer-brightness-2026-11-17.md](probes/viewer-brightness-2026-11-17.md): Probe: why the watch viewer looks "a bit too bright" (card brightness, 2026-11-17)
 - [viewer-fps-2026-11-15.md](probes/viewer-fps-2026-11-15.md): Viewer game picture, fps report (2026-11-15)
 - [waits-audit.md](probes/waits-audit.md): Waits audit: wall-clock waits for the game (card waits-audit) (status: current. Offline audit of every wait in the bot, the d2d wiring and the d2d backends; fixes in the same...)
+- [waiver-G1-0.1.7-2026-12-11.md](probes/waiver-G1-0.1.7-2026-12-11.md): Waiver G1 for 0.1.7 (Andariel table) (status: owner waiver, 2026-12-11. Quoted decision, recorded for `tools/didle-gate-check.sh` (release/gates.json)....)
+- [waiver-G2-0.1.7-2026-12-11.md](probes/waiver-G2-0.1.7-2026-12-11.md): Waiver G2 for 0.1.7 (Linux soak, stand-in half) (status: owner waiver, 2026-12-11. Quoted decision, recorded for `tools/didle-gate-check.sh` (release/gates.json)....)
 - [wallclock-vs-gameclock-2026-12-07.md](probes/wallclock-vs-gameclock-2026-12-07.md): Wall clock versus game clock in the bot's decision cadence (2026-12-07) (status: current (card gameclock, TASK-8417). Offline audit and fix, NOT verified live or in the arena; the...)
 - [warp-sandbox-2026-11-12.md](probes/warp-sandbox-2026-11-12.md): Warp-arrival fix on the play sandbox (devp4), 2026-11-12
 - [warpclick-2026-11-14.md](probes/warpclick-2026-11-14.md): Warps on the rebased d2d need a Select-box click (TASK-412, 2026-11-14) (status: result record. Tags: V = run and seen on the worker host (headless throwaway heroes, seed 7 unless said);...)

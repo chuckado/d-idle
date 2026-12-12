@@ -20,7 +20,7 @@ File overlap = files changed by two members (V: `git diff --name-only origin/mai
 | farmgates2 / past30b (the gate schema bandfix needs) | `agent/w-farmgates2`, `past30b/past30b.patch` | `Band.Gates`, `PickWith`; past30b regenerated per family | `farmband.json` with barb019 | farmgates2 neutral; past30b 819b45f5fd90 (S) |
 | bosscap2 | `agent/w-bosscap2` 1ed63d217 | boss cap knobs/data | none found in the 11b map | changes (dd9bc140ec0c, S) |
 | resist double-count fix | `agent/w-resistpen` 75befa35d | `readinessfacts.go`, `d2/player.go`, `d2dsrc/player.go`, `leveler/resistgate.go` | none (V pairwise) | U: reads change what the bot sees, so plausibly changes behaviour, not the config hash |
-| potion policy A | doc only: `docs/process/potion-spend-policy-proposal-2026-12-11.md`; no implementation branch found (V `git branch -a | grep potion` shows none) | fewer heal-only portal trips (owner decision 23:05) | unknown until built | U: knob default or code; unknown |
+| potion policy A | `agent/potionA` tip eb3e6c395 (V, branch exists; patch `potion-policy-a-0.1.9.patch`, held); proposal `docs/process/potion-spend-policy-proposal-2026-12-11.md`. New `resource.healPortalPct` 35 (0..60, 0 = old), `tripHealPct` unchanged at 50 (S) | heal-only portal trips (owner decision 23:05) | changes: 1a70554341c7 alone on main (S) | U: whether it is stacked or dark is open; internal/resource/town.go and docs/knobs.md (V) |
 | tidy stage | no branch needed: `loot.rulesEngineLate` value 1 (S: owner popup 22:58, "with the 0.1.9 stack"; replay 0 mismatches in 264,600 decisions, S queue 20:20) | knob flip in the data/dark-launch row; sell stage stays dark | none | changes the hash (a default flips; U that it shows in `effcfg --app`) |
 | deathrules | `agent/deathrules` bcdbf75ce (card only) + worktree edits | R2 and R3 removed, R1/R5/R11 softened, clvl-18 Andariel gate dropped, chicken and cheap floors kept (owner 23:15). Card owns `internal/bot`, `internal/env`, `internal/questboard`, `data/questboard/act1.json`, `data/darklaunch`, `docs/knobs.md` | V: uncommitted so far, only `internal/bot/routeguard.go` (+9/-3) and a new `deathrules_test.go` | changes (new defaults; the card's AC 2 asks for the new hash) |
 
@@ -53,17 +53,19 @@ Order (the 11b order, with the new members placed by overlap; U for placement of
 | 6 | farmgates2 | neutral | same (S) |
 | 7 | past30b regenerated | rewrites `families` | 819b45f5fd90 in the old chain; will differ (U) |
 | 8 | bandfix, edited to clvl 14-16 | re-add the inserts under surviving families | not measured (S alone 49fee03806f0) |
-| 9 | deathrules | last code member: it touches the files merc also touches, so it merges onto the settled tree | NEW LINK (U) |
+| 9 | deathrules | last code member: it touches the files merc also touches, so it merges onto the settled tree. Built (S, held README, branch `agent/deathrules` fd83eb2b6): R4 sets `quests.andarielGateLevel` to 11 (not "no gate"); R5 levels 2 to 1 (validator minimum 1). Alone: 4d96b7722a05 (S) | NEW LINK (U; 4d96b7722a05 alone, S) |
 | 10 | resist double-count fix | independent of everything (V); place it late so its effect shows alone | NEW LINK or neutral (U) |
-| 11 | potion policy A | needs a branch first | NEW LINK (U) |
+| 11 | potion policy A | branch `agent/potionA` eb3e6c395 exists (V) | NEW LINK (U; 1a70554341c7 is its value alone, S, not stacked) |
 | 12 | tidy stage knob (`loot.rulesEngineLate` 1) | a knob flip; keep it separate so a revert is one commit | NEW LINK (U) |
 | 13 | barb019d staged patch | goldens change with everything above | e34499c23e7b in the old chain; every link after step 1 shifts it |
 
-Which links of `bfaf8094fdc6 -> 3b452674f857 -> dd9bc140ec0c -> a147ba897d0b -> 8986e884085c -> 819b45f5fd90 -> e34499c23e7b` change: the first three hold if the cap data (step 3) does not touch config; caps are build-data, and whether `effcfg --app` covers build data is U, so step 3 may add a link or leave the value unchanged. Every value from step 4 on is not trustworthy until the stack is rebuilt and re-measured, because steps 3, 8, 9, 11 and 12 are new or edited since the chain was measured. The cut commit sets `release/gates.json` `config_hash` once, after the last step (S, 11b map section 5).
+Which links of `bfaf8094fdc6 -> 3b452674f857 -> dd9bc140ec0c -> a147ba897d0b -> 8986e884085c -> 819b45f5fd90 -> e34499c23e7b` change: the first three hold if the cap data (step 3) does not touch config; caps are build-data, and whether `effcfg --app` covers build data is U, so step 3 may add a link or leave the value unchanged. **Combined stack hash: UNMEASURED** (U; no rebuilt stack was measured, the values above are per member or per alone-link, S). Every value from step 4 on is not trustworthy until the stack is rebuilt and re-measured, because steps 3, 8, 9, 11 and 12 are new or edited since the chain was measured. The cut commit sets `release/gates.json` `config_hash` once, after the last step (S, 11b map section 5).
 
 ## 4. Recert rows
 
 Rules (S `docs/process/run-labels.md`): Earned needs a fresh-created hero or an EARNED-chain save, no premade item set, `resource.gearDecisions` 1 and `leveler.gearScore` 1, zero writes after the start, a registered seed, a clean tree on main. A hash change retires earlier evidence (ADR 0037 freeze, S 11b map), so recert rows are per final hash.
+
+How the stack is proven: `docs/process/recert-plan-0.1.9-2026-12-12.md` (queued as `agent/recert19`, #3066; not on main yet, S).
 
 Night order (S queue 23:05): night 1 is the Paladin probe for 0.1.8 (seeds 6100-6105, 6 slots). The 0.1.9 recerts follow only after the stack lands and the hash is measured.
 
@@ -82,7 +84,7 @@ Suggested sequence once the stack lands: (a) Sorceress and Paladin Earned on the
 ## 5. Open decisions for the owner
 
 1. Merc: player-owned until Andariel, or keep auto (gates step 4 and the `rogueGate` case; S 11b map).
-2. Potion policy A needs a build brief; no branch exists (V). Who writes it, and does it ship on?
+2. Potion policy A: branch `agent/potionA` exists (V, eb3e6c395). Who writes the build brief, and does it ship on or dark?
 3. Resist double-count fix (`w-resistpen`): still HELD on the owner's own hold (S queue); land in the stack or later?
 4. Death-rules: the card's `owns` is broad (`internal/bot`, `internal/env`, `internal/questboard`); confirm that is intended, since it widens the conflict surface (V).
 5. Skill caps: take w-capdata4 whole (it contains capdata), and is a Frenzy/Double Swing B8 remainder for Barbarian (S queue: B8 only for barbarian_frenzy_guide, Double Swing clvl 8, Frenzy clvl 26) an accepted allowlist entry or a fix?

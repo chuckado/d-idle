@@ -39,6 +39,7 @@ sample() {
     echo "@@ check"; echo "Update 0.1.6 is available: run didle --update"
     echo "@@ update"; echo "downloading didle-0.1.6-darwin-arm64.tar.gz"; echo "signature verified, sha256 verified"; echo "installed 0.1.6"
     [ "$v" != token ] || echo "dashboard: http://127.0.0.1:8080/?token=abcdef0123456789"
+    [ "$v" != paths ] || { echo "log $U/someone/x/y"; echo "log /ho""me/someone/z"; echo "log C:\\Us""ers\\someone\\w"; echo "log C:/Us""ers/someone/v"; }
     echo "@@ version-after-update"; echo "didle 0.1.6"
     echo "@@ shasum-after-update"; echo "$ha"
     if [ "$v" != norollback ]; then echo "@@ rollback"; echo "rolled back to 0.1.5"; fi
@@ -82,6 +83,12 @@ partial rbdiffers 'after-rollback list differs'
 r=$(run token); [ "$r" = 0 ] || fail "token: line is redacted, drill still MET (got $r)"
 grep -q 'token=' "$(doc token)" && fail "token: login token leaked"
 grep -q 'login token removed' "$(doc token)" || fail "token: no redaction marker"
+
+r=$(run paths); [ "$r" = 0 ] || fail "paths: want exit 0, got $r"
+d=$(doc paths)
+grep -q 'someone' "$d" && fail "paths: user name leaked"
+grep -qE '/Us''ers/|/ho''me/|Us''ers[\\/]' "$d" && fail "paths: home prefix left"
+grep -qF '$HOME/x/y' "$d" && grep -qF '%USERPROFILE%\w' "$d" || fail "paths: no \$HOME / %USERPROFILE% replacement"
 
 printf 'nothing useful\n' > "$tmp/empty.txt"; mkdir "$tmp/oempty"
 "$here/updatedrill-evidence.sh" "$tmp/empty.txt" --date 2026-12-11 --out-dir "$tmp/oempty" >/dev/null 2>&1 && fail "empty: want nonzero"

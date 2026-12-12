@@ -2,13 +2,14 @@
 # User steps and the order they must happen in: docs/self-update-didle.md.
 # Never run yet (U). It is inert on purpose:
 #   - every job needs the repository variable DIDLE_RELEASE_ENABLED=true;
-#   - the signing key is the secret D2SIGN_PRIVATE_KEY of the environment `app-release` (the existing updater key) (required reviewer);
+#   - the signing key is the secret D2SIGN_PRIVATE_KEY of the environment `app-release` (the existing updater key); the environment has NO required reviewer today (V, checked 2026-12-12), see docs/self-update-didle.md "Environment protection";
 #   - the last job creates a DRAFT release only; a person reads the asset list and presses Publish;
 #   - the macOS arm64 bundle (job `mac`, docs/research/macos-release-2026-12-03.md) is OFF: it needs the repository variable
 #     DIDLE_MAC_ENABLED=true or, on a manual run, the input `mac`. With neither the draft is exactly the six files it was;
 #     with it seven (the darwin tar.gz); with the job `mac-sign` too (DIDLE_MAC_SIGN) eight (the notarized d.idle-<version>.dmg,
 #     a download only: in SHA256SUMS, never in MANIFEST.json). The set is checked by tools/didle-release-files.sh.
-# Warning: GitHub creates a missing environment on first use WITHOUT reviewers. Set the variable last.
+# Warning: GitHub creates a missing environment on first use WITHOUT reviewers, and `app-release` has none today (V). Until the owner adds one,
+# `sign` runs unattended on any tag didle-v* pushed by a collaborator with write access. Set the variable last.
 name: didle-release
 on:
   push:
@@ -173,7 +174,7 @@ jobs:
           retention-days: 14
 
   # Signs and notarizes the macOS bundle (docs/research/macos-signing-2026-12-04.md). OFF: needs the repository variable
-  # DIDLE_MAC_SIGN=true (not set) on top of the mac job, and the environment `app-release` (required reviewer). The secrets
+  # DIDLE_MAC_SIGN=true (not set) on top of the mac job, and the environment `app-release` (no required reviewer today, V). The secrets
   # are named here only; their values are the owner's one-time setup. The keychain lives in RUNNER_TEMP and is deleted after.
   mac-sign:
     needs: mac
@@ -557,8 +558,8 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # The `sign` job waits for the `app-release` reviewer BEFORE any of its steps run, so nothing it prints can inform the
-      # approval. This job's summary is what the reviewer reads on the run page: identity, bundle hashes and sizes, and the
+      # If a required reviewer is added to `app-release` (none today, V), the `sign` job waits for it BEFORE any of its steps run, so
+      # nothing it prints can inform the approval. This job's summary is what such a reviewer would read on the run page: identity, bundle hashes and sizes, and the
       # manifest compared with the previous published release (card releasepath, tools/ci/release-review.sh).
       - name: Review summary for the signing approver (shown before the gate)
         env:
@@ -599,9 +600,9 @@ jobs:
 
   sign:
     needs: build
-    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    if: ${{ !cancelled() && needs.build.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: ubuntu-latest
-    # The required reviewer lives on this environment; the key is an environment secret, never a repository secret.
+    # No required reviewer is set on this environment today (V); the key is an environment secret, never a repository secret.
     environment: app-release
     timeout-minutes: 15
     permissions:
@@ -653,7 +654,7 @@ jobs:
 
   draft:
     needs: [build, sign]
-    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.sign.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
