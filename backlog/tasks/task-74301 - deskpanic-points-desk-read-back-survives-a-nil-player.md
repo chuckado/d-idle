@@ -22,6 +22,9 @@ verified: U
 owns:
   - "internal/points/desk.go"
   - "internal/points/points_test.go"
+  - "internal/points/autoalloc.go"
+  - "internal/points/legal.go"
+  - "internal/points/readback_test.go"
 exclusive: []
 contracts: []
 ---
