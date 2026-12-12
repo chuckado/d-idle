@@ -563,14 +563,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3093cf143 12-12 11:20 `Merge agent/monfid2: Merge branch 'main' into 1731` (monfid2)
 - 86812f05b 12-12 11:20 `Merge agent/codexchecks: Merge branch 'main' into 2009` (codexchecks)
 - eb659b834 12-12 11:20 `Merge agent/phrozenkb: Merge branch 'main' into 2008` (phrozenkb)
 - 025fd96c7 12-12 11:20 `Merge agent/kooloroutes: Merge branch 'main' into 2007` (kooloroutes)
 - f55b93faa 12-12 11:20 `Merge agent/spissues: Merge branch 'main' into 2006` (spissues)
+- 1e91104c8 12-12 11:16 `Merge branch 'main' into 1731` (-)
 - 640601986 12-12 11:16 `Merge branch 'main' into 2009` (-)
 - 883ae1996 12-12 11:16 `Merge branch 'main' into 2008` (-)
 - 5f65467ec 12-12 11:16 `Merge branch 'main' into 2007` (-)
 - 84e8082b7 12-12 11:16 `Merge branch 'main' into 2006` (-)
-- f5e344d0c 12-12 11:12 `Merge agent/kolbotclass: Merge branch 'main' into 2005` (kolbotclass)
-- 79e735b2e 12-12 11:11 `Merge agent/bossscripts: Merge branch 'main' into 2004` (bossscripts)
 <!-- statusgen:end -->
