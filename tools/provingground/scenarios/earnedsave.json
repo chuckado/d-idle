@@ -132,6 +132,150 @@
      "why": "the measured event: Andariel killed from the earned save; the run ends itself on this line"
     }
    ]
+  },
+  {
+   "id": "act2entry.paladin.from-earned-save",
+   "expect_label": "Earned",
+   "title": "Paladin starts from her own earned before_andariel save, kills Andariel, takes Warriv Go East and enters Lut Gholein, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/boss/",
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/splits/",
+    "internal/task/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     3630,
+     3631,
+     3632,
+     3633,
+     3634,
+     3635,
+     3636,
+     3637
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "pal-earned-before-andariel-2628"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 720,
+    "wall_min": 360
+   },
+   "provenance": "EARNED start, no setup write (continued past the kill to the Act 2 hop; the run ends itself by D2SCEN_STOP_AFTER_SPLIT=act2_entry once the split snapshot is saved): the hero is a byte-identical copy of the corpus set pal-earned-before-andariel-2628 (lab-played; the before_andariel split snapshot of the earned run 2628 of level.fresh-andariel-b, clvl 18, writes after start 0), staged by pre.from_save. Same build and knobs as the row that played it (sololeveling_paladin_start, leveler.gearScore 1), so the label basis can read Earned. One saved hero is one character: the seeds vary only the dungeon and fight RNG after the load, not the hero.",
+   "notes": "Card act2entry (2026-12-12). Builds the Act 2 entry save: the hero continues through the Andariel kill and the Warriv Go East hop, the split act2_entry fires in Lut Gholein (area 40) and the runner snapshots it; promote with d2splits promote as <class>-earned-act2-entry. Run with env D2SCEN_STOP_AFTER_SPLIT=act2_entry. Seeds registered in data/seeds/heldout.d/act2entry.json.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "Andariel killed from the earned save"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "the act hop happened: the hero stands in the Act 2 town"
+    }
+   ]
+  },
+  {
+   "id": "act2entry.sorceress.from-earned-save",
+   "expect_label": "Earned",
+   "title": "Sorceress starts from her own earned before_andariel save, kills Andariel, takes Warriv Go East and enters Lut Gholein, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/boss/",
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/splits/",
+    "internal/task/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     3620,
+     3621,
+     3622,
+     3623,
+     3624,
+     3625,
+     3626,
+     3627
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "sorc-earned-before-andariel-2730"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter",
+    "build": "sorceress_leveling_vitfirst"
+   },
+   "budget": {
+    "virtual_min": 720,
+    "wall_min": 360
+   },
+   "provenance": "EARNED start, no setup write (continued past the kill to the Act 2 hop; the run ends itself by D2SCEN_STOP_AFTER_SPLIT=act2_entry once the split snapshot is saved): the hero is a byte-identical copy of the corpus set sorc-earned-before-andariel-2730 (lab-played; the before_andariel split snapshot of the earned run 2730 of level.fresh-andariel-sorc-c, clvl 18, game minute 1242, writes after start 0), staged by pre.from_save. Same build and knobs as the row that played it (sorceress_leveling_vitfirst, leveler.gearScore 1), so the label basis can read Earned. One saved hero is one character: the seeds vary only the dungeon and fight RNG after the load, not the hero.",
+   "notes": "Card act2entry (2026-12-12). Builds the Act 2 entry save: the hero continues through the Andariel kill and the Warriv Go East hop, the split act2_entry fires in Lut Gholein (area 40) and the runner snapshots it; promote with d2splits promote as <class>-earned-act2-entry. Run with env D2SCEN_STOP_AFTER_SPLIT=act2_entry. Seeds registered in data/seeds/heldout.d/act2entry.json.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "Andariel killed from the earned save"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "the act hop happened: the hero stands in the Act 2 town"
+    }
+   ]
   }
  ]
 }

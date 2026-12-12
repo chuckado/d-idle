@@ -17,6 +17,8 @@ act1.wp.dark-wood	Paladin	17	80	16	-	-	0	386615b82c96
 act1.wp.dark-wood	Sorceress	17	80	16	-	-	0	11627e1119bc
 act1.wp.dark-wood.layout	Paladin	17	80	16	-	-	0	d177be24b415
 act1.wp.dark-wood.layout	Sorceress	17	80	16	-	-	0	e6d1ab140f59
+act2entry.paladin.from-earned-save	Paladin	1	0	0	-	-	0	513f81cb2ec7
+act2entry.sorceress.from-earned-save	Sorceress	1	0	0	-	-	0	ab0deb5596c1
 agency.plan-matches-profile	Paladin	18	85	17	-	-	0	030b3e24c89a
 agency.plan-matches-profile	Sorceress	18	85	17	-	-	0	959ef9f6b983
 amazon.earned-act2	Amazon	1	0	0	-	-	0	44a777a512d7
