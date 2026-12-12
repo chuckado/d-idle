@@ -23,6 +23,7 @@ owns:
   - "ui/test/live_test.dart"
   - "ui/test/wire_test.dart"
 exclusive: []
+result: "Survey claims confirmed in code: d2bot --watch serves the API on 8891 and POSTs on the answer listener 8892 (8890 is the d2watch dashboard). UI default now 8891; posts go to DIDLE_UI_ANSWER_ADDR, else /api/config answerBase or answerPort, else the API address. mac.sh check green, 141 tests pass. Not verified against a live bot."
 contracts: []
 ---
 
