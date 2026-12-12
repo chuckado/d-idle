@@ -7,7 +7,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../data/client.dart';
@@ -46,7 +45,8 @@ class UpdateStatus {
   final bool checkEnabled;
   final DateTime? lastCheck;
 
-  bool get busy => const {'checking', 'downloading', 'applying'}.contains(state);
+  bool get busy =>
+      const {'checking', 'downloading', 'applying'}.contains(state);
 
   static DateTime? _time(Object? v) {
     final t = v is String ? DateTime.tryParse(v) : null;
@@ -193,7 +193,9 @@ class SettingsModel extends ChangeNotifier {
         updateSettings = await api.settings();
       } catch (_) {}
     } on ApiError catch (e) {
-      if (e.kind != ApiErrorKind.notFound) updateError = 'Update status unavailable';
+      if (e.kind != ApiErrorKind.notFound) {
+        updateError = 'Update status unavailable';
+      }
     } catch (_) {
       updateError = 'Update status unavailable';
     }
@@ -236,12 +238,8 @@ class SettingsModel extends ChangeNotifier {
 }
 
 class SettingsPanel extends StatefulWidget {
-  const SettingsPanel({
-    super.key,
-    this.client,
-    this.api,
-    required this.session,
-  }) : assert(client != null || api != null);
+  const SettingsPanel({super.key, this.client, this.api, required this.session})
+    : assert(client != null || api != null);
 
   /// The shared client (the panel builds and closes its own [HttpSettingsApi]); tests pass [api] instead.
   final ApiClient? client;
@@ -287,7 +285,10 @@ class _SettingsPanelState extends State<SettingsPanel> {
     listenable: Listenable.merge([m, widget.session]),
     builder: (c, _) {
       final t = TokenScope.of(c);
-      final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('body'));
+      final dim = TextStyle(
+        color: t.color('textDim'),
+        fontSize: t.type('body'),
+      );
       if (m.load == SettingsLoad.loading) {
         return Padding(
           padding: EdgeInsets.all(t.space('x4')),
@@ -300,9 +301,20 @@ class _SettingsPanelState extends State<SettingsPanel> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(m.error, style: TextStyle(color: t.color('bad'), fontSize: t.type('body'))),
+              Text(
+                m.error,
+                style: TextStyle(
+                  color: t.color('bad'),
+                  fontSize: t.type('body'),
+                ),
+              ),
               SizedBox(height: t.space('x3')),
-              _Btn('Retry', t, m.refresh, key: const ValueKey('settings-retry')),
+              _Btn(
+                'Retry',
+                t,
+                m.refresh,
+                key: const ValueKey('settings-retry'),
+              ),
             ],
           ),
         );
@@ -327,7 +339,10 @@ class _SettingsPanelState extends State<SettingsPanel> {
 
   Widget _head(String s, Tokens t) => Padding(
     padding: EdgeInsets.only(top: t.space('x6'), bottom: t.space('x2')),
-    child: Text(s, style: TextStyle(color: t.color('text'), fontSize: t.type('title'))),
+    child: Text(
+      s,
+      style: TextStyle(color: t.color('text'), fontSize: t.type('title')),
+    ),
   );
 
   Widget _row(String k, String v, Tokens t) => Padding(
@@ -337,10 +352,19 @@ class _SettingsPanelState extends State<SettingsPanel> {
       children: [
         SizedBox(
           width: 190,
-          child: Text(k, style: TextStyle(color: t.color('textDim'), fontSize: t.type('body'))),
+          child: Text(
+            k,
+            style: TextStyle(
+              color: t.color('textDim'),
+              fontSize: t.type('body'),
+            ),
+          ),
         ),
         Expanded(
-          child: Text(v, style: TextStyle(color: t.color('text'), fontSize: t.type('body'))),
+          child: Text(
+            v,
+            style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+          ),
         ),
       ],
     ),
@@ -359,8 +383,15 @@ class _SettingsPanelState extends State<SettingsPanel> {
       _row('Status', link, t),
       _row('Address', _api.base, t),
       _row('Access token', _api.hasToken ? 'set' : 'not set', t),
-      if (s.contract != ContractStatus.ok) _row('API', 'The bot speaks a newer API; a newer app exists', t),
-      _row('Running version', m.status?.running.isNotEmpty == true ? 'd.idle ${m.status!.running}' : 'unknown', t),
+      if (s.contract != ContractStatus.ok)
+        _row('API', 'The bot speaks a newer API; a newer app exists', t),
+      _row(
+        'Running version',
+        m.status?.running.isNotEmpty == true
+            ? 'd.idle ${m.status!.running}'
+            : 'unknown',
+        t,
+      ),
       if (m.config!.build.isNotEmpty) _row('Build', m.config!.build, t),
     ];
   }
@@ -376,7 +407,11 @@ class _SettingsPanelState extends State<SettingsPanel> {
       _row('State', s.state.isEmpty ? 'unknown' : s.state, t),
       _row('Last check', last, t),
       if (s.availableVersion != null)
-        _row('Available', '${s.availableVersion}${s.availableNotes.isEmpty ? '' : ': ${s.availableNotes}'}', t),
+        _row(
+          'Available',
+          '${s.availableVersion}${s.availableNotes.isEmpty ? '' : ': ${s.availableNotes}'}',
+          t,
+        ),
       if (s.lastError.isNotEmpty) _row('Last error', s.lastError, t),
       if (us != null && us.available)
         _row('Check on start', us.checkOnStart ? 'On' : 'Off', t),
@@ -384,11 +419,23 @@ class _SettingsPanelState extends State<SettingsPanel> {
       SizedBox(height: t.space('x3')),
       Row(
         children: [
-          _Btn(m.checking ? 'Checking...' : 'Check now', t, m.canCheck ? m.checkNow : null, key: const ValueKey('check-now')),
+          _Btn(
+            m.checking ? 'Checking...' : 'Check now',
+            t,
+            m.canCheck ? m.checkNow : null,
+            key: const ValueKey('check-now'),
+          ),
           SizedBox(width: t.space('x3')),
           if (m.checkLine.isNotEmpty)
             Flexible(
-              child: Text(m.checkLine, key: const ValueKey('check-line'), style: TextStyle(color: t.color('textDim'), fontSize: t.type('body'))),
+              child: Text(
+                m.checkLine,
+                key: const ValueKey('check-line'),
+                style: TextStyle(
+                  color: t.color('textDim'),
+                  fontSize: t.type('body'),
+                ),
+              ),
             ),
         ],
       ),
@@ -428,12 +475,18 @@ class _Btn extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             onTap: onTap,
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: t.space('x3'), vertical: t.space('x1')),
+              padding: EdgeInsets.symmetric(
+                horizontal: t.space('x3'),
+                vertical: t.space('x1'),
+              ),
               decoration: BoxDecoration(
                 border: Border.all(color: col),
                 borderRadius: BorderRadius.circular(t.radius('sm')),
               ),
-              child: Text(label, style: TextStyle(color: col, fontSize: t.type('small'))),
+              child: Text(
+                label,
+                style: TextStyle(color: col, fontSize: t.type('small')),
+              ),
             ),
           ),
         ),

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:didle_ui/data/client.dart';
 import 'package:didle_ui/data/errors.dart';
 import 'package:didle_ui/panels/settings.dart';
 import 'package:didle_ui/theme/tokens.dart';
@@ -80,9 +79,15 @@ Finder text(String s) => find.textContaining(s);
 
 void main() {
   test('status parses the never-checked zero time as null', () {
-    expect(UpdateStatus({'last_check': '0001-01-01T00:00:00Z'}).lastCheck, isNull);
+    expect(
+      UpdateStatus({'last_check': '0001-01-01T00:00:00Z'}).lastCheck,
+      isNull,
+    );
     expect(UpdateStatus({}).lastCheck, isNull);
-    expect(UpdateStatus({'last_check': '2026-12-01T10:00:00Z'}).lastCheck, isNotNull);
+    expect(
+      UpdateStatus({'last_check': '2026-12-01T10:00:00Z'}).lastCheck,
+      isNotNull,
+    );
     expect(UpdateStatus({'state': 'checking'}).busy, isTrue);
     expect(UpdateStatus({'state': 'brand-new'}).busy, isFalse);
   });
@@ -134,7 +139,9 @@ void main() {
     expect(text('Configuration'), findsOneWidget);
   });
 
-  testWidgets('success: available, last error and container engine', (tester) async {
+  testWidgets('success: available, last error and container engine', (
+    tester,
+  ) async {
     final api = FakeSettingsApi()
       ..stat = {
         'state': 'ready',
@@ -152,7 +159,9 @@ void main() {
     expect(text('Check on start'), findsNothing);
   });
 
-  testWidgets('no token: the row says not set and never shows a value', (tester) async {
+  testWidgets('no token: the row says not set and never shows a value', (
+    tester,
+  ) async {
     final api = FakeSettingsApi()..token = false;
     await pumpPanel(tester, api);
     await tester.pump();
@@ -169,7 +178,9 @@ void main() {
     expect(api.checks, 0);
   });
 
-  testWidgets('check now: disabled while running, then shows the result', (tester) async {
+  testWidgets('check now: disabled while running, then shows the result', (
+    tester,
+  ) async {
     final api = FakeSettingsApi()..pending = Completer();
     await pumpPanel(tester, api);
     await tester.pump();
@@ -178,10 +189,17 @@ void main() {
     await tester.pump();
     expect(api.checks, 1);
     expect(text('Checking...'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('check-now')), warnIfMissed: false);
+    await tester.tap(
+      find.byKey(const ValueKey('check-now')),
+      warnIfMissed: false,
+    );
     await tester.pump();
     expect(api.checks, 1, reason: 'second click is ignored while running');
-    api.stat = {'state': 'idle', 'running': '0.1.6', 'available': {'version': '0.1.7'}};
+    api.stat = {
+      'state': 'idle',
+      'running': '0.1.6',
+      'available': {'version': '0.1.7'},
+    };
     api.pending!.complete(const CheckResult(true, ''));
     await tester.pump();
     await tester.pump();
@@ -206,12 +224,18 @@ void main() {
     expect(text('The check failed: Access token rejected'), findsOneWidget);
   });
 
-  testWidgets('check now is disabled while the bot is already checking', (tester) async {
-    final api = FakeSettingsApi()..stat = {'state': 'checking', 'running': '0.1.6'};
+  testWidgets('check now is disabled while the bot is already checking', (
+    tester,
+  ) async {
+    final api = FakeSettingsApi()
+      ..stat = {'state': 'checking', 'running': '0.1.6'};
     await pumpPanel(tester, api);
     await tester.pump();
     await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('check-now')), warnIfMissed: false);
+    await tester.tap(
+      find.byKey(const ValueKey('check-now')),
+      warnIfMissed: false,
+    );
     await tester.pump();
     expect(api.checks, 0);
   });

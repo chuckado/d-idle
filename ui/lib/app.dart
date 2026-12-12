@@ -151,10 +151,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
             content: (c, section) => switch (section) {
               'live' => LivePanel(vm: sv.liveVm),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
-              'settings' => SettingsPanel(
-                client: sv.api,
-                session: sv.session,
-              ),
+              'settings' => SettingsPanel(client: sv.api, session: sv.session),
               _ => SectionStub(
                 title: sections.firstWhere((s) => s.id == section).label,
               ),
