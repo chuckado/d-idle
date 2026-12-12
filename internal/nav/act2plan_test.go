@@ -32,8 +32,9 @@ type a2Row struct {
 	id       string
 	level    int
 	from, to a2Spot
-	// walk: "all" the Paladin walks on every seed; "some" it walks on at least one seed and not necessarily on all: the sample carries
-	// no door objects (testdata cut to the bot view), so a walk that needs a door of the record is U, and Arcane is a maze of islands
+	// walk: "all" the Paladin walks on every seed; "some" it walks on at least one seed and not necessarily on all; "unproven" the
+	// walk is only logged. The sample carries no door objects (testdata is cut to the bot view), so a walk that needs a door of the
+	// record is U (Maggot Lair, the tombs), and the Arcane Sanctuary is a maze of islands that only a teleport joins on some seeds
 	walk string
 }
 
@@ -325,8 +326,8 @@ func TestAct2PlanRows(t *testing.T) {
 	}
 }
 
-// The true tomb (object 152, the orifice) is on exactly one of the seven tomb levels of a seed, and both profiles plan from the
-// tomb's entrance to it.
+// The true tomb (object 152, the orifice) is on exactly one of the seven tomb levels of a seed, and the Sorceress plans from the
+// tomb's entrance to it (the Paladin walk is logged: the tombs are door mazes and the sample has no doors).
 func TestAct2TrueTombPlans(t *testing.T) {
 	for _, s := range a2Seeds(t) {
 		var tombs []int
@@ -344,42 +345,59 @@ func TestAct2TrueTombPlans(t *testing.T) {
 			t.Errorf("seed %s: orifice on tomb levels %v, want exactly one", s.name, tombs)
 			continue
 		}
-		r := a2Row{fmt.Sprintf("tomb%d.orifice", tombs[0]), tombs[0], ex(46), ob(152), "all"}
+		r := a2Row{fmt.Sprintf("tomb%d.orifice", tombs[0]), tombs[0], ex(46), ob(152), "unproven"}
 		walk, tele, bad := a2Plan(t, s, r)
-		if bad != "" || !walk || !tele {
-			t.Errorf("seed %s %s: walk %v teleport %v %s", s.name, r.id, walk, tele, bad)
+		if bad != "" || !tele {
+			t.Errorf("seed %s %s: teleport %v %s", s.name, r.id, tele, bad)
 		}
+		t.Logf("seed %s %s: Paladin walk %v (U: doors of the record are not in the sample)", s.name, r.id, walk)
 	}
 }
 
-// The Act 2 destination levels route from Lut Gholein over tile exits and borders (Route); the Canyon, the tombs, the lair and the
-// Arcane Sanctuary have no route from the town (red portal, waypoint and portal object only).
+// The level graph of the recorded Act 2 (tile exits and open border contacts of every level of a seed) routes from Lut Gholein to
+// every walkable destination, and not to the Canyon, the tombs, the lair or the Arcane Sanctuary (red portal, waypoint and portal
+// object only); the Canyon routes to its seven tombs.
 func TestAct2RouteFromLutGholein(t *testing.T) {
-	n := &Navigator{}
-	n.defaults()
-	for _, c := range []struct {
-		to   int
-		want []int
-	}{
-		{47, []int{47}}, {48, []int{47, 48}}, {49, []int{47, 48, 49}},
-		{50, []int{50}}, {51, []int{50, 51}}, {54, []int{50, 51, 52, 53, 54}},
-		{41, []int{41}}, {42, []int{41, 42}}, {43, []int{41, 42, 43}},
-		{62, []int{41, 42, 43, 62}}, {64, []int{41, 42, 43, 62, 63, 64}},
-		{44, []int{41, 42, 43, 44}}, {45, []int{41, 42, 43, 44, 45}}, {58, []int{41, 42, 43, 44, 45, 58}}, {61, []int{41, 42, 43, 44, 45, 58, 61}},
-		{56, []int{41, 42, 56}}, {57, []int{41, 42, 56, 57}}, {60, []int{41, 42, 56, 57, 60}},
-	} {
-		got, err := n.Route(40, c.to)
-		if err != nil || fmt.Sprint(got) != fmt.Sprint(c.want) {
-			t.Errorf("Route(40,%d) = %v, %v; want %v", c.to, got, err, c.want)
-		}
+	want := map[int][]int{
+		47: {47}, 48: {47, 48}, 49: {47, 48, 49},
+		50: {50}, 51: {50, 51}, 52: {50, 51, 52}, 53: {50, 51, 52, 53}, 54: {50, 51, 52, 53, 54},
+		41: {41}, 42: {41, 42}, 43: {41, 42, 43}, 56: {41, 42, 56}, 57: {41, 42, 56, 57}, 60: {41, 42, 56, 57, 60},
+		62: {41, 42, 43, 62}, 63: {41, 42, 43, 62, 63}, 64: {41, 42, 43, 62, 63, 64},
+		44: {41, 42, 43, 44}, 45: {41, 42, 43, 44, 45}, 58: {41, 42, 43, 44, 45, 58}, 61: {41, 42, 43, 44, 45, 58, 61},
 	}
-	for _, to := range []int{46, 66, 73, 74} {
-		if got, err := n.Route(40, to); err == nil {
-			t.Errorf("Route(40,%d) = %v: no walkable way is known", to, got)
+	for _, s := range a2Seeds(t) {
+		n := &Navigator{}
+		n.defaults()
+		n.seen = map[edgeKey]bool{}
+		for l := 40; l <= 74; l++ {
+			e, ok := a2Grid(s, l, false)
+			if !ok {
+				continue
+			}
+			for _, x := range e.rec.Bot.Exits {
+				n.seen[edgeKey{l, x.Dest}] = true
+			}
+			for _, a := range e.rec.Bot.Adjacent {
+				if _, why := e.at(bd(a.LevelNo)); why == "" {
+					n.seen[edgeKey{l, a.LevelNo}] = true
+				}
+			}
 		}
-	}
-	if got, err := n.Route(46, 66); err != nil || fmt.Sprint(got) != "[66]" {
-		t.Errorf("Route(46,66) = %v, %v", got, err)
+		for to, w := range want {
+			if got, err := n.Route(40, to); err != nil || fmt.Sprint(got) != fmt.Sprint(w) {
+				t.Errorf("seed %s Route(40,%d) = %v, %v; want %v", s.name, to, got, err, w)
+			}
+		}
+		for _, to := range []int{46, 66, 69, 72, 73, 74} {
+			if got, err := n.Route(40, to); err == nil {
+				t.Errorf("seed %s Route(40,%d) = %v: no walkable way is known", s.name, to, got)
+			}
+		}
+		for to := 66; to <= 72; to++ {
+			if got, err := n.Route(46, to); err != nil || fmt.Sprint(got) != fmt.Sprint([]int{to}) {
+				t.Errorf("seed %s Route(46,%d) = %v, %v", s.name, to, got, err)
+			}
+		}
 	}
 }
 
@@ -391,7 +409,7 @@ func TestAct2WaypointSlots(t *testing.T) {
 			t.Errorf("level %d: slot (%d,%d,%v), want (1,%d)", lv, a, r, ok, row)
 		}
 	}
-	for lv := 40; lv <= 75; lv++ {
+	for lv := 40; lv <= 74; lv++ {
 		found := false
 		for _, w := range want {
 			found = found || w == lv
