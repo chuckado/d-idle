@@ -466,6 +466,7 @@
 | deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
 | archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
 | stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
+| recert19 | proposed | - | `docs/process/recert-plan-0.1.9-2026-12-12.md` | - |
 | uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -531,6 +532,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e8b471672 12-12 08:48 `Merge agent/recert19: Merge branch 'main' into recert19` (recert19)
+- b5d26c7d3 12-12 08:43 `Merge branch 'main' into recert19` (-)
 - e4253bb83 12-12 00:55 `Merge agent/relfix: didle-release: sign and draft run when mac is skipped` (relfix)
 - 46a255660 12-12 00:34 `Merge agent/uisignfix: uisignfix: clear CI env in TestMacappUIIsOptional` (uisignfix)
 - 1f3bd806c 12-11 23:34 `Merge agent/fwvault: Merge branch 'main' into 69116` (fwvault)
@@ -539,6 +542,4 @@
 - 0dfea3bf4 12-11 23:31 `Merge branch 'main' into stack19c` (-)
 - c7403ca96 12-11 23:24 `Merge agent/flakefix: Merge branch 'main' into flakefix` (flakefix)
 - b9860e114 12-11 23:24 `Merge agent/utcdate: compute today in UTC in the date gates` (utcdate)
-- 56e6bca05 12-11 23:24 `Merge agent/redfix: Merge branch 'main' into redfix` (redfix)
-- 5a2a351ac 12-11 23:23 `Merge agent/uisign: Merge branch 'main' into uisign` (uisign)
 <!-- statusgen:end -->
