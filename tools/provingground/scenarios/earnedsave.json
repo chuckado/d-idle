@@ -179,7 +179,7 @@
      "leveler.gearScore": 1
     },
     "driver": "board-taps",
-    "tap_quest": "sisters_to_the_slaughter",
+    "tap_quest": "sisters_to_the_slaughter,act1_done",
     "build": "sololeveling_paladin_start"
    },
    "budget": {
@@ -251,7 +251,7 @@
      "leveler.gearScore": 1
     },
     "driver": "board-taps",
-    "tap_quest": "sisters_to_the_slaughter",
+    "tap_quest": "sisters_to_the_slaughter,act1_done",
     "build": "sorceress_leveling_vitfirst"
    },
    "budget": {
