@@ -559,14 +559,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f5e344d0c 12-12 11:12 `Merge agent/kolbotclass: Merge branch 'main' into 2005` (kolbotclass)
 - 79e735b2e 12-12 11:11 `Merge agent/bossscripts: Merge branch 'main' into 2004` (bossscripts)
 - 89ec0a41f 12-12 11:11 `Merge agent/spgear: Merge branch 'main' into 2003` (spgear)
 - 2d90d1f90 12-12 11:11 `Merge agent/durielhp: Merge branch 'main' into 1871` (durielhp)
+- b6a087147 12-12 11:09 `Merge branch 'main' into 2005` (-)
 - 3bd54ed40 12-12 11:09 `Merge branch 'main' into 2004` (-)
 - d319f75fb 12-12 11:09 `Merge branch 'main' into 2003` (-)
 - 3c4fdc8c3 12-12 11:09 `Merge branch 'main' into 1871` (-)
 - 233d6b4c7 12-12 11:04 `Merge agent/spbuilds: Merge branch 'main' into 2002` (spbuilds)
 - 6f5437804 12-12 11:03 `Merge agent/pinfight: Merge branch 'main' into 2241` (pinfight)
-- c5061e7f5 12-12 11:03 `Merge agent/nestdepth: Merge branch 'main' into 2240` (nestdepth)
-- 8c2d95764 12-12 11:03 `Merge agent/uisettings: Merge branch 'main' into flsettings` (uisettings)
 <!-- statusgen:end -->
