@@ -1,7 +1,7 @@
 ---
 id: TASK-62603
 title: 'stall6111: seed 6111 roam done stall diagnosis'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:57:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/probes/seed-6111-roam-done-stall-2026-12-11.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-12 16:21'
 ---
 
 ## Description
