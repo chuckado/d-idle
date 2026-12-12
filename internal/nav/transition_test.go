@@ -123,7 +123,7 @@ func TestCrossRecordedSeedsWalkShare(t *testing.T) {
 			list = append(list, [2]int{r.From, r.To})
 		}
 	}
-	seeds := fixtureSeeds(t)
+	seeds := raceFirst(fixtureSeeds(t))
 	before := runCorpus(t, seeds, list, crossFor("legacy"))
 	after := runCorpus(t, seeds, list, crossFor("exec"))
 	tb, runs, arrB := corpusTable(before)
