@@ -2,6 +2,7 @@ package didleupdate
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
@@ -226,5 +227,21 @@ func TestAdapterStatusKindIsBundle(t *testing.T) {
 	ad, _, _ := adapterFixture(t)
 	if k := ad.Status().Kind; k != selfupdate.KindBundle {
 		t.Fatalf("kind %q, want %q", k, selfupdate.KindBundle)
+	}
+}
+
+func TestAdapterStatusChannel(t *testing.T) {
+	for _, c := range []struct{ set, want string }{{"", "stable"}, {"stable", "stable"}, {"rc", "rc"}, {"bogus", "stable"}} {
+		ad := NewAdapter(AdapterConfig{Running: "0.1.0", Install: Install{Channel: c.set}})
+		if got := ad.Status().Channel; got != c.want {
+			t.Errorf("update_channel %q: status channel %q, want %q", c.set, got, c.want)
+		}
+		b, err := json.Marshal(ad.Status())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(b), `"channel":"`+c.want+`"`) || strings.Contains(string(b), "dataDir") {
+			t.Errorf("json %s", b)
+		}
 	}
 }
