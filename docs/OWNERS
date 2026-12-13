@@ -346,6 +346,7 @@ cmd/didlebundle/drift_test.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/main.go  credit-runner  uigo
+cmd/didlebundle/main.go  credit-runner  uigo2
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
@@ -357,6 +358,8 @@ cmd/didlebundle/plan.go  live-agent  nophone
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tapvideo_test.go  credit-runner  uigo
 cmd/didlebundle/tray_model.go  credit-runner  openwait
+cmd/didlebundle/uiaddr.go  credit-runner  uigo2
+cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiapp.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
 cmd/didlepack/  credit-runner  uisign
@@ -897,6 +900,7 @@ docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
+docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-rc.md  credit-runner  uirc
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/drafts/baal-credit-pr1041.md  credit-runner  prwatch
