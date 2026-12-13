@@ -18,7 +18,10 @@ import 'panels/live.dart';
 import 'panels/merc_bar.dart';
 import 'panels/settings.dart';
 import 'panels/section_bits.dart' show PanelButton;
+import 'panels/away.dart';
 import 'panels/progress_panel.dart';
+import 'panels/unlocks.dart';
+import 'panels/whyline.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
 import 'panels/vault.dart';
@@ -28,7 +31,11 @@ import 'state/journal_model.dart';
 import 'state/live_model.dart';
 import 'state/pause_model.dart';
 import 'state/panel_models.dart';
+import 'state/away_model.dart';
 import 'state/progress_model.dart';
+import 'state/scoped_loader.dart';
+import 'state/unlocks_model.dart';
+import 'state/why_model.dart';
 import 'state/video_model.dart';
 import 'theme/tokens.dart';
 import 'theme/typography.dart';
@@ -54,6 +61,9 @@ class Services {
 
     this.makeProgress,
     this.makeMerc,
+    this.makeWhy,
+    this.makeAway,
+    this.makeUnlocks,
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
@@ -83,6 +93,9 @@ class Services {
 
       makeProgress: () => ProgressModel(api, session: session),
       makeMerc: () => MercModel(() => api.getJson('/api/merc'), liveApi),
+      makeWhy: () => whyModel(api, session),
+      makeAway: () => awayModel(api, session),
+      makeUnlocks: () => unlocksModel(api, session),
     );
   }
 
@@ -113,6 +126,14 @@ class Services {
 
   /// The mercenary model of the Hero section; null leaves the Claim and Revive line out.
   final MercModel Function()? makeMerc;
+
+  /// Status line, welcome-back digest and automation card of the Live view; null leaves each out.
+  final ScopedLoader<WhyView> Function()? makeWhy;
+  final ScopedLoader<AwayView> Function()? makeAway;
+  final ScopedLoader<UnlocksView> Function()? makeUnlocks;
+  ScopedLoader<WhyView>? _why;
+  ScopedLoader<AwayView>? _away;
+  ScopedLoader<UnlocksView>? _unlocks;
   MercModel? _merc;
   ProgressModel? _progress;
   VaultModel? _vault;
@@ -201,6 +222,11 @@ class Services {
     return _merc ??= mk()..run();
   }
 
+  ScopedLoader<WhyView>? get why => _why ??= makeWhy?.call()?..run();
+  ScopedLoader<AwayView>? get away => _away ??= makeAway?.call()?..run();
+  ScopedLoader<UnlocksView>? get unlocks =>
+      _unlocks ??= makeUnlocks?.call()?..run();
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
@@ -225,6 +251,9 @@ class Services {
     _commands?.dispose();
     _progress?.dispose();
     _merc?.dispose();
+    _why?.dispose();
+    _away?.dispose();
+    _unlocks?.dispose();
     liveVm.dispose();
     live.dispose();
     session.dispose();
@@ -329,6 +358,13 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                   pause: sv.pause,
                   video: _video,
                   progress: _progress,
+                  whyline: sv.why == null
+                      ? null
+                      : (n, w) => WhyPanel(model: sv.why!, needs: n, worst: w),
+                  away: sv.away == null ? null : AwayPanel(model: sv.away!),
+                  unlocks: sv.unlocks == null
+                      ? null
+                      : UnlocksPanel(model: sv.unlocks!),
                 ),
               ),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
