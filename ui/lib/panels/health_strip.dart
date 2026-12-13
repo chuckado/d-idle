@@ -19,7 +19,7 @@ class HealthStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!health.hasLights && health.resists.isEmpty) {
+    if (!health.hasLights && health.resists.isEmpty && health.notes.isEmpty) {
       return const SizedBox.shrink();
     }
     final t = TokenScope.of(context);
@@ -76,6 +76,39 @@ class HealthStrip extends StatelessWidget {
               ),
           ],
         ),
+        for (final l in health.notes)
+          Padding(
+            key: ValueKey('note-${l.label.toLowerCase()}'),
+            padding: EdgeInsets.only(top: t.space('x1')),
+            child: Semantics(
+              container: true,
+              label: '${l.label}: ${l.detail}',
+              child: ExcludeSemantics(
+                child: Text(
+                  '${l.label}: ${l.detail}',
+                  style: TextStyle(
+                    color: col(l.light),
+                    fontSize: t.type('small'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        if (health.readyReason.isNotEmpty)
+          Padding(
+            key: const ValueKey('ready-reason'),
+            padding: EdgeInsets.only(top: t.space('x1')),
+            child: Text('Readiness: ${health.readyReason}', style: dim),
+          ),
+        if (health.lifeLostPerMin != null && health.lifeLostPerMin! > 0)
+          Padding(
+            key: const ValueKey('intake'),
+            padding: EdgeInsets.only(top: t.space('x1')),
+            child: Text(
+              'Losing about ${health.lifeLostPerMin!.round()} life a minute',
+              style: dim,
+            ),
+          ),
         if (r.isNotEmpty || extra.isNotEmpty) ...[
           SizedBox(height: t.space('x2')),
           Semantics(

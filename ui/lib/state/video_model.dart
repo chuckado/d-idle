@@ -19,20 +19,33 @@ const _hdr =
     'Auth'
     'orization';
 
+/// The game's own full-speed frame rate: 25 logic and render frames per second, one frame = 40 ms (V for the d2d
+/// lockstep: docs/d2d-tick-rate.md measured +250 ticks = 10.00 game s; S/U for the original game.exe, which draws at most
+/// 25 fps and only while the machine keeps up). The cap must never be below this; a lockstep run that steps faster than
+/// real time has no wall-clock rate to show and is out of scope (U).
+const nativeFps = 25;
+
 /// Knobs as data (not literals in widgets).
 class VideoPolicy {
   const VideoPolicy({
     this.idleAfter = const Duration(seconds: 60),
-    this.maxFps = 10,
+    this.maxFps = 30,
     this.retryAfter = const Duration(seconds: 5),
     this.noFeedRetryAfter = const Duration(seconds: 30),
     this.aspect = 4 / 3,
+    this.stallAfter = const Duration(seconds: 6),
   });
+
+  /// An open stream that delivers no frame for this long is called stalled, then closed and opened again (the server
+  /// can hold a connection open while the game has no picture; U: not seen live).
+  final Duration stallAfter;
 
   /// No input for this long: the stream is closed until the next input.
   final Duration idleAfter;
 
-  /// Upper bound of frames shown per second; also sent as `?fps=` so the server skips the rest.
+  /// Upper bound of frames shown per second; also sent as `?fps=` so the server skips the rest. 30 is the server's own
+  /// maximum (internal/watch/video.go) and leaves jitter room above [nativeFps]: at exactly 25 a part 39 ms after the last
+  /// would be dropped.
   final int maxFps;
 
   /// A failed stream is retried by itself this often while the panel stays wanted (Retry does it at once).
@@ -82,10 +95,17 @@ class VideoModel extends ChangeNotifier {
   Uint8List? frame;
   int framesShown = 0, framesDropped = 0;
 
+  /// True while an open stream has been silent for [VideoPolicy.stallAfter]; cleared by the next frame.
+  bool stalled = false;
+
+  /// True from a failure or stall that follows a live picture until the next frame: the panel keeps the last frame
+  /// under a "Reconnecting" note instead of blanking.
+  bool reconnecting = false;
+
   bool _visible = false, _focused = false, _disposed = false;
   StreamSubscription<Uint8List>? _sub;
-  Timer? _idle, _retry;
-  DateTime _lastShown = DateTime.fromMillisecondsSinceEpoch(0);
+  Timer? _idle, _retry, _stall;
+  DateTime _due = DateTime.fromMillisecondsSinceEpoch(0);
 
   bool get wanted => _visible && _focused && _sinceInput() < policy.idleAfter;
   bool get open => _sub != null;
@@ -112,6 +132,8 @@ class VideoModel extends ChangeNotifier {
     if (!wanted) {
       _retry?.cancel();
       _retry = null;
+      _stall?.cancel();
+      stalled = reconnecting = false;
       _close();
       state = VideoState.stopped; // a refocus asks the server afresh
       frame = null; // do not hold a frame while stopped
@@ -154,6 +176,7 @@ class VideoModel extends ChangeNotifier {
           onError: (Object e) {
             if (_sub != s) return;
             _close();
+            reconnecting = frame != null && e is! NoFeed;
             if (e is NoFeed) {
               state = VideoState.noFeed;
               detail = e.status == 404
@@ -171,6 +194,7 @@ class VideoModel extends ChangeNotifier {
           onDone: () {
             if (_sub != s) return;
             _close();
+            reconnecting = frame != null;
             state = VideoState.error;
             detail = 'The stream ended.';
             notifyListeners();
@@ -178,17 +202,36 @@ class VideoModel extends ChangeNotifier {
           },
         );
     _sub = s;
+    _armStall();
+  }
+
+  void _armStall() {
+    _stall?.cancel();
+    _stall = Timer(policy.stallAfter, () {
+      if (_sub == null || _disposed) return;
+      stalled = true;
+      reconnecting = frame != null;
+      notifyListeners();
+      _close(); // open again: a half-dead connection does not recover by itself
+      _start();
+    });
   }
 
   void _onFrame(Uint8List f) {
+    _armStall(); // any part, shown or dropped, proves the stream is alive
     final t = _now();
-    if (t.difference(_lastShown) < policy.frameInterval) {
-      framesDropped++; // behind or faster than the cap: the newest wins, the rest is dropped
+    // Rate cap with one frame of credit: a part that arrives late is followed by one that arrives early (bunching
+    // after a hiccup), and the average stays at or under the cap. A plain "interval since the last one" rule threw
+    // those early ones away and measured 19 fps from a steady 30 fps feed (test/live_fps_test.dart).
+    final earliest = _due.subtract(policy.frameInterval);
+    if (t.isBefore(earliest)) {
+      framesDropped++; // faster than the cap: the newest wins, the rest is dropped
       return;
     }
-    _lastShown = t;
+    _due = (t.isAfter(_due) ? t : _due).add(policy.frameInterval);
     frame = f;
     framesShown++;
+    stalled = reconnecting = false;
     state = VideoState.live;
     notifyListeners();
   }
@@ -203,6 +246,7 @@ class VideoModel extends ChangeNotifier {
     _disposed = true;
     _idle?.cancel();
     _retry?.cancel();
+    _stall?.cancel();
     _close();
     super.dispose();
   }

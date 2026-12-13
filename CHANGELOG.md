@@ -46,6 +46,10 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- agent/tyrael-linux <!--sg:agent/tyrael-linux-->
+- agent/uiart <!--sg:agent/uiart-->
+- uihero: health strip detail, progress line, HeroSheet, characters/journal/alerts polish <!--sg:agent/uihero-->
+- uirc: RC checklist, token file fallback, connection advice, mac.sh app/dmg <!--sg:agent/uirc-->
 - uifeed: feed rarity colour, null gold shows ?, test import fix <!--sg:agent/ui-quests-settings-->
 - casterband: SME caster band for all families, Barbarian band overlap fixed (hash 06c3ea44b075) <!--sg:agent/casterband-->
 - act2 cube/amulet drill rows set combat.arrivalRowOff 1 (confirmed GREEN 3/3 on lab engine) <!--sg:agent/act2-cube-amulet-triage-->

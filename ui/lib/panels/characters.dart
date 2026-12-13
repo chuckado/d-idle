@@ -44,11 +44,18 @@ class _Row extends StatelessWidget {
       if (r.hardcore) 'hardcore',
       if (r.died) 'died',
     ].where((x) => x.isNotEmpty).join(', ');
+    // lastPlayed is an RFC 3339 stamp (V: charactersapi.go); only the date is shown.
+    final played = r.lastPlayed.length >= 10
+        ? 'last played ${r.lastPlayed.substring(0, 10)}'
+        : '';
     return CardBox(
-      label: '${r.name}, $bits${r.active ? ', playing now' : ''}',
+      label:
+          '${r.name}${bits.isEmpty ? '' : ', $bits'}${r.active ? ', playing now' : ''}'
+          '${played.isEmpty ? '' : ', $played'}',
       children: [
         Line(r.active ? '${r.name}  (playing now)' : r.name),
-        Line(bits, dim: true, small: true),
+        if (bits.isNotEmpty) Line(bits, dim: true, small: true),
+        if (played.isNotEmpty) Line(played, dim: true, small: true),
         if (r.damaged.isNotEmpty) Line(r.damaged, dim: true, small: true),
       ],
     );
