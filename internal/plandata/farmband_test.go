@@ -1,6 +1,7 @@
 package plandata
 
 import (
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -117,10 +118,50 @@ func TestFarmBandBarbarianOwnFamily(t *testing.T) {
 		t.Errorf("sorceress clvl 8: %s, want stony_field unchanged", b.ID)
 	}
 	// no fallback: the barbarian bands are not the martial bands.
-	// 16 shipped barbarian rows + the three SME late fallback rows (barb_tamoe_late, barb_pit1_late, barb_pit2_late)
+	// 16 shipped barbarian rows + the four late fallback rows (barb_tamoe_late, barb_pit1_late, barb_pit2_late, barb_tamoe_hold_late)
 	bb, _ := f.Bands("normal", "barbarian")
 	mb, _ := f.Bands("normal", "paladin")
-	if len(bb) == 0 || len(bb) != 19 || (len(mb) > 0 && bb[3].ID == mb[3].ID && bb[3].MinLevel == mb[3].MinLevel) {
+	if len(bb) == 0 || len(bb) != 20 || (len(mb) > 0 && bb[3].ID == mb[3].ID && bb[3].MinLevel == mb[3].MinLevel) {
 		t.Errorf("barbarian rows: %d, same as martial at index 3", len(bb))
+	}
+}
+
+// Owner decisions 2026-12-13: every class family carries the SME late band (Tamoe 14, Pit 1 16, Pit 2 18); casters, Paladin
+// and the martial family share the caster rows, the Barbarian keeps its own life gates with non-overlapping windows (an
+// overlapping window lets the earlier-listed Tamoe row beat Pit 1). The old tamoe_pit2_late row is retired.
+func TestFarmBandLateRowsPerFamily(t *testing.T) {
+	f, err := LoadFarmBand()
+	if err != nil {
+		t.Fatal(err)
+	}
+	type row struct {
+		id      string
+		areas   []int
+		lo, hi  int
+		minLife int
+	}
+	caster := []row{{"caster_tamoe_late", []int{7}, 14, 15, 126}, {"caster_pit2_late", []int{16}, 18, 21, 140},
+		{"caster_pit2_early_late", []int{16}, 16, 17, 170}, {"caster_pit1_late", []int{12}, 16, 17, 140}, {"caster_tamoe_hold_late", []int{7}, 16, 17, 126}}
+	barb := []row{{"barb_tamoe_late", []int{7}, 14, 15, 168}, {"barb_pit1_late", []int{12}, 16, 17, 192}, {"barb_pit2_late", []int{16}, 18, 21, 216},
+		{"barb_tamoe_hold_late", []int{7}, 16, 17, 168}}
+	want := map[string][]row{"sorceress": caster, "necromancer": caster, "paladin": caster, "amazon": caster, "assassin": caster, "druid": caster, "barbarian": barb}
+	for class, rows := range want {
+		bs, err := f.Bands("normal", class)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []row
+		for _, b := range bs {
+			if b.Fallback {
+				life := 0
+				if b.Gates != nil {
+					life = b.Gates.MinLife
+				}
+				got = append(got, row{b.ID, b.Areas, b.MinLevel, b.MaxLevel, life})
+			}
+		}
+		if !reflect.DeepEqual(got, rows) {
+			t.Errorf("%s fallback rows:\n got %+v\nwant %+v", class, got, rows)
+		}
 	}
 }
