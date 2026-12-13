@@ -559,6 +559,7 @@
 | dartmcp | proposed | - | `ui/tools/dartmcp-wrapper.sh`<br>`docs/research/dart-mcp-spike-2026-12-13.md` | - |
 | uipanels2 | proposed | - | `ui/lib/panels/whyline.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/panels/unlocks.dart`<br>`ui/lib/state/scoped_loader.dart`<br>`ui/lib/state/why_model.dart`<br>`ui/lib/state/away_model.dart`<br>`ui/lib/state/unlocks_model.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart` | - |
 | uipolish2 | proposed | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/app.dart`<br>`ui/lib/theme/tokens.dart`<br>`ui/assets/tokens.json`<br>`ui/test/hero_scroll_test.dart`<br>`ui/test/quests_choice_test.dart`<br>`ui/test/vault_actions_test.dart`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_focus_ring.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png` | - |
+| uiqa | proposed | - | `docs/probes/ui-qa-marionette-2026-12-13.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -618,6 +619,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8789cc479 12-13 17:55 `Merge agent/uiqa: uiqa: Marionette QA findings doc` (uiqa)
+- 88852cf00 12-13 17:54 `Merge branch 'main' into uiqa` (-)
 - 761d429ac 12-13 17:49 `Merge agent/uipolish: uipolish: hero scroll, vault width tokens, nav glow, ring slots, wear set, pin/discard, quest item pick` (uipolish)
 - 1c0610028 12-13 17:48 `Merge branch 'main' into uipolish` (-)
 - fdaf9a8ce 12-13 17:48 `Merge agent/uipanels2: uipanels2: why-line, away digest and unlocks panels on Live` (uipanels2)
@@ -626,6 +629,4 @@
 - 46e4816fc 12-13 17:40 `Merge agent/dartmcp: dartmcp: Dart MCP spike over restricted ssh, sandboxed wrapper, results doc` (dartmcp)
 - 0036cba98 12-13 17:39 `Merge branch 'main' into dartmcp` (-)
 - fa938fa4d 12-13 17:23 `Merge agent/uimarionette: uimarionette: Marionette dev-only entrypoint, trial doc, licence row` (uimarionette)
-- 038dfdfdf 12-13 17:22 `Merge branch 'main' into uimarionette` (-)
-- dd0f8614f 12-13 17:21 `Merge agent/flutterplugin: flutterplugin: Dart and Flutter agent tooling research` (flutterplugin)
 <!-- statusgen:end -->
