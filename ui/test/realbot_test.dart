@@ -18,7 +18,10 @@ import 'panels_test.dart' show pump;
 void main() {
   test('hero, glance, uptime from a real bot', () {
     final h = HeroStatus(fixture('hero_real'));
-    expect((h.known, h.name, h.cls, h.level), (true, 'Pgboardsmsp11', 'Paladin', 17));
+    expect(
+      (h.known, h.name, h.cls, h.level),
+      (true, 'Pgboardsmsp11', 'Paladin', 17),
+    );
     expect((h.life, h.maxLife, h.gold, h.stashGold), (84, 211, 3000, 201));
     expect(h.area, 'Outer Cloister');
     expect(h.activity, 'Walking to Cathedral');
@@ -38,20 +41,26 @@ void main() {
       );
     await pump(tester, HeroPanel(model: m));
     expect(find.text('Walking to Cathedral'), findsOneWidget);
-    expect(
-      find.text('Gold 3000  -  stash 201  -  deaths 0'),
-      findsOneWidget,
-    );
+    expect(find.text('Gold 3000  -  stash 201  -  deaths 0'), findsOneWidget);
     expect(find.text('- Den of Evil is ready: Start'), findsOneWidget);
   });
 
   test('health strip and progress from a real bot', () {
     final hm = HealthModel.from(fixture('glance_real'), fixture('hero_real'));
-    expect(hm.lights.map((l) => l.word).toList(), ['84/211', 'unknown', 'unknown', 'None', 'No potions']);
+    expect(hm.lights.map((l) => l.word).toList(), [
+      '84/211',
+      'unknown',
+      'unknown',
+      'None',
+      'No potions',
+    ]);
     expect(hm.defense, 10);
     expect(hm.damage, (2, 7));
     expect(hm.resists.length, 4);
-    final p = ProgressView.from(fixture('history_real'), fixture('points_real'));
+    final p = ProgressView.from(
+      fixture('history_real'),
+      fixture('points_real'),
+    );
     expect(p.hasSeries, true);
     expect(p.gained, 11267);
     expect((p.statPoints, p.skillPoints), (0, 0));
