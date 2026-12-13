@@ -23,6 +23,9 @@ func TestRunnerImplementsContract(t *testing.T) {
 
 func TestStartValidation(t *testing.T) {
 	g := newRig(t)
+	g.r.mu.Lock()
+	g.r.char = goals.Character{Level: 5} // an observed act 1 hero (before the first poll act 2 is not refused, act2summoner)
+	g.r.mu.Unlock()
 	for name, goal := range map[string]goals.Goal{
 		"unknown area":  farm("Nowhere Land"),
 		"act 2 area":    {Type: goals.FarmArea, Params: goals.Params{AreaID: 41}},

@@ -46,6 +46,10 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- act2-duriel: canyon site hop, town hop for waypoint-only targets, Duriel findings (merged with main) <!--sg:agent/act2-duriel-->
+- act2-summoner: summoner GREEN 3/3 both classes, grid capture, goto anchor, pad hop on stuck walk <!--sg:agent/act2-summoner-->
+- uifixes: contrast tokens, rarity cue, Plex font, scoped Live refresh, tripwire tests <!--sg:agent/uifixes-->
+- act2-sancgate: gate the Arcane Sanctuary farm row and summoner chain (config hash changes) <!--sg:agent/act2-sancgate-->
 - act2-sorccube: hub waypoint when the target has none, Sorceress cube drill GREEN <!--sg:agent/act2-sorccube-->
 - act2-town: waypoint oasis and merc stand-in drills, town rerun, findings <!--sg:agent/act2-town-->
 - vault404: mount vault and characters routes for the Game.exe backend <!--sg:agent/vault404-->

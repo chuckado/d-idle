@@ -1689,6 +1689,14 @@
      {
       "stat": 6,
       "value": 384000
+     },
+     {
+      "stat": 9,
+      "value": 153600
+     },
+     {
+      "stat": 8,
+      "value": 153600
      }
     ],
     "waypoints": [
@@ -1848,6 +1856,14 @@
      {
       "stat": 6,
       "value": 384000
+     },
+     {
+      "stat": 9,
+      "value": 153600
+     },
+     {
+      "stat": 8,
+      "value": 153600
      }
     ],
     "waypoints": [
@@ -2421,6 +2437,14 @@
      {
       "stat": 6,
       "value": 384000
+     },
+     {
+      "stat": 9,
+      "value": 153600
+     },
+     {
+      "stat": 8,
+      "value": 153600
      }
     ],
     "waypoints": [

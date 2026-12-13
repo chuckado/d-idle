@@ -195,7 +195,14 @@
    "name": "Arcane Sanctuary",
    "enter_clvl": 22,
    "leave_clvl": 26,
-   "purpose": "Arcane Sanctuary: Summoner (Horadric staff chain)"
+   "purpose": "Arcane Sanctuary: Summoner (Horadric staff chain)",
+   "gate": {
+    "quests_cleared": ["horadric_cube", "horadric_staff", "radament"],
+    "quests_open": ["duriel"],
+    "min_clvl": 24,
+    "min_resist": 30,
+    "needs": ["teleport"]
+   }
   },
   {
    "area": 66,

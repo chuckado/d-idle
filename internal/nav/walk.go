@@ -422,7 +422,7 @@ func (n *Navigator) walk(ctx context.Context, tgt func(*obs) (input.Point, float
 			}
 			if near := n.packNear(o); len(near) > 0 && n.Yield != nil && w.yields < maxYields {
 				w.yields++
-				n.log.Info("nav stalled by monsters, yielding", "pos", o.pos, "near", len(near))
+				n.log.Info("nav stalled by monsters, yielding", "pos", o.pos, "near", len(near), "who", nearWho(near))
 				if err := n.Yield(ctx, near); err != nil {
 					return err
 				}
@@ -743,6 +743,19 @@ func (n *Navigator) isTownNPC(u *d2.Unit) bool {
 	}
 	m := n.e.Data.MonsterByClassID(u.Class)
 	return m != nil && m.NPC
+}
+
+// nearWho names the first near monsters (class, mode, position) for the stall log: a "stalled by monsters" line in a town
+// (Lut Gholein, 2026-12-13) said near=1 and nothing about what stood there.
+func nearWho(near []d2.Unit) string {
+	var b strings.Builder
+	for i, u := range near {
+		if i == 3 {
+			break
+		}
+		fmt.Fprintf(&b, "class=%d mode=%d at=%d,%d;", u.Class, u.Mode, u.X, u.Y)
+	}
+	return b.String()
 }
 
 // maxYields caps the combat yields of one walk.
