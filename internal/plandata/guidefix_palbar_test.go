@@ -49,7 +49,7 @@ func TestPaladinV2ConcentrationWithHammer(t *testing.T) {
 
 // guidefix-pal-bar, amended by barbshouts (owner approval 2026-12-04): the Barbarian default still follows the Singer
 // start (Bash, Axe Mastery, Double Swing from 6), but it now buys the shouts and Frenzy its own combat profile names
-// (Howl and Shout as prerequisites by 13, Double Throw at 14, Battle Orders at 24, Frenzy from 25), so no setup write
+// (Howl and Shout as prerequisites by 13, Double Throw at 14, Battle Orders at 30, Frenzy from 24), so no setup write
 // is needed. No Increased Stamina or Iron Skin.
 func TestBarbarianMeleeSingerRoute(t *testing.T) {
 	const table = "barbarian_melee_normal30"
@@ -72,6 +72,16 @@ func TestBarbarianMeleeSingerRoute(t *testing.T) {
 	}
 	if g := skillsAt(t, table, 11); g["Double Swing"] != 6 {
 		t.Errorf("clvl 11: Double Swing %d, want 6", g["Double Swing"])
+	}
+	// 0.1.9 spec D4: two one-handers from clvl 24 (Frenzy reqlevel 24, 6th point at 29), Battle Orders waits to clvl 30.
+	if g := skillsAt(t, table, 24); g["Frenzy"] != 1 || g["Battle Orders"] != 0 {
+		t.Errorf("clvl 24: Frenzy %d Battle Orders %d, want 1 and 0", g["Frenzy"], g["Battle Orders"])
+	}
+	if g := skillsAt(t, table, 29); g["Frenzy"] != 6 || g["Battle Orders"] != 0 {
+		t.Errorf("clvl 29: Frenzy %d Battle Orders %d, want 6 and 0", g["Frenzy"], g["Battle Orders"])
+	}
+	if g := skillsAt(t, "paladin-normal30", 22); g["Blessed Aim"] != 1 {
+		t.Errorf("other class table moved: paladin-normal30 clvl 22 %v", g)
 	}
 	total := 0
 	for _, n := range at30 {
