@@ -12,6 +12,8 @@ dependencies: []
 priority: medium
 ordinal: 68734000
 card: "tyrbot"
+partial: true
+partial_reason: "the live drill rerun needs a hidden lab instance and the fork binary; not run in this session"
 result: "B4: seven_tombs/duriel is an auto boss chunk and the dead boss (word pending, exact tier) closed it, so smAutoFinish ended the run before talk_tyrael; new chunk flag holdPending (data/questboard/act2.json) keeps it open until the steps or the quest read done. B5: Approach walked the level once; it now repeats the walk up to 6 times with a 600 ms pause (door opens in 480 ms) before npc_out_of_reach. Tests TestHoldPendingChunkWaitsForTheTalk and TestTalkRowWaitsForTheDoorToOpen (Sorceress and a second class) red on main, green now. Offline only; drill not run live."
 no_milestone: "owner goal: all Act 2 quests"
 branch: agent/tyrbot
