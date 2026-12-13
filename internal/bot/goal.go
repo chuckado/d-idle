@@ -1431,6 +1431,7 @@ type boardYieldKey struct{}
 
 func (r *Runner) travelTo(ctx context.Context, target int) error {
 	farSideTried := false
+	townHopTried := false
 	for hops := 0; hops < 40; hops++ {
 		if y, _ := ctx.Value(boardYieldKey{}).(func() bool); y != nil && hops > 0 && y() {
 			return nil // a started chunk is runnable: the goal loop decides next tick, between two hops
@@ -1448,6 +1449,10 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 		}
 		hops, err := r.d.Mover.Route(cur, target) // nav owns the exit graph, with its own seen-exit and hint fallbacks
 		if (err != nil || len(hops) == 0) && (r.wpOnly(ctx, cur, target) || r.wpHub(ctx, cur, target) || r.wpActTown(ctx, cur, target)) {
+			continue
+		}
+		if (err != nil || len(hops) == 0) && !townHopTried && r.townHopForWaypoint(ctx, cur, target) {
+			townHopTried = true
 			continue
 		}
 		if err != nil || len(hops) == 0 {
@@ -1571,6 +1576,27 @@ func (r *Runner) wpOnly(ctx context.Context, cur, target int) bool {
 	}
 	r.markTouched(snap, cur, target)
 	return true
+}
+
+// townHopForWaypoint leaves a field or dungeon level by town portal when no walk reaches target but its waypoint does:
+// the Canyon of the Magi has no exit from the desert, only the waypoint, and a hero standing in the Ancient Tunnels
+// (no waypoint there) had "no route from 65 to 46" and the quest chunk parked (drill.act2.duriel.stepexec Paladin 11,
+// 2026-12-13). In town the next pass takes the waypoint (wpOnly). It reports whether the hero is now in town.
+func (r *Runner) townHopForWaypoint(ctx context.Context, cur, target int) bool {
+	if r.d.Town == nil || r.d.Plan.IsTown(cur) || r.d.Plan.Waypoints[cur] || !r.d.Plan.Waypoints[target] || !r.e.Tune.Nav.UseWaypoints {
+		return false
+	}
+	if r.deadNow() || !r.resInput(r.latest()).HasTP {
+		return false
+	}
+	r.e.Log.Info("travel: no walk to a waypoint-only area, leaving by town portal first", "from", r.areaName(cur), "to", r.areaName(target))
+	if err := r.d.Town.ToTown(ctx); err != nil {
+		r.e.Log.Warn("travel: town portal failed", "err", err)
+		return false
+	}
+	r.poll()
+	s := r.latest()
+	return s != nil && s.Player != nil && s.Player.InTown()
 }
 
 // wpHub is the way back from a level that only a waypoint leaves (the Arcane Sanctuary, linked by a portal object) to a

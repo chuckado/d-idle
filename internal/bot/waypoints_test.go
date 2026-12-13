@@ -3,9 +3,11 @@ package bot
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
 )
 
@@ -209,6 +211,29 @@ func TestFailedWaypointFallbackIsNotRepeated(t *testing.T) {
 	}
 	if n := g.w.count("wp 6"); n != 1 {
 		t.Fatalf("wp 6 tried %d times: %v", n, g.w.log())
+	}
+}
+
+// A hero standing in a dungeon (no waypoint there) with no walk to a waypoint-only target leaves by town portal first;
+// the town's waypoint then takes the trip (drill.act2.duriel.stepexec: "no route from Ancient Tunnels (65) to Canyon of
+// the Magi (46)" parked the chunk). The rule reads no class.
+func TestTravelLeavesADungeonByTownPortalForAWaypointOnlyTarget(t *testing.T) {
+	q := &fakeQuests{}
+	q.v.WPs = map[int]bool{1: true, 6: true}
+	g := campaignRig(t, q, 12)
+	g.r.d.Plan.Waypoints[6], g.r.d.Plan.Waypoints[1] = true, true
+	g.mover.routeFn = func(from, to int) ([]int, error) { return nil, errors.New("no exit to that level") }
+	g.w.set(func(w *world) {
+		w.area = 8
+		w.items = append(w.items, d2.Unit{ID: 900, Type: d2.TypeItem, Class: 5, Item: &d2.Item{Where: d2.ContInventory}}) // a portal source
+	})
+	g.r.poll()
+	if err := g.r.travelTo(context.Background(), 6); err != nil {
+		t.Fatalf("%v: %s", err, g.w.log())
+	}
+	log := g.w.log()
+	if g.w.count("totown") != 1 || g.w.count("wp 6") != 1 || strings.Index(log, "totown") > strings.Index(log, "wp 6") {
+		t.Fatalf("calls: %s", log)
 	}
 }
 

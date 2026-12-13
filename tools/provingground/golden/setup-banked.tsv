@@ -152,8 +152,8 @@ drill.act2.shaft	Paladin	30	145	29	-	-	0	6e9ecbcf5008
 drill.act2.shaft	Sorceress	30	145	29	-	-	0	8338937c2ac7
 drill.act2.summoner	Paladin	30	0	29	-	-	0	928ca3b5a405
 drill.act2.summoner	Sorceress	30	0	29	-	-	0	c2d42946b7c0
-drill.act2.summoner.stepexec	Paladin	30	0	29	-	-	0	15e615cd581e
-drill.act2.summoner.stepexec	Sorceress	30	0	29	-	-	0	886cc3bd722c
+drill.act2.summoner.stepexec	Paladin	30	0	29	-	-	0	e317fa5cebab
+drill.act2.summoner.stepexec	Sorceress	30	0	29	-	-	0	537cae4c8205
 drill.act2.town	Paladin	24	115	23	-	-	0	3897acf0310b
 drill.act2.town	Sorceress	24	115	23	-	-	0	3218ba425592
 drill.act2.waypoints.oasis	Paladin	30	145	29	-	-	0	00c619f131bb
@@ -388,11 +388,11 @@ step.act1.smith.stand_click_pickup.control	Paladin	24	115	23	-	-	0	0ecd15350fc0
 step.act1.smith.stand_click_pickup.control.sorc	Sorceress	24	115	23	-	-	0	c84dcd51c9e6
 step.act1.smith.stand_click_pickup.necro	Necromancer	40	195	39	-	-	0	f8e0fd79c9fd
 step.act1.tools_of_the_trade.malus.travel_barracks	Paladin	24	115	23	-	-	0	90a530602314
-step.act2.arcane_sanctuary.portal.travel_palace_cellar	Paladin	30	145	29	-	-	0	3e3d25d258ff
+step.act2.arcane_sanctuary.portal.travel_palace_cellar	Paladin	30	145	29	-	-	0	d6267c4e6fd9
 step.act2.horadric_staff.shaft.travel_far_oasis	Paladin	24	115	23	-	-	0	cde809d64bc9
 step.act2.horadric_staff.shaft.travel_maggot_lair	Paladin	24	115	23	-	-	0	1e264f9438b6
-step.act2.radament.radament.kill_radament	Paladin	30	145	29	-	-	0	8b96a617f205
-step.act2.radament.radament.travel_sewers	Paladin	30	145	29	-	-	0	7b1f1caff9fe
+step.act2.radament.radament.kill_radament	Paladin	30	145	29	-	-	0	fee0db9d5317
+step.act2.radament.radament.travel_sewers	Paladin	30	145	29	-	-	0	49825ca2783b
 step.act2.seven_tombs.duriel.kill_duriel	Paladin	24	115	23	-	-	0	e320240298bc
 step.act2.summoner.kill_summoner.kill_summoner	Paladin	24	115	23	-	-	0	648a13ed76c3
 step.act2.tainted_sun.amulet.kill_fangskin	Paladin	24	115	23	-	-	0	425ed82d6d04

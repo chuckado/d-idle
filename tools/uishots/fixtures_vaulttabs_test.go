@@ -84,3 +84,24 @@ func TestVaultTabsArtFixture(t *testing.T) {
 		t.Fatalf("art route: %d %s", w.Code, w.Header().Get("Content-Type"))
 	}
 }
+
+// The Flutter app has no Referer but a token header: the art route serves it; a bare request with neither stays 404.
+func TestArtForFlutterApp(t *testing.T) {
+	get := func(auth string) int {
+		r := httptest.NewRequest("GET", "/watch/art/item-invqui.png", nil)
+		if auth != "" {
+			r.Header.Set("Authorization", auth)
+		}
+		w := httptest.NewRecorder()
+		if !artFor(w, r) {
+			return 404
+		}
+		return w.Code
+	}
+	if c := get("Bearer x"); c != 200 {
+		t.Errorf("with a token header: %d", c)
+	}
+	if c := get(""); c != 404 {
+		t.Errorf("without Referer and token: %d", c)
+	}
+}

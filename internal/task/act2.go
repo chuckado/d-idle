@@ -33,7 +33,11 @@ const (
 	MaggotLair3     Area = 64
 	DurielsLair     Area = 73
 	ArcaneSanctuary Area = 74
-	KurastDocks     Area = 75
+	// TalRashaTombFirst..TalRashaTombLast are the seven tomb levels behind the Canyon of the Magi (V docs/act2.md, the tomb
+	// scan walks them); the orifice stands in one of them.
+	TalRashaTombFirst Area = 66
+	TalRashaTombLast  Area = 72
+	KurastDocks       Area = 75
 )
 
 // Act 2 quest ids (catalog.md "quest.<id>"). The campaign uses them as group ids; the bot's quest reader maps the ones
@@ -176,8 +180,16 @@ func staffPlaced(w World) bool {
 func a2At(q string, s Stage) Pred { return func(w World) bool { return a2Stage(w, q) >= s } }
 func a2Is(q string, s Stage) Pred { return func(w World) bool { return a2Stage(w, q) == s } }
 func a2has(item string) Pred      { return func(w World) bool { return w.Items[item] > 0 } }
-func a2in(a Area) Pred            { return func(w World) bool { return w.Area == a } }
-func a2or(p, q Pred) Pred         { return func(w World) bool { return p(w) || q(w) } }
+
+// onCanyonSite is the Canyon or one of its tombs: the staff search and the orifice click run from any of them. A town
+// trip mid-search returns the hero by portal into the tomb; "Go to the Canyon" from there walked out of the tomb again
+// and the search restarted (drill.act2.duriel.stepexec Paladin 11 rep2, 2026-12-13).
+func onCanyonSite(w World) bool {
+	return w.Area == CanyonOfMagi || (w.Area >= TalRashaTombFirst && w.Area <= TalRashaTombLast)
+}
+
+func a2in(a Area) Pred    { return func(w World) bool { return w.Area == a } }
+func a2or(p, q Pred) Pred { return func(w World) bool { return p(w) || q(w) } }
 
 // home2 walks back to town (Act 2's town is not the Rogue Encampment, so StepTravel's town case does not apply) when
 // there is something to do there. It is needed only while the character still stands in the quest's own area: a Need
@@ -317,12 +329,12 @@ func staffNodes() []Node {
 	q := QStaff
 	placed := a2At(q, StageDone)
 	assemble := staffAssembleStep(q)
-	place := StepInteract(id(q, "place"), "Place the Staff in the orifice", "tal-orifice", placed, func(w World) bool { return w.Items[ItemStaff] > 0 && w.Area == CanyonOfMagi })
+	place := StepInteract(id(q, "place"), "Place the Staff in the orifice", "tal-orifice", placed, func(w World) bool { return w.Items[ItemStaff] > 0 && onCanyonSite(w) })
 	place.Budget = 10 * time.Minute // the tomb scan walks up to seven tomb levels
 	return []Node{
 		{Step: assemble},
 		{Step: StepWaypoint(id(q, "wp-canyon"), CanyonOfMagi, placed)},
-		{Step: withReady(StepTravelA2(id(q, "to-canyon"), "Go to the Canyon of the Magi", CanyonOfMagi, func(w World) bool { return placed(w) || w.Items[ItemStaff] == 0 }), a2gate(20, "the Canyon needs clvl 20"))},
+		{Step: withReady(StepTravelA2(id(q, "to-canyon"), "Go to the Canyon of the Magi", CanyonOfMagi, func(w World) bool { return placed(w) || w.Items[ItemStaff] == 0 || onCanyonSite(w) }), a2gate(20, "the Canyon needs clvl 20"))},
 		req(Node{Step: place}, id(q, "to-canyon")),
 	}
 }
@@ -399,8 +411,8 @@ func durielNodes() []Node {
 		return killed(w) || a2in(DurielsLair)(w) || w.Items[ItemStaffPlaced] > 0 || w.Items[ItemStaff] == 0
 	}
 	wpCanyon := StepWaypoint(id(q, "wp-canyon"), CanyonOfMagi, onward)
-	toCanyon := withReady(StepTravelA2(id(q, "to-canyon"), "Go to the Canyon of the Magi", CanyonOfMagi, onward), a2gate(20, "the Canyon needs clvl 20"))
-	place := StepInteract(id(q, "place"), "Place the Staff in the orifice", "tal-orifice", onward, func(w World) bool { return w.Items[ItemStaff] > 0 && w.Area == CanyonOfMagi })
+	toCanyon := withReady(StepTravelA2(id(q, "to-canyon"), "Go to the Canyon of the Magi", CanyonOfMagi, func(w World) bool { return onward(w) || onCanyonSite(w) }), a2gate(20, "the Canyon needs clvl 20"))
+	place := StepInteract(id(q, "place"), "Place the Staff in the orifice", "tal-orifice", onward, func(w World) bool { return w.Items[ItemStaff] > 0 && onCanyonSite(w) })
 	place.Budget = 10 * time.Minute // the tomb scan walks up to seven tomb levels
 	// Done is Tyrael's bits, not the stage: the kill holds the word at Cleared until Meshif sets bit 0.
 	tyrael := StepTalk(id(q, "tyrael"), "Talk to Tyrael", NPCTyrael, "reward", a2or(tyraelTalked, not(killed)), a2in(DurielsLair))

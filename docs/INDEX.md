@@ -847,6 +847,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
 - [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: draft, 2026-12-13 (card uirc). Tags: V = read or run this session (source named), S = secondary, U =...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
+- [ui-vault.md](ui-vault.md): Flutter vault: art and grid (card uivaultart) (status: current for ui/lib/panels/vault.dart. The reference is the web vault (internal/watch/web/vault.js,...)
 
 `ui/`
 
@@ -1351,6 +1352,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
 - [act1-waypoints-reachability-2026-12-11.md](probes/act1-waypoints-reachability-2026-12-11.md): Why the Act 1 waypoints are missing at clvl 14-18, and what the Catacombs reachability check needs... (status: current, docs only (card waypoints, task 65210; the brief asked for 66200, `new_task.py` reserved the next...)
 - [act2-cube-amulet-triage-2026-12-13.md](probes/act2-cube-amulet-triage-2026-12-13.md): drill.act2.cube and drill.act2.amulet RED, triage 2026-12-13 (status: current. Offline read of stored lab runs (the lab Mac, Paladin seed 11, main 2a2fcb727, setups CHEATED,...)
+- [act2-duriel-2026-12-13.md](probes/act2-duriel-2026-12-13.md): Act 2 rows 14 and 15 on the Linux Tyrael-door binary (2026-12-13, card act2duriel) (status: finding. All runs are CHEATED setup (SETUP verbs, mechanics only), Unverified, `writes after start: 0`....)
 - [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
 - [act2-earned-m4-2026-12-10.md](probes/act2-earned-m4-2026-12-10.md): Earned Paladin Act 2 on the M4: launcher and how to read it (2026-12-10) (status: current (card act2m4). Reading guide for the first EARNED Act 2 runs; the row design is in...)
 - [act2-entry-2026-12-12.md](probes/act2-entry-2026-12-12.md): Act 2 entry saves (card act2entry, 2026-12-12)
@@ -1358,6 +1360,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [act2-offline-results-2026-12-10.md](probes/act2-offline-results-2026-12-10.md): Act 2 offline validation, results (2026-12-10) (status: probe result (card act2off). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2; earlier...)
 - [act2-sorccube-2026-12-13.md](probes/act2-sorccube-2026-12-13.md): Act 2 Sorceress cube route (card act2sorccube, 2026-12-13) (status: current. Engine d2d tyraeldoor-line20261209-29e0d578 (Linux build), CHEATED setup (mechanics only),...)
 - [act2-stepexec-drill-2026-11-27.md](probes/act2-stepexec-drill-2026-11-27.md): Act 2 step executor drill (card stepexec1, 2026-11-27) (status: current (lab drill of TASK-976 AC #4; docs/design/stepexec-p9.md is the design).)
+- [act2-summoner-2026-12-13.md](probes/act2-summoner-2026-12-13.md): Act 2 Summoner and Palace Cellar step drills (2026-12-13, card act2summoner) (status: finding. CHEATED setup (SETUP verbs), Unverified, mechanics only; `writes after start: 0`. Local lab...)
 - [act2-tests-2026-12-12.md](probes/act2-tests-2026-12-12.md): Act 2 tests: sail drill, town drill, no auto hire (card act2tests, 2026-12-12) (status: current. Runs are on lab engines with CHEATED setup (stand-in hero, SETUP verbs before the run start,...)
 - [act2-town-waypoints-2026-12-13.md](probes/act2-town-waypoints-2026-12-13.md): Act 2 town, waypoints and merc drills (card act2town, 2026-12-13) (status: current. Runs are Proving Ground rows on the lab engine d2d tyraeldoor-line20261209-29e0d578 (the worker...)
 - [act2-tyrael-linux-2026-12-13.md](probes/act2-tyrael-linux-2026-12-13.md): Tyrael door patch on Linux: root cause and a line-20261209 build (2026-12-13, card tyraellinux) (status: finding. Follow-up to docs/probes/act2-tyrael-rerun-2026-12-13.md (Mac lab GREEN 3/3) and the engineflip...)

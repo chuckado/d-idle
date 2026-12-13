@@ -156,14 +156,18 @@ void main() {
         ),
       ),
     );
-    expect(find.text(withArt.glyph), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('no-art')),
+      findsOneWidget,
+    ); // while it loads: name on a hatched ground
+    expect(find.text(withArt.name), findsOneWidget);
     await t.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );
     await t.pump();
     expect(f.calls, ['item-invcap~t1c2']);
     expect(find.byType(Image), findsOneWidget);
-    expect(find.text(withArt.glyph), findsNothing);
+    expect(find.byKey(const ValueKey('no-art')), findsNothing);
   });
 
   test(
