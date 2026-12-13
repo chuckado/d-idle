@@ -19,6 +19,7 @@ verified: U
 owns:
   - "tools/provingground/scenarios/questdrill.json"
   - "docs/probes/act2-cube-amulet-triage-2026-12-13.md"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 result: "Verified from stored lab runs (not a new live run): cube and amulet RED on 2026-12-12 are the arrival crowd rule (act2temple 2026-11-26), crowd-abandon at 92 to 99 percent life, area skipped, step never runs; drills had no knob. Rows drill.act2.cube, .amulet and .amulet.strong now set combat.arrivalRowOff 1 (knob from TASK-74357). Amulet was already RED 11-25 by a death in the temple, so it may still fail on survival. Live rerun open. Build-specific: none (data rows)."
