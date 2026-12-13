@@ -591,6 +591,41 @@ func (r *runner) poll(ctx context.Context, n int) (Mon, bool, error) {
 	return Mon{}, false, nil
 }
 
+// anchorWalkRetries and anchorProgress: one GoTo is capped (nav.walkTimeoutSec, 120 s) and a long maze path, the Arcane
+// Sanctuary from the waypoint to the Summoner, needs more than one. A walk that failed but brought the hero at least
+// anchorProgress subtiles nearer is issued again, up to anchorWalkRetries more times, until the run itself is overdue.
+const (
+	anchorWalkRetries = 8
+	anchorProgress    = 30
+)
+
+// gotoAnchor walks to p, re-issuing the walk while each failed attempt still made progress (act2summoner, run
+// 20261213-144314: the Paladin walk in area 74 ran into the 2 minute cap and the run gave up on the Summoner).
+func (r *runner) gotoAnchor(ctx context.Context, p Pt) error {
+	err := r.a.GoTo(ctx, p)
+	for i := 0; err != nil && i < anchorWalkRetries && ctx.Err() == nil && !r.overdue(); i++ {
+		before, ok := r.distTo(ctx, p)
+		if !ok {
+			break
+		}
+		if err = r.a.GoTo(ctx, p); err == nil {
+			break
+		}
+		if after, ok := r.distTo(ctx, p); !ok || before-after < anchorProgress {
+			break
+		}
+	}
+	return err
+}
+
+func (r *runner) distTo(ctx context.Context, p Pt) (int, bool) {
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return 0, false
+	}
+	return v.Pos.Dist(p), true
+}
+
 // locate finds the boss: look, walk to the preset stand point, look, walk to the hint, look, explore, look.
 func (r *runner) locate(ctx context.Context) (Mon, error) {
 	r.phase("locate")
@@ -624,7 +659,7 @@ func (r *runner) locate(ctx context.Context) (Mon, error) {
 					r.note("teleport to anchor: %v", err)
 				}
 			}
-			if err := r.a.GoTo(ctx, p); err != nil {
+			if err := r.gotoAnchor(ctx, p); err != nil {
 				r.note("goto anchor: %v", err)
 				if ctx.Err() == nil {
 					anchorErr, anchorAt = err, p

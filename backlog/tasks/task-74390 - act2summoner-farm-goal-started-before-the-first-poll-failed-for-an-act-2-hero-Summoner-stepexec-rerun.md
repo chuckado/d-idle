@@ -20,6 +20,12 @@ owns:
   - "internal/bot/runner.go"
   - "internal/bot/actallowed_test.go"
   - "internal/bot/runner_test.go"
+  - "internal/boss/run.go"
+  - "internal/boss/anchorwalk_test.go"
+  - "internal/nav/arcane74_test.go"
+  - "internal/nav/testdata/arcane74.grid.gz"
+  - "internal/d2dworld/gridcapture.go"
+  - "internal/d2dworld/world.go"
   - "docs/probes/act2-summoner-2026-12-13.md"
 exclusive: []
 contracts: []

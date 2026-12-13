@@ -339,6 +339,7 @@ func (w *World) fetch(ctx context.Context, l *lvl, rect d2map.Rect, pos d2map.Po
 		w.LastGridErr, w.LastGridNote = err, "grid verb failed"
 	} else {
 		w.GridFetches++
+		captureGrid(rect, pos, rows)
 		w.LastGridErr = nil
 		ng := d2map.NewGrid()
 		w.LastGridNote = mergeRows(ng, rect, rows, w.o.MaxCells)
