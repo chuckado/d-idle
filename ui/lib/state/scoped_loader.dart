@@ -12,8 +12,12 @@ class ScopedLoader<T> extends ChangeNotifier {
     this.session,
     this.topics = const {},
     this.minGap = const Duration(seconds: 5),
+    this.peek,
   });
   final Future<T> Function() fetch;
+
+  /// Used instead of [fetch] when a topic or resync (not a first load or [reload] call) triggers the read.
+  final Future<T> Function()? peek;
   final Session? session;
 
   /// Topics that trigger a re-read; empty: only [reload] and a full resync do.
@@ -48,14 +52,14 @@ class ScopedLoader<T> extends ChangeNotifier {
         : minGap - DateTime.now().difference(_last!);
     _timer = Timer(wait.isNegative ? Duration.zero : wait, () {
       _timer = null;
-      reload();
+      reload(passive: true);
     });
   }
 
-  Future<void> reload() async {
+  Future<void> reload({bool passive = false}) async {
     _last = DateTime.now();
     try {
-      final v = await fetch();
+      final v = await (passive && peek != null ? peek!() : fetch());
       if (_dead) return;
       value = v;
       error = '';
