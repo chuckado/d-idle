@@ -59,18 +59,17 @@ class ApiClient {
     this._base, {
     String token = '',
     TokenSource? tokenSource,
-    String Function()? addrSource,
+    this.addrSource,
     this.timeout = const Duration(seconds: 10),
   }) : _source = tokenSource ?? fixedToken(token),
-       _addrSource = addrSource,
        _http = HttpClient()..connectionTimeout = const Duration(seconds: 3);
   final String _base;
-  final String Function()? _addrSource;
+  final String Function()? addrSource;
 
   /// The address now: [addrSource] (the `ui-addr` file) when it gives one, else the configured address. Asked on every
   /// request, so a bot that restarted on another port is found by the next retry.
   String get base {
-    final a = _addrSource?.call() ?? '';
+    final a = addrSource?.call() ?? '';
     return a.isEmpty ? _base : a;
   }
 

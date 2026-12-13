@@ -40,23 +40,29 @@ void main() {
     expect(readAddrFile(f.path), '');
   });
 
-  test('the file is used when no env address is set, and re-read each time', () {
-    final f = File('${d.path}/ui-addr')..writeAsStringSync('127.0.0.1:1');
-    final e = ClientEnv.fromEnv({envAddrFile: f.path});
-    final api = ApiClient(e.addr, addrSource: e.addrSource);
-    expect(api.base, 'http://127.0.0.1:1');
-    f.writeAsStringSync('127.0.0.1:2');
-    expect(api.base, 'http://127.0.0.1:2');
-    f.deleteSync();
-    expect(api.base, defaultAddr, reason: 'falls back to the default');
-  });
+  test(
+    'the file is used when no env address is set, and re-read each time',
+    () {
+      final f = File('${d.path}/ui-addr')..writeAsStringSync('127.0.0.1:1');
+      final e = ClientEnv.fromEnv({envAddrFile: f.path});
+      final api = ApiClient(e.addr, addrSource: e.addrSource);
+      expect(api.base, 'http://127.0.0.1:1');
+      f.writeAsStringSync('127.0.0.1:2');
+      expect(api.base, 'http://127.0.0.1:2');
+      f.deleteSync();
+      expect(api.base, defaultAddr, reason: 'falls back to the default');
+    },
+  );
 
   test('an address in the environment wins over the file', () {
     final f = File('${d.path}/ui-addr')..writeAsStringSync('127.0.0.1:1');
     final e = ClientEnv.fromEnv({envAddrFile: f.path, envAddr: 'http://h:9'});
     expect(e.addrSource, isNull);
     expect(ApiClient(e.addr, addrSource: e.addrSource).base, 'http://h:9');
-    final l = ClientEnv.withLegacy({envAddrFile: f.path, legacyEnvAddr: 'http://h:8'});
+    final l = ClientEnv.withLegacy({
+      envAddrFile: f.path,
+      legacyEnvAddr: 'http://h:8',
+    });
     expect(l.addrSource, isNull);
     expect(l.addr, 'http://h:8');
   });

@@ -216,7 +216,11 @@ class _VaultActionBarState extends State<VaultActionBar> {
               liveRegion: true,
               child: Padding(
                 padding: EdgeInsets.only(top: t.space('x1')),
-                child: Text(_words, key: const ValueKey('vault-words'), style: dim),
+                child: Text(
+                  _words,
+                  key: const ValueKey('vault-words'),
+                  style: dim,
+                ),
               ),
             ),
         ],

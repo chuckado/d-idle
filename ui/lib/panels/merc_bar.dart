@@ -4,7 +4,6 @@
 // asks once more; Claim (the free Rogue) and Cancel do not. Every line after a press is the bot's own words.
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../data/errors.dart';
@@ -30,11 +29,7 @@ class MercView {
 }
 
 class MercModel extends ChangeNotifier {
-  MercModel(
-    this.read,
-    this.actions, {
-    this.poll = const Duration(seconds: 10),
-  });
+  MercModel(this.read, this.actions, {this.poll = const Duration(seconds: 10)});
   final Future<Map<String, dynamic>> Function() read;
   final ActionApi actions;
   final Duration poll;
@@ -187,7 +182,11 @@ class _MercBarState extends State<MercBar> {
             if (m.note.isNotEmpty)
               Semantics(
                 liveRegion: true,
-                child: Text(m.note, key: const ValueKey('merc-note'), style: dim),
+                child: Text(
+                  m.note,
+                  key: const ValueKey('merc-note'),
+                  style: dim,
+                ),
               ),
           ],
         ),

@@ -25,17 +25,12 @@ void main() {
     final nav = Navigator.maybeOf(t.element(find.byType(Shell)));
     expect(nav, isNotNull);
     nav!.push(
-      PageRouteBuilder<void>(
-        pageBuilder: (c, _, _) => const Text('pushed'),
-      ),
+      PageRouteBuilder<void>(pageBuilder: (c, _, _) => const Text('pushed')),
     );
     await t.pumpAndSettle();
     expect(find.text('pushed'), findsOneWidget);
     // The effects scope reaches the pushed route.
-    expect(
-      EffectsScope.of(t.element(find.text('pushed'))),
-      isNotNull,
-    );
+    expect(EffectsScope.of(t.element(find.text('pushed'))), isNotNull);
     nav.pop();
     await t.pumpAndSettle();
     expect(find.text('pushed'), findsNothing);

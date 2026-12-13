@@ -2,6 +2,7 @@
 import 'package:didle_ui/live/action_api.dart';
 import 'package:didle_ui/panels/vault.dart';
 import 'package:didle_ui/panels/vault_actions.dart';
+import 'package:didle_ui/theme/tokens.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,11 +22,8 @@ class FakeActions implements ActionApi {
   }
 }
 
-VaultItem item({bool identified = true}) => VaultItem({
-  'id': 'a1',
-  'name': 'Grand Charm',
-  'identified': identified,
-});
+VaultItem item({bool identified = true}) =>
+    VaultItem({'id': 'a1', 'name': 'Grand Charm', 'identified': identified});
 
 Future<void> pump(WidgetTester t, FakeActions a, VaultItem? it) async {
   var changed = 0;

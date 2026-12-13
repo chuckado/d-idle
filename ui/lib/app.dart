@@ -104,6 +104,7 @@ class Services {
 
   /// The progress model of the Live view; null leaves the sparkline and hero stats out.
   final ProgressModel Function()? makeProgress;
+
   /// The mercenary model of the Hero section; null leaves the Claim and Revive line out.
   final MercModel Function()? makeMerc;
   MercModel? _merc;
