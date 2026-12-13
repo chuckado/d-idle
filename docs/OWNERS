@@ -1842,6 +1842,7 @@ ui/lib/live/live_main.dart  credit-runner  uilive
 ui/lib/live/live_main.dart  credit-runner  uiports
 ui/lib/live/live_view_model.dart  credit-runner  flactions
 ui/lib/live/live_view_model.dart  credit-runner  uilive
+ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  flgates2
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uirc
@@ -1852,6 +1853,7 @@ ui/lib/panels/journal.dart  credit-runner  fljournal
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  flprogress
 ui/lib/panels/live.dart  credit-runner  flvideo
+ui/lib/panels/live.dart  credit-runner  livegame
 ui/lib/panels/live.dart  credit-runner  uilive
 ui/lib/panels/progress_panel.dart  credit-runner  flprogress
 ui/lib/panels/quest_strip.dart  credit-runner  uilive
@@ -1867,6 +1869,7 @@ ui/lib/panels/shell.dart  credit-runner  uiwire2
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uiwire2
 ui/lib/panels/video_panel.dart  credit-runner  flvideo
+ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/state/alerts_model.dart  credit-runner  flalerts
@@ -1875,6 +1878,7 @@ ui/lib/state/live_model.dart  credit-runner  uiwire2
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/progress_model.dart  credit-runner  flprogress
 ui/lib/state/video_model.dart  credit-runner  flvideo
+ui/lib/state/video_model.dart  credit-runner  livegame
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
@@ -1927,10 +1931,12 @@ ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
 ui/test/hero_panel_golden_test.dart  credit-runner  uishell
 ui/test/initial_section_test.dart  credit-runner  flgates2
 ui/test/journal_test.dart  credit-runner  fljournal
+ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_golden_test.dart  credit-runner  uilive
 ui/test/live_support.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uiports
+ui/test/live_view_test.dart  credit-runner  livegame
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
 ui/test/progress_golden_test.dart  credit-runner  flprogress
@@ -1952,6 +1958,7 @@ ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/tripwire_test.dart  credit-runner  uitrip
 ui/test/vault_golden_test.dart  credit-runner  fwvault
 ui/test/video_panel_test.dart  credit-runner  flvideo
+ui/test/video_panel_test.dart  credit-runner  livegame
 ui/test/wire_support.dart  credit-runner  flalerts
 ui/test/wire_support.dart  credit-runner  fljournal
 ui/test/wire_support.dart  credit-runner  uiquests
