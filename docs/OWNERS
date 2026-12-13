@@ -1818,6 +1818,7 @@ ui/lib/app.dart  credit-runner  flvideo
 ui/lib/app.dart  credit-runner  uiquests
 ui/lib/app.dart  credit-runner  uishell
 ui/lib/app.dart  credit-runner  uiwire2
+ui/lib/art  credit-runner  uiart
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
 ui/lib/data/client.dart  credit-runner  uiqueryfix
@@ -1852,6 +1853,7 @@ ui/lib/panels/alerts.dart  credit-runner  flalerts
 ui/lib/panels/alerts.dart  credit-runner  uihero
 ui/lib/panels/characters.dart  credit-runner  uihero
 ui/lib/panels/health_strip.dart  credit-runner  uihero
+ui/lib/panels/hero_panel.dart  credit-runner  uiart
 ui/lib/panels/hero_section.dart  credit-runner  uihero
 ui/lib/panels/journal.dart  credit-runner  fljournal
 ui/lib/panels/journal.dart  credit-runner  uihero
@@ -1873,6 +1875,7 @@ ui/lib/panels/shell.dart  credit-runner  fljournal
 ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/shell.dart  credit-runner  uiwire2
 ui/lib/panels/vault.dart  credit-runner  fwvault
+ui/lib/panels/vault.dart  credit-runner  uiart
 ui/lib/panels/vault.dart  credit-runner  uiwire2
 ui/lib/panels/video_panel.dart  credit-runner  flvideo
 ui/lib/panels/video_panel.dart  credit-runner  livegame
@@ -1899,6 +1902,7 @@ ui/test/actions_test.dart  credit-runner  flactions
 ui/test/alerts_test.dart  credit-runner  flalerts
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uiqueryfix
+ui/test/art_test.dart  credit-runner  uiart
 ui/test/effects_budget_test.dart  credit-runner  uishell
 ui/test/effects_budget_test.dart  credit-runner  uiwire2
 ui/test/fixtures/  credit-runner  uiclient

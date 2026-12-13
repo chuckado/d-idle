@@ -529,6 +529,7 @@
 | uitrip | proposed | - | `docs/research/ui-tripwires-2026-12-13.md`<br>`ui/test/tripwire_test.dart` | - |
 | uifeed | proposed | - | `ui/` | - |
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| uiart | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/art`<br>`ui/test/art_test.dart` | - |
 | livegame | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live_view/`<br>`ui/test/video_panel_test.dart`<br>`ui/test/live_view_test.dart`<br>`ui/test/live_fps_test.dart` | - |
 | uirc | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/data/connection.dart`<br>`ui/lib/main.dart`<br>`ui/tools/`<br>`ui/macos/`<br>`ui/pubspec.yaml`<br>`ui/test/rc_test.dart`<br>`docs/ui-rc.md` | - |
 | uihero | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/progress_panel.dart`<br>`ui/lib/panels/journal.dart`<br>`ui/lib/panels/characters.dart`<br>`ui/lib/panels/alerts.dart`<br>`ui/lib/state/health_model.dart`<br>`ui/lib/state/progress_model.dart`<br>`ui/lib/state/journal_model.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/hero_data_test.dart`<br>`ui/test/health_strip_test.dart`<br>`ui/test/progress_test.dart`<br>`ui/test/progress_golden_test.dart`<br>`ui/test/goldens/macos` | - |
@@ -591,6 +592,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 819ff79d9 12-13 14:12 `Merge agent/uiart: agent/uiart` (uiart)
+- 1a6b3c1eb 12-13 14:11 `Merge branch 'main' into uiart` (-)
 - a36584603 12-13 14:11 `Merge agent/uihero: uihero: health strip detail, progress line, HeroSheet, characters/journal/alerts polish` (uihero)
 - 879363a61 12-13 14:09 `Merge branch 'main' into uihero` (-)
 - eba2c7542 12-13 14:08 `Merge agent/uilive: uilive: stall reconnect, overlay, fit/fullscreen, 30 fps cap, responsive Live` (uilive)
@@ -599,6 +602,4 @@
 - 1a00ac2d6 12-13 14:02 `Merge agent/uirc: uirc: RC checklist, token file fallback, connection advice, mac.sh app/dmg` (uirc)
 - d9b7e80aa 12-13 12:56 `Merge agent/ui-quests-settings: uifeed: feed rarity colour, null gold shows ?, test import fix` (ui-quests-settings)
 - 1116f87ad 12-13 12:54 `Merge branch 'main' into TASK-74370` (-)
-- ce00e7899 12-13 12:19 `Merge agent/casterband: casterband: SME caster band for all families, Barbarian band overlap fixed (hash 06c3ea44b075)` (casterband)
-- 86b57f0cb 12-13 12:19 `Merge agent/act2-cube-amulet-triage: act2 cube/amulet drill rows set combat.arrivalRowOff 1 (confirmed GREEN 3/3 on lab engine)` (act2-cube-amulet-triage)
 <!-- statusgen:end -->
