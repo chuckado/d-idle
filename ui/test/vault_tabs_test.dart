@@ -1,7 +1,6 @@
 // Vault tab grid (card uivaultart): the reply with the `tabs` block, art over a real local server with the token header,
 // items drawn at their w x h footprint, the no-art look, the art retry and a golden. The art here is generated PNGs,
 // not game art. Regenerate goldens: flutter test --update-goldens test/vault_tabs_test.dart
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -31,13 +30,19 @@ int _crc(List<int> b) {
 /// A solid 8x8 PNG whose colour comes from [key] (a lighter top half so a scaled picture has some detail).
 Uint8List pngFor(String key) {
   final h = key.codeUnits.fold<int>(7, (a, c) => (a * 31 + c) & 0xFFFFFF);
-  final r = 70 + (h & 0x7F), g = 70 + ((h >> 8) & 0x7F), b = 70 + ((h >> 16) & 0x7F);
+  final r = 70 + (h & 0x7F),
+      g = 70 + ((h >> 8) & 0x7F),
+      b = 70 + ((h >> 16) & 0x7F);
   final raw = BytesBuilder();
   for (var y = 0; y < 8; y++) {
     raw.addByte(0);
     for (var x = 0; x < 8; x++) {
       final d = y < 4 ? 40 : 0;
-      raw.add([r + d > 255 ? 255 : r + d, g + d > 255 ? 255 : g + d, b + d > 255 ? 255 : b + d]);
+      raw.add([
+        r + d > 255 ? 255 : r + d,
+        g + d > 255 ? 255 : g + d,
+        b + d > 255 ? 255 : b + d,
+      ]);
     }
   }
   Uint8List chunk(String t, List<int> d) {
@@ -100,7 +105,9 @@ class _FakeBot {
       } else if (p.startsWith('/watch/art/')) {
         artHeaders.add(rq.headers.value('Authorization'));
         final key = p.substring('/watch/art/'.length).replaceAll('.png', '');
-        if (!artReady || key == 'item-zzzmissing' || rq.headers.value('Authorization') != 'Bearer tok') {
+        if (!artReady ||
+            key == 'item-zzzmissing' ||
+            rq.headers.value('Authorization') != 'Bearer tok') {
           rq.response.statusCode = 404;
         } else {
           rq.response
@@ -146,11 +153,25 @@ List<VaultTab> _tabs() => [
 ];
 
 const _allArt = {
-  'item-invgth', 'item-invcr', 'item-invjew~t3c4', 'item-invrin', 'item-invamu~t2c9', 'item-invcm1', 'item-invcm2',
-  'item-invtsc', 'item-invhp5', 'item-invbuc', 'item-invhla', 'item-invlbt', 'item-invbow',
+  'item-invgth',
+  'item-invcr',
+  'item-invjew~t3c4',
+  'item-invrin',
+  'item-invamu~t2c9',
+  'item-invcm1',
+  'item-invcm2',
+  'item-invtsc',
+  'item-invhp5',
+  'item-invbuc',
+  'item-invhla',
+  'item-invlbt',
+  'item-invbow',
 };
 
 void main() {
+  setUp(
+    () => HttpOverrides.global = null,
+  ); // real loopback sockets, not the test binding's 400
   test('the fixture rows carry art, tint, position and footprint', () {
     final its = _items();
     expect(its[0].artKey, 'item-invgth');
@@ -160,14 +181,20 @@ void main() {
     expect(VaultItem(const {'id': 'x'}).at, isNull);
     // a currency slot position is not a grid position
     expect(
-      VaultItem(const {'id': 'x', 'at': {'tab': 'gems', 'slot': 'ruby'}}).at,
+      VaultItem(const {
+        'id': 'x',
+        'at': {'tab': 'gems', 'slot': 'ruby'},
+      }).at,
       isNull,
     );
   });
 
   test('tabs: titles and usage as the web page words them', () {
     final t = _tabs();
-    expect([for (var i = 0; i < t.length; i++) t[i].title(i)], ['Main', 'Tab 2', 'Gems']);
+    expect(
+      [for (var i = 0; i < t.length; i++) t[i].title(i)],
+      ['Main', 'Tab 2', 'Gems'],
+    );
     expect(t[0].usage, '${t[0].used}/80');
     expect(t[2].grid, isFalse);
   });
@@ -186,7 +213,11 @@ void main() {
     await bot.start();
     addTearDown(bot.stop);
     // base from the ui-addr file (addrSource) wins over the configured one, as for the API requests
-    final api = ApiClient('http://127.0.0.1:1', token: 'tok', addrSource: () => bot.base);
+    final api = ApiClient(
+      'http://127.0.0.1:1',
+      token: 'tok',
+      addrSource: () => bot.base,
+    );
     addTearDown(api.close);
     final src = HttpArtSource(api);
     addTearDown(src.close);
@@ -198,32 +229,41 @@ void main() {
     final cache = ArtCache(src, now: () => now);
     bot.artReady = false; // the bot is still extracting its icons: 404
     expect(await cache.get('item-invrin'), isNull);
-    expect(cache.known('item-invrin'), isTrue); // remembered for a moment, no hammering
+    expect(
+      cache.known('item-invrin'),
+      isTrue,
+    ); // remembered for a moment, no hammering
     bot.artReady = true;
     expect(await cache.get('item-invrin'), isNull);
     now = now.add(const Duration(seconds: 16));
     expect(cache.known('item-invrin'), isFalse);
-    expect(await cache.get('item-invrin'), isNotNull); // the next look finds the art
+    expect(
+      await cache.get('item-invrin'),
+      isNotNull,
+    ); // the next look finds the art
   });
 
-  test('model: the first load opens the main tab and asks for its items', () async {
-    final bot = _FakeBot();
-    await bot.start();
-    addTearDown(bot.stop);
-    final api = ApiClient(bot.base, token: 'tok');
-    final m = VaultModel(api, art: ArtCache(_MapArt(_allArt)));
-    addTearDown(m.dispose);
-    await m.load();
-    expect(m.tab, 'main');
-    expect(m.tabs.length, 3);
-    expect(m.gridMode, isTrue);
-    expect(bot.seen.last, contains('tab=main'));
-    await m.setTab('t2');
-    expect(m.items, isEmpty);
-    expect(bot.seen.last, contains('tab=t2'));
-    await m.setTab('gems');
-    expect(m.gridMode, isFalse); // a currency tab falls back to the list
-  });
+  test(
+    'model: the first load opens the main tab and asks for its items',
+    () async {
+      final bot = _FakeBot();
+      await bot.start();
+      addTearDown(bot.stop);
+      final api = ApiClient(bot.base, token: 'tok');
+      final m = VaultModel(api, art: ArtCache(_MapArt(_allArt)));
+      addTearDown(m.dispose);
+      await m.load();
+      expect(m.tab, 'main');
+      expect(m.tabs.length, 3);
+      expect(m.gridMode, isTrue);
+      expect(bot.seen.last, contains('tab=main'));
+      await m.setTab('t2');
+      expect(m.items, isEmpty);
+      expect(bot.seen.last, contains('tab=t2'));
+      await m.setTab('gems');
+      expect(m.gridMode, isFalse); // a currency tab falls back to the list
+    },
+  );
 
   Future<void> size(WidgetTester t) async {
     t.view.physicalSize = const Size(560, 560);
@@ -231,61 +271,115 @@ void main() {
     addTearDown(t.view.reset);
   }
 
-  testWidgets('tab grid: items at their footprint, art, no-art look, stack count', (t) async {
+  testWidgets(
+    'tab grid: items at their footprint, art, no-art look, stack count',
+    (t) async {
+      await size(t);
+      final b = EffectsBudget();
+      addTearDown(b.dispose);
+      final m = VaultModel(null, art: ArtCache(_MapArt(_allArt)))
+        ..seed(_items(), tabs: _tabs(), tab: 'main');
+      await t.pumpWidget(_app(m, b));
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump();
+
+      expect(find.text('Main'), findsOneWidget);
+      expect(find.text('Tab 2'), findsOneWidget);
+      expect(find.text('Gems'), findsOneWidget);
+      final grid = t.getSize(find.byKey(const ValueKey('vault-tab-grid')));
+      final cs = grid.width / 10;
+      expect(grid.height, closeTo(cs * 8, 0.01));
+      // the plate is 2 x 3 cells, at the top left
+      final plate = find.byKey(const ValueKey('vault-place-0'));
+      expect(t.getSize(plate).width, closeTo(cs * 2, 0.01));
+      expect(t.getSize(plate).height, closeTo(cs * 3, 0.01));
+      expect(
+        t.getTopLeft(plate) -
+            t.getTopLeft(find.byKey(const ValueKey('vault-tab-grid'))),
+        Offset.zero,
+      );
+      final cm2 = find.byKey(
+        const ValueKey('vault-place-6'),
+      ); // 1 x 2 charm at x 6
+      expect(t.getSize(cm2).height, closeTo(cs * 2, 0.01));
+      expect(
+        t.getTopLeft(cm2).dx -
+            t.getTopLeft(find.byKey(const ValueKey('vault-tab-grid'))).dx,
+        closeTo(cs * 6, 0.01),
+      );
+      // art for all but the missing one, which gets the no-art look with its name
+      expect(
+        find.byType(Image),
+        findsNWidgets(_items().length - 2),
+      ); // minus the missing icon and the hidden stack twin
+      // decode the pictures before the golden (the first frame shows them undecoded)
+      await t.runAsync(() async {
+        for (final e in find.byType(Image).evaluate()) {
+          await precacheImage((e.widget as Image).image, e);
+        }
+      });
+      await t.pump();
+      expect(find.byKey(const ValueKey('no-art')), findsOneWidget);
+      expect(find.text('Mystery Relic'), findsOneWidget);
+      expect(find.byKey(const ValueKey('stack-7')), findsOneWidget);
+      await expectLater(
+        find.byType(VaultPanel),
+        matchesGoldenFile(
+          'goldens/${Platform.operatingSystem}/vault_tabs_grid.png',
+        ),
+      );
+    },
+  );
+
+  testWidgets(
+    'tab grid: arrow keys move over the places, the tooltip follows',
+    (t) async {
+      await size(t);
+      final b = EffectsBudget();
+      addTearDown(b.dispose);
+      final m = VaultModel(null, art: ArtCache(_MapArt(_allArt)))
+        ..seed(_items(), tabs: _tabs(), tab: 'main');
+      await t.pumpWidget(_app(m, b));
+      await t.sendKeyEvent(
+        LogicalKeyboardKey.arrowRight,
+      ); // nothing under the cursor yet: first place
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight); // plate -> scepter
+      await t.pump(const Duration(milliseconds: 450));
+      await t.pump();
+      expect(find.text('Doom Scepter'), findsWidgets); // the tooltip title
+      await t.sendKeyEvent(
+        LogicalKeyboardKey.arrowDown,
+      ); // scepter -> belt below it
+      await t.pump(const Duration(milliseconds: 450));
+      await t.pump();
+      expect(find.text('Vampirefang Belt'), findsWidgets);
+      await t.sendKeyEvent(LogicalKeyboardKey.escape);
+      await t.pump();
+    },
+  );
+
+  testWidgets('tab strip: a tap on a label opens that tab', (t) async {
     await size(t);
     final b = EffectsBudget();
     addTearDown(b.dispose);
-    final m = VaultModel(null, art: ArtCache(_MapArt(_allArt)))
-      ..seed(_items(), tabs: _tabs(), tab: 'main');
-    await t.pumpWidget(_app(m, b));
-    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
-    await t.pump();
-
-    expect(find.text('Main'), findsOneWidget);
-    expect(find.text('Tab 2'), findsOneWidget);
-    expect(find.text('Gems'), findsOneWidget);
-    final grid = t.getSize(find.byKey(const ValueKey('vault-tab-grid')));
-    final cs = grid.width / 10;
-    expect(grid.height, closeTo(cs * 8, 0.01));
-    // the plate is 2 x 3 cells, at the top left
-    final plate = find.byKey(const ValueKey('vault-place-0'));
-    expect(t.getSize(plate).width, closeTo(cs * 2, 0.01));
-    expect(t.getSize(plate).height, closeTo(cs * 3, 0.01));
-    expect(
-      t.getTopLeft(plate) - t.getTopLeft(find.byKey(const ValueKey('vault-tab-grid'))),
-      Offset.zero,
+    final bot = _FakeBot();
+    await t.runAsync(bot.start);
+    addTearDown(() => t.runAsync(bot.stop));
+    final m = VaultModel(
+      ApiClient(bot.base, token: 'tok'),
+      art: ArtCache(_MapArt(_allArt)),
     );
-    final cm2 = find.byKey(const ValueKey('vault-place-6')); // 1 x 2 charm at x 6
-    expect(t.getSize(cm2).height, closeTo(cs * 2, 0.01));
-    expect(t.getTopLeft(cm2).dx - t.getTopLeft(find.byKey(const ValueKey('vault-tab-grid'))).dx, closeTo(cs * 6, 0.01));
-    // art for all but the missing one, which gets the no-art look with its name
-    expect(find.byType(Image), findsNWidgets(_items().length - 2)); // minus the missing icon and the hidden stack twin
-    expect(find.byKey(const ValueKey('no-art')), findsOneWidget);
-    expect(find.text('Mystery Relic'), findsOneWidget);
-    expect(find.byKey(const ValueKey('stack-7')), findsOneWidget);
-    await expectLater(
-      find.byType(VaultPanel),
-      matchesGoldenFile('goldens/${Platform.operatingSystem}/vault_tabs_grid.png'),
-    );
-  });
-
-  testWidgets('tab grid: arrow keys move over the places, the tooltip follows', (t) async {
-    await size(t);
-    final b = EffectsBudget();
-    addTearDown(b.dispose);
-    final m = VaultModel(null, art: ArtCache(_MapArt(_allArt)))
-      ..seed(_items(), tabs: _tabs(), tab: 'main');
+    addTearDown(m.dispose);
+    await t.runAsync(m.load);
     await t.pumpWidget(_app(m, b));
-    await t.sendKeyEvent(LogicalKeyboardKey.arrowRight); // nothing under the cursor yet: first place
-    await t.sendKeyEvent(LogicalKeyboardKey.arrowRight); // plate -> scepter
-    await t.pump(const Duration(milliseconds: 450));
+    await t.tap(find.text('Tab 2'));
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
     await t.pump();
-    expect(find.text('Doom Scepter'), findsWidgets); // the tooltip title
-    await t.sendKeyEvent(LogicalKeyboardKey.arrowDown); // scepter -> belt below it
-    await t.pump(const Duration(milliseconds: 450));
-    await t.pump();
-    expect(find.text('Vampirefang Belt'), findsWidgets);
-    await t.sendKeyEvent(LogicalKeyboardKey.escape);
-    await t.pump();
+    expect(m.tab, 't2');
+    expect(bot.seen.last, contains('tab=t2'));
   });
 }

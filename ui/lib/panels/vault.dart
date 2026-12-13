@@ -266,7 +266,9 @@ class VaultModel extends ChangeNotifier {
     // 2000 cells is the planned ceiling of the grid (card 69116): stop paging there.
     while (out.length < 2000) {
       final q = want.isEmpty ? '' : '&tab=${Uri.encodeQueryComponent(want)}';
-      final j = await api!.getJson('/api/vault?limit=200&offset=${out.length}$q');
+      final j = await api!.getJson(
+        '/api/vault?limit=200&offset=${out.length}$q',
+      );
       total = (j['total'] as num?)?.toInt() ?? 0;
       if (out.isEmpty && j['tabs'] is Map) {
         tabs = [
@@ -312,7 +314,10 @@ class VaultModel extends ChangeNotifier {
   }
 }
 
-const _cell = 60.0, _gap = 6.0, _gridCell = 40.0, _tipDelay = Duration(milliseconds: 400);
+const _cell = 60.0,
+    _gap = 6.0,
+    _gridCell = 40.0,
+    _tipDelay = Duration(milliseconds: 400);
 
 class VaultPanel extends StatefulWidget {
   const VaultPanel({
@@ -719,7 +724,8 @@ class _VaultPanelState extends State<VaultPanel> {
     const tw = 270.0;
     final off = _scroll.hasClients ? _scroll.offset : 0.0;
     double x = (i % _cols) * (_cell + _gap),
-        y = (i ~/ _cols) * (_cell + _gap) - off, cw = _cell;
+        y = (i ~/ _cols) * (_cell + _gap) - off,
+        cw = _cell;
     final at = m.gridMode && i < m.items.length ? m.items[i].at : null;
     if (at != null) {
       x = at.x * _cs;
@@ -1059,7 +1065,7 @@ class _GridLines extends CustomPainter {
       o.cols != cols || o.rows != rows || o.bg != bg || o.line != line;
 }
 
-class _TabChip extends StatelessWidget {
+class _TabChip extends StatefulWidget {
   const _TabChip({
     super.key,
     required this.tab,
@@ -1071,48 +1077,78 @@ class _TabChip extends StatelessWidget {
   final String title;
   final bool on;
   final VoidCallback onTap;
+  @override
+  State<_TabChip> createState() => _TabChipState();
+}
+
+/// A tab label the keyboard reaches (Enter or Space opens it; the focus ring is the same 2 px outline as PanelButton).
+class _TabChipState extends State<_TabChip> {
+  bool _focus = false;
 
   @override
   Widget build(BuildContext context) {
     final t = TokenScope.of(context);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: Container(
-          margin: EdgeInsets.only(right: t.space('x2')),
-          padding: EdgeInsets.symmetric(
-            horizontal: t.space('x3'),
-            vertical: t.space('x2'),
+    final tab = widget.tab, on = widget.on;
+    return Semantics(
+      button: true,
+      selected: on,
+      label: '${widget.title}, ${tab.usage}${tab.full ? ' full' : ''}',
+      onTap: widget.onTap,
+      excludeSemantics: true,
+      child: FocusableActionDetector(
+        onShowFocusHighlight: (v) => setState(() => _focus = v),
+        shortcuts: const {
+          SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+          SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+        },
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onTap();
+              return null;
+            },
           ),
-          decoration: BoxDecoration(
-            color: on ? t.color('cell') : null,
-            border: Border(
-              bottom: BorderSide(
-                color: on ? t.color('gold') : t.color('line'),
-                width: 3,
-              ),
+        },
+        mouseCursor: SystemMouseCursors.click,
+        child: Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerUp: (_) => widget.onTap(),
+          child: Container(
+            margin: EdgeInsets.only(right: t.space('x2')),
+            padding: EdgeInsets.symmetric(
+              horizontal: t.space('x3'),
+              vertical: t.space('x2'),
             ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  color: on ? t.color('text') : t.color('textDim'),
-                  fontSize: t.type('body'),
+            decoration: BoxDecoration(
+              color: on ? t.color('cell') : null,
+              border: _focus
+                  ? Border.all(color: t.color('gold'), width: 2)
+                  : Border(
+                      bottom: BorderSide(
+                        color: on ? t.color('gold') : t.color('line'),
+                        width: 3,
+                      ),
+                    ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.title,
+                  style: TextStyle(
+                    color: on ? t.color('text') : t.color('textDim'),
+                    fontSize: t.type('body'),
+                  ),
                 ),
-              ),
-              Text(
-                tab.full ? '${tab.usage} full' : tab.usage,
-                style: TextStyle(
-                  color: tab.full ? t.color('bad') : t.color('textMute'),
-                  fontSize: t.type('small'),
+                Text(
+                  tab.full ? '${tab.usage} full' : tab.usage,
+                  style: TextStyle(
+                    color: tab.full ? t.color('bad') : t.color('textMute'),
+                    fontSize: t.type('small'),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -1159,7 +1195,9 @@ class _PlaceView extends StatelessWidget {
               border: Border.all(
                 color: on && focused
                     ? t.color('focus')
-                    : (hasGlow(r) ? col.withValues(alpha: 0.8) : t.color('line')),
+                    : (hasGlow(r)
+                          ? col.withValues(alpha: 0.8)
+                          : t.color('line')),
                 width: on && focused ? 2 : 1,
               ),
             ),

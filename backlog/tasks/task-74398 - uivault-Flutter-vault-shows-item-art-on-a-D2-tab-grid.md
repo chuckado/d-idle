@@ -16,6 +16,7 @@ no_milestone: "UI polish after the 2026-12-13 window run"
 branch: agent/uivault
 lane: next
 verified: U
+result: "Squares: fixture viewer serves art only with a Referer fx variant and fixture rows carry no art or tabs (docs/ui-vault.md); app auth and key rule are fine. Vault now draws tab grid with footprints, art, no-art look, miss retry. Verified on the lab Mac in tests and goldens (not live, no real bot)."
 owns:
   - "ui/lib/panels/vault.dart"
   - "ui/lib/art/art_cache.dart"
@@ -37,8 +38,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cause of the plain squares diagnosed and proved by test
-- [ ] #2 Vault draws the open tab as a cols x rows grid, items at their w x h footprint with art, tab strip
-- [ ] #3 Art misses retry; no-art look is not a bare square
-- [ ] #4 Tests and goldens pass on the lab Mac
+- [x] #1 Cause of the plain squares diagnosed and proved by test
+- [x] #2 Vault draws the open tab as a cols x rows grid, items at their w x h footprint with art, tab strip
+- [x] #3 Art misses retry; no-art look is not a bare square
+- [x] #4 Tests and goldens pass on the lab Mac
 <!-- AC:END -->
