@@ -364,6 +364,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch  credit-runner  deathrules
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/loot.rulesEngineLate.json  credit-runner  darkext
@@ -377,6 +378,7 @@ data/gearTiers/barbarian.json  credit-runner  w-barb019c
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard  credit-runner  resistown
+data/questboard/act1.json  credit-runner  deathrules
 data/questboard/act3.json  credit-runner  act34auto
 data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
@@ -453,6 +455,7 @@ docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  bosscap
 docs/knobs.md  credit-runner  bosscapneeds
 docs/knobs.md  credit-runner  brgate
+docs/knobs.md  credit-runner  deathrules
 docs/knobs.md  credit-runner  gatekn2
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  planrespecgold
@@ -891,6 +894,7 @@ experiments/raylib-mac/**  credit-runner  raylibmac
 experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
 experiments/uifair  credit-runner  uifair
+internal/admit/admit.go  credit-runner  land019lean
 internal/agency  credit-runner  w-barb019c
 internal/agency/  credit-runner  capbotrule
 internal/agency/buildrules_test.go  credit-runner  capdata3
@@ -940,6 +944,7 @@ internal/boss/summit_test.go  credit-runner  wstairs
 internal/boss/types.go  credit-runner  hcwire
 internal/boss/waves.go  credit-runner  w-act5
 internal/boss/waves_test.go  credit-runner  w-act5
+internal/bot  credit-runner  deathrules
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  bosscap
 internal/bot/  credit-runner  bosscapneeds
@@ -1197,6 +1202,7 @@ internal/didleupdate/extract_links_adv_test.go  credit-runner  winfix4
 internal/didleupdate/extract_links_test.go  credit-runner  winfix4
 internal/didleupdate/extract_links_test.go  credit-runner  winfix5
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/env  credit-runner  deathrules
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  brgate
 internal/env/tuning_boss.go  credit-runner  stage2
@@ -1323,6 +1329,7 @@ internal/quest/act3.go  credit-runner  act3portal
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/quest/hops.go  credit-runner  act3portal
 internal/quest/state.go  credit-runner  radfix
+internal/questboard  credit-runner  deathrules
 internal/questboard  credit-runner  resistown
 internal/questboard/  credit-runner  bosscap
 internal/questboard/  credit-runner  bosscapneeds
@@ -1644,6 +1651,7 @@ tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entry
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2tests
+tools/provingground/golden/setup-banked.tsv  credit-runner  land019gold5
 tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
@@ -1662,6 +1670,7 @@ tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/earnedsave.json  credit-runner  act2entry
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  land019gold5
 tools/provingground/scenarios/levelfresh.json  credit-runner  nightv2
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
 tools/provingground/scenarios/levelfresh.json  live-agent  slgear
