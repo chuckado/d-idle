@@ -585,6 +585,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4729c22ef 12-13 03:03 `Merge agent/land019-p10: land019 piece 10: Act 2 Elder Side damage and Duriel aura findings (elsidedmg, durielaura)` (land019-p10)
+- 3c4a106f0 12-13 02:54 `land019 piece 10: Act 2 Elder Side damage and Duriel aura findings (elsidedmg, durielaura)` (-)
+- 3466ffb2b 12-13 02:54 `land019 piece 10a: merge agent/elsidedmg (TASK-1874)` (-)
 - be91e6304 12-13 02:24 `Merge agent/land019-p9: land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column` (land019-p9)
 - 6828621d7 12-13 01:39 `land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column` (-)
 - 5e041126d 12-13 01:39 `land019 piece 9a: merge agent/pinwire (pinFight from the fight loop, TASK-74319)` (-)
@@ -592,7 +595,4 @@
 - 13526c768 12-13 01:06 `Merge agent/land019-p8: Merge branch 'main' into TASK-74356` (land019-p8)
 - 8dfe2b387 12-13 01:04 `Merge branch 'main' into TASK-74362` (-)
 - 8ba38a23f 12-13 01:04 `Merge branch 'main' into TASK-74356` (-)
-- 4dca27c3d 12-13 01:00 `Merge agent/uifinal: Merge branch 'main' into uireal` (uifinal)
-- 90830a7b3 12-13 00:59 `Merge branch 'main' into uireal` (-)
-- 2dea1e9ca 12-13 00:55 `Merge agent/updharden: Merge branch 'main' into task-74364` (updharden)
 <!-- statusgen:end -->
