@@ -95,6 +95,9 @@ type Chunk struct {
 	// Choice says the chunk's hand-in is a one-time item service the PLAYER aims in the UI (imbue, sockets or personalize):
 	// the chunk waits in awaiting_choice and the bot never picks (docs/design/imbue-socket-ui-2026-12-07.md). Needs ends handin.
 	Choice string `json:"choice,omitempty"`
+	// HoldPending says a dead boss (the quest word pending at an exact tier) does not end an auto chunk: a step after the
+	// kill (Tyrael's talk after Duriel) still has to run, so the chunk ends when the quest reads done or its steps are done.
+	HoldPending bool `json:"holdPending,omitempty"`
 }
 
 // ChunkByID returns the chunk of q with that id; an unknown id is an error naming it.

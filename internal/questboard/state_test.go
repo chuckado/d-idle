@@ -499,3 +499,17 @@ func TestBossChunkDoneWhenObjectiveMet(t *testing.T) {
 		t.Fatalf("a proxy read must not close the boss chunk: %s", c.State)
 	}
 }
+
+// B4 (decomp-tyrael-door-2026-12-12, drill.act2.duriel.stepexec): Duriel's death reads Pending at an exact tier like
+// Andariel's, but Tyrael's talk still has to happen, so the chunk must stay open until the quest reads done.
+func TestHoldPendingChunkWaitsForTheTalk(t *testing.T) {
+	b := mustBoard(t)
+	in := Input{Facts: facts{0: {"seven_tombs": {Known: true, Pending: true, Tier: TierMemory}}}}
+	if c := chunk(view(t, b, in)["seven_tombs"], "duriel"); c.State == Done {
+		t.Fatalf("Duriel chunk with the boss dead and Tyrael not talked to = %s, want open", c.State)
+	}
+	in.Facts = facts{0: {"seven_tombs": done(TierMemory)}}
+	if c := chunk(view(t, b, in)["seven_tombs"], "duriel"); c.State != Done {
+		t.Fatalf("Duriel chunk with the quest done = %s, want done", c.State)
+	}
+}

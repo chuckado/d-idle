@@ -439,6 +439,7 @@
       "kill_duriel"
      ],
      "boss": "duriel",
+     "holdPending": true,
      "risk": "hazard",
      "handler": "duriel"
     }

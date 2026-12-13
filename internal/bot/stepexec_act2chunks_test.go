@@ -321,3 +321,29 @@ func TestTalkRowSaysWhenTheFieldNPCIsOutOfReach(t *testing.T) {
 		}
 	}
 }
+
+// B5 (decomp-tyrael-door-2026-12-12): Tyrael's door opens a few ticks after Duriel dies, so the first level walk after the
+// kill can end without him. The approach must look again for a bounded time before it reports him out of reach.
+// Must fail without the retry: one walk, then npc_out_of_reach. Two classes.
+func TestTalkRowWaitsForTheDoorToOpen(t *testing.T) {
+	const lair, tyrael = 73, 251
+	for _, cl := range execClasses {
+		a, cw := chunkRig(t, cl)
+		cw.setWord(task.QDuriel, task.StageCleared, 0x0020)
+		cw.onTalk["Tyrael/reward"] = func(c *chunkWorld) { c.setWord(task.QDuriel, task.StageCleared, 0x0020|0x2000) }
+		cw.g.w.set(func(w *world) { w.area = lair })
+		explores := 0
+		cw.g.mover.exploreFn = func(context.Context, func() bool) error {
+			explores++
+			if explores == 3 { // the door is open from the third walk on
+				cw.g.w.set(func(w *world) {
+					w.mons = append(w.mons, d2.Unit{Type: d2.TypeMonster, ID: 77, Class: tyrael, X: 150, Y: 150})
+				})
+			}
+			return nil
+		}
+		if err := a.Talk(context.Background(), task.NPCTyrael, "reward"); err != nil || explores != 3 || len(cw.talks) != 1 {
+			t.Fatalf("class %v: err %v explores %d talks %v, want the talk after 3 walks", cl, err, explores, cw.talks)
+		}
+	}
+}
