@@ -21,6 +21,7 @@ owns:
   - "THIRD_PARTY.md"
   - "ui/DEPENDENCIES.md"
 exclusive: []
+result: "docs/ui-rc.md re-derived (22 rows, 7 ordered blockers); THIRD_PARTY.md rows for the 6 shipped pub packages, Plex OFL, dev-only marionette_flutter, OWNER legal-reading line. Licence texts checked against files (V). Docs only; not verified live, nothing run on a Mac or with a game"
 contracts: []
 ---
 
