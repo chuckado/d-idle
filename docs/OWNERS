@@ -1052,6 +1052,8 @@ internal/buildlint/lint.go  credit-runner  capdata3
 internal/charsel  credit-runner  apiadd2
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
+internal/combat/arrival.go  credit-runner  act2arrivalknob
+internal/combat/arrival_test.go  credit-runner  act2arrivalknob
 internal/combat/aura.go  live-agent  palskills
 internal/combat/auraconds_test.go  live-agent  palskills
 internal/combat/blockedswings_test.go  credit-runner  navstall
@@ -1174,6 +1176,7 @@ internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_bot.go  live-agent  engagefix
+internal/env/tuning_combat.go  credit-runner  act2arrivalknob
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_merc.go  credit-runner  andystage
@@ -1599,6 +1602,7 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
 tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
+tools/provingground/golden/setup-played.tsv  credit-runner  act2arrivalknob
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
 tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019
 tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019c
@@ -1639,6 +1643,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/stepexec-act2.json  credit-runner  act2sorckit
+tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2arrivalknob
 tools/provingground/scenarios/tiers.json  credit-runner  act2entry
 tools/provingground/scenarios/tiers.json  credit-runner  nightv2
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms

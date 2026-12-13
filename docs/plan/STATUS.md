@@ -497,6 +497,7 @@
 | flprogress | proposed | - | `ui/lib/panels/progress_panel.dart`<br>`ui/lib/state/progress_model.dart`<br>`ui/test/progress_test.dart`<br>`ui/test/progress_golden_test.dart`<br>`ui/test/fixtures/history.json`<br>`ui/test/fixtures/points.json`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/macos/progress_panel.png` | - |
 | flactions | proposed | - | `ui/lib/live/action_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/test/actions_test.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/test/quests_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/goldens/` | - |
 | land019docs | proposed | - | `docs/watch-api.md` | - |
+| act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -556,14 +557,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9c10f436a 12-12 20:38 `Merge agent/act2fix2: act2arrivalknob: combat.arrivalRowOff knob (default off) and Sorceress cube kit for Act 2 drills` (act2fix2)
 - 2785bcfe9 12-12 20:37 `Merge agent/land019-p2: Merge branch 'main' into TASK-54002` (land019-p2)
+- e850eb2c4 12-12 20:35 `Merge branch 'main' into act2arrivalknob` (-)
 - a4d519d41 12-12 20:35 `Merge branch 'main' into TASK-54002` (-)
 - 8f68052a3 12-12 20:35 `Merge agent/uiactions: flactions: interactive quests, pause, needs actions, check_on_start toggle` (uiactions)
+- fa8fea589 12-12 20:25 `Merge remote-tracking branch 'origin/main' into agent/act2fix2` (-)
 - b3a60638e 12-12 20:25 `flactions: live smoke result in the card` (-)
 - 6f925b00b 12-12 20:24 `land019 piece 2: skill caps and the bosscap Needs-you row (stack019 steps 2-4: w-bosscap2, w-capdata4, capbotrule)` (-)
 - 49ec6fbfd 12-12 20:00 `Merge agent/uigates2: flgates2: all-section idle gates, DIDLE_INITIAL_SECTION, blessed pixel refs` (uigates2)
 - 4e07481f4 12-12 20:00 `Merge agent/land019-p1: Merge branch 'main' into TASK-49900` (land019-p1)
-- b7991b165 12-12 19:57 `Merge branch 'main' into uigates2` (-)
-- 5710e327f 12-12 19:57 `Merge branch 'main' into TASK-49900` (-)
-- 7657c16d6 12-12 19:57 `Merge agent/uipanels: Merge branch 'main' into flpanels` (uipanels)
 <!-- statusgen:end -->
