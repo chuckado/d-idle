@@ -544,6 +544,7 @@
 | uireal2 | proposed | - | `docs/probes/ui-real-bot-2026-12-13.md`<br>`ui/tools/realbot2.sh` | `instance:i4` |
 | vault404 | proposed | - | `cmd/d2bot/charwire.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/charwire_gameexe_test.go` | - |
 | uigo3 | proposed | - | `cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
+| act2sorccube | proposed | - | `internal/bot/goal.go`<br>`internal/bot/waypoints_test.go`<br>`docs/probes/act2-sorccube-2026-12-13.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -603,6 +604,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- efe113aaf 12-13 15:54 `Merge agent/act2-sorccube: act2-sorccube: hub waypoint when the target has none, Sorceress cube drill GREEN` (act2-sorccube)
+- b5743ff14 12-13 15:52 `Merge branch 'main' into act2-sorccube` (-)
 - bdc5e9f5e 12-13 15:49 `Merge agent/act2-town: act2-town: waypoint oasis and merc stand-in drills, town rerun, findings` (act2-town)
 - 083c38d6b 12-13 15:48 `Merge branch 'main' into act2-town` (-)
 - 9efff459b 12-13 15:45 `Merge agent/vault404: vault404: mount vault and characters routes for the Game.exe backend` (vault404)
@@ -611,6 +614,4 @@
 - 8be216091 12-13 15:43 `Merge origin/main into agent/act2-town` (-)
 - 22df5f474 12-13 15:42 `Merge branch 'main' into uireal2` (-)
 - 62cbf6716 12-13 15:42 `Merge agent/uiwire: uiwire: fullscreen under Navigator, vault sell/equip/identify, merc bar, ui-addr file` (uiwire)
-- 9ceda2569 12-13 15:33 `Merge branch 'main' into act2-town` (-)
-- 6cdfc70c2 12-13 15:33 `Merge branch 'main' into vault404` (-)
 <!-- statusgen:end -->
