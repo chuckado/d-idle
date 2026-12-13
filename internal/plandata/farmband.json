@@ -1,20 +1,24 @@
 {
  "schema": "farmband/1",
  "doc": "docs/research/farm-schedule-2026-12-05.md",
- "note": "Level banded farm schedule (card farmband, TASK-2041). Per difficulty, per class family, an ordered list of bands. A band holds the hero while minLevel <= clvl <= maxLevel (both inclusive); areas are in route order (first fresh one is open); needs names a flag the caller must hold (Tal Rasha's tombs: summoner_done); lowGold marks a gold errand run only while gold is short (Koolo's lowGoldRun idea, docs/research/priorart/other-bots-and-tools-2026-12-05.md 3.2). Our measured kill XP per area (internal/levelplan/areaxp.csv, V game.exe room population, I time model) beats any imported band: where Koolo or the guides differ, the doc says so. Act 1 bands only (the part backed by measured XP); Act 2 entries are proposals in the doc. A class with no level plan keeps its shipped Act 2 and later rows; classes whose v3 level plan is active keep it (the schedule never overrides one). A band with gates needs a stat reading; one with \"fallback\": true ranks below every step covering its first level and is used only when those are excluded (dropped when none covers it). The barbarian family (0.1.9 spec docs/process/barbarian-0.1.9-card-spec-2026-12-10.md) has its own rows; the row ORDER is the behaviour (later row wins).",
+ "note": "Level banded farm schedule (card farmband, TASK-2041). Per difficulty, per class family, an ordered list of bands. A band holds the hero while minLevel <= clvl <= maxLevel (both inclusive); areas are in route order (first fresh one is open); needs names a flag the caller must hold (Tal Rasha's tombs: summoner_done); lowGold marks a gold errand run only while gold is short (Koolo's lowGoldRun idea, docs/research/priorart/other-bots-and-tools-2026-12-05.md 3.2). Our measured kill XP per area (internal/levelplan/areaxp.csv, V game.exe room population, I time model) beats any imported band: where Koolo or the guides differ, the doc says so. Act 1 bands only (the part backed by measured XP); Act 2 entries are proposals in the doc. A class with no level plan keeps its shipped Act 2 and later rows; classes whose v3 level plan is active keep it (the schedule never overrides one). A band with gates needs a stat reading; one with \"fallback\": true ranks below every step covering its first level and is used only when those are excluded (dropped when none covers it). The barbarian family (0.1.9 spec docs/process/barbarian-0.1.9-card-spec-2026-12-10.md) has its own rows; the row ORDER is the behaviour (later row wins). Nightmare (card past30b, held 0.1.9): sorceress and paladin are one-class families so only they carry the clvl 38-43 Nightmare rows; every row is gated (displayed resist and life floors, fail closed to the shipped Nightmare rows). Floors are the SME DISPLAYED numbers (-10 fire/cold/lightning, poison -40 in Nightmare Act 1) compared with the displayed Player.Resist the d2d backend reads (docs/research/player-resist-raw-vs-displayed-2026-12-11.md).",
  "families": {
   "caster": [
-   "sorceress",
    "necromancer",
    "druid"
   ],
   "martial": [
-   "paladin",
    "amazon",
    "assassin"
   ],
   "barbarian": [
    "barbarian"
+  ],
+  "sorceress": [
+   "sorceress"
+  ],
+  "paladin": [
+   "paladin"
   ]
  },
  "difficulties": {
@@ -521,6 +525,383 @@
       },
       "tag": "S",
       "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-barb-band-chicken-2026-12-12.md; docs copy not made): Pit level 2 only from about clvl 18; own Barbarian row, not the caster/martial Tamoe/Pit 2 band; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Gate: life 12 x 18 (the martial life rule, U); Normal has no resist penalty (S)"
+     }
+    ]
+   },
+   "sorceress": {
+    "bands": [
+     {
+      "id": "blood_moor",
+      "areas": [
+       2
+      ],
+      "minLevel": 1,
+      "maxLevel": 4,
+      "tag": "V",
+      "why": "the only field of clvl 1-2 (areaxp: Blood Moor 156 XP/min)"
+     },
+     {
+      "id": "cold_plains",
+      "areas": [
+       3
+      ],
+      "minLevel": 5,
+      "maxLevel": 8,
+      "kitLevel": 4,
+      "tag": "S",
+      "why": "436 XP/min at clvl 3-7; entry kept from the shipped caster plan rows"
+     },
+     {
+      "id": "caves",
+      "areas": [
+       9,
+       13
+      ],
+      "minLevel": 6,
+      "maxLevel": 9,
+      "tag": "S",
+      "why": "filler when Cold Plains is cleared (Cave 1 385, Cave 2 488 XP/min)"
+     },
+     {
+      "id": "stony_field",
+      "areas": [
+       4
+      ],
+      "minLevel": 8,
+      "maxLevel": 12,
+      "tag": "S",
+      "why": "627 XP/min; caster entry 8 as in the shipped rows"
+     },
+     {
+      "id": "tamoe_marsh",
+      "areas": [
+       7,
+       6,
+       5
+      ],
+      "minLevel": 9,
+      "maxLevel": 13,
+      "tag": "V",
+      "why": "Tamoe 1,209 / Black Marsh 980 / Dark Wood 1,023 XP/min at clvl 8, best open fields below the Catacombs"
+     },
+     {
+      "id": "gold_cairn",
+      "areas": [
+       3
+      ],
+      "minLevel": 5,
+      "maxLevel": 13,
+      "lowGold": true,
+      "tag": "U",
+      "why": "Koolo runs a gold errand (Stony Field cairn) while gold is short; here a plain re-visit of Cold Plains, no measured gold rate"
+     },
+     {
+      "id": "catacombs",
+      "areas": [
+       36,
+       35,
+       34
+      ],
+      "minLevel": 13,
+      "maxLevel": 21,
+      "tag": "V",
+      "why": "Catacombs 3 and 2 paid about 600 XP/min at clvl 15-20 in the lab logs and the Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains paid 3 to 70 (act1-leveling-curve 3.2); Act 1 pays nothing after 21. This replaces those five fields for clvl 13 to 21; the shipped caster rows keep them, which is the measured slowdown"
+     },
+     {
+      "id": "tamoe_pit2_late",
+      "areas": [
+       7,
+       16
+      ],
+      "minLevel": 14,
+      "maxLevel": 16,
+      "fallback": true,
+      "gates": {
+       "minLife": 126
+      },
+      "tag": "S",
+      "why": "fallback when the Catacombs are guard-closed: Tamoe (63 / 43 XP per kill at clvl 14 / 16) and Pit 2 (95 / 71) pay 3 to 5x the Black Marsh and Stony Field the picker fell back to (docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md sections 4 and 7; V areaxp.csv population, I kill rate), and need no Monastery road. Ends at 16 (owner 2026-12-11; clvl 17 is left to the next row): from clvl 18 both pay 5 to 8 per kill (the 10-level gap step). Gate: life 9 x 14 for a caster, 12 x 14 for a martial class (sme3145 life rule, U); Normal has no resist penalty (S), so no resist floor"
+     }
+    ]
+   },
+   "paladin": {
+    "bands": [
+     {
+      "id": "blood_moor",
+      "areas": [
+       2
+      ],
+      "minLevel": 1,
+      "maxLevel": 3,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "cold_plains",
+      "areas": [
+       3
+      ],
+      "minLevel": 3,
+      "maxLevel": 6,
+      "tag": "S",
+      "kitLevel": 4,
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "stony_field",
+      "areas": [
+       4
+      ],
+      "minLevel": 5,
+      "maxLevel": 8,
+      "tag": "S",
+      "kitLevel": 6,
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "caves",
+      "areas": [
+       9,
+       13
+      ],
+      "minLevel": 6,
+      "maxLevel": 9,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "black_marsh",
+      "areas": [
+       6
+      ],
+      "minLevel": 7,
+      "maxLevel": 11,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "dark_wood",
+      "areas": [
+       5
+      ],
+      "minLevel": 8,
+      "maxLevel": 11,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "tamoe",
+      "areas": [
+       7
+      ],
+      "minLevel": 9,
+      "maxLevel": 13,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "jail",
+      "areas": [
+       29
+      ],
+      "minLevel": 11,
+      "maxLevel": 14,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "catacombs",
+      "areas": [
+       35,
+       36
+      ],
+      "minLevel": 12,
+      "maxLevel": 18,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "forgotten_cellars",
+      "areas": [
+       24,
+       21,
+       22,
+       23
+      ],
+      "minLevel": 15,
+      "maxLevel": 22,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "catacombs_late",
+      "areas": [
+       36,
+       35,
+       34,
+       33
+      ],
+      "minLevel": 15,
+      "maxLevel": 24,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "rocky_dry_hills",
+      "areas": [
+       41,
+       42
+      ],
+      "minLevel": 16,
+      "maxLevel": 24,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "far_oasis",
+      "areas": [
+       43
+      ],
+      "minLevel": 17,
+      "maxLevel": 25,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "lost_city",
+      "areas": [
+       44
+      ],
+      "minLevel": 19,
+      "maxLevel": 26,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "claw_viper_temple",
+      "areas": [
+       58,
+       61
+      ],
+      "minLevel": 21,
+      "maxLevel": 27,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "ancient_tunnels",
+      "areas": [
+       65
+      ],
+      "minLevel": 22,
+      "maxLevel": 28,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "tamoe_pit2_late",
+      "areas": [
+       7,
+       16
+      ],
+      "minLevel": 14,
+      "maxLevel": 16,
+      "fallback": true,
+      "gates": {
+       "minLife": 168
+      },
+      "tag": "S",
+      "why": "fallback when the Catacombs are guard-closed: Tamoe (63 / 43 XP per kill at clvl 14 / 16) and Pit 2 (95 / 71) pay 3 to 5x the Black Marsh and Stony Field the picker fell back to (docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md sections 4 and 7; V areaxp.csv population, I kill rate), and need no Monastery road. Ends at 16 (owner 2026-12-11; clvl 17 is left to the next row): from clvl 18 both pay 5 to 8 per kill (the 10-level gap step). Gate: life 9 x 14 for a caster, 12 x 14 for a martial class (sme3145 life rule, U); Normal has no resist penalty (S), so no resist floor"
+     }
+    ]
+   }
+  },
+  "nightmare": {
+   "sorceress": {
+    "bands": [
+     {
+      "id": "nm_marsh_wood",
+      "areas": [
+       6,
+       5
+      ],
+      "minLevel": 38,
+      "maxLevel": 41,
+      "gates": {
+       "displayed": {
+        "fire": -10,
+        "cold": -10,
+        "lightning": -10,
+        "poison": -40
+       },
+       "minLife": 380
+      },
+      "tag": "S",
+      "why": "Nightmare Act 1 fields (alvl 38) for clvl 38-41; the SME floor is displayed -10 fire/cold/lightning and -40 poison, life 10 x clvl; unmet falls back to the shipped Nightmare rows (docs/research/clvl31-45-sme-answers-2026-12-10.md 1, 3, 4; floors U, areas S)"
+     },
+     {
+      "id": "nm_tamoe_cave",
+      "areas": [
+       7,
+       13
+      ],
+      "minLevel": 40,
+      "maxLevel": 44,
+      "gates": {
+       "displayed": {
+        "fire": -10,
+        "cold": -10,
+        "lightning": -10,
+        "poison": -40
+       },
+       "minLife": 400
+      },
+      "tag": "S",
+      "why": "Nightmare Act 1 Tamoe Highland and Cave 2 (alvl 39 and 37) for clvl 40-44, same floor as nm_marsh_wood at life 10 x clvl; SME section 4 row 41-45 (floors U, areas S)"
+     }
+    ]
+   },
+   "paladin": {
+    "bands": [
+     {
+      "id": "nm_marsh_wood",
+      "areas": [
+       6,
+       5
+      ],
+      "minLevel": 38,
+      "maxLevel": 41,
+      "gates": {
+       "displayed": {
+        "fire": -10,
+        "cold": -10,
+        "lightning": -10,
+        "poison": -40
+       },
+       "minLife": 494
+      },
+      "tag": "S",
+      "why": "Nightmare Act 1 fields (alvl 38) for clvl 38-41; the SME floor is displayed -10 fire/cold/lightning and -40 poison, life 13 x clvl; unmet falls back to the shipped Nightmare rows (docs/research/clvl31-45-sme-answers-2026-12-10.md 1, 3, 4; floors U, areas S)"
+     },
+     {
+      "id": "nm_tamoe_cave",
+      "areas": [
+       7,
+       13
+      ],
+      "minLevel": 40,
+      "maxLevel": 44,
+      "gates": {
+       "displayed": {
+        "fire": -10,
+        "cold": -10,
+        "lightning": -10,
+        "poison": -40
+       },
+       "minLife": 520
+      },
+      "tag": "S",
+      "why": "Nightmare Act 1 Tamoe Highland and Cave 2 (alvl 39 and 37) for clvl 40-44, same floor as nm_marsh_wood at life 13 x clvl; SME section 4 row 41-45 (floors U, areas S)"
      }
     ]
    }

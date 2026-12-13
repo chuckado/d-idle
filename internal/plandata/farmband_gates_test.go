@@ -81,3 +81,20 @@ func TestFarmBandGatesFromJSONLowResistNotTaken(t *testing.T) {
 		t.Fatalf("hero without 75 fire res got band %q ok=%v err=%v, want base", b.ID, ok, err)
 	}
 }
+
+func TestFarmBandDisplayedFloors(t *testing.T) {
+	g := &Gates{Displayed: &DisplayedFloors{Fire: -10, Cold: -10, Lightning: -10, Poison: -40}}
+	for _, c := range []struct {
+		h    HeroStats
+		want bool
+	}{{HeroStats{Fire: -10, Cold: -10, Lightning: -10, Poison: -40}, true}, {HeroStats{Fire: -11, Cold: -10, Lightning: -10, Poison: -40}, false},
+		{HeroStats{Fire: 0, Cold: 0, Lightning: 0, Poison: -41}, false}} {
+		if got := g.Met(&c.h); got != c.want {
+			t.Errorf("%+v: Met = %v, want %v", c.h, got, c.want)
+		}
+	}
+	b := Band{ID: "g", Areas: []int{1}, MinLevel: 1, MaxLevel: 9, Tag: "U", Why: "x", Gates: &Gates{Displayed: &DisplayedFloors{Fire: -101}}}
+	if err := b.validate(nil); err == nil {
+		t.Error("displayed floor -101 accepted")
+	}
+}

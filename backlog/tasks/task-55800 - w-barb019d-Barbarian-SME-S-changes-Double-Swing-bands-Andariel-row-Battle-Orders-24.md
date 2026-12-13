@@ -13,7 +13,7 @@ priority: medium
 ordinal: 55801000
 card: "w-barb019d"
 no_milestone: "fix on the held 0.1.9 Barbarian stack"
-branch: agent/w-barb019d
+branch: agent/land019-p7
 lane: next
 verified: U
 owns:
