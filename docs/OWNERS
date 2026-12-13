@@ -1859,8 +1859,11 @@ ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
 ui/  credit-runner  uislice
 ui/DEPENDENCIES.md  credit-runner  uideps
+ui/DEPENDENCIES.md  credit-runner  uifixes
+ui/assets/fonts  credit-runner  uifixes
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
+ui/assets/tokens.json  credit-runner  uifixes
 ui/lib/  credit-runner  uireal
 ui/lib/app.dart  credit-runner  flactions
 ui/lib/app.dart  credit-runner  flalerts
@@ -1869,6 +1872,7 @@ ui/lib/app.dart  credit-runner  fljournal
 ui/lib/app.dart  credit-runner  flprogress
 ui/lib/app.dart  credit-runner  flsettings
 ui/lib/app.dart  credit-runner  flvideo
+ui/lib/app.dart  credit-runner  uifixes
 ui/lib/app.dart  credit-runner  uiquests
 ui/lib/app.dart  credit-runner  uishell
 ui/lib/app.dart  credit-runner  uiwire2
@@ -1904,6 +1908,7 @@ ui/lib/live/live_app.dart  credit-runner  uilive
 ui/lib/live/live_main.dart  credit-runner  uilive
 ui/lib/live/live_main.dart  credit-runner  uiports
 ui/lib/live/live_view_model.dart  credit-runner  flactions
+ui/lib/live/live_view_model.dart  credit-runner  uifixes
 ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  flgates2
@@ -1917,6 +1922,7 @@ ui/lib/panels/alerts.dart  credit-runner  uihero
 ui/lib/panels/characters.dart  credit-runner  uihero
 ui/lib/panels/health_strip.dart  credit-runner  uihero
 ui/lib/panels/hero_panel.dart  credit-runner  uiart
+ui/lib/panels/hero_panel.dart  credit-runner  uifixes
 ui/lib/panels/hero_panel.dart  credit-runner  uiwire3
 ui/lib/panels/hero_section.dart  credit-runner  uihero
 ui/lib/panels/journal.dart  credit-runner  fljournal
@@ -1925,6 +1931,7 @@ ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  flprogress
 ui/lib/panels/live.dart  credit-runner  flvideo
 ui/lib/panels/live.dart  credit-runner  livegame
+ui/lib/panels/live.dart  credit-runner  uifixes
 ui/lib/panels/live.dart  credit-runner  uilive
 ui/lib/panels/merc_bar.dart  credit-runner  uiwire3
 ui/lib/panels/orders.dart  credit-runner  uiact
@@ -1946,6 +1953,7 @@ ui/lib/panels/shell.dart  credit-runner  uiwire2
 ui/lib/panels/shell.dart  credit-runner  uiwire3
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uiart
+ui/lib/panels/vault.dart  credit-runner  uifixes
 ui/lib/panels/vault.dart  credit-runner  uiwire2
 ui/lib/panels/vault.dart  credit-runner  uiwire3
 ui/lib/panels/vault_actions.dart  credit-runner  uiwire3
@@ -1958,6 +1966,7 @@ ui/lib/state/alerts_model.dart  credit-runner  uihero
 ui/lib/state/health_model.dart  credit-runner  uihero
 ui/lib/state/journal_model.dart  credit-runner  fljournal
 ui/lib/state/journal_model.dart  credit-runner  uihero
+ui/lib/state/live_model.dart  credit-runner  uifixes
 ui/lib/state/live_model.dart  credit-runner  uiwire2
 ui/lib/state/panel_models.dart  credit-runner  uiact
 ui/lib/state/pause_model.dart  credit-runner  flactions
@@ -1966,10 +1975,13 @@ ui/lib/state/progress_model.dart  credit-runner  flprogress
 ui/lib/state/progress_model.dart  credit-runner  uihero
 ui/lib/state/video_model.dart  credit-runner  flvideo
 ui/lib/state/video_model.dart  credit-runner  livegame
+ui/lib/theme  credit-runner  uifixes
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
+ui/pubspec.yaml  credit-runner  uifixes
 ui/pubspec.yaml  credit-runner  uirc
+ui/test  credit-runner  uifixes
 ui/test/  credit-runner  uireal
 ui/test/a11y_test.dart  credit-runner  uifocus
 ui/test/actions_test.dart  credit-runner  flactions

@@ -547,6 +547,7 @@
 | act2sorccube | proposed | - | `internal/bot/goal.go`<br>`internal/bot/waypoints_test.go`<br>`docs/probes/act2-sorccube-2026-12-13.md` | - |
 | act2sancgate | proposed | - | `internal/plandata/progression-normal.json`<br>`data/questspec/act2.json`<br>`internal/bot/plan.go`<br>`internal/bot/plan_gate.go`<br>`internal/bot/plan_gate_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/resource.go`<br>`internal/bot/leveling.go`<br>`internal/bot/goal.go` | - |
 | uiprinc | proposed | - | `docs/research/ui-principles-audit-2026-12-13.md` | - |
+| uifixes | proposed | - | `ui/assets/tokens.json`<br>`ui/assets/fonts`<br>`ui/pubspec.yaml`<br>`ui/lib/state/live_model.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/lib/theme`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test`<br>`ui/DEPENDENCIES.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -606,14 +607,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4199e87a1 12-13 16:19 `Merge agent/uifixes: uifixes: contrast tokens, rarity cue, Plex font, scoped Live refresh, tripwire tests` (uifixes)
+- 66c76273f 12-13 16:18 `Merge branch 'main' into uifixes` (-)
 - f4b7e385a 12-13 16:07 `Merge agent/act2-sancgate: act2-sancgate: gate the Arcane Sanctuary farm row and summoner chain (config hash changes)` (act2-sancgate)
+- f89725371 12-13 16:06 `Merge origin/main into agent/uifixes` (-)
 - f7bc80109 12-13 16:06 `Merge branch 'main' into act2-sancgate` (-)
 - 1cf203cd8 12-13 16:05 `Merge agent/uiaudit: uiaudit: UI principles audit of the Flutter app` (uiaudit)
 - 8b4f039b8 12-13 16:04 `Merge branch 'main' into uiaudit` (-)
 - efe113aaf 12-13 15:54 `Merge agent/act2-sorccube: act2-sorccube: hub waypoint when the target has none, Sorceress cube drill GREEN` (act2-sorccube)
 - b5743ff14 12-13 15:52 `Merge branch 'main' into act2-sorccube` (-)
 - bdc5e9f5e 12-13 15:49 `Merge agent/act2-town: act2-town: waypoint oasis and merc stand-in drills, town rerun, findings` (act2-town)
-- 083c38d6b 12-13 15:48 `Merge branch 'main' into act2-town` (-)
-- 9efff459b 12-13 15:45 `Merge agent/vault404: vault404: mount vault and characters routes for the Game.exe backend` (vault404)
-- 4f412d51f 12-13 15:44 `Merge branch 'main' into vault404` (-)
 <!-- statusgen:end -->
