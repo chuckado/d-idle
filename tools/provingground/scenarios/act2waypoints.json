@@ -1,0 +1,165 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "drill.act2.waypoints.oasis",
+   "title": "Act 2 waypoint touch: Lut Gholein to Far Oasis (text column, row 4) by the waypoint panel",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "horadric_staff",
+    "chunk": "shaft"
+   },
+   "step": {
+    "action": "interact",
+    "target": "Staff of Kings chest",
+    "nodes": [
+     "wp",
+     "to",
+     "object",
+     "home"
+    ]
+   },
+   "touches": [
+    "internal/nav/",
+    "internal/bot/",
+    "internal/task/"
+   ],
+   "covers": [
+    "travel.waypoint"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 40,
+    "level": 30,
+    "gold": 6000,
+    "waypoints": [
+     9,
+     13
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 9,
+      "word": 1
+     },
+     {
+      "record": 4,
+      "word": 8209
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ],
+    "merc": 0,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 90
+     },
+     {
+      "stat": 2,
+      "value": 60
+     },
+     {
+      "stat": 7,
+      "value": 307200
+     },
+     {
+      "stat": 6,
+      "value": 307200
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "reach:45",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "shaft"
+    ]
+   },
+   "budget": {
+    "virtual_min": 6
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     3,
+     7,
+     11
+    ]
+   },
+   "provenance": "CHEATED: start in Lut Gholein (goto verb), level 30, 6000 gold, potions, a worn starter kit, stats for 1500 life, Act 1 quest words, waypoint bits [9, 13] (Lut Gholein and the target) by SETUP verbs before the run start; nothing written after the start. Mechanics only. The quest chunk shaft is only the driver that sends the bot to the area; the assert is the waypoint hop.",
+   "notes": "Matrix row 3 (act2-matrix-2026-12-12), card act2town. A farm goal never left town on this lab engine (the bot idled; run 20261213-143506), so the board shaft chunk drives the walk.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "start in the Act 2 town"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^wp: used 40 -> 43",
+     "min": 1,
+     "why": "the waypoint panel took the hero from Lut Gholein to Far Oasis (text column, row 4)"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
