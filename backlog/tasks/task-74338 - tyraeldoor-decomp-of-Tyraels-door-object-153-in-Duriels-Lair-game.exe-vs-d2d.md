@@ -13,14 +13,14 @@ priority: medium
 ordinal: 68728000
 card: "tyraeldoor"
 no_milestone: "docs-only decomposition"
-branch: agent/tyraeldoor
+branch: agent/tyraeldoor2
 lane: next
 verified: U
 owns:
   - "docs/research/decomp-tyrael-door-2026-12-12.md"
 exclusive: []
 contracts: []
-result: "Static decomp, not run: trigger is the Duriel-death handler FUN_0059d050 (0x59d15c) that sets object 153 to OP via the door id InitFn 38 keeps in data+0x2c; d2d has no door step. V read only (no V run); patch about 25 lines proposed, not applied; no PR candidate. Not verified live."
+result: "Second pass: game.exe event 1 (0x581490) and the door chain V run in the emulator oracle (tyd_door.py, 12 frame delay); fork branch didle/tyraeldoor-20261212 commit 9137b431a (private forge) opens the door, V run on the lab engine (door NU to OP to ON, footprint cleared, a hero walks through). Proving Ground drill drill.act2.duriel.stepexec still RED for bot reasons (B4 auto-finish, B5 no wait for the door), writes after start 0. No PR candidate. Not verified in a real game."
 ---
 
 ## Description
