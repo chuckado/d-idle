@@ -1,7 +1,7 @@
 ---
 id: TASK-74319
 title: 'pinwire: call pinFight from the fight loop'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-12T15:44:00Z'
@@ -24,7 +24,7 @@ owns:
   - "internal/combat/pinfight_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-13 17:44'
+updated_date: '2026-12-13 22:35'
 ---
 
 ## Description

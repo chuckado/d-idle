@@ -1,7 +1,7 @@
 ---
 id: TASK-74377
 title: 'uislice: Hero section shows the build plan, the why and the zone coverage'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:51:00Z'
@@ -21,6 +21,7 @@ owns:
   - "ui/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-13 22:35'
 ---
 
 ## Description
