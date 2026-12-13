@@ -1994,6 +1994,7 @@ ui/lib/panels/vault.dart  credit-runner  uiwire3
 ui/lib/panels/vault_actions.dart  credit-runner  uiwire3
 ui/lib/panels/video_panel.dart  credit-runner  flvideo
 ui/lib/panels/video_panel.dart  credit-runner  livegame
+ui/lib/panels/video_panel.dart  credit-runner  uivideopolicy
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/shot.dart  credit-runner  uiwindow
@@ -2011,6 +2012,7 @@ ui/lib/state/progress_model.dart  credit-runner  flprogress
 ui/lib/state/progress_model.dart  credit-runner  uihero
 ui/lib/state/video_model.dart  credit-runner  flvideo
 ui/lib/state/video_model.dart  credit-runner  livegame
+ui/lib/state/video_model.dart  credit-runner  uivideopolicy
 ui/lib/theme  credit-runner  uifixes
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
@@ -2081,11 +2083,13 @@ ui/test/hero_panel_golden_test.dart  credit-runner  uiwire3
 ui/test/initial_section_test.dart  credit-runner  flgates2
 ui/test/journal_test.dart  credit-runner  fljournal
 ui/test/live_fps_test.dart  credit-runner  livegame
+ui/test/live_fps_test.dart  credit-runner  uivideopolicy
 ui/test/live_golden_test.dart  credit-runner  uilive
 ui/test/live_support.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uiports
 ui/test/live_view_test.dart  credit-runner  livegame
+ui/test/live_view_test.dart  credit-runner  uivideopolicy
 ui/test/merc_bar_test.dart  credit-runner  uiwire3
 ui/test/orders_actions_test.dart  credit-runner  uiact
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
@@ -2118,6 +2122,7 @@ ui/test/vault_golden_test.dart  credit-runner  uivaultart
 ui/test/vault_tabs_test.dart  credit-runner  uivaultart
 ui/test/video_panel_test.dart  credit-runner  flvideo
 ui/test/video_panel_test.dart  credit-runner  livegame
+ui/test/video_panel_test.dart  credit-runner  uivideopolicy
 ui/test/wire_support.dart  credit-runner  flalerts
 ui/test/wire_support.dart  credit-runner  fljournal
 ui/test/wire_support.dart  credit-runner  uiquests

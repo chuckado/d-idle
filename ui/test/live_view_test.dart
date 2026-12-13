@@ -46,7 +46,7 @@ void main() {
             maxFps: 30,
             stallAfter: Duration(milliseconds: 40),
           ),
-        )..update(visible: true, focused: true);
+        )..update(visible: true, shown: true);
         addTearDown(m.dispose);
         src.c!.add(Uint8List.fromList([1]));
         await Future<void>.delayed(const Duration(milliseconds: 5));
