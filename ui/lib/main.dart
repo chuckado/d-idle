@@ -14,6 +14,7 @@ import 'data/client.dart';
 import 'data/connection.dart';
 import 'data/token.dart';
 import 'live/live_main.dart' show shootLive;
+import 'panels/licenses.dart' show registerAppLicenses;
 import 'panels/shell.dart' show parseInitialSection;
 import 'panels/vault.dart';
 import 'shot.dart';
@@ -26,6 +27,7 @@ Future<void> main(List<String> args) async {
     exit(0);
   }
   WidgetsFlutterBinding.ensureInitialized();
+  registerAppLicenses();
   final env = Platform.environment;
   final tokens = Tokens.parse(
     await rootBundle.loadString('assets/tokens.json'),

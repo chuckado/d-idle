@@ -1,0 +1,41 @@
+---
+id: TASK-74415
+title: 'uilicense: bundle the Plex OFL text and show licences in the app'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-13T23:41:00Z'
+labels:
+  - watch
+  - feature
+dependencies: []
+priority: medium
+ordinal: 68751000
+card: "uilicense"
+no_milestone: "RC blocker, OFL compliance"
+branch: agent/uilicense
+lane: next
+verified: U
+owns:
+  - "ui/pubspec.yaml"
+  - "ui/lib/main.dart"
+  - "ui/lib/app.dart"
+  - "ui/lib/panels/licenses.dart"
+  - "ui/test/licenses_test.dart"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 OFL text is a declared asset and registered with LicenseRegistry as IBM Plex Sans
+- [ ] #2 AboutLine has a Licences button that opens an in-app licences view
+- [ ] #3 Test: registry holds the Plex OFL entry with the Reserved Font Name clause
+- [ ] #4 mac.sh check passes; release bundle contains the licence asset
+<!-- AC:END -->
