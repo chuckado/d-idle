@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:didle_ui/data/client.dart';
+import 'package:didle_ui/data/errors.dart';
 import 'package:didle_ui/data/session.dart';
 import 'package:didle_ui/panels/characters.dart';
 import 'package:didle_ui/panels/hero_section.dart';
@@ -61,7 +62,10 @@ void main() {
     final lo = loadoutModel(null, null)..seed(LoadoutView(fixture('loadout')));
     final cx = codexModel(null, null)..seed(CodexView(fixture('codex')));
     await pump(tester, HeroSection(loadout: lo, codex: cx));
-    expect(find.text('Fights from range with Static Field first.'), findsOneWidget);
+    expect(
+      find.text('Fights from range with Static Field first.'),
+      findsOneWidget,
+    );
     expect(find.text('2. Static Field  (packs of 3)'), findsOneWidget);
     expect(find.text('3. Blaze'), findsOneWidget);
     expect(find.text('Short Staff, Quilted Armor, normal'), findsOneWidget);
@@ -84,8 +88,11 @@ void main() {
     expect(find.textContaining('Nothing met yet'), findsOneWidget);
   });
 
-  testWidgets('Characters lists heroes and marks the active one', (tester) async {
-    final m = charactersModel(null, null)..seed(CharactersView(fixture('characters')));
+  testWidgets('Characters lists heroes and marks the active one', (
+    tester,
+  ) async {
+    final m = charactersModel(null, null)
+      ..seed(CharactersView(fixture('characters')));
     await pump(tester, CharactersPanel(model: m));
     expect(find.text('Zapp  (playing now)'), findsOneWidget);
     expect(find.text('Hammerin'), findsOneWidget);
@@ -107,14 +114,18 @@ void main() {
   });
 
   testWidgets('Orders shows rows, blocked, plan and safety', (tester) async {
-    final m = commandsModel(null, null)..seed(CommandsView(fixture('commands')));
+    final m = commandsModel(null, null)
+      ..seed(CommandsView(fixture('commands')));
     await pump(tester, OrdersPanel(model: m));
     expect(find.text('Go to the Blood Moor'), findsOneWidget);
     expect(find.text('Active, travelling'), findsOneWidget);
     expect(find.text('Queued, 2 of 5 runs, about 10 min'), findsOneWidget);
     expect(find.text('No portal scroll.'), findsOneWidget);
     expect(find.textContaining('Waiting for gold'), findsOneWidget);
-    expect(find.text('Then: Keep levelling in the Cold Plains.'), findsOneWidget);
+    expect(
+      find.text('Then: Keep levelling in the Cold Plains.'),
+      findsOneWidget,
+    );
     expect(find.textContaining('Safety first'), findsOneWidget);
     expect(find.textContaining('Paused'), findsNothing);
   });
@@ -133,24 +144,31 @@ void main() {
     expect(find.textContaining('No orders'), findsOneWidget);
   });
 
-  testWidgets('an orders change re-reads the commands, a vault change does not', (tester) async {
-    final api = FakeApi()..replies['/api/commands'] = fixture('commands');
-    final ctl = StreamController<Change>.broadcast();
-    final m = commandsModel(api, FakeChanges(ctl.stream));
-    await tester.runAsync(() => m.run());
-    expect(api.calls.length, 1);
-    expect(m.view!.rows.length, 3);
-    ctl.add(const Change({'vault'}));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
-    expect(api.calls.length, 1);
-    api.replies['/api/commands'] = {'rows': <dynamic>[]};
-    ctl.add(const Change({'orders'}));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
-    expect(api.calls.length, 2);
-    expect(m.view!.rows, isEmpty);
-    m.dispose();
-    await ctl.close();
-  });
+  testWidgets(
+    'an orders change re-reads the commands, a vault change does not',
+    (tester) async {
+      final api = FakeApi()..replies['/api/commands'] = fixture('commands');
+      final ctl = StreamController<Change>.broadcast();
+      final m = commandsModel(api, FakeChanges(ctl.stream));
+      await tester.runAsync(() => m.run());
+      expect(api.calls.length, 1);
+      expect(m.view!.rows.length, 3);
+      ctl.add(const Change({'vault'}));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 400)),
+      );
+      expect(api.calls.length, 1);
+      api.replies['/api/commands'] = {'rows': <dynamic>[]};
+      ctl.add(const Change({'orders'}));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 400)),
+      );
+      expect(api.calls.length, 2);
+      expect(m.view!.rows, isEmpty);
+      m.dispose();
+      await ctl.close();
+    },
+  );
 
   testWidgets('a missing endpoint shows unavailable', (tester) async {
     final m = loadoutModel(FakeApi(), null);

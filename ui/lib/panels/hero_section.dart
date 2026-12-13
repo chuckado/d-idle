@@ -18,13 +18,13 @@ class HeroSection extends StatelessWidget {
       ModelBody<LoadoutView>(
         model: loadout,
         what: 'Loadout',
-        build: (v) => _Loadout(v: v),
+        builder: (v) => _Loadout(v: v),
       ),
       const Heading('Codex'),
       ModelBody<CodexView>(
         model: codex,
         what: 'Codex',
-        build: (v) => _Codex(v: v),
+        builder: (v) => _Codex(v: v),
       ),
     ],
   );
@@ -44,7 +44,8 @@ class _Loadout extends StatelessWidget {
         CardBox(
           label: 'How the hero fights',
           children: [
-            if (v.summary.isEmpty) const Line('No fighting summary yet.', dim: true),
+            if (v.summary.isEmpty)
+              const Line('No fighting summary yet.', dim: true),
             for (final s in v.summary) Line(s),
             if (v.survival.isNotEmpty) Line(v.survival, dim: true, small: true),
           ],

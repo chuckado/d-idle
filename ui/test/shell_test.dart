@@ -37,24 +37,25 @@ Future<void> pumpShell(WidgetTester tester, Size size) async {
 }
 
 void main() {
-  testWidgets('sidebar shows Live, Vault, Quests, Alerts, Journal, Hero, Characters, Orders, Settings', (
-    tester,
-  ) async {
-    await pumpShell(tester, const Size(1280, 800));
-    for (final l in [
-      'Live',
-      'Vault',
-      'Quests',
-      'Alerts',
-      'Journal',
-      'Hero',
-      'Characters',
-      'Orders',
-      'Settings',
-    ]) {
-      expect(find.text(l), findsOneWidget);
-    }
-  });
+  testWidgets(
+    'sidebar shows Live, Vault, Quests, Alerts, Journal, Hero, Characters, Orders, Settings',
+    (tester) async {
+      await pumpShell(tester, const Size(1280, 800));
+      for (final l in [
+        'Live',
+        'Vault',
+        'Quests',
+        'Alerts',
+        'Journal',
+        'Hero',
+        'Characters',
+        'Orders',
+        'Settings',
+      ]) {
+        expect(find.text(l), findsOneWidget);
+      }
+    },
+  );
 
   testWidgets('arrow keys move the selection and the content follows', (
     tester,

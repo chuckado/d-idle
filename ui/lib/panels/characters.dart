@@ -16,7 +16,7 @@ class CharactersPanel extends StatelessWidget {
       ModelBody<CharactersView>(
         model: model,
         what: 'Characters',
-        build: (v) => Column(
+        builder: (v) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (v.switching.isNotEmpty) Note(v.switching),

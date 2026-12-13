@@ -27,10 +27,11 @@ class OrdersPanel extends StatelessWidget {
       ModelBody<CommandsView>(
         model: model,
         what: 'Orders',
-        build: (v) => Column(
+        builder: (v) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (v.paused) const Note('Paused. The bot is not working through orders.'),
+            if (v.paused)
+              const Note('Paused. The bot is not working through orders.'),
             if (v.safety.isNotEmpty) Note(v.safety),
             if (v.rows.isEmpty)
               const Note('No orders. The bot follows its own plan.')

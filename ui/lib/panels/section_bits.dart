@@ -120,17 +120,17 @@ class ModelBody<T> extends StatelessWidget {
     super.key,
     required this.model,
     required this.what,
-    required this.build,
+    required this.builder,
   });
   final ReadModel<T> model;
   final String what;
-  final Widget Function(T) build;
+  final Widget Function(T) builder;
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: model,
     builder: (c, _) {
       final v = model.view;
-      if (v != null) return build(v);
+      if (v != null) return builder(v);
       return Note(
         model.state == ReadState.error
             ? '$what unavailable'

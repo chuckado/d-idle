@@ -134,16 +134,22 @@ class Services {
   }
 
   /// The Loadout model, started on first use.
-  LoadoutModel get loadout => _loadout ??= (makeLoadout ?? () => loadoutModel(api, session))()..run();
+  LoadoutModel get loadout =>
+      _loadout ??= (makeLoadout ?? () => loadoutModel(api, session))()..run();
 
   /// The Codex model, started on first use.
-  CodexModel get codex => _codex ??= (makeCodex ?? () => codexModel(api, session))()..run();
+  CodexModel get codex =>
+      _codex ??= (makeCodex ?? () => codexModel(api, session))()..run();
 
   /// The Characters model, started on first use.
-  CharactersModel get characters => _characters ??= (makeCharacters ?? () => charactersModel(api, session))()..run();
+  CharactersModel get characters =>
+      _characters ??= (makeCharacters ?? () => charactersModel(api, session))()
+        ..run();
 
   /// The Orders (commands) model, started on first use.
-  CommandsModel get commands => _commands ??= (makeCommands ?? () => commandsModel(api, session))()..run();
+  CommandsModel get commands =>
+      _commands ??= (makeCommands ?? () => commandsModel(api, session))()
+        ..run();
 
   /// Starts the connection. Safe to call once.
   void start() {
