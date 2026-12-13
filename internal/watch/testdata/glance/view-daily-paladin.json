@@ -52,5 +52,7 @@
     },
     "word": "Fighting"
   },
-  "seq": 9
+  "seq": 9,
+  "verdict": "check",
+  "verdictReason": "Readiness: Lightning resistance is under the line."
 }
