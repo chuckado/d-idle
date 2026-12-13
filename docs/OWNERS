@@ -283,6 +283,8 @@ cmd/d2bot/startrun_test.go  credit-runner  cleanupmed
 cmd/d2bot/startrun_test.go  credit-runner  timingwave2
 cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
+cmd/d2bot/task.go  credit-runner  act2sailgate
+cmd/d2bot/task_test.go  credit-runner  act2sailgate
 cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
 cmd/d2bot/unlockwire_test.go  credit-runner  orderflake

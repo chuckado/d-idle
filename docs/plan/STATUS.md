@@ -501,6 +501,7 @@
 | land019docs | proposed | - | `docs/watch-api.md` | - |
 | land019claim | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go` | - |
 | act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| act2sailgate | proposed | - | `cmd/d2bot/task.go`<br>`cmd/d2bot/task_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -560,7 +561,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 599b04543 12-12 21:14 `Merge agent/act2sailgate: Merge branch 'main' into act2sailgate` (act2sailgate)
 - 8d131ac82 12-12 21:13 `Merge agent/land019-p3: Merge branch 'main' into TASK-56901` (land019-p3)
+- 65abdb9b3 12-12 21:11 `Merge branch 'main' into act2sailgate` (-)
 - bc794ebb0 12-12 21:11 `Merge branch 'main' into TASK-56901` (-)
 - e3061f6b3 12-12 21:00 `Merge agent/act2tests: Merge remote-tracking branch 'origin/main' into agent/act2tests` (act2tests)
 - 46a80e434 12-12 20:54 `land019 piece 3: merc hire price (stack019 steps 5-7) and step 17's claim-order clear` (-)
@@ -568,6 +571,4 @@
 - 9c10f436a 12-12 20:38 `Merge agent/act2fix2: act2arrivalknob: combat.arrivalRowOff knob (default off) and Sorceress cube kit for Act 2 drills` (act2fix2)
 - 2785bcfe9 12-12 20:37 `Merge agent/land019-p2: Merge branch 'main' into TASK-54002` (land019-p2)
 - e850eb2c4 12-12 20:35 `Merge branch 'main' into act2arrivalknob` (-)
-- a4d519d41 12-12 20:35 `Merge branch 'main' into TASK-54002` (-)
-- 8f68052a3 12-12 20:35 `Merge agent/uiactions: flactions: interactive quests, pause, needs actions, check_on_start toggle` (uiactions)
 <!-- statusgen:end -->
