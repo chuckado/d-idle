@@ -19,8 +19,6 @@ lane: next
 verified: U
 owns:
   - "ui/"
-  - "docs/ui-rc.md"
-  - "backlog/tasks/task-74380*"
 exclusive: []
 contracts: []
 ---
