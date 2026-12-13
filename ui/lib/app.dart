@@ -14,6 +14,7 @@ import 'panels/hero_section.dart';
 import 'panels/orders.dart';
 import 'panels/journal.dart';
 import 'panels/live.dart';
+import 'panels/merc_bar.dart';
 import 'panels/settings.dart';
 import 'panels/progress_panel.dart';
 import 'panels/quests.dart';
@@ -49,6 +50,7 @@ class Services {
     this.makeCommands,
 
     this.makeProgress,
+    this.makeMerc,
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
@@ -73,6 +75,7 @@ class Services {
       makeCommands: () => commandsModel(api, session),
 
       makeProgress: () => ProgressModel(api, session: session),
+      makeMerc: () => MercModel(() => api.getJson('/api/merc'), liveApi),
     );
   }
 
@@ -97,6 +100,9 @@ class Services {
 
   /// The progress model of the Live view; null leaves the sparkline and hero stats out.
   final ProgressModel Function()? makeProgress;
+  /// The mercenary model of the Hero section; null leaves the Claim and Revive line out.
+  final MercModel Function()? makeMerc;
+  MercModel? _merc;
   ProgressModel? _progress;
   VaultModel? _vault;
   QuestsModel? _quests;
@@ -177,6 +183,13 @@ class Services {
     return p;
   }
 
+  /// The Mercenary model, started on first use; null when the app was built without one.
+  MercModel? get merc {
+    final mk = makeMerc;
+    if (mk == null) return null;
+    return _merc ??= mk()..run();
+  }
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
@@ -200,6 +213,7 @@ class Services {
     _characters?.dispose();
     _commands?.dispose();
     _progress?.dispose();
+    _merc?.dispose();
     liveVm.dispose();
     live.dispose();
     session.dispose();
@@ -300,7 +314,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'quests' => QuestsPanel(model: sv.quests),
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
-              'hero' => HeroSection(loadout: sv.loadout, codex: sv.codex),
+              'hero' => _heroSection(sv),
               'characters' => CharactersPanel(model: sv.characters),
               'orders' => OrdersPanel(model: sv.commands),
               _ => SectionStub(
@@ -312,6 +326,20 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
       ),
     );
   }
+}
+
+/// The Hero section: the loadout and codex, with the mercenary Claim and Revive line above them when the bot has one.
+Widget _heroSection(Services sv) {
+  final section = HeroSection(loadout: sv.loadout, codex: sv.codex);
+  final merc = sv.merc;
+  if (merc == null) return section;
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      MercBar(model: merc),
+      Expanded(child: section),
+    ],
+  );
 }
 
 /// The link state over every section: nothing while connected, a line while the bot is unreachable or the app is too old.

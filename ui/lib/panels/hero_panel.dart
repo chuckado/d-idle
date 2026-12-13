@@ -5,10 +5,14 @@ import 'package:flutter/widgets.dart';
 import '../data/models.dart';
 import '../state/live_model.dart';
 import '../theme/tokens.dart';
+import 'merc_bar.dart';
 
 class HeroPanel extends StatelessWidget {
-  const HeroPanel({super.key, required this.model});
+  const HeroPanel({super.key, required this.model, this.merc});
   final LiveModel model;
+
+  /// The mercenary line with the Claim and Revive buttons; null leaves it out.
+  final MercModel? merc;
 
   @override
   Widget build(BuildContext context) {
@@ -132,6 +136,7 @@ class HeroPanel extends StatelessWidget {
               ),
             ),
         ],
+        if (merc != null) MercBar(model: merc!),
       ],
     );
   }
