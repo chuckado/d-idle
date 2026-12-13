@@ -20,6 +20,7 @@ owns:
   - "docs/research/flutter-agent-tooling-2026-12-13.md"
 exclusive: []
 contracts: []
+result: "Research doc only (docs/research/flutter-agent-tooling-2026-12-13.md); nothing installed, no live run; sources read by web fetch, Mac SDK versions read over ssh read-only."
 ---
 
 ## Description
