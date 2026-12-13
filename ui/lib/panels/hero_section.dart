@@ -145,8 +145,7 @@ class _Status extends StatelessWidget {
           children: [
             Line(v.planName),
             if (v.style.isNotEmpty) Line(v.style, dim: true, small: true),
-            for (final m in v.milestones)
-              Line(m.text, dim: true, small: true),
+            for (final m in v.milestones) Line(m.text, dim: true, small: true),
           ],
         ),
       ],

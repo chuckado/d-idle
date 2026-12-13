@@ -97,11 +97,22 @@ void main() {
 
   test('hero plan view: real reply and an empty one', () {
     final v = HeroPlanView(fixture('hero_real'));
-    expect((v.state, v.difficulty, v.ether), ('Walking to Cathedral', 'normal', 'Ether 205'));
-    expect((v.planName, v.milestones.length, v.hasWhy), ('Paladin Hammerdin', 3, true));
+    expect(
+      (v.state, v.difficulty, v.ether),
+      ('Walking to Cathedral', 'normal', 'Ether 205'),
+    );
+    expect(
+      (v.planName, v.milestones.length, v.hasWhy),
+      ('Paladin Hammerdin', 3, true),
+    );
     expect(v.explored, '');
-    final e = HeroPlanView({'explored': {'pct': 40, 'threshold': 70}});
-    expect((e.explored, e.hasPlan, e.hasWhy), ('Explored 40% (moves on at 70%)', false, false));
+    final e = HeroPlanView({
+      'explored': {'pct': 40, 'threshold': 70},
+    });
+    expect(
+      (e.explored, e.hasPlan, e.hasWhy),
+      ('Explored 40% (moves on at 70%)', false, false),
+    );
   });
 
   testWidgets('Hero shows status, why and the build plan from /api/hero', (

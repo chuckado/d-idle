@@ -5,7 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('log row keeps the pickup quality', () {
-    final r = LogRow({'id': 'a', 'kind': 'drop', 'text': 'Found X', 'quality': 'unique'});
+    final r = LogRow({
+      'id': 'a',
+      'kind': 'drop',
+      'text': 'Found X',
+      'quality': 'unique',
+    });
     expect(r.quality, 'unique');
     expect(LogRow({'kind': 'kill', 'text': 'x'}).quality, '');
   });

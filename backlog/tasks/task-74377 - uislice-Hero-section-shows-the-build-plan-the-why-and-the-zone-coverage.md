@@ -30,7 +30,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Hero section shows plan name, style and level milestones from /api/hero
-- [ ] #2 Hero section shows state, why now/change/next, queue, explored, ether, difficulty
-- [ ] #3 Widget tests pass on the lab Mac (flutter test)
+- [x] #1 Hero section shows plan name, style and level milestones from /api/hero
+- [x] #2 Hero section shows state, why now/change/next, queue, explored, ether, difficulty
+- [x] #3 Widget tests pass on the lab Mac (flutter test)
 <!-- AC:END -->
