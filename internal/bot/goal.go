@@ -1478,7 +1478,7 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 						return context.Cause(ctx)
 					}
 					r.e.Log.Info("wp: not usable", "from", cur, "to", w, "err", err)
-					r.loop.wp.failed[wpKey{diffOf(snap), w}] = r.e.Clock.Now().Add(wpFailedFor)
+					r.noteWpFailed(snap, w, err)
 					continue
 				}
 				if err := r.waitArea(ctx, w, 30*time.Second); err != nil {
@@ -1568,7 +1568,7 @@ func (r *Runner) wpOnly(ctx context.Context, cur, target int) bool {
 	// Save and Exit) does not know the waypoint active; a failure is remembered like any other waypoint failure.
 	if err := r.d.Mover.TakeWaypoint(ctx, target); err != nil {
 		r.e.Log.Info("wp: not usable", "from", cur, "to", target, "err", err)
-		r.loop.wp.failed[wpKey{diffOf(snap), target}] = r.e.Clock.Now().Add(wpFailedFor)
+		r.noteWpFailed(snap, target, err)
 		return false
 	}
 	if err := r.waitArea(ctx, target, 30*time.Second); err != nil {
@@ -1610,32 +1610,44 @@ func (r *Runner) wpHub(ctx context.Context, cur, target int) bool {
 	}
 	snap := r.latest()
 	r.loop.wp.init()
-	best, bestN := 0, 1<<30
+	active, known := r.activeWaypoints(snap)
+	type cand struct{ w, n int }
+	var cands []cand
 	for w := range r.d.Plan.Waypoints {
 		if w == cur || w == target || !r.d.Plan.Waypoints[w] || r.e.Clock.Now().Before(r.loop.wp.failed[wpKey{diffOf(snap), w}]) {
 			continue
+		}
+		if known && !active[w] && !r.d.Plan.IsTown(w) {
+			continue // a waypoint the hero never touched: the panel click does nothing
 		}
 		hops, err := r.d.Mover.Route(w, target)
 		if err != nil || len(hops) == 0 {
 			continue
 		}
-		if len(hops) < bestN || (len(hops) == bestN && w < best) {
-			best, bestN = w, len(hops)
+		cands = append(cands, cand{w, len(hops)})
+	}
+	sort.Slice(cands, func(i, j int) bool {
+		if cands[i].n != cands[j].n {
+			return cands[i].n < cands[j].n
 		}
+		return cands[i].w < cands[j].w
+	})
+	for i, c := range cands {
+		if i >= wpHubTries || ctx.Err() != nil {
+			break
+		}
+		if err := r.d.Mover.TakeWaypoint(ctx, c.w); err != nil {
+			r.e.Log.Info("wp: hub not usable", "from", cur, "to", c.w, "err", err)
+			r.noteWpFailed(snap, c.w, err)
+			continue
+		}
+		if err := r.waitArea(ctx, c.w, 30*time.Second); err != nil {
+			return false
+		}
+		r.markTouched(snap, cur, c.w)
+		return true
 	}
-	if best == 0 {
-		return false
-	}
-	if err := r.d.Mover.TakeWaypoint(ctx, best); err != nil {
-		r.e.Log.Info("wp: hub not usable", "from", cur, "to", best, "err", err)
-		r.loop.wp.failed[wpKey{diffOf(snap), best}] = r.e.Clock.Now().Add(wpFailedFor)
-		return false
-	}
-	if err := r.waitArea(ctx, best, 30*time.Second); err != nil {
-		return false
-	}
-	r.markTouched(snap, cur, best)
-	return true
+	return false
 }
 
 // wpActTown takes the waypoint to the town of target's act when target lies in another act and nothing else reaches it

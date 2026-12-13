@@ -2,10 +2,12 @@ package bot
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/nav"
 )
 
 // Waypoint bookkeeping and the opportunistic activation (NAVSTALL). A waypoint only works after the character touched
@@ -33,6 +35,8 @@ const (
 	wpTouchMaxDist = 70               // subtiles: only a waypoint this close is worth a detour
 	wpTouchGap     = 20 * time.Second // between two looks at the same area
 	wpFailedFor    = 10 * time.Minute // a waypoint trip that failed is not repeated for this long
+	wpFailedShort  = 45 * time.Second // a walk or panel fault on the way to the waypoint: one retry after the walk cooldown
+	wpHubTries     = 3                // hub waypoints tried inside one wpHub call
 	wpTouchTries   = 3                // failed touches per area and difficulty before the bot stops trying
 )
 
@@ -50,6 +54,18 @@ func (w *wpState) init() {
 	if w.touched == nil {
 		w.touched, w.failed, w.tries, w.next = map[wpKey]bool{}, map[wpKey]time.Time{}, map[wpKey]int{}, map[wpKey]time.Time{}
 	}
+}
+
+// noteWpFailed remembers a failed waypoint trip. Only nav.ErrNoWaypoint (the click did nothing: the waypoint is not
+// active) closes the row for wpFailedFor; a walk or panel fault gets the short memory, so one pocket stall on the way to
+// the Lut Gholein waypoint does not make a working waypoint unusable for ten minutes.
+func (r *Runner) noteWpFailed(s *d2.Snapshot, area int, err error) {
+	r.loop.wp.init()
+	d := wpFailedShort
+	if errors.Is(err, nav.ErrNoWaypoint) {
+		d = wpFailedFor
+	}
+	r.loop.wp.failed[wpKey{diffOf(s), area}] = r.e.Clock.Now().Add(d)
 }
 
 func diffOf(s *d2.Snapshot) int {

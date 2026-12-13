@@ -1,0 +1,46 @@
+---
+id: TASK-74420
+title: 'act2fixes: fix the Act 2 combined review findings'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-13T23:57:00Z'
+labels:
+  - bot
+  - bot-fix
+dependencies: []
+priority: medium
+ordinal: 68751000
+card: "act2fixes"
+no_milestone: "review fixes"
+branch: agent/act2fixes
+lane: next
+verified: U
+owns:
+  - "internal/bot/goal.go"
+  - "internal/bot/waypoints.go"
+  - "internal/bot/waypoints_test.go"
+  - "internal/bot/fakes_test.go"
+  - "internal/bot/plan_gate.go"
+  - "internal/bot/plan_gate_test.go"
+  - "internal/bot/task.go"
+  - "internal/bot/runner.go"
+  - "internal/bot/actgate.go"
+  - "internal/boss/run.go"
+  - "data/questspec/act2.json"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Findings of docs/research/act2-combined-review-2026-12-13.md (branch agent/act2review). H2 (config hash pin) is an owner decision, not touched.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 H1 wpHub skips inactive hubs and tries the next
+- [ ] #2 M1 to M7 fixed or documented
+- [ ] #3 Low one-liners
+<!-- AC:END -->
