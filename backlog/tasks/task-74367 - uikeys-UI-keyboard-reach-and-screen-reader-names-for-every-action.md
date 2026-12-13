@@ -1,6 +1,6 @@
 ---
 id: TASK-74367
-title: 'uikeys: UI keyboard reach and screen-reader names for every action'
+title: 'uifocus: UI keyboard reach and screen-reader names for every action'
 status: Proposed
 assignee:
   - credit-runner
@@ -12,7 +12,7 @@ labels:
 dependencies: []
 priority: medium
 ordinal: 68736000
-card: "uikeys"
+card: "uifocus"
 no_milestone: "owner decided Flutter 2026-12-10; native app UI, parallel to release work"
 branch: agent/uifinal
 lane: next

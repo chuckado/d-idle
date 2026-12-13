@@ -2,6 +2,7 @@
 // 2026-12-13, watch API on loopback with the scenario token; card uifinal). The tests run the app's own parsers and
 // panels over them: what shows real data, what is empty by the bot's own words.
 import 'package:didle_ui/data/models.dart';
+import 'package:didle_ui/live/action_api.dart';
 import 'package:didle_ui/live/live_api.dart';
 import 'package:didle_ui/panels/settings.dart';
 import 'package:didle_ui/panels/hero_panel.dart';
@@ -88,5 +89,24 @@ void main() {
     expect(v.items, isEmpty);
     final c = ConfigSummary(fixture('config_real'));
     expect((c.contract, c.answerPort, c.currency), ('1.5', 9301, true));
+  });
+
+  test('replies of the Start verb and of the updater route on a real bot', () {
+    // V: POST /api/quests/den_of_evil/start {"chunk":"clear_den"} to the answer port, bearer token, 2026-12-13.
+    final start = ActionReply.parse(200, {
+      'ok': true,
+      'reason': 'Den of Evil started.',
+      'quest': 'den_of_evil',
+      'chunk': 'clear_den',
+      'state': 'accepted',
+    });
+    expect((start.ok, start.reason), (true, 'Den of Evil started.'));
+    // V: POST /api/update/setting on a bare bot (no updater) answers 404 {"ok":false,"code":"route"}.
+    final tog = ActionReply.parse(404, {
+      'ok': false,
+      'code': 'route',
+      'error': 'no such route',
+    });
+    expect((tog.ok, tog.code, tog.reason), (false, 'route', 'no such route'));
   });
 }

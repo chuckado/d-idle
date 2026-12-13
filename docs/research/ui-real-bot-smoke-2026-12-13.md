@@ -21,3 +21,9 @@ V: Proving Ground scenario `board.sm.stop-cascades`, Paladin, seed 11 (registere
 | Events | `GET /api/events` sends hello then `change` events with topics (V first bytes) |
 
 Wire mismatches found by reading the struct tags and the replies: none in the parsers; the one data fault is the kills line above. Fixture viewer gaps found: no codex route (Hero shows "Codex unavailable" in the gate shots), Orders goldens missing on the Mac (fixed in `mac.sh sync`, card uigates9).
+
+## Start action and the Settings toggle (item 3, 2026-12-13)
+
+V (same Proving Ground bot, board.sm.stop-cascades, Paladin, seed 11, CHEATED setup): the glance offered "Den of Evil is ready: Start" with the verb `POST /api/quests/den_of_evil/start {"chunk":"clear_den"}`. `botsample.sh` posted exactly that verb to the answer port with the bearer token and a JSON body, as `HttpLiveApi.post` does (Python client, not the Flutter window): HTTP 200 `{"ok":true,"reason":"Den of Evil started.","state":"accepted",...}`. So the verb the bot serves and the app posts is accepted by a real bot. The window itself was not clicked on a real bot (U: no Accessibility on the Mac mini, and the bot lives about 90 s behind the builder); the reply is covered by a parse test in `ui/test/realbot_test.dart`.
+
+Settings toggle: `POST /api/update/setting {"check_on_start":true}` to the answer port answers 404 `{"ok":false,"code":"route"}` on this bot, as `/api/update/status` and `/api/update/settings` do. A lab bot cannot serve the updater routes (they belong to the app's own supervisor, U), so the check-on-start toggle could not be exercised live and the Updates section stays hidden against it. What is covered: the 404 reply parse and the existing fake-server tests of the toggle.
