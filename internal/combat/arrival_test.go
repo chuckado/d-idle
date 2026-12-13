@@ -64,3 +64,20 @@ func TestArrivalCrowdRule(t *testing.T) {
 		t.Fatal("bounce flag left set")
 	}
 }
+
+// A drill that tests the quest step switches the rule off with combat.arrivalRowOff (default 0 keeps it on).
+func TestArrivalCrowdRuleKnobOff(t *testing.T) {
+	clk := &stepClock{t: time.Unix(1000, 0)}
+	f := &Fighter{e: &env.Env{Clock: clk, Tune: &env.Tuning{}}}
+	pl := &d2.Player{Area: 58, Life: 1400, MaxLife: 1446, Difficulty: d2.Normal}
+	if !f.arrivalCrowd(pl, crowdAt(25, 2)) {
+		t.Fatal("default: the rule must fire")
+	}
+	f.e.Tune.Combat.ArrivalRowOff = 1
+	if f.arrivalCrowd(pl, crowdAt(25, 2)) {
+		t.Fatal("arrivalRowOff 1: the rule fired")
+	}
+	if f.arr.bounce.Load() {
+		t.Fatal("bounce flag left set")
+	}
+}
