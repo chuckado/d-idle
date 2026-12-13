@@ -1,7 +1,7 @@
 ---
 id: TASK-27963
 title: 'storagesurvey: the lab host storage survey and safe cleanup'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:00:00Z'
@@ -16,13 +16,15 @@ card: "storagesurvey"
 no_milestone: "coordinator brief 2026-12-10"
 branch: agent/storagesurvey
 lane: next
-verified: U
 owns:
   - "docs/research/lab-storage-survey-2026-12-10.md"
   - "docs/research/lab-storage-cleanup-log-2026-12-10.md"
 exclusive: []
-result: "Read-only survey of the d.idle lab storage on the lab host (sizes, ages, keep or candidate) plus a log of the safe categories the owner approved and the GB freed. Docs only, not verified live beyond the shell commands in the doc."
+result: "Closed by owner chat 'all of them' 2026-12-12 (all criteria evidenced on main): Read-only survey of the d.idle lab storage on the lab host (sizes, ages, keep or candidate) plus a log of the safe categories the owner approved and the GB freed. Docs only, not verified live beyond the shell commands in the doc."
 contracts: []
+evidence: "docs/research/lab-storage-survey-2026-12-10.md (253 lines, sections at lines 5,12,29,111); docs/research/lab-storage-cleanup-log-2026-12-10.md (740 lines, sections at lines 17,22,90,98); merge cec080391 'Merge agent/storagesurvey'"
+verified: offline
+closed_by: owner 2026-12-12 chat 'all of them'
 ---
 
 ## Description
