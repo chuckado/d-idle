@@ -15,6 +15,7 @@ import '../data/client.dart';
 import '../data/session.dart';
 import '../effects/glow.dart';
 import '../live/action_api.dart';
+import '../theme/rarity_cue.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
 import 'vault_actions.dart';
@@ -516,7 +517,7 @@ class _CellView extends StatelessWidget {
                     : (hasGlow(r)
                           ? col.withValues(alpha: 0.7)
                           : t.color('line')),
-                width: on && focused ? 2 : 1,
+                width: on && focused ? 2 : rarityEdge(r),
               ),
             ),
             alignment: Alignment.center,
@@ -534,10 +535,32 @@ class _CellView extends StatelessWidget {
               ),
             ),
           );
+          final mark = rarityMark(r);
+          final marked = mark == null
+              ? cell
+              : Stack(
+                  children: [
+                    Positioned.fill(child: cell),
+                    Positioned(
+                      top: 3,
+                      right: 5,
+                      child: Text(
+                        mark,
+                        key: ValueKey('rarity-mark-$index'),
+                        style: TextStyle(
+                          color: col,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          height: 1,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
           // Only the cell under the cursor gets the shader; every other cell is a plain border.
           return on
-              ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: cell)
-              : cell;
+              ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: marked)
+              : marked;
         },
       ),
     );
@@ -588,6 +611,15 @@ class _TipCard extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
+            if (rarityName(tip.rarity) case final name?)
+              Text(
+                name,
+                key: const ValueKey('rarity-name'),
+                style: TextStyle(
+                  color: t.color('textDim'),
+                  fontSize: t.type('small'),
+                ),
+              ),
             for (final l in tip.lines)
               Padding(
                 padding: const EdgeInsets.only(top: 2),
