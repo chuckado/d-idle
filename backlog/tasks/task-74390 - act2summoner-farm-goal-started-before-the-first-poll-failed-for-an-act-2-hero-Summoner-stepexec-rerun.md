@@ -37,7 +37,7 @@ owns:
   - "docs/probes/act2-summoner-2026-12-13.md"
 exclusive: []
 contracts: []
-result: "Palace Cellar step ground GREEN 2/3 (run 20261213-144128) after fixing Runner.actAllowed (a --goals farm goal for an act 2 area failed at start before the first poll, the hero idled in the Harem pack); not class-specific. drill.act2.summoner.stepexec judged RED 0/3 (run 20261213-144314): the Arcane Sanctuary walk without Teleport stalls at the arrival pocket or times out, open. Lab engine, CHEATED setup, writes after start 0, not verified on the real game. docs/probes/act2-summoner-2026-12-13.md."
+result: "Palace Cellar step ground GREEN 2/3 (run 20261213-144128) after Runner.actAllowed fix. drill.act2.summoner.stepexec GREEN 3/3 on Sorceress (run 20261213-154610) and Paladin (run 20261213-155524) after: kit mana (stats 9/8) for the Sorceress Teleport hops, boss.gotoAnchor re-issuing a capped walk that made progress, and a stuck seam walk trying a teleport pad (nav.GoTo). Level-74 grid and presets fixtures captured read-only. Lab engine, CHEATED setup, writes after start 0, not verified on the real game. docs/probes/act2-summoner-2026-12-13.md."
 ---
 
 ## Description
