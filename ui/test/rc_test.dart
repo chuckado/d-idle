@@ -21,11 +21,20 @@ void main() {
     });
 
     test('a missing or empty file is no token, and the legacy name still wins over the file', () {
-      expect(ClientEnv.fromEnv({envTokenFile: '${d.path}/none'}).token().isEmpty, isTrue);
+      expect(
+        ClientEnv.fromEnv({envTokenFile: '${d.path}/none'}).token().isEmpty,
+        isTrue,
+      );
       File('${d.path}/t').writeAsStringSync('');
-      expect(ClientEnv.fromEnv({envTokenFile: '${d.path}/t'}).token().isEmpty, isTrue);
+      expect(
+        ClientEnv.fromEnv({envTokenFile: '${d.path}/t'}).token().isEmpty,
+        isTrue,
+      );
       File('${d.path}/t').writeAsStringSync('f');
-      final e = ClientEnv.withLegacy({legacyEnvToken: 'old', envTokenFile: '${d.path}/t'});
+      final e = ClientEnv.withLegacy({
+        legacyEnvToken: 'old',
+        envTokenFile: '${d.path}/t',
+      });
       expect(e.token().reveal(), 'old');
     });
 
@@ -38,44 +47,70 @@ void main() {
     });
 
     test('default path is under the d.idle data dir', () {
-      expect(tokenFilePath({'HOME': '/h'}), '/h/Library/Application Support/d.idle/ui-token');
+      expect(
+        tokenFilePath({'HOME': '/h'}),
+        '/h/Library/Application Support/d.idle/ui-token',
+      );
       expect(tokenFilePath({}), isNull);
     });
   });
 
   group('connection advice', () {
     test('unauthorized names the token sources and never a value', () {
-      final a = adviceFor(ApiErrorKind.unauthorized, addr: defaultAddr, tokenSet: false);
+      final a = adviceFor(
+        ApiErrorKind.unauthorized,
+        addr: defaultAddr,
+        tokenSet: false,
+      );
       expect(a.steps.join(' '), contains(envToken));
       expect(a.steps.join(' '), contains(envTokenFile));
     });
     test('offline on the default address points at d2bot --watch, not the dashboard port', () {
-      final a = adviceFor(ApiErrorKind.offline, addr: defaultAddr, tokenSet: false);
+      final a = adviceFor(
+        ApiErrorKind.offline,
+        addr: defaultAddr,
+        tokenSet: false,
+      );
       expect(a.title, contains('8891'));
       expect(a.steps.join(' '), contains('d2bot --watch'));
-      expect(adviceFor(null, addr: defaultAddr, tokenSet: true).steps, isNotEmpty);
+      expect(
+        adviceFor(null, addr: defaultAddr, tokenSet: true).steps,
+        isNotEmpty,
+      );
     });
     test('a remote address without a token asks for one', () {
-      final a = adviceFor(ApiErrorKind.offline, addr: 'http://nas:8891', tokenSet: false);
+      final a = adviceFor(
+        ApiErrorKind.offline,
+        addr: 'http://nas:8891',
+        tokenSet: false,
+      );
       expect(a.steps.join(' '), contains('needs a token'));
       expect(isLoopbackAddr('http://localhost:1'), isTrue);
       expect(isLoopbackAddr('http://nas:1'), isFalse);
     });
     test('every kind has advice', () {
       for (final k in ApiErrorKind.values) {
-        expect(adviceFor(k, addr: defaultAddr, tokenSet: true).steps, isNotEmpty);
+        expect(
+          adviceFor(k, addr: defaultAddr, tokenSet: true).steps,
+          isNotEmpty,
+        );
       }
     });
   });
 
   group('about', () {
     test('parses a BUILD file', () {
-      final a = AboutInfo.parse('version=0.1.8\ncommit=0123456789abcdef\ndate=2026-12-13\nstamp=sha256:ab\n');
+      final a = AboutInfo.parse(
+        'version=0.1.8\ncommit=0123456789abcdef\ndate=2026-12-13\nstamp=sha256:ab\n',
+      );
       expect(a.known, isTrue);
       expect(a.line, 'd.idle window 0.1.8 (012345678)');
     });
     test('outside a bundle it says development build', () {
-      expect(AboutInfo.load(executable: '/nonexistent/x/y').line, contains('development'));
+      expect(
+        AboutInfo.load(executable: '/nonexistent/x/y').line,
+        contains('development'),
+      );
     });
   });
 }

@@ -36,7 +36,10 @@ ConnectionAdvice adviceFor(
       return ConnectionAdvice('The bot answered with an error', [
         'Check that $addr is the watch API of "d2bot --watch" (default $defaultAddr), not the d2watch dashboard (port 8890).',
       ]);
-    case ApiErrorKind.offline || ApiErrorKind.notFound || ApiErrorKind.rejected || null:
+    case ApiErrorKind.offline ||
+        ApiErrorKind.notFound ||
+        ApiErrorKind.rejected ||
+        null:
       return ConnectionAdvice('Cannot reach the bot at $addr', [
         'Start the bot with "d2bot --watch" (it listens on $defaultAddr by default).',
         if (!isLoopbackAddr(addr) && !tokenSet)
@@ -76,7 +79,9 @@ class AboutInfo {
     final exe = executable ?? Platform.resolvedExecutable;
     final contents = File(exe).parent.parent.path;
     try {
-      return AboutInfo.parse(File('$contents/Resources/BUILD').readAsStringSync());
+      return AboutInfo.parse(
+        File('$contents/Resources/BUILD').readAsStringSync(),
+      );
     } on FileSystemException {
       return const AboutInfo({});
     }
