@@ -371,19 +371,12 @@ Widget _scrolls(Widget child) => LayoutBuilder(
 
 /// The Hero section: the loadout and codex, with the mercenary Claim and Revive line above them when the bot has one.
 Widget _heroSection(Services sv) {
-  final section = HeroSection(
+  final merc = sv.merc;
+  return HeroSection(
     loadout: sv.loadout,
     codex: sv.codex,
     live: sv.live,
-  );
-  final merc = sv.merc;
-  if (merc == null) return section;
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      MercBar(model: merc),
-      Expanded(child: section),
-    ],
+    top: merc == null ? null : MercBar(model: merc),
   );
 }
 

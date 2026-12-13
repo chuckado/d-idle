@@ -654,7 +654,11 @@ class _VaultPanelState extends State<VaultPanel> {
     final tab = m.openTab!;
     return LayoutBuilder(
       builder: (c, box) {
-        _cs = (box.maxWidth / math.max(1, tab.cols)).clamp(24.0, 48.0);
+        // Square cells that use the width; the range is a token (the game's own cells are square, so the aspect stays).
+        _cs = (box.maxWidth / math.max(1, tab.cols)).clamp(
+          t.size('vaultCellMin'),
+          t.size('vaultCellMax'),
+        );
         final places = gridPlaces(m.items);
         final w = tab.cols * _cs, h = tab.rows * _cs;
         return Focus(

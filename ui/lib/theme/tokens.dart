@@ -10,7 +10,7 @@ class Tokens {
           e.key as String: _parse(e.value as String),
       },
       _num = {
-        for (final g in const ['space', 'radius', 'type', 'motionMs'])
+        for (final g in const ['space', 'radius', 'type', 'motionMs', 'size'])
           for (final e in (j[g] as Map).entries)
             '$g.${e.key}': (e.value as num).toDouble(),
       };
@@ -37,6 +37,9 @@ class Tokens {
       (throw StateError('unknown radius token "$name"'));
   double type(String name) =>
       _num['type.$name'] ?? (throw StateError('unknown type token "$name"'));
+  /// Fixed sizes in logical pixels (the vault grid's cell range).
+  double size(String name) =>
+      _num['size.$name'] ?? (throw StateError('unknown size token "$name"'));
   Duration motion(String name) => Duration(
     milliseconds:
         (_num['motionMs.$name'] ??

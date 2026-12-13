@@ -220,12 +220,32 @@ class _ItemState extends State<_Item> {
             ),
             child: Stack(
               children: [
+                // Selected: a flat tint and a crisp 2 px accent edge. No blur, no ticker (effects budget stays at zero here).
                 if (widget.selected)
                   Positioned.fill(
-                    child: Glow(
-                      color: t.color('gold'),
-                      radius: t.radius('md'),
+                    child: Semantics(
                       label: '${s.label} selected',
+                      child: Stack(
+                        key: const ValueKey('nav-selected'),
+                        children: [
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: t.color('gold').withValues(alpha: 0.10),
+                              borderRadius: BorderRadius.circular(
+                                t.radius('md'),
+                              ),
+                            ),
+                            child: const SizedBox.expand(),
+                          ),
+                          Positioned(
+                            left: 0,
+                            top: 8,
+                            bottom: 8,
+                            width: 2,
+                            child: ColoredBox(color: t.color('gold')),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 Row(

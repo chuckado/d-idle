@@ -12,8 +12,12 @@ class HeroSection extends StatelessWidget {
     required this.loadout,
     required this.codex,
     this.live,
+    this.top,
   });
   final LoadoutModel loadout;
+
+  /// A bar above the sheet (the mercenary line). It lives inside the scroll view, so nothing is an Expanded sibling of it.
+  final Widget? top;
   final CodexModel codex;
 
   /// The Live model's hero reply (/api/hero) for the sheet card; null leaves the card out.
@@ -23,6 +27,7 @@ class HeroSection extends StatelessWidget {
   Widget build(BuildContext context) => SectionPage(
     title: 'Hero',
     children: [
+      if (top != null) top!,
       if (live != null)
         ListenableBuilder(
           listenable: live!,
