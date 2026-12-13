@@ -49,8 +49,8 @@ Fixes of docs/probes/ui-qa-marionette-2026-12-13.md (agent/uiqa).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Vault: click selects, hover only previews
-- [ ] #2 Settings contract floor 1.5
-- [ ] #3 Plain words for video and action errors
-- [ ] #4 Vault focus, Live token advice, readiness dedupe, no layout jump
+- [x] #1 Vault: click selects, hover only previews
+- [x] #2 Settings contract floor 1.5
+- [x] #3 Plain words for video and action errors
+- [x] #4 Vault focus, Live token advice, readiness dedupe, no layout jump
 <!-- AC:END -->
