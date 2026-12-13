@@ -560,6 +560,7 @@
 | uipanels2 | proposed | - | `ui/lib/panels/whyline.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/panels/unlocks.dart`<br>`ui/lib/state/scoped_loader.dart`<br>`ui/lib/state/why_model.dart`<br>`ui/lib/state/away_model.dart`<br>`ui/lib/state/unlocks_model.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart` | - |
 | uipolish2 | proposed | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/app.dart`<br>`ui/lib/theme/tokens.dart`<br>`ui/assets/tokens.json`<br>`ui/test/hero_scroll_test.dart`<br>`ui/test/quests_choice_test.dart`<br>`ui/test/vault_actions_test.dart`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_focus_ring.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png` | - |
 | uiqa | proposed | - | `docs/probes/ui-qa-marionette-2026-12-13.md` | - |
+| uiqafix | proposed | - | `ui/lib/data/client.dart`<br>`ui/lib/live/action_api.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/api_client_test.dart`<br>`ui/test/client_test.dart`<br>`ui/test/goldens/macos/live_data.png`<br>`ui/test/goldens/macos/live_disconnected.png`<br>`ui/test/goldens/macos/live_noquests.png`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png`<br>`ui/test/live_test.dart`<br>`ui/test/vault_tabs_test.dart`<br>`ui/test/video_panel_test.dart`<br>`ui/test/video_words_test.dart` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -619,6 +620,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6d8ae10d9 12-13 18:07 `Merge agent/uiqafix: uiqafix: vault mouse selection, client contract 1.5, plain-word errors, focus, wrong-token text` (uiqafix)
+- acd781804 12-13 18:06 `Merge branch 'main' into uiqafix` (-)
 - 8789cc479 12-13 17:55 `Merge agent/uiqa: uiqa: Marionette QA findings doc` (uiqa)
 - 88852cf00 12-13 17:54 `Merge branch 'main' into uiqa` (-)
 - 761d429ac 12-13 17:49 `Merge agent/uipolish: uipolish: hero scroll, vault width tokens, nav glow, ring slots, wear set, pin/discard, quest item pick` (uipolish)
@@ -627,6 +630,4 @@
 - 602d23755 12-13 17:44 `merge origin/main` (-)
 - 436b182f6 12-13 17:43 `Merge remote-tracking branch 'origin/main' into agent/uipanels2` (-)
 - 46e4816fc 12-13 17:40 `Merge agent/dartmcp: dartmcp: Dart MCP spike over restricted ssh, sandboxed wrapper, results doc` (dartmcp)
-- 0036cba98 12-13 17:39 `Merge branch 'main' into dartmcp` (-)
-- fa938fa4d 12-13 17:23 `Merge agent/uimarionette: uimarionette: Marionette dev-only entrypoint, trial doc, licence row` (uimarionette)
 <!-- statusgen:end -->
