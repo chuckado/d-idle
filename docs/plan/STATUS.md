@@ -236,6 +236,7 @@
 | routetable | proposed | - | `internal/watch/routetable_test.go`<br>`internal/watch/testdata/routes.tsv` | - |
 | andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
 | buildstamp | proposed | - | `tools/buildstamp.sh`<br>`tools/buildstamp_test.sh`<br>`tools/macapp.sh`<br>`tools/macapp_test.sh`<br>`cmd/didleapp/install.go` | - |
+| w-barb019 | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`internal/plandata/guidefix_palbar_test.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/plan_farmband_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/cls_profiles_test.go`<br>`internal/combat/profileid_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`data/gearTiers/barbarian.json`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/scenario/geartier_attack.go`<br>`internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`backlog/tasks/task-48601 - w-dualwield-dual-wield-gate-in-gear.SkillUsable-itypeb-allowlisted-shield-kits.md` | - |
 | brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
 | gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
 | tapskip | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
@@ -254,6 +255,7 @@
 | macrerun | proposed | - | `experiments/slint-mac/**`<br>`experiments/flutter-mac/**`<br>`experiments/macrerun/**`<br>`docs/research/ui-mac-window-rerun-2026-12-10.md`<br>`docs/research/data/ui-mac-rerun/**` | - |
 | meshfix | proposed | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/mf-act-hop-expect48.txt`<br>`tools/emu/mf_act_hop_landing.py` | - |
 | rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
+| w-barb019c | proposed | - | `internal/agency`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`internal/plandata/guidefix_palbar_test.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/plan_farmband_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/cls_profiles_test.go`<br>`internal/combat/profileid_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`data/gearTiers/barbarian.json`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/scenario/geartier_attack.go`<br>`internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`backlog/tasks/task-48601 - w-dualwield-dual-wield-gate-in-gear.SkillUsable-itypeb-allowlisted-shield-kits.md`<br>`backlog/tasks/task-49900 - w-barb019-Barbarian-0.1.9-data-card-farmband-family-Frenzy-kit-gate-row.md` | - |
 | slintpack | proposed | - | `docs/research/slint-decision-pack-2026-12-10.md` | - |
 | w-rogue | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/runner.go`<br>`internal/bot/roguclaim_test.go`<br>`cmd/d2bot/burialword_test.go` | - |
 | gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
@@ -546,14 +548,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4e07481f4 12-12 20:00 `Merge agent/land019-p1: Merge branch 'main' into TASK-49900` (land019-p1)
+- 5710e327f 12-12 19:57 `Merge branch 'main' into TASK-49900` (-)
 - 7657c16d6 12-12 19:57 `Merge agent/uipanels: Merge branch 'main' into flpanels` (uipanels)
 - b206f6c7e 12-12 19:55 `Merge branch 'main' into flpanels` (-)
 - 61f913ac8 12-12 19:54 `Merge agent/docdrift2: Merge branch 'main' into 74343` (docdrift2)
 - 718afaa31 12-12 19:53 `Merge branch 'main' into 74343` (-)
 - 143ff653a 12-12 19:24 `Merge origin/main into agent/uipanels (keep Progress and the new sections)` (-)
+- 6ba141404 12-12 19:21 `Merge branch 'main' into TASK-49900` (-)
 - 7853e8840 12-12 19:19 `Merge agent/uiprogress: flprogress: per-hour fallback, card result` (uiprogress)
-- 34d21527c 12-12 18:00 `Merge agent/uivideo: Merge branch 'main' into 74341` (uivideo)
-- 2de267b1d 12-12 17:58 `Merge branch 'main' into 74341` (-)
-- fbf79788f 12-12 17:32 `Merge agent/act2nav: Merge branch 'main' into 74333` (act2nav)
-- d20723edb 12-12 17:31 `Merge branch 'main' into 74333` (-)
+- 8083bdee7 12-12 19:09 `land019 piece 1: Barbarian gear, class profile and farmband family (stack019 step 1, w-barb019c)` (-)
 <!-- statusgen:end -->
