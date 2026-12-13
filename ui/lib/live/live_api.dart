@@ -6,6 +6,7 @@ import 'dart:io';
 
 import '../data/client.dart';
 import '../data/token.dart';
+import 'action_api.dart';
 
 /// One action row of the server (glance needs and quest-board needs): label, route and the body, sent back unchanged.
 class Verb {
@@ -130,7 +131,7 @@ abstract class LiveApi {
   Future<void> post(Verb v);
 }
 
-class HttpLiveApi implements LiveApi {
+class HttpLiveApi implements LiveApi, ActionApi {
   HttpLiveApi(this.api, {this.questsReferer = '', String? answerAddr})
     : _answer = answerAddr ?? answerAddrFromEnv();
   final ApiClient api;
@@ -232,6 +233,20 @@ class HttpLiveApi implements LiveApi {
     if (rs.statusCode < 200 || rs.statusCode > 299) {
       throw PostRefused(rs.statusCode);
     }
+  }
+
+  @override
+  Future<ActionReply> send(String path, [Map<String, dynamic>? body]) async {
+    final rq = await _rq('POST', path, base: await _answerBase());
+    rq.headers.contentType = ContentType.json;
+    rq.write(jsonEncode(body ?? const {}));
+    final rs = await rq.close();
+    final text = await rs.transform(utf8.decoder).join();
+    Object? j;
+    try {
+      j = jsonDecode(text);
+    } catch (_) {}
+    return ActionReply.parse(rs.statusCode, j);
   }
 
   void close() => _http.close(force: true);

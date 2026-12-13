@@ -73,6 +73,9 @@ abstract class SettingsApi {
   Future<UpdateStatus> status();
   Future<UpdateSettings> settings();
   Future<CheckResult> checkNow(ConfigSummary cfg);
+
+  /// POST /api/update/setting {check_on_start}: the one editable setting (internal/watch/update.go, the only key that route takes).
+  Future<CheckResult> setCheckOnStart(ConfigSummary cfg, bool on);
   bool get hasToken;
   String get base;
 }
@@ -105,7 +108,23 @@ class HttpSettingsApi implements SettingsApi {
       UpdateSettings(await api.getJson('/api/update/settings'));
 
   @override
-  Future<CheckResult> checkNow(ConfigSummary cfg) async {
+  Future<CheckResult> checkNow(ConfigSummary cfg) =>
+      _post(cfg, '/api/update/check', '{}', 'check');
+
+  @override
+  Future<CheckResult> setCheckOnStart(ConfigSummary cfg, bool on) => _post(
+    cfg,
+    '/api/update/setting',
+    jsonEncode({'check_on_start': on}),
+    'change',
+  );
+
+  Future<CheckResult> _post(
+    ConfigSummary cfg,
+    String path,
+    String json,
+    String what,
+  ) async {
     final b = Uri.parse(api.base);
     final to = cfg.answerBase.isNotEmpty
         ? Uri.parse(cfg.answerBase)
@@ -115,14 +134,14 @@ class HttpSettingsApi implements SettingsApi {
     if (to == null) return const CheckResult(false, 'No answer address known');
     try {
       final rq = await _http
-          .postUrl(to.replace(path: '/api/update/check'))
+          .postUrl(to.replace(path: path))
           .timeout(const Duration(seconds: 10));
       rq.headers.contentType = ContentType.json;
       rq.headers.set('Accept', 'application/json');
       if (api.hasToken) {
         rq.headers.set(_hdr, '$_scheme ${api.secret.reveal()}');
       }
-      rq.write('{}');
+      rq.write(json);
       final rs = await rq.close().timeout(const Duration(seconds: 30));
       final body = await rs.transform(utf8.decoder).join();
       if (rs.statusCode == 401 || rs.statusCode == 403) {
@@ -138,10 +157,10 @@ class HttpSettingsApi implements SettingsApi {
       }
       return CheckResult(
         false,
-        err.isEmpty ? 'The check was refused (${rs.statusCode})' : err,
+        err.isEmpty ? 'The $what was refused (${rs.statusCode})' : err,
       );
     } on TimeoutException {
-      return const CheckResult(false, 'The check timed out');
+      return CheckResult(false, 'The $what timed out');
     } on IOException {
       return const CheckResult(false, 'd.idle did not answer');
     }
@@ -168,6 +187,10 @@ class SettingsModel extends ChangeNotifier {
 
   /// The line under the button after a click; empty before the first one.
   String checkLine = '';
+
+  /// The check-on-start toggle: in flight, and the bot's word after it.
+  bool settingBusy = false;
+  String settingLine = '';
   bool _disposed = false;
 
   bool get canCheck => !checking && !(status?.busy ?? false) && config != null;
@@ -227,6 +250,23 @@ class SettingsModel extends ChangeNotifier {
         : s.availableVersion != null
         ? 'Update ${s.availableVersion} is available.'
         : 'You are up to date.';
+    notifyListeners();
+  }
+
+  /// Sets check_on_start to [on], then re-reads the setting: the row shows what the bot holds, never the tap.
+  Future<void> setCheckOnStart(bool on) async {
+    final cfg = config;
+    if (settingBusy || cfg == null) return;
+    settingBusy = true;
+    settingLine = '';
+    notifyListeners();
+    final r = await api.setCheckOnStart(cfg, on);
+    try {
+      updateSettings = await api.settings();
+    } catch (_) {}
+    if (_disposed) return;
+    settingBusy = false;
+    settingLine = r.ok ? '' : 'Not changed: ${r.message}';
     notifyListeners();
   }
 
@@ -413,8 +453,7 @@ class _SettingsPanelState extends State<SettingsPanel> {
           t,
         ),
       if (s.lastError.isNotEmpty) _row('Last error', s.lastError, t),
-      if (us != null && us.available)
-        _row('Check on start', us.checkOnStart ? 'On' : 'Off', t),
+      if (us != null && us.available) _CheckOnStartRow(m: m, us: us, t: t),
       _row('Updates enabled', s.checkEnabled ? 'Yes' : 'No', t),
       SizedBox(height: t.space('x3')),
       Row(
@@ -490,6 +529,90 @@ class _Btn extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Check on start, editable behind a confirm: the first tap arms, the second sends. A bot that refuses (no token, no
+/// updater) says so in the line and the value stays as the bot holds it.
+class _CheckOnStartRow extends StatefulWidget {
+  const _CheckOnStartRow({required this.m, required this.us, required this.t});
+  final SettingsModel m;
+  final UpdateSettings us;
+  final Tokens t;
+  @override
+  State<_CheckOnStartRow> createState() => _CheckOnStartRowState();
+}
+
+class _CheckOnStartRowState extends State<_CheckOnStartRow> {
+  bool _armed = false;
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.t, m = widget.m, on = widget.us.checkOnStart;
+    final next = !on;
+    final verb = next ? 'Turn on' : 'Turn off';
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: t.space('x1')),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              SizedBox(
+                width: 190,
+                child: Text(
+                  'Check on start',
+                  style: TextStyle(
+                    color: t.color('textDim'),
+                    fontSize: t.type('body'),
+                  ),
+                ),
+              ),
+              Text(
+                on ? 'On' : 'Off',
+                style: TextStyle(
+                  color: t.color('text'),
+                  fontSize: t.type('body'),
+                ),
+              ),
+              SizedBox(width: t.space('x3')),
+              if (_armed) ...[
+                _Btn(
+                  'Confirm: $verb',
+                  t,
+                  m.settingBusy
+                      ? null
+                      : () {
+                          setState(() => _armed = false);
+                          m.setCheckOnStart(next);
+                        },
+                  key: const ValueKey('cos-confirm'),
+                ),
+                SizedBox(width: t.space('x2')),
+                _Btn('Cancel', t, () => setState(() => _armed = false)),
+              ] else
+                _Btn(
+                  m.settingBusy ? 'Working...' : verb,
+                  t,
+                  m.settingBusy ? null : () => setState(() => _armed = true),
+                  key: const ValueKey('cos-toggle'),
+                ),
+            ],
+          ),
+          if (m.settingLine.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(top: t.space('x1')),
+              child: Text(
+                m.settingLine,
+                key: const ValueKey('cos-line'),
+                style: TextStyle(
+                  color: t.color('warn'),
+                  fontSize: t.type('small'),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
