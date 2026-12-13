@@ -1951,6 +1951,7 @@ ui/lib/app.dart  credit-runner  flprogress
 ui/lib/app.dart  credit-runner  flsettings
 ui/lib/app.dart  credit-runner  flvideo
 ui/lib/app.dart  credit-runner  uifixes
+ui/lib/app.dart  credit-runner  uilicense
 ui/lib/app.dart  credit-runner  uipanels2
 ui/lib/app.dart  credit-runner  uipolish2
 ui/lib/app.dart  credit-runner  uiquests
@@ -1983,6 +1984,7 @@ ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  flgates2
 ui/lib/main.dart  credit-runner  fwvault
+ui/lib/main.dart  credit-runner  uilicense
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
 ui/lib/main_marionette.dart  credit-runner  uimarionette
@@ -2000,6 +2002,7 @@ ui/lib/panels/hero_section.dart  credit-runner  uipolish2
 ui/lib/panels/hero_section.dart  credit-runner  uipolish3
 ui/lib/panels/journal.dart  credit-runner  fljournal
 ui/lib/panels/journal.dart  credit-runner  uihero
+ui/lib/panels/licenses.dart  credit-runner  uilicense
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  flprogress
 ui/lib/panels/live.dart  credit-runner  flvideo
@@ -2073,6 +2076,7 @@ ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.lock  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uifixes
+ui/pubspec.yaml  credit-runner  uilicense
 ui/pubspec.yaml  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uifixes
@@ -2143,6 +2147,7 @@ ui/test/hero_panel_golden_test.dart  credit-runner  uishell
 ui/test/hero_scroll_test.dart  credit-runner  uipolish2
 ui/test/initial_section_test.dart  credit-runner  flgates2
 ui/test/journal_test.dart  credit-runner  fljournal
+ui/test/licenses_test.dart  credit-runner  uilicense
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_fps_test.dart  credit-runner  uivideopolicy
 ui/test/live_golden_test.dart  credit-runner  uilive
