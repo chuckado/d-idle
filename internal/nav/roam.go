@@ -68,6 +68,14 @@ func (n *Navigator) Coverage() (visited, total int) {
 	return n.cov.visited(), len(n.cov.pts)
 }
 
+// RefetchMap makes the next observation read the level's collision again: a door that opened without the hero moving
+// (Tyrael's door after Duriel dies) changes cells the grid only re-reads after 60 subtiles of walking.
+func (n *Navigator) RefetchMap() {
+	if r, ok := n.w.(interface{ Refetch() }); ok {
+		r.Refetch()
+	}
+}
+
 // ForgetCoverage drops every level's roam coverage: a new game is a new zone (its monsters are back), so the visited
 // points of the old one must not count toward "explored" (the farm loop thrashed on a carried-over 100 percent).
 func (n *Navigator) ForgetCoverage() {

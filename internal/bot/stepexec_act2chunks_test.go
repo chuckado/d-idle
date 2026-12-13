@@ -345,5 +345,8 @@ func TestTalkRowWaitsForTheDoorToOpen(t *testing.T) {
 		if err := a.Talk(context.Background(), task.NPCTyrael, "reward"); err != nil || explores != 3 || len(cw.talks) != 1 {
 			t.Fatalf("class %v: err %v explores %d talks %v, want the talk after 3 walks", cl, err, explores, cw.talks)
 		}
+		if cw.g.mover.refetches != explores { // an opened door changes cells the map re-reads only on request
+			t.Fatalf("class %v: %d map refetches for %d walks", cl, cw.g.mover.refetches, explores)
+		}
 	}
 }

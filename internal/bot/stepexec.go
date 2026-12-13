@@ -207,6 +207,9 @@ func (b *execBackend) Approach(ctx context.Context, t questspec.Target, _ int) e
 	// opens 12 ticks, 480 ms, after Duriel dies, and the first walk can end before that), so the walk is repeated a
 	// bounded number of times with a pause that outlasts such a door before he is reported out of reach.
 	for try := 0; ; try++ {
+		if rf, ok := r.d.Mover.(interface{ RefetchMap() }); ok {
+			rf.RefetchMap() // the opened door changed collision cells the map only re-reads after a long walk
+		}
 		if err := r.d.Mover.Explore(ctx, seen); err != nil && ctx.Err() != nil {
 			return b.a.tag(err)
 		}

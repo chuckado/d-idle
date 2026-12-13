@@ -28,6 +28,7 @@ owns:
   - "internal/bot/stepexec_act2chunks_test.go"
   - "internal/nav/roam.go"
   - "internal/nav/roam_test.go"
+  - "internal/bot/fakes_test.go"
   - "backlog/tasks/"
 exclusive: []
 contracts: []
