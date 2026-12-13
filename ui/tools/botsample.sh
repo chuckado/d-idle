@@ -23,7 +23,7 @@ echo "watch API on $port" >&2
 paths="config hero glance uptime quests alerts vault journal characters codex commands history loadout pause update/status update/settings update/check hero/points log?tab=all"
 n=0
 end=$(( $(date +%s) + secs ))
-while [ "$(date +%s)" -lt "$wait_end" ]; do
+while [ "$(date +%s)" -lt "$end" ]; do
 	for p in $paths; do
 		f=$(echo "$p" | tr '/?=' '___')
 		curl -s -m 5 -H "Authorization: Bearer $tok" -o "$out/$f.$n.json" -w "$p %{http_code}\n" "http://127.0.0.1:$port/api/$p" >>"$out/status.txt" 2>/dev/null
