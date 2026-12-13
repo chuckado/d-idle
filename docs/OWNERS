@@ -883,6 +883,7 @@ docs/t0-variants.md  credit-runner  qdensity
 docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisign
+docs/ui-rc.md  credit-runner  uirc
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/drafts/baal-credit-pr1041.md  credit-runner  prwatch
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalfix
@@ -1821,9 +1822,11 @@ ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
 ui/lib/data/client.dart  credit-runner  uiqueryfix
 ui/lib/data/client.dart  credit-runner  uiwire2
+ui/lib/data/connection.dart  credit-runner  uirc
 ui/lib/data/session.dart  credit-runner  uiwire2
 ui/lib/data/sse.dart  credit-runner  uiwire2
 ui/lib/data/token.dart  credit-runner  uiports
+ui/lib/data/token.dart  credit-runner  uirc
 ui/lib/data/token.dart  credit-runner  uiwire2
 ui/lib/effects/budget.dart  credit-runner  uishell
 ui/lib/effects/budget.dart  credit-runner  uiwire2
@@ -1841,6 +1844,7 @@ ui/lib/live/live_view_model.dart  credit-runner  flactions
 ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/main.dart  credit-runner  flgates2
 ui/lib/main.dart  credit-runner  fwvault
+ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwire2
 ui/lib/panels/  credit-runner  uifocus
 ui/lib/panels/alerts.dart  credit-runner  flalerts
@@ -1871,8 +1875,10 @@ ui/lib/state/live_model.dart  credit-runner  uiwire2
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/progress_model.dart  credit-runner  flprogress
 ui/lib/state/video_model.dart  credit-runner  flvideo
+ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
+ui/pubspec.yaml  credit-runner  uirc
 ui/test/  credit-runner  uireal
 ui/test/a11y_test.dart  credit-runner  uifocus
 ui/test/actions_test.dart  credit-runner  flactions
@@ -1931,6 +1937,7 @@ ui/test/progress_golden_test.dart  credit-runner  flprogress
 ui/test/progress_test.dart  credit-runner  flprogress
 ui/test/quests_test.dart  credit-runner  flactions
 ui/test/quests_test.dart  credit-runner  uiquests
+ui/test/rc_test.dart  credit-runner  uirc
 ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  flsettings
 ui/test/shell_golden_test.dart  credit-runner  uishell
@@ -1956,6 +1963,7 @@ ui/test/wire_test.dart  credit-runner  uiwire2
 ui/tools  credit-runner  flgates2
 ui/tools/  credit-runner  uigates
 ui/tools/  credit-runner  uigates9
+ui/tools/  credit-runner  uirc
 ui/tools/botsample.sh  credit-runner  uireal
 ui/tools/mac.sh  credit-runner  uiwire2
 ui/tools/measure.py  credit-runner  fwvault
