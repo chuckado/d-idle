@@ -47,6 +47,15 @@ Notes on the table:
 - `characters` carries extra data files under `third_party/`: Unicode Consortium files with `UNICODE_LICENSE.txt` (Unicode License V3, V first lines read) and `Wikipedia/hangul.txt` with a CC BY-SA 3.0 licence text (V). A ShareAlike licence on a data file is flagged in section 5 (U whether it reaches the compiled app: the table in `lib/src/grapheme_clusters/table.dart` is derived from Unicode data, the hangul file is a test/tooling input, U).
 - Copyleft flags: none of the 24 is GPL, LGPL, MPL or AGPL (V). One CC BY-SA 3.0 data file inside `characters` (above). No package with an unreadable licence (0 "unread").
 
+## 2b. Debug-only addition (card uimarionette, 2026-12-13)
+
+| Package | Version | Source | Role | Licence | Native code / network |
+|---|---|---|---|---|---|
+| marionette_flutter | 1.0.0 | pub.dev (leancode.co) | dev dependency, imported only by `lib/main_marionette.dart` | Apache-2.0 (V: LICENSE of the upstream repo, pub.dev page) | no plugin dirs; adds VM-service extensions in debug builds (V: trial doc) |
+| web | 1.1.2 | pub.dev (transitive of marionette_flutter) | dev | BSD-3-Clause (S: Dart project package, text not read here) | none (S) |
+
+The release bundle does not contain it (V: release build on the lab Mac, no `marionette_flutter` or `MarionetteBinding` string in the app binary or App.framework). The MCP server `marionette_mcp` 1.0.0 (Apache-2.0) is a tool on the Mac, not a dependency of the app. Details: docs/research/marionette-trial-2026-12-13.md.
+
 ## 3. Flutter, Dart and the engine
 
 | Component | Version | Source | Licence | Native code / network |
