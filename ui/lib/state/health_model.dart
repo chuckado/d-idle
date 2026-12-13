@@ -83,7 +83,9 @@ class HealthModel {
   /// Lights worth a sentence under the strip: anything not ok, with the bot's own detail.
   List<HealthLight> get notes => [
     for (final l in lights)
-      if (l.light != Light.ok && l.light != Light.unknown && l.detail.isNotEmpty)
+      if (l.light != Light.ok &&
+          l.light != Light.unknown &&
+          l.detail.isNotEmpty)
         l,
   ];
 
