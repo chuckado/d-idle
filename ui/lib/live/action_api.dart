@@ -9,6 +9,8 @@ class ActionReply {
     this.code = '',
     this.reason = '',
     this.body = const {},
+    this.charterPrice = 0,
+    this.charterText = '',
   });
 
   /// Reads the reply JSON of the quest, pause and update routes (`ok`, `pending`, `already`, `code`, `reason` or `error`).
@@ -22,6 +24,15 @@ class ActionReply {
       code: m['code'] as String? ?? '',
       reason: (m['reason'] ?? m['error']) as String? ?? '',
       body: m.cast<String, dynamic>(),
+      charterPrice:
+          ((m['charter'] is Map ? (m['charter'] as Map)['price'] : null)
+                  as num?)
+              ?.toInt() ??
+          0,
+      charterText:
+          (m['charter'] is Map ? (m['charter'] as Map)['text'] : null)
+              as String? ??
+          '',
     );
   }
 
@@ -31,6 +42,11 @@ class ActionReply {
 
   /// The whole reply object, for routes that answer more than the common fields (the vault's sale, quote and failures).
   final Map<String, dynamic> body;
+  /// An order above the zone range answers 402 `charter-needed` with the price and the hero's warning (V http_answer.go);
+  /// sending it again with `approve` pays it.
+  final int charterPrice;
+  final String charterText;
+  bool get charterNeeded => code == 'charter-needed';
 
   /// One line for the player: the bot's words when it gave some, else a plain fallback.
   String line(String label) {

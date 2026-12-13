@@ -62,6 +62,23 @@ class UpdateSettings {
   final bool available, checkOnStart;
 }
 
+/// One earned automation of GET /api/automation (V internal/automation/gate.go Status): locked ones show their progress,
+/// unlocked ones carry the hero's own switch.
+class AutomationRow {
+  AutomationRow(Map<String, dynamic> j)
+    : id = j['id'] as String? ?? '',
+      title = j['title'] as String? ?? '',
+      text = j['text'] as String? ?? '',
+      unlockText = j['unlockText'] as String? ?? '',
+      unlocked = j['unlocked'] as bool? ?? false,
+      on = j['on'] as bool? ?? false,
+      have = (j['have'] as num?)?.toInt() ?? 0,
+      need = (j['need'] as num?)?.toInt() ?? 0;
+  final String id, title, text, unlockText;
+  final bool unlocked, on;
+  final int have, need;
+}
+
 class CheckResult {
   const CheckResult(this.ok, this.message);
   final bool ok;
@@ -79,6 +96,12 @@ abstract class SettingsApi {
   Future<CheckResult> setCheckOnStart(ConfigSummary cfg, bool on);
   bool get hasToken;
   String get base;
+
+  /// GET /api/automation; an absent route is an [ApiError] of kind notFound (the section is then hidden).
+  Future<List<AutomationRow>> automations();
+
+  /// POST /api/automation/switch {id, on} (answer listener): 409 `locked` when the automation is not earned yet.
+  Future<CheckResult> setAutomation(ConfigSummary cfg, String id, bool on);
 }
 
 class HttpSettingsApi implements SettingsApi {
@@ -107,6 +130,24 @@ class HttpSettingsApi implements SettingsApi {
   @override
   Future<UpdateSettings> settings() async =>
       UpdateSettings(await api.getJson('/api/update/settings'));
+
+  @override
+  Future<List<AutomationRow>> automations() async {
+    final j = await api.getJson('/api/automation');
+    return [
+      for (final a in (j['automations'] as List? ?? const []))
+        AutomationRow(a as Map<String, dynamic>),
+    ];
+  }
+
+  @override
+  Future<CheckResult> setAutomation(ConfigSummary cfg, String id, bool on) =>
+      _post(
+        cfg,
+        '/api/automation/switch',
+        jsonEncode({'id': id, 'on': on}),
+        'change',
+      );
 
   @override
   Future<CheckResult> checkNow(ConfigSummary cfg) =>
@@ -194,6 +235,11 @@ class SettingsModel extends ChangeNotifier {
   String settingLine = '';
   bool _disposed = false;
 
+  /// Null when the bot has no automation desk (route absent): the section is hidden then.
+  List<AutomationRow>? automations;
+  String? autoBusy;
+  String autoLine = '';
+
   bool get canCheck => !checking && !(status?.busy ?? false) && config != null;
 
   Future<void> refresh() async {
@@ -223,8 +269,37 @@ class SettingsModel extends ChangeNotifier {
     } catch (_) {
       updateError = 'Update status unavailable';
     }
+    await _loadAutomations();
     if (_disposed) return;
     load = SettingsLoad.ok;
+    notifyListeners();
+  }
+
+  Future<void> _loadAutomations() async {
+    try {
+      automations = await api.automations();
+    } catch (_) {
+      automations = null;
+    }
+  }
+
+  /// Flips one unlocked automation, then re-reads the list: the row shows what the bot holds, never the tap.
+  Future<void> setAutomation(AutomationRow a, bool on) async {
+    final cfg = config;
+    if (autoBusy != null || cfg == null || !a.unlocked) return;
+    if (!api.hasToken) {
+      autoLine = 'Needs the access token before a switch can be sent.';
+      notifyListeners();
+      return;
+    }
+    autoBusy = a.id;
+    autoLine = '';
+    notifyListeners();
+    final r = await api.setAutomation(cfg, a.id, on);
+    await _loadAutomations();
+    if (_disposed) return;
+    autoBusy = null;
+    autoLine = r.ok ? '' : '${a.title}: not changed. ${r.message}';
     notifyListeners();
   }
 
@@ -371,6 +446,8 @@ class _SettingsPanelState extends State<SettingsPanel> {
               _head('Updates', t),
               Text(m.updateError, style: dim),
             ],
+            if (m.automations != null && m.automations!.isNotEmpty)
+              ..._automation(t),
             ..._config(t),
           ],
         ),
@@ -482,6 +559,20 @@ class _SettingsPanelState extends State<SettingsPanel> {
     ];
   }
 
+  List<Widget> _automation(Tokens t) => [
+    _head('Automation', t),
+    for (final a in m.automations!) _AutomationRow(m: m, a: a, t: t),
+    if (m.autoLine.isNotEmpty)
+      Padding(
+        padding: EdgeInsets.only(top: t.space('x1')),
+        child: Text(
+          m.autoLine,
+          key: const ValueKey('auto-line'),
+          style: TextStyle(color: t.color('warn'), fontSize: t.type('small')),
+        ),
+      ),
+  ];
+
   List<Widget> _config(Tokens t) {
     final c = m.config!;
     return [
@@ -581,6 +672,74 @@ class _CheckOnStartRowState extends State<_CheckOnStartRow> {
                 ),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One automation: its words, the switch the hero holds, and a button that flips it (reversible, so no confirm). A locked
+/// one has no button and says what earns it.
+class _AutomationRow extends StatelessWidget {
+  const _AutomationRow({required this.m, required this.a, required this.t});
+  final SettingsModel m;
+  final AutomationRow a;
+  final Tokens t;
+  @override
+  Widget build(BuildContext context) {
+    final busy = m.autoBusy != null;
+    final TextStyle dim = TextStyle(
+      color: t.color('textDim'),
+      fontSize: t.type('small'),
+    );
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: t.space('x1')),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  a.title,
+                  style: TextStyle(
+                    color: t.color('text'),
+                    fontSize: t.type('body'),
+                  ),
+                ),
+                Text(a.text, style: dim),
+                if (!a.unlocked)
+                  Text(
+                    '${a.unlockText.isEmpty ? 'Locked' : a.unlockText}'
+                    '${a.need > 0 ? ' (${a.have} of ${a.need})' : ''}',
+                    style: dim,
+                  ),
+              ],
+            ),
+          ),
+          SizedBox(width: t.space('x3')),
+          if (a.unlocked) ...[
+            Text(
+              a.on ? 'On' : 'Off',
+              style: TextStyle(
+                color: t.color('text'),
+                fontSize: t.type('body'),
+              ),
+            ),
+            SizedBox(width: t.space('x3')),
+            PanelButton(
+              m.autoBusy == a.id
+                  ? 'Working...'
+                  : a.on
+                  ? 'Turn off'
+                  : 'Turn on',
+              busy ? null : () => m.setAutomation(a, !a.on),
+              key: ValueKey('auto-${a.id}'),
+              semanticLabel: '${a.on ? 'Turn off' : 'Turn on'} ${a.title}',
+            ),
+          ] else
+            Text('Locked', style: dim),
         ],
       ),
     );

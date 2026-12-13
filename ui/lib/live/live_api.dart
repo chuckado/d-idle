@@ -173,7 +173,8 @@ class HttpLiveApi implements LiveApi, ActionApi {
         _learnedFor = api.base;
       }
     } catch (_) {}
-    return _answer.isNotEmpty ? _answer : api.base;
+    // Never fall back to the viewer address: it is GET-only and would answer 404/405 to every action (V http_view.go readOnly).
+    return _answer;
   }
 
   static const _hdr =
@@ -238,7 +239,9 @@ class HttpLiveApi implements LiveApi, ActionApi {
 
   @override
   Future<void> post(Verb v) async {
-    final rq = await _rq('POST', v.post, base: await _answerBase());
+    final base = await _answerBase();
+    if (base.isEmpty) throw PostRefused(404);
+    final rq = await _rq('POST', v.post, base: base);
     if (v.body != null) {
       rq.headers.contentType = ContentType.json;
       rq.write(jsonEncode(v.body));
@@ -252,7 +255,14 @@ class HttpLiveApi implements LiveApi, ActionApi {
 
   @override
   Future<ActionReply> send(String path, [Map<String, dynamic>? body]) async {
-    final rq = await _rq('POST', path, base: await _answerBase());
+    final base = await _answerBase();
+    if (base.isEmpty) {
+      return const ActionReply(
+        0,
+        reason: 'the answer address of the bot is not known',
+      );
+    }
+    final rq = await _rq('POST', path, base: base);
     rq.headers.contentType = ContentType.json;
     rq.write(jsonEncode(body ?? const {}));
     final rs = await rq.close();
