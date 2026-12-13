@@ -45,6 +45,7 @@
 | `quest_away` | `internal/questboard` | the while-you-were-away card |
 | `quest_blocked` | `internal/questboard` | a quest chunk is blocked |
 | `quest_choice` | `internal/questboard` | an item choice waits |
+| `quest_gaveup` | `internal/questboard` | the bot gave up on an optional quest (spend cap) |
 | `quest_handin` | `internal/questboard` | a hand-in waits for the tap |
 | `quest_handin_failed` | `internal/questboard` | a hand-in failed |
 | `quest_offer` | `internal/questboard` | a quest is on offer |

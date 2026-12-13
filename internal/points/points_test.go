@@ -147,10 +147,20 @@ func TestCheckSkillTwoClasses(t *testing.T) {
 	if v := check(l, mk("pal", "", 18, 1, nil), 112, true); !v.OK || v.Tier != TierUnsupported {
 		t.Errorf("hammer confirmed: %+v", v)
 	}
-	// the game has no per-level cap: a second point in a level-18 skill at clvl 18 is legal
+	// game.exe refuses a point while clvl < reqlevel + points held (V run decomp71): the second point of a level-18
+	// skill needs clvl 19, for a Paladin and for a Sorceress
 	p := mk("pal", "", 18, 1, map[int]int{112: 1})
-	if v := check(l, p, 112, true); !v.OK {
-		t.Errorf("no cap: %+v", v)
+	if v := check(l, p, 112, true); v.OK || v.Code != CodeRule || !strings.Contains(v.Reason, "level 19") {
+		t.Errorf("paladin 2nd hammer point at clvl 18: %+v", v)
+	}
+	if v := check(l, mk("pal", "", 19, 1, map[int]int{112: 1}), 112, true); !v.OK {
+		t.Errorf("paladin 2nd hammer point at clvl 19: %+v", v)
+	}
+	if v := check(l, mk("sor", "", 18, 1, map[int]int{36: 1, 41: 1}), 41, false); v.OK || !strings.Contains(v.Reason, "level 19") {
+		t.Errorf("sorceress 2nd fire ball point at clvl 18: %+v", v)
+	}
+	if v := check(l, mk("sor", "", 19, 1, map[int]int{36: 1, 41: 1}), 41, true); !v.OK {
+		t.Errorf("sorceress 2nd fire ball point at clvl 19: %+v", v)
 	}
 	if SkillCap(18, 18) != 1 || SkillCap(19, 18) != 2 || SkillCap(5, 18) != 0 {
 		t.Error("SkillCap")

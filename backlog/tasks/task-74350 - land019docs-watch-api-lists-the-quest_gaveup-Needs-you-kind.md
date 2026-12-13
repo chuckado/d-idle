@@ -1,0 +1,34 @@
+---
+id: TASK-74350
+title: 'land019docs: watch-api lists the quest_gaveup Needs-you kind'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-13T00:59:00Z'
+labels:
+  - docs
+  - chore
+dependencies: []
+priority: medium
+ordinal: 68732000
+card: "land019docs"
+no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
+branch: agent/land019-p2
+lane: next
+verified: U
+owns:
+  - "docs/watch-api.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 piece tests green on the worker host
+<!-- AC:END -->

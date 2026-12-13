@@ -1,0 +1,1286 @@
+{
+ "build": "assassin_sentry_endgame90",
+ "class": "assassin",
+ "combat": "assassin",
+ "schema": "per-clvl allocation, same shape as internal/gear/builds/*.json (leveler.ParseBuild) plus main_attack; rows clvl 2..90, NO respec. A row with no skills means the point is saved (no unlocked plan skill); the planner spends it in the row where the skill unlocks. Quest points (Den, Radament, Izual in each difficulty) are skill entries with a quest key (rows 8 Den, 15 Radament, 26 Izual, 38 Den, 44 Radament, 56 Izual, 68 Den, 72 Radament, 82 Izual; U timing): rows count level points only, and a tagged point is bought as soon as its quest point is granted.",
+ "tags": "Skills: V end state Maxroll Lightning Sentry Assassin (fetched 2026-10-29): max Lightning Sentry, Shock Web, Charged Bolt Sentry, Death Sentry, Fire Blast; 1 each Burst of Speed, Fade, Cloak of Shadows, Mind Blast, Weapon Block. Internal names Fire Trauma/Shock Field/Quickness are U for the mapping (S: skills.txt naming, matches existing assassin_fireblast_normal30 which uses Fire Trauma and Quickness). U ordering: Fire Blast 6 early attack (as the existing build), Charged Bolt Sentry from 12, Lightning Sentry from 24, Death Sentry from 30; Wake of Fire not taken. Stats: Str and Dex 57 by clvl 50 (Chaos in Quhab claws, V weapons.txt: claws need Dex equal to Str), Str 55 by 43 (Treachery in a Mage Plate, V armor.txt), from internal/gear/milestones.json, rest Vitality.",
+ "respec": {
+  "enabled": false
+ },
+ "hotkeys": [
+  {
+   "key": "F1",
+   "skill": "Fire Trauma",
+   "hand": "right",
+   "from_clvl": 2
+  },
+  {
+   "key": "F2",
+   "skill": "Quickness",
+   "hand": "right",
+   "from_clvl": 6
+  },
+  {
+   "key": "F3",
+   "skill": "Charged Bolt Sentry",
+   "hand": "right",
+   "from_clvl": 12
+  },
+  {
+   "key": "F4",
+   "skill": "Lightning Sentry",
+   "hand": "right",
+   "from_clvl": 24
+  },
+  {
+   "key": "F8",
+   "skill": "Death Sentry",
+   "hand": "right",
+   "from_clvl": 30
+  },
+  {
+   "key": "F6",
+   "skill": "Fade",
+   "hand": "right",
+   "from_clvl": 18
+  },
+  {
+   "key": "F7",
+   "skill": "Cloak of Shadows",
+   "hand": "right",
+   "from_clvl": 12
+  }
+ ],
+ "main_attack": [
+  {
+   "from_clvl": 1,
+   "until_clvl": 11,
+   "skill": "Fire Trauma",
+   "weapon": "any",
+   "note": "Fire Blast; melee Attack fallback"
+  },
+  {
+   "from_clvl": 12,
+   "until_clvl": 23,
+   "skill": "Charged Bolt Sentry",
+   "weapon": "any",
+   "note": "trap at the pack"
+  },
+  {
+   "from_clvl": 24,
+   "until_clvl": 90,
+   "skill": "Lightning Sentry",
+   "weapon": "any",
+   "note": "5 traps max; Death Sentry on corpses; Fire Blast on lightning-immune targets and bosses; merc finishes immunes"
+  }
+ ],
+ "rows": [
+  {
+   "clvl": 2,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 3,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 4,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 5,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 6,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 7,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 8,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Claw Mastery",
+     "points": 1
+    },
+    {
+     "skill": "Quickness",
+     "points": 1,
+     "quest": "den_of_evil"
+    }
+   ]
+  },
+  {
+   "clvl": 9,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 10,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Psychic Hammer",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 11,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 12,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 13,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 14,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 15,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1,
+     "quest": "radament"
+    }
+   ]
+  },
+  {
+   "clvl": 16,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 17,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 18,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 19,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    },
+    {
+     "skill": "Cloak of Shadows",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 20,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fade",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 21,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Weapon Block",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 22,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 23,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 24,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 25,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 26,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1,
+     "quest": "izual"
+    }
+   ]
+  },
+  {
+   "clvl": 27,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1,
+     "quest": "izual"
+    }
+   ]
+  },
+  {
+   "clvl": 28,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 29,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 30,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 31,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 32,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 33,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 34,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 35,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 36,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 37,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 38,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 39,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1,
+     "quest": "den_of_evil"
+    }
+   ]
+  },
+  {
+   "clvl": 40,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 41,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    },
+    {
+     "skill": "Mind Blast",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 42,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    },
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 43,
+   "strength": 2,
+   "dexterity": 2,
+   "vitality": 1,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Sentry",
+     "points": 1
+    },
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 44,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1,
+     "quest": "radament"
+    },
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 45,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 46,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 47,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 48,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 49,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 50,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 51,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 52,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 53,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 54,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 55,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 56,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shock Field",
+     "points": 1
+    },
+    {
+     "skill": "Death Sentry",
+     "points": 2,
+     "quest": "izual"
+    }
+   ]
+  },
+  {
+   "clvl": 57,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 58,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 59,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 60,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 61,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 62,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 63,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 64,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 65,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 66,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 67,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 68,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1,
+     "quest": "den_of_evil"
+    },
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 69,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 70,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 71,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 72,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Death Sentry",
+     "points": 1,
+     "quest": "radament"
+    },
+    {
+     "skill": "Death Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 73,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 74,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 75,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 76,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 77,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 78,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 79,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 80,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 81,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 82,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 2,
+     "quest": "izual"
+    },
+    {
+     "skill": "Charged Bolt Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 83,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 84,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 85,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 86,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 87,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 88,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 89,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 90,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  }
+ ]
+}

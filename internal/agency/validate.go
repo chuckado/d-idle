@@ -34,8 +34,9 @@ func Validate(a Allocation, r Rules) []Problem {
 		if p > maxSkillLevel {
 			add("max_level", n, "%s has %d points, the cap is %d", n, p, maxSkillLevel)
 		}
-		if a.Clvl < row.ReqLevel {
-			add("req_level", n, "%s needs clvl %d, the character is %d", n, row.ReqLevel, a.Clvl)
+		// the pth point needs clvl >= reqlevel + p - 1 (game.exe per-skill cap, V run decomp71)
+		if need := row.ReqLevel + p - 1; a.Clvl < need {
+			add("req_level", n, "%s with %d points needs clvl %d, the character is %d", n, p, need, a.Clvl)
 		}
 		for _, q := range row.ReqSkills {
 			if q != "" && a.Skills[q] <= 0 {
@@ -63,8 +64,8 @@ func CanAdd(a Allocation, r Rules, skill string) (bool, string) {
 		return false, fmt.Sprintf("%s is at the cap of %d points", skill, maxSkillLevel)
 	case a.spent() >= a.Clvl-1+a.QuestSkillPts:
 		return false, "no unspent skill point"
-	case a.Clvl < row.ReqLevel:
-		return false, fmt.Sprintf("%s needs clvl %d", skill, row.ReqLevel)
+	case a.Clvl < row.ReqLevel+a.Skills[skill]:
+		return false, fmt.Sprintf("%s needs clvl %d", skill, row.ReqLevel+a.Skills[skill])
 	}
 	for _, q := range row.ReqSkills {
 		if q != "" && a.Skills[q] <= 0 {

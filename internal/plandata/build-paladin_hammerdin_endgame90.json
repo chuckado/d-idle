@@ -234,17 +234,7 @@
    "skills": [
     {
      "skill": "Blessed Hammer",
-     "points": 9
-    },
-    {
-     "skill": "Blessed Hammer",
-     "points": 1,
-     "quest": "den_of_evil"
-    },
-    {
-     "skill": "Blessed Hammer",
-     "points": 1,
-     "quest": "radament"
+     "points": 1
     }
    ]
   },
@@ -351,11 +341,6 @@
      "points": 1
     },
     {
-     "skill": "Blessed Hammer",
-     "points": 1,
-     "quest": "izual"
-    },
-    {
      "skill": "Holy Shield",
      "points": 1,
      "quest": "izual"
@@ -370,6 +355,11 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Blessed Hammer",
+     "points": 1,
+     "quest": "den_of_evil"
+    },
+    {
      "skill": "Vigor",
      "points": 1
     }
@@ -382,6 +372,11 @@
    "vitality": 0,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1,
+     "quest": "radament"
+    },
     {
      "skill": "Vigor",
      "points": 1
@@ -396,6 +391,10 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
      "skill": "Vigor",
      "points": 1
     }
@@ -408,6 +407,10 @@
    "vitality": 0,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
     {
      "skill": "Vigor",
      "points": 1
@@ -422,6 +425,10 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
      "skill": "Vigor",
      "points": 1
     }
@@ -434,6 +441,10 @@
    "vitality": 0,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
     {
      "skill": "Concentration",
      "points": 1
@@ -448,6 +459,10 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
      "skill": "Concentration",
      "points": 1
     }
@@ -460,6 +475,10 @@
    "vitality": 0,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
     {
      "skill": "Concentration",
      "points": 1
@@ -474,6 +493,10 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
      "skill": "Concentration",
      "points": 1
     }
@@ -487,6 +510,10 @@
    "energy": 0,
    "skills": [
     {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
      "skill": "Concentration",
      "points": 1
     }
@@ -499,6 +526,11 @@
    "vitality": 0,
    "energy": 0,
    "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1,
+     "quest": "izual"
+    },
     {
      "skill": "Concentration",
      "points": 1
