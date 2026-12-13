@@ -37,6 +37,7 @@ class Tokens {
       (throw StateError('unknown radius token "$name"'));
   double type(String name) =>
       _num['type.$name'] ?? (throw StateError('unknown type token "$name"'));
+
   /// Fixed sizes in logical pixels (the vault grid's cell range).
   double size(String name) =>
       _num['size.$name'] ?? (throw StateError('unknown size token "$name"'));

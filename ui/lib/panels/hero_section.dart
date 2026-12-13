@@ -27,7 +27,7 @@ class HeroSection extends StatelessWidget {
   Widget build(BuildContext context) => SectionPage(
     title: 'Hero',
     children: [
-      if (top != null) top!,
+      ?top,
       if (live != null)
         ListenableBuilder(
           listenable: live!,
