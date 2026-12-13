@@ -34,7 +34,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 drill.act2.waypoints run on Paladin and Sorceress seed 11
-- [ ] #2 Act 2 merc stand-in drill run or its blocker recorded
-- [ ] #3 findings recorded in the probe doc
+- [x] #1 drill.act2.waypoints run on Paladin and Sorceress seed 11
+- [x] #2 Act 2 merc stand-in drill run or its blocker recorded
+- [x] #3 findings recorded in the probe doc
 <!-- AC:END -->
