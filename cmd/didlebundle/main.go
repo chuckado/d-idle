@@ -482,6 +482,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	keeper := newStateKeeper(filepath.Join(l.Data, "state.json"), stateDoc{PID: os.Getpid(), Dashboard: plan.Dashboard, Ports: ports,
 		Started: d.clock().UTC().Format(time.RFC3339), Version: bundleVersion, Data: l.Data, Game: rep.Verdict}, d.clock)
 	keeper.write()
+	defer publishUIAddr(d, plan.Dashboard)()
 	if d.StartTray != nil && trayWanted(d, goos) && trayEnabled(set, d.Getenv) {
 		d.StartTray(d.Exe, l.Data) // the hidden tray helper (every platform: it outlives the launcher and `didle stop`, one per data folder, until Quit d.idle, `didle tray off` or logoff)
 	}

@@ -7,6 +7,7 @@ import 'dart:math';
 
 import 'package:didle_ui/app.dart';
 import 'package:didle_ui/data/client.dart';
+import 'package:didle_ui/data/errors.dart';
 import 'package:didle_ui/data/models.dart';
 import 'package:didle_ui/data/session.dart';
 import 'package:didle_ui/data/sse.dart';
@@ -378,6 +379,20 @@ void main() {
       expect(closed, isFalse);
     });
 
+    testWidgets('a 401 reads as a token problem and Retry wakes the session', (
+      t,
+    ) async {
+      final w = FakeWire();
+      final sv = testServices(wire: w);
+      await pump(t, sv);
+      w.session.link = LinkState.offline;
+      w.session.errorKind = ApiErrorKind.unauthorized;
+      w.session.notifyListeners();
+      await t.pump();
+      expect(find.text('The bot refused the access token'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+    });
+
     testWidgets('the banner follows the link on every section', (t) async {
       final w = FakeWire();
       final sv = testServices(wire: w);
@@ -386,10 +401,10 @@ void main() {
       w.session.link = LinkState.offline;
       w.session.notifyListeners();
       await t.pump();
-      expect(find.text('Bot not reachable. Retrying...'), findsOneWidget);
+      expect(find.textContaining('Cannot reach the bot at'), findsOneWidget);
       await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
       await t.pump(const Duration(milliseconds: 300));
-      expect(find.text('Bot not reachable. Retrying...'), findsOneWidget);
+      expect(find.textContaining('Cannot reach the bot at'), findsOneWidget);
       w.session.link = LinkState.ok;
       w.session.notifyListeners();
       await t.pump();
