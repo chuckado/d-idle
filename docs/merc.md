@@ -23,7 +23,7 @@ Tags: V verified (offline test or live), S secondary source, U unverified. Every
 ## Log lines (logs.go, tested)
 All start with `merc: `; `KindOf(line)` classifies them. Fields are key=value, spaces become `_`.
 ```
-merc: hired class=338 aura=Defiance price=360 gold_before=1500 gold_after=1140
+merc: hired class=338 aura=Defiance price=350 gold_before=1500 gold_after=1150
 merc: seen class=271 alive=true life=87 level=9 aura=-
 merc: revived price=600 level=9
 merc: revive skipped (gold) price=600 gold=900      reasons: gold, revive cap, kit, stopped by deaths, level unknown

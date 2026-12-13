@@ -12,9 +12,9 @@ type CampaignTuning struct {
 	DenWaiverPotions  int // belt healing potions the Den floor waiver needs (the floor yields when nothing else fits); 2 = the old literal
 	WorthFloor        int // levels below the hero a farm area's leave level may be when better areas are only excluded; 0 = rule off; 4 = the old constant (bot.worthFloor)
 	EarlyGap          int // levels below its entry level a step is refused as the first-eligible fallback while a cleared step covers the level; 2 = the old constant (bot.earlyGap)
-	HireGoldAct2      int // purse the Act 2 merc hire step waits for; 1000 = the old constant
-	HireGoldAct3      int // same for Act 3; 1500 = the old constant
-	HireGoldAct5      int // same for Act 5; 20000 = the old constant
+	HireGoldAct2      int // purse the Act 2 merc hire step waits for; 0 = the dearest row at the hero's level
+	HireGoldAct3      int // same for Act 3; 0 = derived
+	HireGoldAct5      int // same for Act 5; 0 = derived
 	FullKitPotions    int // healing potions that count as a full belt for the planner's kit_clvl rows (with a town portal); 4 = the old constant
 	DenYieldGap       int // levels below its Den floor a hero may be when the floor yields; 1 = the old constant
 	ImbueNeedsMerc    int // 1: the Imbue quest also needs a living merc (the Barracks walk is the Soaky death road)
@@ -51,7 +51,7 @@ type RouteTuning struct {
 
 func DefaultCampaignTuning() CampaignTuning {
 	return CampaignTuning{ImbueMinLevel: 20, ImbueNeedsMerc: 1, DenMinLevelCaster: 5, DenMinLevelMelee: 3, DenNoKitMinLevel: 5,
-		KitMinPotions: 3, DenPotionEntry: 2, DenPotionStay: 1, DenWaiverPotions: 2, DenYieldGap: 1, WorthFloor: 4, EarlyGap: 2, HireGoldAct2: 1000, HireGoldAct3: 1500, HireGoldAct5: 20000, FullKitPotions: 4,
+		KitMinPotions: 3, DenPotionEntry: 2, DenPotionStay: 1, DenWaiverPotions: 2, DenYieldGap: 1, WorthFloor: 4, EarlyGap: 2, FullKitPotions: 4,
 		JourneyAskWaitMin: 10, JourneyFarmBudgetMin: 30}
 }
 func DefaultRouteTuning() RouteTuning {
@@ -83,12 +83,12 @@ func routeKnobs() []Knob {
 			Desc: "When the Den floor yields because nothing else fits (cleared Blood Moor), the hero still needs this many belt healing potions (an unreadable belt counts as enough). H04, the old literal 2."},
 		{Key: "campaign.denYieldGap", Label: "Den: levels the floor may yield", Unit: "levels", Default: 1, Min: 0, Max: 4, HigherIsBetter: true, NoHandicap: true,
 			Desc: "The Den floor may yield for a hero at most this many levels below it (see campaign.denWaiverPotions). 0 = only at the floor. H04; the old constant 1. A clvl 1 caster in the Den drank 4 potions in 12 s (D2DPACE live, S)."},
-		{Key: "campaign.hireGoldAct2", Label: "Merc hire gold, Act 2", Unit: "gold", Default: 1000, Min: 0, Max: 50000, NoHandicap: true,
-			Desc: "The Act 2 merc hire step reports 'not enough gold' until the purse holds this much (the real price scales with merc level; the old constant is a guess, U). 0 = the old constant. H14 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: Kolbot-SoloPlay D7 hires only above ((clvl-1)^2/2)*7.5 gold, SoloLeveling D10 reaches Act 2 only (priorart-soloplay-gates-2026-12-08.md, priorart-sololeveling-gates-2026-12-08.md, S); the old constant 1000."},
-		{Key: "campaign.hireGoldAct3", Label: "Merc hire gold, Act 3", Unit: "gold", Default: 1500, Min: 0, Max: 50000, NoHandicap: true,
-			Desc: "The Act 3 merc hire step reports 'not enough gold' until the purse holds this much (the real price scales with merc level; the old constant is a guess, U). 0 = the old constant. H14 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: Kolbot-SoloPlay D7 hires only above ((clvl-1)^2/2)*7.5 gold, SoloLeveling D10 reaches Act 2 only (priorart-soloplay-gates-2026-12-08.md, priorart-sololeveling-gates-2026-12-08.md, S); the old constant 1500."},
-		{Key: "campaign.hireGoldAct5", Label: "Merc hire gold, Act 5", Unit: "gold", Default: 20000, Min: 0, Max: 50000, NoHandicap: true,
-			Desc: "The Act 5 merc hire step reports 'not enough gold' until the purse holds this much (the real price scales with merc level; the old constant is a guess, U). 0 = the old constant. H14 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: Kolbot-SoloPlay D7 hires only above ((clvl-1)^2/2)*7.5 gold, SoloLeveling D10 reaches Act 2 only (priorart-soloplay-gates-2026-12-08.md, priorart-sololeveling-gates-2026-12-08.md, S); the old constant 20000."},
+		{Key: "campaign.hireGoldAct2", Label: "Merc hire gold, Act 2", Unit: "gold", Default: 0, Min: 0, Max: 50000, NoHandicap: true,
+			Desc: "The Act 2 merc hire step reports 'not enough gold' until the purse holds this much (the price rises with the hero's level). 0 = the dearest row the seller can show at the hero's level and difficulty (internal/plandata/hireprice.json, V: docs/research/merc-hire-price-correction-2026-12-11.md); a value above 0 overrides it. H14 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: Kolbot-SoloPlay D7 hires only above ((clvl-1)^2/2)*7.5 gold, SoloLeveling D10 reaches Act 2 only (priorart-soloplay-gates-2026-12-08.md, priorart-sololeveling-gates-2026-12-08.md, S)."},
+		{Key: "campaign.hireGoldAct3", Label: "Merc hire gold, Act 3", Unit: "gold", Default: 0, Min: 0, Max: 50000, NoHandicap: true,
+			Desc: "The Act 3 merc hire step reports 'not enough gold' until the purse holds this much (the price rises with the hero's level). 0 = the dearest row the seller can show at the hero's level and difficulty (internal/plandata/hireprice.json, V: docs/research/merc-hire-price-correction-2026-12-11.md); a value above 0 overrides it. H14 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: Kolbot-SoloPlay D7 hires only above ((clvl-1)^2/2)*7.5 gold, SoloLeveling D10 reaches Act 2 only (priorart-soloplay-gates-2026-12-08.md, priorart-sololeveling-gates-2026-12-08.md, S)."},
+		{Key: "campaign.hireGoldAct5", Label: "Merc hire gold, Act 5", Unit: "gold", Default: 0, Min: 0, Max: 50000, NoHandicap: true,
+			Desc: "The Act 5 merc hire step reports 'not enough gold' until the purse holds this much (the price rises with the hero's level). 0 = the dearest row the seller can show at the hero's level and difficulty (internal/plandata/hireprice.json, V: docs/research/merc-hire-price-correction-2026-12-11.md); a value above 0 overrides it. H14 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: Kolbot-SoloPlay D7 hires only above ((clvl-1)^2/2)*7.5 gold, SoloLeveling D10 reaches Act 2 only (priorart-soloplay-gates-2026-12-08.md, priorart-sololeveling-gates-2026-12-08.md, S)."},
 		{Key: "campaign.worthFloor", Label: "Farm area: levels below the hero", Unit: "levels", Default: 4, Min: 0, Max: 12, HigherIsBetter: true, NoHandicap: true,
 			Desc: "A farm area whose leave level is more than this many levels below the hero is not picked when better areas are only excluded (cleared, unreachable): the experience penalty makes it worthless, so the bot starts a fresh game instead. 0 = rule off. H11 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: none: SoloLeveling B16 has no level floor on areas and SoloPlay only has upper XP windows (priorart-sololeveling-gates-2026-12-08.md, priorart-soloplay-gates-2026-12-08.md, S); the old constant 4."},
 		{Key: "campaign.earlyGap", Label: "Farm area: levels below entry", Unit: "levels", Default: 2, Min: 1, Max: 8, HigherIsBetter: true, NoHandicap: true,
