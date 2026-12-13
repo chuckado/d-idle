@@ -4,6 +4,10 @@
 import 'dart:io';
 
 const envToken = 'DIDLE_UI_TOKEN';
+
+/// A file holding the token (one line), for an app started from Finder where no environment is set. Read, never
+/// written by the UI. Default: `~/Library/Application Support/d.idle/ui-token` (U: no bot command writes it yet).
+const envTokenFile = 'DIDLE_UI_TOKEN_FILE';
 const envAddr = 'DIDLE_UI_ADDR';
 
 /// The first-slice names, still honoured as a fallback.
@@ -19,6 +23,36 @@ const envAnswerAddr = 'DIDLE_UI_ANSWER_ADDR';
 
 String answerAddrFromEnv([Map<String, String>? env]) =>
     (env ?? Platform.environment)[envAnswerAddr] ?? '';
+
+/// Where the token file is looked for: [envTokenFile], else the d.idle data dir under HOME. Null when neither is known.
+String? tokenFilePath(Map<String, String> env) {
+  final f = env[envTokenFile] ?? '';
+  if (f.isNotEmpty) return f;
+  final h = env['HOME'] ?? '';
+  return h.isEmpty ? null : '$h/Library/Application Support/d.idle/ui-token';
+}
+
+/// The token from [envToken], else (legacy name, then) the first line of the token file; empty when none. A missing
+/// or unreadable file is "no token", never an error.
+String _tokenFrom(Map<String, String> env, {bool legacy = false}) {
+  var t = env[envToken] ?? '';
+  if (t.isEmpty && legacy) t = env[legacyEnvToken] ?? '';
+  if (t.isNotEmpty) return t;
+  final p = tokenFilePath(env);
+  if (p == null) return '';
+  try {
+    final lines = File(p).readAsLinesSync();
+    return lines.isEmpty ? '' : lines.first.trim();
+  } on FileSystemException {
+    return '';
+  }
+}
+
+/// True when [addr] points at this machine (the bot's watch listener needs no token there unless one is configured).
+bool isLoopbackAddr(String addr) {
+  final h = Uri.tryParse(addr)?.host ?? '';
+  return h == '127.0.0.1' || h == 'localhost' || h == '::1';
+}
 
 /// A token that redacts itself. Use [reveal] only where the header is set.
 class Secret {
@@ -49,9 +83,9 @@ class ClientEnv {
   /// Reads DIDLE_UI_ADDR and DIDLE_UI_TOKEN. [env] defaults to the process environment (tests pass a map). The token
   /// is re-read from [env] on every call of the source, so a changed value is seen after a 401.
   factory ClientEnv.fromEnv([Map<String, String>? env]) {
-    String get(String k) => (env ?? Platform.environment)[k] ?? '';
-    final a = get(envAddr);
-    return ClientEnv(a.isEmpty ? defaultAddr : a, () => Secret(get(envToken)));
+    final e = env ?? Platform.environment;
+    final a = e[envAddr] ?? '';
+    return ClientEnv(a.isEmpty ? defaultAddr : a, () => Secret(_tokenFrom(e)));
   }
 
   /// [ClientEnv.fromEnv] plus the old first-slice names: D2_API and D2_TOKEN are used only where the DIDLE_UI_ name is
@@ -72,9 +106,7 @@ class ClientEnv {
       get(envAddr).isNotEmpty
           ? get(envAddr)
           : (get(legacyEnvAddr).isNotEmpty ? get(legacyEnvAddr) : defaultAddr),
-      () => Secret(
-        get(envToken).isNotEmpty ? get(envToken) : get(legacyEnvToken),
-      ),
+      () => Secret(_tokenFrom(env ?? Platform.environment, legacy: true)),
     );
   }
 }
