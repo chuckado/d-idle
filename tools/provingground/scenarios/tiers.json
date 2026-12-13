@@ -1996,6 +1996,16 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "drill.act2.sail.pending": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "drill.act2.town": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "drill.act3.orb-stairs": {
    "tier": "T3",
    "source": "map",

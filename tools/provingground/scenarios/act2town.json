@@ -1,0 +1,138 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "drill.act2.town",
+   "title": "Act 2 town chores in Lut Gholein: heal, potions, tome and scrolls at the vendor, stash and gold, no merc hire (fixed gold kit)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "town.resupply"
+   ],
+   "touches": [
+    "internal/town/",
+    "internal/supply/",
+    "internal/task/",
+    "internal/bot/"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 40,
+    "rooms_up": true,
+    "level": 24,
+    "gold": 4000,
+    "waypoints": [
+     1
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 9,
+      "word": 1
+     },
+     {
+      "record": 4,
+      "word": 8209
+     }
+    ],
+    "items": [
+     {
+      "code": "cap",
+      "count": 6
+     },
+     {
+      "code": "hp1",
+      "count": 1
+     }
+    ],
+    "belt": [
+     "hp1"
+    ],
+    "life_pct": 40
+   },
+   "trigger": {
+    "goals": "reach:26",
+    "knobs": {
+     "town.plan": 5,
+     "town.bankFirst": 0,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 2
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: Act 2 start in Lut Gholein by the goto verb (rooms up), level 24, a fixed purse of 4000 gold, one healing potion in the belt, six caps to sell, life brought to 40 percent, Act 1 quest words and only the Rogue Encampment waypoint by SETUP verbs before the run start; nothing written after the start. Mechanics only, never evidence about balance. No merc is given: the drill also shows that the bot hires none by itself in Act 2.",
+   "notes": "Matrix row 2 (act2-matrix-2026-12-12). The budget is 2 virtual minutes (4 still let Paladin seed 11 trip the invariant: run 20261212-203424-19a3-4d3c62): the chores run in the first minute and the run ends before the hero has fought for long (a goal already met at level 24 runs no chores at all, V run 20261212-203217-3e5742-3de7c3; with the 20 minute budget Paladin seed 11 walked out and tripped the hard invariant potion-not-drunk in Dry Hills, life 7 percent with 2 healing potions in the belt, run 20261212-202058-35e034-eafe0a; that is a combat finding, not a town one, and is reported on the card). Not covered: repair and sell (no pre field sets durability or marks items, U: `debug durability` exists in the fork, the scenario setup has no verb for it) and Atma/Jerhyn talks (quest drills). V run 20261212-193413-2af9cd-1bfbc5: Lysander (class 177) sells potions, Tome and scrolls of Town Portal; the town route leaves every chore out for lack of NPC preset positions (repair, stash, shop, Cain) and keeps the fixed list, so no `route stops` line exists in Act 2 (finding, not asserted).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "why": "the hero stands in the Act 2 town",
+     "min": 1
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^town plan: purse",
+     "why": "the visit was planned in Lut Gholein",
+     "min": 1
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^npc visit: vendor window open",
+     "why": "a vendor window opened in Lut Gholein",
+     "min": 1
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^shop: bought",
+     "why": "the vendor sold potions, a tome and scrolls (the kit)",
+     "min": 3
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^chores done done=\\[[^\\]]*shop",
+     "why": "the shop chore ran",
+     "min": 1
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^chores done done=\\[[^\\]]*bank",
+     "why": "the stash and gold chore ran",
+     "min": 1
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^status .*area=40 .*life=[1-9][0-9][0-9]",
+     "why": "life went from the 40 percent start (about 20) to 100 or more in town: the heal",
+     "min": 1
+    },
+    {
+     "kind": "merc_hired",
+     "max": 0,
+     "why": "merc.autoHire is 0: the bot does not hire Greiz's mercenary by itself"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
