@@ -289,6 +289,7 @@
 | lp4sme | proposed | - | `docs/research/levelplan-four-classes-sme-2026-12-11.md` | - |
 | prnext3 | in-progress | - | `docs/research/prnext3-council-rounds-2026-12-11.md`<br>`docs/upstream/drafts/council-rounds.md`<br>`docs/research/data/prnext3-*.txt`<br>`tools/emu/pn3_*`<br>`tools/emu/council_rounds.expect` | - |
 | 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
+| resistpen | proposed | - | `internal/d2dsrc/resistbasis_test.go`<br>`internal/bot/resistbasis_test.go`<br>`internal/d2dsrc/player.go`<br>`internal/d2/player.go`<br>`internal/leveler/resistgate.go`<br>`internal/bot/readinessfacts.go` | - |
 | councilverify | in-progress | - | `docs/probes/council-rounds-verification-2026-12-11.md`<br>`docs/probes/data/councilverify/` | - |
 | councilfix | in-progress | - | `docs/upstream/drafts/council-rounds.md`<br>`docs/research/prnext3-council-rounds-2026-12-11.md`<br>`tools/emu/cf_council.py`<br>`tools/emu/cf_run.sh` | - |
 | g1val | in-progress | - | `docs/probes/group1-main-validation-2026-12-11.md` | - |
@@ -443,6 +444,7 @@
 | archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
 | deathrules | proposed | - | `internal/bot`<br>`internal/env`<br>`internal/questboard`<br>`data/questboard/act1.json`<br>`data/darklaunch`<br>`docs/knobs.md` | - |
 | stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
+| potionA | proposed | - | `internal/resource/town.go`<br>`internal/resource/tuning.go`<br>`internal/resource/policy_test.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md`<br>`docs/resource.md` | - |
 | evidmask | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | reportutc | proposed | - | `tools/darklaunch/report.py`<br>`tools/darklaunch/test_check.py` | - |
 | uiwire2 | proposed | - | `ui/lib/app.dart`<br>`ui/lib/main.dart`<br>`ui/lib/data/session.dart`<br>`ui/lib/data/client.dart`<br>`ui/lib/data/sse.dart`<br>`ui/lib/data/token.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/state/live_model.dart`<br>`ui/test/wire_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/shell_golden_test.dart`<br>`ui/test/effects_budget_test.dart`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_focus_ring.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png`<br>`ui/tools/mac.sh`<br>`ui/tools/measure.py` | - |
@@ -505,6 +507,7 @@
 | land019claim | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go` | - |
 | land019lean | proposed | - | `internal/admit/admit.go` | - |
 | land019gold5 | proposed | - | `tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/levelfresh.json` | - |
+| land019knobs | proposed | - | `cmd/d2bot/resource_test.go` | - |
 | act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | act2sailgate | proposed | - | `cmd/d2bot/task.go`<br>`cmd/d2bot/task_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -566,14 +569,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2ca3afb9d 12-12 22:55 `Merge agent/land019-p6: land019 piece 6: displayed resist penalty applied once and potion policy A` (land019-p6)
+- 58b14c592 12-12 22:47 `land019 piece 6: displayed resist penalty applied once and potion policy A` (-)
+- 6c810509c 12-12 22:36 `Merge agent/tyraeldoor2: Merge branch 'main' into task-74338` (tyraeldoor2)
+- 85468a920 12-12 22:34 `Merge branch 'main' into task-74338` (-)
 - fe79d32d2 12-12 22:16 `Merge agent/land019-p5: land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (land019-p5)
 - ffaae4acb 12-12 22:09 `land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (-)
 - cb1131fcd 12-12 21:45 `Merge agent/land019-p4: land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows` (land019-p4)
 - fe0d39510 12-12 21:39 `land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows` (-)
 - 599b04543 12-12 21:14 `Merge agent/act2sailgate: Merge branch 'main' into act2sailgate` (act2sailgate)
 - 8d131ac82 12-12 21:13 `Merge agent/land019-p3: Merge branch 'main' into TASK-56901` (land019-p3)
-- 65abdb9b3 12-12 21:11 `Merge branch 'main' into act2sailgate` (-)
-- bc794ebb0 12-12 21:11 `Merge branch 'main' into TASK-56901` (-)
-- e3061f6b3 12-12 21:00 `Merge agent/act2tests: Merge remote-tracking branch 'origin/main' into agent/act2tests` (act2tests)
-- 46a80e434 12-12 20:54 `land019 piece 3: merc hire price (stack019 steps 5-7) and step 17's claim-order clear` (-)
 <!-- statusgen:end -->
