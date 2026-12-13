@@ -23,8 +23,18 @@ owns:
   - "cmd/didlebundle/main.go"
   - "cmd/didlebundle/background.go"
   - "docs/ui-go-side.md"
+  - "internal/watch/capture.go"
+  - "internal/watch/video_test.go"
+  - "cmd/d2bot/ladder.go"
+  - "internal/watch/glance.go"
+  - "internal/watch/glance_test.go"
+  - "internal/watch/testdata/glance/*"
+  - "internal/watch/update.go"
+  - "internal/watch/update_test.go"
+  - "internal/didleupdate/adapter.go"
+  - "internal/didleupdate/adapter_test.go"
 exclusive: []
-result: "Launcher publishes the watch token to the per-user ui-token path (0600) and starts bin/didle-ui with DIDLE_UI_ADDR and DIDLE_UI_TOKEN_FILE; browser fallback; unit-tested, NOT verified live or with the real app"
+result: "Launcher publishes the watch token to the per-user ui-token path (0600) and starts bin/didle-ui with DIDLE_UI_ADDR and DIDLE_UI_TOKEN_FILE; browser fallback; unit-tested, NOT verified live or with the real app. Also: live video default 25 fps and no silent 2 fps fallback without ffmpeg; glance bucketSeconds; update settings channel and data_dir"
 contracts: []
 ---
 

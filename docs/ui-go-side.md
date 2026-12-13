@@ -15,6 +15,9 @@ Every route that opens the dashboard (`didle --open`, `didle open`, the tray and
 
 `go test -p 1 ./cmd/didlebundle` (V): `TestOpenUIDarwin`, `TestOpenUIOptOutAndOthers` (argv, env, no token in argv, modes, per-OS path, opt-out). Not run on a real Mac or with the real app (U).
 
-## Open Go requests (to be collected from the other UI agents)
+## Requests from the other UI agents
 
-Live video transport and missing action endpoints: none received yet.
+1. Live view fps (done): `watch.DefaultVideoFPS` 25 (the game's native rate, V: docs/d2d-tick-rate.md; `MaxVideoFPS` stays 30). Without ffmpeg the x11 capture now returns an error naming ffmpeg; the 2 fps ImageMagick poll needs `D2BOT_WATCH_VIDEO_ALLOW_POLL=1`. The bundle's own path is the d2dview tap (`D2BOT_WATCH_VIDEO_SOURCE=tap`), which needs no ffmpeg, so a packaged app does not bundle it. If a later x11 package wants ffmpeg: it is LGPL or GPL by build, so it would be a separate download with its own licence row in THIRD_PARTY (U, owner decision). Tests: `TestExecCaptureChoosesToolAndNamesWhatIsMissing`, `TestDefaultVideoFPSIsNative`. docs/knobs.md is generated; the flag text changed (default 25).
+2. Sparkline bucket width (done): the series are in `/api/glance` `progress` (not `/api/hero`); new `bucketSeconds` (60) beside `xpSeries` and `goldSeries`. Goldens updated.
+3. Settings (done): `GET /api/update/settings` gains `channel` (stable or rc) and `data_dir` when the updater implements `watch.UpdateInfo` (the portable `didleupdate.Adapter` does; the container engine omits both).
+4. Class portrait art key (declined): `internal/art` decodes from the player's own game archives on demand; I found no static class portrait DC6 in the panel set and the character-select art is animated DCC (U, nothing was inspected: no install here). Nothing is added; needs a probe of the real MPQs first.
