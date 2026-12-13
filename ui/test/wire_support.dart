@@ -10,6 +10,8 @@ import 'package:didle_ui/live/live_view_model.dart';
 import 'package:didle_ui/panels/quests.dart';
 import 'package:didle_ui/state/alerts_model.dart';
 import 'package:didle_ui/state/journal_model.dart';
+import 'package:didle_ui/state/panel_models.dart';
+import 'package:didle_ui/state/read_model.dart';
 import 'package:didle_ui/panels/vault.dart';
 import 'package:didle_ui/theme/tokens.dart';
 
@@ -33,6 +35,13 @@ class FakeAlerts extends AlertsModel {
 
 class FakeJournal extends JournalModel {
   FakeJournal() : super(null);
+  @override
+  Future<void> run() async {}
+}
+
+class FakeRead<T> extends ReadModel<T> {
+  FakeRead(T Function(Map<String, dynamic>) parse)
+    : super(null, path: '', topics: const {}, parse: parse);
   @override
   Future<void> run() async {}
 }
@@ -74,5 +83,9 @@ Services testServices({FakeWire? wire, FakeVault? vault, FakeQuests? quests}) {
     makeQuests: () => quests ?? FakeQuests(),
     makeAlerts: FakeAlerts.new,
     makeJournal: FakeJournal.new,
+    makeLoadout: () => FakeRead<LoadoutView>(LoadoutView.new),
+    makeCodex: () => FakeRead<CodexView>(CodexView.new),
+    makeCharacters: () => FakeRead<CharactersView>(CharactersView.new),
+    makeCommands: () => FakeRead<CommandsView>(CommandsView.new),
   );
 }
