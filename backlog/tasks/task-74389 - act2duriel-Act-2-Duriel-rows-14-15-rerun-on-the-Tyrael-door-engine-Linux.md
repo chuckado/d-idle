@@ -19,6 +19,10 @@ verified: U
 controls: TODO
 owns:
   - "docs/probes/act2-duriel-2026-12-13.md"
+  - "internal/task/act2.go"
+  - "internal/task/act2tomb_test.go"
+  - "internal/bot/goal.go"
+  - "internal/bot/waypoints_test.go"
 exclusive: []
 contracts: []
 ---
