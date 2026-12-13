@@ -47,7 +47,42 @@ D1 (the open at the death, 12 frames) and D2 (InitFn 38: the mode a rebuilt room
 
 Not the 25-line proposal below: the lab tree already has `World::set_door_mode` (persists in `doors`, so a room laid again keeps the mode: D2) and `slime_doors_on` (mode 1 to 2 by event 1). The patch is 12 lines in 4 files: `object_ids.hpp` (`kTyraelDoor = 153`), `quests/act2.cpp` (in `act2_kill`, Duriel in the Lair: `set_door_mode(i, 1)` for object 153), `objects.cpp` (`slime_doors_on` also takes object 153) and `tick.cpp` (`object_op_ticks`: 153 gives `min(FrameCnt1, client)` = 12). Build: `build-fork.sh didle/tyraeldoor-20261212` in the builder container (Release, tests off), plus a native compile of the four files on the worker host (0 errors).
 
-__DRILL__
+### Lab proof on the patched fork (V run, lab engine; the worker host was not used for the runs: they went to the builder)
+
+All runs on the builder host through `labrun BUILDER`, engine binaries `d2d-rebase-20261208-e1c33aac` (baseline, the lab engine of the first pass) and `d2d-tyraeldoor-9137b431` (the patched branch, sha256 `ca7558f1eba3dcb6...`, built in the builder container). No game instance and no desktop session of the worker host was used; the Proving Ground heroes are throwaways made by SETUP verbs (CHEATED provenance: mechanics only, never evidence about game balance). Every run line carries `writes after start: 0`.
+
+1. Door state and footprint after Duriel dies (`tyd_probe.sh`, appendix B; one hero, `debug goto 73`, `debug warp 22 41`, `debug spawn 211 near`, `debug kill`, then `step 1` and `debug objectlist` / `debug blocked 22.1 41.5`):
+
+| Engine | Door (index 37, class 153, cell 22.1 41.5) | `debug blocked` at the door |
+|---|---|---|
+| baseline, before and after the kill, 43 steps | NU all the time | 1 all the time |
+| patched, before the kill | NU | 1 |
+| patched, step 1 to 11 after the kill (ticks 13 to 23) | OP | 1 |
+| patched, from tick 25 (door set at the death tick 12 or 13, ON 12 ticks later) | ON | 0 |
+
+A `step` is 2 ticks of 40 ms, so the ON time is bracketed (ON between tick 24 and 25, 12 ticks after the death tick within one tick), not read to the tick (U for the exact tick; the code is `object_op_ticks` = 12).
+
+2. Reachability (raw terrain grid, `debug grid 5 raw`, subtile resolution, 4-connected flood fill of the free subtiles from the arrival side of the door, python in appendix B):
+
+| Engine | Arrival side (1507 free subtiles) reaches Tyrael's area (78,88 +-6 subtiles) |
+|---|---|
+| baseline, before the kill | no |
+| baseline, 30 steps after the kill | no |
+| patched, before the kill | no |
+| patched, 30 steps after the kill | yes (component of 13229 subtiles; the door column x=110, y=205..209 turns from `#` to `.`) |
+
+3. Proving Ground drill `drill.act2.duriel.stepexec`, Paladin, seed 11, one run each (`-repeat 1`), the bot of origin/main `6b1bd615b`:
+   - patched engine, run `20261212-214123` (job `20261212-214107-ec511-7fefba`, `D2BOT_RUN=tyd-after`): RED, `quest_bits: wanted record 14 set 0x2000, got 0x0024`; the Duriel kill assert is green (0x0024), `writes after start: 0`.
+   - baseline engine, run `20261212-215552` (job `20261212-215550-10e82a-813081`, `D2BOT_RUN=tyd-before`): RED, the same line and the same board path.
+   - Why RED in both: this bot never reaches the step. After `quest board: step Kill Duriel` comes `boss not found but dead: the kill step is done`, then `quest board: auto-finish seven_tombs/duriel: the quest reads done, the stale run was closed` (`internal/questboard/exec_sm.go:422` to `445`), and the hero goes to town. The step `talk_tyrael` (`data/questspec/act2.json:846`) and its `npc_out_of_reach` check are not run. The first pass's run (bot `3d68391ac`) did run the step and failed with `npc_out_of_reach`. So the drill on today's main cannot show the door; B4 below. The cause of the early Done is U (not read).
+   - old bot `3d68391ac` on the patched engine (the bot of the run that showed `npc_out_of_reach`), job `20261212-220601-1192c6-8031e1`, `D2BOT_RUN=tyd-after-oldbot`: the same step failed at once: `step talk_tyrael: 2 tries used: npc_out_of_reach` (the run dir stays on the builder under that worktree; bot log lines 4145 to 4158), 20 ms of wall time and no tick after the kill: the step ran while the door was still in OP (12 ticks, 480 ms of game time) and its "walk the level" (`roam: done visited 12 points 12`) only visits coverage points it already visited in the arena (`internal/bot/stepexec.go:206` to `225`), so it never looks through the opening once it is ON. RED. The engine cannot be judged by this drill either; B5 below.
+
+4. A hero that walks (the end-to-end proof the drill could not give; V run, lab engine, `cmd move` through `tyd_probe.sh`): `debug goto 73`, `debug warp 22.5 42.3` (the arrival side of the door), `debug spawn 211 near`, `debug kill`, `step 30`, then `cmd move 15.6 19.5` and 300 steps.
+   - baseline: the hero stays at (22.5, 41.3) for all 700 steps (no way through).
+   - patched: the hero walks through the opening to (17.7, 30.9), where the plain move stops at the room's wall (a straight-line walk, not a route search; the flood fill above shows the route exists), then three waypoint moves `15.7 31.5`, `15.7 26`, `15.6 19.5` reach (15.7, 19.5), subtile (78, 97): 9 subtiles south of Tyrael's preset (78, 88). So Tyrael is reachable by walking after the patch, not before.
+
+Honest summary of the drill ask: the door opens (V run, point 1), the way to Tyrael is open (V run, points 2 and 4), the existing Proving Ground drill does NOT turn green because today's bot never gets to walk (B4 on main, B5 on the older bot), so there is no green drill line and no `0x2000` bit from the bot's own talk (U). The `0x2000` bit itself (Tyrael's reward line) is still the open point of B3.
+
 
 ### Open after this pass
 
@@ -184,15 +219,18 @@ Lab tree `didle/rebase-20261208` (merge e1c33aac0), fork note `docs/research/re/
 
 | # | game.exe | d2d | Tag | Differential |
 |---|---|---|---|---|
-| D1 | At Duriel's death `FUN_0059d050` (0x59d15c..0x59d1a7) sets object 153 to mode 1 and queues event 1; 12 ticks later it is ON, no collision, Tyrael reachable | `duriel_died` never touches the door; collision stays for good, Tyrael unreachable, Act 2 quest cannot be finished by walking | V read both sides; not V run | Yes, buildable (below) |
-| D2 | InitFn 38 (0x59dad0): record not open: door mode 2; open: mode = `data+0x18` (2 after the death) | no InitFn 38: always the default mode | V read game.exe, V read fork | Yes, same harness (second assertion) |
+| D1 | At Duriel's death `FUN_0059d050` (0x59d15c..0x59d1a7) sets object 153 to mode 1 and queues event 1; 12 ticks later it is ON, no collision, Tyrael reachable | `duriel_died` never touches the door; collision stays for good, Tyrael unreachable, Act 2 quest cannot be finished by walking | game.exe side V run (oracle, Q4); d2d side V run (baseline: door NU, blocked 1, hero stuck; patched: OP then ON, blocked 0, hero walks through) | Oracle for game.exe: yes, done. Differential against d2d: lab probe (appendix B), done; no emulator-vs-d2d mismatch count exists for doors |
+| D2 | InitFn 38 (0x59dad0): record not open: door mode 2; open: mode = `data+0x18` (2 after the death) | no InitFn 38: the mode a room is laid in is the default NU, then the persistent `doors` map of the fork | game.exe V run (oracle: rows 1, 2, 6); d2d: V read; the "record not open, door starts ON" branch has no d2d counterpart and no lab test (the Lair cannot be entered with the record not open, U) | oracle done; lab: re-enter the Lair after the kill (see recipe) |
 | D3 | The door opens for the game, not for the near player: it is a unit of the level, `data+0x2c` holds one id | d2d also has one level state for local co-op; no difference expected | I | not needed |
+| D4 | Event 1 is due FrameCnt1 = 12 frames after the death (`+0xdc` is FrameCnt1 << 8, `shl` at 0x640e3a) | `object_op_ticks` of an object without OperateFn took the client counter (15 ticks for this door) | game.exe V run (oracle: queue frame +12); d2d: V read, I for the 15 | fixed in the patch (12); lab: ON observed between tick 24 and 25, death tick 12 or 13 |
 
 ## Bot findings
 
 - B1. `internal/bot/stepexec.go:225` turns "Tyrael's cell is behind a collision door" into a `npc_out_of_reach` failure and retries twice (`internal/questboard/exec.go:925` marks it as a same-try mark). The message is right; there is nothing for the bot to do until the fork opens the door. Described, not changed.
 - B2. `internal/town/npc.go:168` (`fieldNPCAreas` {251: {73}}) is correct for the real game (Tyrael stands in the Lair) and stays.
 - B3. The scenario assert `quest_bits record 14 set 0x2000` ("Tyrael's reward line", from the d2d port) is S, not V run; once the door opens the first rerun settles it (already worded "First live rerun confirms the bit").
+- B4 (second pass, V run on two engines, cause U). On origin/main `6b1bd615b` the board never starts `talk_tyrael`: after `quest board: step Kill Duriel` and `boss not found but dead: the kill step is done` it logs `quest board: auto-finish seven_tombs/duriel: the quest reads done, the stale run was closed` (`internal/questboard/exec_sm.go:422` to `445`, `smAutoFinish`) because the chunk view of `seven_tombs/duriel` reads Done once record 14 is 0x0024, and the hero leaves for town. Same on the baseline and the patched engine, so it is the bot (the older bot `3d68391ac` ran the step). The chunk `duriel` has the step `talk_tyrael` (`data/questspec/act2.json:846`), whose own done test is the Tyrael talk, not the kill. Described, not changed.
+- B5 (second pass, old bot `3d68391ac` on the patched engine, V run, cause U). `talk_tyrael` fails twice in 20 ms wall with `npc_out_of_reach` right after the kill: the door is in OP for 12 ticks (480 ms) and the walk "for him" (`roam: done visited 12 points 12`, `internal/bot/stepexec.go` around lines 206 to 225) only revisits the 12 coverage points of the arena, so it neither waits for the door to turn ON nor looks through the new opening. The fix lives in the bot (wait for the door or re-plan the roam once the level's collision changed); described, not changed.
 
 ## Proposed patch of the first pass (superseded by the applied 12-line patch above; kept as the record: diff text only, not compiled, U)
 
@@ -221,7 +259,7 @@ Oracle: game.exe's real code under the emulator (tools/emu, the same harness as 
 3. Record: door mode at frame 0, 1, 12, 13; `data+0x18`; the collision flag of its 1x5 footprint.
 4. d2d side: the lab verb for the kill (`docs/forkdbg.md`: a monster kill verb) in a level-73 headless run, and `debug doors` or an object read for the mode at the same frames. Pass: identical modes at the same ticks (D1) and mode 2 at room build when `data+0x18 == 2`, mode 2 when the record is not open (D2). Fail before the patch (door stays mode 0 at tick 13), pass after: that is the "mismatches before > 0, after 0" proof an upstream PR needs. The independent Opus verifier (d2-reviewer) checks it; nothing is posted without the owner's go.
 
-## Drill recipe for the lab (not run here)
+## Drill recipe for the lab (second pass: steps 2, 3 and 5 run, see "Lab proof" and appendix B; the recipe below is the first pass's plan, kept)
 
 1. `docs/forkdbg.md` verbs: start the lab binary on a throwaway Paladin with the Horadric Staff placed (setup writes declared), enter the Lair, kill Duriel with the usual drill.
 2. Read the door: `debug doors` on level 73 (or `object list` for class 153), then 2 seconds after the kill. Expected today: class 153 mode NU, collision on; expected after the fix: OP then ON, `debug doors` footprint cleared.
@@ -238,9 +276,26 @@ Oracle: game.exe's real code under the emulator (tools/emu, the same harness as 
 ## Matrix and ledger lines (proposed text)
 
 - `docs/design/fork-requests-2026-11-28.md` C1: replace "U: the exact game.exe trigger was not traced" with "V read: the trigger is the Duriel-death handler FUN_0059d050 (0x59d15c..0x59d1a7), door unit id kept by InitFn 38 (FUN_0059dad0) in the record's data+0x2c; see docs/research/decomp-tyrael-door-2026-12-12.md".
-- Ledger row `quests.stepExec`: blocker stays "Tyrael door in the fork"; add "game.exe trigger traced 2026-12-12 (V read), fork patch of about 25 lines proposed, differential not run".
+- Ledger row `quests.stepExec`: replace the blocker "Tyrael door in the fork" with "Tyrael door: fork branch `didle/tyraeldoor-20261212` (commit `9137b431a`, private forge) opens it, V run on the lab engine; today's bot does not walk to him: B4 (board auto-finish) and B5 (no wait for the door)". Act 2 matrix row 14/15 (Duriel kill, Tyrael): "door opens after the kill: V run lab (this doc); drill still RED for bot reasons".
 
 ## Report-level notes
 
 - Glossary: "InitFn / OperateFn" and "unit mode (NU/OP/ON)" would help; not added (guard rule).
-- PR candidate: no. The deviation is V read on both sides, not shown by the existing differential harness (mismatches before > 0, after 0); needs the emulator run above and the Opus verifier.
+- PR candidate: no. The game.exe side is V run (oracle) and the d2d side before and after the patch is V run in the lab, but the existing differential harness (mismatch counts before > 0, after 0) has no door case and the lab drill never went green, so the "independent Opus verifier plus differential" bar of a PR is not met. The fork branch is private, nothing is posted.
+
+### Appendix B: the lab probe (`tyd_probe.sh`, run through `labrun BUILDER` from the synced worktree) and the flood fill
+
+```sh
+#!/bin/bash
+# usage: tyd_probe.sh BIN 'verbs'   (verbs: semicolon list for d2drill -probe)
+set -u
+export PATH=$PATH:/opt/go/bin:$HOME/.local/bin
+go build -o /tmp/tyd-d2drill ./cmd/d2drill || exit 1
+export D2D_BIN=$1 D2D_DATA=${PG_DATA:-/data/d2d-lab/data} D2D_AGENT=tyraeldoor2
+tools/d2dslot.sh run -n 1 -t 600 -- /tmp/tyd-d2drill -group D1 -bin "$D2D_BIN" -out /tmp/tyd-drillout -probe "$2" 2>&1
+```
+
+Verb lines used (the debug verbs go through the cheat ledger, reason "probe"):
+- state and footprint: `debug goto 73; debug warp 22 41; step 10; debug spawn 211 near; debug kill; step 1; debug quest list; debug objectlist; debug blocked 22.1 41.5` (repeat the last four after each `step`; `dump time` gives the tick).
+- reachability: `debug goto 73; debug warp 22 43; step 10; debug grid 5 raw; debug spawn 211 near; debug kill; step 30; debug grid 5 raw`, then a 4-connected flood fill over the `.` cells of each grid (160 x 235 subtiles) from the free subtile nearest to (112,216), counting cells within 6 of Tyrael's subtile (78,88).
+- why the door is not in the first level map: the list only holds the rooms that are up; the door sits in the room by the arrival spot (south end), so warp there first (`debug goto 73` alone arrives mid-level and lists braziers only, 26 of class 101, no class 153).
