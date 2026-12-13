@@ -31,6 +31,7 @@ import 'state/panel_models.dart';
 import 'state/progress_model.dart';
 import 'state/video_model.dart';
 import 'theme/tokens.dart';
+import 'theme/typography.dart';
 
 /// Everything the window shares: one client, one [Session] (contract check plus the one SSE stream) and the models of the
 /// sections. The Vault model is built when its section is first opened.
@@ -264,6 +265,18 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
       widget.budget ??
       EffectsBudget(policy: EffectsPolicy.fromEnv(Platform.environment));
 
+  // Built once: a Shell rebuild (section change, sidebar toggle, resize) hands the Live card the same widgets, so the
+  // video, its frame source and the progress chart are not rebuilt or reopened with it.
+  late final Widget? _video = widget.services.makeVideo == null
+      ? null
+      : VideoPanel(source: widget.services.makeVideo!());
+  late final Widget? _progress = widget.services.progress == null
+      ? null
+      : ProgressPanel(
+          model: widget.services.progress!,
+          live: widget.services.live,
+        );
+
   @override
   void initState() {
     super.initState();
@@ -293,6 +306,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
       tokens: t,
       child: WidgetsApp(
         color: t.color('bg'),
+        textStyle: bodyStyle(t),
         title: 'd.idle',
         debugShowCheckedModeBanner: false,
         pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
@@ -312,12 +326,8 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'live' => LivePanel(
                 vm: sv.liveVm,
                 pause: sv.pause,
-                video: sv.makeVideo == null
-                    ? null
-                    : VideoPanel(source: sv.makeVideo!()),
-                progress: sv.progress == null
-                    ? null
-                    : ProgressPanel(model: sv.progress!, live: sv.live),
+                video: _video,
+                progress: _progress,
               ),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
               'settings' => Column(

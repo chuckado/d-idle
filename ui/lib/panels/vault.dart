@@ -17,6 +17,7 @@ import '../effects/glow.dart';
 import '../live/action_api.dart';
 import '../theme/rarity_cue.dart';
 import '../theme/tokens.dart';
+import '../theme/typography.dart';
 import 'section_bits.dart';
 import 'vault_actions.dart';
 
@@ -312,7 +313,7 @@ class _VaultPanelState extends State<VaultPanel> {
   Widget build(BuildContext context) {
     final t = TokenScope.of(context);
     return DefaultTextStyle(
-      style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+      style: bodyStyle(t),
       child: Container(
         padding: EdgeInsets.all(t.space('x4')),
         decoration: BoxDecoration(

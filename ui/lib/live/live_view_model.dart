@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../data/session.dart' show Change;
 import '../state/live_model.dart';
 import 'live_api.dart';
 
@@ -15,7 +16,9 @@ const feedKeep = 40;
 class LiveViewModel extends ChangeNotifier {
   LiveViewModel(this.base, this.api) {
     base.addListener(_onBase);
+    _sub = base.changes.listen(_onChange);
   }
+  StreamSubscription<Change>? _sub;
   final LiveModel base;
   final LiveApi api;
 
@@ -29,7 +32,8 @@ class LiveViewModel extends ChangeNotifier {
 
   Object? _lastHero;
   LinkState _lastLink = LinkState.connecting;
-  bool _busy = false, _again = false, _posting = false, _dead = false;
+  bool _busy = false, _posting = false, _dead = false;
+  bool _pq = false, _pf = false, _pn = false; // parts asked for while a pass runs
 
   LiveStatus get status {
     switch (base.link) {
@@ -62,20 +66,40 @@ class LiveViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Loads quests, feed and needs. Coalesces: a call while one runs asks for one more pass.
-  Future<void> refresh({bool resync = false}) async {
+  /// A change that names the hero is followed by a hero re-read, which refreshes everything through [_onBase]; the other
+  /// topics refresh their own part: quests -> board, glance -> feed and needs (the needs probe announces `glance`),
+  /// orders and alerts -> needs. A vault change touches none of them.
+  void _onChange(Change c) {
+    if (c.has('hero')) return;
+    final q = c.has('quests'), f = c.has('glance');
+    final n = f || c.has('orders') || c.has('alerts');
+    if (q || f || n) refresh(quests: q, feed: f, needs: n);
+  }
+
+  /// Loads the asked parts (all by default). Coalesces: a call while a pass runs adds its parts to one more pass.
+  Future<void> refresh({
+    bool resync = false,
+    bool quests = true,
+    bool feed = true,
+    bool needs = true,
+  }) async {
     if (resync) cursor = 0;
-    if (_busy) {
-      _again = true;
-      return;
-    }
+    _pq |= quests;
+    _pf |= feed;
+    _pn |= needs;
+    if (_busy) return;
     _busy = true;
     try {
-      do {
-        _again = false;
-        await Future.wait([_quests(), _feed(), _needs()]);
+      while ((_pq || _pf || _pn) && !_dead) {
+        final q = _pq, f = _pf, n = _pn;
+        _pq = _pf = _pn = false;
+        await Future.wait([
+          if (q) _quests(),
+          if (f) _feed(),
+          if (n) _needs(),
+        ]);
         if (!_dead) notifyListeners();
-      } while (_again && !_dead);
+      }
     } finally {
       _busy = false;
     }
@@ -155,6 +179,7 @@ class LiveViewModel extends ChangeNotifier {
   void dispose() {
     _dead = true;
     base.removeListener(_onBase);
+    _sub?.cancel();
     super.dispose();
   }
 }

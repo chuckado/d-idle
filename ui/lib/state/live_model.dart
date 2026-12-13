@@ -30,6 +30,27 @@ class LiveModel extends ChangeNotifier {
   Uptime? uptime;
   bool _stop = false;
   Timer? _debounce;
+  bool _wantHero = false, _wantGlance = false;
+  final _out = StreamController<Change>.broadcast();
+
+  /// Every change event the model saw, before its own re-read: views that read other endpoints (quests, needs, feed)
+  /// pick their topics from it.
+  Stream<Change> get changes => _out.stream;
+
+  /// Re-reads only what [c] names: `hero` fetches the hero, `glance` the glance and the uptime (U: the server announces
+  /// uptime changes under `glance`); a vault, quests, alerts or orders change costs this model no request.
+  void _onChange(Change c) {
+    if (!_out.isClosed) _out.add(c);
+    _wantHero |= c.has('hero');
+    _wantGlance |= c.has('glance');
+    if (!_wantHero && !_wantGlance) return;
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 150), () {
+      final h = _wantHero, g = _wantGlance;
+      _wantHero = _wantGlance = false;
+      _load(hero: h, glance: g).catchError((_) {});
+    });
+  }
 
   /// Runs until [dispose]. Never throws.
   Future<void> run() async {
@@ -41,15 +62,11 @@ class LiveModel extends ChangeNotifier {
         await _load();
         _set(LinkState.ok, '');
         // The server only pings; each change re-fetches. A stalled stream is covered by the fallback poll.
-        await for (final _ in api.changes().timeout(
+        await for (final c in api.changes().timeout(
           fallbackPoll,
           onTimeout: (s) => s.close(),
         )) {
-          _debounce?.cancel();
-          _debounce = Timer(
-            const Duration(milliseconds: 150),
-            () => _load().catchError((_) {}),
-          );
+          _onChange(c);
         }
       } on ContractMismatch catch (e) {
         _set(LinkState.contractMismatch, e.toString());
@@ -70,13 +87,7 @@ class LiveModel extends ChangeNotifier {
     s.addListener(mirror);
     _detach = () => s.removeListener(mirror);
     mirror();
-    _sub = s.changes.listen((_) {
-      _debounce?.cancel();
-      _debounce = Timer(
-        const Duration(milliseconds: 150),
-        () => _load().catchError((_) {}),
-      );
-    });
+    _sub = s.changes.listen(_onChange);
     if (s.link == LinkState.ok) _load().catchError((_) {});
   }
 
@@ -91,11 +102,17 @@ class LiveModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _load() async {
-    final r = await Future.wait([api.hero(), api.glance(), api.uptime()]);
-    hero = r[0] as HeroStatus;
-    glance = r[1] as Glance;
-    uptime = r[2] as Uptime;
+  Future<void> _load({bool hero = true, bool glance = true}) async {
+    final h = hero ? api.hero() : null;
+    final g = glance ? api.glance() : null;
+    final u = glance ? api.uptime() : null;
+    final r = await Future.wait([?h, ?g, ?u]);
+    var i = 0;
+    if (hero) this.hero = r[i++] as HeroStatus;
+    if (glance) {
+      this.glance = r[i++] as Glance;
+      uptime = r[i++] as Uptime;
+    }
     notifyListeners();
   }
 
@@ -111,6 +128,7 @@ class LiveModel extends ChangeNotifier {
     _stop = true;
     _debounce?.cancel();
     _sub?.cancel();
+    _out.close();
     _detach?.call();
     if (session == null) api.close();
     super.dispose();
