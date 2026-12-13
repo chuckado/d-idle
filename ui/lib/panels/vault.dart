@@ -1,6 +1,7 @@
 // Vault grid: every vaulted item as a cell (virtualised), a keyboard cursor, an item tooltip after 400 ms on the cursor and a
 // rarity glow on the cell under it. Data: GET /api/vault (pages of 200) and GET /api/vault/item/<id> `tipView`
-// (docs/watch.md "First Flutter slice map"). Placeholder glyphs only: no game art.
+// (docs/watch.md "First Flutter slice map"). Cells show the game art from /watch/art/<key>.png (lib/art) with the first
+// letter of the name as the fallback while it loads or when the bot has no art.
 import 'dart:async';
 import 'dart:io' show Platform;
 import 'dart:math' as math;
@@ -8,6 +9,8 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../art/art_cache.dart' as art_;
+import '../art/art_cache.dart' show ArtCache, ArtImage, HttpArtSource;
 import '../data/client.dart';
 import '../data/session.dart';
 import '../effects/glow.dart';
@@ -21,16 +24,22 @@ class VaultItem {
       name = j['name'] as String? ?? '',
       quality = j['quality'] as String? ?? 'normal',
       ilvl = (j['ilvl'] as num?)?.toInt() ?? 0,
-      identified = j['identified'] as bool? ?? true,
+      // Same default as data/models.dart: a reply without the flag is not claimed identified. The bot always sends it.
+      identified = j['identified'] as bool? ?? false,
+      art = j['art'] as String? ?? '',
+      tint = j['tint'] as String? ?? '',
       baseName = ((j['base'] as Map?)?['name']) as String? ?? '',
       props = [for (final p in (j['props'] as List?) ?? const []) '$p'],
       sockets = (j['sockets'] as num?)?.toInt() ?? 0,
       sellPrice = (j['sellPrice'] as num?)?.toInt() ?? 0;
-  final String id, code, name, quality, baseName;
+  final String id, code, name, quality, baseName, art, tint;
   final int ilvl, sockets, sellPrice;
   final bool identified;
   final List<String> props;
   Rarity get rarity => rarityOf(quality);
+
+  /// Key for `/watch/art/KEY.png`, empty without an icon name.
+  String get artKey => art_.artKey(art, tint);
   String get glyph => (name.isEmpty ? code : name).characters.first;
 }
 
@@ -81,8 +90,12 @@ class VaultModel extends ChangeNotifier {
     this.retry = const Duration(seconds: 2),
     this.initialCursor,
     this.session,
-  });
+    ArtCache? art,
+  }) : art = art ?? (api == null ? null : ArtCache(HttpArtSource(api)));
   final ApiClient? api;
+
+  /// Item icons; null (no api) leaves the glyph cells.
+  final ArtCache? art;
 
   /// The window's shared connection: when given, no stream of its own and the client is not closed here.
   final Session? session;
@@ -411,6 +424,7 @@ class _VaultPanelState extends State<VaultPanel> {
                           item: m.items[i],
                           index: i,
                           cursor: _cursor,
+                          art: m.art,
                           focused: _focus.hasFocus,
                           frozen: widget.frozenGlow,
                           onHover: _setCursor,
@@ -451,6 +465,7 @@ class _CellView extends StatelessWidget {
     required this.item,
     required this.index,
     required this.cursor,
+    required this.art,
     required this.focused,
     required this.onHover,
     this.frozen,
@@ -458,6 +473,7 @@ class _CellView extends StatelessWidget {
   final VaultItem item;
   final int index;
   final ValueNotifier<int?> cursor;
+  final ArtCache? art;
   final bool focused;
   final void Function(int?) onHover;
   final double? frozen;
@@ -488,12 +504,17 @@ class _CellView extends StatelessWidget {
               ),
             ),
             alignment: Alignment.center,
-            child: Text(
-              item.glyph,
-              style: TextStyle(
-                color: col,
-                fontSize: t.type('title'),
-                fontWeight: FontWeight.w600,
+            padding: const EdgeInsets.all(4),
+            child: ArtImage(
+              cache: art,
+              artKey: item.artKey,
+              fallback: Text(
+                item.glyph,
+                style: TextStyle(
+                  color: col,
+                  fontSize: t.type('title'),
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           );

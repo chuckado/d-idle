@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../data/models.dart';
 import '../effects/glow.dart';
 import '../live/live_view_model.dart';
+import '../live_view/overlay.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
 import '../state/health_model.dart';
@@ -46,10 +47,32 @@ class LivePanel extends StatelessWidget {
 
   Widget _body(BuildContext c) {
     final t = TokenScope.of(c);
+    return LayoutBuilder(
+      builder: (c, box) {
+        // Wide windows put the picture and the feed beside the hero column; narrow ones stack everything in one
+        // column that shrinks to the window. Unbounded parents (a bare test host) get the old 520 px card.
+        final avail = box.maxWidth.isFinite ? box.maxWidth : 520.0;
+        final wide = avail >= wideFrom;
+        return _card(
+          c,
+          t,
+          wide
+              ? avail.clamp(0, 1180).toDouble()
+              : avail.clamp(0, 520).toDouble(),
+          wide,
+        );
+      },
+    );
+  }
+
+  /// Width from which the two-column layout is used.
+  static const wideFrom = 860.0;
+
+  Widget _card(BuildContext c, Tokens t, double width, bool wide) {
     return DefaultTextStyle(
       style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
       child: Container(
-        width: 520,
+        width: width,
         padding: EdgeInsets.all(t.space('x4')),
         decoration: BoxDecoration(
           color: t.color('panel'),
@@ -64,7 +87,10 @@ class LivePanel extends StatelessWidget {
             t,
             'Bot not reachable. Retrying...',
           ),
-          _ => _data(t, vm.base.hero!),
+          _ => LiveOverlayScope(
+            info: LiveOverlayInfo.fromHero(vm.base.hero!),
+            child: _data(t, vm.base.hero!, wide),
+          ),
         },
       ),
     );
@@ -81,47 +107,78 @@ class LivePanel extends StatelessWidget {
     ),
   );
 
-  Widget _data(Tokens t, HeroStatus h) {
+  Widget _data(Tokens t, HeroStatus h, bool wide) {
     final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
     final gap = SizedBox(height: t.space('x3'));
+    final head = <Widget>[
+      if (vm.stale) ...[
+        Semantics(
+          liveRegion: true,
+          label: 'Disconnected. Showing the last data.',
+          child: ExcludeSemantics(
+            child: Text(
+              'Disconnected: showing the last data, reconnecting...',
+              style: TextStyle(
+                color: t.color('warn'),
+                fontSize: t.type('small'),
+              ),
+            ),
+          ),
+        ),
+        gap,
+      ],
+      _header(t, h, dim),
+      if (pause != null) _PauseBar(model: pause!),
+      gap,
+      Text(
+        h.activity,
+        style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+      ),
+    ];
+    final stats = <Widget>[
+      HealthStrip(health: HealthModel.from(vm.base.glance?.raw, h.raw)),
+      gap,
+      if (progress != null) ...[progress!, gap],
+      QuestStrip(board: vm.board, error: vm.boardError),
+      if (vm.needs.isNotEmpty) ...[gap, _needs(t)],
+      if (vm.actionMsg.isNotEmpty) ...[
+        SizedBox(height: t.space('x1')),
+        Text(vm.actionMsg, style: dim),
+      ],
+    ];
+    if (wide) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (video != null) ...[video!, gap],
+                _feed(t, dim),
+              ],
+            ),
+          ),
+          SizedBox(width: t.space('x4')),
+          Expanded(
+            flex: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [...head, gap, ...stats],
+            ),
+          ),
+        ],
+      );
+    }
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (vm.stale) ...[
-          Semantics(
-            liveRegion: true,
-            label: 'Disconnected. Showing the last data.',
-            child: ExcludeSemantics(
-              child: Text(
-                'Disconnected: showing the last data, reconnecting...',
-                style: TextStyle(
-                  color: t.color('warn'),
-                  fontSize: t.type('small'),
-                ),
-              ),
-            ),
-          ),
-          gap,
-        ],
-        _header(t, h, dim),
-        if (pause != null) _PauseBar(model: pause!),
-        gap,
-        Text(
-          h.activity,
-          style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
-        ),
+        ...head,
         if (video != null) ...[gap, video!],
         gap,
-        HealthStrip(health: HealthModel.from(vm.base.glance?.raw, h.raw)),
-        gap,
-        if (progress != null) ...[progress!, gap],
-        QuestStrip(board: vm.board, error: vm.boardError),
-        if (vm.needs.isNotEmpty) ...[gap, _needs(t)],
-        if (vm.actionMsg.isNotEmpty) ...[
-          SizedBox(height: t.space('x1')),
-          Text(vm.actionMsg, style: dim),
-        ],
+        ...stats,
         gap,
         _feed(t, dim),
       ],
