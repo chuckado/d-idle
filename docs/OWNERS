@@ -1929,6 +1929,7 @@ ui/lib/app.dart  credit-runner  flprogress
 ui/lib/app.dart  credit-runner  flsettings
 ui/lib/app.dart  credit-runner  flvideo
 ui/lib/app.dart  credit-runner  uifixes
+ui/lib/app.dart  credit-runner  uipanels2
 ui/lib/app.dart  credit-runner  uiquests
 ui/lib/app.dart  credit-runner  uishell
 ui/lib/app.dart  credit-runner  uiwindow
@@ -1963,6 +1964,7 @@ ui/lib/main_marionette.dart  credit-runner  uimarionette
 ui/lib/panels/  credit-runner  uifocus
 ui/lib/panels/alerts.dart  credit-runner  flalerts
 ui/lib/panels/alerts.dart  credit-runner  uihero
+ui/lib/panels/away.dart  credit-runner  uipanels2
 ui/lib/panels/characters.dart  credit-runner  uihero
 ui/lib/panels/health_strip.dart  credit-runner  uihero
 ui/lib/panels/hero_panel.dart  credit-runner  uiart
@@ -1976,6 +1978,7 @@ ui/lib/panels/live.dart  credit-runner  flvideo
 ui/lib/panels/live.dart  credit-runner  livegame
 ui/lib/panels/live.dart  credit-runner  uifixes
 ui/lib/panels/live.dart  credit-runner  uilive
+ui/lib/panels/live.dart  credit-runner  uipanels2
 ui/lib/panels/orders.dart  credit-runner  uiact
 ui/lib/panels/progress_panel.dart  credit-runner  flprogress
 ui/lib/panels/progress_panel.dart  credit-runner  uihero
@@ -1991,6 +1994,7 @@ ui/lib/panels/shell.dart  credit-runner  flalerts
 ui/lib/panels/shell.dart  credit-runner  flgates2
 ui/lib/panels/shell.dart  credit-runner  fljournal
 ui/lib/panels/shell.dart  credit-runner  uishell
+ui/lib/panels/unlocks.dart  credit-runner  uipanels2
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uiart
 ui/lib/panels/vault.dart  credit-runner  uifixes
@@ -1998,11 +2002,13 @@ ui/lib/panels/vault.dart  credit-runner  uivaultart
 ui/lib/panels/video_panel.dart  credit-runner  flvideo
 ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/panels/video_panel.dart  credit-runner  uivideopolicy
+ui/lib/panels/whyline.dart  credit-runner  uipanels2
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/alerts_model.dart  credit-runner  flalerts
 ui/lib/state/alerts_model.dart  credit-runner  uihero
+ui/lib/state/away_model.dart  credit-runner  uipanels2
 ui/lib/state/health_model.dart  credit-runner  uihero
 ui/lib/state/journal_model.dart  credit-runner  fljournal
 ui/lib/state/journal_model.dart  credit-runner  uihero
@@ -2012,9 +2018,12 @@ ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/pause_model.dart  credit-runner  uiact
 ui/lib/state/progress_model.dart  credit-runner  flprogress
 ui/lib/state/progress_model.dart  credit-runner  uihero
+ui/lib/state/scoped_loader.dart  credit-runner  uipanels2
+ui/lib/state/unlocks_model.dart  credit-runner  uipanels2
 ui/lib/state/video_model.dart  credit-runner  flvideo
 ui/lib/state/video_model.dart  credit-runner  livegame
 ui/lib/state/video_model.dart  credit-runner  uivideopolicy
+ui/lib/state/why_model.dart  credit-runner  uipanels2
 ui/lib/theme  credit-runner  uifixes
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
@@ -2106,6 +2115,7 @@ ui/test/shell_test.dart  credit-runner  uiquests
 ui/test/shell_test.dart  credit-runner  uishell
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/tripwire_test.dart  credit-runner  uitrip
+ui/test/uipanels_test.dart  credit-runner  uipanels2
 ui/test/vault_golden_test.dart  credit-runner  fwvault
 ui/test/vault_golden_test.dart  credit-runner  uivaultart
 ui/test/vault_tabs_test.dart  credit-runner  uivaultart
