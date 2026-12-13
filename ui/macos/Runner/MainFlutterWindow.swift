@@ -14,7 +14,13 @@ class MainFlutterWindow: NSWindow {
     super.awakeFromNib()
     // The nib and the saved frame set the size late: ask for 1280x800 of content once the run loop is up.
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-      let f = self.frameRect(forContentRect: NSRect(x: 0, y: 0, width: 1280, height: 800))
+      // test aid: D2_SIZE=WxH asks for another initial content size (the narrow screenshots), never below the minimum
+      var w = 1280.0, h = 800.0
+      if let v = ProcessInfo.processInfo.environment["D2_SIZE"] {
+        let p = v.split(separator: "x").compactMap { Double($0) }
+        if p.count == 2 { w = max(p[0], 800); h = max(p[1], 560) }
+      }
+      let f = self.frameRect(forContentRect: NSRect(x: 0, y: 0, width: w, height: h))
       NSLog("d2 window before: \(self.frame) screen \(String(describing: self.screen?.visibleFrame)) minSize \(self.minSize) maxSize \(self.maxSize)")
       self.setFrame(NSRect(x: 320, y: 120, width: f.width, height: f.height), display: true, animate: false)
       NSLog("d2 window after: \(self.frame)")

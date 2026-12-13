@@ -37,7 +37,7 @@ build) M "cd $R/ui && flutter build macos --release 2>&1 | tail -3" ;;
 fake-start) # TTL 40 min each; pid files under $R/run
 	M "mkdir -p $R/run && cd $R && (perl -e 'alarm 2400; exec @ARGV' bin/uishots serve --addr 127.0.0.1:$FP >run/fake.log 2>&1 & echo \$! >run/fake.pid) && sleep 1 && (perl -e 'alarm 2400; exec @ARGV' python3 ui/tools/ssproxy.py http://127.0.0.1:$FP $PP 5 >run/proxy.log 2>&1 & echo \$! >run/proxy.pid) && sleep 1 && curl -s 127.0.0.1:$PP/api/config" ;;
 fake-stop) M "cd $R && for f in run/proxy.pid run/fake.pid; do [ -f \$f ] && kill \$(cat \$f) 2>/dev/null; rm -f \$f; done; true" ;;
-shot) M "cd $R/ui && mkdir -p run && DIDLE_INITIAL_SECTION=${SHOT_SECTION:-live} SHOT_OUT=\$PWD/run/${2:-shot.png} DIDLE_UI_ADDR=http://127.0.0.1:$PP perl -e 'alarm 30; exec @ARGV' $APP/Contents/MacOS/didle_ui" ;;
+shot) M "cd $R/ui && mkdir -p run && DIDLE_INITIAL_SECTION=${SHOT_SECTION:-live} ${D2_SIZE:+D2_SIZE=$D2_SIZE} SHOT_OUT=\$PWD/run/${2:-shot.png} DIDLE_UI_ADDR=http://127.0.0.1:$PP perl -e 'alarm 30; exec @ARGV' $APP/Contents/MacOS/didle_ui" ;;
 pull-shot) scp -q "$MACLAB_M4_SSH:$R/ui/run/${2:?file}" "${3:?dest}" ;;
 measure) M "cd $R/ui && MEASURE_SECTION=${MEASURE_SECTION:-live} python3 tools/measure.py $APP http://127.0.0.1:$PP ${SETTLE:-60} ${WINDOW:-30}" ;;
 *) echo "usage: $0 sync|pub|check|build|locked|app|dmg|pull-dist|fake-start|fake-stop|shot|pull-shot|measure" >&2; exit 2 ;;
