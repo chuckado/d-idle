@@ -220,14 +220,35 @@ class _ItemState extends State<_Item> {
             ),
             child: Stack(
               children: [
-                if (widget.selected)
+                // Selected: the breathing glow stays (effects budget) but at a third of its old strength, under a crisp edge:
+                // a 1 px outline and a 2 px bar in the accent colour. The edge is static, so the row reads sharp.
+                if (widget.selected) ...[
                   Positioned.fill(
                     child: Glow(
-                      color: t.color('gold'),
+                      color: t.color('gold').withValues(alpha: 0.35),
                       radius: t.radius('md'),
                       label: '${s.label} selected',
                     ),
                   ),
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      key: const ValueKey('nav-selected'),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(t.radius('md')),
+                        border: Border.all(
+                          color: t.color('gold').withValues(alpha: 0.5),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    top: 8,
+                    bottom: 8,
+                    width: 2,
+                    child: ColoredBox(color: t.color('gold')),
+                  ),
+                ],
                 Row(
                   children: [
                     SizedBox(

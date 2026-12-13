@@ -35,6 +35,8 @@ class VaultItem {
       baseName = ((j['base'] as Map?)?['name']) as String? ?? '',
       props = [for (final p in (j['props'] as List?) ?? const []) '$p'],
       sockets = (j['sockets'] as num?)?.toInt() ?? 0,
+      kind = j['kind'] as String? ?? '',
+      pin = j['pin'] as bool? ?? false,
       sellPrice = (j['sellPrice'] as num?)?.toInt() ?? 0,
       at = j['at'] is Map && (j['at'] as Map)['slot'] == null
           ? VaultAt(
@@ -49,7 +51,10 @@ class VaultItem {
                   1,
             )
           : null;
-  final String id, code, name, quality, baseName, art, tint;
+  final String id, code, name, quality, baseName, art, tint, kind;
+
+  /// Pinned records stay out of the automatic trim (V internal/watch/vaultapi.go VaultItem.Pin).
+  final bool pin;
   final int ilvl, sockets, sellPrice;
 
   /// Grid position and footprint (server: loot.vaultTabs on); null on the shelf, a currency slot, or with tabs off.
@@ -60,6 +65,9 @@ class VaultItem {
 
   /// Key for `/watch/art/KEY.png`, empty without an icon name.
   String get artKey => art_.artKey(art, tint);
+
+  /// A ring goes on the left or the right hand; the player picks (U: `kind` is "ring" or the code "rin" for rings).
+  bool get isRing => kind == 'ring' || code == 'rin';
   String get glyph => (name.isEmpty ? code : name).characters.first;
 }
 
@@ -343,6 +351,7 @@ class _VaultPanelState extends State<VaultPanel> {
   final _focus = FocusNode(debugLabel: 'vault grid');
   late final _scroll = widget.scroll ?? ScrollController();
   final _cursor = ValueNotifier<int?>(null);
+  final _wear = WearSet();
   int _cols = 1;
   double _cs = _gridCell; // cell size of the tab grid at the current width
   int? _tipIndex;
@@ -499,6 +508,7 @@ class _VaultPanelState extends State<VaultPanel> {
                   builder: (c, i, _) => VaultActionBar(
                     key: ValueKey('vault-actions-${i ?? -1}'),
                     api: m.actions!,
+                    wear: _wear,
                     item: i != null && i < m.items.length ? m.items[i] : null,
                     onChanged: () => m.load().catchError((_) {}),
                   ),
@@ -654,7 +664,11 @@ class _VaultPanelState extends State<VaultPanel> {
     final tab = m.openTab!;
     return LayoutBuilder(
       builder: (c, box) {
-        _cs = (box.maxWidth / math.max(1, tab.cols)).clamp(24.0, 48.0);
+        // Square cells that use the width; the range is a token (the game's own cells are square, so the aspect stays).
+        _cs = (box.maxWidth / math.max(1, tab.cols)).clamp(
+          t.size('vaultCellMin'),
+          t.size('vaultCellMax'),
+        );
         final places = gridPlaces(m.items);
         final w = tab.cols * _cs, h = tab.rows * _cs;
         return Focus(
