@@ -1,7 +1,10 @@
 #!/bin/bash
 # Lab Mac driver for ui/ (GUI work only on the lab Mac, never any other desktop). Needs ~/.config/d2lab/labmac.env (MACLAB_M4_SSH).
 #   SHOT_SECTION=quests / MEASURE_SECTION=quests (shot, measure) open that section first (DIDLE_INITIAL_SECTION).
-#   mac.sh sync | pub | check | build | fake-start | fake-stop | shot OUT.png | measure | pull-shot FILE DEST
+#   mac.sh sync | pub | check | build | locked | app | dmg | fake-start | fake-stop | shot OUT.png | measure | pull-shot FILE DEST
+# locked = exit 3 when the Mac console is locked (stop and report; never work around it). app = release build, BUILD stamp, ad hoc
+# inside-out sign and verify into $R/dist/d.idle-ui.app (a real identity is the owner's step, docs/ui-rc.md). dmg = app, then a .dmg
+# next to it. Both refuse on a locked console. pull-dist FILE DEST copies a result back. docs/ui-rc.md has the RC checklist.
 # check = pub get --enforce-lockfile, dart format, analyze, test. The Flutter SDK is the shared one under ~/maclab/flutterspike/flutter.
 # Fake data: the repo's fixture viewer (go run ./tools/uishots serve), cross-built for darwin/arm64 into $UI_FAKE_BIN, behind ssproxy.py (SSE).
 set -eu
@@ -19,6 +22,15 @@ case ${1:-} in
 sync) ssh -o BatchMode=yes "$MACLAB_M4_SSH" "mkdir -p $R/ui $R/bin"; rsync -a --delete --exclude build --exclude .dart_tool --exclude run --exclude ephemeral "$here"/ "$MACLAB_M4_SSH":$R/ui/
 	# the fixture viewer reads the handler goldens by relative path from $R (an absent file is a 404: Orders showed "unavailable")
 	ssh -o BatchMode=yes "$MACLAB_M4_SSH" "mkdir -p $R/internal/watch"; rsync -a --delete "$here"/../internal/watch/testdata/ "$MACLAB_M4_SSH":$R/internal/watch/testdata/ ;;
+locked) M "ioreg -n Root -d1 -a | grep -A1 CGSSessionScreenIsLocked | grep -q true && { echo 'lab Mac console is LOCKED: stop and report' >&2; exit 3; }; echo 'console not locked'" ;;
+app|dmg) "$0" locked
+	ver=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' "$here/pubspec.yaml" | head -n 1)
+	commit=$(git -C "$here" rev-parse HEAD 2>/dev/null || echo unknown); [ -z "$(git -C "$here" status --porcelain -- . 2>/dev/null)" ] || commit="$commit-dirty"
+	date=$(git -C "$here" log -1 --format=%cI 2>/dev/null || echo unknown)
+	ssh -o BatchMode=yes "$MACLAB_M4_SSH" "mkdir -p $R/tools"; rsync -a "$here"/../tools/macsign.sh "$here"/../tools/buildstamp.sh "$MACLAB_M4_SSH":$R/tools/
+	M "cd $R/ui && flutter pub get --enforce-lockfile && flutter build macos --release 2>&1 | tail -3 && rm -rf ../dist && mkdir -p ../dist && ditto $APP ../dist/d.idle-ui.app && ../tools/macsign.sh --stamp-ui --version $ver --commit $commit --date $date ../dist/d.idle-ui.app && ../tools/macsign.sh --adhoc-test --app ../dist/d.idle-ui.app && cat ../dist/d.idle-ui.app/Contents/Resources/BUILD"
+	if [ "$1" = dmg ]; then M "cd $R/dist && rm -f d.idle-ui-$ver.dmg && hdiutil create -quiet -volname 'd.idle window' -srcfolder d.idle-ui.app -ov -format UDZO d.idle-ui-$ver.dmg && shasum -a 256 d.idle-ui-$ver.dmg && ls -l d.idle-ui-$ver.dmg"; fi ;;
+pull-dist) scp -q "$MACLAB_M4_SSH:$R/dist/${2:?file}" "${3:?dest}" ;;
 pub) M "cd $R/ui && df -h / | tail -1 && flutter --version | head -1 && flutter pub get" ;;
 check) M "cd $R/ui && flutter pub get --enforce-lockfile && dart format --set-exit-if-changed . && flutter analyze && flutter test" ;;
 build) M "cd $R/ui && flutter build macos --release 2>&1 | tail -3" ;;
@@ -28,5 +40,5 @@ fake-stop) M "cd $R && for f in run/proxy.pid run/fake.pid; do [ -f \$f ] && kil
 shot) M "cd $R/ui && mkdir -p run && DIDLE_INITIAL_SECTION=${SHOT_SECTION:-live} SHOT_OUT=\$PWD/run/${2:-shot.png} DIDLE_UI_ADDR=http://127.0.0.1:$PP perl -e 'alarm 30; exec @ARGV' $APP/Contents/MacOS/didle_ui" ;;
 pull-shot) scp -q "$MACLAB_M4_SSH:$R/ui/run/${2:?file}" "${3:?dest}" ;;
 measure) M "cd $R/ui && MEASURE_SECTION=${MEASURE_SECTION:-live} python3 tools/measure.py $APP http://127.0.0.1:$PP ${SETTLE:-60} ${WINDOW:-30}" ;;
-*) echo "usage: $0 sync|pub|check|build|fake-start|fake-stop|shot|pull-shot|measure" >&2; exit 2 ;;
+*) echo "usage: $0 sync|pub|check|build|locked|app|dmg|pull-dist|fake-start|fake-stop|shot|pull-shot|measure" >&2; exit 2 ;;
 esac
