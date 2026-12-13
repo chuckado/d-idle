@@ -1,0 +1,48 @@
+// The one seam every button of the app posts through: a route and an optional body to the answer listener, back a reply
+// that carries the bot's own words. Implemented by HttpLiveApi (live_api.dart); tests pass a fake. Never invents a route.
+class ActionReply {
+  const ActionReply(
+    this.status, {
+    this.ok = false,
+    this.pending = false,
+    this.already = false,
+    this.code = '',
+    this.reason = '',
+  });
+
+  /// Reads the reply JSON of the quest, pause and update routes (`ok`, `pending`, `already`, `code`, `reason` or `error`).
+  factory ActionReply.parse(int status, Object? j) {
+    final m = j is Map ? j : const {};
+    return ActionReply(
+      status,
+      ok: status >= 200 && status < 300 && (m['ok'] as bool? ?? true),
+      pending: m['pending'] as bool? ?? false,
+      already: m['already'] as bool? ?? false,
+      code: m['code'] as String? ?? '',
+      reason: (m['reason'] ?? m['error']) as String? ?? '',
+    );
+  }
+
+  final int status;
+  final bool ok, pending, already;
+  final String code, reason;
+
+  /// One line for the player: the bot's words when it gave some, else a plain fallback.
+  String line(String label) {
+    if (status == 401 || status == 403) {
+      return '$label: the access token is missing or wrong';
+    }
+    if (!ok) return '$label: ${reason.isEmpty ? 'refused ($status)' : reason}';
+    if (already) return '$label: already done';
+    if (reason.isNotEmpty) return '$label: $reason';
+    return pending ? '$label: sent, the bot is on it' : '$label: done';
+  }
+}
+
+abstract class ActionApi {
+  bool get hasToken;
+
+  /// POSTs [body] (JSON, omitted when null) to [path] on the answer listener. A refusal is a reply with `ok` false;
+  /// only a network failure throws.
+  Future<ActionReply> send(String path, [Map<String, dynamic>? body]);
+}

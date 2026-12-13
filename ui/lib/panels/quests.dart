@@ -1,22 +1,49 @@
-// Quests section (read-only): the accepted quests with state, progress and the hand-in hint, then what could be started, then
-// a count of the locked rest. Data: GET /api/quests (`quests[]`, `strip`, `awaiting`, `words`), re-read on the SSE topic `quests`.
-// No buttons: starting, stopping and handing in stay on the Live quest strip and the web page. Placeholder text only.
+// Quests section: the accepted quests with state, progress and the hand-in hint, then what could be started, then a count of
+// the locked rest. Data: GET /api/quests (`quests[]`, `strip`, `awaiting`, `words`), re-read on the SSE topic `quests`.
+// Buttons: each chunk carries the one button the bot offers (`chunks[].action`: verb, label, disabled, why, confirm, risk); a
+// tap POSTs /api/quests/<id>/<verb> {chunk} (plus confirm:true on the second tap of a confirm verb) through the answer
+// listener, then the board is re-read: nothing is shown as done before the bot says so. The `choose` verb (an item pick with
+// a nonce) is not drawn: it stays on the web page.
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
 import '../data/client.dart';
 import '../data/session.dart';
+import '../live/action_api.dart';
 import '../theme/tokens.dart';
 import 'quest_strip.dart' show humanStep, stateWord;
 
+/// The button a chunk row offers, as the bot wrote it.
+class QAction {
+  QAction(Map<String, dynamic> j)
+    : verb = j['verb'] as String? ?? '',
+      label = j['label'] as String? ?? '',
+      disabled = j['disabled'] as bool? ?? false,
+      confirm = j['confirm'] as bool? ?? false,
+      why = j['why'] as String? ?? '',
+      confirmLabel = j['confirmLabel'] as String? ?? '',
+      risk = j['risk'] as String? ?? '';
+  final String verb, label, why, confirmLabel, risk;
+  final bool disabled, confirm;
+
+  /// Verbs the panel sends. `choose` needs the item list and its nonce, which this panel does not show.
+  bool get drawn =>
+      const {'start', 'handin', 'cancel', 'retry', 'try'}.contains(verb);
+}
+
 class QChunk {
   QChunk(Map<String, dynamic> j)
-    : title = j['title'] as String? ?? '',
+    : id = j['id'] as String? ?? '',
+      action = j['action'] is Map
+          ? QAction((j['action'] as Map).cast<String, dynamic>())
+          : null,
+      title = j['title'] as String? ?? '',
       state = j['state'] as String? ?? '',
       why = j['why'] as String? ?? '',
       hint = ((j['reason'] as Map?)?['text']) as String? ?? '';
-  final String title, state, why, hint;
+  final String id, title, state, why, hint;
+  final QAction? action;
 }
 
 class QItem {
@@ -68,9 +95,18 @@ class QuestsView {
 enum QuestsState { loading, ok, error }
 
 class QuestsModel extends ChangeNotifier {
-  QuestsModel(this.api, {this.session});
+  QuestsModel(this.api, {this.session, this.actions});
   final ApiClient? api;
   final Session? session;
+
+  /// Where the buttons post; null (or no token) leaves them answering with a note, never sending.
+  final ActionApi? actions;
+
+  /// The chunk whose POST is in flight (`quest/chunk`); one at a time.
+  String? busy;
+
+  /// The bot's last words per quest id (a reply or a failure), cleared by the next tap on that quest.
+  final Map<String, String> notes = {};
   QuestsState state = QuestsState.loading;
   String error = '';
   QuestsView? view;
@@ -104,6 +140,34 @@ class QuestsModel extends ChangeNotifier {
         notifyListeners();
       }
     }
+  }
+
+  /// One tap. [confirm] is the second tap of a confirm verb. Always re-reads the board afterwards. Never throws.
+  Future<void> act(QItem q, QChunk c, {bool confirm = false}) async {
+    final a = c.action;
+    if (a == null || !a.drawn || busy != null) return;
+    final api = actions;
+    if (api == null || !api.hasToken) {
+      notes[q.id] = 'Needs the access token before an action can be sent.';
+      notifyListeners();
+      return;
+    }
+    busy = '${q.id}/${c.id}';
+    notes.remove(q.id);
+    notifyListeners();
+    try {
+      final r = await api.send('/api/quests/${q.id}/${a.verb}', {
+        'chunk': c.id,
+        if (confirm) 'confirm': true,
+      });
+      notes[q.id] = r.line(a.label);
+    } catch (e) {
+      notes[q.id] = '${a.label}: failed, the bot did not answer';
+    } finally {
+      busy = null;
+    }
+    notifyListeners();
+    await _load();
   }
 
   @override
@@ -175,11 +239,12 @@ class QuestsPanel extends StatelessWidget {
                 _Head('Accepted', accepted.length),
                 if (accepted.isEmpty)
                   const _Note(
-                    'Nothing accepted. Start one from the Live view.',
+                    'Nothing accepted. Start one from the list below.',
                   ),
-                for (final q in accepted) _AcceptedCard(q: q, v: v),
+                for (final q in accepted)
+                  _AcceptedCard(q: q, v: v, model: model),
                 if (open.isNotEmpty) _Head('Can be started', open.length),
-                for (final q in open) _OpenRow(q: q),
+                for (final q in open) _OpenRow(q: q, model: model),
                 Padding(
                   padding: EdgeInsets.only(top: t.space('x4')),
                   child: Text(
@@ -237,9 +302,10 @@ class _Head extends StatelessWidget {
 }
 
 class _AcceptedCard extends StatelessWidget {
-  const _AcceptedCard({required this.q, required this.v});
+  const _AcceptedCard({required this.q, required this.v, required this.model});
   final QItem q;
   final QuestsView v;
+  final QuestsModel model;
 
   @override
   Widget build(BuildContext context) {
@@ -318,8 +384,8 @@ class _AcceptedCard extends StatelessWidget {
                 padding: EdgeInsets.only(top: t.space('x2')),
                 child: Text(
                   hint.isEmpty
-                      ? 'Waiting at ${v.npc.isEmpty ? 'the NPC' : v.npc}: tap Hand in on the Live view.'
-                      : '$hint Tap Hand in on the Live view.',
+                      ? 'Waiting at ${v.npc.isEmpty ? 'the NPC' : v.npc}: tap Hand in.'
+                      : '$hint Tap Hand in.',
                   style: TextStyle(
                     color: t.color('gold'),
                     fontSize: t.type('small'),
@@ -337,6 +403,7 @@ class _AcceptedCard extends StatelessWidget {
                   ),
                 ),
               ),
+            if (cur != null) _ActionBar(model: model, q: q, c: cur),
           ],
         ),
       ),
@@ -345,8 +412,9 @@ class _AcceptedCard extends StatelessWidget {
 }
 
 class _OpenRow extends StatelessWidget {
-  const _OpenRow({required this.q});
+  const _OpenRow({required this.q, required this.model});
   final QItem q;
+  final QuestsModel model;
   @override
   Widget build(BuildContext context) {
     final t = TokenScope.of(context);
@@ -356,27 +424,194 @@ class _OpenRow extends StatelessWidget {
         : (c.why.isNotEmpty ? c.why : stateWord(c.state));
     return Padding(
       padding: EdgeInsets.only(bottom: t.space('x2')),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Text(
-              q.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: t.color('text'),
-                fontSize: t.type('body'),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  q.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: t.color('text'),
+                    fontSize: t.type('body'),
+                  ),
+                ),
+              ),
+              Text(
+                'Act ${q.act}${why.isEmpty ? '' : '  -  $why'}',
+                style: TextStyle(
+                  color: t.color('textDim'),
+                  fontSize: t.type('small'),
+                ),
+              ),
+            ],
+          ),
+          if (c != null) _ActionBar(model: model, q: q, c: c),
+        ],
+      ),
+    );
+  }
+}
+
+/// The chunk's one button plus the bot's last words for the quest. A confirm verb (Stop, Try anyway) arms on the first tap
+/// and posts on the second; Cancel disarms.
+class _ActionBar extends StatefulWidget {
+  _ActionBar({required this.model, required this.q, required this.c})
+    : super(key: ValueKey('act:${q.id}/${c.id}'));
+  final QuestsModel model;
+  final QItem q;
+  final QChunk c;
+  @override
+  State<_ActionBar> createState() => _ActionBarState();
+}
+
+class _ActionBarState extends State<_ActionBar> {
+  bool _armed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final m = widget.model, q = widget.q, c = widget.c;
+    final a = c.action;
+    final note = m.notes[q.id] ?? '';
+    if ((a == null || !a.drawn) && note.isEmpty) return const SizedBox.shrink();
+    final mine = m.busy == '${q.id}/${c.id}';
+    final blocked = a != null && (a.disabled || (m.busy != null && !mine));
+    Widget? buttons;
+    if (a != null && a.drawn) {
+      if (_armed && !blocked) {
+        buttons = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (a.risk.isNotEmpty)
+              Padding(
+                padding: EdgeInsets.only(bottom: t.space('x1')),
+                child: Text(
+                  a.risk,
+                  style: TextStyle(
+                    color: t.color('warn'),
+                    fontSize: t.type('small'),
+                  ),
+                ),
+              ),
+            Row(
+              children: [
+                _Btn(
+                  a.confirmLabel.isEmpty
+                      ? 'Really ${a.label.toLowerCase()}?'
+                      : a.confirmLabel,
+                  t,
+                  () {
+                    setState(() => _armed = false);
+                    m.act(q, c, confirm: true);
+                  },
+                  danger: true,
+                ),
+                SizedBox(width: t.space('x2')),
+                _Btn('Keep going', t, () => setState(() => _armed = false)),
+              ],
+            ),
+          ],
+        );
+      } else {
+        buttons = Row(
+          children: [
+            _Btn(
+              mine ? 'Working...' : a.label,
+              t,
+              blocked || mine
+                  ? null
+                  : () {
+                      if (a.confirm) {
+                        setState(() => _armed = true);
+                      } else {
+                        m.act(q, c);
+                      }
+                    },
+            ),
+            if (a.disabled && a.why.isNotEmpty)
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(left: t.space('x2')),
+                  child: Text(
+                    a.why,
+                    style: TextStyle(
+                      color: t.color('textMute'),
+                      fontSize: t.type('small'),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      }
+    }
+    return Padding(
+      padding: EdgeInsets.only(top: t.space('x2')),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ?buttons,
+          if (note.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(top: t.space('x1')),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  note,
+                  style: TextStyle(
+                    color: t.color('textDim'),
+                    fontSize: t.type('small'),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Btn extends StatelessWidget {
+  const _Btn(this.label, this.t, this.onTap, {this.danger = false});
+  final String label;
+  final Tokens t;
+  final VoidCallback? onTap;
+  final bool danger;
+  @override
+  Widget build(BuildContext context) {
+    final on = onTap != null;
+    final col = t.color(!on ? 'textMute' : (danger ? 'bad' : 'gold'));
+    return Semantics(
+      button: true,
+      enabled: on,
+      label: label,
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: MouseRegion(
+          cursor: on ? SystemMouseCursors.click : MouseCursor.defer,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: t.space('x3'),
+                vertical: t.space('x1'),
+              ),
+              decoration: BoxDecoration(
+                border: Border.all(color: col),
+                borderRadius: BorderRadius.circular(t.radius('sm')),
+              ),
+              child: Text(
+                label,
+                style: TextStyle(color: col, fontSize: t.type('small')),
               ),
             ),
           ),
-          Text(
-            'Act ${q.act}${why.isEmpty ? '' : '  -  $why'}',
-            style: TextStyle(
-              color: t.color('textDim'),
-              fontSize: t.type('small'),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
