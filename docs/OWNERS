@@ -252,6 +252,7 @@ cmd/d2bot/ladder.go  credit-runner  orderflake
 cmd/d2bot/ladder.go  credit-runner  orderproof
 cmd/d2bot/ladder_test.go  credit-runner  cleanupmed
 cmd/d2bot/main_test.go  credit-runner  cleanupmed
+cmd/d2bot/mercact2hire_test.go  credit-runner  act2tests
 cmd/d2bot/mercwire.go  credit-runner  bosscap
 cmd/d2bot/mercwire.go  credit-runner  bosscapneeds
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
@@ -395,6 +396,7 @@ data/seeds/heldout.json  credit-runner  navstall
 data/seeds/heldout.json  credit-runner  necroarena
 data/seeds/heldout.json  credit-runner  sweepnight
 data/seeds/heldout.json  live-agent  engagefix
+data/stepgrounds/steps.json  credit-runner  act2tests
 data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
@@ -487,6 +489,7 @@ docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/act1-waypoints-reachability-2026-12-11.md  credit-runner  waypoints
 docs/probes/act2-earned-m4-2026-12-10.md  credit-runner  act2m4
 docs/probes/act2-entry-2026-12-12.md  credit-runner  act2entry
+docs/probes/act2-tests-2026-12-12.md  credit-runner  act2tests
 docs/probes/andyrecert-runbook.md  credit-runner  nightv2
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
@@ -977,6 +980,7 @@ internal/bot/loop.go  credit-runner  stage2
 internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/loop.go  credit-runner  wiredeliv
 internal/bot/loop.go  live-agent  engagefix
+internal/bot/mercact2hire_test.go  credit-runner  act2tests
 internal/bot/mode.go  credit-runner  hcwire
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
@@ -1599,6 +1603,7 @@ tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entry
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
+tools/provingground/golden/setup-banked.tsv  credit-runner  act2tests
 tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
@@ -1611,6 +1616,7 @@ tools/provingground/levelfresh.sh  live-agent  slgear
 tools/provingground/rowmetrics.py  credit-runner  rowmetrics
 tools/provingground/rowmetrics_test.sh  credit-runner  rowmetrics
 tools/provingground/run.sh  live-agent  maclab
+tools/provingground/scenarios/act2town.json  credit-runner  act2tests
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/earnedsave.json  credit-runner  act2entry
@@ -1641,10 +1647,12 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/questdrill.json  credit-runner  act2tests
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/stepexec-act2.json  credit-runner  act2sorckit
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2arrivalknob
 tools/provingground/scenarios/tiers.json  credit-runner  act2entry
+tools/provingground/scenarios/tiers.json  credit-runner  act2tests
 tools/provingground/scenarios/tiers.json  credit-runner  nightv2
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
