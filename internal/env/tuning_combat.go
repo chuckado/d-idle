@@ -40,6 +40,9 @@ type CombatTuning struct {
 	// CrowdAbandonQuestN replaces CrowdAbandonN while a player-started quest chunk runs and its readiness is not "too hard"
 	// (0 = no override). Proving Ground L3: 21 to 30 hostiles stand at the arrival of the Dark Wood and Underground Passage.
 	CrowdAbandonQuestN int
+	// ArrivalRowOff switches the crowd-on-arrival rule (admission.json "arrival", internal/combat/arrival.go) off when not 0. Default 0 = the rule
+	// stays on. For drills whose question is the quest step, not survival (the rule leaves the Claw Viper Temple and Halls of the Dead at once).
+	ArrivalRowOff int
 	// Far crowd (Questy death 11, Cave Level 1: seven hostiles, four of them archers 8 to 10 subtiles out, only two inside the 8 of
 	// CrowdN, life 49 percent to 0 with no survival action): this many hostiles within CrowdFarRadius subtiles and life at or below
 	// CrowdFarPct leave by portal, else drink (0 = off).
@@ -175,6 +178,7 @@ func combatKnobs() []Knob {
 		k("crowdFarPct", "Far crowd portal at life", "%", "In a far crowd, leave by portal (else drink a healing potion) at or below this life percent.", float64(d.CrowdFarPct), 30, 90, true),
 		k("crowdFarRadius", "Far crowd radius", "subtiles", "Radius that counts hostiles for the far crowd rule (crowdN counts within 8).", float64(d.CrowdFarRadius), 8, 30, false),
 		k("crowdAbandonQuestN", "Crowd abandon size (started quest)", "count", "Like crowdAbandonN, but while a quest chunk the player started runs and the hero's readiness for it is not too hard: the hero fights the crowd instead of leaving. 0 = use crowdAbandonN. The drink, portal and chicken lines still apply.", float64(d.CrowdAbandonQuestN), 0, 60, false),
+		k("arrivalRowOff", "Arrival crowd rule off", "0/1", "1 switches the crowd-on-arrival rule off (admission.json arrival: the hero leaves by portal at once when a listed Act 2 dungeon shows its arrival crowd). Default 0 = on. For drills that test the quest step and not survival; a played hero keeps the rule.", float64(d.ArrivalRowOff), 0, 1, false),
 		k("potionGapMs", "Potion gap", "ms", "Minimum time between healing or mana potions.", float64(d.PotionGapMs), 900, 3000, false),
 		k("potionEmergencyPct", "Potion emergency line", "%", "Below this life percent a healing potion is drunk even while an earlier one is still working. Above it the bot drinks again only for a higher tier: the game adds a same-tier drink to the running effect (longer, not faster; fid-potions.md Q5).", float64(d.PotionEmergencyPct), 10, 50, true),
 		k("rejuvGapMs", "Rejuvenation gap", "ms", "Minimum time between rejuvenation potions.", float64(d.RejuvGapMs), 250, 1500, false),

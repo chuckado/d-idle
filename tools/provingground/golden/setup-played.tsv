@@ -20,8 +20,8 @@ combat.whirlwind-clears	Barbarian	30	0	0	Frenzy	left	34	1430f35e8fa6
 combat.whirlwind-clears.control	Barbarian	30	0	0	Frenzy	left	34	29966de799bf
 drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1ec41930948a
 drill.act2.amulet.stepexec	Sorceress	24	0	0	Fire Bolt	left	25	181f37b3db62
-drill.act2.cube.stepexec	Paladin	22	0	0	Zeal	left	25	f174657aae42
-drill.act2.cube.stepexec	Sorceress	22	0	0	Fire Bolt	left	23	b74a4b86cb2a
+drill.act2.cube.stepexec	Paladin	22	0	0	Zeal	left	25	367bbb671ada
+drill.act2.cube.stepexec	Sorceress	22	0	0	Fire Bolt	left	23	67d31add3da7
 drill.act2.radament.handin.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	9da4f9e3632f
 drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Fire Bolt	left	25	811d2a2df5f2
 drill.act2.radament.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	78675171c04d

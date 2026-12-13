@@ -30,7 +30,7 @@ func (f *Fighter) arrivalCrowd(p *d2.Player, hs []Target) bool {
 	at := f.arr.at
 	f.arr.mu.Unlock()
 	f.arr.bounce.Store(false)
-	if p.Difficulty != d2.Normal || p.InTown() {
+	if p.Difficulty != d2.Normal || p.InTown() || (f.e.Tune != nil && f.tune().ArrivalRowOff != 0) {
 		return false
 	}
 	rows, err := admit.Load()
