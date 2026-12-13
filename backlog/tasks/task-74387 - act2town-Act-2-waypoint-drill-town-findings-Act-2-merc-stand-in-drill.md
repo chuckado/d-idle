@@ -23,6 +23,7 @@ owns:
   - "tools/provingground/scenarios/act2waypoints.json"
   - "tools/provingground/scenarios/act2merc.json"
   - "docs/probes/act2-town-waypoints-2026-12-13.md"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 ---
