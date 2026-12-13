@@ -795,6 +795,7 @@ docs/research/data/ui-mac-slint/**  live-agent  slintmac
 docs/research/data/ui-sidebyside-live.png  credit-runner  uipics
 docs/research/data/ui-sidebyside-quest.png  credit-runner  uipics
 docs/research/data/ui-sidebyside-vault.png  credit-runner  uipics
+docs/research/data/video-spike  credit-runner  vspike
 docs/research/death-is-inevitable-act1-2026-12-11.md  credit-runner  deathprice
 docs/research/decomp-tyrael-door-2026-12-12.md  credit-runner  tyraeldoor
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
@@ -875,6 +876,7 @@ docs/research/ui-side-by-side-2026-12-10.md  credit-runner  uipics
 docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
 docs/research/updater-symlink-review-2026-12-13.md  credit-runner  updreview
 docs/research/upstream-next.md  credit-runner  upstream-next
+docs/research/video-transport-spike-2026-12-13.md  credit-runner  vspike
 docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/resource.md  credit-runner  potionA
 docs/respec-driver.md  credit-runner  planrespecgold
