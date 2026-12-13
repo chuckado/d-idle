@@ -39,9 +39,17 @@ func (d deps) waitDashboardUp(ctx context.Context, base string, pace func() <-ch
 
 // openWhenUp opens url once base answers; false when the wait ran out (the page is opened anyway then).
 func (d deps) openWhenUp(ctx context.Context, base, url string, pace func() <-chan time.Time) bool {
+	return d.openAppWhenUp(ctx, base, "", url, pace)
+}
+
+// openAppWhenUp is openWhenUp that starts the bundled window first (uiapp.go) when tokenFile is given and the bundle has one.
+func (d deps) openAppWhenUp(ctx context.Context, base, tokenFile, url string, pace func() <-chan time.Time) bool {
 	ok := d.waitDashboardUp(ctx, base, pace)
 	if ctx.Err() != nil {
 		return false
+	}
+	if d.openUI(base, tokenFile) {
+		return ok
 	}
 	if d.Open != nil {
 		d.Open(url)

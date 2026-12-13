@@ -1,8 +1,12 @@
 // Parsed replies and models of the Hero (loadout, codex), Characters and Orders sections. All read-only.
 // Wire shapes (V, struct tags): internal/watch/loadoutapi.go LoadoutView, codex.go CodexView + decide.CodexSummary,
 // charactersapi.go + charsel.CharactersView/Entry, commands.go CommandsView.
+import 'package:flutter/foundation.dart';
+
 import '../data/client.dart';
 import '../data/session.dart';
+import '../live/action_api.dart';
+import '../live/live_api.dart';
 import 'read_model.dart';
 
 String _s(Object? v) => v as String? ?? '';
@@ -96,8 +100,17 @@ class CommandRow {
       why = _s((j['why'] as Map?)?['text']),
       pct = ((j['progress'] as Map?)?['pct'] as num?)?.toDouble(),
       progressLabel = _s((j['progress'] as Map?)?['label']),
-      eta = (j['etaSeconds'] as num?)?.toInt();
+      eta = (j['etaSeconds'] as num?)?.toInt(),
+      cancelPath = (j['can'] as Map?)?['cancel'] == true
+          ? _s((j['cancel'] as Map?)?['path'])
+          : '',
+      cancelBody = ((j['cancel'] as Map?)?['body'] as Map?)
+          ?.cast<String, dynamic>();
   final String id, text, source, state, phase, why, progressLabel;
+
+  /// The server's own cancel route for this row ('' when it cannot be cancelled) and its body (V commands.go CommandCancel).
+  final String cancelPath;
+  final Map<String, dynamic>? cancelBody;
   final double? pct;
   final int? eta;
 }
@@ -127,6 +140,135 @@ typedef CodexModel = ReadModel<CodexView>;
 typedef CharactersModel = ReadModel<CharactersView>;
 typedef CommandsModel = ReadModel<CommandsView>;
 
+/// The Orders list that also carries the desk its buttons post through; a plain ReadModel (tests, no token) is read-only.
+class CommandsReadModel extends ReadModel<CommandsView> {
+  CommandsReadModel(super.api, {super.session, this.desk})
+    : super(
+        path: '/api/commands',
+        topics: {'orders', 'glance'},
+        parse: CommandsView.new,
+      );
+  final OrdersDesk? desk;
+}
+
+/// What the new-order form may offer (GET /api/orders: areas, kinds, maxMinutes; V views.go OrdersView).
+class OrdersOptions {
+  OrdersOptions(Map<String, dynamic> j)
+    : areas = [for (final a in (j['areas'] as List?) ?? const []) '$a'],
+      maxMinutes = _i(j['maxMinutes']);
+  final List<String> areas;
+  final int maxMinutes;
+}
+
+/// The player's order verbs: place (POST /api/orders), pay a charter (same route, approve), cancel (the row's own route).
+/// Shows the server's words; nothing is drawn as done before the server says ok. Never throws.
+class OrdersDesk extends ChangeNotifier {
+  OrdersDesk(this.actions, this.readOptions, this.onChanged);
+  final ActionApi actions;
+  final Future<Map<String, dynamic>> Function() readOptions;
+
+  /// Re-reads the Orders list after a successful change.
+  final Future<void> Function() onChanged;
+
+  OrdersOptions? options;
+  bool busy = false;
+  String note = '';
+
+  /// A charter the server asked for: the request waits here for the player's explicit yes.
+  Map<String, dynamic>? pendingBody;
+  String charterText = '';
+  int charterPrice = 0;
+  bool _disposed = false;
+
+  Future<void> loadOptions() async {
+    try {
+      options = OrdersOptions(await readOptions());
+    } catch (_) {}
+    _poke();
+  }
+
+  void _poke() {
+    if (!_disposed) notifyListeners();
+  }
+
+  /// [until]: 'minutes' (with [minutes]), 'forever' or 'level' (with [level]); kind go, fight or home (V postOrder).
+  Future<void> place({
+    required String kind,
+    String area = '',
+    String until = 'minutes',
+    int minutes = 0,
+    int level = 0,
+    bool replace = false,
+  }) => _post({
+    'kind': kind,
+    if (area.isNotEmpty) 'area': area,
+    if (kind != 'home') 'until': until,
+    if (kind != 'home' && until == 'minutes') 'minutes': minutes,
+    if (until == 'level') 'level': level,
+    if (replace) 'replace': true,
+  }, 'Order');
+
+  Future<void> payCharter() async {
+    final b = pendingBody;
+    if (b == null) return;
+    await _post({...b, 'approve': true}, 'Order');
+  }
+
+  void declineCharter() {
+    pendingBody = null;
+    note = 'Order not placed.';
+    _poke();
+  }
+
+  Future<void> cancel(CommandRow r) async {
+    if (r.cancelPath.isEmpty) return;
+    await _post(r.cancelBody ?? const {}, 'Cancel', path: r.cancelPath);
+  }
+
+  Future<void> _post(
+    Map<String, dynamic> body,
+    String label, {
+    String path = '/api/orders',
+  }) async {
+    if (busy) return;
+    if (!actions.hasToken) {
+      note = 'Needs the access token before an action can be sent.';
+      _poke();
+      return;
+    }
+    busy = true;
+    note = '';
+    pendingBody = null;
+    _poke();
+    var ok = false;
+    try {
+      final r = await actions.send(path, body);
+      if (r.charterNeeded) {
+        pendingBody = {...body}..remove('approve');
+        charterPrice = r.charterPrice;
+        charterText = r.charterText.isEmpty
+            ? 'This order is above the zone range and costs gold.'
+            : r.charterText;
+      } else {
+        note = r.line(label);
+        ok = r.ok;
+      }
+    } catch (_) {
+      note = '$label: failed, the bot did not answer';
+    } finally {
+      busy = false;
+    }
+    _poke();
+    if (ok) await onChanged();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}
+
 LoadoutModel loadoutModel(ApiClient? api, Session? s) => ReadModel(
   api,
   session: s,
@@ -148,10 +290,14 @@ CharactersModel charactersModel(ApiClient? api, Session? s) => ReadModel(
   topics: {'glance', 'hero'},
   parse: CharactersView.new,
 );
-CommandsModel commandsModel(ApiClient? api, Session? s) => ReadModel(
-  api,
-  session: s,
-  path: '/api/commands',
-  topics: {'orders', 'glance'},
-  parse: CommandsView.new,
-);
+CommandsModel commandsModel(ApiClient? api, Session? s, {ActionApi? actions}) {
+  if (api == null) return CommandsReadModel(null, session: s);
+  late final CommandsReadModel m;
+  final desk = OrdersDesk(
+    actions ?? HttpLiveApi(api),
+    () => api.getJson('/api/orders'),
+    () => m.load(),
+  );
+  m = CommandsReadModel(api, session: s, desk: desk);
+  return m;
+}

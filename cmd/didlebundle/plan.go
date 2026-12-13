@@ -197,7 +197,10 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		// Video: the tap's own default is -fps 6 on the screenshot verb, which stalls d2d's game thread per sample (docs/viewer-fps.md
 		// section 1) and cannot reach the 12.5 fps minimum. -feed auto uses the fork's framefeed ring (the bundled d2d has the verb,
 		// S: the line carries commit 80cc7adc); a d2d without it falls back to screenshots by itself. Both are idle while nobody watches.
-		"-fps", TapFPS, "-feed", "auto"}
+		"-fps", TapFPS, "-feed", "auto",
+		// 4x the encode cost (the default) is 44 ms for the stdlib JPEG at 11 ms, which keeps 25 fps out of reach; 2x leaves 22 ms
+		// (V: docs/research/video-transport-spike-2026-12-13.md section 9).
+		"-frame-backoff", TapBackoff}
 	botArgs := []string{"--backend", "d2d", "--managed", "--addr", api, "--char", s.Name,
 		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", apppreset.Toggles,
 		"--d2d-class", class, "--goals", s.Goals}
@@ -228,6 +231,9 @@ func BuildPlan(in PlanInput) (Plan, error) {
 // TapFPS is d2dview's frame target for the app (card viewerfps2): the game draws 25 fps in real time, the requirement is at
 // least half of that. d2dview picks the nearest even divisor of d2d's draw rate and backs off by its own encode cost.
 const TapFPS = "25"
+
+// TapBackoff is d2dview's -frame-backoff for the app: the next frame waits at least this many times the last one's cost.
+const TapBackoff = "2"
 
 // D2DArgs are the flags the bundle starts d2d with (docs/standalone-bundle.md, Engine flags); the text lives in
 // internal/apppreset so the effective-config tool reads the same copy.

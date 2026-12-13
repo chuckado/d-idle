@@ -245,3 +245,14 @@ func TestAdapterStatusChannel(t *testing.T) {
 		}
 	}
 }
+
+func TestAdapterChannelAndDataDir(t *testing.T) {
+	ad, _, _ := adapterFixture(t)
+	if ad.Channel() != ChannelStable || ad.DataDir() != ad.cfg.DataDir {
+		t.Fatalf("%q %q", ad.Channel(), ad.DataDir())
+	}
+	ad.cfg.Install.Channel = ChannelRC
+	if ad.Channel() != ChannelRC {
+		t.Fatal(ad.Channel())
+	}
+}

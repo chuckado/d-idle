@@ -8,6 +8,8 @@ class ActionReply {
     this.already = false,
     this.code = '',
     this.reason = '',
+    this.charterPrice = 0,
+    this.charterText = '',
   });
 
   /// Reads the reply JSON of the quest, pause and update routes (`ok`, `pending`, `already`, `code`, `reason` or `error`).
@@ -20,12 +22,27 @@ class ActionReply {
       already: m['already'] as bool? ?? false,
       code: m['code'] as String? ?? '',
       reason: (m['reason'] ?? m['error']) as String? ?? '',
+      charterPrice:
+          ((m['charter'] is Map ? (m['charter'] as Map)['price'] : null)
+                  as num?)
+              ?.toInt() ??
+          0,
+      charterText:
+          (m['charter'] is Map ? (m['charter'] as Map)['text'] : null)
+              as String? ??
+          '',
     );
   }
 
   final int status;
   final bool ok, pending, already;
   final String code, reason;
+
+  /// An order above the zone range answers 402 `charter-needed` with the price and the hero's warning (V http_answer.go);
+  /// sending it again with `approve` pays it.
+  final int charterPrice;
+  final String charterText;
+  bool get charterNeeded => code == 'charter-needed';
 
   /// One line for the player: the bot's words when it gave some, else a plain fallback.
   String line(String label) {

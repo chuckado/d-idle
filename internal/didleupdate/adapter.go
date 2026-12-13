@@ -297,6 +297,11 @@ func (a *Adapter) CheckOnStart() bool {
 // SettingsAvailable is false when the build cannot update or has no data folder to keep the setting in.
 func (a *Adapter) SettingsAvailable() bool { return a.cfg.Disabled == "" && a.cfg.DataDir != "" }
 
+// Channel is the update channel of this install (stable when the setting is empty); DataDir is the data folder.
+func (a *Adapter) Channel() string { return a.channel() }
+
+func (a *Adapter) DataDir() string { return a.cfg.DataDir }
+
 // SetCheckOnStart saves update_check to data/didle.json. It takes effect at the next start; nothing is fetched now.
 func (a *Adapter) SetCheckOnStart(on bool) error {
 	if !a.SettingsAvailable() {

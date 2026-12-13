@@ -57,6 +57,7 @@
     }
   ],
   "progress": {
+    "bucketSeconds": 60,
     "goldPerHour": null,
     "goldSeries": [],
     "level": {
