@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 
 import 'data/client.dart';
+import 'data/connection.dart';
 import 'data/session.dart';
 import 'data/token.dart';
 import 'effects/budget.dart';
@@ -14,7 +15,9 @@ import 'panels/hero_section.dart';
 import 'panels/orders.dart';
 import 'panels/journal.dart';
 import 'panels/live.dart';
+import 'panels/merc_bar.dart';
 import 'panels/settings.dart';
+import 'panels/section_bits.dart' show PanelButton;
 import 'panels/progress_panel.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
@@ -49,10 +52,15 @@ class Services {
     this.makeCommands,
 
     this.makeProgress,
+    this.makeMerc,
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
-    final api = ApiClient(env.addr, tokenSource: env.token);
+    final api = ApiClient(
+      env.addr,
+      tokenSource: env.token,
+      addrSource: env.addrSource,
+    );
     final session = Session(api);
     final live = LiveModel(api, session: session);
     final liveApi = HttpLiveApi(api, questsReferer: questsReferer);
@@ -63,7 +71,7 @@ class Services {
       liveVm: LiveViewModel(live, liveApi),
       pause: PauseModel(() => api.getJson('/api/pause'), liveApi),
       makeVideo: () => HttpFrameSource(api),
-      makeVault: () => VaultModel(api, session: session),
+      makeVault: () => VaultModel(api, session: session, actions: liveApi),
       makeQuests: () => QuestsModel(api, session: session, actions: liveApi),
       makeAlerts: () => AlertsModel(api, session: session),
       makeJournal: () => JournalModel(api, session: session),
@@ -73,6 +81,7 @@ class Services {
       makeCommands: () => commandsModel(api, session),
 
       makeProgress: () => ProgressModel(api, session: session),
+      makeMerc: () => MercModel(() => api.getJson('/api/merc'), liveApi),
     );
   }
 
@@ -80,6 +89,9 @@ class Services {
   final Session session;
   final LiveModel live;
   final LiveViewModel liveVm;
+
+  /// The About row text; main passes `AboutInfo.load().line`, tests keep the default.
+  String aboutLine = 'd.idle window (development build)';
 
   /// The Pause/Resume model of the Live header; null leaves the control out.
   final PauseModel? pause;
@@ -97,6 +109,10 @@ class Services {
 
   /// The progress model of the Live view; null leaves the sparkline and hero stats out.
   final ProgressModel Function()? makeProgress;
+
+  /// The mercenary model of the Hero section; null leaves the Claim and Revive line out.
+  final MercModel Function()? makeMerc;
+  MercModel? _merc;
   ProgressModel? _progress;
   VaultModel? _vault;
   QuestsModel? _quests;
@@ -177,6 +193,13 @@ class Services {
     return p;
   }
 
+  /// The Mercenary model, started on first use; null when the app was built without one.
+  MercModel? get merc {
+    final mk = makeMerc;
+    if (mk == null) return null;
+    return _merc ??= mk()..run();
+  }
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
@@ -200,6 +223,7 @@ class Services {
     _characters?.dispose();
     _commands?.dispose();
     _progress?.dispose();
+    _merc?.dispose();
     liveVm.dispose();
     live.dispose();
     session.dispose();
@@ -275,9 +299,12 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
           settings: settings,
           pageBuilder: (c, _, _) => builder(c),
         ),
-        builder: (c, _) => EffectsScope(
-          budget: _budget,
-          child: Shell(
+        // The Shell is the home route so a Navigator sits above it (the video Fullscreen route needs one); the effects
+        // scope wraps the Navigator so pushed routes see it too.
+        builder: (c, child) =>
+            EffectsScope(budget: _budget, child: child ?? const SizedBox()),
+        home: Builder(
+          builder: (c) => Shell(
             initial: widget.initialSection,
             forceCollapsed: widget.collapsed,
             banner: LinkBanner(session: sv.session),
@@ -293,11 +320,18 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                     : ProgressPanel(model: sv.progress!, live: sv.live),
               ),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
-              'settings' => SettingsPanel(client: sv.api, session: sv.session),
+              'settings' => Column(
+                children: [
+                  Expanded(
+                    child: SettingsPanel(client: sv.api, session: sv.session),
+                  ),
+                  AboutLine(sv.aboutLine),
+                ],
+              ),
               'quests' => QuestsPanel(model: sv.quests),
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
-              'hero' => HeroSection(loadout: sv.loadout, codex: sv.codex),
+              'hero' => _heroSection(sv),
               'characters' => CharactersPanel(model: sv.characters),
               'orders' => OrdersPanel(model: sv.commands),
               _ => SectionStub(
@@ -306,6 +340,42 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
             },
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The Hero section: the loadout and codex, with the mercenary Claim and Revive line above them when the bot has one.
+Widget _heroSection(Services sv) {
+  final section = HeroSection(
+    loadout: sv.loadout,
+    codex: sv.codex,
+    live: sv.live,
+  );
+  final merc = sv.merc;
+  if (merc == null) return section;
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      MercBar(model: merc),
+      Expanded(child: section),
+    ],
+  );
+}
+
+/// One dim line under Settings: version and commit of this build (the About row).
+class AboutLine extends StatelessWidget {
+  const AboutLine(this.text, {super.key});
+  final String text;
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    return Padding(
+      padding: EdgeInsets.all(t.space('x2')),
+      child: Text(
+        text,
+        key: const ValueKey('about-line'),
+        style: TextStyle(color: t.color('textDim'), fontSize: t.type('small')),
       ),
     );
   }
@@ -320,31 +390,56 @@ class LinkBanner extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: session,
     builder: (c, _) {
-      final msg = switch (session.link) {
-        LinkState.offline => 'Bot not reachable. Retrying...',
-        LinkState.contractMismatch => 'Update needed: ${session.error}',
-        _ => '',
-      };
-      if (msg.isEmpty) return const SizedBox.shrink();
+      if (session.link != LinkState.offline &&
+          session.link != LinkState.contractMismatch) {
+        return const SizedBox.shrink();
+      }
+      final adv = adviceFor(
+        session.errorKind,
+        addr: session.api.base,
+        tokenSet: session.api.hasToken,
+      );
+      final msg = [adv.title, ...adv.steps].join(' ');
       final t = TokenScope.of(c);
       return Semantics(
         liveRegion: true,
         label: msg,
-        child: ExcludeSemantics(
-          child: Container(
-            key: const ValueKey('link-banner'),
-            padding: EdgeInsets.symmetric(
-              horizontal: t.space('x4'),
-              vertical: t.space('x2'),
-            ),
-            color: t.color('panel'),
-            child: Text(
-              msg,
-              style: TextStyle(
-                color: t.color('warn'),
-                fontSize: t.type('body'),
+        child: Container(
+          key: const ValueKey('link-banner'),
+          padding: EdgeInsets.symmetric(
+            horizontal: t.space('x4'),
+            vertical: t.space('x2'),
+          ),
+          color: t.color('panel'),
+          child: Row(
+            children: [
+              Expanded(
+                child: ExcludeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        adv.title,
+                        style: TextStyle(
+                          color: t.color('warn'),
+                          fontSize: t.type('body'),
+                        ),
+                      ),
+                      for (final step in adv.steps)
+                        Text(
+                          step,
+                          style: TextStyle(
+                            color: t.color('textDim'),
+                            fontSize: t.type('small'),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
-            ),
+              if (session.link == LinkState.offline)
+                PanelButton('Retry', session.retryNow),
+            ],
           ),
         ),
       );

@@ -14,8 +14,10 @@ import '../art/art_cache.dart' show ArtCache, ArtImage, HttpArtSource;
 import '../data/client.dart';
 import '../data/session.dart';
 import '../effects/glow.dart';
+import '../live/action_api.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
+import 'vault_actions.dart';
 
 class VaultItem {
   VaultItem(Map<String, dynamic> j)
@@ -90,12 +92,16 @@ class VaultModel extends ChangeNotifier {
     this.retry = const Duration(seconds: 2),
     this.initialCursor,
     this.session,
+    this.actions,
     ArtCache? art,
   }) : art = art ?? (api == null ? null : ArtCache(HttpArtSource(api)));
   final ApiClient? api;
 
   /// Item icons; null (no api) leaves the glyph cells.
   final ArtCache? art;
+
+  /// The answer-listener seam of the item verbs (Sell, Equip, Identify); null leaves the grid read-only.
+  final ActionApi? actions;
 
   /// The window's shared connection: when given, no stream of its own and the client is not closed here.
   final Session? session;
@@ -319,6 +325,16 @@ class _VaultPanelState extends State<VaultPanel> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _header(t),
+              if (m.actions != null && m.state == VaultState.ok)
+                ValueListenableBuilder<int?>(
+                  valueListenable: _cursor,
+                  builder: (c, i, _) => VaultActionBar(
+                    key: ValueKey('vault-actions-${i ?? -1}'),
+                    api: m.actions!,
+                    item: i != null && i < m.items.length ? m.items[i] : null,
+                    onChanged: () => m.load().catchError((_) {}),
+                  ),
+                ),
               SizedBox(height: t.space('x3')),
               Expanded(child: _body(t)),
             ],

@@ -236,3 +236,32 @@ func TestTravelLeavesADungeonByTownPortalForAWaypointOnlyTarget(t *testing.T) {
 		t.Fatalf("calls: %s", log)
 	}
 }
+
+// A hero that stands where only a waypoint leaves (no walk to the target) and whose target has no waypoint takes the
+// waypoint of the level with the shortest known walk to it (V run 20261213-145031, Arcane Sanctuary to Halls of the Dead 3).
+func TestTravelTakesAHubWaypointWhenTargetHasNone(t *testing.T) {
+	q := &fakeQuests{}
+	q.v.WPs = map[int]bool{4: true, 3: true, 1: true}
+	g := campaignRig(t, q, 12)
+	if g.r.d.Plan.Waypoints[2] || !g.r.d.Plan.Waypoints[3] || !g.r.d.Plan.Waypoints[4] {
+		t.Skip("rig plan has other waypoints")
+	}
+	g.mover.routeFn = func(from, to int) ([]int, error) {
+		switch from {
+		case 3:
+			return []int{9, 13}, nil
+		case 1:
+			return []int{2, 5, 9, 13}, nil
+		}
+		if from == to {
+			return nil, nil
+		}
+		return nil, errors.New("no exit to that level")
+	}
+	g.w.set(func(w *world) { w.area = 4 })
+	g.r.poll()
+	_ = g.r.travelTo(context.Background(), 13)
+	if g.w.count("wp 1") != 0 || g.w.count("wp 3") != 1 {
+		t.Fatalf("calls: %v", g.w.log())
+	}
+}

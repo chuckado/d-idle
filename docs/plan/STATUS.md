@@ -530,12 +530,22 @@
 | uifeed | proposed | - | `ui/` | - |
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | tyraellinux | proposed | - | `docs/probes/act2-tyrael-linux-2026-12-13.md` | - |
+| uislice | proposed | - | `ui/` | - |
 | uiart | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/art`<br>`ui/test/art_test.dart` | - |
 | livegame | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live_view/`<br>`ui/test/video_panel_test.dart`<br>`ui/test/live_view_test.dart`<br>`ui/test/live_fps_test.dart` | - |
 | uirc | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/data/connection.dart`<br>`ui/lib/main.dart`<br>`ui/tools/`<br>`ui/macos/`<br>`ui/pubspec.yaml`<br>`ui/test/rc_test.dart`<br>`docs/ui-rc.md` | - |
 | uihero | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/progress_panel.dart`<br>`ui/lib/panels/journal.dart`<br>`ui/lib/panels/characters.dart`<br>`ui/lib/panels/alerts.dart`<br>`ui/lib/state/health_model.dart`<br>`ui/lib/state/progress_model.dart`<br>`ui/lib/state/journal_model.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/hero_data_test.dart`<br>`ui/test/health_strip_test.dart`<br>`ui/test/progress_test.dart`<br>`ui/test/progress_golden_test.dart`<br>`ui/test/goldens/macos` | - |
 | uiact | proposed | - | `ui/lib/panels/orders.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/quest_strip.dart`<br>`ui/lib/live/action_api.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test/orders_actions_test.dart`<br>`ui/test/quests_board_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/actions_test.dart`<br>`ui/test/answer_base_test.dart` | - |
 | uigo | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/background.go`<br>`docs/ui-go-side.md`<br>`internal/watch/capture.go`<br>`internal/watch/video_test.go`<br>`cmd/d2bot/ladder.go`<br>`internal/watch/glance.go`<br>`internal/watch/glance_test.go`<br>`internal/watch/testdata/glance/*`<br>`internal/watch/update.go`<br>`internal/watch/update_test.go`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`cmd/d2dview/frames.go`<br>`cmd/d2dview/pacing_test.go`<br>`cmd/d2dview/fps_test.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/tapvideo_test.go`<br>`cmd/didlebundle/drift_test.go` | - |
+| vspike | proposed | - | `docs/research/video-transport-spike-2026-12-13.md`<br>`docs/research/data/video-spike` | - |
+| uiwire3 | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/panels/merc_bar.dart`<br>`ui/lib/data/token.dart`<br>`ui/lib/data/addr_file.dart`<br>`ui/lib/data/client.dart`<br>`ui/lib/main.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/action_api.dart`<br>`ui/test/fullscreen_nav_test.dart`<br>`ui/test/vault_actions_test.dart`<br>`ui/test/merc_bar_test.dart`<br>`ui/test/addr_file_test.dart`<br>`ui/test/rc_test.dart`<br>`ui/test/hero_panel_golden_test.dart`<br>`ui/test/goldens/macos` | - |
+| uigo2 | proposed | - | `cmd/didlebundle/uiaddr.go`<br>`cmd/didlebundle/uiaddr_test.go`<br>`cmd/didlebundle/main.go`<br>`docs/ui-go-side.md` | - |
+| act2town | proposed | - | `tools/provingground/scenarios/act2waypoints.json`<br>`tools/provingground/scenarios/act2merc.json`<br>`docs/probes/act2-town-waypoints-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
+| uireal2 | proposed | - | `docs/probes/ui-real-bot-2026-12-13.md`<br>`ui/tools/realbot2.sh` | `instance:i4` |
+| vault404 | proposed | - | `cmd/d2bot/charwire.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/charwire_gameexe_test.go` | - |
+| uigo3 | proposed | - | `cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
+| act2sorccube | proposed | - | `internal/bot/goal.go`<br>`internal/bot/waypoints_test.go`<br>`docs/probes/act2-sorccube-2026-12-13.md` | - |
+| uiprinc | proposed | - | `docs/research/ui-principles-audit-2026-12-13.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -595,14 +605,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- e428863b0 12-13 14:18 `Merge agent/uigo: agent/uigo` (uigo)
-- e87dee1f9 12-13 14:16 `Merge branch 'main' into uigo` (-)
-- 2ca79be1d 12-13 14:16 `Merge agent/uiact: agent/uiact` (uiact)
-- a01182fec 12-13 14:15 `Merge branch 'main' into uiact` (-)
-- add58c67a 12-13 14:14 `Merge agent/tyrael-linux: agent/tyrael-linux` (tyrael-linux)
-- 41a05305f 12-13 14:13 `Merge branch 'main' into tyrael-linux` (-)
-- 819ff79d9 12-13 14:12 `Merge agent/uiart: agent/uiart` (uiart)
-- 1a6b3c1eb 12-13 14:11 `Merge branch 'main' into uiart` (-)
-- a36584603 12-13 14:11 `Merge agent/uihero: uihero: health strip detail, progress line, HeroSheet, characters/journal/alerts polish` (uihero)
-- 879363a61 12-13 14:09 `Merge branch 'main' into uihero` (-)
+- 1cf203cd8 12-13 16:05 `Merge agent/uiaudit: uiaudit: UI principles audit of the Flutter app` (uiaudit)
+- 8b4f039b8 12-13 16:04 `Merge branch 'main' into uiaudit` (-)
+- efe113aaf 12-13 15:54 `Merge agent/act2-sorccube: act2-sorccube: hub waypoint when the target has none, Sorceress cube drill GREEN` (act2-sorccube)
+- b5743ff14 12-13 15:52 `Merge branch 'main' into act2-sorccube` (-)
+- bdc5e9f5e 12-13 15:49 `Merge agent/act2-town: act2-town: waypoint oasis and merc stand-in drills, town rerun, findings` (act2-town)
+- 083c38d6b 12-13 15:48 `Merge branch 'main' into act2-town` (-)
+- 9efff459b 12-13 15:45 `Merge agent/vault404: vault404: mount vault and characters routes for the Game.exe backend` (vault404)
+- 4f412d51f 12-13 15:44 `Merge branch 'main' into vault404` (-)
+- 4ec5b9e85 12-13 15:43 `Merge agent/uireal2: uireal2: first live real-bot check, 25 fps stream measured` (uireal2)
+- 8be216091 12-13 15:43 `Merge origin/main into agent/act2-town` (-)
 <!-- statusgen:end -->
