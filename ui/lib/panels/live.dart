@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../data/models.dart';
 import '../live/live_view_model.dart';
 import '../theme/tokens.dart';
+import 'section_bits.dart';
 import '../state/health_model.dart';
 import '../state/pause_model.dart';
 import 'health_strip.dart';
@@ -330,40 +331,7 @@ class _Button extends StatelessWidget {
   final Tokens t;
   final VoidCallback? onTap;
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    enabled: onTap != null,
-    label: label,
-    onTap: onTap,
-    child: ExcludeSemantics(
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: t.space('x3'),
-              vertical: t.space('x1'),
-            ),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: t.color(onTap == null ? 'textMute' : 'gold'),
-              ),
-              borderRadius: BorderRadius.circular(t.radius('sm')),
-            ),
-            child: Text(
-              label,
-              style: TextStyle(
-                color: t.color(onTap == null ? 'textMute' : 'gold'),
-                fontSize: t.type('small'),
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
+  Widget build(BuildContext context) => PanelButton(label, onTap);
 }
 
 /// Pause/Resume plus the bot's word on the state. Draws nothing when the bot has no pause route.

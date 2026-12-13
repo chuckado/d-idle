@@ -1,0 +1,37 @@
+---
+id: TASK-74368
+title: 'uifixture: fixture viewer serves quests and codex, refs re-blessed'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-13T05:43:00Z'
+result: "tools/uishots answers /api/quests without a Referer (running variant) and /api/codex (recorded real reply); Go test TestNativeAppRoutesAnswer; all nine gate refs re-blessed from a Mac window capture. Verified on the Mac window."
+labels:
+  - docs
+  - chore
+dependencies: []
+priority: medium
+ordinal: 68737000
+card: "uifixture"
+no_milestone: "owner decided Flutter 2026-12-10; native app UI, parallel to release work"
+branch: agent/uifinal
+lane: next
+verified: U
+owns:
+  - "tools/uishots/"
+  - "docs/research/data/bake-flutter/"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 the fixture viewer answers quests and codex for the native app; test
+- [x] #2 all nine gate refs show real content, re-blessed
+<!-- AC:END -->

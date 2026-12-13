@@ -129,6 +129,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/app-release.yml  credit-runner  relreviewer
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
+.github/workflows/didle-mac-bundle.yml  credit-runner  updharden
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  credit-runner  relreviewer
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
@@ -320,6 +321,7 @@ cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  tapswitch
 cmd/didleapp/install.go  credit-runner  buildstamp
 cmd/didleapp/install.go  credit-runner  uiextract
+cmd/didleapp/install.go  credit-runner  updharden
 cmd/didlebundle  credit-runner  sockpath
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
@@ -337,6 +339,7 @@ cmd/didlebundle/plan.go  live-agent  nophone
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/didlepack/  credit-runner  uisign
+cmd/didlepack/ui.go  credit-runner  updharden
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
@@ -724,6 +727,8 @@ docs/research/clvl31-45-sme-answers-2026-12-10.md  credit-runner  sme3145
 docs/research/config-scope-2026-12-10.md  credit-runner  cfgscope
 docs/research/data/bake-flutter  credit-runner  flgates2
 docs/research/data/bake-flutter/  credit-runner  bake-flutter
+docs/research/data/bake-flutter/  credit-runner  uifixture
+docs/research/data/bake-flutter/  credit-runner  uigates9
 docs/research/data/bake-gio/  credit-runner  bakegio
 docs/research/data/d61d_*  credit-runner  decomp61d
 docs/research/data/decomp57-*  credit-runner  decomp57
@@ -834,10 +839,13 @@ docs/research/softened-arm-experiment-2026-12-12.md  credit-runner  softarm
 docs/research/sololeveling-act1-vs-ours-2026-12-11.md  credit-runner  slact1
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/ui-fair-pixel-compare-2026-12-10.md  credit-runner  uifair
+docs/research/ui-gates-2026-12-13.md  credit-runner  uigates9
 docs/research/ui-mac-window-raylib-2026-12-10.md  credit-runner  raylibmac
 docs/research/ui-mac-window-rerun-2026-12-10.md  live-agent  macrerun
 docs/research/ui-mac-window-slint-2026-12-10.md  live-agent  slintmac
+docs/research/ui-real-bot-smoke-2026-12-13.md  credit-runner  uireal
 docs/research/ui-side-by-side-2026-12-10.md  credit-runner  uipics
+docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
 docs/research/updater-symlink-review-2026-12-13.md  credit-runner  updreview
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
@@ -1225,6 +1233,7 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
 internal/didleupdate/  credit-runner  uiextract
+internal/didleupdate/  credit-runner  updharden
 internal/didleupdate/adapter.go  credit-runner  apifields
 internal/didleupdate/adapter_test.go  credit-runner  apifields
 internal/didleupdate/darwin_apfs_links_test.go  credit-runner  extractmac
@@ -1787,6 +1796,7 @@ tools/soakvclock_test.sh  credit-runner  soakfreeze
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
+tools/uishots/  credit-runner  uifixture
 tools/uishots/fixtures_builds.go  credit-runner  planrespecgold
 tools/uishots/fixtures_update.go  live-agent  setupupd
 tools/uishots/plancheck.py  credit-runner  planrespecgold
@@ -1807,6 +1817,7 @@ ui/  credit-runner  uisdk
 ui/DEPENDENCIES.md  credit-runner  uideps
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
+ui/lib/  credit-runner  uireal
 ui/lib/app.dart  credit-runner  flactions
 ui/lib/app.dart  credit-runner  flalerts
 ui/lib/app.dart  credit-runner  flgates2
@@ -1842,6 +1853,7 @@ ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/main.dart  credit-runner  flgates2
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uiwire2
+ui/lib/panels/  credit-runner  uifocus
 ui/lib/panels/alerts.dart  credit-runner  flalerts
 ui/lib/panels/characters.dart  credit-runner  flpanels
 ui/lib/panels/hero_section.dart  credit-runner  flpanels
@@ -1878,6 +1890,8 @@ ui/lib/state/read_model.dart  credit-runner  flpanels
 ui/lib/state/video_model.dart  credit-runner  flvideo
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
+ui/test/  credit-runner  uireal
+ui/test/a11y_test.dart  credit-runner  uifocus
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/alerts_test.dart  credit-runner  flalerts
 ui/test/api_client_test.dart  credit-runner  uiclient
@@ -1951,6 +1965,7 @@ ui/test/shell_test.dart  credit-runner  uiquests
 ui/test/shell_test.dart  credit-runner  uishell
 ui/test/shell_test.dart  credit-runner  uiwire2
 ui/test/sse_test.dart  credit-runner  uiclient
+ui/test/tripwire_test.dart  credit-runner  uitrip
 ui/test/vault_golden_test.dart  credit-runner  fwvault
 ui/test/video_panel_test.dart  credit-runner  flvideo
 ui/test/wire_support.dart  credit-runner  flalerts
@@ -1963,6 +1978,8 @@ ui/test/wire_test.dart  credit-runner  uiquests
 ui/test/wire_test.dart  credit-runner  uiwire2
 ui/tools  credit-runner  flgates2
 ui/tools/  credit-runner  uigates
+ui/tools/  credit-runner  uigates9
+ui/tools/botsample.sh  credit-runner  uireal
 ui/tools/mac.sh  credit-runner  uiwire2
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/measure.py  credit-runner  uiwire2

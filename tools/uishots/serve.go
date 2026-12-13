@@ -124,6 +124,7 @@ func serve(addr, class string) error {
 	m.Handle("/watch/update.js", watch.UpdateHandler(fixtureUpdater{}))
 	m.HandleFunc(watch.GlanceRoute, glanceFixture(sim.Hub))
 	m.HandleFunc(watch.QuestsRoute, questsFixture)
+	m.HandleFunc(watch.CodexRoute, codexFixture)
 	m.HandleFunc("/api/repair", func(w http.ResponseWriter, r *http.Request) { js(w, repairFixture) })
 	m.HandleFunc("/api/tally", func(w http.ResponseWriter, r *http.Request) { js(w, tallyFixture) })
 	if b, err := os.ReadFile("internal/watch/testdata/currency-" + class + ".json"); err == nil {

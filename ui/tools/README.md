@@ -5,11 +5,11 @@
 | Gate | Kind | Rule |
 |---|---|---|
 | static (format, analyze, test, `pub get --enforce-lockfile`) | HARD | `mac.sh check` |
-| cpu focused (idle), per section | HARD | <= 10 % of one core (ps cputime delta, 30 s after 60 s settle), for each of live, vault, quests, alerts, journal, settings (opened by `DIDLE_INITIAL_SECTION`, no keystrokes) |
+| cpu focused (idle), per section | HARD | <= 10 % of one core (ps cputime delta, 30 s after 60 s settle), for each of live, vault, quests, alerts, journal, hero, characters, orders, settings (the nine shell sections; Progress and Video are parts of live; opened by `DIDLE_INITIAL_SECTION`, no keystrokes) |
 | cpu unfocused (Finder active), per section | HARD | <= 10 % |
 | rss, per section | HARD | <= 250 MB (peak of the two idle scenarios of that section) |
 | cpu active | INFO | tab-key presses into our own window; never fails (needs Accessibility, else it reads as idle) |
-| pixel per section | INFO until set | real-window capture (`SHOT_OUT`, RepaintBoundary, `SHOT_SECTION`) vs `docs/research/data/bake-flutter/bake-flutter-live.png` (live) and `gates-<section>.png` (the other five) |
+| pixel per section | INFO until set | real-window capture (`SHOT_OUT`, RepaintBoundary, `SHOT_SECTION`) vs `docs/research/data/bake-flutter/bake-flutter-live.png` (live) and `gates-<section>.png` (the other eight) |
 
 A hard-gate scenario that did not run counts as FAIL, a whole section included. `--fast` measures live and vault only (15 s settle, 10 s window). Thresholds live in `gates_lib.py`, tested by `python3 -I ui/tools/test_gates.py` (boundary values, missing data, CLI and `tools/ci/ui-gates.sh` exit codes with a seeded failure).
 

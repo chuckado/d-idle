@@ -5,7 +5,6 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"strings"
 
 	"d2lod-bot/internal/didleupdate"
 )
@@ -32,17 +31,7 @@ func (in Inputs) validateUI() error {
 // checkUILink is the pack-time twin of the extractor's link rule. rel is the slash path below the packed folder; a
 // link is allowed only inside bin/didle-ui.app, relative, and resolving to a name inside that app.
 func checkUILink(rel, target string) error {
-	if !strings.HasPrefix(rel, relUIApp+"/") {
-		return fmt.Errorf("%s: a symlink outside %s is not allowed in the archive", rel, relUIApp)
-	}
-	if _, err := didleupdate.SafeLinkTarget(rel, target, 0); err != nil {
-		return err
-	}
-	resolved := filepath.ToSlash(filepath.Join(filepath.Dir(rel), target))
-	if !strings.HasPrefix(resolved, relUIApp+"/") {
-		return fmt.Errorf("%s: link target %q leaves %s", rel, target, relUIApp)
-	}
-	return nil
+	return didleupdate.CheckLink(rel, target, 0, relUIApp)
 }
 
 // copyUIApp copies the app tree keeping symlinks (checked as for the archive) and file modes.

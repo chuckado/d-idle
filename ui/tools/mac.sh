@@ -16,7 +16,9 @@ PP=$((FP + 1))
 M() { ssh -o BatchMode=yes "$MACLAB_M4_SSH" "export PATH=\$HOME/maclab/flutterspike/flutter/bin:\$PATH CI=1; $*"; }
 APP='build/macos/Build/Products/Release/didle_ui.app'
 case ${1:-} in
-sync) ssh -o BatchMode=yes "$MACLAB_M4_SSH" "mkdir -p $R/ui $R/bin"; rsync -a --delete --exclude build --exclude .dart_tool --exclude run --exclude ephemeral "$here"/ "$MACLAB_M4_SSH":$R/ui/ ;;
+sync) ssh -o BatchMode=yes "$MACLAB_M4_SSH" "mkdir -p $R/ui $R/bin"; rsync -a --delete --exclude build --exclude .dart_tool --exclude run --exclude ephemeral "$here"/ "$MACLAB_M4_SSH":$R/ui/
+	# the fixture viewer reads the handler goldens by relative path from $R (an absent file is a 404: Orders showed "unavailable")
+	ssh -o BatchMode=yes "$MACLAB_M4_SSH" "mkdir -p $R/internal/watch"; rsync -a --delete "$here"/../internal/watch/testdata/ "$MACLAB_M4_SSH":$R/internal/watch/testdata/ ;;
 pub) M "cd $R/ui && df -h / | tail -1 && flutter --version | head -1 && flutter pub get" ;;
 check) M "cd $R/ui && flutter pub get --enforce-lockfile && dart format --set-exit-if-changed . && flutter analyze && flutter test" ;;
 build) M "cd $R/ui && flutter build macos --release 2>&1 | tail -3" ;;
