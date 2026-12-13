@@ -40,7 +40,7 @@ void main() {
       final src = _Src();
       var now = DateTime(2026, 12, 13);
       final m = VideoModel(src, now: () => now)
-        ..update(visible: true, focused: true);
+        ..update(visible: true, shown: true);
       addTearDown(m.dispose);
       const n = 250; // ten game seconds
       for (var i = 0; i < n; i++) {
@@ -104,7 +104,7 @@ void main() {
         final m = VideoModel(
           HttpFrameSource(ApiClient('http://127.0.0.1:$port')),
           policy: const VideoPolicy(idleAfter: Duration(minutes: 5)),
-        )..update(visible: true, focused: true);
+        )..update(visible: true, shown: true);
         var decoded = 0;
         Uint8List? last;
         void on() {

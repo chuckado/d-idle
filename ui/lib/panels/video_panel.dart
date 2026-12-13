@@ -1,5 +1,5 @@
 // The Video panel of the Live view: the game picture from the bot's MJPEG stream, only while it is wanted (the panel is
-// on screen, the window focused, the user recently active; rules in state/video_model.dart). Leaving the Live section
+// on screen, the window shown, focus does not matter; rules in state/video_model.dart). Leaving the Live section
 // disposes this widget, which closes the connection. One decoded frame is held; a frame that arrives while the previous
 // one is still decoding replaces the waiting one (the rest are dropped). No animation: the picture is the only thing
 // that repaints, and only while the stream runs, so the effects budget is untouched.
@@ -51,10 +51,13 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
     0,
   ); // bumps on every repaint cause; the fullscreen route listens
 
-  static bool _focusedNow() {
-    final s = WidgetsBinding.instance.lifecycleState;
-    return s == null || s == AppLifecycleState.resumed;
-  }
+  /// Resumed and inactive (unfocused but visible) play; hidden, paused and detached (minimized or hidden) do not.
+  static bool _shownIn(AppLifecycleState? s) =>
+      s == null ||
+      s == AppLifecycleState.resumed ||
+      s == AppLifecycleState.inactive;
+
+  static bool _shownNow() => _shownIn(WidgetsBinding.instance.lifecycleState);
 
   @override
   void initState() {
@@ -83,16 +86,16 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
     _inDeps = true;
     _m.update(
       visible: _full || b != null || TickerMode.valuesOf(context).enabled,
-      focused: _focusedNow(),
+      shown: _shownNow(),
     );
     _inDeps = false;
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) =>
-      _m.update(focused: s == AppLifecycleState.resumed);
+      _m.update(shown: _shownIn(s));
 
-  void _onBudget() => _m.update(focused: _focusedNow());
+  void _onBudget() => _m.update(shown: _shownNow());
 
   void _onModel() {
     final f = _m.frame;
@@ -213,7 +216,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
       ),
       VideoState.stopped => _note(
         t,
-        'Game video paused while the window is inactive.',
+        'Game video paused while the window is hidden.',
       ),
     };
     return Container(
