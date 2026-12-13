@@ -557,6 +557,7 @@
 | flutterplugin | proposed | - | `docs/research/flutter-agent-tooling-2026-12-13.md` | - |
 | uimarionette | proposed | - | `ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`ui/lib/main_marionette.dart`<br>`ui/DEPENDENCIES.md`<br>`docs/research/marionette-trial-2026-12-13.md` | - |
 | dartmcp | proposed | - | `ui/tools/dartmcp-wrapper.sh`<br>`docs/research/dart-mcp-spike-2026-12-13.md` | - |
+| uipanels2 | proposed | - | `ui/lib/panels/whyline.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/panels/unlocks.dart`<br>`ui/lib/state/scoped_loader.dart`<br>`ui/lib/state/why_model.dart`<br>`ui/lib/state/away_model.dart`<br>`ui/lib/state/unlocks_model.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -616,6 +617,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fdaf9a8ce 12-13 17:48 `Merge agent/uipanels2: uipanels2: why-line, away digest and unlocks panels on Live` (uipanels2)
+- 436b182f6 12-13 17:43 `Merge remote-tracking branch 'origin/main' into agent/uipanels2` (-)
 - 46e4816fc 12-13 17:40 `Merge agent/dartmcp: dartmcp: Dart MCP spike over restricted ssh, sandboxed wrapper, results doc` (dartmcp)
 - 0036cba98 12-13 17:39 `Merge branch 'main' into dartmcp` (-)
 - fa938fa4d 12-13 17:23 `Merge agent/uimarionette: uimarionette: Marionette dev-only entrypoint, trial doc, licence row` (uimarionette)
@@ -624,6 +627,4 @@
 - 4e797378e 12-13 17:20 `Merge branch 'main' into flutterplugin` (-)
 - 1bed2a32c 12-13 17:14 `Merge agent/uitestkit: uitestkit: owner test kit, testkit.sh, proxy fix, how-to, dmg` (uitestkit)
 - 7709faf39 12-13 17:13 `Merge branch 'main' into uitestkit` (-)
-- 933ea19f6 12-13 17:04 `Merge agent/uivideopolicy: uivideopolicy: video keeps playing when the window is unfocused, stops when hidden` (uivideopolicy)
-- 40006cc60 12-13 17:03 `Merge branch 'main' into uivideopolicy` (-)
 <!-- statusgen:end -->
