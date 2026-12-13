@@ -517,6 +517,7 @@
 | tyrbot | proposed | - | `data/questboard/act2.json`<br>`internal/questboard/def.go`<br>`internal/questboard/state.go`<br>`internal/questboard/state_test.go`<br>`internal/bot/stepexec.go`<br>`internal/bot/stepexec_act2chunks_test.go`<br>`internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/bot/fakes_test.go`<br>`backlog/tasks/` | - |
 | uideps | proposed | - | `ui/DEPENDENCIES.md`<br>`THIRD_PARTY.md` | - |
 | updreview | in-progress | - | `docs/research/updater-symlink-review-2026-12-13.md` | - |
+| act2fix3 | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`tools/provingground/scenarios/act1more.json`<br>`tools/provingground/scenarios/questdrill.json`<br>`internal/town/choice.go`<br>`internal/town/choice_test.go`<br>`internal/bot/goal.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`internal/bot/questboard_goal_test.go` | - |
 | uigates9 | proposed | - | `ui/tools/`<br>`docs/research/data/bake-flutter/`<br>`docs/research/ui-gates-2026-12-13.md` | - |
 | updharden | proposed | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go`<br>`cmd/didlepack/ui.go`<br>`.github/workflows/didle-mac-bundle.yml` | - |
 | land019p7fix | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_notables_test.go` | - |
@@ -583,14 +584,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f4cfc898a 12-13 01:06 `Merge agent/act2fix3: Merge branch 'main' into TASK-74362` (act2fix3)
 - 13526c768 12-13 01:06 `Merge agent/land019-p8: Merge branch 'main' into TASK-74356` (land019-p8)
+- 8dfe2b387 12-13 01:04 `Merge branch 'main' into TASK-74362` (-)
 - 8ba38a23f 12-13 01:04 `Merge branch 'main' into TASK-74356` (-)
 - 4dca27c3d 12-13 01:00 `Merge agent/uifinal: Merge branch 'main' into uireal` (uifinal)
 - 90830a7b3 12-13 00:59 `Merge branch 'main' into uireal` (-)
 - 2dea1e9ca 12-13 00:55 `Merge agent/updharden: Merge branch 'main' into task-74364` (updharden)
+- 9f86de797 12-13 00:54 `Merge origin/main into agent/act2fix3` (-)
 - 0aa315e5b 12-13 00:54 `Merge origin/main into agent/uifinal` (-)
 - fd935d696 12-13 00:53 `Merge branch 'main' into task-74364` (-)
-- 825f35db2 12-13 00:52 `Merge agent/updreview: Merge branch 'main' into task-74361` (updreview)
-- 0ee985535 12-13 00:52 `Merge agent/uideps: Merge branch 'main' into task-74360` (uideps)
-- 9a84a8099 12-13 00:51 `Merge branch 'main' into task-74361` (-)
 <!-- statusgen:end -->

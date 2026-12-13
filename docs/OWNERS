@@ -313,9 +313,11 @@ cmd/d2scenario/splitwatch.go  credit-runner  splitpromote
 cmd/d2scenario/splitwatch_test.go  credit-runner  splitpromote
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
+cmd/d2scenario/tap.go  credit-runner  act2fix3
 cmd/d2scenario/tap.go  credit-runner  m4relaunch
 cmd/d2scenario/tap.go  credit-runner  tapskip
 cmd/d2scenario/tap.go  credit-runner  tapswitch
+cmd/d2scenario/tap_test.go  credit-runner  act2fix3
 cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  tapswitch
@@ -999,6 +1001,7 @@ internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/flail_test.go  credit-runner  roamloop
 internal/bot/freshratio_test.go  live-agent  sorcfields
+internal/bot/goal.go  credit-runner  act2fix3
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  farmgates
 internal/bot/goal.go  credit-runner  gatekn2
@@ -1055,6 +1058,7 @@ internal/bot/questboard.go  credit-runner  act34auto
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard.go  credit-runner  smithbudget
+internal/bot/questboard_goal_test.go  credit-runner  act2fix3
 internal/bot/readinessfacts.go  credit-runner  resistpen
 internal/bot/resistbasis_test.go  credit-runner  resistpen
 internal/bot/resource.go  credit-runner  beltrefill
@@ -1482,6 +1486,8 @@ internal/task/world.go  credit-runner  w-mercprice
 internal/task/world.go  credit-runner  wpsteps
 internal/town  credit-runner  akaraheal
 internal/town/acts.go  credit-runner  townnpcpreset
+internal/town/choice.go  credit-runner  act2fix3
+internal/town/choice_test.go  credit-runner  act2fix3
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/merc.go  credit-runner  w-mercprice
@@ -1726,6 +1732,7 @@ tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entry
+tools/provingground/golden/setup-banked.tsv  credit-runner  act2fix3
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2tests
 tools/provingground/golden/setup-banked.tsv  credit-runner  land019gold5
@@ -1743,6 +1750,7 @@ tools/provingground/levelfresh.sh  live-agent  slgear
 tools/provingground/rowmetrics.py  credit-runner  rowmetrics
 tools/provingground/rowmetrics_test.sh  credit-runner  rowmetrics
 tools/provingground/run.sh  live-agent  maclab
+tools/provingground/scenarios/act1more.json  credit-runner  act2fix3
 tools/provingground/scenarios/act2town.json  credit-runner  act2tests
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
@@ -1776,6 +1784,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/questdrill.json  credit-runner  act2fix3
 tools/provingground/scenarios/questdrill.json  credit-runner  act2tests
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/stepexec-act2.json  credit-runner  act2sorckit
