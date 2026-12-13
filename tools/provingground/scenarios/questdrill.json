@@ -1860,7 +1860,7 @@
     ]
    },
    "budget": {
-    "virtual_min": 30
+    "virtual_min": 4
    },
    "matrix": {
     "classes": [
@@ -1872,7 +1872,7 @@
      3
     ]
    },
-   "provenance": "CHEATED: Act 2 start, Radament record 9 set to 0x001e (killed, reward pending) by a SETUP verb, level and gold. Mechanics of the board hand-in only.",
+   "provenance": "CHEATED: Act 2 start, Radament record 9 set to 0x001e (killed, reward pending) by a SETUP verb, level and gold. Mechanics of the board hand-in only. Budget 4 virtual minutes (was 30): the hand-in is done by about virtual minute 2 and a longer run only lets the leveling goal walk the hero into the Ancient Tunnels (run 20261212-193951-2d285a: record 9 word 0x1d, hand-in done, then Plague Bearer killed the hero at minute 30; the step had completed).",
    "notes": "Quest drill matrix (docs/probes/quest-drill-matrix-2026-11-23.md).",
    "assert": [
     {
