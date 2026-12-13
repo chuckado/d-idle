@@ -513,6 +513,10 @@
 | land019zero | proposed | - | `internal/plandata/farmband_zerofloor_test.go` | - |
 | act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | act2sailgate | proposed | - | `cmd/d2bot/task.go`<br>`cmd/d2bot/task_test.go` | - |
+| tyrbot | proposed | - | `data/questboard/act2.json`<br>`internal/questboard/def.go`<br>`internal/questboard/state.go`<br>`internal/questboard/state_test.go`<br>`internal/bot/stepexec.go`<br>`internal/bot/stepexec_act2chunks_test.go`<br>`internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/bot/fakes_test.go`<br>`backlog/tasks/` | - |
+| uideps | proposed | - | `ui/DEPENDENCIES.md`<br>`THIRD_PARTY.md` | - |
+| updreview | in-progress | - | `docs/research/updater-symlink-review-2026-12-13.md` | - |
+| land019p7fix | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_notables_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -572,14 +576,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 825f35db2 12-13 00:52 `Merge agent/updreview: Merge branch 'main' into task-74361` (updreview)
+- 0ee985535 12-13 00:52 `Merge agent/uideps: Merge branch 'main' into task-74360` (uideps)
+- 9a84a8099 12-13 00:51 `Merge branch 'main' into task-74361` (-)
+- 7ddd64a41 12-13 00:51 `Merge branch 'main' into task-74360` (-)
+- 81aa42a70 12-13 00:27 `Merge agent/land019-p7fix: p7 fix: twoWeapons answers false when gear tables are missing (main CI red)` (land019-p7fix)
+- d210b8866 12-13 00:03 `Merge agent/tyrbot: Merge branch 'main' into task-74359` (tyrbot)
+- 5e0c4c2cb 12-13 00:01 `Merge branch 'main' into task-74359` (-)
+- 68d534735 12-12 23:46 `Merge remote-tracking branch 'origin/main' into agent/tyrbot` (-)
 - 0f6047909 12-12 23:31 `Merge agent/land019-p7: land019 piece 7: Barbarian SME changes (barb019d) and the past30c Nightmare bands` (land019-p7)
 - fa17787bc 12-12 23:24 `land019 piece 7: Barbarian SME changes (barb019d) and the past30c Nightmare bands` (-)
-- 5884c28cb 12-12 23:24 `Merge commit '42fd1fb4e' into agent/land019-p7` (-)
-- 2ca3afb9d 12-12 22:55 `Merge agent/land019-p6: land019 piece 6: displayed resist penalty applied once and potion policy A` (land019-p6)
-- 58b14c592 12-12 22:47 `land019 piece 6: displayed resist penalty applied once and potion policy A` (-)
-- 6c810509c 12-12 22:36 `Merge agent/tyraeldoor2: Merge branch 'main' into task-74338` (tyraeldoor2)
-- 85468a920 12-12 22:34 `Merge branch 'main' into task-74338` (-)
-- fe79d32d2 12-12 22:16 `Merge agent/land019-p5: land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (land019-p5)
-- ffaae4acb 12-12 22:09 `land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (-)
-- cb1131fcd 12-12 21:45 `Merge agent/land019-p4: land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows` (land019-p4)
 <!-- statusgen:end -->

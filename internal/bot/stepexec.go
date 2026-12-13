@@ -203,11 +203,24 @@ func (b *execBackend) Approach(ctx context.Context, t questspec.Target, _ int) e
 		return nil
 	}
 	r.e.Log.Info("step executor: npc out of sight, walking the level for him", "class", t.Class)
-	if err := r.d.Mover.Explore(ctx, seen); err != nil && ctx.Err() != nil {
-		return b.a.tag(err)
-	}
-	if seen() {
-		return nil
+	// A way to him can open just after the kill that the step follows (V lab 2026-12-12, decomp-tyrael-door: the door
+	// opens 12 ticks, 480 ms, after Duriel dies, and the first walk can end before that), so the walk is repeated a
+	// bounded number of times with a pause that outlasts such a door before he is reported out of reach.
+	for try := 0; ; try++ {
+		if rf, ok := r.d.Mover.(interface{ RefetchMap() }); ok {
+			rf.RefetchMap() // the opened door changed collision cells the map only re-reads after a long walk
+		}
+		if err := r.d.Mover.Explore(ctx, seen); err != nil && ctx.Err() != nil {
+			return b.a.tag(err)
+		}
+		if seen() {
+			return nil
+		}
+		if try >= approachRetries {
+			break
+		}
+		r.e.Clock.Sleep(approachPause)
+		r.e.Log.Info("step executor: npc still out of sight, walking the level again", "class", t.Class, "try", try+1)
 	}
 	// Not in the part of the level the hero can walk. V offline 2026-11-28 (TASK-1126, the fork's drlg-dump on the game
 	// data, level 73): Tyrael's preset is at subtile 78,88, the arena's only way to him is the 1x5 opening at 110,207 that
@@ -224,6 +237,12 @@ func (b *execBackend) Approach(ctx context.Context, t questspec.Target, _ int) e
 	r.e.Log.Warn("step executor: npc not in sight after the walk", "class", t.Class, "area", area, "at", at, "objectsByClass", fmt.Sprint(objs))
 	return task.Wrap(task.KindNotFound, fmt.Errorf("%s: npc class %d is not in the part of area %d the hero can walk", npcOutOfReach, t.Class, area))
 }
+
+// approachRetries and approachPause bound the repeated level walk of Approach (6 pauses of 600 ms after the first walk).
+const (
+	approachRetries = 6
+	approachPause   = 600 * time.Millisecond
+)
 
 // npcOutOfReach marks the failure of a talk row whose field NPC is not in the walkable part of the level.
 const npcOutOfReach = "npc_out_of_reach"
