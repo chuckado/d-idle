@@ -840,6 +840,7 @@ docs/research/farmband-past30b-2026-12-11.md  credit-runner  past30b
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/flutter-agent-tooling-2026-12-13.md  credit-runner  flutterplugin
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  flutterweek1
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/flutter-codesign-recipe-2026-12-10.md  credit-runner  fcodesign
@@ -919,6 +920,7 @@ docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uiwindow
+docs/ui-test-howto.md  credit-runner  uitestkit
 docs/ui-vault.md  credit-runner  uivaultart
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/ui/window-rc  credit-runner  uiwindow
@@ -2142,4 +2144,6 @@ ui/tools/measure.py  credit-runner  fwvault
 ui/tools/measure.py  credit-runner  uiwire2
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
+ui/tools/testkit.sh  credit-runner  uitestkit
+ui/tools/testkit_proxy.py  credit-runner  uitestkit
 # END GENERATED OWNERS
