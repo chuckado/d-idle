@@ -34,7 +34,9 @@ void main() {
     expect(v.quests.first.chunks.first.hint, contains('Akara is waiting'));
   });
 
-  testWidgets('hand-in quest shows the hint and no buttons', (tester) async {
+  testWidgets('hand-in quest shows the hint and the Hand in button', (
+    tester,
+  ) async {
     final m = QuestsModel(null)..seed(fixtureView('quests'));
     await pump(tester, m);
     expect(find.text('Den of Evil'), findsOneWidget);
@@ -43,7 +45,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Accepted (1)'), findsOneWidget);
-    expect(find.textContaining('Hand in on the Live view'), findsOneWidget);
+    expect(find.text('Hand in'), findsOneWidget);
     expect(find.text('Sisters\' Burial Grounds'), findsOneWidget);
   });
 
