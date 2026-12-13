@@ -29,3 +29,14 @@ func captureGrid(rect d2map.Rect, pos d2map.Point, rows []string) {
 	head := fmt.Sprintf("# d2d debug grid 5; rect X=%d Y=%d W=%d H=%d; player %d,%d; %s\n", rect.X, rect.Y, rect.W, rect.H, pos.X, pos.Y, time.Now().UTC().Format(time.RFC3339))
 	_ = os.WriteFile(filepath.Join(dir, name), []byte(head+strings.Join(rows, "\n")+"\n"), 0o644)
 }
+
+// capturePresets writes the preset objects of a level fetch (id, name, position) next to the grid files when
+// $D2BOT_GRIDCAPTURE is set, one object per line: FIXTURE capture, read-only.
+func capturePresets(lines []string) {
+	dir := os.Getenv("D2BOT_GRIDCAPTURE")
+	if dir == "" || len(lines) == 0 || os.MkdirAll(dir, 0o755) != nil {
+		return
+	}
+	name := fmt.Sprintf("presets-%02d.txt", captureSeq.Add(1))
+	_ = os.WriteFile(filepath.Join(dir, name), []byte(strings.Join(lines, "\n")+"\n"), 0o644)
+}

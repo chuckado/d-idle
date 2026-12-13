@@ -25,6 +25,11 @@ owns:
   - "internal/nav/arcane74_test.go"
   - "internal/nav/testdata/arcane74.grid.gz"
   - "internal/d2dworld/gridcapture.go"
+  - "data/stepgrounds/steps.json"
+  - "tools/provingground/golden/setup-banked.tsv"
+  - "tools/provingground/scenarios/stepgrounds_gen.json"
+  - "internal/nav/arcane74pads_test.go"
+  - "internal/nav/testdata/arcane74.presets.txt"
   - "internal/d2dworld/world.go"
   - "docs/probes/act2-summoner-2026-12-13.md"
 exclusive: []
