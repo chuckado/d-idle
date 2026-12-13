@@ -139,6 +139,7 @@ CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
 README.md  credit-runner  readme016
 THIRD_PARTY.md  credit-runner  uideps
+THIRD_PARTY.md  credit-runner  uirc2
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -922,6 +923,7 @@ docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-rc.md  credit-runner  uirc
+docs/ui-rc.md  credit-runner  uirc2
 docs/ui-rc.md  credit-runner  uiwindow
 docs/ui-test-howto.md  credit-runner  uitestkit
 docs/ui-test-howto.md  credit-runner  uitestkit3
@@ -1921,6 +1923,7 @@ ui/  credit-runner  uisdk
 ui/DEPENDENCIES.md  credit-runner  uideps
 ui/DEPENDENCIES.md  credit-runner  uifixes
 ui/DEPENDENCIES.md  credit-runner  uimarionette
+ui/DEPENDENCIES.md  credit-runner  uirc2
 ui/assets/fonts  credit-runner  uifixes
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
