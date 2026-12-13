@@ -15,46 +15,23 @@ class LoadoutSlot {
   LoadoutSlot(Map<String, dynamic> j)
     : skill = _s(j['skill']),
       label = _s(j['label']),
-      lane = _s(j['lane']),
-      when = _s(j['when']);
-  final String skill, label, lane, when;
+      state = _s(j['state']);
+
+  /// [label] is the role of the slot ("Attack", "Keep up", "Aura"), [state] "usable" or "not-learned" (V, real reply).
+  final String skill, label, state;
 }
 
+/// The Fighting summary already carries survival, gear and the mercenary as sentences (V, real reply), so only it and
+/// the slot order are shown.
 class LoadoutView {
   LoadoutView(Map<String, dynamic> j)
-    : hero = _s(j['hero']),
-      cls = _s(j['class']),
-      level = _i(j['level']),
-      origin = _s(j['origin']),
-      ceiling = _s(j['ceiling']),
+    : ceiling = _s(j['ceiling']),
       problem = _s(j['problem']),
-      survival = _s(j['survival']),
       summary = [for (final x in (j['summary'] as List?) ?? const []) '$x'],
-      slots = _l(j['slots']).map(LoadoutSlot.new).toList(),
-      weapon = _s((j['gear'] as Map?)?['weapon']),
-      armor = _s((j['gear'] as Map?)?['armor']),
-      tier = _s((j['gear'] as Map?)?['tier']),
-      merc = _merc(j['merc'] as Map<String, dynamic>?);
-  final String hero, cls, origin, ceiling, problem, survival;
-  final int level;
+      slots = _l(j['slots']).map(LoadoutSlot.new).toList();
+  final String ceiling, problem;
   final List<String> summary;
   final List<LoadoutSlot> slots;
-  final String weapon, armor, tier;
-
-  /// One plain line, '' when the desk has not read the mercenary.
-  final String merc;
-
-  static String _merc(Map<String, dynamic>? m) {
-    if (m == null) return '';
-    if (m['none'] == true) return 'No mercenary hired';
-    final alive = m['alive'];
-    return [
-      _s(m['name']),
-      _s(m['type']),
-      if (_i(m['level']) > 0) 'level ${_i(m['level'])}',
-      if (alive == false) 'dead',
-    ].where((x) => x.isNotEmpty).join(', ');
-  }
 }
 
 class CodexEntry {

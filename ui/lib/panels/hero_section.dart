@@ -34,44 +34,34 @@ class _Loadout extends StatelessWidget {
   const _Loadout({required this.v});
   final LoadoutView v;
   @override
-  Widget build(BuildContext context) {
-    final gear = [v.weapon, v.armor, v.tier].where((x) => x.isNotEmpty);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (v.ceiling.isNotEmpty) Note(v.ceiling),
-        if (v.problem.isNotEmpty) Note(v.problem),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (v.ceiling.isNotEmpty) Note(v.ceiling),
+      if (v.problem.isNotEmpty) Note(v.problem),
+      CardBox(
+        label: 'How the hero fights',
+        children: [
+          if (v.summary.isEmpty)
+            const Line('No fighting summary yet.', dim: true),
+          for (final s in v.summary) Line(s),
+        ],
+      ),
+      if (v.slots.isNotEmpty)
         CardBox(
-          label: 'How the hero fights',
+          label: 'Skill order',
           children: [
-            if (v.summary.isEmpty)
-              const Line('No fighting summary yet.', dim: true),
-            for (final s in v.summary) Line(s),
-            if (v.survival.isNotEmpty) Line(v.survival, dim: true, small: true),
+            for (var i = 0; i < v.slots.length; i++)
+              Line(
+                '${i + 1}. ${v.slots[i].skill}'
+                '${v.slots[i].label.isEmpty ? '' : ' (${v.slots[i].label})'}'
+                '${v.slots[i].state == 'usable' ? '' : ', not learned yet'}',
+                dim: v.slots[i].state != 'usable',
+              ),
           ],
         ),
-        if (v.slots.isNotEmpty)
-          CardBox(
-            label: 'Skill order',
-            children: [
-              for (var i = 0; i < v.slots.length; i++)
-                Line(
-                  '${i + 1}. ${v.slots[i].label.isEmpty ? v.slots[i].skill : v.slots[i].label}'
-                  '${v.slots[i].when.isEmpty ? '' : '  (${v.slots[i].when})'}',
-                ),
-            ],
-          ),
-        if (gear.isNotEmpty || v.merc.isNotEmpty)
-          CardBox(
-            label: 'Gear and mercenary',
-            children: [
-              if (gear.isNotEmpty) Line(gear.join(', ')),
-              if (v.merc.isNotEmpty) Line(v.merc, dim: true),
-            ],
-          ),
-      ],
-    );
-  }
+    ],
+  );
 }
 
 class _Codex extends StatelessWidget {

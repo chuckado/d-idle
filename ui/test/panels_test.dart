@@ -50,13 +50,29 @@ void main() {
   test('parse: loadout, codex, characters, commands fixtures', () {
     final l = LoadoutView(fixture('loadout'));
     expect(l.slots.length, 3);
-    expect(l.merc, 'Rogue, Fire Arrow, level 20');
+    expect(l.slots[1].label, 'Attack');
     final c = CommandsView(fixture('commands'));
     expect(c.rows.map((r) => r.state), ['active', 'queued', 'failed']);
     expect(c.safety, startsWith('Safety first'));
     expect(CharactersView(fixture('characters')).archived, 1);
     expect(CodexView(fixture('codex')).filled, 2);
   });
+
+  test(
+    'parse: replies recorded from a real bot (M4 Proving Ground, 2026-12-12)',
+    () {
+      final l = LoadoutView(fixture('loadout_real'));
+      expect(l.summary.first, 'Your Paladin fights with Zeal.');
+      expect(l.slots.map((s) => s.skill).first, 'Zeal');
+      final c = CodexView(fixture('codex_real'));
+      expect((c.total, c.filled, c.recent.first.title), (37, 2, 'Andariel'));
+      final ch = CharactersView(fixture('characters_real'));
+      expect((ch.rows.length, ch.rows.single.active), (1, true));
+      final cm = CommandsView(fixture('commands_real'));
+      expect(cm.rows, isEmpty);
+      expect(cm.plan + cm.safety, '');
+    },
+  );
 
   testWidgets('Hero shows the loadout and the codex', (tester) async {
     final lo = loadoutModel(null, null)..seed(LoadoutView(fixture('loadout')));
@@ -66,9 +82,11 @@ void main() {
       find.text('Fights from range with Static Field first.'),
       findsOneWidget,
     );
-    expect(find.text('2. Static Field  (packs of 3)'), findsOneWidget);
-    expect(find.text('3. Blaze'), findsOneWidget);
-    expect(find.text('Short Staff, Quilted Armor, normal'), findsOneWidget);
+    expect(find.text('2. Static Field (Attack)'), findsOneWidget);
+    expect(
+      find.text('3. Holy Shield (Keep up), not learned yet'),
+      findsOneWidget,
+    );
     expect(find.text('2 of 37 Act 1 entries'), findsOneWidget);
     expect(find.text('Bishibosh'), findsOneWidget);
     expect(find.text('Fight it (default)'), findsOneWidget);
