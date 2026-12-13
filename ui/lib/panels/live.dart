@@ -7,6 +7,7 @@ import '../data/models.dart';
 import '../live/live_view_model.dart';
 import '../theme/tokens.dart';
 import '../state/health_model.dart';
+import '../state/pause_model.dart';
 import 'health_strip.dart';
 import 'quest_strip.dart';
 
@@ -19,11 +20,23 @@ String agoWord(double s) => s < 5
     : '${(s / 3600).round()}h';
 
 class LivePanel extends StatelessWidget {
-  const LivePanel({super.key, required this.vm, this.video});
+  const LivePanel({
+    super.key,
+    required this.vm,
+    this.video,
+    this.progress,
+    this.pause,
+  });
   final LiveViewModel vm;
+
+  /// The Pause/Resume control; null leaves it out (tests, a bot without the route).
+  final PauseModel? pause;
 
   /// The game video (VideoPanel); null leaves it out (tests, a bot without video wiring).
   final Widget? video;
+
+  /// The progress sparkline and hero stats (ProgressPanel); null leaves them out.
+  final Widget? progress;
 
   @override
   Widget build(BuildContext context) =>
@@ -90,6 +103,7 @@ class LivePanel extends StatelessWidget {
           gap,
         ],
         _header(t, h, dim),
+        if (pause != null) _PauseBar(model: pause!),
         gap,
         Text(
           h.activity,
@@ -99,6 +113,7 @@ class LivePanel extends StatelessWidget {
         gap,
         HealthStrip(health: HealthModel.from(vm.base.glance?.raw, h.raw)),
         gap,
+        if (progress != null) ...[progress!, gap],
         QuestStrip(board: vm.board, error: vm.boardError),
         if (vm.needs.isNotEmpty) ...[gap, _needs(t)],
         if (vm.actionMsg.isNotEmpty) ...[
@@ -214,7 +229,11 @@ class LivePanel extends StatelessWidget {
               for (final a in n.actions)
                 Padding(
                   padding: EdgeInsets.only(left: t.space('x2')),
-                  child: _Button(a.label, t, () => vm.press(a)),
+                  child: _Button(
+                    a.label,
+                    t,
+                    vm.posting ? null : () => vm.press(a),
+                  ),
                 ),
             ],
           ),
@@ -309,10 +328,11 @@ class _Button extends StatelessWidget {
   const _Button(this.label, this.t, this.onTap);
   final String label;
   final Tokens t;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
+    enabled: onTap != null,
     label: label,
     onTap: onTap,
     child: ExcludeSemantics(
@@ -327,13 +347,15 @@ class _Button extends StatelessWidget {
               vertical: t.space('x1'),
             ),
             decoration: BoxDecoration(
-              border: Border.all(color: t.color('gold')),
+              border: Border.all(
+                color: t.color(onTap == null ? 'textMute' : 'gold'),
+              ),
               borderRadius: BorderRadius.circular(t.radius('sm')),
             ),
             child: Text(
               label,
               style: TextStyle(
-                color: t.color('gold'),
+                color: t.color(onTap == null ? 'textMute' : 'gold'),
                 fontSize: t.type('small'),
               ),
             ),
@@ -341,5 +363,57 @@ class _Button extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+/// Pause/Resume plus the bot's word on the state. Draws nothing when the bot has no pause route.
+class _PauseBar extends StatelessWidget {
+  const _PauseBar({required this.model});
+  final PauseModel model;
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: model,
+    builder: (c, _) {
+      final v = model.view;
+      if (!model.available || v == null) return const SizedBox.shrink();
+      final t = TokenScope.of(c);
+      final off = v.paused || v.goingHome;
+      final word = v.paused
+          ? (v.frozen ? 'Paused: the game is frozen' : 'Paused')
+          : v.goingHome
+          ? 'Going home, then pausing'
+          : '';
+      final line = model.note.isNotEmpty
+          ? model.note
+          : (v.error.isNotEmpty && !off ? v.error : word);
+      return Padding(
+        padding: EdgeInsets.only(top: t.space('x2')),
+        child: Row(
+          children: [
+            _Button(
+              model.busy ? 'Working...' : (off ? 'Resume' : 'Pause'),
+              t,
+              model.busy ? null : model.toggle,
+            ),
+            if (line.isNotEmpty)
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(left: t.space('x2')),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      line,
+                      style: TextStyle(
+                        color: t.color(off ? 'warn' : 'textDim'),
+                        fontSize: t.type('small'),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+    },
   );
 }

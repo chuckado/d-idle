@@ -65,8 +65,10 @@ func TestAssassinBurstOfSpeedFivePointsBy11(t *testing.T) {
 	if got := skillPoints(t, tbl, "Fire Trauma", 11); got != 5 {
 		t.Errorf("Fire Blast by clvl 11: %d, want 5", got)
 	}
-	if got := skillPoints(t, tbl, "Wake of Fire Sentry", 30); got != 20 {
-		t.Errorf("Wake of Fire by clvl 30: %d, want 20", got)
+	// reqlevel 12 and the game.exe per-skill cap (clvl >= reqlevel + points held, decomp71 V) allow 19 at clvl 30; the
+	// twentieth point of the old guide is not buyable, so clvl 30 puts it into Fire Trauma (8).
+	if got := skillPoints(t, tbl, "Wake of Fire Sentry", 30); got != 19 {
+		t.Errorf("Wake of Fire by clvl 30: %d, want 19", got)
 	}
 }
 

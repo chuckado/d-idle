@@ -20,6 +20,7 @@
 package buildlint
 
 import (
+	"d2lod-bot/internal/plandata"
 	"encoding/json"
 	"fmt"
 	"regexp"
@@ -260,7 +261,7 @@ func LintBuild(t Tables, b Build) []Violation {
 				}
 			}
 			if ok && (held[s.Skill] > 0 || s.Points > 1) {
-				if need := sk.ReqLevel + held[s.Skill] + s.Points - 1; r.Clvl < need {
+				if need := plandata.SkillCapClvl(sk.ReqLevel, held[s.Skill]+s.Points); r.Clvl < need {
 					n := len(out)
 					add(r.Clvl, RuleCap, s.Skill, "%s holds %d at clvl %d, the cap is %d (needs clvl %d)", s.Skill, held[s.Skill]+s.Points, r.Clvl, r.Clvl-sk.ReqLevel+1, need)
 					if len(out) > n {

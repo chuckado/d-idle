@@ -124,6 +124,9 @@ class LiveViewModel extends ChangeNotifier {
     return [...add, ...old].take(feedKeep).toList();
   }
 
+  /// True while a press is in flight: the needs buttons draw disabled.
+  bool get posting => _posting;
+
   /// The player pressed [v]. Without a token nothing is sent. Returns after the post settles.
   Future<void> press(Verb v) async {
     if (_posting) return;
@@ -133,6 +136,7 @@ class LiveViewModel extends ChangeNotifier {
       return;
     }
     _posting = true;
+    notifyListeners();
     try {
       await api.post(v);
       actionMsg = '${v.label}: sent';

@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"d2lod-bot/internal/leveler"
+	"d2lod-bot/internal/plandata"
 )
 
 // StatPerLevel is the stat points per level up (V: every row of the repo's plan tables sums to 5).
@@ -79,8 +80,9 @@ func Expand(b *Build, rules Rules) (*Expansion, error) {
 		return nil, err
 	}
 	rows := e.run(2, last, 0, statRows)
-	out.Pre = rows
-	out.Unplaced = e.unplaced()
+	var late []string
+	out.Pre, late = deferByCap(rows, nil, e, rules)
+	out.Unplaced = append(e.unplaced(), late...)
 	if b.RespecAt == nil {
 		return out, nil
 	}
@@ -92,8 +94,8 @@ func Expand(b *Build, rules Rules) (*Expansion, error) {
 	// the respec level's row holds the whole refunded pool; later rows continue from it
 	post := e2.run(last, MaxClvl, earnedSkill(b.Quest, last), statRows)
 	out.Pool = post[0].Skills
-	out.Post = post[1:]
-	out.Unplaced = e2.unplaced()
+	out.Post, late = deferByCap(post[1:], post[0].Skills, e2, rules)
+	out.Unplaced = append(e2.unplaced(), late...)
 	return out, nil
 }
 
@@ -173,6 +175,26 @@ func (e *engine) ready(s *step, clvl int) bool {
 		}
 	}
 	return true
+}
+
+// gated reports whether a point of skill still waits for its prerequisite skills or its goal's "after" gate under the
+// levels held, which a point moved later by the cap can leave unmet.
+func (e *engine) gated(skill string, held map[string]int) bool {
+	for _, s := range e.steps {
+		if s.skill != skill {
+			continue
+		}
+		if s.after != nil && held[canon(e.steps, s.after.Skill)] < s.after.Level {
+			return true
+		}
+		for _, r := range s.info.ReqSkills {
+			if held[canon(e.steps, r)] < 1 {
+				return true
+			}
+		}
+		return false
+	}
+	return false
 }
 
 // canon maps a case-variant name to the canonical one used by the steps (names in After/ReqSkills may differ in case).
@@ -306,4 +328,60 @@ func Cumulative(rows []leveler.Row, clvl int) (map[string]int, [4]int) {
 		}
 	}
 	return sk, at
+}
+
+type capPoint struct{ skill, quest string }
+
+// deferByCap applies game.exe's per-skill cap (plandata.SkillCapClvl) to rows spent as if there were none: a point
+// the cap refuses moves to the first level that allows it, ahead of that level's own points; nothing is pulled
+// forward, and level points are placed before quest points, so a quest point is the one that waits.
+// start is the pool already held (after a respec). Points the cap never allows by clvl 99 are returned as "skill n".
+func deferByCap(rows []leveler.Row, start []leveler.SkillPts, e *engine, rules Rules) ([]leveler.Row, []string) {
+	held := map[string]int{}
+	for _, s := range start {
+		held[s.Skill] += s.Points
+	}
+	var carry []capPoint
+	out := make([]leveler.Row, 0, len(rows))
+	for _, r := range rows {
+		cand := append([]capPoint{}, carry...)
+		for _, s := range r.Skills {
+			for i := 0; i < s.Points; i++ {
+				cand = append(cand, capPoint{s.Skill, s.Quest})
+			}
+		}
+		nr, next, h := placeCapped(r, cand, held, e, rules)
+		held, carry = h, next
+		out = append(out, nr)
+	}
+	var late []string
+	for _, c := range carry {
+		held[c.skill]++
+		late = append(late, fmt.Sprintf("%s %d", c.skill, held[c.skill]))
+	}
+	return out, late
+}
+
+// placeCapped puts cand into row r in order, deferring what the cap refuses. held is not modified.
+func placeCapped(r leveler.Row, cand []capPoint, held map[string]int, e *engine, rules Rules) (nr leveler.Row, carry []capPoint, h map[string]int) {
+	h = map[string]int{}
+	for k, v := range held {
+		h[k] = v
+	}
+	nr = r
+	nr.Skills = nil
+	for _, c := range cand {
+		in, ok := rules.Skill(c.skill)
+		if ok && (r.Clvl < plandata.SkillCapClvl(in.ReqLevel, h[c.skill]+1) || e.gated(c.skill, h)) {
+			carry = append(carry, c)
+			continue
+		}
+		h[c.skill]++
+		if n := len(nr.Skills); n > 0 && nr.Skills[n-1].Skill == c.skill && nr.Skills[n-1].Quest == c.quest {
+			nr.Skills[n-1].Points++
+		} else {
+			nr.Skills = append(nr.Skills, leveler.SkillPts{Skill: c.skill, Points: 1, Quest: c.quest})
+		}
+	}
+	return nr, carry, h
 }

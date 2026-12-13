@@ -144,8 +144,9 @@ func TestExpandBankingAndPrereqs(t *testing.T) {
 	if at17["Blessed Hammer"] != 0 {
 		t.Errorf("Blessed Hammer before reqlevel: %v", at17)
 	}
-	if at18["Blessed Hammer"] < 5 || at18["Holy Bolt"] != 1 {
-		t.Errorf("banked points not spent at 18 with Holy Bolt prerequisite: %v", at18)
+	// the cap (clvl >= reqlevel + points held) lets one Blessed Hammer point in at 18; the banked rest waits
+	if at18["Blessed Hammer"] != 1 || at18["Holy Bolt"] != 1 {
+		t.Errorf("one Blessed Hammer point at 18 with the Holy Bolt prerequisite: %v", at18)
 	}
 	// prerequisites are added as late as possible: Holy Bolt (reqlevel 6) is NOT bought at 6 but with Blessed Hammer.
 	if skillAt(e.Pre, 17)["Holy Bolt"] != 0 {
@@ -198,8 +199,9 @@ func TestPhasesWithoutRespec(t *testing.T) {
 	if skillAt(e.Pre, 17)["Fire Bolt"] != 12 || skillAt(e.Pre, 17)["Fire Ball"] != 0 {
 		t.Errorf("clvl 17: %v", skillAt(e.Pre, 17))
 	}
-	// Fire Bolt stopped at 12 hard points; the 5 points earned at clvl 14..18 bank and go into Fire Ball at 18
-	if got := skillAt(e.Pre, 18); got["Fire Ball"] != 5 || got["Fire Bolt"] != 12 {
+	// Fire Bolt stopped at 12 hard points; the points earned at clvl 14..18 bank, and Fire Ball (reqlevel 18) takes only
+	// the first of them at 18 (the cap lets the nth point in at reqlevel+n-1)
+	if got := skillAt(e.Pre, 18); got["Fire Ball"] != 1 || got["Fire Bolt"] != 12 {
 		t.Errorf("clvl 18: %v", got)
 	}
 	// the later top-level Fire Bolt to 20 only opens after Fire Ball 20.
@@ -385,4 +387,41 @@ func TestStdQuestsTotal(t *testing.T) {
 		t.Errorf("std quests %d, max %d", n, MaxQuestSkill)
 	}
 	var _ = json.Marshal
+}
+
+// Every fixture expansion obeys game.exe's per-skill cap (the nth point needs clvl >= reqlevel+n-1) and never buys a
+// skill before its prerequisite; points the cap holds back are deferred, not pulled forward into another skill.
+func TestExpandObeysSkillCap(t *testing.T) {
+	files, _ := filepath.Glob("testdata/*.json")
+	for _, f := range files {
+		raw, _ := os.ReadFile(f)
+		b, err := Parse(raw)
+		if err != nil {
+			continue
+		}
+		e, err := Expand(b, fixtureRules{})
+		if err != nil {
+			continue
+		}
+		held := map[string]int{}
+		check := func(rows []leveler.Row) {
+			for _, r := range rows {
+				for _, s := range r.Skills {
+					in, _ := fixtureRules{}.Skill(s.Skill)
+					for i := 0; i < s.Points; i++ {
+						held[s.Skill]++
+						if need := plandata.SkillCapClvl(in.ReqLevel, held[s.Skill]); r.Clvl < need {
+							t.Errorf("%s: %s point %d at clvl %d, cap needs %d", f, s.Skill, held[s.Skill], r.Clvl, need)
+						}
+					}
+				}
+			}
+		}
+		check(e.Pre)
+		held = map[string]int{} // a respec refunds everything; the pool is the allocation at the respec level
+		for _, s := range e.Pool {
+			held[s.Skill] += s.Points
+		}
+		check(e.Post)
+	}
 }
