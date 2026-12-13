@@ -539,6 +539,7 @@
 | uigo | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/background.go`<br>`docs/ui-go-side.md`<br>`internal/watch/capture.go`<br>`internal/watch/video_test.go`<br>`cmd/d2bot/ladder.go`<br>`internal/watch/glance.go`<br>`internal/watch/glance_test.go`<br>`internal/watch/testdata/glance/*`<br>`internal/watch/update.go`<br>`internal/watch/update_test.go`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`cmd/d2dview/frames.go`<br>`cmd/d2dview/pacing_test.go`<br>`cmd/d2dview/fps_test.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/tapvideo_test.go`<br>`cmd/didlebundle/drift_test.go` | - |
 | vspike | proposed | - | `docs/research/video-transport-spike-2026-12-13.md`<br>`docs/research/data/video-spike` | - |
 | uigo2 | proposed | - | `cmd/didlebundle/uiaddr.go`<br>`cmd/didlebundle/uiaddr_test.go`<br>`cmd/didlebundle/main.go`<br>`docs/ui-go-side.md` | - |
+| uigo3 | proposed | - | `cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -598,6 +599,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9cb080b54 12-13 15:16 `Merge agent/uigo3: uigo3: Windows CI red fix` (uigo3)
 - 0893e9b83 12-13 14:49 `Merge agent/vspike: vspike: transport spike doc and data` (vspike)
 - feda716d3 12-13 14:47 `Merge branch 'main' into vspike` (-)
 - c6abfccae 12-13 14:36 `Merge agent/uigo2: uigo2: launcher writes ui-addr file` (uigo2)
@@ -607,5 +609,4 @@
 - e428863b0 12-13 14:18 `Merge agent/uigo: agent/uigo` (uigo)
 - e87dee1f9 12-13 14:16 `Merge branch 'main' into uigo` (-)
 - 2ca79be1d 12-13 14:16 `Merge agent/uiact: agent/uiact` (uiact)
-- a01182fec 12-13 14:15 `Merge branch 'main' into uiact` (-)
 <!-- statusgen:end -->

@@ -360,8 +360,10 @@ cmd/didlebundle/tapvideo_test.go  credit-runner  uigo
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/didlebundle/uiaddr.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
+cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
+cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
 cmd/didlepack/  credit-runner  uisign
 cmd/didlepack/ui.go  credit-runner  updharden
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
