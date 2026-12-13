@@ -530,6 +530,7 @@
 | uifeed | proposed | - | `ui/` | - |
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | tyraellinux | proposed | - | `docs/probes/act2-tyrael-linux-2026-12-13.md` | - |
+| uislice | proposed | - | `ui/` | - |
 | uiart | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/art`<br>`ui/test/art_test.dart` | - |
 | livegame | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live_view/`<br>`ui/test/video_panel_test.dart`<br>`ui/test/live_view_test.dart`<br>`ui/test/live_fps_test.dart` | - |
 | uirc | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/data/connection.dart`<br>`ui/lib/main.dart`<br>`ui/tools/`<br>`ui/macos/`<br>`ui/pubspec.yaml`<br>`ui/test/rc_test.dart`<br>`docs/ui-rc.md` | - |
@@ -595,14 +596,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3e63bea5c 12-13 14:36 `Merge agent/uislice-1: uislice-1: connection banner advice+retry, errorKind, about line` (uislice-1)
+- 0272fdce3 12-13 14:25 `Merge branch 'main' into uislice-1` (-)
 - e428863b0 12-13 14:18 `Merge agent/uigo: agent/uigo` (uigo)
 - e87dee1f9 12-13 14:16 `Merge branch 'main' into uigo` (-)
 - 2ca79be1d 12-13 14:16 `Merge agent/uiact: agent/uiact` (uiact)
 - a01182fec 12-13 14:15 `Merge branch 'main' into uiact` (-)
 - add58c67a 12-13 14:14 `Merge agent/tyrael-linux: agent/tyrael-linux` (tyrael-linux)
+- c3784220f 12-13 14:13 `Merge origin/main into uislice: HeroSheet replaces my status/plan cards` (-)
 - 41a05305f 12-13 14:13 `Merge branch 'main' into tyrael-linux` (-)
 - 819ff79d9 12-13 14:12 `Merge agent/uiart: agent/uiart` (uiart)
-- 1a6b3c1eb 12-13 14:11 `Merge branch 'main' into uiart` (-)
-- a36584603 12-13 14:11 `Merge agent/uihero: uihero: health strip detail, progress line, HeroSheet, characters/journal/alerts polish` (uihero)
-- 879363a61 12-13 14:09 `Merge branch 'main' into uihero` (-)
 <!-- statusgen:end -->
