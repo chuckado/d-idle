@@ -22,6 +22,8 @@ owns:
   - "cmd/d2scenario/tap_test.go"
   - "tools/provingground/scenarios/act1more.json"
   - "tools/provingground/scenarios/questdrill.json"
+  - "internal/town/choice.go"
+  - "internal/town/choice_test.go"
 exclusive: []
 contracts: []
 ---

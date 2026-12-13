@@ -139,3 +139,30 @@ func TestWalkToService(t *testing.T) {
 		t.Fatalf("act 5 service from act 1: %v", err)
 	}
 }
+
+// The Horadric Malus is a plain weapon base, but Charsi takes it before the imbue: it must never be offered (run
+// 20261213-000142-271236-33d564, act1.tools.malus: the stand-in player picked the Malus, the spend then never found it and
+// the reward stayed unspent). Two builds.
+func TestChoiceCandidatesSkipQuestItems(t *testing.T) {
+	geartest.Need(t)
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		r := larzukRig(t)
+		r.W.Player.Class = class
+		qui := packItem(r, "qui", d2.QualityNormal, 0, 0)
+		malus := packItem(r, "hdm", d2.QualityNormal, 4, 0)
+		for _, svc := range []string{town.ChoiceImbue, town.ChoiceSockets} {
+			cs, err := r.T.ChoiceCandidates(svc)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, id := range choiceIDs(cs) {
+				if id == malus.ID {
+					t.Fatalf("%v %s: the Horadric Malus is offered: %v", class, svc, choiceIDs(cs))
+				}
+			}
+			if svc == town.ChoiceImbue && !sameSet(choiceIDs(cs), []uint32{qui.ID}) {
+				t.Fatalf("%v imbue: got %v want just the armor %d", class, choiceIDs(cs), qui.ID)
+			}
+		}
+	}
+}
