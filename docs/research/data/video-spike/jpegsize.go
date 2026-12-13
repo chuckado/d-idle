@@ -66,6 +66,7 @@ func cpu() time.Duration {
 func main() {
 	dir := flag.String("dir", "/tmp/vs/frames", "ppm dir")
 	qs := flag.String("q", "50,65,72,85", "qualities")
+	dump := flag.String("dump", "", "also write the first rep of the last quality as JPEG files here (for SSIM)")
 	reps := flag.Int("reps", 3, "encode repetitions per frame for the CPU figure")
 	flag.Parse()
 	files, _ := filepath.Glob(filepath.Join(*dir, "*.ppm"))
@@ -89,6 +90,10 @@ func main() {
 				buf.Reset()
 				jpeg.Encode(&buf, im, &jpeg.Options{Quality: q})
 				n++
+				if r == 0 && *dump != "" {
+					os.MkdirAll(*dump, 0o755)
+					os.WriteFile(filepath.Join(*dump, fmt.Sprintf("%04d.jpg", i)), buf.Bytes(), 0o644)
+				}
 				if r == 0 {
 					by[scene[i]] = append(by[scene[i]], buf.Len())
 					all = append(all, buf.Len())
