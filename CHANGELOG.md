@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- land019 piece 7: Barbarian SME changes (barb019d) and the past30c Nightmare bands <!--sg:agent/land019-p7-->
 - land019 piece 6: displayed resist penalty applied once and potion policy A <!--sg:agent/land019-p6-->
 - Merge branch 'main' into task-74338 <!--sg:agent/tyraeldoor2-->
 - land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens <!--sg:agent/land019-p5-->
