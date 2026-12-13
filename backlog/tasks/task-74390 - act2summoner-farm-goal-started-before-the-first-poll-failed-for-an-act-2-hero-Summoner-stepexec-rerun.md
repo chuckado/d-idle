@@ -22,16 +22,17 @@ owns:
   - "docs/probes/act2-summoner-2026-12-13.md"
 exclusive: []
 contracts: []
+result: "Palace Cellar step ground GREEN 2/3 (run 20261213-144128) after fixing Runner.actAllowed (a --goals farm goal for an act 2 area failed at start before the first poll, the hero idled in the Harem pack); not class-specific. drill.act2.summoner.stepexec judged RED 0/3 (run 20261213-144314): the Arcane Sanctuary walk without Teleport stalls at the arrival pocket or times out, open. Lab engine, CHEATED setup, writes after start 0, not verified on the real game. docs/probes/act2-summoner-2026-12-13.md."
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: the Palace Cellar step ground and the Summoner stepexec drill were RED. Done when: causes found, the first fixed, both judged.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 travel_palace_cellar step ground GREEN 2/3 on Paladin seed 11
-- [ ] #2 drill.act2.summoner.stepexec rerun and judged
+- [x] #1 travel_palace_cellar step ground GREEN 2/3 on Paladin seed 11
+- [x] #2 drill.act2.summoner.stepexec rerun and judged
 <!-- AC:END -->
