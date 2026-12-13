@@ -37,20 +37,21 @@ owns:
   - "ui/test/hero_panel_golden_test.dart"
   - "ui/test/goldens/macos"
 exclusive: []
+result: "Shell is the home route under a Navigator (video Fullscreen button now shows); Vault Sell (sellquote, then confirm with ack), Equip and Identify (gold, confirm) on the cursor item; mercenary Claim, Revive (confirm) and Cancel in the Hero section and HeroPanel; ui-addr file fallback re-read per request. flutter analyze clean and 323 tests pass on the lab Mac after merging origin/main. NOT verified against a live bot."
 contracts: []
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: the RC must do more than read and show a live view. Done when: the five criteria below hold.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Shell sits under a Navigator; video Fullscreen works (widget test)
-- [ ] #2 Vault Sell (quote then confirm), Equip, Identify with gold confirm, keyboard-reachable, bot words shown
-- [ ] #3 Hero panel merc Claim and Revive buttons
-- [ ] #4 ui-addr file fallback read on each connect; Go side written as a request
-- [ ] #5 goldens regenerated on the Mac and flutter test passes
+- [x] #1 Shell sits under a Navigator; video Fullscreen works (widget test)
+- [x] #2 Vault Sell (quote then confirm), Equip, Identify with gold confirm, keyboard-reachable, bot words shown
+- [x] #3 Hero panel merc Claim and Revive buttons
+- [x] #4 ui-addr file fallback read on each connect; Go side written as a request
+- [x] #5 goldens regenerated on the Mac and flutter test passes
 <!-- AC:END -->
