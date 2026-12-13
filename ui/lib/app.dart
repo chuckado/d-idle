@@ -63,7 +63,7 @@ class Services {
       liveVm: LiveViewModel(live, liveApi),
       pause: PauseModel(() => api.getJson('/api/pause'), liveApi),
       makeVideo: () => HttpFrameSource(api),
-      makeVault: () => VaultModel(api, session: session),
+      makeVault: () => VaultModel(api, session: session, actions: liveApi),
       makeQuests: () => QuestsModel(api, session: session, actions: liveApi),
       makeAlerts: () => AlertsModel(api, session: session),
       makeJournal: () => JournalModel(api, session: session),

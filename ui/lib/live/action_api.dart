@@ -8,6 +8,7 @@ class ActionReply {
     this.already = false,
     this.code = '',
     this.reason = '',
+    this.body = const {},
   });
 
   /// Reads the reply JSON of the quest, pause and update routes (`ok`, `pending`, `already`, `code`, `reason` or `error`).
@@ -20,12 +21,16 @@ class ActionReply {
       already: m['already'] as bool? ?? false,
       code: m['code'] as String? ?? '',
       reason: (m['reason'] ?? m['error']) as String? ?? '',
+      body: m.cast<String, dynamic>(),
     );
   }
 
   final int status;
   final bool ok, pending, already;
   final String code, reason;
+
+  /// The whole reply object, for routes that answer more than the common fields (the vault's sale, quote and failures).
+  final Map<String, dynamic> body;
 
   /// One line for the player: the bot's words when it gave some, else a plain fallback.
   String line(String label) {
