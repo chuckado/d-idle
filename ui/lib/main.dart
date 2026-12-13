@@ -11,6 +11,7 @@ import 'package:flutter/widgets.dart';
 
 import 'app.dart';
 import 'data/client.dart';
+import 'data/connection.dart';
 import 'data/token.dart';
 import 'live/live_main.dart' show shootLive;
 import 'panels/shell.dart' show parseInitialSection;
@@ -18,13 +19,21 @@ import 'panels/vault.dart';
 import 'shot.dart';
 import 'theme/tokens.dart';
 
-Future<void> main() async {
+Future<void> main(List<String> args) async {
+  final about = AboutInfo.load();
+  if (args.contains('--version')) {
+    stdout.writeln(about.line);
+    exit(0);
+  }
   WidgetsFlutterBinding.ensureInitialized();
   final env = Platform.environment;
   final tokens = Tokens.parse(
     await rootBundle.loadString('assets/tokens.json'),
   );
   final cenv = ClientEnv.withLegacy(env, note: (m) => stderr.writeln(m));
+  stderr.writeln(
+    '${about.line}: watch API ${cenv.addr}, token ${cenv.token().isEmpty ? "not set" : "set"}',
+  );
   final out = env['SHOT_OUT'];
   if (env['D2_BENCH'] == 'vault') {
     runVaultBench(tokens);
