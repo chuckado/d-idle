@@ -125,14 +125,28 @@ func duriel() *Script {
 			{Name: "east", Pos: Pt{12, 12}, Rel: true},
 		},
 		Kite:     &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
-		Hazards:  []Hazard{NoPotionLowLife(35), ColdAura(7, 12, 55), RaisedAdds(4, 10, 8*time.Second)},
+		Hazards:  []Hazard{NoPotionLowLife(35), ColdAuraReach(durielAuraReach, 12), RaisedAdds(4, 10, 8*time.Second)},
 		MinLevel: [3]int{24, 50, 70},
 		Timeout:  15 * time.Minute, PostKillWait: 3 * time.Second,
 		Loot: LootSpec{Radius: 30, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
 	})
 }
 
-// ColdAura steps away from the boss while it stands within near subtiles and life is under pct: Duriel's Holy Freeze
+// durielAuraReach is the subtile reach of Duriel's Holy Freeze for the step-away rule. U: 7 is the old guess; decomp64 B3
+// reads 10 to 11 (level 5/5/6, decomp58c) but the D6 emulator differential has not run, so the number stays until it does.
+const durielAuraReach = 7
+
+// ColdAuraReach steps away whenever the boss stands within reach subtiles, at any life: game.exe starts Holy Freeze at
+// the first think (FUN_005f67b0, decomp64 B3, S) and slows movement, attack and cast rate regardless of life. Same cooldown
+// as ColdAura so the script does not dance instead of attacking.
+func ColdAuraReach(reach, away int) Hazard {
+	return Hazard{Name: "cold-aura", Cooldown: 4 * time.Second, Do: Response{Kind: RespStepAway, Radius: away},
+		Detect: func(c Ctx) bool {
+			return c.Boss != nil && c.Boss.Alive() && c.V.Pos.Dist(c.Boss.Pos) <= reach
+		}}
+}
+
+// ColdAura steps away from the boss while it stands within near subtiles and life is under pct (still used by Izual, act4.go): Duriel's Holy Freeze
 // chills and slows in melee range, so a hurt, chilled character leaves the aura instead of trading blows. Cooldown
 // stops the script from dancing instead of attacking. U: the aura radius (near) and whether the chill state can be
 // read (it cannot yet, so life stands in for it). UNVERIFIED/WRONG BASIS: see decomp64 B3: the duriel() radius 7 is
