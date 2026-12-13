@@ -25,7 +25,12 @@ class FakeActions implements ActionApi {
 VaultItem item({bool identified = true}) =>
     VaultItem({'id': 'a1', 'name': 'Grand Charm', 'identified': identified});
 
-Future<void> pump(WidgetTester t, FakeActions a, VaultItem? it) async {
+Future<void> pump(
+  WidgetTester t,
+  FakeActions a,
+  VaultItem? it, {
+  WearSet? wear,
+}) async {
   var changed = 0;
   await t.pumpWidget(
     TokenScope(
@@ -36,7 +41,12 @@ Future<void> pump(WidgetTester t, FakeActions a, VaultItem? it) async {
           color: const Color(0xFF000000),
           pageRouteBuilder: <T>(s, b) =>
               PageRouteBuilder<T>(settings: s, pageBuilder: (c, _, _) => b(c)),
-          home: VaultActionBar(api: a, item: it, onChanged: () => changed++),
+          home: VaultActionBar(
+            api: a,
+            item: it,
+            wear: wear,
+            onChanged: () => changed++,
+          ),
         ),
       ),
     ),
@@ -149,5 +159,97 @@ void main() {
     await pump(t, FakeActions(), null);
     await t.tap(find.byKey(const ValueKey('vault-sell')));
     await t.pump();
+  });
+
+  testWidgets('a ring offers left and right and sends the chosen slot', (
+    t,
+  ) async {
+    final a = FakeActions();
+    await pump(
+      t,
+      a,
+      VaultItem({'id': 'r1', 'name': 'Raven Frost', 'kind': 'ring'}),
+    );
+    expect(find.byKey(const ValueKey('vault-equip')), findsNothing);
+    await t.tap(find.byKey(const ValueKey('vault-equip-right')));
+    await t.pump();
+    expect(a.sent.single.$2, {
+      'ids': ['r1'],
+      'slot': 'right',
+    });
+  });
+
+  testWidgets('pin and unpin follow the item and show the server words', (
+    t,
+  ) async {
+    final a = FakeActions()
+      ..replies['/api/vault/pin'] = ActionReply.parse(409, {
+        'ok': false,
+        'failed': [
+          {'id': 'a1', 'code': 'pincap', 'error': 'pin limit reached'},
+        ],
+      });
+    await pump(t, a, item());
+    await t.tap(find.byKey(const ValueKey('vault-pin')));
+    await t.pump();
+    expect(a.sent.single.$1, '/api/vault/pin');
+    expect(find.text('Pin: pin limit reached'), findsOneWidget);
+    final b = FakeActions();
+    await pump(t, b, VaultItem({'id': 'a1', 'name': 'X', 'pin': true}));
+    expect(find.text('Unpin'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('vault-pin')));
+    await t.pump();
+    expect(b.sent.single.$1, '/api/vault/unpin');
+  });
+
+  testWidgets('discard asks first and sends confirm only on the second tap', (
+    t,
+  ) async {
+    final a = FakeActions();
+    await pump(t, a, item());
+    await t.tap(find.byKey(const ValueKey('vault-discard')));
+    await t.pump();
+    expect(a.sent, isEmpty);
+    expect(find.textContaining('Discard Grand Charm'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('vault-cancel')));
+    await t.pump();
+    expect(a.sent, isEmpty);
+    await t.tap(find.byKey(const ValueKey('vault-discard')));
+    await t.pump();
+    await t.tap(find.byKey(const ValueKey('vault-confirm')));
+    await t.pump();
+    expect(a.sent.single.$1, '/api/vault/discard');
+    expect(a.sent.single.$2, {
+      'ids': ['a1'],
+      'confirm': true,
+    });
+  });
+
+  testWidgets('wear set collects pieces, confirms, then posts all ids', (
+    t,
+  ) async {
+    final w = WearSet()
+      ..toggle(VaultItem({'id': 'h1', 'name': 'Helm'}))
+      ..toggle(VaultItem({'id': 'b1', 'name': 'Boots'}));
+    final a = FakeActions()
+      ..replies['/api/vault/equip'] = ActionReply.parse(200, {
+        'ok': false,
+        'done': ['h1'],
+        'failed': [
+          {'id': 'b1', 'code': 'level', 'error': 'needs level 40'},
+        ],
+      });
+    await pump(t, a, item(), wear: w);
+    expect(find.text('Wear set (2)'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('vault-wear-set')));
+    await t.pump();
+    expect(a.sent, isEmpty);
+    await t.tap(find.byKey(const ValueKey('vault-confirm')));
+    await t.pump();
+    expect(a.sent.single.$2!['ids'], ['h1', 'b1']);
+    expect(
+      find.textContaining('Left in the vault: needs level 40'),
+      findsOneWidget,
+    );
   });
 }
