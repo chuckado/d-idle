@@ -529,6 +529,7 @@
 | uitrip | proposed | - | `docs/research/ui-tripwires-2026-12-13.md`<br>`ui/test/tripwire_test.dart` | - |
 | uifeed | proposed | - | `ui/` | - |
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| uirc | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/data/connection.dart`<br>`ui/lib/main.dart`<br>`ui/tools/`<br>`ui/macos/`<br>`ui/pubspec.yaml`<br>`ui/test/rc_test.dart`<br>`docs/ui-rc.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -588,6 +589,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1a00ac2d6 12-13 14:02 `Merge agent/uirc: uirc: RC checklist, token file fallback, connection advice, mac.sh app/dmg` (uirc)
 - d9b7e80aa 12-13 12:56 `Merge agent/ui-quests-settings: uifeed: feed rarity colour, null gold shows ?, test import fix` (ui-quests-settings)
 - 1116f87ad 12-13 12:54 `Merge branch 'main' into TASK-74370` (-)
 - ce00e7899 12-13 12:19 `Merge agent/casterband: casterband: SME caster band for all families, Barbarian band overlap fixed (hash 06c3ea44b075)` (casterband)
@@ -597,5 +599,4 @@
 - 3466ffb2b 12-13 02:54 `land019 piece 10a: merge agent/elsidedmg (TASK-1874)` (-)
 - be91e6304 12-13 02:24 `Merge agent/land019-p9: land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column` (land019-p9)
 - 6828621d7 12-13 01:39 `land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column` (-)
-- 5e041126d 12-13 01:39 `land019 piece 9a: merge agent/pinwire (pinFight from the fight loop, TASK-74319)` (-)
 <!-- statusgen:end -->
