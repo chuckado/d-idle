@@ -6441,11 +6441,7 @@
      },
      {
       "record": 14,
-      "word": 1
-     },
-     {
-      "record": 15,
-      "word": 1
+      "word": 8232
      },
      {
       "record": 4,
@@ -6512,7 +6508,7 @@
     "rooms_up": true
    },
    "trigger": {
-    "goals": "reach:30",
+    "goals": "reach:45",
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
@@ -6537,7 +6533,7 @@
      3
     ]
    },
-   "provenance": "CHEATED: start in Lut Gholein (area 40, rooms up so Meshif exists), level 30, gold, the Act 1 and 2 quest words including Duriel and the Seven Tombs by SETUP verbs. Mechanics only. U: the exact record numbers (copied from drill.act2.duriel and drill.act3.council plus 14).",
+   "provenance": "CHEATED: start in Lut Gholein (area 40, rooms up so Meshif exists), level 30, gold, the Act 1 and 2 quest words and the Seven Tombs word 0x2028 (Duriel dead 0x0020, Tyrael's line 0x2008: the word game.exe holds after Tyrael, V run decomp75 chain 0x0020, 0x2028, 0x2030, 0x2021) by SETUP verbs before the run start. The lab engine does not open Tyrael's door after Duriel dies (docs/research/decomp-tyrael-door-2026-12-12.md), so the drill starts after that point and covers Jerhyn, Meshif and the sail only. Mechanics only. Record 14 is the Seven Tombs (questspec act2.json).",
    "notes": "Card W-HOP and hopreview (docs/probes/act-hop-review-2026-12-10.md): the Meshif hop had no dedicated drill. Also settles hopgate G2/G3 when run with a probe: whether Tyrael's talk in the tomb sets quest 14 bit 0 (set 0x200a on record 14, open Meshif, read the row) is NOT tested here, needs a fork drill. The earned proof of the Act 1 to Act 2 sail is level.fresh-act2 (and level.fresh-act2-sorc), not this row.",
    "assert": [
     {
@@ -6550,7 +6546,201 @@
      "kind": "log_line",
      "pattern": "^Entered Kurast Docktown",
      "min": 1,
-     "why": "the hero reached Act 3 (live act read; same string as drill.act3.council)"
+     "why": "arrival in Kurast Docktown (area 75, Act 3 town): the area change is logged the moment the sail lands (V run 20261212-201045-33b878: the bot then takes the Lut Gholein waypoint back for its farm goal, so the end state area is not 75 and area_is would be wrong)"
+    },
+    {
+     "kind": "quest_bits",
+     "record": 14,
+     "set": 1,
+     "why": "Meshif's line set bit 0 of the Seven Tombs word (the sail happened in the game's own quest state)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "drill.act2.sail.pending",
+   "title": "Act 2 hop with the reward-pending bit: Jerhyn, Meshif and the sail to Kurast Docktown (board gate opened by SETUP)",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "act2_done",
+    "chunk": "sail_east"
+   },
+   "step": {
+    "action": "talk",
+    "target": "Meshif",
+    "nodes": [
+     "travel_harbor",
+     "talk_meshif"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [
+    "quest.act2_done.sail_east"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 40,
+    "level": 30,
+    "gold": 6000,
+    "waypoints": [
+     1,
+     -1
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 9,
+      "word": 1
+     },
+     {
+      "record": 10,
+      "word": 3080
+     },
+     {
+      "record": 11,
+      "word": 1
+     },
+     {
+      "record": 13,
+      "word": 1
+     },
+     {
+      "record": 14,
+      "word": 8234
+     },
+     {
+      "record": 4,
+      "word": 8209
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ],
+    "merc": 0,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 90
+     },
+     {
+      "stat": 2,
+      "value": 60
+     },
+     {
+      "stat": 7,
+      "value": 307200
+     },
+     {
+      "stat": 6,
+      "value": 307200
+     }
+    ],
+    "rooms_up": true
+   },
+   "trigger": {
+    "goals": "reach:45",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "sail_east"
+    ]
+   },
+   "budget": {
+    "virtual_min": 30
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: as drill.act2.sail, but the Seven Tombs word is 0x202a: the 0x2028 of Tyrael plus the reward-pending bit 0x0002. That bit is NOT what game.exe or the lab engine write (V decomp75: bits 5, 13, 3, 4, 0 only); it stands in for the board-gate fix so Jerhyn, Meshif and the sail are tested on their own. Mechanics only. drill.act2.sail (word 0x2028) is the faithful row and is RED while the board stays locked.",
+   "notes": "Companion of drill.act2.sail (card act2tests). GREEN here and RED there means the only fault is the board gate (internal/questboard/state.go lockedBy reading the Seven Tombs as Started).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "sail east",
+     "min": 1,
+     "why": "U night plan row 4: the Meshif pick is logged"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Kurast Docktown",
+     "min": 1,
+     "why": "arrival in Kurast Docktown (area 75, Act 3 town): the area change is logged the moment the sail lands (V run 20261212-201045-33b878: the bot then takes the Lut Gholein waypoint back for its farm goal, so the end state area is not 75 and area_is would be wrong)"
+    },
+    {
+     "kind": "quest_bits",
+     "record": 14,
+     "set": 1,
+     "why": "Meshif's line set bit 0 of the Seven Tombs word (the sail happened in the game's own quest state)"
     },
     {
      "kind": "log_line",
