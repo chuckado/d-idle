@@ -203,9 +203,13 @@ func (r Rows) MayEnter(v View, area int, p Purpose) Verdict {
 	return Allow
 }
 
+// LeanBelowLevel: from this clvl the lean rule no longer applies (card deathrules R3, owner decision 2026-12-11; bot.leanBelowLevel
+// holds the same 13). A constant, not a data field: a field would change the config hash.
+const LeanBelowLevel = 13
+
 // IsLean: no town portal and fewer healing potions than the lean row: the walk home is the hero's only way out of a field.
 func (r Rows) IsLean(v View) bool {
-	return v.Normal && r.Lean.PotionsBelow > 0 && !v.HasTP && v.Healing < r.Lean.PotionsBelow
+	return v.Normal && v.Level < LeanBelowLevel && r.Lean.PotionsBelow > 0 && !v.HasTP && v.Healing < r.Lean.PotionsBelow
 }
 
 // leanWhy is the life hold of a lean hero outside town: not another field below the entry life line (Questy 90/176).
