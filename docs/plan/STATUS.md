@@ -490,6 +490,7 @@
 | flpanels | proposed | - | `ui/lib/state/read_model.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/characters.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/test/panels_test.dart`<br>`ui/test/fixtures/loadout.json`<br>`ui/test/fixtures/codex.json`<br>`ui/test/fixtures/characters.json`<br>`ui/test/fixtures/commands.json`<br>`ui/test/fixtures/*_real.json`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
 | flgates2 | proposed | - | `ui/tools`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/initial_section_test.dart`<br>`docs/research/data/bake-flutter` | - |
 | flprogress | proposed | - | `ui/lib/panels/progress_panel.dart`<br>`ui/lib/state/progress_model.dart`<br>`ui/test/progress_test.dart`<br>`ui/test/progress_golden_test.dart`<br>`ui/test/fixtures/history.json`<br>`ui/test/fixtures/points.json`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/macos/progress_panel.png` | - |
+| flactions | proposed | - | `ui/lib/live/action_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/test/actions_test.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/test/quests_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/goldens/` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -549,6 +550,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8f68052a3 12-12 20:35 `Merge agent/uiactions: flactions: interactive quests, pause, needs actions, check_on_start toggle` (uiactions)
+- b3a60638e 12-12 20:25 `flactions: live smoke result in the card` (-)
 - 49ec6fbfd 12-12 20:00 `Merge agent/uigates2: flgates2: all-section idle gates, DIDLE_INITIAL_SECTION, blessed pixel refs` (uigates2)
 - 4e07481f4 12-12 20:00 `Merge agent/land019-p1: Merge branch 'main' into TASK-49900` (land019-p1)
 - b7991b165 12-12 19:57 `Merge branch 'main' into uigates2` (-)
@@ -557,6 +560,4 @@
 - b206f6c7e 12-12 19:55 `Merge branch 'main' into flpanels` (-)
 - 61f913ac8 12-12 19:54 `Merge agent/docdrift2: Merge branch 'main' into 74343` (docdrift2)
 - 718afaa31 12-12 19:53 `Merge branch 'main' into 74343` (-)
-- b405ed342 12-12 19:34 `merge origin/main` (-)
-- 143ff653a 12-12 19:24 `Merge origin/main into agent/uipanels (keep Progress and the new sections)` (-)
 <!-- statusgen:end -->
