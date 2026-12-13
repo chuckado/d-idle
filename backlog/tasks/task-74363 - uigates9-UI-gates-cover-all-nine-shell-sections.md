@@ -1,0 +1,38 @@
+---
+id: TASK-74363
+title: 'uigates9: UI gates cover all nine shell sections'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-13T05:02:00Z'
+labels:
+  - docs
+  - chore
+dependencies: []
+priority: medium
+ordinal: 68734000
+card: "uigates9"
+no_milestone: "owner decided Flutter 2026-12-10; native app UI, parallel to release work"
+branch: agent/uifinal
+lane: next
+verified: U
+owns:
+  - "ui/tools/"
+  - "docs/research/data/bake-flutter/"
+  - "docs/research/ui-gates-2026-12-13.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 gates.sh and gates_lib.py cover the nine shell sections; a section that did not run FAILs
+- [ ] #2 full table run on the lab Mac mini, numbers in docs/research/ui-gates-2026-12-13.md
+- [ ] #3 INFO pixel refs blessed for hero, characters, orders
+<!-- AC:END -->

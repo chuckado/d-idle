@@ -2,26 +2,31 @@
 # Samples every endpoint the Flutter UI reads from a real bot's watch API into DIR/<name>.<n>.json (card uifinal).
 # Runs on the builder next to a Proving Ground scenario that serves the watch API (a trigger.api or board scenario, ports 9300+10*slot).
 #   ui/tools/botsample.sh DIR [SECONDS=900] [PORT_FROM=9300] [PORT_TO=9360]
-# Waits for the first port that answers /api/config, then samples every 15 s until SECONDS passed. Loopback needs no token.
+# Waits for the scenario's watch token (SLOTS/*/pg-*/data/wtoken, default /data/d2d-lab/slots) and the first port that answers
+# /api/config, then samples every 5 s for SECONDS once the API answered (waits up to 10 min for it). A Proving Ground bot run lasts about 90 s wall.
 set -u
 out=${1:?dir}; secs=${2:-900}; from=${3:-9300}; to=${4:-9360}
 mkdir -p "$out"
-end=$(( $(date +%s) + secs ))
-port=
-while [ -z "$port" ] && [ "$(date +%s)" -lt "$end" ]; do
+wait_end=$(( $(date +%s) + 600 ))
+slots=${SLOTS:-/data/d2d-lab/slots}
+port=; tok=
+while [ -z "$port" ] && [ "$(date +%s)" -lt "$wait_end" ]; do
 	for p in $(seq "$from" 10 "$to"); do
-		curl -sf -m 2 "http://127.0.0.1:$p/api/config" >/dev/null 2>&1 && { port=$p; break; }
+		tf=$(ls -t "$slots"/*/pg-*/data/wtoken 2>/dev/null | head -1)
+		[ -n "$tf" ] && tok=$(cat "$tf")
+		curl -sf -m 2 -H "Authorization: Bearer $tok" "http://127.0.0.1:$p/api/config" >/dev/null 2>&1 && { port=$p; break; }
 	done
-	[ -n "$port" ] || sleep 3
+	[ -n "$port" ] || { echo "$(date +%T) waiting: token=${tf:-none} listening=$(ss -ltn 2>/dev/null | grep -o '127.0.0.1:9[0-9]*' | tr '\n' ' ')" >&2; sleep 3; }
 done
 [ -n "$port" ] || { echo "no watch API found on $from..$to" >&2; exit 1; }
 echo "watch API on $port" >&2
 paths="config hero glance uptime quests alerts vault journal characters codex commands history loadout pause update/status update/settings update/check hero/points log?tab=all"
 n=0
-while [ "$(date +%s)" -lt "$end" ]; do
+end=$(( $(date +%s) + secs ))
+while [ "$(date +%s)" -lt "$wait_end" ]; do
 	for p in $paths; do
 		f=$(echo "$p" | tr '/?=' '___')
-		curl -s -m 5 -o "$out/$f.$n.json" -w "$p %{http_code}\n" "http://127.0.0.1:$port/api/$p" >>"$out/status.txt" 2>/dev/null
+		curl -s -m 5 -H "Authorization: Bearer $tok" -o "$out/$f.$n.json" -w "$p %{http_code}\n" "http://127.0.0.1:$port/api/$p" >>"$out/status.txt" 2>/dev/null
 	done
-	n=$((n + 1)); sleep 15
+	n=$((n + 1)); sleep 5
 done
