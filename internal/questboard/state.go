@@ -213,7 +213,7 @@ func deriveChunk(b *Board, q Quest, c Chunk, fact Fact, in Input) ChunkView {
 	// Warriv talk sets the done bit, V docs/d2d-probes.md: Andariel dead is 0x200a). Waiting for Done parked the finished
 	// chunk with "all steps done but the quest does not read as finished" and blocked the hop (andyfix2, lockstep run
 	// 2026-12-03: Andariel dead, word 0x201a, chunk never closed, Sail east never tapped).
-	case c.Ends == "auto" && c.Boss != "" && fact.Known && fact.Pending && fact.Tier.Exact():
+	case c.Ends == "auto" && c.Boss != "" && !c.HoldPending && fact.Known && fact.Pending && fact.Tier.Exact():
 		cv.State, cv.Tier, cv.Confirmed = Done, fact.Tier, true
 		return cv
 	// A proxy read never beats an unmet prerequisite: a step that is "not needed" only because its ready test is false

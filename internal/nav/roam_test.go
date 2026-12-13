@@ -318,3 +318,31 @@ func TestRoamNeverCallsDoneUnderCovMu(t *testing.T) {
 		t.Fatal("done() was never called")
 	}
 }
+
+// A way that opens after the coverage points were made (Tyrael's door after Duriel dies, decomp-tyrael-door-2026-12-12,
+// drill run tyrbot-1: "roam: done visited 12 points 12" on every try) must get coverage points of its own. Must fail
+// without the rebuild: the second roam reports ErrExplored at once and the far half stays unvisited.
+func TestRoamCoversGroundThatOpensLater(t *testing.T) {
+	g := openField(2000, 2000, 100, 60)
+	wall := d2map.Rect{X: 2060, Y: 2000, W: 4, H: 60}
+	blockRect(g, wall)
+	s, n := newKnown(t, g, input.Point{X: 2010, Y: 2030}, true)
+	if err := n.Explore(ctxT(t), nil); !errors.Is(err, ErrExplored) {
+		t.Fatalf("sealed: err = %v", err)
+	}
+	_, before := n.Coverage()
+	open := make([]uint16, wall.W*wall.H) // the door opens: the game's collision and what the navigator knows
+	g.SetBlock(wall, open)
+	s.Current().Grid.SetBlock(wall, open)
+	n.invalidate() // the real world swaps the Grid on refresh, which changes the field key
+	far := func() bool {
+		p, err := n.in.Pos()
+		return err == nil && p.X > 2070
+	}
+	if err := n.Explore(ctxT(t), far); err != nil {
+		t.Fatalf("opened: err = %v, want the walk to reach the far half", err)
+	}
+	if _, after := n.Coverage(); after <= before {
+		t.Fatalf("points %d then %d, want more once the wall is gone", before, after)
+	}
+}
