@@ -1,0 +1,159 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "drill.act2.merc.standin",
+   "title": "Act 2 desert mercenary (stand-in for the player's hire): the bot keeps the merc, hires no other and runs the town visit",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "merc.hire"
+   ],
+   "touches": [
+    "internal/merc/",
+    "cmd/d2bot/",
+    "internal/bot/"
+   ],
+   "pre": {
+    "quests": [
+     {
+      "record": 4,
+      "word": 8209
+     },
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 9,
+      "word": 1
+     },
+     {
+      "record": 11,
+      "word": 1
+     }
+    ],
+    "level": 30,
+    "gold": 20000,
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 3
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ],
+    "merc": 12,
+    "merc_level": 20,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 90
+     },
+     {
+      "stat": 2,
+      "value": 60
+     },
+     {
+      "stat": 7,
+      "value": 384000
+     },
+     {
+      "stat": 6,
+      "value": 384000
+     }
+    ],
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 40,
+    "rooms_up": true,
+    "waypoints": [
+     1
+    ],
+    "life_pct": 60
+   },
+   "trigger": {
+    "goals": "reach:26",
+    "knobs": {
+     "town.plan": 5,
+     "town.bankFirst": 0,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 2
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: the player-managed hire is stood in by a SETUP verb (hireling 12, level 20, set before the run start, like the .strong rows of questdrill.json) in Lut Gholein, level 30, life 1500 kit, 20000 gold. Nothing written after the start. ADR 0036: the bot does not hire in Act 2 (merc.autoHire 0), so this shows only that a given merc stays with the hero and no second hire happens; the hire itself (Greiz's window) is not driven (no offer row exists, docs/probes/act2-tests-2026-12-12.md section 3). Mechanics only.",
+   "notes": "Matrix row 4 (act2-matrix-2026-12-12), card act2town. U: the real game's Greiz hire window.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "start in the Act 2 town"
+    },
+    {
+     "kind": "merc_hired",
+     "why": "the stand-in merc still stands beside the hero after the town visit and the bot hired no replacement"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "merc: died",
+     "max": 0,
+     "why": "the merc did not die in town"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
