@@ -355,6 +355,8 @@ class _VaultPanelState extends State<VaultPanel> {
   int _cols = 1;
   double _cs = _gridCell; // cell size of the tab grid at the current width
   int? _tipIndex;
+  int? _hovered;
+  bool _focusTaken = false;
   bool _initDone = false;
   VaultTip? _tip;
   Timer? _timer;
@@ -370,16 +372,39 @@ class _VaultPanelState extends State<VaultPanel> {
     super.dispose();
   }
 
-  /// Moves the cursor (pointer or keyboard); the tooltip follows 400 ms later and goes away at once on a move.
+  /// Moves the selection (keyboard or click). It stays until another item is picked or it is cleared; the verb bar acts on it.
   void _setCursor(int? i) {
     if (_cursor.value == i) return;
     _cursor.value = i;
+    _showTipFor(i);
+  }
+
+  bool _cellDown = false;
+
+  /// A press on an item selects it (the cell runs first, the grid after); a press on empty ground clears the selection.
+  void _gridDown(PointerDownEvent _) {
+    _focus.requestFocus();
+    if (!_cellDown) _setCursor(null);
+    _cellDown = false;
+  }
+
+  void _select(int? i) {
+    _cellDown = true;
+    _setCursor(i);
+  }
+
+  /// Pointer hover only previews the tooltip; it never changes the selection.
+  void _hover(int? i) => _showTipFor(i ?? _cursor.value);
+
+  /// The tooltip follows 400 ms later and goes away at once on a move.
+  void _showTipFor(int? i) {
     _timer?.cancel();
+    _hovered = i;
     if (_tipIndex != null) setState(() => _tipIndex = _tip = null);
     if (i == null || i >= m.items.length) return;
     _timer = Timer(_tipDelay, () async {
       final t = await m.tip(m.items[i]);
-      if (mounted && _cursor.value == i) {
+      if (mounted && _hovered == i) {
         setState(() {
           _tipIndex = i;
           _tip = t;
@@ -597,8 +622,19 @@ class _VaultPanelState extends State<VaultPanel> {
       color: t.color('bad'),
       retry: true,
     ),
-    VaultState.ok => m.gridMode ? _tabGrid(t) : _grid(t),
+    VaultState.ok => _grabFocus(m.gridMode ? _tabGrid(t) : _grid(t)),
   };
+
+  /// Opening the section from the sidebar leaves the key focus there; take it once the grid is on screen so the arrows work at once.
+  Widget _grabFocus(Widget grid) {
+    if (!_focusTaken) {
+      _focusTaken = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _focus.requestFocus();
+      });
+    }
+    return grid;
+  }
 
   Widget _grid(Tokens t) {
     return LayoutBuilder(
@@ -617,7 +653,7 @@ class _VaultPanelState extends State<VaultPanel> {
           onKeyEvent: _key,
           child: Listener(
             onPointerHover: (_) => budgetPoke(c),
-            onPointerDown: (_) => _focus.requestFocus(),
+            onPointerDown: _gridDown,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -644,7 +680,8 @@ class _VaultPanelState extends State<VaultPanel> {
                           art: m.art,
                           focused: _focus.hasFocus,
                           frozen: widget.frozenGlow,
-                          onHover: _setCursor,
+                          onHover: _hover,
+                          onSelect: _select,
                         ),
                       ),
                     ),
@@ -677,7 +714,7 @@ class _VaultPanelState extends State<VaultPanel> {
           onKeyEvent: _key,
           child: Listener(
             onPointerHover: (_) => budgetPoke(c),
-            onPointerDown: (_) => _focus.requestFocus(),
+            onPointerDown: _gridDown,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -718,7 +755,8 @@ class _VaultPanelState extends State<VaultPanel> {
                                   art: m.art,
                                   focused: _focus.hasFocus,
                                   frozen: widget.frozenGlow,
-                                  onHover: _setCursor,
+                                  onHover: _hover,
+                          onSelect: _select,
                                 ),
                               ),
                           ],
@@ -769,6 +807,7 @@ class _CellView extends StatelessWidget {
     required this.art,
     required this.focused,
     required this.onHover,
+    required this.onSelect,
     this.frozen,
   });
   final VaultItem item;
@@ -777,6 +816,7 @@ class _CellView extends StatelessWidget {
   final ArtCache? art;
   final bool focused;
   final void Function(int?) onHover;
+  final void Function(int?) onSelect;
   final double? frozen;
 
   @override
@@ -787,7 +827,11 @@ class _CellView extends StatelessWidget {
     return MouseRegion(
       onEnter: (_) => onHover(index),
       onExit: (_) => onHover(null),
-      child: ValueListenableBuilder<int?>(
+      child: Listener(
+        key: ValueKey('vault-cell-$index'),
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) => onSelect(index),
+        child: ValueListenableBuilder<int?>(
         valueListenable: cursor,
         builder: (c, cur, _) {
           final on = cur == index;
@@ -839,6 +883,7 @@ class _CellView extends StatelessWidget {
               ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: marked)
               : marked;
         },
+      ),
       ),
     );
   }
@@ -1213,6 +1258,7 @@ class _PlaceView extends StatelessWidget {
     required this.art,
     required this.focused,
     required this.onHover,
+    required this.onSelect,
     this.frozen,
   });
   final VaultItem item;
@@ -1221,6 +1267,7 @@ class _PlaceView extends StatelessWidget {
   final ArtCache? art;
   final bool focused;
   final void Function(int?) onHover;
+  final void Function(int?) onSelect;
   final double? frozen;
 
   @override
@@ -1231,7 +1278,11 @@ class _PlaceView extends StatelessWidget {
     return MouseRegion(
       onEnter: (_) => onHover(index),
       onExit: (_) => onHover(null),
-      child: ValueListenableBuilder<int?>(
+      child: Listener(
+        key: ValueKey('vault-cell-$index'),
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) => onSelect(index),
+        child: ValueListenableBuilder<int?>(
         valueListenable: cursor,
         builder: (c, cur, _) {
           final on = cur == index;
@@ -1285,6 +1336,7 @@ class _PlaceView extends StatelessWidget {
               ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: cell)
               : cell;
         },
+      ),
       ),
     );
   }

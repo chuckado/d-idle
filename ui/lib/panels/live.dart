@@ -3,6 +3,8 @@
 // so the effects budget is not touched.
 import 'package:flutter/widgets.dart';
 
+import '../data/connection.dart';
+import '../data/errors.dart';
 import '../data/models.dart';
 import '../effects/glow.dart';
 import '../live/live_view_model.dart';
@@ -96,7 +98,7 @@ class LivePanel extends StatelessWidget {
           LiveStatus.error => _note(t, 'Update needed: ${vm.base.error}'),
           LiveStatus.disconnected when vm.base.hero == null => _note(
             t,
-            'Bot not reachable. Retrying...',
+            _offlineLine(),
           ),
           _ => LiveOverlayScope(
             info: LiveOverlayInfo.fromHero(vm.base.hero!),
@@ -105,6 +107,21 @@ class LivePanel extends StatelessWidget {
         },
       ),
     );
+  }
+
+  String _offlineLine() => offlineLine(
+    vm.base.session?.errorKind,
+    vm.base.api.base,
+    vm.base.api.hasToken,
+  );
+
+  /// The same words as the banner above (adviceFor): a wrong token must not read as "not reachable".
+  static String offlineLine(ApiErrorKind? kind, String addr, bool tokenSet) {
+    if (kind != ApiErrorKind.unauthorized) {
+      return 'Bot not reachable. Retrying...';
+    }
+    final adv = adviceFor(kind, addr: addr, tokenSet: tokenSet);
+    return '${adv.title}. ${adv.steps.first}';
   }
 
   Widget _note(Tokens t, String msg) => Semantics(

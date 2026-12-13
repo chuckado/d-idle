@@ -355,21 +355,28 @@ class _VaultActionBarState extends State<VaultActionBar> {
               if (!widget.api.hasToken)
                 Text('No access token: the verbs are off.', style: dim)
               else if (it == null)
-                Text('Pick an item with the arrow keys.', style: dim),
+                Text('Click an item, or pick one with the arrow keys.', style: dim),
             ],
           ),
-          if (_words.isNotEmpty)
-            Semantics(
-              liveRegion: true,
-              child: Padding(
-                padding: EdgeInsets.only(top: t.space('x1')),
-                child: Text(
-                  _words,
-                  key: const ValueKey('vault-words'),
-                  style: dim,
-                ),
-              ),
-            ),
+          // One line is always reserved, so a result or an error does not push the grid down.
+          SizedBox(
+            height: t.type('small') * 1.5 + t.space('x1'),
+            child: _words.isEmpty
+                ? null
+                : Semantics(
+                    liveRegion: true,
+                    child: Padding(
+                      padding: EdgeInsets.only(top: t.space('x1')),
+                      child: Text(
+                        _words,
+                        key: const ValueKey('vault-words'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: dim,
+                      ),
+                    ),
+                  ),
+          ),
         ],
       ),
     );

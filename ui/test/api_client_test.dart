@@ -168,11 +168,12 @@ void main() {
         ApiConfig({'contract': c, 'contractMin': m});
     test('table', () {
       final cases = <(String, String, ContractStatus?)>[
-        ('1.2', '1.0', ContractStatus.ok),
-        ('1.3', '1.2', ContractStatus.serverNewer),
+        ('1.5', '1.0', ContractStatus.ok), // the contract the bot ships today
+        ('1.2', '1.0', ContractStatus.ok), // an older server: fine, additive
+        ('1.6', '1.2', ContractStatus.serverNewer),
         ('1.9', '1.0', ContractStatus.serverNewer),
-        ('1.1', '1.0', ContractStatus.ok), // older minor: fine, additive
-        ('1.9', '1.3', null), // server dropped our minor
+        ('1.1', '1.0', ContractStatus.ok),
+        ('1.9', '1.6', null), // server dropped our minor
         ('2.0', '1.0', null), // new major
         ('2.1', '2.0', null),
       ];
