@@ -287,15 +287,17 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
             forceCollapsed: widget.collapsed,
             banner: LinkBanner(session: sv.session),
             content: (c, section) => switch (section) {
-              'live' => LivePanel(
-                vm: sv.liveVm,
-                pause: sv.pause,
-                video: sv.makeVideo == null
-                    ? null
-                    : VideoPanel(source: sv.makeVideo!()),
-                progress: sv.progress == null
-                    ? null
-                    : ProgressPanel(model: sv.progress!, live: sv.live),
+              'live' => _scrolls(
+                LivePanel(
+                  vm: sv.liveVm,
+                  pause: sv.pause,
+                  video: sv.makeVideo == null
+                      ? null
+                      : VideoPanel(source: sv.makeVideo!()),
+                  progress: sv.progress == null
+                      ? null
+                      : ProgressPanel(model: sv.progress!, live: sv.live),
+                ),
               ),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
               'settings' => Column(
@@ -309,13 +311,15 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'quests' => QuestsPanel(model: sv.quests),
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
-              'hero' => HeroSection(
-                loadout: sv.loadout,
-                codex: sv.codex,
-                live: sv.live,
+              'hero' => _scrolls(
+                HeroSection(
+                  loadout: sv.loadout,
+                  codex: sv.codex,
+                  live: sv.live,
+                ),
               ),
-              'characters' => CharactersPanel(model: sv.characters),
-              'orders' => OrdersPanel(model: sv.commands),
+              'characters' => _scrolls(CharactersPanel(model: sv.characters)),
+              'orders' => _scrolls(OrdersPanel(model: sv.commands)),
               _ => SectionStub(
                 title: sections.firstWhere((s) => s.id == section).label,
               ),
@@ -326,6 +330,18 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
     );
   }
 }
+
+/// Sections that lay out at their natural height scroll when a small window cannot show them whole.
+Widget _scrolls(Widget child) => LayoutBuilder(
+  builder: (c, box) => SingleChildScrollView(
+    child: ConstrainedBox(
+      constraints: BoxConstraints(
+        minHeight: box.maxHeight.isFinite ? box.maxHeight : 0,
+      ),
+      child: child,
+    ),
+  ),
+);
 
 /// One dim line under Settings: version and commit of this build (the About row).
 class AboutLine extends StatelessWidget {
