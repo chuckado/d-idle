@@ -548,6 +548,7 @@
 | uigo3 | proposed | - | `cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | act2sorccube | proposed | - | `internal/bot/goal.go`<br>`internal/bot/waypoints_test.go`<br>`docs/probes/act2-sorccube-2026-12-13.md` | - |
 | act2sancgate | proposed | - | `internal/plandata/progression-normal.json`<br>`data/questspec/act2.json`<br>`internal/bot/plan.go`<br>`internal/bot/plan_gate.go`<br>`internal/bot/plan_gate_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/resource.go`<br>`internal/bot/leveling.go`<br>`internal/bot/goal.go` | - |
+| uiwindow | proposed | - | `docs/probes/ui-window-run-2026-12-13.md`<br>`docs/ui/window-rc`<br>`ui/tools`<br>`ui/lib/app.dart`<br>`ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`docs/ui-rc.md`<br>`ui/macos/Runner/MainFlutterWindow.swift` | - |
 | uiprinc | proposed | - | `docs/research/ui-principles-audit-2026-12-13.md` | - |
 | uifixes | proposed | - | `ui/assets/tokens.json`<br>`ui/assets/fonts`<br>`ui/pubspec.yaml`<br>`ui/lib/state/live_model.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/lib/theme`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test`<br>`ui/DEPENDENCIES.md` | - |
 | uivaultart | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/art/art_cache.dart`<br>`ui/test/art_test.dart`<br>`ui/test/vault_tabs_test.dart`<br>`ui/test/vault_golden_test.dart`<br>`ui/test/fixtures/vault_tabs.json`<br>`ui/test/goldens/macos`<br>`docs/ui-vault.md`<br>`tools/uishots/fixtures_phone.go`<br>`tools/uishots/fixtures_vaulttabs_test.go` | - |
@@ -610,14 +611,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e2233c7d8 12-13 17:02 `Merge agent/uiwindow: uiwindow: first real-window run, gates, screenshots, scroll fix, mac.sh ad hoc dmg` (uiwindow)
+- e2a65a471 12-13 16:58 `uiwindow: merge origin/main (uifixes: video and progress built once; live scroll kept)` (uiwindow)
 - ab3347cb3 12-13 16:45 `Merge agent/uivault: uivault: item art on a D2 tab grid, art retry, fixture viewer art for the app` (uivault)
 - 2794af6d2 12-13 16:44 `Merge branch 'main' into uivault` (-)
 - bf88836f2 12-13 16:32 `Merge agent/act2-duriel: act2-duriel: canyon site hop, town hop for waypoint-only targets, Duriel findings (merged with main)` (act2-duriel)
 - 9203e1a0a 12-13 16:31 `Merge branch 'main' into act2-duriel` (-)
 - 1ed84f535 12-13 16:20 `Merge agent/act2-summoner: act2-summoner: summoner GREEN 3/3 both classes, grid capture, goto anchor, pad hop on stuck walk` (act2-summoner)
 - 4199e87a1 12-13 16:19 `Merge agent/uifixes: uifixes: contrast tokens, rarity cue, Plex font, scoped Live refresh, tripwire tests` (uifixes)
+- 18d3e38e6 12-13 16:19 `uiwindow: merge origin/main (hero stays main's, scroll kept for live, characters, orders); screenshots quantized under 256 KB` (uiwindow)
 - a7534c828 12-13 16:18 `Merge branch 'main' into act2-summoner` (-)
-- 66c76273f 12-13 16:18 `Merge branch 'main' into uifixes` (-)
-- d4985313e 12-13 16:12 `Merge origin/main into agent/act2-duriel: keep wpHub and townHopForWaypoint` (act2duriel)
-- b4ecb4c3b 12-13 16:12 `Merge agent/uifixes into uivault; rarity edge on tab grid; art for the Flutter app in the fixture viewer` (uifixes)
 <!-- statusgen:end -->

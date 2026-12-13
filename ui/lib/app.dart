@@ -323,11 +323,13 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
             forceCollapsed: widget.collapsed,
             banner: LinkBanner(session: sv.session),
             content: (c, section) => switch (section) {
-              'live' => LivePanel(
-                vm: sv.liveVm,
-                pause: sv.pause,
-                video: _video,
-                progress: _progress,
+              'live' => _scrolls(
+                LivePanel(
+                  vm: sv.liveVm,
+                  pause: sv.pause,
+                  video: _video,
+                  progress: _progress,
+                ),
               ),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
               'settings' => Column(
@@ -342,8 +344,8 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
               'hero' => _heroSection(sv),
-              'characters' => CharactersPanel(model: sv.characters),
-              'orders' => OrdersPanel(model: sv.commands),
+              'characters' => _scrolls(CharactersPanel(model: sv.characters)),
+              'orders' => _scrolls(OrdersPanel(model: sv.commands)),
               _ => SectionStub(
                 title: sections.firstWhere((s) => s.id == section).label,
               ),
@@ -354,6 +356,18 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
     );
   }
 }
+
+/// Sections that lay out at their natural height scroll when a small window cannot show them whole.
+Widget _scrolls(Widget child) => LayoutBuilder(
+  builder: (c, box) => SingleChildScrollView(
+    child: ConstrainedBox(
+      constraints: BoxConstraints(
+        minHeight: box.maxHeight.isFinite ? box.maxHeight : 0,
+      ),
+      child: child,
+    ),
+  ),
+);
 
 /// The Hero section: the loadout and codex, with the mercenary Claim and Revive line above them when the bot has one.
 Widget _heroSection(Services sv) {

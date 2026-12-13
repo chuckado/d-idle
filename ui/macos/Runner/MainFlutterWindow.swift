@@ -14,7 +14,13 @@ class MainFlutterWindow: NSWindow {
     super.awakeFromNib()
     // The nib and the saved frame set the size late: ask for 1280x800 of content once the run loop is up.
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-      let f = self.frameRect(forContentRect: NSRect(x: 0, y: 0, width: 1280, height: 800))
+      // test aid: D2_SIZE=WxH asks for another initial content size (the narrow screenshots), never below the minimum
+      var w = 1280.0, h = 800.0
+      if let v = ProcessInfo.processInfo.environment["D2_SIZE"] {
+        let p = v.split(separator: "x").compactMap { Double($0) }
+        if p.count == 2 { w = max(p[0], 800); h = max(p[1], 560) }
+      }
+      let f = self.frameRect(forContentRect: NSRect(x: 0, y: 0, width: w, height: h))
       NSLog("d2 window before: \(self.frame) screen \(String(describing: self.screen?.visibleFrame)) minSize \(self.minSize) maxSize \(self.maxSize)")
       self.setFrame(NSRect(x: 320, y: 120, width: f.width, height: f.height), display: true, animate: false)
       NSLog("d2 window after: \(self.frame)")
@@ -27,6 +33,10 @@ class MainFlutterWindow: NSWindow {
           NSLog("d2 resize asked \(sz) frame now \(self.frame) content \(self.contentRect(forFrameRect: self.frame).size)")
         }
       }
+    }
+    // test aid: D2_FULLSCREEN=1 enters the native full screen 1 s after start (the window run checks Live in it)
+    if ProcessInfo.processInfo.environment["D2_FULLSCREEN"] == "1" {
+      DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { self.toggleFullScreen(nil) }
     }
     // test aid: D2_AUTOCLOSE=<seconds> runs the same path as the red close button (performClose); the app must then quit
     if let s = ProcessInfo.processInfo.environment["D2_AUTOCLOSE"], let secs = Double(s) {

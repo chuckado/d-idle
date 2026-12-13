@@ -645,6 +645,7 @@ docs/probes/town-npc-presets-2026-12-04.md  credit-runner  townnpcpreset
 docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/probes/ui-real-bot-2026-12-13.md  live-agent  uireal2
+docs/probes/ui-window-run-2026-12-13.md  credit-runner  uiwindow
 docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md  pro-runner  gatelines
 docs/probes/update-drill-real-2026-12-11-macos.md  credit-runner  rel017main
 docs/probes/update-drill-standin-2026-12-10.md  pro-runner  gatelines
@@ -917,8 +918,10 @@ docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-rc.md  credit-runner  uirc
+docs/ui-rc.md  credit-runner  uiwindow
 docs/ui-vault.md  credit-runner  uivaultart
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/ui/window-rc  credit-runner  uiwindow
 docs/upstream/drafts/baal-credit-pr1041.md  credit-runner  prwatch
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalfix
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalpr
@@ -1903,6 +1906,7 @@ ui/lib/app.dart  credit-runner  flvideo
 ui/lib/app.dart  credit-runner  uifixes
 ui/lib/app.dart  credit-runner  uiquests
 ui/lib/app.dart  credit-runner  uishell
+ui/lib/app.dart  credit-runner  uiwindow
 ui/lib/app.dart  credit-runner  uiwire2
 ui/lib/app.dart  credit-runner  uiwire3
 ui/lib/art  credit-runner  uiart
@@ -1943,6 +1947,7 @@ ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  flgates2
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uirc
+ui/lib/main.dart  credit-runner  uiwindow
 ui/lib/main.dart  credit-runner  uiwire2
 ui/lib/main.dart  credit-runner  uiwire3
 ui/lib/panels/  credit-runner  uifocus
@@ -1991,6 +1996,7 @@ ui/lib/panels/video_panel.dart  credit-runner  flvideo
 ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
+ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/alerts_model.dart  credit-runner  flalerts
 ui/lib/state/alerts_model.dart  credit-runner  uihero
 ui/lib/state/health_model.dart  credit-runner  uihero
@@ -2008,6 +2014,7 @@ ui/lib/state/video_model.dart  credit-runner  livegame
 ui/lib/theme  credit-runner  uifixes
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
+ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uifixes
 ui/pubspec.yaml  credit-runner  uirc
@@ -2120,6 +2127,7 @@ ui/test/wire_test.dart  credit-runner  uiports
 ui/test/wire_test.dart  credit-runner  uiquests
 ui/test/wire_test.dart  credit-runner  uiwire2
 ui/tools  credit-runner  flgates2
+ui/tools  credit-runner  uiwindow
 ui/tools/  credit-runner  uigates
 ui/tools/  credit-runner  uigates9
 ui/tools/  credit-runner  uirc

@@ -74,7 +74,16 @@ Future<void> main(List<String> args) async {
       ),
     ),
   );
-  if (out != null && out.isNotEmpty) shootLive(sv.liveVm, out);
+  // SHOT_FORCE_MS: shoot after that many ms whatever the data (the connection-failed banners have no hero to wait for)
+  final force = int.tryParse(env['SHOT_FORCE_MS'] ?? '');
+  if (out != null && out.isNotEmpty && force != null) {
+    Future<void>.delayed(Duration(milliseconds: force), () async {
+      await shoot(out);
+      exit(0);
+    });
+  } else if (out != null && out.isNotEmpty) {
+    shootLive(sv.liveVm, out);
+  }
   sv.start();
 }
 
