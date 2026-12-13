@@ -37,11 +37,11 @@ class Measure(unittest.TestCase):
     def test_one_slow_section_fails(self):
         res = [{"scenario": sc, "section": sec, "cpu_pct_of_one_core": 1, "rss_mb": 100}
                for sec in g.SECTIONS for sc in ("focused", "unfocused")]
-        res[5]["cpu_pct_of_one_core"] = 12  # quests focused
+        res[4]["cpu_pct_of_one_core"] = 12  # quests focused
         r = g.eval_measure({"results": res}, g.SECTIONS)
         self.assertEqual(st(r, "cpu focused [quests]"), "FAIL")
         self.assertEqual(g.table(r)[1], 1)
-        res[5]["cpu_pct_of_one_core"], res[6]["rss_mb"] = 1, 300
+        res[4]["cpu_pct_of_one_core"], res[5]["rss_mb"] = 1, 300
         self.assertEqual(st(g.eval_measure({"results": res}, g.SECTIONS), "rss [quests]"), "FAIL")
     def test_section_that_did_not_run_fails(self):
         res = [{"scenario": sc, "section": "live", "cpu_pct_of_one_core": 1, "rss_mb": 100} for sc in ("focused", "unfocused")]
