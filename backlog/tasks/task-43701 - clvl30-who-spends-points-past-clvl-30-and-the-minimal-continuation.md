@@ -1,7 +1,7 @@
 ---
 id: TASK-43701
 title: 'clvl30: who spends points past clvl 30 and the minimal continuation'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T22:19:00Z'
@@ -15,12 +15,14 @@ card: "clvl30"
 no_milestone: "docs-only research answer"
 branch: agent/clvl30
 lane: next
-verified: U
 owns:
   - "docs/research/past-clvl30-continuation-2026-12-10.md"
 exclusive: []
 contracts: []
-result: "Research answer, docs only, nothing run live except one throwaway tier test (deleted). Both default classes hand off to endgame90 at clvl 30 (supported by build tier); only a Fire Ball-locked Sorceress banks; Sorceress default is split three ways. Minimal fix data-only, moves tables_hash, belongs in 0.1.9 Group 2."
+result: "Closed by owner chat 'all of them' 2026-12-12 (all criteria evidenced on main): Research answer, docs only, nothing run live except one throwaway tier test (deleted). Both default classes hand off to endgame90 at clvl 30 (supported by build tier); only a Fire Ball-locked Sorceress banks; Sorceress default is split three ways. Minimal fix data-only, moves tables_hash, belongs in 0.1.9 Group 2."
+evidence: "docs/research/past-clvl30-continuation-2026-12-10.md (85 lines, sections at lines 7,17,36,53); merge 1c335a8ba 'Merge agent/clvl30'"
+verified: offline
+closed_by: owner 2026-12-12 chat 'all of them'
 ---
 
 ## Description
