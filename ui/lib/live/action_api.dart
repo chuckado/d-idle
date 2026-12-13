@@ -49,12 +49,20 @@ class ActionReply {
   final String charterText;
   bool get charterNeeded => code == 'charter-needed';
 
+  static String _plainRefusal(int status) => switch (status) {
+    404 || 405 => 'this bot does not know that yet',
+    >= 500 => 'the bot ran into a problem',
+    _ => 'the bot said no',
+  };
+
   /// One line for the player: the bot's words when it gave some, else a plain fallback.
   String line(String label) {
     if (status == 401 || status == 403) {
       return '$label: the access token is missing or wrong';
     }
-    if (!ok) return '$label: ${reason.isEmpty ? 'refused ($status)' : reason}';
+    if (!ok) {
+      return '$label: ${reason.isEmpty ? _plainRefusal(status) : reason}';
+    }
     if (already) return '$label: already done';
     if (reason.isNotEmpty) return '$label: $reason';
     return pending ? '$label: sent, the bot is on it' : '$label: done';

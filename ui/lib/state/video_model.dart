@@ -192,9 +192,7 @@ class VideoModel extends ChangeNotifier {
                   : 'The game has no picture right now.';
             } else {
               state = VideoState.error;
-              detail = e is HttpException
-                  ? e.message
-                  : e.runtimeType.toString();
+              detail = videoErrorWords(e);
             }
             notifyListeners();
             _sync();
@@ -395,4 +393,23 @@ class HttpFrameSource implements FrameSource {
     );
     return c.stream;
   }
+}
+
+/// Plain words for a stream failure; the player never sees an exception name or a status code.
+String videoErrorWords(Object e) {
+  final m = e is HttpException ? e.message : e.toString();
+  if (RegExp(r'HTTP (401|403)').hasMatch(m)) {
+    return 'The bot refused the access token.';
+  }
+  if (m.contains('HTTP')) return 'The bot could not send the picture.';
+  if (m.contains('SocketException') ||
+      m.contains('HandshakeException') ||
+      m.contains('TimeoutException') ||
+      m.contains('Connection')) {
+    return 'The bot is not reachable.';
+  }
+  if (m.contains('FormatException') || m.contains('video:')) {
+    return 'The picture stream broke off.';
+  }
+  return 'Something went wrong with the stream.';
 }

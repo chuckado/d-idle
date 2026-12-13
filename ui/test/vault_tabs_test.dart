@@ -10,11 +10,13 @@ import 'package:didle_ui/data/client.dart';
 import 'package:didle_ui/effects/glow.dart';
 import 'package:didle_ui/panels/vault.dart';
 import 'package:didle_ui/theme/tokens.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fixtures.dart';
+import 'vault_actions_test.dart' show FakeActions;
 
 int _crc(List<int> b) {
   var c = 0xFFFFFFFF;
@@ -381,5 +383,114 @@ void main() {
     await t.pump();
     expect(m.tab, 't2');
     expect(bot.seen.last, contains('tab=t2'));
+  });
+
+  group('mouse selection', () {
+    testWidgets(
+      'a click selects, hover only previews, the pick survives leaving the cell',
+      (t) async {
+        await size(t);
+        final b = EffectsBudget();
+        addTearDown(b.dispose);
+        final m = VaultModel(
+          null,
+          art: ArtCache(_MapArt(_allArt)),
+          actions: FakeActions(),
+        )..seed(_items(), tabs: _tabs(), tab: 'main');
+        await t.pumpWidget(_app(m, b));
+        expect(
+          find.textContaining('Click an item'),
+          findsOneWidget,
+          reason: 'step 1',
+        );
+        final cell = find.byKey(const ValueKey('vault-cell-0'));
+        // hover alone selects nothing
+        final g = await t.createGesture(kind: PointerDeviceKind.mouse);
+        await g.addPointer(location: Offset.zero);
+        await g.moveTo(t.getCenter(cell));
+        await t.pump();
+        expect(
+          find.textContaining('Click an item'),
+          findsOneWidget,
+          reason: 'step 2',
+        );
+        // a click selects; the verbs light up and stay lit when the pointer goes to the bar
+        await g.down(t.getCenter(cell));
+        await g.up();
+        await t.pump();
+        expect(
+          find.textContaining('Click an item'),
+          findsNothing,
+          reason: 'step 3',
+        );
+        await g.moveTo(const Offset(5, 5));
+        await t.pump();
+        expect(
+          find.textContaining('Click an item'),
+          findsNothing,
+          reason: 'step 4',
+        );
+        // another click moves the pick; empty ground clears it
+        await g.down(t.getCenter(find.byKey(const ValueKey('vault-cell-1'))));
+        await g.up();
+        await t.pump();
+        expect(
+          find.textContaining('Click an item'),
+          findsNothing,
+          reason: 'step 5',
+        );
+        // a point of the grid that no item covers
+        final gr = t.getRect(find.byKey(const ValueKey('vault-tab-grid')));
+        final places = [
+          for (final e
+              in find
+                  .byWidgetPredicate(
+                    (w) => w.key.toString().startsWith("[<'vault-place-"),
+                  )
+                  .evaluate())
+            t.getRect(find.byElementPredicate((x) => x == e)),
+        ];
+        Offset? free;
+        for (var y = gr.top + 3; y < gr.bottom && free == null; y += 10) {
+          for (var x = gr.left + 3; x < gr.right; x += 10) {
+            if (!places.any((r) => r.contains(Offset(x, y)))) {
+              free = Offset(x, y);
+              break;
+            }
+          }
+        }
+        expect(free, isNotNull);
+        await g.down(free!);
+        await g.up();
+        await t.pump();
+        expect(
+          find.textContaining('Click an item'),
+          findsOneWidget,
+          reason: 'step 6',
+        );
+      },
+    );
+
+    testWidgets('arrow keys work with no click after the grid opens', (
+      t,
+    ) async {
+      await size(t);
+      final b = EffectsBudget();
+      addTearDown(b.dispose);
+      final m = VaultModel(
+        null,
+        art: ArtCache(_MapArt(_allArt)),
+        actions: FakeActions(),
+      )..seed(_items(), tabs: _tabs(), tab: 'main');
+      await t.pumpWidget(_app(m, b));
+      await t.pump();
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await t.pump();
+      expect(
+        find.textContaining('Click an item'),
+        findsNothing,
+        reason: 'step 7',
+      );
+    });
   });
 }
