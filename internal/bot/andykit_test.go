@@ -24,6 +24,7 @@ func (p *planTown) Chores(ctx context.Context, plan ChorePlan) (ChoreReport, err
 func TestGateChoresBuyAntidotesBelowTheKitLevel(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		g := newRig(t)
+		g.r.e.Tune.Quests.AndarielGateLevel = 0 // the data row (18): the default gate level is 11 since card deathrules
 		pt := &planTown{Townsman: g.r.d.Town}
 		g.r.d.Town = pt
 		setSnap(g.r, &d2.Snapshot{Player: &d2.Player{Class: class, Level: 13, Difficulty: d2.Normal}})

@@ -96,39 +96,22 @@ func (r *Runner) povertyFarmArea(s *d2.Snapshot) (int, bool) {
 	return best, best != 0
 }
 
-// leanHero: no town portal and fewer healing potions than noPortalLean.potionsBelow in Normal: the walk home is its only way out
+// leanHero: below clvl leanBelowLevel, no town portal and fewer healing potions than noPortalLean.potionsBelow in Normal: the walk home is its only way out
 // of a field, so it stays within the first field.
 func (r *Runner) leanHero(s *d2.Snapshot) bool {
 	d := loadPovertyFarm()
-	if d.Lean.PotionsBelow <= 0 || s == nil || s.Player == nil || s.Player.Difficulty != d2.Normal || r.e.Tune.Route.EarlyRoute == 0 {
+	if d.Lean.PotionsBelow <= 0 || s == nil || s.Player == nil || s.Player.Difficulty != d2.Normal || s.Player.Level >= leanBelowLevel || r.e.Tune.Route.EarlyRoute == 0 {
 		return false
 	}
 	in := r.resInput(s)
 	return !in.HasTP && healingOf(in) < d.Lean.PotionsBelow
 }
 
-// leanFarFromLevel is the clvl from which a lean hero may leave the first field for the areas the kitFloor tier row opens.
-// Owner decision 2026-12-11 (docs/probes/recert-time-budget-2026-12-11.md: seed 6112, 575 minutes in Blood Moor at clvl 13+).
-// No data field says 13 (the tier's farFromLevel is 10); a new one would change the config hash, so it is a constant (U).
-const leanFarFromLevel = 13
-
-// leanFarAreas are the plan areas a lean hero at leanFarFromLevel or above may farm beside the first field: those the existing
-// kitFloor tier row opens for its healing potions (KitFloorRow.Open: the tier's fields and its farBelow rule). Empty below the
-// level or with fewer potions than the tier asks, so kitFloorWhy never contradicts the pick.
-func (r *Runner) leanFarAreas(s *d2.Snapshot) map[int]bool {
-	d := loadPovertyFarm()
-	out := map[int]bool{}
-	if s.Player.Level < leanFarFromLevel {
-		return out
-	}
-	n, fields := healingOf(r.resInput(s)), r.fieldsOfAct(s)
-	for _, st := range r.allPlanSteps(difficultyName(s.Player.Difficulty)) {
-		if !r.d.Plan.IsTown(st.Area) && d.KitFloor.Open(n, s.Player.Level, st.Area, fields, func(x int) int { return r.areaMLvl(x, s.Player.Difficulty) }) {
-			out[st.Area] = true
-		}
-	}
-	return out
-}
+// leanBelowLevel is the clvl from which the lean rule no longer applies: a hero of 13 or more without a town portal picks its field
+// like any other (card deathrules, owner decision 2026-12-11, R3: the lean loop kept seed 6112 575 minutes in Blood Moor at clvl 13+,
+// 5.8 XP/min against 80 to 140 elsewhere; a death costs about 40 s and no XP in Normal). The tier row of kitFloor still asks its
+// healing potions of the picks. No data field says 13 and a field would change the config hash for no reason: a constant (U).
+const leanBelowLevel = 13
 
 // leanEntryWhy is the entry hold of a lean hero: it does not move on into another field below noPortalLean.entryLifePct of its life
 // (Questy entered Stony Field at 90/176 with no portal). "" = fine. A hero in town is held by the heal chore, not here.
