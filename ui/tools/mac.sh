@@ -28,7 +28,7 @@ app|dmg) "$0" locked
 	commit=$(git -C "$here" rev-parse HEAD 2>/dev/null || echo unknown); [ -z "$(git -C "$here" status --porcelain -- . 2>/dev/null)" ] || commit="$commit-dirty"
 	date=$(git -C "$here" log -1 --format=%cI 2>/dev/null || echo unknown)
 	ssh -o BatchMode=yes "$MACLAB_M4_SSH" "mkdir -p $R/tools"; rsync -a "$here"/../tools/macsign.sh "$here"/../tools/buildstamp.sh "$MACLAB_M4_SSH":$R/tools/
-	M "cd $R/ui && flutter pub get --enforce-lockfile && flutter build macos --release 2>&1 | tail -3 && rm -rf ../dist && mkdir -p ../dist && ditto $APP ../dist/d.idle-ui.app && ../tools/macsign.sh --stamp-ui --version $ver --commit $commit --date $date ../dist/d.idle-ui.app && ../tools/macsign.sh --adhoc-test --app ../dist/d.idle-ui.app && cat ../dist/d.idle-ui.app/Contents/Resources/BUILD"
+	M "cd $R/ui && flutter pub get --enforce-lockfile && flutter build macos --release 2>&1 | tail -3 && rm -rf ../dist && mkdir -p ../dist && ditto $APP ../dist/d.idle-ui.app && ../tools/macsign.sh --stamp-ui --version $ver --commit $commit --date $date ../dist/d.idle-ui.app && env -u CI -u GITHUB_ACTIONS ../tools/macsign.sh --adhoc-test --app ../dist/d.idle-ui.app && cat ../dist/d.idle-ui.app/Contents/Resources/BUILD"
 	if [ "$1" = dmg ]; then M "cd $R/dist && rm -f d.idle-ui-$ver.dmg && hdiutil create -quiet -volname 'd.idle window' -srcfolder d.idle-ui.app -ov -format UDZO d.idle-ui-$ver.dmg && shasum -a 256 d.idle-ui-$ver.dmg && ls -l d.idle-ui-$ver.dmg"; fi ;;
 pull-dist) scp -q "$MACLAB_M4_SSH:$R/dist/${2:?file}" "${3:?dest}" ;;
 pub) M "cd $R/ui && df -h / | tail -1 && flutter --version | head -1 && flutter pub get" ;;
