@@ -205,7 +205,9 @@
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
+| capbotrule | proposed | - | `internal/points/`<br>`internal/skilltree/`<br>`internal/agency/`<br>`internal/leveler/autoalloc.go`<br>`docs/points.md` | - |
 | act4plan | in-progress | - | `docs/research/act4-fix-plan-2026-12-10.md` | - |
+| capdata | proposed | - | `internal/plandata/`<br>`internal/buildfile/`<br>`internal/buildlint/allowlist.json`<br>`internal/agency/testdata/agreement.json`<br>`internal/leveler/`<br>`internal/points/tables_test.go`<br>`internal/combat/testdata/`<br>`data/build-cap-ratchet.json`<br>`docs/plan/data/` | - |
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
@@ -257,10 +259,13 @@
 | rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
 | w-barb019c | proposed | - | `internal/agency`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`internal/plandata/guidefix_palbar_test.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/plan_farmband_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/cls_profiles_test.go`<br>`internal/combat/profileid_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`data/gearTiers/barbarian.json`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/scenario/geartier_attack.go`<br>`internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`backlog/tasks/task-48601 - w-dualwield-dual-wield-gate-in-gear.SkillUsable-itypeb-allowlisted-shield-kits.md`<br>`backlog/tasks/task-49900 - w-barb019-Barbarian-0.1.9-data-card-farmband-family-Frenzy-kit-gate-row.md` | - |
 | slintpack | proposed | - | `docs/research/slint-decision-pack-2026-12-10.md` | - |
+| bosscapneeds | proposed | - | `internal/questboard/`<br>`internal/bot/`<br>`internal/merc/`<br>`internal/env/tuning_quests.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/questwire.go`<br>`docs/knobs.md`<br>`backlog/tasks/task-50901*`<br>`docs/questboard.md` | - |
 | w-rogue | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/runner.go`<br>`internal/bot/roguclaim_test.go`<br>`cmd/d2bot/burialword_test.go` | - |
 | gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
+| capdata2 | proposed | - | `internal/plandata/`<br>`internal/buildlint/allowlist.json`<br>`internal/buildfile/`<br>`data/build-cap-ratchet.json`<br>`docs/plan/data/`<br>`internal/agency/testdata/agreement.json`<br>`internal/leveler/`<br>`internal/points/tables_test.go`<br>`internal/combat/testdata/`<br>`backlog/tasks/task-41301 - capdata-legal-per-skill-cap-for-hammerdin-x3-and-sorceress_normal30_atk-0.1.8-do-not-queue.md` | - |
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
+| capdata3 | proposed | - | `internal/buildfile/`<br>`internal/plandata/`<br>`internal/buildlint/lint.go`<br>`internal/agency/buildrules_test.go`<br>`docs/plan/data/`<br>`internal/buildlint/allowlist.json`<br>`data/build-cap-ratchet.json`<br>`internal/agency/testdata/agreement.json`<br>`internal/leveler/`<br>`internal/points/tables_test.go`<br>`internal/combat/testdata/`<br>`backlog/tasks/task-41301 - capdata-legal-per-skill-cap-for-hammerdin-x3-and-sorceress_normal30_atk-0.1.8-do-not-queue.md`<br>`backlog/tasks/task-54002 - capdata2-reorder-the-remaining-plan-tables-to-the-game.exe-skill-cap-0.1.9-hash-changing-held.md` | - |
 | w-lastchar | proposed | - | `deploy/d2d-container/**`<br>`cmd/didlebundle/**` | - |
 | fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
 | raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
@@ -491,6 +496,7 @@
 | flgates2 | proposed | - | `ui/tools`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/initial_section_test.dart`<br>`docs/research/data/bake-flutter` | - |
 | flprogress | proposed | - | `ui/lib/panels/progress_panel.dart`<br>`ui/lib/state/progress_model.dart`<br>`ui/test/progress_test.dart`<br>`ui/test/progress_golden_test.dart`<br>`ui/test/fixtures/history.json`<br>`ui/test/fixtures/points.json`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/macos/progress_panel.png` | - |
 | flactions | proposed | - | `ui/lib/live/action_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/test/actions_test.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/test/quests_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/goldens/` | - |
+| land019docs | proposed | - | `docs/watch-api.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -550,14 +556,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2785bcfe9 12-12 20:37 `Merge agent/land019-p2: Merge branch 'main' into TASK-54002` (land019-p2)
+- a4d519d41 12-12 20:35 `Merge branch 'main' into TASK-54002` (-)
 - 8f68052a3 12-12 20:35 `Merge agent/uiactions: flactions: interactive quests, pause, needs actions, check_on_start toggle` (uiactions)
 - b3a60638e 12-12 20:25 `flactions: live smoke result in the card` (-)
+- 6f925b00b 12-12 20:24 `land019 piece 2: skill caps and the bosscap Needs-you row (stack019 steps 2-4: w-bosscap2, w-capdata4, capbotrule)` (-)
 - 49ec6fbfd 12-12 20:00 `Merge agent/uigates2: flgates2: all-section idle gates, DIDLE_INITIAL_SECTION, blessed pixel refs` (uigates2)
 - 4e07481f4 12-12 20:00 `Merge agent/land019-p1: Merge branch 'main' into TASK-49900` (land019-p1)
 - b7991b165 12-12 19:57 `Merge branch 'main' into uigates2` (-)
 - 5710e327f 12-12 19:57 `Merge branch 'main' into TASK-49900` (-)
 - 7657c16d6 12-12 19:57 `Merge agent/uipanels: Merge branch 'main' into flpanels` (uipanels)
-- b206f6c7e 12-12 19:55 `Merge branch 'main' into flpanels` (-)
-- 61f913ac8 12-12 19:54 `Merge agent/docdrift2: Merge branch 'main' into 74343` (docdrift2)
-- 718afaa31 12-12 19:53 `Merge branch 'main' into 74343` (-)
 <!-- statusgen:end -->
