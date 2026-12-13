@@ -6,15 +6,21 @@ import '../state/read_model.dart';
 import '../theme/tokens.dart';
 
 class SectionPage extends StatelessWidget {
-  const SectionPage({super.key, required this.title, required this.children});
+  const SectionPage({
+    super.key,
+    required this.title,
+    required this.children,
+    this.maxWidth = 760,
+  });
   final String title;
   final List<Widget> children;
+  final double maxWidth;
   @override
   Widget build(BuildContext context) {
     final t = TokenScope.of(context);
     return SingleChildScrollView(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 760),
+        constraints: BoxConstraints(maxWidth: maxWidth),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

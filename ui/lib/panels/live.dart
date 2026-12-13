@@ -63,7 +63,7 @@ class LivePanel extends StatelessWidget {
     return LayoutBuilder(
       builder: (c, box) {
         // Wide windows put the picture and the feed beside the hero column; narrow ones stack everything in one
-        // column that shrinks to the window. Unbounded parents (a bare test host) get the old 520 px card.
+        // column that shrinks to the window. Unbounded parents (a bare test host) get a 520 px card; a narrow window uses its width up to 760.
         final avail = box.maxWidth.isFinite ? box.maxWidth : 520.0;
         final wide = avail >= wideFrom;
         return _card(
@@ -71,7 +71,7 @@ class LivePanel extends StatelessWidget {
           t,
           wide
               ? avail.clamp(0, 1180).toDouble()
-              : avail.clamp(0, 520).toDouble(),
+              : avail.clamp(0, 760).toDouble(),
           wide,
         );
       },

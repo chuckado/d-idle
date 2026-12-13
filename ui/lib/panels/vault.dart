@@ -583,7 +583,9 @@ class _VaultPanelState extends State<VaultPanel> {
       const Spacer(),
       if (m.state == VaultState.ok)
         Text(
-          '${m.total} items',
+          m.tabs.length > 1
+              ? '${m.total} items in this tab'
+              : '${m.total} items',
           style: TextStyle(
             color: t.color('textDim'),
             fontSize: t.type('small'),
@@ -702,10 +704,12 @@ class _VaultPanelState extends State<VaultPanel> {
     return LayoutBuilder(
       builder: (c, box) {
         // Square cells that use the width; the range is a token (the game's own cells are square, so the aspect stays).
-        _cs = (box.maxWidth / math.max(1, tab.cols)).clamp(
-          t.size('vaultCellMin'),
-          t.size('vaultCellMax'),
-        );
+        // Fit the width and, when the height is bounded, the height too, so a typical tab shows whole; a taller tab scrolls.
+        var fit = box.maxWidth / math.max(1, tab.cols);
+        if (box.maxHeight.isFinite) {
+          fit = math.min(fit, box.maxHeight / math.max(1, tab.rows));
+        }
+        _cs = fit.clamp(t.size('vaultCellMin'), t.size('vaultCellMax'));
         final places = gridPlaces(m.items);
         final w = tab.cols * _cs, h = tab.rows * _cs;
         return Focus(
@@ -1100,17 +1104,44 @@ class NoArt extends StatelessWidget {
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(2),
-          child: Text(
-            name.isEmpty ? glyph : name,
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            maxLines: compact ? 3 : 2,
-            style: TextStyle(
-              color: color,
-              fontSize: t.type('small'),
-              fontWeight: FontWeight.w600,
-              height: 1.1,
-            ),
+          // Whole words only: the font shrinks until the longest word fits the cell, so a word never breaks mid-way.
+          child: LayoutBuilder(
+            builder: (c, box) {
+              final base = t.type('small');
+              final label = name.isEmpty ? glyph : name;
+              var size = base;
+              if (box.maxWidth.isFinite) {
+                var longest = 0.0;
+                for (final w in label.split(RegExp(r'\s+'))) {
+                  final p = TextPainter(
+                    text: TextSpan(
+                      text: w,
+                      style: TextStyle(
+                        fontSize: base,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    textDirection: TextDirection.ltr,
+                  )..layout();
+                  longest = math.max(longest, p.width);
+                }
+                if (longest > box.maxWidth) {
+                  size = base * box.maxWidth / longest;
+                }
+              }
+              return Text(
+                label,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                maxLines: compact ? 3 : 2,
+                style: TextStyle(
+                  color: color,
+                  fontSize: size,
+                  fontWeight: FontWeight.w600,
+                  height: 1.1,
+                ),
+              );
+            },
           ),
         ),
       ),
