@@ -49,8 +49,10 @@ class UnlocksView {
 }
 
 Future<UnlocksView> loadUnlocks(ApiClient api) async {
-  Future<Map<String, dynamic>?> opt(String p) =>
-      api.getJson(p).then<Map<String, dynamic>?>((j) => j).catchError((_) => null);
+  Future<Map<String, dynamic>?> opt(String p) => api
+      .getJson(p)
+      .then<Map<String, dynamic>?>((j) => j)
+      .catchError((_) => null);
   final r = await Future.wait([
     opt('/api/automation'),
     opt('/api/unlocks/next'),
@@ -59,9 +61,10 @@ Future<UnlocksView> loadUnlocks(ApiClient api) async {
   return UnlocksView(r[0], r[1]);
 }
 
-ScopedLoader<UnlocksView> unlocksModel(ApiClient api, Session? session) => ScopedLoader(
-  () => loadUnlocks(api),
-  session: session,
-  topics: const {'automation', 'unlocks', 'tally'},
-  minGap: const Duration(seconds: 20),
-);
+ScopedLoader<UnlocksView> unlocksModel(ApiClient api, Session? session) =>
+    ScopedLoader(
+      () => loadUnlocks(api),
+      session: session,
+      topics: const {'automation', 'unlocks', 'tally'},
+      minGap: const Duration(seconds: 20),
+    );

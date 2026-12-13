@@ -21,7 +21,11 @@ class AwayPanel extends StatelessWidget {
       if (v == null) {
         return model.error.isEmpty
             ? const SizedBox.shrink()
-            : const Line('Since you left: unavailable.', dim: true, small: true);
+            : const Line(
+                'Since you left: unavailable.',
+                dim: true,
+                small: true,
+              );
       }
       if (v.isEmpty) return const SizedBox.shrink();
       final t = TokenScope.of(c);

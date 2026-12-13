@@ -31,7 +31,11 @@ final whyLine = {
   'text': 'Killing fire elementals for the cold resist rune',
   'history': [
     {'t': 1.0, 'code': 'a', 'text': 'Walking to the waypoint'},
-    {'t': 5.0, 'code': 'b', 'text': 'Killing fire elementals for the cold resist rune'},
+    {
+      't': 5.0,
+      'code': 'b',
+      'text': 'Killing fire elementals for the cold resist rune',
+    },
   ],
 };
 final explain = {
@@ -45,15 +49,18 @@ final explain = {
 };
 
 void main() {
-  test('verdict: waiting or a bad light needs you, unknown never claims well', () {
-    expect(verdictOf(0, Light.ok), Verdict.ok);
-    expect(verdictOf(0, Light.warn), Verdict.check);
-    expect(verdictOf(2, Light.ok), Verdict.act);
-    expect(verdictOf(0, Light.bad), Verdict.act);
-    expect(verdictOf(0, Light.unknown), Verdict.unknown);
-    expect(worstOf([Light.ok, Light.bad, Light.unknown]), Light.bad);
-    expect(worstOf([Light.unknown]), Light.unknown);
-  });
+  test(
+    'verdict: waiting or a bad light needs you, unknown never claims well',
+    () {
+      expect(verdictOf(0, Light.ok), Verdict.ok);
+      expect(verdictOf(0, Light.warn), Verdict.check);
+      expect(verdictOf(2, Light.ok), Verdict.act);
+      expect(verdictOf(0, Light.bad), Verdict.act);
+      expect(verdictOf(0, Light.unknown), Verdict.unknown);
+      expect(worstOf([Light.ok, Light.bad, Light.unknown]), Light.bad);
+      expect(worstOf([Light.unknown]), Light.unknown);
+    },
+  );
 
   test('WhyView tolerates a missing explain and unknown fields', () {
     final v = WhyView({'text': 'x'}, null);
@@ -73,15 +80,23 @@ void main() {
     expect(find.textContaining('Buy potions'), findsNothing);
     await tester.tap(find.textContaining('Why'));
     await tester.pump();
-    expect(find.textContaining('Needs gold, ends when gold above 500'), findsOneWidget);
-    expect(find.textContaining('Before: Walking to the waypoint'), findsOneWidget);
+    expect(
+      find.textContaining('Needs gold, ends when gold above 500'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('Before: Walking to the waypoint'),
+      findsOneWidget,
+    );
     expect(find.textContaining('Cold Plains'), findsNothing);
     await tester.tap(find.textContaining('Details'));
     await tester.pump();
     expect(find.textContaining('hunt in Cold Plains (farm)'), findsOneWidget);
   });
 
-  testWidgets('status line before data and after a failed read', (tester) async {
+  testWidgets('status line before data and after a failed read', (
+    tester,
+  ) async {
     final m = ScopedLoader<WhyView>(() async => throw StateError('x'));
     await host(tester, WhyPanel(model: m));
     expect(find.textContaining('Status unknown'), findsOneWidget);
@@ -92,7 +107,9 @@ void main() {
 
   test('loader keeps the last good value when a read fails', () async {
     var n = 0;
-    final m = ScopedLoader<int>(() async => n++ == 0 ? 7 : throw StateError('down'));
+    final m = ScopedLoader<int>(
+      () async => n++ == 0 ? 7 : throw StateError('down'),
+    );
     await m.reload();
     await m.reload();
     expect(m.value, 7);
@@ -107,7 +124,12 @@ void main() {
       {'kind': 'handin', 'text': 'Quest hand-in is ready'},
     ],
     'trips': [
-      {'zones': ['Cold Plains'], 'kills': 40, 'drops': ['Rune'], 'deaths': ['Mephisto fire']},
+      {
+        'zones': ['Cold Plains'],
+        'kills': 40,
+        'drops': ['Rune'],
+        'deaths': ['Mephisto fire'],
+      },
     ],
     'gaps': ['gold gained'],
   };
@@ -132,32 +154,57 @@ void main() {
     expect(find.textContaining('Cold Plains: 40 kills'), findsNothing);
     await tester.tap(find.textContaining('Timeline'));
     await tester.pump();
-    expect(find.textContaining('Cold Plains: 40 kills, 1 drops, died: Mephisto fire'), findsOneWidget);
+    expect(
+      find.textContaining(
+        'Cold Plains: 40 kills, 1 drops, died: Mephisto fire',
+      ),
+      findsOneWidget,
+    );
     expect(find.textContaining('Not recorded: gold gained'), findsOneWidget);
   });
 
-  testWidgets('unlocks: a locked row shows its condition and progress in words', (
-    tester,
-  ) async {
-    final v = UnlocksView(
-      {
-        'automations': [
-          {'id': 'a', 'title': 'Auto potions', 'text': 'Drinks for you', 'unlocked': true, 'active': true, 'on': true},
-          {'id': 'b', 'title': 'Auto vendor', 'text': 'Sells junk', 'unlockText': 'Finish Act 1 once', 'unlocked': false, 'have': 1, 'need': 3},
-        ],
-      },
-      {
-        'next': {'title': 'Alerts', 'teaser': 'Earned by a first death', 'price': 0},
-      },
-    );
-    final m = ScopedLoader<UnlocksView>(() async => v)..seed(v);
-    await host(tester, UnlocksPanel(model: m));
-    expect(find.textContaining('Auto potions: On'), findsOneWidget);
-    expect(find.textContaining('Auto vendor: Locked'), findsOneWidget);
-    expect(find.textContaining('Finish Act 1 once (1 of 3)'), findsOneWidget);
-    expect(find.byKey(const ValueKey('unlock-bar-b')), findsOneWidget);
-    expect(find.byKey(const ValueKey('unlock-bar-a')), findsNothing);
-    expect(find.textContaining('Next unlock: Alerts'), findsOneWidget);
-    expect(UnlocksView(null, null).isEmpty, isTrue);
-  });
+  testWidgets(
+    'unlocks: a locked row shows its condition and progress in words',
+    (tester) async {
+      final v = UnlocksView(
+        {
+          'automations': [
+            {
+              'id': 'a',
+              'title': 'Auto potions',
+              'text': 'Drinks for you',
+              'unlocked': true,
+              'active': true,
+              'on': true,
+            },
+            {
+              'id': 'b',
+              'title': 'Auto vendor',
+              'text': 'Sells junk',
+              'unlockText': 'Finish Act 1 once',
+              'unlocked': false,
+              'have': 1,
+              'need': 3,
+            },
+          ],
+        },
+        {
+          'next': {
+            'title': 'Alerts',
+            'teaser': 'Earned by a first death',
+            'price': 0,
+          },
+        },
+      );
+      final m = ScopedLoader<UnlocksView>(() async => v)..seed(v);
+      await host(tester, UnlocksPanel(model: m));
+      expect(find.textContaining('Auto potions: On'), findsOneWidget);
+      expect(find.textContaining('Auto vendor: Locked'), findsOneWidget);
+      expect(find.textContaining('Finish Act 1 once (1 of 3)'), findsOneWidget);
+      expect(find.byKey(const ValueKey('unlock-bar-b')), findsOneWidget);
+      expect(find.byKey(const ValueKey('unlock-bar-a')), findsNothing);
+      expect(find.textContaining('Next unlock: Alerts'), findsOneWidget);
+      expect(UnlocksView(null, null).isEmpty, isTrue);
+    },
+  );
 }

@@ -7,6 +7,7 @@ import '../state/health_model.dart';
 import '../state/scoped_loader.dart';
 import '../state/why_model.dart';
 import '../theme/tokens.dart';
+import 'section_bits.dart' show PanelButton;
 
 enum Verdict { ok, check, act, unknown }
 
@@ -57,25 +58,14 @@ class _DisclosureState extends State<Disclosure> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(
-          button: true,
-          expanded: _open,
-          label: widget.label,
-          child: ExcludeSemantics(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => setState(() => _open = !_open),
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: t.space('x1')),
-                child: Text(
-                  '${_open ? '[-]' : '[+]'} ${widget.label}',
-                  style: TextStyle(
-                    color: t.color('textDim'),
-                    fontSize: t.type('small'),
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: t.space('x1')),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: PanelButton(
+              '${_open ? '[-]' : '[+]'} ${widget.label}',
+              () => setState(() => _open = !_open),
+              semanticLabel: '${widget.label}, ${_open ? 'open' : 'closed'}',
             ),
           ),
         ),
@@ -116,7 +106,9 @@ class WhyPanel extends StatelessWidget {
       fontSize: t.type('small'),
     );
     final text = v == null
-        ? (model.error.isEmpty ? 'Reading what the hero is doing...' : 'The reason line is unavailable.')
+        ? (model.error.isEmpty
+              ? 'Reading what the hero is doing...'
+              : 'The reason line is unavailable.')
         : v.text.isEmpty
         ? 'No reason reported yet.'
         : v.text;
@@ -132,10 +124,7 @@ class WhyPanel extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: verdictWord(verdict),
-                    style: TextStyle(
-                      color: vcol,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: TextStyle(color: vcol, fontWeight: FontWeight.w700),
                   ),
                   TextSpan(
                     text: needs > 0 ? ' ($needs waiting)' : '',
@@ -150,7 +139,8 @@ class WhyPanel extends StatelessWidget {
               style: TextStyle(fontSize: t.type('body')),
             ),
           ),
-          if (v != null && (v.history.length > 1 || v.refusals.isNotEmpty || v.hasExplain))
+          if (v != null &&
+              (v.history.length > 1 || v.refusals.isNotEmpty || v.hasExplain))
             Disclosure(label: 'Why', child: _level1(t, v, small)),
         ],
       ),
@@ -197,4 +187,3 @@ class WhyPanel extends StatelessWidget {
     );
   }
 }
-

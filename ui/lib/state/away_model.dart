@@ -59,7 +59,9 @@ class AwayView {
           ? 'Died once: ${deaths.first}'
           : 'Died ${deaths.length} times',
     if (waiting.isNotEmpty)
-      waiting.length == 1 ? waiting.first : '${waiting.length} things wait for you',
+      waiting.length == 1
+          ? waiting.first
+          : '${waiting.length} things wait for you',
     if (headline.isNotEmpty) headline,
   ].take(3).toList();
 
@@ -68,8 +70,9 @@ class AwayView {
 }
 
 /// Not topic-driven: the window is "since the last look", so the panel loads once and on the Refresh tap.
-ScopedLoader<AwayView> awayModel(ApiClient api, Session? session) => ScopedLoader(
-  () async => AwayView(await api.getJson('/api/return')),
-  session: session,
-  minGap: const Duration(seconds: 30),
-);
+ScopedLoader<AwayView> awayModel(ApiClient api, Session? session) =>
+    ScopedLoader(
+      () async => AwayView(await api.getJson('/api/return')),
+      session: session,
+      minGap: const Duration(seconds: 30),
+    );
