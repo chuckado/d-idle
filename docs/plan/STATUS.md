@@ -541,6 +541,7 @@
 | uiwire3 | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/panels/merc_bar.dart`<br>`ui/lib/data/token.dart`<br>`ui/lib/data/addr_file.dart`<br>`ui/lib/data/client.dart`<br>`ui/lib/main.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/action_api.dart`<br>`ui/test/fullscreen_nav_test.dart`<br>`ui/test/vault_actions_test.dart`<br>`ui/test/merc_bar_test.dart`<br>`ui/test/addr_file_test.dart`<br>`ui/test/rc_test.dart`<br>`ui/test/hero_panel_golden_test.dart`<br>`ui/test/goldens/macos` | - |
 | uigo2 | proposed | - | `cmd/didlebundle/uiaddr.go`<br>`cmd/didlebundle/uiaddr_test.go`<br>`cmd/didlebundle/main.go`<br>`docs/ui-go-side.md` | - |
 | uireal2 | proposed | - | `docs/probes/ui-real-bot-2026-12-13.md`<br>`ui/tools/realbot2.sh` | `instance:i4` |
+| vault404 | proposed | - | `cmd/d2bot/charwire.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/charwire_gameexe_test.go` | - |
 | uigo3 | proposed | - | `cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -601,14 +602,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9efff459b 12-13 15:45 `Merge agent/vault404: vault404: mount vault and characters routes for the Game.exe backend` (vault404)
+- 4f412d51f 12-13 15:44 `Merge branch 'main' into vault404` (-)
 - 4ec5b9e85 12-13 15:43 `Merge agent/uireal2: uireal2: first live real-bot check, 25 fps stream measured` (uireal2)
 - 22df5f474 12-13 15:42 `Merge branch 'main' into uireal2` (-)
 - 62cbf6716 12-13 15:42 `Merge agent/uiwire: uiwire: fullscreen under Navigator, vault sell/equip/identify, merc bar, ui-addr file` (uiwire)
+- 6cdfc70c2 12-13 15:33 `Merge branch 'main' into vault404` (-)
 - 15e85fcda 12-13 15:33 `Merge branch 'main' into uireal2` (-)
 - 3dc176cf5 12-13 15:33 `Merge branch 'main' into uiwire` (-)
 - 9cb080b54 12-13 15:16 `Merge agent/uigo3: uigo3: Windows CI red fix` (uigo3)
 - 0893e9b83 12-13 14:49 `Merge agent/vspike: vspike: transport spike doc and data` (vspike)
-- feda716d3 12-13 14:47 `Merge branch 'main' into vspike` (-)
-- b3250ffb9 12-13 14:43 `Merge origin/main into uiwire` (-)
-- c6abfccae 12-13 14:36 `Merge agent/uigo2: uigo2: launcher writes ui-addr file` (uigo2)
 <!-- statusgen:end -->
