@@ -95,6 +95,12 @@ var warnedGate sync.Map // band id -> struct{}: the missing-reading line is logg
 // (o.Hero nil) the gated bands stay out, so the pick falls back to the previous band, and one line names each gate.
 func (p *Plan) stepsOpt(diff string, o PickOptions) []Step {
 	base := p.stepsFor(diff, o.Class)
+	for _, s := range base {
+		if s.Gate != nil {
+			base = p.openSteps(base, o)
+			break
+		}
+	}
 	gs := p.Gated[diff][o.Class]
 	if len(gs) == 0 {
 		return base
@@ -137,4 +143,15 @@ func farmHero(s *d2.Snapshot) *plandata.HeroStats {
 	}
 	p := s.Player
 	return &plandata.HeroStats{Fire: p.Resist.Fire, Cold: p.Resist.Cold, Lightning: p.Resist.Lightning, Poison: p.Resist.Poison, MaxLife: p.MaxLife}
+}
+
+// openSteps drops the rows whose Gate the hero does not meet (a copy; the plan's slice is shared).
+func (p *Plan) openSteps(steps []Step, o PickOptions) []Step {
+	out := make([]Step, 0, len(steps))
+	for _, s := range steps {
+		if s.Gate.met(o.Hero, o.Gate) {
+			out = append(out, s)
+		}
+	}
+	return out
 }
