@@ -658,6 +658,7 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
+     "combat.arrivalRowOff": 1,
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
@@ -993,6 +994,7 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
+     "combat.arrivalRowOff": 1,
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
@@ -5925,6 +5927,7 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
+     "combat.arrivalRowOff": 1,
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
