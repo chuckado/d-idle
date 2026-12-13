@@ -847,6 +847,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
 - [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: draft, 2026-12-13 (card uirc). Tags: V = read or run this session (source named), S = secondary, U =...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
+- [ui-vault.md](ui-vault.md): Flutter vault: art and grid (card uivaultart) (status: current for ui/lib/panels/vault.dart. The reference is the web vault (internal/watch/web/vault.js,...)
 
 `ui/`
 

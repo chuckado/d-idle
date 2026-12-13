@@ -550,6 +550,7 @@
 | act2sancgate | proposed | - | `internal/plandata/progression-normal.json`<br>`data/questspec/act2.json`<br>`internal/bot/plan.go`<br>`internal/bot/plan_gate.go`<br>`internal/bot/plan_gate_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/resource.go`<br>`internal/bot/leveling.go`<br>`internal/bot/goal.go` | - |
 | uiprinc | proposed | - | `docs/research/ui-principles-audit-2026-12-13.md` | - |
 | uifixes | proposed | - | `ui/assets/tokens.json`<br>`ui/assets/fonts`<br>`ui/pubspec.yaml`<br>`ui/lib/state/live_model.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/lib/theme`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test`<br>`ui/DEPENDENCIES.md` | - |
+| uivaultart | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/art/art_cache.dart`<br>`ui/test/art_test.dart`<br>`ui/test/vault_tabs_test.dart`<br>`ui/test/vault_golden_test.dart`<br>`ui/test/fixtures/vault_tabs.json`<br>`ui/test/goldens/macos`<br>`docs/ui-vault.md`<br>`tools/uishots/fixtures_phone.go`<br>`tools/uishots/fixtures_vaulttabs_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -609,6 +610,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ab3347cb3 12-13 16:45 `Merge agent/uivault: uivault: item art on a D2 tab grid, art retry, fixture viewer art for the app` (uivault)
+- 2794af6d2 12-13 16:44 `Merge branch 'main' into uivault` (-)
 - bf88836f2 12-13 16:32 `Merge agent/act2-duriel: act2-duriel: canyon site hop, town hop for waypoint-only targets, Duriel findings (merged with main)` (act2-duriel)
 - 9203e1a0a 12-13 16:31 `Merge branch 'main' into act2-duriel` (-)
 - 1ed84f535 12-13 16:20 `Merge agent/act2-summoner: act2-summoner: summoner GREEN 3/3 both classes, grid capture, goto anchor, pad hop on stuck walk` (act2-summoner)
@@ -616,7 +619,5 @@
 - a7534c828 12-13 16:18 `Merge branch 'main' into act2-summoner` (-)
 - 66c76273f 12-13 16:18 `Merge branch 'main' into uifixes` (-)
 - d4985313e 12-13 16:12 `Merge origin/main into agent/act2-duriel: keep wpHub and townHopForWaypoint` (act2duriel)
-- f4b7e385a 12-13 16:07 `Merge agent/act2-sancgate: act2-sancgate: gate the Arcane Sanctuary farm row and summoner chain (config hash changes)` (act2-sancgate)
-- f89725371 12-13 16:06 `Merge origin/main into agent/uifixes` (-)
-- f7bc80109 12-13 16:06 `Merge branch 'main' into act2-sancgate` (-)
+- b4ecb4c3b 12-13 16:12 `Merge agent/uifixes into uivault; rarity edge on tab grid; art for the Flutter app in the fixture viewer` (uifixes)
 <!-- statusgen:end -->
