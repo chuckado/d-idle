@@ -9,6 +9,7 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/leveler"
+	"d2lod-bot/internal/loot"
 	"d2lod-bot/internal/plandata"
 )
 
@@ -150,6 +151,10 @@ func choiceCands(db *data.DB, p *d2.Player, inv *d2.Inventory, stats StatsFn, ru
 			worn[u.Item.Body] = lc.Score
 		}
 		if lc.Slots == nil || !rule.eligible(db, u, st) {
+			continue
+		}
+		// A quest item is a plain weapon or armor base (the Horadric Malus) but the NPC takes it first: never offered.
+		if u.Class >= 0 && u.Class < len(db.Items) && loot.QuestCode(db.Items[u.Class].Code) {
 			continue
 		}
 		c := ChoiceCand{Unit: u, Name: name(u), Worn: eq, Usable: lc.Usable, Slot: slotNames[lc.Slots[0]], slot0: lc.Slots[0],

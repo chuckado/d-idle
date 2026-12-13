@@ -29,6 +29,7 @@ type tapper struct {
 	Taps                       []string  // "start scroll", "handin read" in order
 	TapsAt                     []float64 // the bot's virtual second of each tap (RunVirtual); 0 for a wall-clock run
 	vnow                       float64
+	chose                      map[string]bool   // "quest/chunk" whose item choice was recorded (one tap)
 	handing                    string            // "quest/chunk" of a hand-in tap whose button the board still shows: no Start tap meanwhile
 	try                        bool              // also press the board's "try" (anyway) button, confirmed
 	lastWhy                    map[string]string // per chunk, the last "not startable" line written: a long wait logs each change once
@@ -111,7 +112,12 @@ type boardView struct {
 		Startable         bool
 	} `json:"offers"`
 	History []struct{ Quest, Chunk string } `json:"history"`
-	Quests  []struct {
+	// Choices are the item choices the board waits for (questboard.ChoiceView): the stand-in player picks from Candidates.
+	Choices []struct {
+		Quest, Chunk, Nonce string
+		Candidates          []struct{ Item uint32 }
+	} `json:"choices"`
+	Quests []struct {
 		ID     string
 		State  string
 		Chunks []struct {
@@ -339,6 +345,12 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 			}
 			for _, c := range q.Chunks {
 				a := c.Action
+				if a != nil && a.Verb == "choose" && !a.Disabled && t.allowed(c.ID) {
+					if tap = t.choose(ctx, v, q.ID, c.ID); tap != "" {
+						break
+					}
+					continue
+				}
 				if a == nil || a.Disabled || !t.allowed(c.ID) || a.Verb != "start" && a.Verb != "handin" && !(t.try && a.Verb == "try") {
 					continue
 				}
@@ -367,6 +379,42 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 		t.logWhyNot(v)
 	}
 	return tap, false, nil
+}
+
+// choose plays the confirmed pick of the item choice (imbue, sockets, personalize) the board waits for: the first
+// candidate of the list the player looked at, with that list's nonce, as the panel's "Choose an item" sheet sends it.
+// Without a candidate there is nothing to pick and no tap (the board shows its own "nothing can take it" words).
+func (t *tapper) choose(ctx context.Context, v boardView, quest, chunk string) string {
+	if t.chose[quest+"/"+chunk] {
+		return ""
+	}
+	for _, ch := range v.Choices {
+		if ch.Quest != quest || ch.Chunk != chunk || len(ch.Candidates) == 0 {
+			continue
+		}
+		body, _ := json.Marshal(map[string]any{"chunk": chunk, "item": ch.Candidates[0].Item, "nonce": ch.Nonce, "confirm": true})
+		req, _ := http.NewRequestWithContext(ctx, "POST", t.answer+"/api/quests/"+quest+"/choose", bytes.NewReader(body))
+		req.Header.Set("Authorization", "Bearer "+t.token)
+		req.Header.Set("Content-Type", "application/json")
+		res := "error"
+		if resp, err := t.client.Do(req); err != nil {
+			res += " " + err.Error()
+		} else {
+			rb, _ := io.ReadAll(io.LimitReader(resp.Body, 300))
+			resp.Body.Close()
+			res = fmt.Sprintf("HTTP %d %s", resp.StatusCode, strings.TrimSpace(string(rb)))
+			if resp.StatusCode/100 == 2 { // recorded: the spend runs on its own, tap once (a refusal is retried next poll)
+				if t.chose == nil {
+					t.chose = map[string]bool{}
+				}
+				t.chose[quest+"/"+chunk] = true
+			}
+		}
+		tap := "choose " + chunk
+		fmt.Fprintf(t.log, "%s tap %s: %s\n", time.Now().Format("15:04:05"), tap, res)
+		return tap
+	}
+	return ""
 }
 
 // handInPending reports whether the chunk of the last hand-in tap still reads as waiting for it: its button is still the

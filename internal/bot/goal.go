@@ -55,6 +55,12 @@ func (r *Runner) runGoal(ctx context.Context, snap *d2.Snapshot, c control) bool
 	}
 	r.noteHandInHold(snap, c)
 	r.boardResumeTick(snap)
+	// The player's item choice queues a reward job that never holds the board; a level, farm, runs or idle goal does not reach
+	// boardStep, and a town trip walks the hero back out in one action, so serve the job here whenever the hero stands in
+	// town (act2fix3: the imbue stayed unspent under reach:30). boardServeJob does nothing in the field or without a job.
+	if c.spec.camp == nil && r.questBoardOn() && r.boardServeJob(ctx, snap, c) {
+		return true
+	}
 	if c.spec.kind == goals.Idle {
 		// An idle hero still serves the player's hand-in tap in town (it never reaches boardStep).
 		if r.boardServeHandIn(ctx, snap, c) {

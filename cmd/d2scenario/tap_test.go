@@ -18,9 +18,10 @@ import (
 
 // board is a fake watch server: the view JSON is swapped by the test, the POSTs are recorded.
 type board struct {
-	mu   sync.Mutex
-	view string
-	got  []string
+	mu     sync.Mutex
+	view   string
+	got    []string
+	bodies []string
 }
 
 func (b *board) handler(t *testing.T) http.Handler {
@@ -32,6 +33,8 @@ func (b *board) handler(t *testing.T) http.Handler {
 		b.mu.Lock()
 		defer b.mu.Unlock()
 		if r.Method == http.MethodPost {
+			bb, _ := io.ReadAll(r.Body)
+			b.bodies = append(b.bodies, string(bb))
 			b.got = append(b.got, r.URL.Path)
 			w.WriteHeader(202)
 			return
@@ -842,5 +845,47 @@ func TestTapperSkipSwitch(t *testing.T) {
 		if strings.Contains(log.String(), "skipped optional quest") != c.giveUp {
 			t.Fatalf("skip %d after %d parks: log %q", c.skip, c.parks, log.String())
 		}
+	}
+}
+
+// The board waits for the player's item choice (imbue) after the Malus: the stand-in player picks the first candidate and
+// confirms, exactly the choose route of the panel (card act2fix3: act1.tools.malus ended at record 3 word 0x204e because the
+// tapper had no choose tap).
+func TestTapperChoosesTheFirstCandidate(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	tp := newTapper(srv.URL, srv.URL, "tok", "tools_of_the_trade", []string{"malus"}, io.Discard)
+	ctx := context.Background()
+	view := `{"quests":[{"id":"tools_of_the_trade","chunks":[{"id":"malus","state":"awaiting_choice","action":{"verb":"choose"}}]}],` +
+		`"choices":[{"quest":"tools_of_the_trade","chunk":"malus","service":"imbue","nonce":"n1","candidates":[{"item":77,"name":"Cap"},{"item":78,"name":"Buckler"}]}]}`
+	b.set(view)
+	if tap, _, err := tp.Step(ctx); err != nil || tap != "choose malus" {
+		t.Fatalf("tap %q %v", tap, err)
+	}
+	b.mu.Lock()
+	got, body := strings.Join(b.got, ","), b.bodies[0]
+	b.mu.Unlock()
+	if got != "/api/quests/tools_of_the_trade/choose" {
+		t.Fatalf("posts %s", got)
+	}
+	for _, w := range []string{`"item":77`, `"nonce":"n1"`, `"confirm":true`, `"chunk":"malus"`} {
+		if !strings.Contains(body, w) {
+			t.Fatalf("body %s lacks %s", body, w)
+		}
+	}
+	// recorded (202): tapped once, not on every poll
+	if tap, _, _ := tp.Step(ctx); tap != "" {
+		t.Fatalf("second choose tap: %q", tap)
+	}
+	// a choice that is being applied (button disabled) or already recorded is not tapped again
+	b.set(`{"quests":[{"id":"tools_of_the_trade","chunks":[{"id":"malus","action":{"verb":"choose","disabled":true}}]}]}`)
+	if tap, _, _ := tp.Step(ctx); tap != "" {
+		t.Fatalf("disabled choose tapped: %q", tap)
+	}
+	// no candidates: nothing to pick, no tap
+	b.set(`{"quests":[{"id":"tools_of_the_trade","chunks":[{"id":"malus","action":{"verb":"choose"}}]}],"choices":[{"quest":"tools_of_the_trade","chunk":"malus","nonce":"n","candidates":[]}]}`)
+	if tap, _, _ := tp.Step(ctx); tap != "" {
+		t.Fatalf("empty list tapped: %q", tap)
 	}
 }
