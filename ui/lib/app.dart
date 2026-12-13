@@ -15,6 +15,7 @@ import 'panels/hero_section.dart';
 import 'panels/orders.dart';
 import 'panels/journal.dart';
 import 'panels/live.dart';
+import 'panels/merc_bar.dart';
 import 'panels/settings.dart';
 import 'panels/section_bits.dart' show PanelButton;
 import 'panels/progress_panel.dart';
@@ -51,10 +52,15 @@ class Services {
     this.makeCommands,
 
     this.makeProgress,
+    this.makeMerc,
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
-    final api = ApiClient(env.addr, tokenSource: env.token);
+    final api = ApiClient(
+      env.addr,
+      tokenSource: env.token,
+      addrSource: env.addrSource,
+    );
     final session = Session(api);
     final live = LiveModel(api, session: session);
     final liveApi = HttpLiveApi(api, questsReferer: questsReferer);
@@ -65,7 +71,7 @@ class Services {
       liveVm: LiveViewModel(live, liveApi),
       pause: PauseModel(() => api.getJson('/api/pause'), liveApi),
       makeVideo: () => HttpFrameSource(api),
-      makeVault: () => VaultModel(api, session: session),
+      makeVault: () => VaultModel(api, session: session, actions: liveApi),
       makeQuests: () => QuestsModel(api, session: session, actions: liveApi),
       makeAlerts: () => AlertsModel(api, session: session),
       makeJournal: () => JournalModel(api, session: session),
@@ -75,6 +81,7 @@ class Services {
       makeCommands: () => commandsModel(api, session),
 
       makeProgress: () => ProgressModel(api, session: session),
+      makeMerc: () => MercModel(() => api.getJson('/api/merc'), liveApi),
     );
   }
 
@@ -102,6 +109,10 @@ class Services {
 
   /// The progress model of the Live view; null leaves the sparkline and hero stats out.
   final ProgressModel Function()? makeProgress;
+
+  /// The mercenary model of the Hero section; null leaves the Claim and Revive line out.
+  final MercModel Function()? makeMerc;
+  MercModel? _merc;
   ProgressModel? _progress;
   VaultModel? _vault;
   QuestsModel? _quests;
@@ -182,6 +193,13 @@ class Services {
     return p;
   }
 
+  /// The Mercenary model, started on first use; null when the app was built without one.
+  MercModel? get merc {
+    final mk = makeMerc;
+    if (mk == null) return null;
+    return _merc ??= mk()..run();
+  }
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
@@ -205,6 +223,7 @@ class Services {
     _characters?.dispose();
     _commands?.dispose();
     _progress?.dispose();
+    _merc?.dispose();
     liveVm.dispose();
     live.dispose();
     session.dispose();
@@ -280,9 +299,12 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
           settings: settings,
           pageBuilder: (c, _, _) => builder(c),
         ),
-        builder: (c, _) => EffectsScope(
-          budget: _budget,
-          child: Shell(
+        // The Shell is the home route so a Navigator sits above it (the video Fullscreen route needs one); the effects
+        // scope wraps the Navigator so pushed routes see it too.
+        builder: (c, child) =>
+            EffectsScope(budget: _budget, child: child ?? const SizedBox()),
+        home: Builder(
+          builder: (c) => Shell(
             initial: widget.initialSection,
             forceCollapsed: widget.collapsed,
             banner: LinkBanner(session: sv.session),
@@ -311,13 +333,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'quests' => QuestsPanel(model: sv.quests),
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
-              'hero' => _scrolls(
-                HeroSection(
-                  loadout: sv.loadout,
-                  codex: sv.codex,
-                  live: sv.live,
-                ),
-              ),
+              'hero' => _heroSection(sv),
               'characters' => _scrolls(CharactersPanel(model: sv.characters)),
               'orders' => _scrolls(OrdersPanel(model: sv.commands)),
               _ => SectionStub(
@@ -342,6 +358,24 @@ Widget _scrolls(Widget child) => LayoutBuilder(
     ),
   ),
 );
+
+/// The Hero section: the loadout and codex, with the mercenary Claim and Revive line above them when the bot has one.
+Widget _heroSection(Services sv) {
+  final section = HeroSection(
+    loadout: sv.loadout,
+    codex: sv.codex,
+    live: sv.live,
+  );
+  final merc = sv.merc;
+  if (merc == null) return section;
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      MercBar(model: merc),
+      Expanded(child: section),
+    ],
+  );
+}
 
 /// One dim line under Settings: version and commit of this build (the About row).
 class AboutLine extends StatelessWidget {
