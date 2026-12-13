@@ -41,7 +41,11 @@ Future<void> main(List<String> args) async {
   }
   if (env['D2_VIEW'] == 'vault') {
     final vm = VaultModel(
-      ApiClient(cenv.addr, tokenSource: cenv.token),
+      ApiClient(
+        cenv.addr,
+        tokenSource: cenv.token,
+        addrSource: cenv.addrSource,
+      ),
       initialCursor: int.tryParse(env['D2_HOVER'] ?? ''),
     );
     runApp(
@@ -54,7 +58,8 @@ Future<void> main(List<String> args) async {
     vm.run();
     return;
   }
-  final sv = Services.fromEnv(cenv, questsReferer: env['D2_QUESTS_REF'] ?? '');
+  final sv = Services.fromEnv(cenv, questsReferer: env['D2_QUESTS_REF'] ?? '')
+    ..aboutLine = AboutInfo.load().line;
   runApp(
     RepaintBoundary(
       key: shotKey,

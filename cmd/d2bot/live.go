@@ -195,6 +195,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 	o.ladder.pause = pauseDesk(runner, ip.State())
 	o.ladder.recall = recallDesk(runner)
 	o.ladder.reset = resetDesk(runner, ip.State())
+	wireGameExeDesks(&o.ladder, o.data, ip, charName, saveDirOf(ctx, o), runner)
 	o.ladder.sensesTier = tune.Senses.Tier
 	o.ladder.proposalFacts = runner.ProposalFacts
 	o.ladder.adviceSnap = runner.LastSnapshot

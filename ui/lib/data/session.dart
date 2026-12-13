@@ -7,6 +7,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import 'client.dart';
+import 'errors.dart';
 import 'models.dart';
 import 'sse.dart';
 
@@ -48,6 +49,9 @@ class Session extends ChangeNotifier {
   LinkState link = LinkState.connecting;
   String error = '';
 
+  /// What kind of failure [error] is (a 401 is `unauthorized`, not "offline"); null while connected.
+  ApiErrorKind? errorKind;
+
   /// serverNewer: the server speaks a newer minor; the app works but an update exists.
   ContractStatus contract = ContractStatus.ok;
   final _ctl = StreamController<Change>.broadcast();
@@ -85,7 +89,7 @@ class Session extends ChangeNotifier {
         _sub = _events().listen(
           _onSignal,
           onError: (Object e) {
-            _set(LinkState.offline, '$e');
+            _set(LinkState.offline, '$e', _kindOf(e));
             if (!done.isCompleted) done.complete();
           },
           onDone: () {
@@ -96,9 +100,13 @@ class Session extends ChangeNotifier {
         await _sub?.cancel();
         _sub = null;
       } on ContractMismatch catch (e) {
-        _set(LinkState.contractMismatch, e.toString());
+        _set(
+          LinkState.contractMismatch,
+          e.toString(),
+          ApiErrorKind.schemaTooNew,
+        );
       } catch (e) {
-        _set(LinkState.offline, e.toString());
+        _set(LinkState.offline, e.toString(), _kindOf(e));
       }
       if (_stop) break;
       failures++;
@@ -120,7 +128,7 @@ class Session extends ChangeNotifier {
       contract = contractStatus(await _config());
     } on ContractMismatch catch (e) {
       if (_stop) return;
-      _set(LinkState.contractMismatch, e.toString());
+      _set(LinkState.contractMismatch, e.toString(), ApiErrorKind.schemaTooNew);
       final w = _wake;
       if (w != null && !w.isCompleted) w.complete();
     } catch (_) {}
@@ -129,14 +137,14 @@ class Session extends ChangeNotifier {
   void _onSignal(SseSignal s) {
     switch (s) {
       case SseHello h:
-        _set(LinkState.ok, '');
+        _set(LinkState.ok, '', null);
         unawaited(_recheck());
         // A resumed hello is followed by the missed changes; anything else (first connect, a gap, an older server) re-reads.
         if (h.gap || !h.resumed) _emit(const Change.all());
       case SseChange c:
         _emit(Change(c.topics.toSet()));
       case SseReconnecting r:
-        _set(LinkState.offline, '${r.error}');
+        _set(LinkState.offline, '${r.error}', _kindOf(r.error));
     }
   }
 
@@ -144,10 +152,20 @@ class Session extends ChangeNotifier {
     if (!_ctl.isClosed) _ctl.add(c);
   }
 
-  void _set(LinkState s, String err) {
-    if (link == s && error == err) return;
+  static ApiErrorKind _kindOf(Object e) =>
+      e is ApiError ? e.kind : ApiErrorKind.offline;
+
+  /// Retry now instead of waiting out the backoff (the banner's Retry button). The token is read again by the client.
+  void retryNow() {
+    final n = _nap;
+    if (n != null && !n.isCompleted) n.complete();
+  }
+
+  void _set(LinkState s, String err, ApiErrorKind? kind) {
+    if (link == s && error == err && errorKind == kind) return;
     link = s;
     error = err;
+    errorKind = kind;
     notifyListeners();
   }
 
