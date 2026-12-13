@@ -11,6 +11,7 @@ import 'package:flutter/widgets.dart';
 import '../effects/budget.dart';
 import '../state/video_model.dart';
 import '../theme/tokens.dart';
+import 'section_bits.dart';
 
 /// Turns JPEG bytes into a picture; tests pass a fake.
 typedef FrameDecoder = Future<ui.Image> Function(Uint8List bytes);
@@ -156,20 +157,12 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
         children: [
           _note(t, 'Game video failed. ${_m.detail}'),
           SizedBox(height: t.space('x2')),
-          Semantics(
-            button: true,
-            label: 'Retry the game video',
-            child: GestureDetector(
-              key: const ValueKey('video-retry'),
-              onTap: _m.retry,
-              child: Text(
-                'Retry',
-                style: TextStyle(
-                  color: t.color('gold'),
-                  fontSize: t.type('body'),
-                ),
-              ),
-            ),
+          PanelButton(
+            'Retry',
+            _m.retry,
+            key: const ValueKey('video-retry'),
+            large: true,
+            semanticLabel: 'Retry the game video',
           ),
         ],
       ),

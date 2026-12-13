@@ -1,7 +1,7 @@
 #!/bin/bash
 # One command, one table: static gates + CPU/RSS gates + pixel diff, on the lab Mac mini (ui/tools/mac.sh). Exit 1 on a HARD fail.
-#   ui/tools/gates.sh [--fast]     --fast measures only live and vault, 15 s settle + 10 s window (full: all six sections, 60 s + 30 s each)
-# Hard, for EVERY section (live vault quests alerts journal settings, opened by DIDLE_INITIAL_SECTION): analyzer/format/test,
+#   ui/tools/gates.sh [--fast]     --fast measures only live and vault, 15 s settle + 10 s window (full: all nine sections, 60 s + 30 s each)
+# Hard, for EVERY section (every shell section, opened by DIDLE_INITIAL_SECTION): analyzer/format/test,
 # focused and unfocused CPU <= 10 %, RSS <= 250 MB; a section scenario that did not run is a FAIL. INFO: active-use CPU, pixel rows while gates.conf is unset.
 # Needs the fake-data viewer binary (mac.sh fake-start) and a release build; this script builds and starts/stops them itself.
 set -u
@@ -20,7 +20,7 @@ step static "$mac" check
 "$mac" build >"$tmp/build.log" 2>&1 || { echo "build failed"; tail -5 "$tmp/build.log"; exit 2; }
 "$mac" fake-start >"$tmp/fake.log" 2>&1 || { echo "fake data viewer not running (mac.sh fake-start)"; cat "$tmp/fake.log"; exit 2; }
 shots=()
-secs=(live vault quests alerts journal settings)
+secs=(live vault quests alerts journal hero characters orders settings) # = shell.dart sections (test_gates.py checks); Progress and Video render inside live
 ref="$repo/docs/research/data/bake-flutter"
 [ "${1:-}" = --fast ] && secs=(live vault) # one default and one heavy section, short windows
 for sec in "${secs[@]}"; do

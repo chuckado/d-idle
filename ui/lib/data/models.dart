@@ -27,11 +27,15 @@ class HeroStatus {
       stashGold = (j['stashGold'] as num?)?.toInt() ?? 0,
       activity = j['activity'] as String? ?? '',
       goal = ((j['goal'] as Map?)?['text']) as String? ?? '',
+      hasGoal = j['goal'] is Map,
       kills = (((j['goal'] as Map?)?['kills']) as num?)?.toInt() ?? 0;
 
   /// The reply as sent: later panels (health strip) read their own keys from it.
   final Map<String, dynamic> raw;
   final bool known;
+
+  /// The reply carries an order (`goal`); `kills` counts that order's kills and is 0 without one (a real bot sends `goal: null`).
+  final bool hasGoal;
   final String name, cls, area, activity, goal;
   final int level,
       life,
