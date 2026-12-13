@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native UI week one"
 branch: agent/uiprogress
 lane: next
 verified: U
+result: "Progress sparkline (xp over /api/history samples; falls back to xpPerHour of /api/hero) plus attributes (hero stats.attrs) and points to spend (/api/hero/points statPoints, skillPoints) in the Live view; /api/hero has no skill list so none shown. 8 widget tests plus a golden regenerated on the Mac; mac.sh check exit 0 (202 tests, format 0 changed, No issues found). M4 smoke: real replies read; /api/history was empty (senses locked) so the sparkline showed the fallback; not rendered against the live bot."
 owns:
   - "ui/lib/panels/progress_panel.dart"
   - "ui/lib/state/progress_model.dart"
@@ -38,8 +39,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Progress sparkline from /api/history samples (lv, xp)
-- [ ] #2 Hero attributes and points to spend from /api/hero stats.attrs and /api/hero/points
-- [ ] #3 mac.sh check exit 0, widget tests, golden on the Mac
-- [ ] #4 Live-bot smoke on the M4 confirms the real reply shapes
+- [x] #1 Progress sparkline from /api/history samples (lv, xp)
+- [x] #2 Hero attributes and points to spend from /api/hero stats.attrs and /api/hero/points
+- [x] #3 mac.sh check exit 0, widget tests, golden on the Mac
+- [x] #4 Live-bot smoke on the M4 confirms the real reply shapes (shapes only: curl of the three routes; no pixel shot)
 <!-- AC:END -->

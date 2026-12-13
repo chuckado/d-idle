@@ -124,6 +124,19 @@ void main() {
     expect(find.byKey(const ValueKey('hero-stats')), findsNothing);
   });
 
+  testWidgets('without history the hero experience per hour is shown', (
+    t,
+  ) async {
+    final (_, l) = await pump(t, ProgressView.from({'samples': []}, null));
+    l.hero = HeroStatus({...fx('hero'), 'xpPerHour': 77866.4});
+    l.notifyListeners();
+    await t.pump();
+    expect(
+      find.text('Progress: not enough history yet; 77866 experience per hour'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('before the first load it says loading', (t) async {
     await pump(t, null, hero: false);
     expect(find.text('Loading progress...'), findsOneWidget);

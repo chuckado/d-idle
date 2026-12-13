@@ -30,9 +30,14 @@ class ProgressPanel extends StatelessWidget {
     final t = TokenScope.of(c);
     final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
     final v = model.view;
+    // No history yet (the senses lock, or a bot without the ring): the hero reply still carries experience per hour.
+    final perHour = live.hero?.raw['xpPerHour'];
     final attrs = (live.hero?.raw['stats'] as Map?)?['attrs'];
     final a = attrs is Map ? attrs : null;
     String n(String k) => a?[k] is num ? '${(a![k] as num).toInt()}' : '-';
+    final line = v == null || v.hasSeries || perHour is! num
+        ? (v == null ? '' : summary(v))
+        : '${summary(v)}; ${perHour.round()} experience per hour';
     final spend = v == null || (v.statPoints == null && v.skillPoints == null)
         ? ''
         : 'To spend: ${v.statPoints ?? 0} stat, ${v.skillPoints ?? 0} skill';
@@ -51,12 +56,12 @@ class ProgressPanel extends StatelessWidget {
         else ...[
           Semantics(
             container: true,
-            label: summary(v),
+            label: line,
             child: ExcludeSemantics(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(summary(v), style: dim),
+                  Text(line, style: dim),
                   SizedBox(height: t.space('x1')),
                   SizedBox(
                     key: const ValueKey('sparkline'),
