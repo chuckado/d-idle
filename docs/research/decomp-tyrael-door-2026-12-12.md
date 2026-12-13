@@ -1,6 +1,6 @@
 # Decomp: Tyrael's door (object 153) in Duriel's Lair, game.exe 1.14d vs d2d vs our bot (2026-12-12)
 
-> status: static decomposition, docs only. Nothing here ran in an emulator or a game; every game.exe claim is V read, so none is V run and none may carry a PR yet. Nothing is posted anywhere. The fork checkout was not modified.
+> status: first pass static (V read); second pass 2026-12-12 added the emulator oracle (V run), the event-1 handler and the fork patch, see "Update 2026-12-12 (later)". Nothing is posted anywhere.
 
 Consumers: card `tyraeldoor`; the fork request C1 in [docs/design/fork-requests-2026-11-28.md](../design/fork-requests-2026-11-28.md) (which said "U: the exact game.exe trigger was not traced"); TASK-1126; the ledger row `quests.stepExec`.
 
@@ -9,6 +9,130 @@ Tags: V read (read in the disassembly of `game.exe`, 1.14d, with `objdump -d -M 
 ## Result in one paragraph
 
 Confirmed (V read, S logs): game.exe has a door in Duriel's Lair, object 153 ("tyrael's door", objects.txt row 153, InitFn 38, no OperateFn), that stands in front of Tyrael. Its own init function stores the unit id in the Seven Tombs quest record (`data+0x2c`). Duriel's death handler of that record (`FUN_0059d050`, record +0xc0) looks that unit up and sets its mode to 1 (OP, the opening animation), queues the "animation ended" event 1 after FrameCnt1 frames, and sets `data+0x18 = 2` so a room that comes up later starts the door open. d2d runs the Duriel death hook (state 3, bit 5) but has no InitFn 38 and no door step, so the door stays in mode 0 (collision) for good: the fork's own note says "Tyrael's prison (data+0x2c) isn't opened". The fix is small: about 25 lines in the fork's Duriel kill hook plus a start mode, see "Proposed patch".
+
+## Update 2026-12-12 (later): oracle run, event 1, fork patch (card tyraeldoor, second pass)
+
+The "needs the wrought box" lines of this doc were wrong: wrought is an unrelated project. The decomposition box is the `d2-decomp` container (Unicorn, Ghidra, Wine, the stock `Game.exe` sha256 `631066c1649c4ea9...`); the same emulator image also lives under the lab checkout on the worker host. Everything below ran there.
+
+### Q4. What does the event-1 handler do to the door? (V read + V run)
+
+- The object event table is at `0x6e19b0` (V read, dwords at that address: entry 0 = `0x581700`, entry 1 = `0x581490`). Entry 1 is the handler of event type 1, which `FUN_0059d050` queued on the door at `0x59d1a7`.
+- `0x581490` (V read, EDX = unit): when the unit's mode word (`+0x10`) is 1 and the object's objects.bin record (`FUN_00640e90(class)`) has Mode2 (`+0x141`) set, it STORES mode 2 into `unit+0x10` directly (not through the mode setter `0x624690`), then, when HasCollision2 (`+0x122`) is 0, calls `FUN_00623830(unit)` (the footprint comes out). In any other mode it does nothing.
+- Row 153 (objects.txt, MPQ read through `mpq-table.sh objects`, D): Mode2 = 1, HasCollision2 = 0, FrameCnt1 = 12. The loader `FUN_0063f690` reads FrameCnt1 into `+0xdc` (type 2, dword, `txt_fields.py` column list) and then shifts it left by 8 (`shl [edi+0xdc],8` at `0x640e3a`, V read), so `+0xdc >> 8` is 12 and the event is due 12 game frames after the death. The open point of Q2 ("12 or 13 ticks", "`game+0xa8`") is settled: the delay is 12 (0x5416b0 raises a frame at or below the current frame to current + 1, which does not apply here).
+- So the door is solid (collision 1 in modes 0 and 1) for 12 frames after the death and open (no footprint) from the event on. Tyrael is reachable at that frame, not before.
+
+### Oracle (V run): `tyd_door.py`, full text in the appendix
+
+Command (worker host, the emulator image of the lab checkout; or `d2-decomp` with `PYTHONPATH=/data/d2decomped/tools/emu`):
+`. ~/d2d-lab/emu/env.sh; cd $EMU; PYTHONPATH=. $PY tyd_door.py --exe $GAMEEXE`
+It runs game.exe's own code for `0x59dad0` (InitFn 38), `0x59d050` (the death handler) and `0x581490` (event 1) on a synthetic game record (frame 1000, quest record 13, door unit class 153 id 0x77, an objects.bin record with the row-153 numbers above). Hooked and logged, not claimed: the record lookup `0x543640`, the unit lookup `0x552f60`, the mode setter `0x624690`, the event queue `0x5417d0`, `FUN_00640e90`, the footprint call `0x623830` and the quest-state callees of the death handler (the killer is 0, so the player branch is skipped; a second case with a killing player is not run: U, it only reaches the same tail). Result, identical for the two record states except line 1:
+
+| Step | game.exe output (V run) |
+|---|---|
+| InitFn 38, record open byte 0 (staff not placed yet) | lookup(game, 13); door mode 2; `data+5` = 1; `data+0x2c` = the door's unit id; `data+0x18` = 0 |
+| InitFn 38, record open byte 1 | same lookup; door mode = `data+0x18` = 0 (not 2) |
+| Death handler `0x59d050` (tail) | unit lookup (type 2, id = `data+0x2c`); mode setter(door, 1); objects.bin lookup of class 153; queue(type 1, unit = door, frame = current + 12); `data+1` = 1; `data+0x18` = 2 |
+| Event 1 `0x581490` with the door in mode 1 | objects.bin lookup; `unit+0x10` = 2; footprint call on the door |
+| Event 1 with the door in mode 0, 2 or 3 | nothing: mode unchanged, no call |
+| InitFn 38 again after the death (record open, door created in mode 0) | door mode 2 (`data+0x18` = 2) |
+| Death handler with `data+5` = 0 (no door recorded) | no unit lookup, no mode, no event; `data+0x18` = 2 anyway |
+
+Mutation check not done (U): the oracle has no model to break; it records game.exe's calls and the d2d side is compared by the lab drill below.
+
+### D1, D2 (updated): V run on the game.exe side
+
+D1 (the open at the death, 12 frames) and D2 (InitFn 38: the mode a rebuilt room starts in) are now V run for game.exe. The d2d side is V read in the source (Q3) and V run before the patch (the ACT2FIX drill below). D3 stays I. D4 (new): d2d's `object_op_ticks` for an object without an OperateFn returned the client's OP counter (15 ticks for this door, `(12 - 1) * 256 / 200` rounded up), not game.exe's 12 (V read in the source, I for the 15); the patch special-cases object 153.
+
+### Fork patch (applied, compiled, pushed): branch `didle/tyraeldoor-20261212`, commit `9137b431a` on the private forge
+
+Not the 25-line proposal below: the lab tree already has `World::set_door_mode` (persists in `doors`, so a room laid again keeps the mode: D2) and `slime_doors_on` (mode 1 to 2 by event 1). The patch is 12 lines in 4 files: `object_ids.hpp` (`kTyraelDoor = 153`), `quests/act2.cpp` (in `act2_kill`, Duriel in the Lair: `set_door_mode(i, 1)` for object 153), `objects.cpp` (`slime_doors_on` also takes object 153) and `tick.cpp` (`object_op_ticks`: 153 gives `min(FrameCnt1, client)` = 12). Build: `build-fork.sh didle/tyraeldoor-20261212` in the builder container (Release, tests off), plus a native compile of the four files on the worker host (0 errors).
+
+__DRILL__
+
+### Open after this pass
+
+- The d2d side of the differential is the drill, not a mismatch count against the emulator: no PR candidate (the deviation is V run on the game.exe side only; the "before mismatches > 0, after 0" harness does not exist for doors). Nothing is posted.
+- U: the killer-player branch of `0x59d050` (reaches the same tail), the room-rebuild path in game.exe (`InitFn 38` runs again, V run through the oracle, but not the room machinery that calls it), whether the 12-frame event fires while no player is near the door's room (d2d only fires it near a player, as for the other doors).
+
+### Appendix: `tyd_door.py` (the oracle, the same text as run; imports the upstream `emu` module)
+
+```python
+# Oracle for Tyrael's door (object 153) in stock game.exe 1.14d: runs the game's own InitFn 38 (0x59dad0),
+# the Duriel death handler (0x59d050) and the object event 1 handler (0x581490). Callees hooked and logged.
+# Run: PYTHONPATH=<upstream tools/emu> python tyd_door.py --exe game.exe
+import argparse, hashlib
+from pathlib import Path
+from unicorn.x86_const import UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_ESI
+import emu
+
+SHA = "631066c1649c4ea9ffe48bf97e24c00bca1f7a6759c21150f1a79982589adaaf"
+FRAME, DOOR_ID, CLASS = 1000, 0x77, 153
+# objects.txt row 153 (read from the MPQ, mpq-table.sh objects): FrameCnt1 12, HasCollision2 0, Mode2 1.
+# game.exe's loader FUN_0063f690 stores FrameCnt1 at +0xdc then shifts it left 8 (shl at 0x640e3a): 12 << 8.
+FRAMECNT1, HASCOLL2, MODE2 = 12, 0, 1
+
+def run(open_byte, mutate=None):
+    ex = Path(ARGS.exe)
+    m = emu.Emu(str(ex))
+    game, rec, data, door, obj, ev, plr = (m.alloc(0x400) for _ in range(7))
+    log = []
+    m.w32(game + 0xa8, FRAME)
+    m.w32(rec + 4, game); m.w32(rec + 0x18, data); m.mu.mem_write(rec + 9, bytes([open_byte]))
+    m.w32(door + 4, CLASS); m.w32(door + 0xc, DOOR_ID)
+    m.mu.mem_write(door + 0x10, (0).to_bytes(2, "little"))        # mode 0 (NU) at creation
+    m.w32(obj + 0xdc, FRAMECNT1 << 8); m.mu.mem_write(obj + 0x141, bytes([MODE2])); m.mu.mem_write(obj + 0x122, bytes([HASCOLL2]))
+    m.w32(ev, plr)                                               # ebx event: [0] killer's player data, [8] killer, [0xc] 0 (no player: skips quest part)
+    def lookup(e):
+        log.append(("rec", e.mu.reg_read(UC_X86_REG_ECX) == game, e.mu.reg_read(UC_X86_REG_EDX))); return rec
+    def mode(e):
+        u, md = e.arg(0), e.arg(1); log.append(("mode", u == door, md)); m.mu.mem_write(u + 0x10, md.to_bytes(2, "little")); return 0
+    def ulook(e):
+        t, i = e.mu.reg_read(UC_X86_REG_EDX), e.arg(0); log.append(("unit", t, i)); return door if (t == 2 and i == DOOR_ID) else 0
+    def queue(e):
+        log.append(("queue", e.mu.reg_read(UC_X86_REG_EDX) == door, e.arg(0), e.arg(1) - m.r32(game + 0xa8), e.arg(2), e.arg(3))); return 0
+    def objrec(e):
+        log.append(("objbin", e.arg(0))); return obj
+    def cl(e): log.append(("footprint", e.arg(0) == door)); return 0
+    def quiet(name, n):
+        def f(e): log.append((name,)); return 0
+        m.hook(*n, f) if False else None
+    m.hook(0x543640, lookup, 0); m.hook(0x624690, mode, 2); m.hook(0x552f60, ulook, 1)
+    m.hook(0x5417d0, queue, 4); m.hook(0x640e90, objrec, 1); m.hook(0x623830, cl, 1)
+    for a, n in ((0x544070, 2), (0x620bb0, 1), (0x545760, 0), (0x5537d0, 2), (0x543f10, 1), (0x544350, 2), (0x545990, 1)):
+        m.hook(a, (lambda a: lambda e: (log.append(("cb", hex(a))), 0)[1])(a), n)
+    if mutate: mutate(m, locals())
+    # InitFn 38 is called with ECX = a record whose [0] = game, [4] = the door unit
+    init = m.alloc(0x40); m.w32(init, game); m.w32(init + 4, door)
+    m.call(0x59dad0, ecx=init, limit=2000)
+    out = {"init_log": list(log), "data5": m.read(data + 5, 1)[0], "data2c": m.r32(data + 0x2c),
+           "mode_after_init": int.from_bytes(m.read(door + 0x10, 2), "little"), "data18": m.r32(data + 0x18)}
+    log.clear()
+    rec_ctx = rec
+    m.call(0x59d050, ecx=rec_ctx, edx=ev, limit=5000)
+    out["death_log"] = [x for x in log if x[0] in ("unit", "mode", "queue", "objbin")]
+    out["mode_after_death"] = int.from_bytes(m.read(door + 0x10, 2), "little")
+    out["data1"] = m.read(data + 1, 1)[0]; out["data18_after"] = m.r32(data + 0x18)
+    log.clear()
+    m.call(0x581490, edx=door, limit=2000)                       # event 1 handler: fastcall-ish, EDX = unit
+    out["ev1_log"] = list(log); out["mode_after_ev1"] = int.from_bytes(m.read(door + 0x10, 2), "little")
+    # the room is built again after the death (door mode 0 at creation): InitFn 38 reads data+0x18 == 2
+    m.mu.mem_write(door + 0x10, (0).to_bytes(2, "little")); log.clear(); m.call(0x59dad0, ecx=init, limit=2000)
+    out["reinit_after_death"] = (int.from_bytes(m.read(door + 0x10, 2), "little"), list(log))
+    # the death handler with no door recorded (data+5 == 0): no unit lookup, no mode, no event
+    m.mu.mem_write(data + 5, b"\0"); m.w32(data + 0x18, 0); log.clear(); m.call(0x59d050, ecx=rec_ctx, edx=ev, limit=5000)
+    out["death_no_door"] = [x for x in log if x[0] in ("unit", "mode", "queue")]; out["data18_no_door"] = m.r32(data + 0x18)
+    # event 1 on a unit that is NOT in mode 1 (mode 0 / 2): must do nothing
+    for md in (0, 2, 3):
+        m.mu.mem_write(door + 0x10, md.to_bytes(2, "little")); log.clear(); m.call(0x581490, edx=door, limit=2000)
+        out[f"ev1_mode{md}"] = (int.from_bytes(m.read(door + 0x10, 2), "little"), list(log))
+    return out
+
+ap = argparse.ArgumentParser(); ap.add_argument("--exe", required=True); ARGS = ap.parse_args()
+assert hashlib.sha256(open(ARGS.exe, "rb").read()).hexdigest() == SHA, "needs stock 1.14d game.exe"
+for ob in (0, 1):
+    print("=== record open byte =", ob)
+    for k, v in run(ob).items(): print(" ", k, v)
+```
 
 ## Q1. Is the claim in the run logs true?
 
