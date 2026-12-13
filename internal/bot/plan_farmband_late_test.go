@@ -10,7 +10,7 @@ import (
 
 // At clvl 14-16 the only shipped band area was the Catacombs, so a closed Monastery road (Catacombs excluded by the
 // route guard) left the picker on the weak fields (Black Marsh 31 XP/min in the recert run). The gated band
-// tamoe_pit2_late must take Tamoe or Pit 2 then, only for a hero that meets its life gate, and never for a class with
+// caster band rows (caster_tamoe_late, caster_tamoe_hold_late, caster_pit1_late, caster_pit2_*late) must take Tamoe, Pit 1 or Pit 2 then, only for a hero that meets its life gate, and never for a class with
 // no schedule. Sorceress (caster family) and Barbarian (its own family, own rows).
 func TestFarmBandLateTamoePit2(t *testing.T) {
 	p, err := LoadPlan("")
@@ -27,7 +27,8 @@ func TestFarmBandLateTamoePit2(t *testing.T) {
 	}
 	act1 := map[int]bool{1: true}
 	// Windows per class family. Barbarian: SME note ~/.cache/tick/sme-barb-band-chicken-2026-12-12.md (S: veteran opinion,
-	// 65% confidence): Tamoe from clvl 14, Pit 1 from 16, Pit 2 not before about 18. Casters keep the Tamoe/Pit 2 band.
+	// 65% confidence): Tamoe from clvl 14, Pit 1 from 16, Pit 2 not before about 18. Casters (owner 2026-12-13, ~/.cache/tick/sme-caster-band-2026-12-12.md): Tamoe from 14, Pit 1 from 16 (life 140+), Pit 2 from 18 or 170+ life.
+	casterBands := []string{"caster_tamoe_late", "caster_tamoe_hold_late", "caster_pit1_late", "caster_pit2_early_late", "caster_pit2_late"}
 	for _, c := range []struct {
 		class       string
 		low, enough int
@@ -36,7 +37,8 @@ func TestFarmBandLateTamoePit2(t *testing.T) {
 		bandIDs     []string
 		openAreas   []int // Catacombs open: a non-band row from this list wins (nil: any non-band row)
 	}{
-		{"sorceress", 125, 126, []int{7, 16}, nil, []string{"tamoe_pit2_late"}, nil},
+		{"sorceress", 125, 126, []int{7}, nil, casterBands, nil},
+		{"necromancer", 125, 126, []int{7}, nil, casterBands, nil},
 		{"barbarian", 167, 168, []int{7, 12}, []int{16}, []string{"barb_tamoe_late", "barb_pit1_late", "barb_pit2_late"}, []int{29, 33, 35, 36}},
 	} {
 		isBand := func(purpose string) bool {
@@ -121,6 +123,53 @@ func TestStepsOptPlainGatedOrderUnchanged(t *testing.T) {
 			if len(got) != len(base)+1 || got[want].Area != 2 {
 				t.Errorf("%s band at %d: band index want %d, steps %+v", class, at, want, got)
 			}
+		}
+	}
+}
+
+// Owner decision 2026-12-13 (SME caster note): the caster families walk Tamoe (7) from clvl 14, Pit 1 (12) from 16 with life 140+
+// and Pit 2 (16) from 18, or from 16 with life 170+, when the Catacombs are guard-closed. Sorceress (one-class family) and
+// Necromancer (caster family) share the data; Barbarian rows stay as shipped.
+func TestFarmBandCasterBand(t *testing.T) {
+	p, err := LoadPlan("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := p.ApplyFarmBand(); err != nil {
+		t.Fatal(err)
+	}
+	closed := map[int]bool{}
+	for a := 20; a <= 37; a++ { // the recert run's route guards (same set as above)
+		closed[a] = true
+	}
+	act1 := map[int]bool{1: true}
+	cases := []struct {
+		lvl, life, want int // want 0: no band area (a weak field or nothing)
+	}{
+		{14, 126, 7}, {15, 300, 7}, {16, 139, 7}, {16, 140, 12}, {16, 169, 12}, {16, 170, 16}, {17, 169, 12}, {17, 170, 16},
+		{17, 139, 7}, {18, 140, 16}, {18, 139, 0}, {19, 300, 16}, {14, 125, 0},
+	}
+	for _, class := range []string{"sorceress", "necromancer"} {
+		for _, c := range cases {
+			o := PickOptions{Class: class, FullKit: true, Merc: true, Exclude: closed, Acts: act1, Hero: &plandata.HeroStats{MaxLife: c.life}}
+			got, ok := p.Pick("normal", c.lvl, o)
+			if c.want == 0 {
+				if ok && (got.Area == 7 || got.Area == 12 || got.Area == 16) {
+					t.Errorf("%s clvl %d life %d: picked band area %d, want none", class, c.lvl, c.life, got.Area)
+				}
+				continue
+			}
+			if !ok || got.Area != c.want {
+				t.Errorf("%s clvl %d life %d: picked %+v ok=%v, want area %d", class, c.lvl, c.life, got, ok, c.want)
+			}
+		}
+	}
+	// Barbarian rows stay as shipped (owner 2026-12-13). Pinned as main picks them: the barb_tamoe_late window (14-17) covers the
+	// first level of barb_pit1_late, so the Pit rows sit before it and Tamoe wins at 16-17 (Pit 1 shows at 18). Not changed here.
+	for _, c := range []struct{ lvl, life, want int }{{14, 168, 7}, {16, 192, 7}, {17, 215, 7}, {18, 216, 12}} {
+		o := PickOptions{Class: "barbarian", FullKit: true, Merc: true, Exclude: closed, Acts: act1, Hero: &plandata.HeroStats{MaxLife: c.life}}
+		if got, ok := p.Pick("normal", c.lvl, o); !ok || got.Area != c.want {
+			t.Errorf("barbarian clvl %d life %d: picked %+v ok=%v, want area %d", c.lvl, c.life, got, ok, c.want)
 		}
 	}
 }
