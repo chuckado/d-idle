@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into task-74338 <!--sg:agent/tyraeldoor2-->
 - land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens <!--sg:agent/land019-p5-->
 - land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows <!--sg:agent/land019-p4-->
 - Merge branch 'main' into act2sailgate <!--sg:agent/act2sailgate-->

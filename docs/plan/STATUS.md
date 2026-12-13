@@ -566,6 +566,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6c810509c 12-12 22:36 `Merge agent/tyraeldoor2: Merge branch 'main' into task-74338` (tyraeldoor2)
+- 85468a920 12-12 22:34 `Merge branch 'main' into task-74338` (-)
 - fe79d32d2 12-12 22:16 `Merge agent/land019-p5: land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (land019-p5)
 - ffaae4acb 12-12 22:09 `land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (-)
 - cb1131fcd 12-12 21:45 `Merge agent/land019-p4: land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows` (land019-p4)
@@ -574,6 +576,4 @@
 - 8d131ac82 12-12 21:13 `Merge agent/land019-p3: Merge branch 'main' into TASK-56901` (land019-p3)
 - 65abdb9b3 12-12 21:11 `Merge branch 'main' into act2sailgate` (-)
 - bc794ebb0 12-12 21:11 `Merge branch 'main' into TASK-56901` (-)
-- e3061f6b3 12-12 21:00 `Merge agent/act2tests: Merge remote-tracking branch 'origin/main' into agent/act2tests` (act2tests)
-- 46a80e434 12-12 20:54 `land019 piece 3: merc hire price (stack019 steps 5-7) and step 17's claim-order clear` (-)
 <!-- statusgen:end -->
