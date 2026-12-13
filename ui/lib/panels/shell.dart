@@ -1,4 +1,4 @@
-// Window shell: sidebar navigation (Live, Vault, Quests, Alerts, Journal, Settings) and the content area. The sidebar collapses to an icon
+// Window shell: sidebar navigation (Live, Vault, Quests, Alerts, Journal, Hero, Characters, Orders, Settings) and the content area. The sidebar collapses to an icon
 // rail under [collapseBelow] wide windows or on Ctrl/Cmd+B; Up/Down move the selection, Tab moves focus, Enter selects.
 // Placeholder glyphs only (no game art).
 import 'package:flutter/services.dart';
@@ -18,11 +18,26 @@ const sections = [
   Section('quests', 'Quests', 'Q'),
   Section('alerts', 'Alerts', 'A'),
   Section('journal', 'Journal', 'J'),
+  Section('hero', 'Hero', 'H'),
+  Section('characters', 'Characters', 'C'),
+  Section('orders', 'Orders', 'O'),
   Section('settings', 'Settings', 'S'),
 ];
 
 const collapseBelow = 1100.0;
 const sidebarWide = 200.0, sidebarRail = 56.0;
+
+/// The section to open at start-up (`DIDLE_INITIAL_SECTION`: runtime env or
+/// `--dart-define`). Null, empty or unknown gives the default section; an unknown name is reported through [log].
+String parseInitialSection(String? name, {void Function(String)? log}) {
+  final n = (name ?? '').trim().toLowerCase();
+  if (n.isEmpty) return sections.first.id;
+  if (sections.any((s) => s.id == n)) return n;
+  log?.call(
+    'DIDLE_INITIAL_SECTION="$name" is not a section (${sections.map((s) => s.id).join(', ')}); opening ${sections.first.id}',
+  );
+  return sections.first.id;
+}
 
 class Shell extends StatefulWidget {
   const Shell({

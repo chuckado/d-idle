@@ -1,7 +1,7 @@
 ---
 id: TASK-34150
 title: 'glossprop: glossary term proposals from the 2026-12-10 docs'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T19:00:00Z'
@@ -14,13 +14,15 @@ priority: low
 ordinal: 34150000
 card: "glossprop"
 branch: agent/glossprop
-result: "docs/research/glossary-proposals-2026-12-10.md: proposed GLOSSARY entries for decomp and release terms, plus a table of terms two docs use differently. Docs only, GLOSSARY.md untouched, nothing verified live."
+result: "Closed by owner chat 'all of them' 2026-12-12 (all criteria evidenced on main): docs/research/glossary-proposals-2026-12-10.md: proposed GLOSSARY entries for decomp and release terms, plus a table of terms two docs use differently. Docs only, GLOSSARY.md untouched, nothing verified live."
 lane: now
-verified: U
 owns:
   - "docs/research/glossary-proposals-2026-12-10.md"
 exclusive: []
 contracts: []
+evidence: "docs/research/glossary-proposals-2026-12-10.md (76 lines, sections at lines 7,34,63,74); merge 72217e79c 'Merge agent/glossprop'"
+verified: offline
+closed_by: owner 2026-12-12 chat 'all of them'
 ---
 
 ## Acceptance Criteria

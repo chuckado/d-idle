@@ -9,9 +9,13 @@ import 'effects/budget.dart';
 import 'live/live_api.dart';
 import 'live/live_view_model.dart';
 import 'panels/alerts.dart';
+import 'panels/characters.dart';
+import 'panels/hero_section.dart';
+import 'panels/orders.dart';
 import 'panels/journal.dart';
 import 'panels/live.dart';
 import 'panels/settings.dart';
+import 'panels/progress_panel.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
 import 'panels/vault.dart';
@@ -19,6 +23,9 @@ import 'panels/video_panel.dart';
 import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
+import 'state/panel_models.dart';
+
+import 'state/progress_model.dart';
 import 'state/video_model.dart';
 import 'theme/tokens.dart';
 
@@ -35,6 +42,12 @@ class Services {
     this.makeQuests,
     this.makeAlerts,
     this.makeJournal,
+    this.makeLoadout,
+    this.makeCodex,
+    this.makeCharacters,
+    this.makeCommands,
+
+    this.makeProgress,
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
@@ -54,6 +67,12 @@ class Services {
       makeQuests: () => QuestsModel(api, session: session),
       makeAlerts: () => AlertsModel(api, session: session),
       makeJournal: () => JournalModel(api, session: session),
+      makeLoadout: () => loadoutModel(api, session),
+      makeCodex: () => codexModel(api, session),
+      makeCharacters: () => charactersModel(api, session),
+      makeCommands: () => commandsModel(api, session),
+
+      makeProgress: () => ProgressModel(api, session: session),
     );
   }
 
@@ -68,10 +87,22 @@ class Services {
   final QuestsModel Function()? makeQuests;
   final AlertsModel Function()? makeAlerts;
   final JournalModel Function()? makeJournal;
+  final LoadoutModel Function()? makeLoadout;
+  final CodexModel Function()? makeCodex;
+  final CharactersModel Function()? makeCharacters;
+  final CommandsModel Function()? makeCommands;
+
+  /// The progress model of the Live view; null leaves the sparkline and hero stats out.
+  final ProgressModel Function()? makeProgress;
+  ProgressModel? _progress;
   VaultModel? _vault;
   QuestsModel? _quests;
   AlertsModel? _alerts;
   JournalModel? _journal;
+  LoadoutModel? _loadout;
+  CodexModel? _codex;
+  CharactersModel? _characters;
+  CommandsModel? _commands;
 
   /// The Vault model, started on first use.
   VaultModel get vault {
@@ -113,6 +144,36 @@ class Services {
     return j;
   }
 
+  /// The Loadout model, started on first use.
+  LoadoutModel get loadout =>
+      _loadout ??= (makeLoadout ?? () => loadoutModel(api, session))()..run();
+
+  /// The Codex model, started on first use.
+  CodexModel get codex =>
+      _codex ??= (makeCodex ?? () => codexModel(api, session))()..run();
+
+  /// The Characters model, started on first use.
+  CharactersModel get characters =>
+      _characters ??= (makeCharacters ?? () => charactersModel(api, session))()
+        ..run();
+
+  /// The Orders (commands) model, started on first use.
+  CommandsModel get commands =>
+      _commands ??= (makeCommands ?? () => commandsModel(api, session))()
+        ..run();
+
+  /// The Progress model, started on first use; null when the app was built without one.
+  ProgressModel? get progress {
+    final mk = makeProgress;
+    if (mk == null) return null;
+    final m = _progress;
+    if (m != null) return m;
+    final p = mk();
+    _progress = p;
+    p.run();
+    return p;
+  }
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
@@ -129,6 +190,12 @@ class Services {
     _quests?.dispose();
     _alerts?.dispose();
     _journal?.dispose();
+    _loadout?.dispose();
+    _codex?.dispose();
+    _characters?.dispose();
+    _commands?.dispose();
+
+    _progress?.dispose();
     liveVm.dispose();
     live.dispose();
     session.dispose();
@@ -144,6 +211,7 @@ class DidleApp extends StatefulWidget {
     this.budget,
     this.collapsed,
     this.ownsServices = true,
+    this.initialSection = 'live',
   });
   final Tokens tokens;
   final Services services;
@@ -151,6 +219,9 @@ class DidleApp extends StatefulWidget {
   /// Tests inject a budget with a fake clock; null builds one from the environment knobs.
   final EffectsBudget? budget;
   final bool? collapsed;
+
+  /// Section id opened first (see parseInitialSection); an unknown id falls back in the shell lookup, not here.
+  final String initialSection;
 
   /// True when this app tears the services down on close (main builds them for it); a caller that shares or keeps
   /// services passes false and disposes them itself.
@@ -203,6 +274,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
         builder: (c, _) => EffectsScope(
           budget: _budget,
           child: Shell(
+            initial: widget.initialSection,
             forceCollapsed: widget.collapsed,
             banner: LinkBanner(session: sv.session),
             content: (c, section) => switch (section) {
@@ -211,12 +283,18 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                 video: sv.makeVideo == null
                     ? null
                     : VideoPanel(source: sv.makeVideo!()),
+                progress: sv.progress == null
+                    ? null
+                    : ProgressPanel(model: sv.progress!, live: sv.live),
               ),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
               'settings' => SettingsPanel(client: sv.api, session: sv.session),
               'quests' => QuestsPanel(model: sv.quests),
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
+              'hero' => HeroSection(loadout: sv.loadout, codex: sv.codex),
+              'characters' => CharactersPanel(model: sv.characters),
+              'orders' => OrdersPanel(model: sv.commands),
               _ => SectionStub(
                 title: sections.firstWhere((s) => s.id == section).label,
               ),
