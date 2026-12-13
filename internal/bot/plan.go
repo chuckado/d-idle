@@ -62,6 +62,8 @@ type Step struct {
 	BossGuard string
 	// NoMercAdd (level plan v3 "no_merc_add") raises the entry level without a living merc (PickOptions.Merc).
 	NoMercAdd int
+	// Gate (progression "gate") is what the hero must have for the picker to send it here (plan_gate.go); nil = none.
+	Gate *StepGate
 }
 
 func (s Step) earlyGap(def int) int {
@@ -88,6 +90,9 @@ func (s Step) enter(melee bool) int {
 // entry is the entry level of the step under o: the melee rule of enter and the merc rule of NoMercAdd.
 func (s Step) entry(o PickOptions) int {
 	e := s.enter(o.Melee)
+	if s.Gate != nil && s.Gate.MinClvl > e {
+		e = s.Gate.MinClvl
+	}
 	if !o.Merc {
 		e += s.NoMercAdd
 	}
@@ -338,6 +343,11 @@ func (p *Plan) parseSteps(diff string, b []byte) error {
 		s.Farm = e.boolean("farm")
 		s.BossGuard = e.str("boss_guard")
 		s.EarlyGap, _ = e.num("early_gap")
+		g, err := parseStepGate(e["gate"])
+		if err != nil {
+			return fmt.Errorf("progression-%s: step %d: %w", diff, id, err)
+		}
+		s.Gate = g
 		s.LeaveLvl, ok = e.num("leave_clvl", "target_clvl", "leave")
 		if !ok || s.LeaveLvl < s.EnterLvl {
 			p.warn("progression-%s: step %d has no usable leave level", diff, id)
@@ -529,6 +539,8 @@ type PickOptions struct {
 	Hero *plandata.HeroStats
 	// Class (lowercased d2.Class name) selects the class's level plan v3 steps when it has an active one.
 	Class string
+	// Gate is the reading the rows' "gate" objects are checked against; nil fails every gated row closed.
+	Gate *GateReading
 	// Merc: a living merc; without one a step's NoMercAdd raises its entry level.
 	Merc bool
 	// XP estimates the experience of one kill in a step for this character. When set and the area the plan would
