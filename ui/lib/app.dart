@@ -297,7 +297,11 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'quests' => QuestsPanel(model: sv.quests),
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
-              'hero' => HeroSection(loadout: sv.loadout, codex: sv.codex),
+              'hero' => HeroSection(
+                loadout: sv.loadout,
+                codex: sv.codex,
+                live: sv.live,
+              ),
               'characters' => CharactersPanel(model: sv.characters),
               'orders' => OrdersPanel(model: sv.commands),
               _ => SectionStub(

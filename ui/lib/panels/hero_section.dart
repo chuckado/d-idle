@@ -2,18 +2,38 @@
 // No buttons: editing the loadout stays on the bot's own page. No art, no emoji.
 import 'package:flutter/widgets.dart';
 
+import '../state/hero_plan.dart';
+import '../state/live_model.dart';
 import '../state/panel_models.dart';
 import 'section_bits.dart';
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({super.key, required this.loadout, required this.codex});
+  const HeroSection({
+    super.key,
+    required this.loadout,
+    required this.codex,
+    this.live,
+  });
   final LoadoutModel loadout;
+
+  /// The Live model whose `/api/hero` reply feeds the status and plan cards; null leaves them out.
+  final LiveModel? live;
   final CodexModel codex;
 
   @override
   Widget build(BuildContext context) => SectionPage(
     title: 'Hero',
     children: [
+      if (live != null)
+        ListenableBuilder(
+          listenable: live!,
+          builder: (c, _) {
+            final h = live!.hero;
+            return h == null || !h.known
+                ? const SizedBox.shrink()
+                : _Status(v: HeroPlanView(h.raw));
+          },
+        ),
       const Heading('Loadout'),
       ModelBody<LoadoutView>(
         model: loadout,
@@ -85,6 +105,51 @@ class _Codex extends StatelessWidget {
               if (e.tip.isNotEmpty) Line(e.tip, dim: true, small: true),
             ],
           ),
+    ],
+  );
+}
+
+class _Status extends StatelessWidget {
+  const _Status({required this.v});
+  final HeroPlanView v;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Heading('Right now'),
+      CardBox(
+        label: 'Hero status',
+        children: [
+          if (v.state.isNotEmpty) Line(v.state),
+          if (v.difficulty.isNotEmpty)
+            Line('Difficulty: ${v.difficulty}', dim: true, small: true),
+          if (v.explored.isNotEmpty) Line(v.explored, dim: true, small: true),
+          if (v.ether.isNotEmpty) Line(v.ether, dim: true, small: true),
+          if (v.queue.isNotEmpty)
+            Line('Up next: ${v.queue.join(', ')}', dim: true, small: true),
+        ],
+      ),
+      if (v.hasWhy)
+        CardBox(
+          label: 'Why the hero does this',
+          children: [
+            if (v.now.isNotEmpty) Line(v.now),
+            if (v.change.isNotEmpty) Line(v.change, dim: true, small: true),
+            if (v.next.isNotEmpty) Line(v.next, dim: true, small: true),
+          ],
+        ),
+      if (v.hasPlan) ...[
+        const Heading('Build plan'),
+        CardBox(
+          label: 'Build plan ${v.planName}',
+          children: [
+            Line(v.planName),
+            if (v.style.isNotEmpty) Line(v.style, dim: true, small: true),
+            for (final m in v.milestones)
+              Line(m.text, dim: true, small: true),
+          ],
+        ),
+      ],
     ],
   );
 }

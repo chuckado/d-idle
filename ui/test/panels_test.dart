@@ -7,6 +7,9 @@ import 'package:didle_ui/data/session.dart';
 import 'package:didle_ui/panels/characters.dart';
 import 'package:didle_ui/panels/hero_section.dart';
 import 'package:didle_ui/panels/orders.dart';
+import 'package:didle_ui/state/hero_plan.dart';
+import 'package:didle_ui/state/live_model.dart';
+import 'package:didle_ui/data/models.dart';
 import 'package:didle_ui/state/panel_models.dart';
 import 'package:didle_ui/state/read_model.dart';
 import 'package:didle_ui/theme/tokens.dart';
@@ -90,6 +93,28 @@ void main() {
     expect(find.text('2 of 37 Act 1 entries'), findsOneWidget);
     expect(find.text('Bishibosh'), findsOneWidget);
     expect(find.text('Fight it (default)'), findsOneWidget);
+  });
+
+  test('hero plan view: real reply and an empty one', () {
+    final v = HeroPlanView(fixture('hero_real'));
+    expect((v.state, v.difficulty, v.ether), ('Walking to Cathedral', 'normal', 'Ether 205'));
+    expect((v.planName, v.milestones.length, v.hasWhy), ('Paladin Hammerdin', 3, true));
+    expect(v.explored, '');
+    final e = HeroPlanView({'explored': {'pct': 40, 'threshold': 70}});
+    expect((e.explored, e.hasPlan, e.hasWhy), ('Explored 40% (moves on at 70%)', false, false));
+  });
+
+  testWidgets('Hero shows status, why and the build plan from /api/hero', (
+    tester,
+  ) async {
+    final lo = loadoutModel(null, null)..seed(LoadoutView(fixture('loadout')));
+    final cx = codexModel(null, null)..seed(CodexView(fixture('codex')));
+    final live = LiveModel(FakeApi())..hero = HeroStatus(fixture('hero_real'));
+    await pump(tester, HeroSection(loadout: lo, codex: cx, live: live));
+    expect(find.text('Walking to Cathedral'), findsOneWidget);
+    expect(find.text('Paladin Hammerdin'), findsOneWidget);
+    expect(find.textContaining('No order from you'), findsOneWidget);
+    expect(find.textContaining('By level 30'), findsOneWidget);
   });
 
   testWidgets('Hero: loading, error and empty codex', (tester) async {
