@@ -346,6 +346,7 @@ cmd/didlebundle/drift_test.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/main.go  credit-runner  uigo
+cmd/didlebundle/main.go  credit-runner  uigo2
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
@@ -357,8 +358,12 @@ cmd/didlebundle/plan.go  live-agent  nophone
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tapvideo_test.go  credit-runner  uigo
 cmd/didlebundle/tray_model.go  credit-runner  openwait
+cmd/didlebundle/uiaddr.go  credit-runner  uigo2
+cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
+cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
+cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
 cmd/didlepack/  credit-runner  uisign
 cmd/didlepack/ui.go  credit-runner  updharden
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
@@ -792,6 +797,7 @@ docs/research/data/ui-mac-slint/**  live-agent  slintmac
 docs/research/data/ui-sidebyside-live.png  credit-runner  uipics
 docs/research/data/ui-sidebyside-quest.png  credit-runner  uipics
 docs/research/data/ui-sidebyside-vault.png  credit-runner  uipics
+docs/research/data/video-spike  credit-runner  vspike
 docs/research/death-is-inevitable-act1-2026-12-11.md  credit-runner  deathprice
 docs/research/decomp-tyrael-door-2026-12-12.md  credit-runner  tyraeldoor
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
@@ -872,6 +878,7 @@ docs/research/ui-side-by-side-2026-12-10.md  credit-runner  uipics
 docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
 docs/research/updater-symlink-review-2026-12-13.md  credit-runner  updreview
 docs/research/upstream-next.md  credit-runner  upstream-next
+docs/research/video-transport-spike-2026-12-13.md  credit-runner  vspike
 docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/resource.md  credit-runner  potionA
 docs/respec-driver.md  credit-runner  planrespecgold
@@ -897,6 +904,7 @@ docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
+docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-rc.md  credit-runner  uirc
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/drafts/baal-credit-pr1041.md  credit-runner  prwatch
@@ -1827,6 +1835,7 @@ tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
+ui/  credit-runner  uislice
 ui/DEPENDENCIES.md  credit-runner  uideps
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
