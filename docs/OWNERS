@@ -419,6 +419,7 @@ data/questboard/act3.json  credit-runner  act34auto
 data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
+data/questspec/act2.json  credit-runner  act2sancgate
 data/seeds/heldout.d/act2entry.json  credit-runner  act2entry
 data/seeds/heldout.d/andyrecert.json  credit-runner  nightv2
 data/seeds/heldout.d/andyrecert.json  credit-runner  w-barb019d
@@ -1039,6 +1040,7 @@ internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/flail_test.go  credit-runner  roamloop
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  act2fix3
+internal/bot/goal.go  credit-runner  act2sancgate
 internal/bot/goal.go  credit-runner  act2sorccube
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  farmgates
@@ -1051,6 +1053,7 @@ internal/bot/goal.go  live-agent  wpark
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leanfar_test.go  credit-runner  leanloop
+internal/bot/leveling.go  credit-runner  act2sancgate
 internal/bot/leveling.go  credit-runner  farmgates
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/leveling.go  credit-runner  land019claim
@@ -1074,9 +1077,11 @@ internal/bot/observe.go  credit-runner  probes
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
+internal/bot/plan.go  credit-runner  act2sancgate
 internal/bot/plan.go  credit-runner  farmgates
 internal/bot/plan.go  credit-runner  nofallback
 internal/bot/plan.go  live-agent  sorcfields
+internal/bot/plan_farmband.go  credit-runner  act2sancgate
 internal/bot/plan_farmband.go  credit-runner  bandfix
 internal/bot/plan_farmband.go  credit-runner  farmgates
 internal/bot/plan_farmband.go  credit-runner  nofallback
@@ -1087,6 +1092,8 @@ internal/bot/plan_farmband_test.go  credit-runner  nofallback
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019d
 internal/bot/plan_farmgates_runtime_test.go  credit-runner  farmgates
 internal/bot/plan_farmgates_test.go  credit-runner  farmgates
+internal/bot/plan_gate.go  credit-runner  act2sancgate
+internal/bot/plan_gate_test.go  credit-runner  act2sancgate
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playcapsynth_test.go  live-agent  wpark
 internal/bot/povertyfarm.go  credit-runner  leanloop
@@ -1097,6 +1104,7 @@ internal/bot/questboard.go  credit-runner  smithbudget
 internal/bot/questboard_goal_test.go  credit-runner  act2fix3
 internal/bot/readinessfacts.go  credit-runner  resistpen
 internal/bot/resistbasis_test.go  credit-runner  resistpen
+internal/bot/resource.go  credit-runner  act2sancgate
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/resource.go  credit-runner  farmgates
 internal/bot/resource.go  credit-runner  leanloop
@@ -1393,6 +1401,7 @@ internal/plandata/hireprice.go  credit-runner  w-mercprice
 internal/plandata/hireprice.json  credit-runner  w-mercprice
 internal/plandata/hireprice_test.go  credit-runner  w-mercprice
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
+internal/plandata/progression-normal.json  credit-runner  act2sancgate
 internal/points/  credit-runner  capbotrule
 internal/points/autoalloc.go  credit-runner  deskpanic
 internal/points/autoalloc.go  credit-runner  planrespecgold
