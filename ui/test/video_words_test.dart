@@ -17,7 +17,13 @@ void main() {
       expect(w, isNot(contains('HTTP')));
       expect(w, isNot(contains('StateError')));
     }
-    expect(videoErrorWords(const HttpException('video: HTTP 403')), contains('token'));
-    expect(videoErrorWords(const HttpException('video: SocketException')), contains('not reachable'));
+    expect(
+      videoErrorWords(const HttpException('video: HTTP 403')),
+      contains('token'),
+    );
+    expect(
+      videoErrorWords(const HttpException('video: SocketException')),
+      contains('not reachable'),
+    );
   });
 }

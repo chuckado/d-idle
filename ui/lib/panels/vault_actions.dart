@@ -355,7 +355,10 @@ class _VaultActionBarState extends State<VaultActionBar> {
               if (!widget.api.hasToken)
                 Text('No access token: the verbs are off.', style: dim)
               else if (it == null)
-                Text('Click an item, or pick one with the arrow keys.', style: dim),
+                Text(
+                  'Click an item, or pick one with the arrow keys.',
+                  style: dim,
+                ),
             ],
           ),
           // One line is always reserved, so a result or an error does not push the grid down.
