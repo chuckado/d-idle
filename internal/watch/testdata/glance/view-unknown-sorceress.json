@@ -50,5 +50,7 @@
     },
     "word": "Waiting"
   },
-  "seq": 3
+  "seq": 3,
+  "verdict": "unknown",
+  "verdictReason": "No health reading yet."
 }

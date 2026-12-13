@@ -61,5 +61,7 @@
     },
     "word": "Waiting"
   },
-  "seq": 4
+  "seq": 4,
+  "verdict": "needs_you",
+  "verdictReason": "One thing waits for you: The quest path is blocked"
 }
