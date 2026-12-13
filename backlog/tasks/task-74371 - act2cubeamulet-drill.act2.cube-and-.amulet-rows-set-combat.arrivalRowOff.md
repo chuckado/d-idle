@@ -22,7 +22,7 @@ owns:
   - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
-result: "Verified from stored lab runs (not a new live run): cube and amulet RED on 2026-12-12 are the arrival crowd rule (act2temple 2026-11-26), crowd-abandon at 92 to 99 percent life, area skipped, step never runs; drills had no knob. Rows drill.act2.cube, .amulet and .amulet.strong now set combat.arrivalRowOff 1 (knob from TASK-74357). Amulet was already RED 11-25 by a death in the temple, so it may still fail on survival. Live rerun open. Build-specific: none (data rows)."
+result: "Verified from stored lab runs (not a new live run): cube and amulet RED on 2026-12-12 are the arrival crowd rule (act2temple 2026-11-26), crowd-abandon at 92 to 99 percent life, area skipped, step never runs; drills had no knob. Rows drill.act2.cube, .amulet and .amulet.strong now set combat.arrivalRowOff 1 (knob from TASK-74357). Amulet was already RED 11-25 by a death in the temple, so it may still fail on survival. Verified on the lab engine (M4, Unverified, CHEATED setups): cube 20261213-111739-6cf84-81f35d GREEN 3/3, amulet and amulet.strong 20261213-112708-73090-e2f796 GREEN 3/3 each, control without the knob 20261213-114940-89162-2bf499 RED (crowd-abandon area 57). Build-specific: none (data rows)."
 ---
 
 ## Description
@@ -35,5 +35,5 @@ Why: both drills went RED on the 2026-12-12 sweep because the arrival crowd rule
 <!-- AC:BEGIN -->
 - [x] #1 Triage of drill.act2.cube and .amulet recorded with run evidence
 - [x] #2 questdrill cube, amulet and amulet.strong rows set combat.arrivalRowOff 1
-- [ ] #3 Live rerun cube and amulet repeat 3 (open)
+- [x] #3 Live rerun cube and amulet repeat 3 (GREEN, see the probe doc)
 <!-- AC:END -->

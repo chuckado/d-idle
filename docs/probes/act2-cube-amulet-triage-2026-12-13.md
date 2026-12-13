@@ -20,3 +20,15 @@ cube.stepexec 11-28 had two refused-step hits (potion-not-drunk, fixed) and the 
 1. `drill.act2.cube` Paladin seed 11 repeat 3: expect `box` in pack and no `crowd-abandon` with `area:57`; log `combat.arrivalRowOff` in effcfg as 1.
 2. `drill.act2.amulet` Paladin seed 11 repeat 3: expect `vip`; a death in the temple means the old 11-25 survival finding (do not count as the knob failing).
 3. Confirm default runs (no knob) still bounce: the product rule is unchanged.
+
+## Live rerun results (2026-12-13, card act2cubeamulet)
+All on the lab Mac (M4), Paladin seed 11, bot tree = this branch (82d3b9854 mirror), setups CHEATED, runs Unverified: mechanics only, no balance claim. Engine line as in docs/probes/act2-reruns-2026-12-13.md.
+
+| run id | row | command tail | result |
+|---|---|---|---|
+| 20261213-111739-6cf84-81f35d | drill.act2.cube | `run -id drill.act2.cube -class Paladin -seed 11 -repeat 3 -parallel 1` | GREEN 3/3: `box` in pack, no crowd-abandon in area 57 (V), effcfg `combat.arrivalRowOff` 1 source scenario-row |
+| 20261213-112708-73090-e2f796 | drill.act2.amulet | same flags, `-id drill.act2.amulet,drill.act2.amulet.strong` | GREEN 3/3: `vip` in pack, no death in the temple |
+| 20261213-112708-73090-e2f796 | drill.act2.amulet.strong | same job | GREEN 3/3, effcfg arrivalRowOff 1 |
+| 20261213-114940-89162-2bf499 | drill.act2.cube.ctl (control: the cube row copied with `--sc`, knob removed) | `--sc DIR run -id drill.act2.cube.ctl -class Paladin -seed 11 -repeat 1 -parallel 1` | RED, `item_in_pack box` 0; `crowd-abandon` area 57 at life 1434/1446; no arrivalRowOff in effcfg. The product rule is unchanged. |
+
+Conclusion: the knob alone fixes the three rows; the amulet temple death of 11-25 did not show up in these 6 reps (U whether it is gone or seed-dependent; the survival check of task 1023 stays open). Reason for RED before: the arrival rule, not the quest step code.
