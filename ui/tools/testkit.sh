@@ -1,0 +1,33 @@
+#!/bin/bash
+# Runs the d.idle window against fixture data, no bot needed: the uishots fixture viewer (real-looking hero, quests, vault with
+# item art in tabs-art mode) behind testkit_proxy.py (adds /api/events). Loopback only, free port, dummy token in a 0600 file (never argv).
+# Usage (repo root or anywhere): ui/tools/testkit.sh [--bin PATH-to-uishots] [--print-only]
+#   --bin  a prebuilt uishots (default: `go build` of ./tools/uishots into a temp dir; needs Go). Run from a repo checkout: the
+#          viewer reads internal/watch/testdata by relative path, so the script cds to the repo root (or UISHOTS_ROOT).
+# Prints the `open` line, then runs until Ctrl-C (the trap stops both servers). On macOS and Linux only.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+root=${UISHOTS_ROOT:-$(cd "$here/../.." && pwd)}
+bin=""
+while [ $# -gt 0 ]; do case $1 in --bin) bin=$2; shift 2 ;; *) echo "usage: $0 [--bin uishots]" >&2; exit 2 ;; esac; done
+tmp=$(mktemp -d); umask 077
+pids=""
+trap 'for p in $pids; do kill "$p" 2>/dev/null || true; done; rm -rf "$tmp"' EXIT INT TERM
+if [ -z "$bin" ]; then
+	command -v go >/dev/null || { echo "no Go and no --bin: pass --bin /path/to/uishots" >&2; exit 2; }
+	(cd "$root" && go build -o "$tmp/uishots" ./tools/uishots)
+	bin=$tmp/uishots
+fi
+port=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1]);s.close()')
+pport=$((port + 1))
+cd "$root"
+"$bin" serve --addr 127.0.0.1:$port >"$tmp/viewer.log" 2>&1 & pids="$pids $!"
+python3 "$here/testkit_proxy.py" http://127.0.0.1:$port $pport 5 >"$tmp/proxy.log" 2>&1 & pids="$pids $!"
+for _ in 1 2 3 4 5 6 7 8 9 10; do curl -sf "http://127.0.0.1:$pport/api/config" >/dev/null && break; sleep 1; done
+# the viewer's vault state is the last ?vault= seen: select the grid-with-art mode before the app opens
+curl -sf "http://127.0.0.1:$pport/api/vault?vault=tabs-art&limit=1" >/dev/null || { echo "viewer did not answer; see $tmp/viewer.log" >&2; cat "$tmp/viewer.log" >&2; exit 1; }
+echo testkit >"$tmp/token"
+echo "Fixture server up (loopback $pport). Run this in another terminal on the same machine:"
+echo "open -n --env DIDLE_UI_ADDR=http://127.0.0.1:$pport --env DIDLE_UI_TOKEN_FILE=$tmp/token -a ${TESTKIT_APP:-/Applications/d.idle-ui.app}"
+echo "(Ctrl-C here stops the servers.)"
+wait

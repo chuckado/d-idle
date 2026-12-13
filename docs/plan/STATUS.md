@@ -553,6 +553,7 @@
 | uifixes | proposed | - | `ui/assets/tokens.json`<br>`ui/assets/fonts`<br>`ui/pubspec.yaml`<br>`ui/lib/state/live_model.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/lib/theme`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test`<br>`ui/DEPENDENCIES.md` | - |
 | uivaultart | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/art/art_cache.dart`<br>`ui/test/art_test.dart`<br>`ui/test/vault_tabs_test.dart`<br>`ui/test/vault_golden_test.dart`<br>`ui/test/fixtures/vault_tabs.json`<br>`ui/test/goldens/macos`<br>`docs/ui-vault.md`<br>`tools/uishots/fixtures_phone.go`<br>`tools/uishots/fixtures_vaulttabs_test.go` | - |
 | uivideopolicy | proposed | - | `ui/lib/state/video_model.dart`<br>`ui/lib/panels/video_panel.dart`<br>`ui/test/video_panel_test.dart`<br>`ui/test/live_view_test.dart`<br>`ui/test/live_fps_test.dart` | - |
+| uitestkit | proposed | - | `docs/ui-test-howto.md`<br>`ui/tools/testkit.sh`<br>`ui/tools/testkit_proxy.py` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -612,6 +613,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1bed2a32c 12-13 17:14 `Merge agent/uitestkit: uitestkit: owner test kit, testkit.sh, proxy fix, how-to, dmg` (uitestkit)
+- 7709faf39 12-13 17:13 `Merge branch 'main' into uitestkit` (-)
 - 933ea19f6 12-13 17:04 `Merge agent/uivideopolicy: uivideopolicy: video keeps playing when the window is unfocused, stops when hidden` (uivideopolicy)
 - 40006cc60 12-13 17:03 `Merge branch 'main' into uivideopolicy` (-)
 - e2233c7d8 12-13 17:02 `Merge agent/uiwindow: uiwindow: first real-window run, gates, screenshots, scroll fix, mac.sh ad hoc dmg` (uiwindow)
@@ -620,6 +623,4 @@
 - 2794af6d2 12-13 16:44 `Merge branch 'main' into uivault` (-)
 - bf88836f2 12-13 16:32 `Merge agent/act2-duriel: act2-duriel: canyon site hop, town hop for waypoint-only targets, Duriel findings (merged with main)` (act2-duriel)
 - 9203e1a0a 12-13 16:31 `Merge branch 'main' into act2-duriel` (-)
-- 1ed84f535 12-13 16:20 `Merge agent/act2-summoner: act2-summoner: summoner GREEN 3/3 both classes, grid capture, goto anchor, pad hop on stuck walk` (act2-summoner)
-- 4199e87a1 12-13 16:19 `Merge agent/uifixes: uifixes: contrast tokens, rarity cue, Plex font, scoped Live refresh, tripwire tests` (uifixes)
 <!-- statusgen:end -->
