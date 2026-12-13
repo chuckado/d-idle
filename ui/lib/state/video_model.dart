@@ -1,6 +1,7 @@
 // The Video panel's model: when the game stream runs and what it shows.
-// Rule: the stream is open only while the panel is visible AND the window is focused AND the user was active within
-// [VideoPolicy.idleAfter]. Closing the connection is what stops the server's on-demand capture (internal/watch/video.go:
+// Rule (owner decision 2026-12-13): the stream is open while the panel is on screen AND the window is shown, i.e. the
+// app lifecycle is resumed or inactive (an unfocused but visible window keeps playing). Hidden, paused or detached (a
+// minimized or hidden window) stops it. The user-idle gate is off unless [VideoPolicy.idleAfter] is set. Closing the connection is what stops the server's on-demand capture (internal/watch/video.go:
 // the sampler stops Linger after the last viewer leaves), so "stop" here always means "cancel the HTTP request".
 // V: GET /stream is multipart/x-mixed-replace, boundary d2frame, every part image/jpeg with Content-Length (video.go
 // handleStream); `?fps=N` (1 to 30) caps the parts; 404 = server started without -watch-video; 503 = no capture;
@@ -28,7 +29,7 @@ const nativeFps = 25;
 /// Knobs as data (not literals in widgets).
 class VideoPolicy {
   const VideoPolicy({
-    this.idleAfter = const Duration(seconds: 60),
+    this.idleAfter,
     this.maxFps = 30,
     this.retryAfter = const Duration(seconds: 5),
     this.noFeedRetryAfter = const Duration(seconds: 30),
@@ -40,8 +41,9 @@ class VideoPolicy {
   /// can hold a connection open while the game has no picture; U: not seen live).
   final Duration stallAfter;
 
-  /// No input for this long: the stream is closed until the next input.
-  final Duration idleAfter;
+  /// Optional fallback: no input for this long closes the stream until the next input. Null (the default) = never; the
+  /// window run measured idle CPU 0.10 to 0.70 % of a core with the stream on (docs/probes/ui-window-run-2026-12-13.md).
+  final Duration? idleAfter;
 
   /// Upper bound of frames shown per second; also sent as `?fps=` so the server skips the rest. 30 is the server's own
   /// maximum (internal/watch/video.go) and leaves jitter room above [nativeFps]: at exactly 25 a part 39 ms after the last
@@ -102,18 +104,22 @@ class VideoModel extends ChangeNotifier {
   /// under a "Reconnecting" note instead of blanking.
   bool reconnecting = false;
 
-  bool _visible = false, _focused = false, _disposed = false;
+  bool _visible = false, _shown = false, _disposed = false;
   StreamSubscription<Uint8List>? _sub;
   Timer? _idle, _retry, _stall;
   DateTime _due = DateTime.fromMillisecondsSinceEpoch(0);
 
-  bool get wanted => _visible && _focused && _sinceInput() < policy.idleAfter;
+  bool get wanted {
+    final idle = policy.idleAfter;
+    return _visible && _shown && (idle == null || _sinceInput() < idle);
+  }
+
   bool get open => _sub != null;
 
-  /// The panel is on screen / the window has focus. Each call re-evaluates.
-  void update({bool? visible, bool? focused}) {
+  /// The panel is on screen / the window is shown (not hidden or minimized; focus does not matter). Each call re-evaluates.
+  void update({bool? visible, bool? shown}) {
     _visible = visible ?? _visible;
-    _focused = focused ?? _focused;
+    _shown = shown ?? _shown;
     _sync();
   }
 
@@ -160,7 +166,9 @@ class VideoModel extends ChangeNotifier {
   }
 
   void _armIdle() {
-    final left = policy.idleAfter - _sinceInput();
+    final idle = policy.idleAfter;
+    if (idle == null) return;
+    final left = idle - _sinceInput();
     _idle = Timer(left > Duration.zero ? left : Duration.zero, _sync);
   }
 

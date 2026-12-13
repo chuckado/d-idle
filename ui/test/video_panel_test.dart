@@ -155,19 +155,36 @@ void main() {
     expect(find.byType(VideoPanel), findsNothing);
   });
 
-  testWidgets('stops when the window is unfocused, restarts on focus', (
+  testWidgets('keeps playing when the window is unfocused (inactive)', (
     t,
   ) async {
     final r = Rig(t);
     await r.pump();
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await t.pump();
-    expect(r.src.active, 0, reason: 'unfocused: no stream');
-    expect(find.textContaining('paused'), findsOneWidget);
+    expect(r.src.active, 1, reason: 'unfocused but visible: still streaming');
+    expect(find.textContaining('paused'), findsNothing);
+  });
+
+  testWidgets('stops when the window is hidden, restarts when shown again', (
+    t,
+  ) async {
+    final r = Rig(t);
+    await r.pump();
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    await t.pump();
+    expect(r.src.active, 0, reason: 'hidden: no stream');
+    expect(find.textContaining('window is hidden'), findsOneWidget);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await t.pump();
+    expect(r.src.active, 0, reason: 'paused: no stream');
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await t.pump();
     expect(r.src.opened.length, 2);
-    expect(r.src.active, 1, reason: 'focus again: one new stream');
+    expect(r.src.active, 1, reason: 'shown again: one new stream');
   });
 
   testWidgets('stops when the user is idle, restarts on the next input', (
@@ -350,15 +367,28 @@ void main() {
     await t.pump();
     expect(find.byType(RawImage), findsOneWidget);
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     await t.pump();
     expect(find.byType(RawImage), findsNothing);
   });
+
+  test(
+    'no idle gate by default: a long silence from the user keeps it wanted',
+    () {
+      final m = VideoModel(
+        FakeSource(),
+        sinceInput: () => const Duration(days: 1),
+      )..update(visible: true, shown: true);
+      expect(m.wanted, isTrue);
+      m.dispose();
+    },
+  );
 
   test('the fps cap drops frames that come faster than the interval', () async {
     var now = DateTime(2026);
     final src = FakeSource();
     final m = VideoModel(src, policy: fast, now: () => now)
-      ..update(visible: true, focused: true);
+      ..update(visible: true, shown: true);
     for (var i = 0; i < 50; i++) {
       src.c!.add(frameOf(i));
       await Future<void>.delayed(Duration.zero); // delivered at this `now`
