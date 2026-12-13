@@ -54,7 +54,10 @@ func ground(wx, wy int) (r, g, b float64) {
 	return
 }
 
-type blob struct{ x, y, rx, ry float64; c [3]float64 }
+type blob struct {
+	x, y, rx, ry float64
+	c            [3]float64
+}
 
 func render(img *image.RGBA, camX, camY int, blobs []blob, panel bool, frame int) {
 	for y := 0; y < H; y++ {
