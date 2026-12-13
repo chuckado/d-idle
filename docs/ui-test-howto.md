@@ -1,15 +1,15 @@
 # Testing the d.idle window (owner test kit)
 
-> status: current. Build 0.1.8 (ad hoc signed, not notarized), made from main by card uitestkit. Gaps at the end.
+> status: current. Build 0.1.8 from main at 18b4c7ad2 (ad hoc signed, not notarized), card uitestkit3; screenshots in docs/ui/window-rc2/. Gaps at the end.
 
 ## 1. Get the app
-- The dmg lives on the lab Mac at `~/maclab/uitestkit/dist/d.idle-ui-0.1.8.dmg` (9.3 MB). sha256
-  `0e5351fff1bb0fabfb0443c5a89899e613cc76350a173b2aa11bf0d73c93716c`.
+- The dmg lives on the lab Mac at `~/maclab/uitestkit3/dist/d.idle-ui-0.1.8.dmg` (9.3 MB, 9333638 bytes). sha256
+  `6ee913873ff3d3f89f1d98328587e9195b37b33aa68b4bd6fe47acb2ad535b3e`.
 - Copy it to your Mac yourself (the lab Mac login is `MACLAB_M4_SSH` in `~/.config/d2lab/labmac.env`):
-  `scp "$MACLAB_M4_SSH:maclab/uitestkit/dist/d.idle-ui-0.1.8.dmg" ~/Downloads/` or from a repo checkout
-  `UI_MAC_DIR=maclab/uitestkit ui/tools/mac.sh pull-dist d.idle-ui-0.1.8.dmg ~/Downloads/`, or send it with LocalSend.
+  `scp "$MACLAB_M4_SSH:maclab/uitestkit3/dist/d.idle-ui-0.1.8.dmg" ~/Downloads/` or from a repo checkout
+  `UI_MAC_DIR=maclab/uitestkit3 ui/tools/mac.sh pull-dist d.idle-ui-0.1.8.dmg ~/Downloads/`, or send it with LocalSend.
 - Check it: `shasum -a 256 ~/Downloads/d.idle-ui-0.1.8.dmg`. Open the dmg, drag `d.idle-ui` to Applications.
-- Rebuild any time: `UI_MAC_DIR=maclab/uitestkit ui/tools/mac.sh sync && ... dmg` (lab Mac only).
+- Rebuild any time: `UI_MAC_DIR=maclab/uitestkit3 ui/tools/mac.sh sync && ... dmg` (lab Mac only).
 
 ## 2. First launch (Gatekeeper)
 Ad hoc signed, not notarized: double click is refused once. Right-click the app, Open, Open again. If macOS still blocks it:
@@ -22,7 +22,7 @@ Needs a repo checkout with Go, python3 and the app in /Applications. In the chec
 port, writes a dummy token to a 0600 temp file and prints a ready line, in another terminal:
 `open -n --env DIDLE_UI_ADDR=http://127.0.0.1:PORT --env DIDLE_UI_TOKEN_FILE=/tmp/.../token -a /Applications/d.idle-ui.app`
 (`open --env` needs macOS 13+; else run `.../d.idle-ui.app/Contents/MacOS/didle_ui` with the same two variables.) No Go on your Mac:
-run it on the lab Mac (`--bin ~/maclab/uitestkit/bin/uishots`) and tunnel the port: `ssh -N -L PORT:127.0.0.1:PORT "$MACLAB_M4_SSH"`.
+run it on the lab Mac (`--bin ~/maclab/uitestkit3/bin/uishots`) and tunnel the port: `ssh -N -L PORT:127.0.0.1:PORT "$MACLAB_M4_SSH"`.
 The data is fixture data: a Sorceress "Simmy", Den of Evil quest, a vault of 29 items. Item art is PLACEHOLDER colored tiles (the
 real D2 icons need a bot with the game install). Video says "paused" (no game).
 
@@ -39,7 +39,7 @@ Up/Down or Tab move through the sidebar, Enter selects, Ctrl/Cmd+B folds the sid
 Home/End, Enter/Space activate, Escape clears; the tooltip follows after 0.4 s.
 
 ## 6. Known gaps
-- Live video pauses while the window is inactive (by design for now; say if you want it to keep running).
+- Live video: policy from uivideopolicy; the fixture has no feed, so it reads "Connecting to the game video...".
 - Not notarized (section 2). No auto update.
 - Hero panel scrolling at 800 px height is untested on your screen; the fixture shows the Codex cut at the bottom edge.
 - Fixture quirk: the hero is a Sorceress but its loadout text says Paladin.
