@@ -24,6 +24,8 @@ owns:
   - "tools/provingground/scenarios/questdrill.json"
   - "internal/town/choice.go"
   - "internal/town/choice_test.go"
+  - "internal/bot/goal.go"
+  - "internal/bot/questboard_goal_test.go"
 exclusive: []
 contracts: []
 ---

@@ -57,7 +57,7 @@ func (r *Runner) runGoal(ctx context.Context, snap *d2.Snapshot, c control) bool
 	r.boardResumeTick(snap)
 	if c.spec.kind == goals.Idle {
 		// An idle hero still serves the player's hand-in tap in town (it never reaches boardStep).
-		if r.boardServeHandIn(ctx, snap, c) {
+		if r.boardServeHandIn(ctx, snap, c) || r.boardServeJob(ctx, snap, c) {
 			return true
 		}
 		return r.rest(ctx, snap, c)
@@ -107,12 +107,17 @@ func (r *Runner) runGoal(ctx context.Context, snap *d2.Snapshot, c control) bool
 		return false
 	}
 	if c.spec.kind == goals.Runs {
-		if r.boardServeHandIn(ctx, snap, c) { // a runs goal never reaches boardStep; the tap is served in town
+		if r.boardServeHandIn(ctx, snap, c) || r.boardServeJob(ctx, snap, c) { // a runs goal never reaches boardStep; the tap is served in town
 			return true
 		}
 		return r.farmStep(ctx, snap, c)
 	}
 	r.reportBoardProgress(c)
+	// A reward job (the player's item choice) never holds the board, so a level or farm goal with no other open chunk never
+	// reaches boardStep: serve it here once the hero stands in town (act2fix3, imbue left unspent under reach:30).
+	if c.spec.camp == nil && r.questBoardOn() && r.boardServeJob(ctx, snap, c) {
+		return true
+	}
 	if r.boardPreempts(snap, c) {
 		return r.boardStep(ctx, snap, c) // the player's Start tap beats a farm or level goal (docs/questboard.md, "Which goals"), not a Farm gold order
 	}

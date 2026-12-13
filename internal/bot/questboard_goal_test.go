@@ -544,3 +544,31 @@ func TestQuestBoardDoneButUnfinishedSettles(t *testing.T) {
 		})
 	}
 }
+
+// act2fix3 (run 20261213-000923-2b593d-e89cec, act1.tools.malus): the player's item choice queues a reward job; only
+// boardStep served it, and a level goal with no other open chunk never reaches boardStep, so the imbue stayed unspent while
+// the hero stood in town between sweeps. The job is served in town under idle, runs and level goals (two classes).
+func TestQuestBoardRewardJobServedUnderLevelGoal(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String(), func(t *testing.T) {
+			g, _ := boardRig(t, true)
+			g.w.set(func(w *world) { w.class = class; w.area = 1 })
+			g.run()
+			defer g.finish()
+			if err := g.r.Start(goals.Goal{ID: "g2", Type: goals.ReachLevel, Params: goals.Params{Level: 30}}); err != nil {
+				t.Fatal(err)
+			}
+			g.waitFor("the goal runs", func() bool { return g.w.snaps.Load() > 3 })
+			ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+			defer cancel()
+			ran := make(chan struct{})
+			job := boardJob{ctx: ctx, name: "imbue", done: make(chan error, 1), fn: func(context.Context) error { close(ran); return nil }}
+			g.r.qbRT().jobs <- job
+			select {
+			case <-ran:
+			case <-time.After(15 * time.Second):
+				t.Fatalf("the reward job was never served under a level goal: %s", g.w.log())
+			}
+		})
+	}
+}
