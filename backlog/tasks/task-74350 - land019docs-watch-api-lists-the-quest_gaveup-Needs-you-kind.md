@@ -20,6 +20,7 @@ owns:
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
+result: "docs/watch-api.md lists quest_gaveup; internal/watch TestDocNeedsKinds fails without the row (stack019 step 15 found it red). Package tests green locally at nice 19 on the worker host; offline only, not verified live."
 ---
 
 ## Description
@@ -30,5 +31,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 piece tests green on the worker host
+- [x] #1 piece tests green on the worker host
 <!-- AC:END -->
