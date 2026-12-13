@@ -62,11 +62,11 @@ class LiveModel extends ChangeNotifier {
         await _load();
         _set(LinkState.ok, '');
         // The server only pings; each change re-fetches. A stalled stream is covered by the fallback poll.
-        await for (final c in api.changes().timeout(
+        await for (final _ in api.changes().timeout(
           fallbackPoll,
           onTimeout: (s) => s.close(),
         )) {
-          _onChange(c);
+          _onChange(const Change.all()); // no topics on this path
         }
       } on ContractMismatch catch (e) {
         _set(LinkState.contractMismatch, e.toString());

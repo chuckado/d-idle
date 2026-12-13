@@ -1,8 +1,6 @@
 // The bundled face and the base text style. IBM Plex Sans (SIL OFL 1.1, assets/fonts, ui/DEPENDENCIES.md) is bundled so the
 // window looks the same on every host and its weights are not synthesised. Its digits are already one width (V: hmtx of
 // the Regular file, 600 units for 0 to 9); tabularFigures keeps numbers steady if a fallback face ever draws them.
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/painting.dart';
 
 import 'tokens.dart';

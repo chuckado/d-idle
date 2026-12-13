@@ -15,7 +15,8 @@ import 'fixtures.dart';
 const _qualities = ['normal', 'magic', 'rare', 'set', 'unique', 'crafted'];
 
 List<VaultItem> _items() {
-  final base = (fixture('vault_grid')['items'] as List).first as Map<String, dynamic>;
+  final base =
+      (fixture('vault_grid')['items'] as List).first as Map<String, dynamic>;
   return [
     for (var i = 0; i < _qualities.length; i++)
       VaultItem({...base, 'id': 'q$i', 'quality': _qualities[i]}),
@@ -82,7 +83,9 @@ void main() {
     final m = VaultModel(null)..seed(_items(), total: 6);
     await t.pumpWidget(_app(m, b));
     for (var i = 0; i < 3; i++) {
-      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight); // cursor on the rare cell
+      await t.sendKeyEvent(
+        LogicalKeyboardKey.arrowRight,
+      ); // cursor on the rare cell
     }
     await t.pump(const Duration(milliseconds: 450));
     await t.pump();

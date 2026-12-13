@@ -33,7 +33,9 @@ class LiveViewModel extends ChangeNotifier {
   Object? _lastHero;
   LinkState _lastLink = LinkState.connecting;
   bool _busy = false, _posting = false, _dead = false;
-  bool _pq = false, _pf = false, _pn = false; // parts asked for while a pass runs
+  bool _pq = false,
+      _pf = false,
+      _pn = false; // parts asked for while a pass runs
 
   LiveStatus get status {
     switch (base.link) {
@@ -93,11 +95,7 @@ class LiveViewModel extends ChangeNotifier {
       while ((_pq || _pf || _pn) && !_dead) {
         final q = _pq, f = _pf, n = _pn;
         _pq = _pf = _pn = false;
-        await Future.wait([
-          if (q) _quests(),
-          if (f) _feed(),
-          if (n) _needs(),
-        ]);
+        await Future.wait([if (q) _quests(), if (f) _feed(), if (n) _needs()]);
         if (!_dead) notifyListeners();
       }
     } finally {

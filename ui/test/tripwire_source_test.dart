@@ -10,7 +10,10 @@ void main() {
       for (final l in File('test/tripwire_allow.txt').readAsLinesSync())
         if (l.trim().isNotEmpty && !l.trim().startsWith('#')) l.trim(),
     };
-    final loop = RegExp(r'AnimationController\s*\([^;]*?\)\s*\.\s*repeat\s*\(', dotAll: true);
+    final loop = RegExp(
+      r'AnimationController\s*\([^;]*?\)\s*\.\s*repeat\s*\(',
+      dotAll: true,
+    );
     final loopCascade = RegExp(r'\.\.\s*repeat\s*\(');
     final blur = RegExp(r'\bBackdropFilter\s*\(');
     final hits = <String>[];
@@ -19,11 +22,16 @@ void main() {
       final rel = f.path.substring('lib/'.length);
       if (allow.contains(rel)) continue;
       final src = f.readAsStringSync();
-      if (loop.hasMatch(src) || (src.contains('AnimationController') && loopCascade.hasMatch(src))) {
+      if (loop.hasMatch(src) ||
+          (src.contains('AnimationController') && loopCascade.hasMatch(src))) {
         hits.add('$rel: AnimationController repeat');
       }
       if (blur.hasMatch(src)) hits.add('$rel: BackdropFilter');
     }
-    expect(hits, isEmpty, reason: 'add the file to test/tripwire_allow.txt only with a reason');
+    expect(
+      hits,
+      isEmpty,
+      reason: 'add the file to test/tripwire_allow.txt only with a reason',
+    );
   });
 }

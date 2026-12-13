@@ -45,20 +45,27 @@ void main() {
     }
   });
 
-  test('UI components reach 3:1: meter fill vs track and vs surfaces, focus ring', () {
-    for (final p in const [
-      ['life', 'lifeDeep'],
-      ['mana', 'manaDeep'],
-      ['xp', 'inset'],
-    ]) {
-      final r = ratio(t.color(p[0]), t.color(p[1]));
-      expect(r, greaterThanOrEqualTo(3.0), reason: '${p[0]} on ${p[1]} is $r');
-    }
-    for (final tok in const ['life', 'mana', 'focus']) {
-      for (final s in surfaces) {
-        final r = ratio(t.color(tok), t.color(s));
-        expect(r, greaterThanOrEqualTo(3.0), reason: '$tok on $s is $r');
+  test(
+    'UI components reach 3:1: meter fill vs track and vs surfaces, focus ring',
+    () {
+      for (final p in const [
+        ['life', 'lifeDeep'],
+        ['mana', 'manaDeep'],
+        ['xp', 'inset'],
+      ]) {
+        final r = ratio(t.color(p[0]), t.color(p[1]));
+        expect(
+          r,
+          greaterThanOrEqualTo(3.0),
+          reason: '${p[0]} on ${p[1]} is $r',
+        );
       }
-    }
-  });
+      for (final tok in const ['life', 'mana', 'focus']) {
+        for (final s in surfaces) {
+          final r = ratio(t.color(tok), t.color(s));
+          expect(r, greaterThanOrEqualTo(3.0), reason: '$tok on $s is $r');
+        }
+      }
+    },
+  );
 }

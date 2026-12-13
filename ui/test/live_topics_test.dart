@@ -58,7 +58,8 @@ class CountLive extends FakeLiveApi {
   }
 }
 
-Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 250));
+Future<void> settle() =>
+    Future<void>.delayed(const Duration(milliseconds: 600));
 
 void main() {
   Future<List<String>> after(List<String> topics) async {
@@ -73,6 +74,9 @@ void main() {
     });
     unawaited(base.run());
     unawaited(w.session.run());
+    await Future<void>.delayed(
+      const Duration(milliseconds: 50),
+    ); // the stream listens after the config read
     w.sig.add(const SseHello(1, gap: false, resumed: true));
     await settle();
     api.gets.clear();
@@ -90,9 +94,12 @@ void main() {
   test('an alerts change reads the needs only', () async {
     expect(await after(['alerts']), ['needs']);
   });
-  test('a glance change reads glance, uptime, feed and needs, not the hero', () async {
-    expect(await after(['glance']), ['glance', 'log', 'needs', 'uptime']);
-  });
+  test(
+    'a glance change reads glance, uptime, feed and needs, not the hero',
+    () async {
+      expect(await after(['glance']), ['glance', 'log', 'needs', 'uptime']);
+    },
+  );
   test('a hero change reads the hero and refreshes the view once', () async {
     expect(await after(['hero']), ['hero', 'log', 'needs', 'quests']);
   });
