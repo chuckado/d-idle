@@ -529,6 +529,7 @@
 | uitrip | proposed | - | `docs/research/ui-tripwires-2026-12-13.md`<br>`ui/test/tripwire_test.dart` | - |
 | uifeed | proposed | - | `ui/` | - |
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| tyraellinux | proposed | - | `docs/probes/act2-tyrael-linux-2026-12-13.md` | - |
 | uiart | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/art`<br>`ui/test/art_test.dart` | - |
 | livegame | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live_view/`<br>`ui/test/video_panel_test.dart`<br>`ui/test/live_view_test.dart`<br>`ui/test/live_fps_test.dart` | - |
 | uirc | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/data/connection.dart`<br>`ui/lib/main.dart`<br>`ui/tools/`<br>`ui/macos/`<br>`ui/pubspec.yaml`<br>`ui/test/rc_test.dart`<br>`docs/ui-rc.md` | - |
@@ -592,6 +593,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- add58c67a 12-13 14:14 `Merge agent/tyrael-linux: agent/tyrael-linux` (tyrael-linux)
+- 41a05305f 12-13 14:13 `Merge branch 'main' into tyrael-linux` (-)
 - 819ff79d9 12-13 14:12 `Merge agent/uiart: agent/uiart` (uiart)
 - 1a6b3c1eb 12-13 14:11 `Merge branch 'main' into uiart` (-)
 - a36584603 12-13 14:11 `Merge agent/uihero: uihero: health strip detail, progress line, HeroSheet, characters/journal/alerts polish` (uihero)
@@ -600,6 +603,4 @@
 - 39743d67c 12-13 14:07 `Merge branch 'main' into uilive` (-)
 - b2355b6b6 12-13 14:03 `Merge branch 'main' into uihero` (-)
 - 1a00ac2d6 12-13 14:02 `Merge agent/uirc: uirc: RC checklist, token file fallback, connection advice, mac.sh app/dmg` (uirc)
-- d9b7e80aa 12-13 12:56 `Merge agent/ui-quests-settings: uifeed: feed rarity colour, null gold shows ?, test import fix` (ui-quests-settings)
-- 1116f87ad 12-13 12:54 `Merge branch 'main' into TASK-74370` (-)
 <!-- statusgen:end -->
