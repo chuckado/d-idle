@@ -120,6 +120,8 @@ type GlanceProgress struct {
 	XPSeries    []float64   `json:"xpSeries"`
 	GoldPerHour *float64    `json:"goldPerHour"`
 	GoldSeries  []float64   `json:"goldSeries"`
+	// BucketSeconds is the spacing of two values in both series (glanceEvery), so a client can label the sparkline's x axis.
+	BucketSeconds int `json:"bucketSeconds"`
 }
 
 // GlanceLevel: From is the level now, To the next one, Pct the share of this level gone, ETASeconds the time to To at the
@@ -408,7 +410,7 @@ func glanceHealth(hv HeroView, src GlanceSources) GlanceHealth {
 
 func (h *Hub) glanceProgress(hv HeroView) GlanceProgress {
 	xs, gs := h.gl.rates()
-	p := GlanceProgress{XPPerHour: hv.XPPerHour, XPSeries: xs, GoldSeries: gs,
+	p := GlanceProgress{XPPerHour: hv.XPPerHour, XPSeries: xs, GoldSeries: gs, BucketSeconds: int(glanceEvery / time.Second),
 		Level: GlanceLevel{From: hv.Level, To: hv.Level + 1, Pct: hv.XPPct}}
 	if hv.Level == 0 {
 		p.Level.To = 0

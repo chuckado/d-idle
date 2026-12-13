@@ -48,9 +48,17 @@ type UpdateSettings interface {
 	SetCheckOnStart(on bool) error
 }
 
+// UpdateInfo is the optional read-only part behind the app's Settings rows "Channel" and "Data folder".
+type UpdateInfo interface {
+	Channel() string
+	DataDir() string
+}
+
 type updateSettingsView struct {
-	Available    bool `json:"available"`
-	CheckOnStart bool `json:"check_on_start"`
+	Available    bool   `json:"available"`
+	CheckOnStart bool   `json:"check_on_start"`
+	Channel      string `json:"channel,omitempty"`
+	DataDir      string `json:"data_dir,omitempty"`
 }
 
 type updateReply struct {
@@ -77,6 +85,9 @@ func UpdateHandler(u Updater) http.Handler {
 		v := updateSettingsView{}
 		if us, ok := u.(UpdateSettings); ok && us.SettingsAvailable() {
 			v = updateSettingsView{Available: true, CheckOnStart: us.CheckOnStart()}
+		}
+		if ui, ok := u.(UpdateInfo); ok {
+			v.Channel, v.DataDir = ui.Channel(), ui.DataDir()
 		}
 		writeJSON(w, 200, v)
 	})

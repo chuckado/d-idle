@@ -20,18 +20,22 @@ import (
 
 func TestDivisorKeepsEvenGameSpacing(t *testing.T) {
 	f := &Frames{fps: 25, Backoff: 4, srcPeriod: time.Second / 60}
-	// 25 fps on 60 Hz draws: every 3rd draw (20 fps, 50 game ms each), never an alternating 2/3 pattern
-	if k := f.divisor(); k != 3 {
+	// 25 fps on 60 Hz draws: every 2nd draw (30 sampled, 33 game ms each, never below the native 25 and never an alternating 2/3 pattern)
+	if k := f.divisor(); k != 2 {
 		t.Fatalf("divisor %d", k)
 	}
 	f.every = 3
-	// encode got cheap enough for every 2nd draw: applied only when two renewals agree
-	f.fps, f.costEMA = 30, 7*time.Millisecond
+	// a change is applied only when two renewals agree
 	if k := f.divisor(); k != 3 {
 		t.Fatalf("changed on the first renewal: %d", k)
 	}
 	if k := f.divisor(); k != 2 {
 		t.Fatalf("not changed on the second: %d", k)
+	}
+	// at the packaged back-off of 2, an 11 ms JPEG (Go, q72) still allows 25 fps: 22 ms < 40 ms
+	h := &Frames{fps: 25, Backoff: 2, srcPeriod: time.Second / 60, costEMA: 11 * time.Millisecond}
+	if k := h.divisor(); k != 2 {
+		t.Fatalf("packaged back-off: %d", k)
 	}
 	// the encode budget wins over the fps target: 12 ms x 4 = 48 ms -> every 3rd draw
 	f.every, f.pending, f.costEMA = 2, 0, 12*time.Millisecond

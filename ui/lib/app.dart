@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 
 import 'data/client.dart';
+import 'data/connection.dart';
 import 'data/session.dart';
 import 'data/token.dart';
 import 'effects/budget.dart';
@@ -16,6 +17,7 @@ import 'panels/journal.dart';
 import 'panels/live.dart';
 import 'panels/merc_bar.dart';
 import 'panels/settings.dart';
+import 'panels/section_bits.dart' show PanelButton;
 import 'panels/progress_panel.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
@@ -87,6 +89,9 @@ class Services {
   final Session session;
   final LiveModel live;
   final LiveViewModel liveVm;
+
+  /// The About row text; main passes `AboutInfo.load().line`, tests keep the default.
+  String aboutLine = 'd.idle window (development build)';
 
   /// The Pause/Resume model of the Live header; null leaves the control out.
   final PauseModel? pause;
@@ -315,7 +320,14 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                     : ProgressPanel(model: sv.progress!, live: sv.live),
               ),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
-              'settings' => SettingsPanel(client: sv.api, session: sv.session),
+              'settings' => Column(
+                children: [
+                  Expanded(
+                    child: SettingsPanel(client: sv.api, session: sv.session),
+                  ),
+                  AboutLine(sv.aboutLine),
+                ],
+              ),
               'quests' => QuestsPanel(model: sv.quests),
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
@@ -335,7 +347,11 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
 
 /// The Hero section: the loadout and codex, with the mercenary Claim and Revive line above them when the bot has one.
 Widget _heroSection(Services sv) {
-  final section = HeroSection(loadout: sv.loadout, codex: sv.codex);
+  final section = HeroSection(
+    loadout: sv.loadout,
+    codex: sv.codex,
+    live: sv.live,
+  );
   final merc = sv.merc;
   if (merc == null) return section;
   return Column(
@@ -347,6 +363,24 @@ Widget _heroSection(Services sv) {
   );
 }
 
+/// One dim line under Settings: version and commit of this build (the About row).
+class AboutLine extends StatelessWidget {
+  const AboutLine(this.text, {super.key});
+  final String text;
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    return Padding(
+      padding: EdgeInsets.all(t.space('x2')),
+      child: Text(
+        text,
+        key: const ValueKey('about-line'),
+        style: TextStyle(color: t.color('textDim'), fontSize: t.type('small')),
+      ),
+    );
+  }
+}
+
 /// The link state over every section: nothing while connected, a line while the bot is unreachable or the app is too old.
 class LinkBanner extends StatelessWidget {
   const LinkBanner({super.key, required this.session});
@@ -356,31 +390,56 @@ class LinkBanner extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: session,
     builder: (c, _) {
-      final msg = switch (session.link) {
-        LinkState.offline => 'Bot not reachable. Retrying...',
-        LinkState.contractMismatch => 'Update needed: ${session.error}',
-        _ => '',
-      };
-      if (msg.isEmpty) return const SizedBox.shrink();
+      if (session.link != LinkState.offline &&
+          session.link != LinkState.contractMismatch) {
+        return const SizedBox.shrink();
+      }
+      final adv = adviceFor(
+        session.errorKind,
+        addr: session.api.base,
+        tokenSet: session.api.hasToken,
+      );
+      final msg = [adv.title, ...adv.steps].join(' ');
       final t = TokenScope.of(c);
       return Semantics(
         liveRegion: true,
         label: msg,
-        child: ExcludeSemantics(
-          child: Container(
-            key: const ValueKey('link-banner'),
-            padding: EdgeInsets.symmetric(
-              horizontal: t.space('x4'),
-              vertical: t.space('x2'),
-            ),
-            color: t.color('panel'),
-            child: Text(
-              msg,
-              style: TextStyle(
-                color: t.color('warn'),
-                fontSize: t.type('body'),
+        child: Container(
+          key: const ValueKey('link-banner'),
+          padding: EdgeInsets.symmetric(
+            horizontal: t.space('x4'),
+            vertical: t.space('x2'),
+          ),
+          color: t.color('panel'),
+          child: Row(
+            children: [
+              Expanded(
+                child: ExcludeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        adv.title,
+                        style: TextStyle(
+                          color: t.color('warn'),
+                          fontSize: t.type('body'),
+                        ),
+                      ),
+                      for (final step in adv.steps)
+                        Text(
+                          step,
+                          style: TextStyle(
+                            color: t.color('textDim'),
+                            fontSize: t.type('small'),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
-            ),
+              if (session.link == LinkState.offline)
+                PanelButton('Retry', session.retryNow),
+            ],
           ),
         ),
       );

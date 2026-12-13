@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"io"
 	"os/exec"
 	"strconv"
@@ -14,21 +15,25 @@ import (
 // CaptureOptions describe how to grab the instance's private X display.
 type CaptureOptions struct {
 	Display string // ":105", from the instance mapping, never the desktop
-	FPS     int    // default 15
+	FPS     int    // default DefaultVideoFPS
 	Quality int    // ffmpeg -q:v, 2 (best) to 31; default 5
+	// AllowPoll lets a host without ffmpeg fall back to ImageMagick polling at 2 fps. Off by default: 2 fps is far below the
+	// game's native 25 fps (docs/d2d-tick-rate.md), so a missing ffmpeg is an error, not a silent downgrade.
+	AllowPoll bool
 	// LookPath and Command are seams for tests; they default to exec.LookPath and exec.CommandContext.
 	LookPath func(string) (string, error)
 	Command  func(ctx context.Context, name string, arg ...string) *exec.Cmd
 }
 
 // DefaultVideoFPS is the frame rate when -watch-video-fps is not given.
-const DefaultVideoFPS = 15
+// It is the game's native rate (V: docs/d2d-tick-rate.md, d2d lockstep): a capture below it makes the live view fail.
+const DefaultVideoFPS = 25
 
 // MaxVideoFPS caps the rate: the capture is shared by all viewers and costs CPU on the worker host.
 const MaxVideoFPS = 30
 
-// ExecCapture picks a capture tool at start time: ffmpeg x11grab (piped mjpeg) when present, else ImageMagick import
-// polled at a lower rate. It returns an error naming what to install when neither exists.
+// ExecCapture picks a capture tool at start time: ffmpeg x11grab (piped mjpeg). Without ffmpeg it is an error that says so
+// (the 2 fps ImageMagick import poll only runs with AllowPoll).
 func ExecCapture(o CaptureOptions) (CaptureFunc, error) {
 	if o.Display == "" {
 		return nil, errors.New("video: no display for this instance")
@@ -50,6 +55,9 @@ func ExecCapture(o CaptureOptions) (CaptureFunc, error) {
 	}
 	if _, err := o.LookPath("ffmpeg"); err == nil {
 		return func(ctx context.Context) (<-chan []byte, error) { return o.ffmpeg(ctx) }, nil
+	}
+	if !o.AllowPoll {
+		return nil, fmt.Errorf("video: ffmpeg is not installed, and without it the live view cannot reach %d fps (the game's rate); install ffmpeg, or set D2BOT_WATCH_VIDEO_ALLOW_POLL=1 for a 2 fps picture", DefaultVideoFPS)
 	}
 	if _, err := o.LookPath("import"); err == nil {
 		return func(ctx context.Context) (<-chan []byte, error) { return o.poll(ctx), nil }, nil

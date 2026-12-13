@@ -269,7 +269,9 @@ func (f *Frames) feedLease(ctx context.Context) error {
 // the back-off budget of our own encode. A whole number keeps the frames evenly spaced in game time (60 Hz draws at
 // 25 fps would alternate 33 and 50 ms of game time, which reads as judder). A change needs two renewals in a row.
 func (f *Frames) divisor() int {
-	target := max(time.Duration(float64(time.Second)/f.fps), time.Duration(f.Backoff*float64(f.costEMA)))
+	fpsPeriod := time.Duration(float64(time.Second) / f.fps)
+	budget := time.Duration(f.Backoff * float64(f.costEMA))
+	target := max(fpsPeriod, budget)
 	if f.palActive() {
 		// The lossless feed's cost is a ring read and a 0.5 to 3 ms encode in the hub, not the JPEG the back-off was built for,
 		// and its viewers want the render rate: a 33 ms period (60 Hz draws -> every 2nd = 30 fps), whatever -fps says (the
@@ -281,6 +283,11 @@ func (f *Frames) divisor() int {
 		}
 	}
 	k := max(1, int(math.Ceil(0.95*float64(target)/float64(f.srcPeriod))))
+	if target == fpsPeriod && !f.palActive() {
+		// The target is a floor, not a cap: a request of 25 fps on 60 Hz draws (2.4 draws) must not round UP to every 3rd draw
+		// (20 fps, below the game's native 25), so round the fps part down: every 2nd draw, 30 sampled, evenly spaced.
+		k = max(1, int(1.05*float64(fpsPeriod)/float64(f.srcPeriod)))
+	}
 	if f.every == 0 {
 		return k
 	}
