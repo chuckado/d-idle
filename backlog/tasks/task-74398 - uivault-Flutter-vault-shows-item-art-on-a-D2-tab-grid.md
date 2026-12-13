@@ -26,6 +26,8 @@ owns:
   - "ui/test/fixtures/vault_tabs.json"
   - "ui/test/goldens/macos"
   - "docs/ui-vault.md"
+  - "tools/uishots/fixtures_phone.go"
+  - "tools/uishots/fixtures_vaulttabs_test.go"
 exclusive: []
 contracts: []
 ---

@@ -29,6 +29,6 @@
 ## Not done
 
 - Drag to move, the Old vault (shelf) tab and tab rename/reorder stay web-only.
-- Fixture viewer: to see art in the Flutter app against `tools/uishots serve`, `artFor` must serve art for a request that has no
-  Referer (for example any request with an `Authorization` header). Proposed Go change, text only: in `artFor`, return true when
-  `r.Referer() == ""` and `r.Header.Get("Authorization") != ""`, and give the `vaultart` variant the `tabs` block, `art`, `at`, `w`, `h`.
+- Fixture viewer (done, same card): `artFor` also serves art to a request with no Referer and an Authorization header (the app). The
+  default vault state of the viewer is the last `?vault=` seen, so for the grid with art run `curl '<viewer>/api/vault?vault=tabs-art&limit=1'`
+  once before opening the app (modes in tools/uishots/fixtures_vault.go; `tabs-art` has tabs, art, at, w, h).

@@ -1,0 +1,1 @@
+# Files in ui/lib allowed to loop a ticker or blur a layer (path relative to lib/). Empty: none do today (V grep 2026-12-13).

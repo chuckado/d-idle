@@ -139,8 +139,10 @@ func artFor(w http.ResponseWriter, r *http.Request) bool {
 	if r.URL.Path != "/api/art" && !strings.HasPrefix(r.URL.Path, "/watch/art/") {
 		return false
 	}
+	// The Flutter app (ui/) sends no Referer, only its token header: it gets the placeholder art too (card uivaultart).
+	appCall := r.Referer() == "" && r.Header.Get("Authorization") != ""
 	ref, err := url.Parse(r.Referer())
-	if err != nil || !fxArt[ref.Query().Get("fx")] {
+	if !appCall && (err != nil || !fxArt[ref.Query().Get("fx")]) {
 		return false
 	}
 	artAPI.ServeHTTP(w, r)
