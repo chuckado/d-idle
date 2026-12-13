@@ -145,7 +145,7 @@ func TestThreatModelOnByDefaultTwoBuilds(t *testing.T) {
 
 func TestRunnerAndStander(t *testing.T) {
 	for ai, want := range map[string]bool{"Zombie": true, "Brute": true, "BloodHawk": true, "Fallen": false, "Skeleton": false, "Goatman": false} {
-		if got := Runs(&data.Monster{AI: ai}); got != want {
+		if got := Runs(&data.Monster{AI: ai, Run: map[bool]int{true: 3}[want]}); got != want {
 			t.Errorf("%s runs %v", ai, got)
 		}
 	}
@@ -155,14 +155,14 @@ func TestRunnerAndStander(t *testing.T) {
 	if !Stands(&data.Monster{AI: "Fallen"}) || Stands(&data.Monster{AI: "Goatman"}) || Stands(nil) {
 		t.Fatal("stander")
 	}
-	hs := []Target{{Dist: 8, Mon: &data.Monster{AI: "Brute"}}, {Dist: 2, Mon: &data.Monster{AI: "Skeleton"}}}
+	hs := []Target{{Dist: 8, Mon: &data.Monster{AI: "Brute", Run: 3}}, {Dist: 2, Mon: &data.Monster{AI: "Skeleton"}}}
 	if !anyRunner(hs, 10) || anyRunner(hs, 5) {
 		t.Fatal("anyRunner distance")
 	}
 }
 
 func TestRunnerCloseKnob(t *testing.T) {
-	cat := MapCatalog{Monsters: map[int]*data.Monster{3: {Key: "zombie1", AI: "Zombie", Killable: true}}}
+	cat := MapCatalog{Monsters: map[int]*data.Monster{3: {Key: "zombie1", AI: "Zombie", Run: 3, Killable: true}}}
 	snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5},
 		Monsters: []d2.Unit{{ID: 11, Class: 3, Mode: 1, X: 102, Y: 100}}}
 	for _, on := range []int{0, 1} {
