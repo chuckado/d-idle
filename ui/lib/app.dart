@@ -275,9 +275,12 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
           settings: settings,
           pageBuilder: (c, _, _) => builder(c),
         ),
-        builder: (c, _) => EffectsScope(
-          budget: _budget,
-          child: Shell(
+        // The Shell is the home route so a Navigator sits above it (the video Fullscreen route needs one); the effects
+        // scope wraps the Navigator so pushed routes see it too.
+        builder: (c, child) =>
+            EffectsScope(budget: _budget, child: child ?? const SizedBox()),
+        home: Builder(
+          builder: (c) => Shell(
             initial: widget.initialSection,
             forceCollapsed: widget.collapsed,
             banner: LinkBanner(session: sv.session),
