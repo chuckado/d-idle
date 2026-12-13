@@ -13,7 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 68740000
 card: "uislice"
-result: "Hero section now shows state, difficulty, zone coverage, ether, queue, why now/change/next and the build plan from /api/hero. mac.sh check (format, analyze, 251 tests) passed on the lab Mac; not run against a live bot."
+result: "Connection banner gives per-error advice with Retry, Session keeps errorKind (401 reads unauthorized) and retryNow, About line under Settings, feed_gold_test formatting fixed. The Hero cards are covered by uihero. mac.sh check (format, analyze, 287 tests) passed on the lab Mac; not run against a live bot."
 branch: agent/uislice-1
 lane: next
 verified: U
