@@ -19,11 +19,17 @@ const _hdr =
     'Auth'
     'orization';
 
+/// The game's own full-speed frame rate: 25 logic and render frames per second, one frame = 40 ms (V for the d2d
+/// lockstep: docs/d2d-tick-rate.md measured +250 ticks = 10.00 game s; S/U for the original game.exe, which draws at most
+/// 25 fps and only while the machine keeps up). The cap must never be below this; a lockstep run that steps faster than
+/// real time has no wall-clock rate to show and is out of scope (U).
+const nativeFps = 25;
+
 /// Knobs as data (not literals in widgets).
 class VideoPolicy {
   const VideoPolicy({
     this.idleAfter = const Duration(seconds: 60),
-    this.maxFps = 10,
+    this.maxFps = 30,
     this.retryAfter = const Duration(seconds: 5),
     this.noFeedRetryAfter = const Duration(seconds: 30),
     this.aspect = 4 / 3,
@@ -37,7 +43,9 @@ class VideoPolicy {
   /// No input for this long: the stream is closed until the next input.
   final Duration idleAfter;
 
-  /// Upper bound of frames shown per second; also sent as `?fps=` so the server skips the rest.
+  /// Upper bound of frames shown per second; also sent as `?fps=` so the server skips the rest. 30 is the server's own
+  /// maximum (internal/watch/video.go) and leaves jitter room above [nativeFps]: at exactly 25 a part 39 ms after the last
+  /// would be dropped.
   final int maxFps;
 
   /// A failed stream is retried by itself this often while the panel stays wanted (Retry does it at once).
@@ -97,7 +105,7 @@ class VideoModel extends ChangeNotifier {
   bool _visible = false, _focused = false, _disposed = false;
   StreamSubscription<Uint8List>? _sub;
   Timer? _idle, _retry, _stall;
-  DateTime _lastShown = DateTime.fromMillisecondsSinceEpoch(0);
+  DateTime _due = DateTime.fromMillisecondsSinceEpoch(0);
 
   bool get wanted => _visible && _focused && _sinceInput() < policy.idleAfter;
   bool get open => _sub != null;
@@ -212,11 +220,15 @@ class VideoModel extends ChangeNotifier {
   void _onFrame(Uint8List f) {
     _armStall(); // any part, shown or dropped, proves the stream is alive
     final t = _now();
-    if (t.difference(_lastShown) < policy.frameInterval) {
-      framesDropped++; // behind or faster than the cap: the newest wins, the rest is dropped
+    // Rate cap with one frame of credit: a part that arrives late is followed by one that arrives early (bunching
+    // after a hiccup), and the average stays at or under the cap. A plain "interval since the last one" rule threw
+    // those early ones away and measured 19 fps from a steady 30 fps feed (test/live_fps_test.dart).
+    final earliest = _due.subtract(policy.frameInterval);
+    if (t.isBefore(earliest)) {
+      framesDropped++; // faster than the cap: the newest wins, the rest is dropped
       return;
     }
-    _lastShown = t;
+    _due = (t.isAfter(_due) ? t : _due).add(policy.frameInterval);
     frame = f;
     framesShown++;
     stalled = reconnecting = false;

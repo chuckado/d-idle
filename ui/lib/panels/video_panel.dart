@@ -292,6 +292,9 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
     final t = TokenScope.of(context);
     final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
     final has = _img != null;
+    // The app shell sits above the navigator today (app.dart builds Shell in WidgetsApp.builder), so there is nothing
+    // to push a route onto; the button then stays hidden instead of failing. Needs: Shell under the navigator.
+    final canFull = Navigator.maybeOf(context) != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -315,12 +318,13 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
                 () => setState(() => _info = !_info),
                 key: const ValueKey('video-info'),
               ),
-              PanelButton(
-                'Fullscreen',
-                _openFull,
-                key: const ValueKey('video-fullscreen'),
-                semanticLabel: 'Show the game video fullscreen',
-              ),
+              if (canFull)
+                PanelButton(
+                  'Fullscreen',
+                  _openFull,
+                  key: const ValueKey('video-fullscreen'),
+                  semanticLabel: 'Show the game video fullscreen',
+                ),
             ],
           ],
         ),
@@ -346,7 +350,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
   );
 }
 
-/// Fullscreen route: the same picture on the whole window; Escape, a tap or the button closes it.
+/// Fullscreen route: the same picture on the whole window; Escape or the Close button closes it.
 class _FullView extends StatelessWidget {
   const _FullView({
     required this.tick,
@@ -374,13 +378,9 @@ class _FullView extends StatelessWidget {
         child: Stack(
           children: [
             Positioned.fill(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: onClose,
-                child: ListenableBuilder(
-                  listenable: tick,
-                  builder: (c, _) => picture(c, big: true),
-                ),
+              child: ListenableBuilder(
+                listenable: tick,
+                builder: (c, _) => picture(c, big: true),
               ),
             ),
             Positioned(
