@@ -479,6 +479,7 @@
 | uiports | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/wire_test.dart` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | tapflake | proposed | - | `internal/watch/tapcapture.go`<br>`internal/watch/tapcapture_test.go` | - |
+| pinwire | proposed | - | `internal/combat/fight.go`<br>`internal/combat/pinfight_test.go` | - |
 | timingwave2 | proposed | - | `internal/watch/vaultapi_test.go`<br>`internal/nav/fixemptyplan_test.go`<br>`internal/viewport/viewport_test.go`<br>`cmd/d2bot/bus_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/etherwire_test.go` | - |
 | agentsadr38 | proposed | - | `AGENTS.md` | - |
 | cardclose3 | proposed | - | `backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md`<br>`backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md`<br>`backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md` | - |
@@ -584,6 +585,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- be91e6304 12-13 02:24 `Merge agent/land019-p9: land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column` (land019-p9)
+- 6828621d7 12-13 01:39 `land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column` (-)
+- 5e041126d 12-13 01:39 `land019 piece 9a: merge agent/pinwire (pinFight from the fight loop, TASK-74319)` (-)
 - f4cfc898a 12-13 01:06 `Merge agent/act2fix3: Merge branch 'main' into TASK-74362` (act2fix3)
 - 13526c768 12-13 01:06 `Merge agent/land019-p8: Merge branch 'main' into TASK-74356` (land019-p8)
 - 8dfe2b387 12-13 01:04 `Merge branch 'main' into TASK-74362` (-)
@@ -591,7 +595,4 @@
 - 4dca27c3d 12-13 01:00 `Merge agent/uifinal: Merge branch 'main' into uireal` (uifinal)
 - 90830a7b3 12-13 00:59 `Merge branch 'main' into uireal` (-)
 - 2dea1e9ca 12-13 00:55 `Merge agent/updharden: Merge branch 'main' into task-74364` (updharden)
-- 9f86de797 12-13 00:54 `Merge origin/main into agent/act2fix3` (-)
-- 0aa315e5b 12-13 00:54 `Merge origin/main into agent/uifinal` (-)
-- fd935d696 12-13 00:53 `Merge branch 'main' into task-74364` (-)
 <!-- statusgen:end -->

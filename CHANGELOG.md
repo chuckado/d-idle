@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column <!--sg:agent/land019-p9-->
 - Merge branch 'main' into TASK-74362 <!--sg:agent/act2fix3-->
 - Merge branch 'main' into TASK-74356 <!--sg:agent/land019-p8-->
 - Merge branch 'main' into uireal <!--sg:agent/uifinal-->
