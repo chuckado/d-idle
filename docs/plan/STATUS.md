@@ -281,6 +281,7 @@
 | gidgfix | in-progress | - | `docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/pn2-gidbinn-guardian-2026-12-10.md` | - |
 | mercprice | proposed | - | `docs/research/merc-hire-price-correction-2026-12-11.md`<br>`docs/town.md`<br>`docs/items.md`<br>`docs/research/merc-player-managed-spec-2026-12-10.md`<br>`docs/research/merc-and-sellprompt-2026-12-10.md` | - |
 | w-hirereader | in-progress | - | `internal/d2dmerc/**` | - |
+| w-mercprice | proposed | - | `internal/plandata/hireprice.go`<br>`internal/plandata/hireprice.json`<br>`internal/plandata/hireprice_test.go`<br>`internal/task/world.go`<br>`internal/task/act2.go`<br>`internal/task/act3.go`<br>`internal/task/act5.go`<br>`internal/task/hiregold_test.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_bot.go`<br>`internal/bot/resource.go`<br>`internal/bot/merchiregate_test.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/mercwire_test.go`<br>`cmd/d2bot/mercauto_test.go`<br>`internal/town/merc.go`<br>`internal/merc/logs.go`<br>`internal/merc/logs_test.go`<br>`docs/merc.md`<br>`docs/sme/mercenary.md`<br>`docs/sme/economy-data.md`<br>`docs/sme/blood-raven-caster.md`<br>`docs/survival/ledger.md` | - |
 | notes018e | proposed | - | `docs/releases/0.1.8-draft.md` | - |
 | morning0117 | in-progress | - | `tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/morning-0.1.7-checklist-2026-12-11.md` | - |
 | lp4 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
@@ -498,6 +499,7 @@
 | flactions | proposed | - | `ui/lib/live/action_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/test/actions_test.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/test/quests_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/goldens/` | - |
 | act2tests | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`tools/provingground/scenarios/act2town.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/stepgrounds/steps.json`<br>`cmd/d2bot/mercact2hire_test.go`<br>`internal/bot/mercact2hire_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/act2-tests-2026-12-12.md` | - |
 | land019docs | proposed | - | `docs/watch-api.md` | - |
+| land019claim | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go` | - |
 | act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -558,14 +560,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8d131ac82 12-12 21:13 `Merge agent/land019-p3: Merge branch 'main' into TASK-56901` (land019-p3)
+- bc794ebb0 12-12 21:11 `Merge branch 'main' into TASK-56901` (-)
 - e3061f6b3 12-12 21:00 `Merge agent/act2tests: Merge remote-tracking branch 'origin/main' into agent/act2tests` (act2tests)
+- 46a80e434 12-12 20:54 `land019 piece 3: merc hire price (stack019 steps 5-7) and step 17's claim-order clear` (-)
 - 8a4c82f85 12-12 20:51 `Merge remote-tracking branch 'origin/main' into agent/act2tests` (-)
 - 9c10f436a 12-12 20:38 `Merge agent/act2fix2: act2arrivalknob: combat.arrivalRowOff knob (default off) and Sorceress cube kit for Act 2 drills` (act2fix2)
 - 2785bcfe9 12-12 20:37 `Merge agent/land019-p2: Merge branch 'main' into TASK-54002` (land019-p2)
 - e850eb2c4 12-12 20:35 `Merge branch 'main' into act2arrivalknob` (-)
 - a4d519d41 12-12 20:35 `Merge branch 'main' into TASK-54002` (-)
 - 8f68052a3 12-12 20:35 `Merge agent/uiactions: flactions: interactive quests, pause, needs actions, check_on_start toggle` (uiactions)
-- fa8fea589 12-12 20:25 `Merge remote-tracking branch 'origin/main' into agent/act2fix2` (-)
-- b3a60638e 12-12 20:25 `flactions: live smoke result in the card` (-)
-- 6f925b00b 12-12 20:24 `land019 piece 2: skill caps and the bosscap Needs-you row (stack019 steps 2-4: w-bosscap2, w-capdata4, capbotrule)` (-)
 <!-- statusgen:end -->
