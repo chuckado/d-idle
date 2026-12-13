@@ -137,10 +137,12 @@ CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
 README.md  credit-runner  readme016
+THIRD_PARTY.md  credit-runner  uideps
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md  credit-runner  cardclose3
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
@@ -381,6 +383,7 @@ data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard  credit-runner  resistown
 data/questboard/act1.json  credit-runner  deathrules
+data/questboard/act2.json  credit-runner  tyrbot
 data/questboard/act3.json  credit-runner  act34auto
 data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
@@ -835,6 +838,7 @@ docs/research/ui-mac-window-raylib-2026-12-10.md  credit-runner  raylibmac
 docs/research/ui-mac-window-rerun-2026-12-10.md  live-agent  macrerun
 docs/research/ui-mac-window-slint-2026-12-10.md  live-agent  slintmac
 docs/research/ui-side-by-side-2026-12-10.md  credit-runner  uipics
+docs/research/updater-symlink-review-2026-12-13.md  credit-runner  updreview
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/resource.md  credit-runner  potionA
@@ -959,7 +963,9 @@ internal/bot/  credit-runner  bosscapneeds
 internal/bot/  credit-runner  mercplayer
 internal/bot/actgate.go  credit-runner  act34auto
 internal/bot/actgate.go  credit-runner  hcwire
+internal/bot/actgate.go  credit-runner  land019p7fix
 internal/bot/actgate.go  credit-runner  w-barb019d
+internal/bot/actgate_notables_test.go  credit-runner  land019p7fix
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
 internal/bot/broke.go  live-agent  w-brcount
@@ -978,6 +984,7 @@ internal/bot/failcause_test.go  credit-runner  navbot
 internal/bot/failhazard_test.go  credit-runner  navbot
 internal/bot/failsafe_test.go  credit-runner  flakeclear
 internal/bot/fakes_test.go  credit-runner  flakeclear
+internal/bot/fakes_test.go  credit-runner  tyrbot
 internal/bot/fieldstall.go  credit-runner  wiredeliv
 internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
@@ -1077,6 +1084,8 @@ internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
 internal/bot/smithbudget_test.go  credit-runner  smithbudget
+internal/bot/stepexec.go  credit-runner  tyrbot
+internal/bot/stepexec_act2chunks_test.go  credit-runner  tyrbot
 internal/bot/task.go  credit-runner  smithbudget
 internal/bot/task.go  live-agent  w-brcount
 internal/bot/task_test.go  credit-runner  campaignflake
@@ -1307,6 +1316,8 @@ internal/nav/nav.go  credit-runner  navbot
 internal/nav/navdump.go  credit-runner  navsweep
 internal/nav/pads.go  credit-runner  padfix
 internal/nav/pads_test.go  credit-runner  padfix
+internal/nav/roam.go  credit-runner  tyrbot
+internal/nav/roam_test.go  credit-runner  tyrbot
 internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
@@ -1381,6 +1392,7 @@ internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_hop_test.go  credit-runner  act34auto
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/def.go  credit-runner  act34auto
+internal/questboard/def.go  credit-runner  tyrbot
 internal/questboard/desk.go  credit-runner  act34auto
 internal/questboard/exec.go  credit-runner  navstall
 internal/questboard/exec.go  credit-runner  smithbudget
@@ -1389,6 +1401,8 @@ internal/questboard/exec_test.go  credit-runner  smithbudget
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
+internal/questboard/state.go  credit-runner  tyrbot
+internal/questboard/state_test.go  credit-runner  tyrbot
 internal/resource  credit-runner  stage2
 internal/resource/gear.go  credit-runner  gatekn2
 internal/resource/gear_test.go  credit-runner  gatekn2
@@ -1790,6 +1804,7 @@ tools/winsoak.sh  credit-runner  winpsfix
 tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uisdk
+ui/DEPENDENCIES.md  credit-runner  uideps
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
 ui/lib/app.dart  credit-runner  flactions
