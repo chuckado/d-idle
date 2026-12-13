@@ -91,9 +91,13 @@ class LogRow {
       kind = j['kind'] as String? ?? '',
       text = j['text'] as String? ?? '',
       level = j['level'] as String? ?? '',
+      quality = j['quality'] as String? ?? '',
       ago = (j['ago'] as num?)?.toDouble() ?? 0,
       seq = (j['seq'] as num?)?.toInt() ?? 0;
   final String id, kind, text, level;
+
+  /// Item pickups only: the quality word (`rare`, `unique`...); empty otherwise.
+  final String quality;
   final double ago;
   final int seq;
 }

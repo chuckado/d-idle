@@ -25,6 +25,8 @@ class HeroStatus {
       xpNext = (j['xpNext'] as num?)?.toInt() ?? 0,
       gold = (j['gold'] as num?)?.toInt() ?? 0,
       stashGold = (j['stashGold'] as num?)?.toInt() ?? 0,
+      goldKnown = j['gold'] != null,
+      stashKnown = j['stashGold'] != null,
       activity = j['activity'] as String? ?? '',
       goal = ((j['goal'] as Map?)?['text']) as String? ?? '',
       hasGoal = j['goal'] is Map,
@@ -33,6 +35,9 @@ class HeroStatus {
   /// The reply as sent: later panels (health strip) read their own keys from it.
   final Map<String, dynamic> raw;
   final bool known;
+
+  /// `gold`/`stashGold` are null when the bot has no reading; the ints are then 0 and these are false.
+  final bool goldKnown, stashKnown;
 
   /// The reply carries an order (`goal`); `kills` counts that order's kills and is 0 without one (a real bot sends `goal: null`).
   final bool hasGoal;

@@ -4,6 +4,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/models.dart';
+import '../effects/glow.dart';
 import '../live/live_view_model.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
@@ -268,7 +269,9 @@ class LivePanel extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: t.color('text'),
+                        color: r.quality.isEmpty
+                            ? t.color('text')
+                            : rarityColor(t, rarityOf(r.quality)),
                         fontSize: t.type('small'),
                       ),
                     ),
