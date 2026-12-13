@@ -11,6 +11,9 @@ String kindWord(String k) => switch (k) {
   'notsure' => 'Not sure',
   'confirm-yes' => 'Confirmed',
   'confirm-no' => 'Declined',
+  'revoked' => 'Taken back',
+  'revoked-all' => 'All taken back',
+  'rebirth' => 'Rebirth',
   _ => k[0].toUpperCase() + k.substring(1),
 };
 
@@ -47,6 +50,8 @@ class JournalPanel extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                if (v.total > rows.length)
+                  _Note('Showing the latest ${rows.length} of ${v.total}.'),
                 if (rows.isEmpty)
                   const _Note('Nothing yet. The bot writes its thoughts here.')
                 else

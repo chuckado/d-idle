@@ -16,7 +16,7 @@ import 'fixtures.dart';
 
 void main() {
   testWidgets('progress panel golden', (tester) async {
-    tester.view.physicalSize = const Size(520, 160);
+    tester.view.physicalSize = const Size(520, 200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     Map<String, dynamic> f(String n) =>
