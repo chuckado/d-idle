@@ -17,7 +17,7 @@ Sources read: ADR 0038, docs/ui-build.md, ui/DEPENDENCIES.md, docs/research/flut
 | 7 | Reconnect with backoff, contract check on every hello | DONE (V: wire_test, sse_test) |
 | 8 | Version/about: BUILD file read from the bundle; `--version` flag; startup stderr line | DONE in code (V: rc_test parse; `AboutInfo.load` in main.dart). An about dialog/Settings row is NOT wired: hook in section 2. Real-bundle read U until B5 is run |
 | 9 | Version is the release version: `pubspec.yaml` `0.1.8+1` | DONE (V: file); the version bump per release stays a release-process step (U who edits it) |
-| 10 | Bundle identifier and copyright are not `com.example` | DONE as `com.didle.ui` (U: owner has not chosen the reverse-DNS id; ids of d.idle.app itself are not set in macapp.sh) |
+| 10 | Bundle identifier and copyright are not `com.example` | DONE as `com.didle.ui`, DECIDED by the owner 2026-12-13 (final; V: `ui/macos/Runner/Configs/AppInfo.xcconfig` and `project.pbxproj` carry it, `ui/tools/mac.sh` sets no id) |
 | 11 | Release app builds, is stamped, signed inside-out ad hoc, verifies | Script ready: `ui/tools/mac.sh app` (V: bash -n; not run, console locked, BLOCKER B5). Earlier ad hoc proof of the same pipeline: docs/ui-build.md (V by that card) |
 | 12 | .dmg of the app for a stand-alone test | Script ready: `ui/tools/mac.sh dmg` (hdiutil UDZO, prints sha256). Not run (B5) |
 | 13 | Developer ID signing and notarization | OWNER STEP, never an agent: docs/ui-build.md "What the owner runs to notarise". BLOCKER B6 (U: nobody has notarized a real bundle with the app inside) |
@@ -44,4 +44,4 @@ Sources read: ADR 0038, docs/ui-build.md, ui/DEPENDENCIES.md, docs/research/flut
 
 ## 4. RC blockers left
 
-B1 token file writer in the bot (or the launcher exports `DIDLE_UI_ADDR`/`DIDLE_UI_TOKEN`); B2 launcher starts didle-ui with them; B3 shell wiring of section 2; B5 run `mac.sh dmg` and the gates with an unlocked console; B6 notarization (owner); B7 release ordering of the extractor; B8 THIRD_PARTY.md and legal reading; B9 format failure of feed_gold_test.dart; B10 owner picks the bundle id (row 10).
+B1 token file writer in the bot (or the launcher exports `DIDLE_UI_ADDR`/`DIDLE_UI_TOKEN`); B2 launcher starts didle-ui with them; B3 shell wiring of section 2; B5 run `mac.sh dmg` and the gates with an unlocked console; B6 notarization (owner); B7 release ordering of the extractor; B8 THIRD_PARTY.md and legal reading; B9 format failure of feed_gold_test.dart; B10 closed: the owner decided the bundle id `com.didle.ui` on 2026-12-13 (row 10).

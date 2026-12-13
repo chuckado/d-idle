@@ -30,6 +30,9 @@ void shootWhenReady(LiveModel m, String path) {
   void check() async {
     if (m.hero == null) return;
     m.removeListener(check);
+    // SHOT_DELAY_MS: wait before the capture (a window run that first enters full screen)
+    final wait = int.tryParse(Platform.environment['SHOT_DELAY_MS'] ?? '') ?? 0;
+    if (wait > 0) await Future<void>.delayed(Duration(milliseconds: wait));
     await WidgetsBinding.instance.endOfFrame;
     await WidgetsBinding.instance.endOfFrame;
     await shoot(path);
