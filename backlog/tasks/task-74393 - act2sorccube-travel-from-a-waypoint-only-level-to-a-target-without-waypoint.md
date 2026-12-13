@@ -22,6 +22,7 @@ owns:
   - "docs/probes/act2-sorccube-2026-12-13.md"
 exclusive: []
 contracts: []
+result: "wpHub in internal/bot/goal.go; unit test; drill.act2.cube Sorceress+Paladin seed 11 GREEN, stranded path not re-hit live"
 ---
 
 ## Description
@@ -32,6 +33,6 @@ Cube chunk parked: no route 74 to 60. Done when drill.act2.cube is green for bot
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 travelTo leaves a waypoint-only level through a hub waypoint (unit test)
-- [ ] #2 drill.act2.cube Sorceress and Paladin seed 11 on the Tyrael-door build
+- [x] #1 travelTo leaves a waypoint-only level through a hub waypoint (unit test)
+- [x] #2 drill.act2.cube Sorceress and Paladin seed 11 on the Tyrael-door build
 <!-- AC:END -->
