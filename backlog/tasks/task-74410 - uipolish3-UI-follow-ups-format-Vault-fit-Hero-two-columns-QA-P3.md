@@ -39,8 +39,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 dart format clean; mac.sh check passes
-- [ ] #2 Vault grid fits or scrolls at 800 high
-- [ ] #3 Hero two columns from 900 px
-- [ ] #4 QA P3 items fixed
+- [x] #1 dart format clean; mac.sh check passes
+- [x] #2 Vault grid fits or scrolls at 800 high
+- [x] #3 Hero two columns from 900 px
+- [x] #4 QA P3 items fixed
 <!-- AC:END -->
