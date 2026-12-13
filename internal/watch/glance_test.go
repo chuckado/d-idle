@@ -179,6 +179,9 @@ func TestGlanceSeries(t *testing.T) {
 		h.Glance()
 	}
 	v := h.Glance()
+	if v.Progress.BucketSeconds != 60 {
+		t.Errorf("bucketSeconds %d", v.Progress.BucketSeconds)
+	}
 	if n := len(v.Progress.XPSeries); n != 3 {
 		t.Fatalf("series %v", v.Progress.XPSeries)
 	}

@@ -341,8 +341,11 @@ func TestExecCaptureChoosesToolAndNamesWhatIsMissing(t *testing.T) {
 	if name != "ffmpeg" || !strings.Contains(line, "-i :105") || !strings.Contains(line, "-framerate 30") || !strings.Contains(line, "-q:v 7") || len(f) != 6 {
 		t.Fatalf("%s %s frame %v", name, line, f)
 	}
-	// the no-ffmpeg path
-	cf, _ = ExecCapture(CaptureOptions{Display: ":105", FPS: 8, LookPath: has("import"), Command: cmdFn})
+	// no ffmpeg: an error that says so, even with import installed; the 2 fps poll needs AllowPoll
+	if _, err := ExecCapture(CaptureOptions{Display: ":105", LookPath: has("import")}); err == nil || !strings.Contains(err.Error(), "ffmpeg is not installed") {
+		t.Fatalf("silent downgrade: %v", err)
+	}
+	cf, _ = ExecCapture(CaptureOptions{Display: ":105", FPS: 8, AllowPoll: true, LookPath: has("import"), Command: cmdFn})
 	ctx2, cancel2 := context.WithCancel(context.Background())
 	defer cancel2()
 	ch, _ = cf(ctx2)
@@ -424,5 +427,26 @@ func TestServeMountsVideoOnlyWhenOn(t *testing.T) {
 			t.Errorf("on=%v: %v %v", on, resp, err)
 		}
 		cancel()
+	}
+}
+
+func TestDefaultVideoFPSIsNative(t *testing.T) {
+	if DefaultVideoFPS < 25 || MaxVideoFPS < DefaultVideoFPS {
+		t.Fatalf("default %d max %d: below the game's 25 fps", DefaultVideoFPS, MaxVideoFPS)
+	}
+	var line string
+	cmd := func(ctx context.Context, n string, a ...string) *exec.Cmd {
+		line = strings.Join(a, " ")
+		return exec.CommandContext(ctx, "true")
+	}
+	cf, err := ExecCapture(CaptureOptions{Display: ":105", LookPath: func(string) (string, error) { return "/x", nil }, Command: cmd})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	cf(ctx)
+	if !strings.Contains(line, "-framerate 25") {
+		t.Fatalf("default rate: %s", line)
 	}
 }

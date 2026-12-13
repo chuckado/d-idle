@@ -378,7 +378,7 @@ func TestGrabRingFeedsPalHubAndSkipsJPEGWithoutMJPEGViewer(t *testing.T) {
 }
 
 // The 14-15 fps cap (docs/video-feed.md section 11): the ring divisor followed the JPEG's -fps target and back-off, so -fps 15
-// gave every 4th draw and -fps 25 every 3rd (20 fps). With a lossless-feed viewer it asks for every 2nd draw (30 fps).
+// gave every 4th draw and -fps 25 every 3rd (20 fps, fixed by card uigo). With a lossless-feed viewer it asks for every 2nd draw (30 fps).
 func TestDivisorFollowsRenderRateForPalViewers(t *testing.T) {
 	mux, _, _, view := rig(t)
 	fr, err := NewFrames(view, mux, t.TempDir(), 15)
@@ -392,8 +392,8 @@ func TestDivisorFollowsRenderRateForPalViewers(t *testing.T) {
 	}
 	fr.fps = 25
 	fr.every = 0
-	if k := fr.divisor(); k != 3 {
-		t.Fatalf("-fps 25: every %d, want 3 (unchanged)", k)
+	if k := fr.divisor(); k != 2 {
+		t.Fatalf("-fps 25: every %d, want 2 (card uigo: never below the native 25 fps)", k)
 	}
 	fr.Pal = palfeed.NewHub()
 	fr.TouchPal()
