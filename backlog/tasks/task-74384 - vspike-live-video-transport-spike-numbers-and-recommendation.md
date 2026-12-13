@@ -1,7 +1,7 @@
 ---
 id: TASK-74384
 title: 'vspike: live video transport spike (numbers and recommendation)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:08:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/research/data/video-spike"
 exclusive: []
 contracts: []
+updated_date: '2026-12-13 22:35'
 ---
 
 ## Description
