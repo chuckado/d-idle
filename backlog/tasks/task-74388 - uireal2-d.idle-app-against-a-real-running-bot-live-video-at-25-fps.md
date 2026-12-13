@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 68741000
 card: "uireal2"
+result: "Real game bot on i4: data and pause/resume work; /stream 25.01 fps, 0 gaps over 80 ms (loopback and Mac client); window not run (Mac locked); 2 findings. Verified live, no window."
 branch: agent/uireal2
 lane: next
 verify: live
