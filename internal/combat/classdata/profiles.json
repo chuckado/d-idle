@@ -1002,19 +1002,27 @@
    ],
    "bands": [
     {
-     "minLevel": 18,
+     "minLevel": 24,
      "requires": "Frenzy",
      "attack": [
       "Frenzy",
-      "Bash",
       "Double Swing",
+      "Bash",
+      "Attack"
+     ]
+    },
+    {
+     "minLevel": 12,
+     "requires": "Double Swing",
+     "attack": [
+      "Double Swing",
+      "Bash",
       "Attack"
      ]
     },
     {
      "attack": [
       "Bash",
-      "Double Swing",
       "Attack"
      ]
     }
