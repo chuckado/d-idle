@@ -71,6 +71,7 @@ void main() {
       base.dispose();
       w.sig.close();
     });
+    unawaited(base.run());
     unawaited(w.session.run());
     w.sig.add(const SseHello(1, gap: false, resumed: true));
     await settle();
