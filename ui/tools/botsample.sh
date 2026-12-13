@@ -32,5 +32,25 @@ while [ "$(date +%s)" -lt "$end" ]; do
 		{ echo "== /stream"; curl -s -m 4 -D - -o /dev/null -H "Authorization: Bearer $tok" "http://127.0.0.1:$port/stream?fps=2" | head -8
 		  echo "== /api/events"; curl -s -N -m 4 -H "Authorization: Bearer $tok" -H "Accept: text/event-stream" "http://127.0.0.1:$port/api/events" | head -c 600; } >"$out/extra.txt" 2>&1
 	fi
+	if [ "$n" = 5 ]; then # the Start verb of the first need, posted to the answer port exactly as HttpLiveApi.post does; then the updater toggle
+		{ echo "== Start verb"
+		  python3 - "$out/glance.4.json" "$port" "$tok" <<'PY'
+import json, sys, urllib.request
+g = json.load(open(sys.argv[1])); port = int(sys.argv[2]) + 1
+for n in g.get("needs", []):
+    for a in n.get("actions", []):
+        body = json.dumps(a["body"]).encode() if a.get("body") is not None else None
+        rq = urllib.request.Request("http://127.0.0.1:%d%s" % (port, a["post"]), data=body, method="POST",
+                                    headers={"Authorization": "Bearer " + sys.argv[3], "Content-Type": "application/json"})
+        try:
+            r = urllib.request.urlopen(rq, timeout=10); print(a["post"], r.status, r.read()[:400].decode())
+        except urllib.error.HTTPError as e:
+            print(a["post"], e.code, e.read()[:400].decode())
+        break
+    break
+PY
+		  echo "== update/setting"
+		  curl -s -m 5 -w ' %{http_code}\n' -X POST -H "Authorization: Bearer $tok" -H 'Content-Type: application/json' -d '{"check_on_start":true}' "http://127.0.0.1:$((port + 1))/api/update/setting"; } >"$out/start.txt" 2>&1
+	fi
 	n=$((n + 1)); sleep 5
 done
