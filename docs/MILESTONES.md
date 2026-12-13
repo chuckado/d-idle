@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-1 Friends build | 59 | 50 | 0 | 0 | 1 | 0 | 4 | 85% | 2026-12-13 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-10 Backlog and merge tooling | 38 | 28 | 2 | 0 | 5 | 0 | 3 | 74% | 2026-12-13 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-71903 redfix |
 | m-16 Quests and navigation | 138 | 112 | 5 | 0 | 7 | 0 | 13 | 81% | 2026-12-13 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
-| m-19 Watch screen and UI | 133 | 122 | 0 | 0 | 2 | 0 | 9 | 92% | 2026-12-13 | 6 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-54703 raylibmac |
+| m-19 Watch screen and UI | 134 | 122 | 0 | 0 | 2 | 0 | 10 | 91% | 2026-12-13 | 6 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-54703 raylibmac |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 112 | 24 | 0 | 3 | 0 | 20 | 70% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-21 Bot core and arbiter | 168 | 134 | 2 | 1 | 16 | 0 | 12 | 80% | 2026-12-12 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-74319 pinwire |

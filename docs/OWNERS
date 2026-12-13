@@ -1801,6 +1801,7 @@ tools/winsoak-win.ps1  credit-runner  winsmoke
 tools/winsoak.sh  credit-runner  winpsfix
 tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
+ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
 ui/DEPENDENCIES.md  credit-runner  uideps
 ui/assets/shaders/  credit-runner  fwvault
