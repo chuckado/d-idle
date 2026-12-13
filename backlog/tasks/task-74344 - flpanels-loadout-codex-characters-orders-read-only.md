@@ -1,7 +1,7 @@
 ---
 id: TASK-74344
 title: 'flpanels: loadout, codex, characters, orders (read-only)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-13T00:10:00Z'
@@ -37,6 +37,7 @@ owns:
   - "ui/test/goldens/macos/shell_*.png"
 exclusive: []
 contracts: []
+updated_date: '2026-12-13 17:44'
 ---
 
 ## Description

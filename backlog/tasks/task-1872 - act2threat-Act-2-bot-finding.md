@@ -1,11 +1,11 @@
 ---
 id: TASK-1872
 title: 'act2threat: Act 2 runners and shooter peak: runnerAIs lists Act 1 AIs only, ShooterPeak reads percent columns'
-status: To Do
+status: Queued
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
-updated_date: '2026-12-05T13:00:00Z'
+updated_date: '2026-12-13 17:44'
 labels:
   - bot
   - bot-fix

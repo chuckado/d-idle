@@ -1,10 +1,13 @@
 ---
 id: TASK-74375
-title: 'casterband: caster farm band Tamoe 14, Pit 1 16 (life 140), Pit 2 18 or 170 life'
-status: Proposed
+title: >-
+  casterband: caster farm band Tamoe 14, Pit 1 16 (life 140), Pit 2 18 or 170
+  life
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T16:50:00Z'
+updated_date: '2026-12-13T17:44:00Z'
 labels:
   - bot
   - feature
