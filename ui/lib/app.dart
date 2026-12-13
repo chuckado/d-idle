@@ -12,6 +12,7 @@ import 'panels/alerts.dart';
 import 'panels/journal.dart';
 import 'panels/live.dart';
 import 'panels/settings.dart';
+import 'panels/progress_panel.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
 import 'panels/vault.dart';
@@ -20,6 +21,7 @@ import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
 import 'state/pause_model.dart';
+import 'state/progress_model.dart';
 import 'state/video_model.dart';
 import 'theme/tokens.dart';
 
@@ -37,6 +39,7 @@ class Services {
     this.makeQuests,
     this.makeAlerts,
     this.makeJournal,
+    this.makeProgress,
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
@@ -55,6 +58,7 @@ class Services {
       makeQuests: () => QuestsModel(api, session: session, actions: liveApi),
       makeAlerts: () => AlertsModel(api, session: session),
       makeJournal: () => JournalModel(api, session: session),
+      makeProgress: () => ProgressModel(api, session: session),
     );
   }
 
@@ -72,6 +76,10 @@ class Services {
   final QuestsModel Function()? makeQuests;
   final AlertsModel Function()? makeAlerts;
   final JournalModel Function()? makeJournal;
+
+  /// The progress model of the Live view; null leaves the sparkline and hero stats out.
+  final ProgressModel Function()? makeProgress;
+  ProgressModel? _progress;
   VaultModel? _vault;
   QuestsModel? _quests;
   AlertsModel? _alerts;
@@ -117,6 +125,18 @@ class Services {
     return j;
   }
 
+  /// The Progress model, started on first use; null when the app was built without one.
+  ProgressModel? get progress {
+    final mk = makeProgress;
+    if (mk == null) return null;
+    final m = _progress;
+    if (m != null) return m;
+    final p = mk();
+    _progress = p;
+    p.run();
+    return p;
+  }
+
   /// Starts the connection. Safe to call once.
   void start() {
     session.run();
@@ -135,6 +155,7 @@ class Services {
     _alerts?.dispose();
     _journal?.dispose();
     pause?.dispose();
+    _progress?.dispose();
     liveVm.dispose();
     live.dispose();
     session.dispose();
@@ -218,6 +239,9 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
                 video: sv.makeVideo == null
                     ? null
                     : VideoPanel(source: sv.makeVideo!()),
+                progress: sv.progress == null
+                    ? null
+                    : ProgressPanel(model: sv.progress!, live: sv.live),
               ),
               'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
               'settings' => SettingsPanel(client: sv.api, session: sv.session),
