@@ -14,6 +14,7 @@ ordinal: 68740000
 card: "vspike"
 no_milestone: "UI RC side research"
 branch: agent/vspike
+result: "Offline measurements at native 25 fps (synthetic frames sized like real ones, not verified live): MJPEG q72 about 69 KB per frame, 1.73 MB/s; x264 about 2.4 KB per frame. Keep MJPEG for the RC behind FrameSource with a 25 fps cap, H.264 after the RC."
 lane: next
 verified: U
 owns:
