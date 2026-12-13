@@ -232,7 +232,7 @@ func copyTree(src, dst string) error {
 			if err != nil {
 				return err
 			}
-			if _, err := didleupdate.SafeLinkTarget(filepath.ToSlash(rel), t, 0); err != nil {
+			if err := didleupdate.CheckLink(didleupdate.UIAppScope+"/"+filepath.ToSlash(rel), t, 0, didleupdate.UIAppScope); err != nil {
 				return fmt.Errorf("%s: refusing a symlink that leaves the bundle (%s): %w", p, t, err)
 			}
 			return os.Symlink(t, to)
