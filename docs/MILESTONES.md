@@ -45,6 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 913 | 231 | 45 | 5 | 361 | 0 | 271 | 25% | 2026-12-13 | 221 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| m-1 Friends build | 59 | 50 | 0 | 0 | 1 | 0 | 4 | 85% | 2026-12-13 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-10 Backlog and merge tooling | 38 | 28 | 2 | 0 | 5 | 0 | 3 | 74% | 2026-12-13 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-71903 redfix |
 | m-16 Quests and navigation | 138 | 112 | 5 | 0 | 7 | 0 | 13 | 81% | 2026-12-13 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
 | m-19 Watch screen and UI | 133 | 122 | 0 | 0 | 2 | 0 | 9 | 92% | 2026-12-13 | 6 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-54703 raylibmac |
@@ -53,7 +54,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-21 Bot core and arbiter | 167 | 134 | 2 | 1 | 16 | 0 | 11 | 80% | 2026-12-12 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-74300 tablesrace |
 | m-23 Lab ops and tooling | 67 | 27 | 3 | 1 | 2 | 0 | 34 | 40% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
 | m-24 Research and reviews | 94 | 69 | 3 | 3 | 4 | 0 | 14 | 73% | 2026-12-12 | 5 | TASK-50100 brokehero, TASK-32631 cfgscope, TASK-45800 g5tool |
-| m-1 Friends build | 58 | 50 | 0 | 0 | 1 | 0 | 3 | 86% | 2026-12-11 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-14 Proving Ground and lab | 138 | 119 | 5 | 0 | 8 | 0 | 4 | 86% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-15 Town and economy | 67 | 51 | 0 | 0 | 3 | 0 | 9 | 76% | 2026-12-11 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-25 Fidelity gates | 32 | 21 | 0 | 0 | 1 | 0 | 3 | 66% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57, TASK-53103 rung |
