@@ -1589,6 +1589,7 @@ ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
 ui/lib/app.dart  credit-runner  flalerts
 ui/lib/app.dart  credit-runner  fljournal
+ui/lib/app.dart  credit-runner  flprogress
 ui/lib/app.dart  credit-runner  flvideo
 ui/lib/app.dart  credit-runner  uiquests
 ui/lib/app.dart  credit-runner  uishell
@@ -1616,8 +1617,10 @@ ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uiwire2
 ui/lib/panels/alerts.dart  credit-runner  flalerts
 ui/lib/panels/journal.dart  credit-runner  fljournal
+ui/lib/panels/live.dart  credit-runner  flprogress
 ui/lib/panels/live.dart  credit-runner  flvideo
 ui/lib/panels/live.dart  credit-runner  uilive
+ui/lib/panels/progress_panel.dart  credit-runner  flprogress
 ui/lib/panels/quest_strip.dart  credit-runner  uilive
 ui/lib/panels/quests.dart  credit-runner  uiquests
 ui/lib/panels/shell.dart  credit-runner  flalerts
@@ -1632,6 +1635,7 @@ ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/state/alerts_model.dart  credit-runner  flalerts
 ui/lib/state/journal_model.dart  credit-runner  fljournal
 ui/lib/state/live_model.dart  credit-runner  uiwire2
+ui/lib/state/progress_model.dart  credit-runner  flprogress
 ui/lib/state/video_model.dart  credit-runner  flvideo
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
@@ -1641,8 +1645,10 @@ ui/test/api_client_test.dart  credit-runner  uiqueryfix
 ui/test/effects_budget_test.dart  credit-runner  uishell
 ui/test/effects_budget_test.dart  credit-runner  uiwire2
 ui/test/fixtures/  credit-runner  uiclient
+ui/test/fixtures/history.json  credit-runner  flprogress
 ui/test/fixtures/journal.json  credit-runner  fljournal
 ui/test/fixtures/log_now.json  credit-runner  uilive
+ui/test/fixtures/points.json  credit-runner  flprogress
 ui/test/fixtures/quests_running.json  credit-runner  uilive
 ui/test/fixtures/vault.json  credit-runner  fwvault
 ui/test/fixtures/vault_grid.json  credit-runner  fwvault
@@ -1655,6 +1661,7 @@ ui/test/goldens/macos/live_empty.png  credit-runner  uilive
 ui/test/goldens/macos/live_error.png  credit-runner  uilive
 ui/test/goldens/macos/live_loading.png  credit-runner  uilive
 ui/test/goldens/macos/live_noquests.png  credit-runner  uilive
+ui/test/goldens/macos/progress_panel.png  credit-runner  flprogress
 ui/test/goldens/macos/shell_*.png  credit-runner  flalerts
 ui/test/goldens/macos/shell_*.png  credit-runner  fljournal
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uishell
@@ -1681,6 +1688,8 @@ ui/test/live_test.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uiports
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
+ui/test/progress_golden_test.dart  credit-runner  flprogress
+ui/test/progress_test.dart  credit-runner  flprogress
 ui/test/quests_test.dart  credit-runner  uiquests
 ui/test/shell_golden_test.dart  credit-runner  uishell
 ui/test/shell_golden_test.dart  credit-runner  uiwire2
