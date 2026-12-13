@@ -15,6 +15,7 @@ import (
 func linkLimits() Limits {
 	l := DefaultLimits
 	l.AllowLinks = true
+	l.LinkScope = "" // these tests exercise the generic link rules
 	l.MaxLinks = 8
 	return l
 }
