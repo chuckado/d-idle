@@ -42,6 +42,7 @@ class ActionReply {
 
   /// The whole reply object, for routes that answer more than the common fields (the vault's sale, quote and failures).
   final Map<String, dynamic> body;
+
   /// An order above the zone range answers 402 `charter-needed` with the price and the hero's warning (V http_answer.go);
   /// sending it again with `approve` pays it.
   final int charterPrice;
