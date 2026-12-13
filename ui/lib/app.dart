@@ -9,6 +9,9 @@ import 'effects/budget.dart';
 import 'live/live_api.dart';
 import 'live/live_view_model.dart';
 import 'panels/alerts.dart';
+import 'panels/characters.dart';
+import 'panels/hero_section.dart';
+import 'panels/orders.dart';
 import 'panels/journal.dart';
 import 'panels/live.dart';
 import 'panels/settings.dart';
@@ -20,6 +23,8 @@ import 'panels/video_panel.dart';
 import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
+import 'state/panel_models.dart';
+
 import 'state/progress_model.dart';
 import 'state/video_model.dart';
 import 'theme/tokens.dart';
@@ -37,6 +42,11 @@ class Services {
     this.makeQuests,
     this.makeAlerts,
     this.makeJournal,
+    this.makeLoadout,
+    this.makeCodex,
+    this.makeCharacters,
+    this.makeCommands,
+
     this.makeProgress,
   });
 
@@ -57,6 +67,11 @@ class Services {
       makeQuests: () => QuestsModel(api, session: session),
       makeAlerts: () => AlertsModel(api, session: session),
       makeJournal: () => JournalModel(api, session: session),
+      makeLoadout: () => loadoutModel(api, session),
+      makeCodex: () => codexModel(api, session),
+      makeCharacters: () => charactersModel(api, session),
+      makeCommands: () => commandsModel(api, session),
+
       makeProgress: () => ProgressModel(api, session: session),
     );
   }
@@ -72,6 +87,10 @@ class Services {
   final QuestsModel Function()? makeQuests;
   final AlertsModel Function()? makeAlerts;
   final JournalModel Function()? makeJournal;
+  final LoadoutModel Function()? makeLoadout;
+  final CodexModel Function()? makeCodex;
+  final CharactersModel Function()? makeCharacters;
+  final CommandsModel Function()? makeCommands;
 
   /// The progress model of the Live view; null leaves the sparkline and hero stats out.
   final ProgressModel Function()? makeProgress;
@@ -80,6 +99,10 @@ class Services {
   QuestsModel? _quests;
   AlertsModel? _alerts;
   JournalModel? _journal;
+  LoadoutModel? _loadout;
+  CodexModel? _codex;
+  CharactersModel? _characters;
+  CommandsModel? _commands;
 
   /// The Vault model, started on first use.
   VaultModel get vault {
@@ -121,6 +144,24 @@ class Services {
     return j;
   }
 
+  /// The Loadout model, started on first use.
+  LoadoutModel get loadout =>
+      _loadout ??= (makeLoadout ?? () => loadoutModel(api, session))()..run();
+
+  /// The Codex model, started on first use.
+  CodexModel get codex =>
+      _codex ??= (makeCodex ?? () => codexModel(api, session))()..run();
+
+  /// The Characters model, started on first use.
+  CharactersModel get characters =>
+      _characters ??= (makeCharacters ?? () => charactersModel(api, session))()
+        ..run();
+
+  /// The Orders (commands) model, started on first use.
+  CommandsModel get commands =>
+      _commands ??= (makeCommands ?? () => commandsModel(api, session))()
+        ..run();
+
   /// The Progress model, started on first use; null when the app was built without one.
   ProgressModel? get progress {
     final mk = makeProgress;
@@ -149,6 +190,11 @@ class Services {
     _quests?.dispose();
     _alerts?.dispose();
     _journal?.dispose();
+    _loadout?.dispose();
+    _codex?.dispose();
+    _characters?.dispose();
+    _commands?.dispose();
+
     _progress?.dispose();
     liveVm.dispose();
     live.dispose();
@@ -241,6 +287,9 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'quests' => QuestsPanel(model: sv.quests),
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
+              'hero' => HeroSection(loadout: sv.loadout, codex: sv.codex),
+              'characters' => CharactersPanel(model: sv.characters),
+              'orders' => OrdersPanel(model: sv.commands),
               _ => SectionStub(
                 title: sections.firstWhere((s) => s.id == section).label,
               ),

@@ -2,7 +2,7 @@
 id: TASK-27700
 title: >-
   sandboxroll: plan to roll the sandbox containers to didle-line-20261209
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T14:00:00Z'
@@ -20,7 +20,10 @@ owns:
   - "docs/process/sandbox-roll-2026-12-10.md"
 exclusive: []
 contracts: []
-result: "Docs only plan: how the d2play sandboxes are built and run, the image swap to the shipped line (a176430d, e882f88bd), verification with cain.scroll.sandbox and D2D_BIN_SANDBOX, rollback, order, owner steps. Nothing rolled, no container touched. Read-only host reads (V in the doc)."
+result: "Closed by owner chat 'all of them' 2026-12-12 (all criteria evidenced on main): Docs only plan: how the d2play sandboxes are built and run, the image swap to the shipped line (a176430d, e882f88bd), verification with cain.scroll.sandbox and D2D_BIN_SANDBOX, rollback, order, owner steps. Nothing rolled, no container touched. Read-only host reads (V in the doc)."
+evidence: "docs/process/sandbox-roll-2026-12-10.md (100 lines, sections at lines 5,12,30,37); merge 6335aa094 'Merge agent/sandboxroll'"
+verified: offline
+closed_by: owner 2026-12-12 chat 'all of them'
 ---
 
 ## Description
