@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 68740000
 card: "uislice"
+result: "Hero section now shows state, difficulty, zone coverage, ether, queue, why now/change/next and the build plan from /api/hero. mac.sh check (format, analyze, 251 tests) passed on the lab Mac; not run against a live bot."
 branch: agent/uislice-1
 lane: next
 verified: U
