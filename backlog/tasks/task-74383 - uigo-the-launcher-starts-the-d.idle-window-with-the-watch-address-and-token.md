@@ -33,6 +33,12 @@ owns:
   - "internal/watch/update_test.go"
   - "internal/didleupdate/adapter.go"
   - "internal/didleupdate/adapter_test.go"
+  - "cmd/d2dview/frames.go"
+  - "cmd/d2dview/pacing_test.go"
+  - "cmd/d2dview/fps_test.go"
+  - "cmd/didlebundle/plan.go"
+  - "cmd/didlebundle/tapvideo_test.go"
+  - "cmd/didlebundle/drift_test.go"
 exclusive: []
 result: "Launcher publishes the watch token to the per-user ui-token path (0600) and starts bin/didle-ui with DIDLE_UI_ADDR and DIDLE_UI_TOKEN_FILE; browser fallback; unit-tested, NOT verified live or with the real app. Also: live video default 25 fps and no silent 2 fps fallback without ffmpeg; glance bucketSeconds; update settings channel and data_dir"
 contracts: []
