@@ -54,7 +54,11 @@ class Services {
   });
 
   factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
-    final api = ApiClient(env.addr, tokenSource: env.token);
+    final api = ApiClient(
+      env.addr,
+      tokenSource: env.token,
+      addrSource: env.addrSource,
+    );
     final session = Session(api);
     final live = LiveModel(api, session: session);
     final liveApi = HttpLiveApi(api, questsReferer: questsReferer);
