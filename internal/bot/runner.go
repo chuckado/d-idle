@@ -838,6 +838,9 @@ func (r *Runner) actAllowed(act int) bool {
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	if r.char.Level == 0 {
+		return true // no snapshot seen yet: act0 is its zero value, not the hero's act (act2summoner: a farm goal started before the first poll failed for an act 2 hero)
+	}
 	return r.act0+1 == act
 }
 

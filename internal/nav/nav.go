@@ -612,12 +612,22 @@ func (n *Navigator) GoTo(ctx context.Context, p input.Point) error {
 		err = n.walk(ctx, func(*obs) (input.Point, float64, error) { return p, t.ArriveTolerance, nil }, walkOpts{escape: true, fastPoll: true, goal: &p})
 		// The spot lies behind a closed door (V live, scenario act1.tools.malus: the Smith's room in the Barracks, "reached
 		// the closest reachable point"): open the door between and walk again.
-		if !errors.Is(err, ErrNoPath) || errors.Is(err, ErrAlreadyThere) || try >= goDoorTries+padMaxHops {
+		// A walk over a diagonal seam (the plan retry for a cut-off goal) ends stuck at the corner where the hero cannot cut
+		// through (act2summoner: (102,503) in the Arcane Sanctuary, offline and live); where teleport pads are known the pad is
+		// the way across, so a stuck walk tries one like a no-path one, but never opens doors for it.
+		stuck := errors.Is(err, ErrStuck)
+		if !(errors.Is(err, ErrNoPath) || stuck) || errors.Is(err, ErrAlreadyThere) || try >= goDoorTries+padMaxHops {
 			return err
 		}
 		o, oerr := n.observeWait(ctx)
 		if oerr != nil {
 			return err
+		}
+		if stuck {
+			if !n.hopPad(ctx, o, p) {
+				return err
+			}
+			continue
 		}
 		if !n.hopPad(ctx, o, p) && !n.openDoorToward(ctx, o, []gate{{at: p, push: p}}, -o.level, false) {
 			return err
