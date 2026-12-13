@@ -111,7 +111,7 @@
     "life_pct": 60
    },
    "trigger": {
-    "goals": "reach:26",
+    "goals": "reach:45",
     "knobs": {
      "town.plan": 5,
      "town.bankFirst": 0,
