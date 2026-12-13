@@ -145,9 +145,16 @@ class HttpLiveApi implements LiveApi, ActionApi {
 
   /// The answer listener, from DIDLE_UI_ANSWER_ADDR; empty means ask the server (GET /api/config), kept once known.
   String _answer;
+  bool _learned = false;
+  String _learnedFor = '';
 
   /// Every POST of the watch API lives on the separate answer listener, not on the viewer address (V internal/watch/serve.go).
   Future<String> _answerBase() async {
+    // An answer address learned from /api/config belongs to the viewer address it came from (the ui-addr file can change it).
+    if (_learned && _learnedFor != api.base) {
+      _answer = '';
+      _learned = false;
+    }
     if (_answer.isNotEmpty) return _answer.replaceAll(RegExp(r'/+$'), '');
     try {
       final j = await _json('/api/config') as Map<String, dynamic>;
@@ -160,6 +167,10 @@ class HttpLiveApi implements LiveApi, ActionApi {
         _answer = b;
       } else if (port is int && port > 0) {
         _answer = Uri.parse(api.base).replace(port: port, path: '').toString();
+      }
+      if (_answer.isNotEmpty) {
+        _learned = true;
+        _learnedFor = api.base;
       }
     } catch (_) {}
     // Never fall back to the viewer address: it is GET-only and would answer 404/405 to every action (V http_view.go readOnly).
