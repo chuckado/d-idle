@@ -198,6 +198,14 @@ func (rt *boardRT) twoWeapons(s *d2.Snapshot) bool {
 		return rt.r.e.Data.Items[u.Class].Code
 	}
 	e := gear.Equipped{Weapon: code(d2.BodyRHand), Offhand: code(d2.BodyLHand)}
+	if e.Weapon == "" || e.Offhand == "" {
+		return false
+	}
+	// The pair rule reads skills.txt from the gear tables, whose lookups panic when the tables are absent (a fake boot,
+	// CI without game data). Without them the pair cannot be judged: not two weapons, so a gate that needs them stays unmet.
+	if gear.Available() != nil {
+		return false
+	}
 	ok, _ := gear.SkillHandsOK("Double Swing", e)
-	return e.Weapon != "" && e.Offhand != "" && ok
+	return ok
 }

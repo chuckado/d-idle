@@ -206,6 +206,7 @@ func (fakeCatalog) ExpToReach(level int) int64 { return int64(level-1) * 1000 }
 // ---- fake behaviors ----
 
 type fakeMover struct {
+	refetches int // RefetchMap calls
 	exitDelay time.Duration
 	w         *world
 	wpErr     error
@@ -556,3 +557,5 @@ func (w *world) playerClass() d2.Class {
 	}
 	return d2.Sorceress
 }
+
+func (m *fakeMover) RefetchMap() { m.refetches++ }
