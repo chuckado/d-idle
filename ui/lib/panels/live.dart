@@ -19,11 +19,14 @@ String agoWord(double s) => s < 5
     : '${(s / 3600).round()}h';
 
 class LivePanel extends StatelessWidget {
-  const LivePanel({super.key, required this.vm, this.video});
+  const LivePanel({super.key, required this.vm, this.video, this.progress});
   final LiveViewModel vm;
 
   /// The game video (VideoPanel); null leaves it out (tests, a bot without video wiring).
   final Widget? video;
+
+  /// The progress sparkline and hero stats (ProgressPanel); null leaves them out.
+  final Widget? progress;
 
   @override
   Widget build(BuildContext context) =>
@@ -99,6 +102,7 @@ class LivePanel extends StatelessWidget {
         gap,
         HealthStrip(health: HealthModel.from(vm.base.glance?.raw, h.raw)),
         gap,
+        if (progress != null) ...[progress!, gap],
         QuestStrip(board: vm.board, error: vm.boardError),
         if (vm.needs.isNotEmpty) ...[gap, _needs(t)],
         if (vm.actionMsg.isNotEmpty) ...[
