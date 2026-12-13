@@ -169,7 +169,7 @@ All V read unless stated.
 4. **What is not a trigger**: no quest word bit, no portal, no timer other than the 12-tick animation event. The 8-tick timer of the quest log (`LAB_0059cee0`) is unrelated to the door. The door opens on the death event for every player in the game, whoever is near (the handler does not test distance for the door).
 5. **Tyrael** is the Lair's DS1 preset (class 251, NpcStationary, `FUN_005e73a0`) and "stands there from the start" (S, fork `quests-act2.md`); he is not spawned by the death. He is only unreachable until the door is open. Tyrael's own think (leaving once his portal is open) is already ported (fork commit "Tyrael leaves the Lair in DT, then lies in DD").
 
-U left: the exact handler of event 1 for a door (that it sets mode 2 and runs `FUN_00623830`) is S from the fork's notes on other doors, not read here for object 153; the meaning of `game+0xa8` (read as the current frame, 0 here only because `0x59d125` zeroes the record's own `+0xa8`, a different field) needs the wrought box (Ghidra) to confirm.
+Resolved in the second pass (Q4, V read and V run): the event-1 handler is `0x581490` and it does what is assumed here, the delay is 12. Left as first written: the exact handler of event 1 for a door (that it sets mode 2 and runs `FUN_00623830`) is S from the fork's notes on other doors, not read here for object 153; the meaning of `game+0xa8` (read as the current frame, 0 here only because `0x59d125` zeroes the record's own `+0xa8`, a different field) needs the wrought box (Ghidra) to confirm.
 
 ## Q3. What does d2d do?
 
@@ -194,7 +194,7 @@ Lab tree `didle/rebase-20261208` (merge e1c33aac0), fork note `docs/research/re/
 - B2. `internal/town/npc.go:168` (`fieldNPCAreas` {251: {73}}) is correct for the real game (Tyrael stands in the Lair) and stays.
 - B3. The scenario assert `quest_bits record 14 set 0x2000` ("Tyrael's reward line", from the d2d port) is S, not V run; once the door opens the first rerun settles it (already worded "First live rerun confirms the bit").
 
-## Proposed patch (diff text only, not applied, not compiled: U)
+## Proposed patch of the first pass (superseded by the applied 12-line patch above; kept as the record: diff text only, not compiled, U)
 
 Smallest change, in the fork tree, two parts. Part 1, the trigger, at the Duriel kill in `components/game/world/quests/act2.cpp` (`World::act2_kill`):
 
@@ -229,7 +229,7 @@ Oracle: game.exe's real code under the emulator (tools/emu, the same harness as 
 4. Re-entry (D2): leave by the portal and enter again; the door must be ON at once.
 5. Not-started control: a character that has not placed the staff cannot enter, so the `data+9 == 0` branch needs the emulator differential, not the lab.
 
-## What needs the wrought box (Ghidra, Unicorn), down at the time of writing (`labrun hosts`)
+## What the first pass left for the decomposition box (all three done in the second pass: Q4 and the oracle above; the box is `d2-decomp`, not wrought)
 
 - Confirm that the event-1 handler of `0x5416b0` sets mode 2 and runs `FUN_00623830` for a door without OperateFn (S only).
 - Confirm `game+0xa8` is the frame counter, and the delay (12 against 13 ticks).
