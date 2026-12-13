@@ -840,6 +840,7 @@ docs/research/farmband-past30b-2026-12-11.md  credit-runner  past30b
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/flutter-agent-tooling-2026-12-13.md  credit-runner  flutterplugin
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  flutterweek1
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/flutter-codesign-recipe-2026-12-10.md  credit-runner  fcodesign
