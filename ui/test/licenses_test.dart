@@ -10,17 +10,25 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('the pubspec declares the licence asset and it is byte-identical to the repo file', () {
-    expect(File('pubspec.yaml').readAsStringSync(), contains('- $plexLicenseAsset'));
+    expect(
+      File('pubspec.yaml').readAsStringSync(),
+      contains('- $plexLicenseAsset'),
+    );
   });
 
-  test('the registry holds the Plex OFL entry with the Reserved Font Name clause', () async {
-    registerAppLicenses();
-    final m = await collectLicenses();
-    final plex = (m[plexPackage] ?? const []).join('\n');
-    expect(plex, contains('SIL OPEN FONT LICENSE Version 1.1'));
-    expect(plex, contains('Reserved Font Name "Plex"'));
-    expect(plex, File(plexLicenseAsset).readAsStringSync().replaceAll('\r\n', '\n').trimRight());
-  });
+  test(
+    'the registry holds the Plex OFL entry with the Reserved Font Name clause',
+    () async {
+      registerAppLicenses();
+      final m = await collectLicenses();
+      final plex = (m[plexPackage] ?? const []).join('\n');
+      expect(plex, contains('SIL OPEN FONT LICENSE Version 1.1'));
+      expect(plex, contains('Reserved Font Name "Plex"'));
+      // LicenseEntryWithLineBreaks re-wraps paragraphs: compare with whitespace collapsed.
+      String flat(String x) => x.split(RegExp(r'\s+')).join(' ').trim();
+      expect(flat(plex), flat(File(plexLicenseAsset).readAsStringSync()));
+    },
+  );
 
   testWidgets('the licences view lists the package and closes', (tester) async {
     registerAppLicenses();
@@ -37,7 +45,9 @@ void main() {
         ),
       ),
     );
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
     await tester.pumpAndSettle();
     expect(find.text(plexPackage), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('licenses-close')));

@@ -1,5 +1,7 @@
 // Licences: the bundled font's OFL text is registered with Flutter's LicenseRegistry (the OFL needs the text to travel with
 // every copy), and a small view lists every registered licence. The app has no Material, so showLicensePage is not used.
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -40,7 +42,8 @@ void openLicenses(BuildContext context) {
   Navigator.of(context).push<void>(
     PageRouteBuilder<void>(
       opaque: true,
-      pageBuilder: (c, _, _) => LicensesPage(onClose: () => Navigator.of(c).pop()),
+      pageBuilder: (c, _, _) =>
+          LicensesPage(onClose: () => Navigator.of(c).pop()),
     ),
   );
 }
@@ -56,7 +59,8 @@ class LicensesPage extends StatefulWidget {
 }
 
 class _LicensesPageState extends State<LicensesPage> {
-  late final Future<Map<String, List<String>>> _f = (widget.source ?? collectLicenses)();
+  late final Future<Map<String, List<String>>> _f =
+      (widget.source ?? collectLicenses)();
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +83,11 @@ class _LicensesPageState extends State<LicensesPage> {
                       child: Text('Licences', style: head),
                     ),
                   ),
-                  PanelButton('Close', widget.onClose, key: const ValueKey('licenses-close')),
+                  PanelButton(
+                    'Close',
+                    widget.onClose,
+                    key: const ValueKey('licenses-close'),
+                  ),
                 ],
               ),
               SizedBox(height: t.space('x2')),
@@ -90,7 +98,9 @@ class _LicensesPageState extends State<LicensesPage> {
                     final m = s.data;
                     if (m == null) {
                       return Text(
-                        s.hasError ? 'Could not read the licences.' : 'Loading...',
+                        s.hasError
+                            ? 'Could not read the licences.'
+                            : 'Loading...',
                         style: body,
                       );
                     }
@@ -107,7 +117,10 @@ class _LicensesPageState extends State<LicensesPage> {
                         padding: EdgeInsets.only(
                           top: rows[i].$2 ? t.space('x3') : t.space('x1'),
                         ),
-                        child: Text(rows[i].$1, style: rows[i].$2 ? head : body),
+                        child: Text(
+                          rows[i].$1,
+                          style: rows[i].$2 ? head : body,
+                        ),
                       ),
                     );
                   },
