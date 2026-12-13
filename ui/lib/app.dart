@@ -49,7 +49,7 @@ class Services {
       session: session,
       live: live,
       liveVm: LiveViewModel(live, liveApi),
-      pause: PauseModel(api, liveApi),
+      pause: PauseModel(() => api.getJson('/api/pause'), liveApi),
       makeVideo: () => HttpFrameSource(api),
       makeVault: () => VaultModel(api, session: session),
       makeQuests: () => QuestsModel(api, session: session, actions: liveApi),

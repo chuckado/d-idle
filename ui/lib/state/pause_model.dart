@@ -5,7 +5,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../data/client.dart';
 import '../data/errors.dart';
 import '../live/action_api.dart';
 
@@ -22,8 +21,8 @@ class PauseView {
 }
 
 class PauseModel extends ChangeNotifier {
-  PauseModel(this.api, this.actions, {this.poll = const Duration(seconds: 5)});
-  final ApiClient api;
+  PauseModel(this.read, this.actions, {this.poll = const Duration(seconds: 5)});
+  final Future<Map<String, dynamic>> Function() read;
   final ActionApi actions;
   final Duration poll;
 
@@ -43,7 +42,7 @@ class PauseModel extends ChangeNotifier {
 
   Future<void> refresh() async {
     try {
-      final j = await api.getJson('/api/pause');
+      final j = await read();
       view = PauseView(j);
       available = true;
     } on ApiError catch (e) {

@@ -51,6 +51,15 @@ class FakeSettingsApi implements SettingsApi {
 
   @override
   Future<UpdateSettings> settings() async => UpdateSettings(sett ?? {});
+  final setCalls = <bool>[];
+  CheckResult setResult = const CheckResult(true, '');
+  @override
+  Future<CheckResult> setCheckOnStart(ConfigSummary c, bool on) async {
+    setCalls.add(on);
+    if (setResult.ok) sett = {...?sett, 'check_on_start': on};
+    return setResult;
+  }
+
   @override
   Future<CheckResult> checkNow(ConfigSummary c) {
     checks++;
@@ -238,5 +247,44 @@ void main() {
     );
     await tester.pump();
     expect(api.checks, 0);
+  });
+
+  group('check on start toggle', () {
+    Future<FakeSettingsApi> ready(WidgetTester tester) async {
+      final api = FakeSettingsApi();
+      await pumpPanel(tester, api);
+      await tester.pump();
+      await tester.pump();
+      return api;
+    }
+
+    testWidgets('needs the confirm tap, then posts and re-reads', (tester) async {
+      final api = await ready(tester);
+      await tester.tap(find.byKey(const ValueKey('cos-toggle')));
+      await tester.pump();
+      expect(api.setCalls, isEmpty, reason: 'the first tap only arms');
+      await tester.tap(find.text('Cancel'));
+      await tester.pump();
+      expect(api.setCalls, isEmpty);
+      await tester.tap(find.byKey(const ValueKey('cos-toggle')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('cos-confirm')));
+      await tester.pump();
+      await tester.pump();
+      expect(api.setCalls, [true]);
+      expect(find.text('On'), findsOneWidget);
+    });
+
+    testWidgets('a refusal leaves the value and says why', (tester) async {
+      final api = await ready(tester);
+      api.setResult = const CheckResult(false, 'this install keeps no update setting');
+      await tester.tap(find.byKey(const ValueKey('cos-toggle')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('cos-confirm')));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Off'), findsOneWidget);
+      expect(find.textContaining('Not changed: this install keeps no update setting'), findsOneWidget);
+    });
   });
 }

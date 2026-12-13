@@ -95,8 +95,11 @@ class QuestsView {
 enum QuestsState { loading, ok, error }
 
 class QuestsModel extends ChangeNotifier {
-  QuestsModel(this.api, {this.session, this.actions});
+  QuestsModel(this.api, {this.session, this.actions, this.reader});
   final ApiClient? api;
+
+  /// Test seam: where the board is read from instead of [api].
+  final Future<Map<String, dynamic>> Function()? reader;
   final Session? session;
 
   /// Where the buttons post; null (or no token) leaves them answering with a note, never sending.
@@ -132,7 +135,11 @@ class QuestsModel extends ChangeNotifier {
 
   Future<void> _load() async {
     try {
-      seed(QuestsView(await api!.getJson('/api/quests')));
+      seed(
+        QuestsView(
+          await (reader?.call() ?? api!.getJson('/api/quests')),
+        ),
+      );
     } catch (e) {
       if (view == null) {
         error = '$e';
