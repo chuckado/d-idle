@@ -8,8 +8,8 @@ act1.den.clear	Paladin	10	45	9	-	-	0	25cd9922e55e
 act1.den.clear	Sorceress	10	45	9	-	-	0	a57d783ea9db
 act1.forgotten.countess	Paladin	24	115	23	-	-	0	82f3d49ba514
 act1.forgotten.countess.sorc	Sorceress	24	115	23	-	-	0	af0b03947516
-act1.tools.barracks	Paladin	26	125	25	-	-	0	ca3728173c34
-act1.tools.barracks	Sorceress	26	125	25	-	-	0	9e46518034c8
+act1.tools.barracks	Paladin	32	155	31	-	-	0	4ebd25b60fad
+act1.tools.barracks	Sorceress	32	155	31	-	-	0	1b35660cce2a
 act1.tools.malus	Paladin	28	135	27	-	-	0	5b622bcd0877
 act1.tools.malus	Sorceress	28	135	27	-	-	0	0170bc1a1912
 act1.tools.malus.basic	Paladin	19	90	18	-	-	0	1a890ad1872b

@@ -25,6 +25,7 @@ owns:
   - "internal/town/choice.go"
   - "internal/town/choice_test.go"
   - "internal/bot/goal.go"
+  - "tools/provingground/golden/setup-banked.tsv"
   - "internal/bot/questboard_goal_test.go"
 exclusive: []
 contracts: []
