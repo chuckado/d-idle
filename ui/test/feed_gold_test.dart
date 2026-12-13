@@ -1,5 +1,5 @@
 // Feed pickups carry a quality word; a null gold reading is not 0 gold.
-import 'package:didle_ui/data/models.dart';
+import 'package:didle_ui/data/models.dart' hide LogRow;
 import 'package:didle_ui/live/live_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 
