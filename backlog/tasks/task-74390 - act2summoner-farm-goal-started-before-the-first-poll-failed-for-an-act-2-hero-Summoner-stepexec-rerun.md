@@ -19,6 +19,7 @@ verified: U
 owns:
   - "internal/bot/runner.go"
   - "internal/bot/actallowed_test.go"
+  - "internal/bot/runner_test.go"
   - "docs/probes/act2-summoner-2026-12-13.md"
 exclusive: []
 contracts: []
