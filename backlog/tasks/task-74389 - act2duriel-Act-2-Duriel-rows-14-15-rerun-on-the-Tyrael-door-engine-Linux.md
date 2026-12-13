@@ -16,7 +16,7 @@ card: "act2duriel"
 branch: agent/act2-duriel
 lane: next
 verified: U
-result: "Linux Tyrael-door binary 29e0d578, Paladin 11, CHEATED setup, writes after start 0, not verified live on game.exe. duriel.stepexec: place verb works (Duriel killed in 2 of 4 judged runs, Tyrael talked in 1), 1 of 4 GREEN, 1 BLOCKED setup flake. drill.act2.duriel RED (hero died in tomb 66). Two bot fixes with offline tests (tomb levels count as the Canyon site; town portal hop for waypoint-only targets). Open: Lut Gholein start stall, tomb scan stall, Tyrael absent after kill on this binary; see docs/probes/act2-duriel-2026-12-13.md."
+result: "Linux Tyrael-door binary 29e0d578, Paladin 11, CHEATED setup, writes after start 0, not verified live on game.exe. duriel.stepexec: place verb works (Duriel killed in 2 of 4 judged runs, Tyrael talked in 1), 1 of 4 GREEN, 1 BLOCKED setup flake. Sorceress seed 11 repeat 3 GREEN 3 of 3 (run 20261213-152824). drill.act2.duriel RED (hero died in tomb 66). Two bot fixes with offline tests (tomb levels count as the Canyon site; town portal hop for waypoint-only targets). Open: Lut Gholein start stall, tomb scan stall, Tyrael absent after kill on this binary; see docs/probes/act2-duriel-2026-12-13.md."
 controls: TODO
 owns:
   - "docs/probes/act2-duriel-2026-12-13.md"
