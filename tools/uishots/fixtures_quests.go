@@ -45,6 +45,9 @@ func questsFixture(w http.ResponseWriter, r *http.Request) {
 		q = ref.Query()
 	}
 	variant := q.Get("quests")
+	if variant == "" && r.Referer() == "" {
+		variant = "running" // the native app asks without a Referer and has no page query to carry a variant
+	}
 	if variant == "" {
 		http.NotFound(w, r)
 		return

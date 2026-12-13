@@ -12,6 +12,7 @@ import '../data/client.dart';
 import '../data/session.dart';
 import '../live/action_api.dart';
 import '../theme/tokens.dart';
+import 'section_bits.dart';
 import 'quest_strip.dart' show humanStep, stateWord;
 
 /// The button a chunk row offers, as the bot wrote it.
@@ -585,37 +586,6 @@ class _Btn extends StatelessWidget {
   final VoidCallback? onTap;
   final bool danger;
   @override
-  Widget build(BuildContext context) {
-    final on = onTap != null;
-    final col = t.color(!on ? 'textMute' : (danger ? 'bad' : 'gold'));
-    return Semantics(
-      button: true,
-      enabled: on,
-      label: label,
-      onTap: onTap,
-      child: ExcludeSemantics(
-        child: MouseRegion(
-          cursor: on ? SystemMouseCursors.click : MouseCursor.defer,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onTap,
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: t.space('x3'),
-                vertical: t.space('x1'),
-              ),
-              decoration: BoxDecoration(
-                border: Border.all(color: col),
-                borderRadius: BorderRadius.circular(t.radius('sm')),
-              ),
-              child: Text(
-                label,
-                style: TextStyle(color: col, fontSize: t.type('small')),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      PanelButton(label, onTap, danger: danger);
 }

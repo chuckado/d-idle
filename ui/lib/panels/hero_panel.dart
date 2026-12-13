@@ -115,7 +115,7 @@ class HeroPanel extends StatelessWidget {
           Text('${g.word}: ${g.reason}', style: dim),
         SizedBox(height: t.space('x2')),
         Text(
-          'Gold ${h.gold}  -  stash ${h.stashGold}  -  kills ${h.kills}  -  deaths ${model.uptime?.deaths ?? 0}',
+          'Gold ${h.gold}  -  stash ${h.stashGold}${h.hasGoal ? '  -  kills ${h.kills}' : ''}  -  deaths ${model.uptime?.deaths ?? 0}',
           style: dim,
         ),
         if (g != null && g.needs.isNotEmpty) ...[

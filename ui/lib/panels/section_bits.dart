@@ -1,4 +1,5 @@
 // Small pieces the read-only sections share: title, dim note, card, label/value line, loading/error switch. Tokens only.
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../state/read_model.dart';
@@ -138,4 +139,87 @@ class ModelBody<T> extends StatelessWidget {
       );
     },
   );
+}
+
+/// The one action button: reachable with Tab, Enter or Space activates it, a 2 px gold ring shows the focus, and it reads
+/// out as an enabled or disabled button named [label]. [onTap] null disables it. [large] is the roomier retry size.
+class PanelButton extends StatefulWidget {
+  const PanelButton(
+    this.label,
+    this.onTap, {
+    super.key,
+    this.danger = false,
+    this.large = false,
+    this.semanticLabel,
+  });
+  final String label;
+  final VoidCallback? onTap;
+  final bool danger, large;
+
+  /// What a screen reader says when it is longer than the visible word ("Retry the game video").
+  final String? semanticLabel;
+  @override
+  State<PanelButton> createState() => _PanelButtonState();
+}
+
+class _PanelButtonState extends State<PanelButton> {
+  bool _focus = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final on = widget.onTap != null;
+    final col = t.color(!on ? 'textMute' : (widget.danger ? 'bad' : 'gold'));
+    return Semantics(
+      button: true,
+      enabled: on,
+      label: widget.semanticLabel ?? widget.label,
+      onTap: widget.onTap,
+      excludeSemantics: true,
+      child: FocusableActionDetector(
+        enabled: on,
+        onShowFocusHighlight: (v) => setState(() => _focus = v),
+        shortcuts: const {
+          SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+          SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+        },
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onTap?.call();
+              return null;
+            },
+          ),
+        },
+        mouseCursor: on ? SystemMouseCursors.click : MouseCursor.defer,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onTap,
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: t.space(widget.large ? 'x4' : 'x3'),
+              vertical: t.space(widget.large ? 'x2' : 'x1'),
+            ),
+            decoration: BoxDecoration(
+              // the ring is always the same 2 px outline, never colour alone
+              border: Border.all(
+                color: _focus ? t.color('gold') : col,
+                width: _focus ? 2 : 1,
+              ),
+              borderRadius: BorderRadius.circular(
+                t.radius(widget.large ? 'md' : 'sm'),
+              ),
+            ),
+            child: Text(
+              widget.label,
+              style: TextStyle(
+                color: col,
+                fontSize: t.type(widget.large ? 'body' : 'small'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

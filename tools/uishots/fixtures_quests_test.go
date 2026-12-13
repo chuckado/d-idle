@@ -2,6 +2,7 @@ package main
 
 import (
 	"d2lod-bot/internal/questboard"
+	"net/http/httptest"
 	"os"
 	"strings"
 	"testing"
@@ -85,5 +86,27 @@ func TestQuestDefectsHavePages(t *testing.T) {
 		if _, ok := mustFail["fit-questdefect-"+rest+"-"]; !ok {
 			t.Errorf("mustFail has no entry for questdefect-%s", rest)
 		}
+	}
+}
+
+// The native app asks /api/quests and /api/codex without a page Referer or query: both answer a fixture instead of 404,
+// while a page request with a Referer and no variant keeps its 404.
+func TestNativeAppRoutesAnswer(t *testing.T) {
+	rr := httptest.NewRecorder()
+	questsFixture(rr, httptest.NewRequest("GET", "/api/quests", nil))
+	if rr.Code != 200 || !strings.Contains(rr.Body.String(), `"quests"`) {
+		t.Fatalf("quests without a Referer: %d %.80s", rr.Code, rr.Body.String())
+	}
+	rq := httptest.NewRequest("GET", "/api/quests", nil)
+	rq.Header.Set("Referer", "http://x/watch")
+	rr = httptest.NewRecorder()
+	questsFixture(rr, rq)
+	if rr.Code != 404 {
+		t.Fatalf("quests with a Referer and no variant: %d", rr.Code)
+	}
+	rr = httptest.NewRecorder()
+	codexFixture(rr, httptest.NewRequest("GET", "/api/codex", nil))
+	if rr.Code != 200 || !strings.Contains(rr.Body.String(), "watch.codex/1") {
+		t.Fatalf("codex: %d", rr.Code)
 	}
 }

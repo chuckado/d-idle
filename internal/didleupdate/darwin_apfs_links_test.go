@@ -21,6 +21,7 @@ import (
 func apfsLim() Limits {
 	l := DefaultLimits
 	l.AllowLinks = true
+	l.LinkScope = "" // these tests exercise the generic link rules
 	l.MaxLinks = 8
 	return l
 }
@@ -165,7 +166,7 @@ func TestAPFSFlutterBundleExtractsAndVerifies(t *testing.T) {
 	zw.Close()
 
 	lim := DefaultLimits
-	lim.Wrapper, lim.AllowLinks = "didle-spike", true
+	lim.Wrapper, lim.AllowLinks, lim.LinkScope = "didle-spike", true, ""
 	dst := filepath.Join(t.TempDir(), "out")
 	if err := ExtractTarGz(&buf, dst, lim); err != nil {
 		t.Fatalf("extract: %v", err)

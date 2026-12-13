@@ -516,7 +516,13 @@
 | tyrbot | proposed | - | `data/questboard/act2.json`<br>`internal/questboard/def.go`<br>`internal/questboard/state.go`<br>`internal/questboard/state_test.go`<br>`internal/bot/stepexec.go`<br>`internal/bot/stepexec_act2chunks_test.go`<br>`internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/bot/fakes_test.go`<br>`backlog/tasks/` | - |
 | uideps | proposed | - | `ui/DEPENDENCIES.md`<br>`THIRD_PARTY.md` | - |
 | updreview | in-progress | - | `docs/research/updater-symlink-review-2026-12-13.md` | - |
+| uigates9 | proposed | - | `ui/tools/`<br>`docs/research/data/bake-flutter/`<br>`docs/research/ui-gates-2026-12-13.md` | - |
+| updharden | proposed | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go`<br>`cmd/didlepack/ui.go`<br>`.github/workflows/didle-mac-bundle.yml` | - |
 | land019p7fix | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_notables_test.go` | - |
+| uireal | proposed | - | `ui/lib/`<br>`ui/test/`<br>`ui/tools/botsample.sh`<br>`docs/research/ui-real-bot-smoke-2026-12-13.md` | - |
+| uifocus | proposed | - | `ui/lib/panels/`<br>`ui/test/a11y_test.dart` | - |
+| uifixture | proposed | - | `tools/uishots/`<br>`docs/research/data/bake-flutter/` | - |
+| uitrip | proposed | - | `docs/research/ui-tripwires-2026-12-13.md`<br>`ui/test/tripwire_test.dart` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -576,14 +582,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4dca27c3d 12-13 01:00 `Merge agent/uifinal: Merge branch 'main' into uireal` (uifinal)
+- 90830a7b3 12-13 00:59 `Merge branch 'main' into uireal` (-)
+- 2dea1e9ca 12-13 00:55 `Merge agent/updharden: Merge branch 'main' into task-74364` (updharden)
+- 0aa315e5b 12-13 00:54 `Merge origin/main into agent/uifinal` (-)
+- fd935d696 12-13 00:53 `Merge branch 'main' into task-74364` (-)
 - 825f35db2 12-13 00:52 `Merge agent/updreview: Merge branch 'main' into task-74361` (updreview)
 - 0ee985535 12-13 00:52 `Merge agent/uideps: Merge branch 'main' into task-74360` (uideps)
 - 9a84a8099 12-13 00:51 `Merge branch 'main' into task-74361` (-)
 - 7ddd64a41 12-13 00:51 `Merge branch 'main' into task-74360` (-)
 - 81aa42a70 12-13 00:27 `Merge agent/land019-p7fix: p7 fix: twoWeapons answers false when gear tables are missing (main CI red)` (land019-p7fix)
-- d210b8866 12-13 00:03 `Merge agent/tyrbot: Merge branch 'main' into task-74359` (tyrbot)
-- 5e0c4c2cb 12-13 00:01 `Merge branch 'main' into task-74359` (-)
-- 68d534735 12-12 23:46 `Merge remote-tracking branch 'origin/main' into agent/tyrbot` (-)
-- 0f6047909 12-12 23:31 `Merge agent/land019-p7: land019 piece 7: Barbarian SME changes (barb019d) and the past30c Nightmare bands` (land019-p7)
-- fa17787bc 12-12 23:24 `land019 piece 7: Barbarian SME changes (barb019d) and the past30c Nightmare bands` (-)
 <!-- statusgen:end -->

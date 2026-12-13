@@ -50,6 +50,11 @@ jobs:
           go-version: ${{ env.GO_VERSION }}
           cache: false
 
+      # The darwin-only link and APFS tests (darwin_apfs_links_test.go and the darwin rows of the adversarial test) run
+      # nowhere else; the extractor's Lstat guard is the only defence for the normalization cases.
+      - name: Test the updater link rules on macOS
+        run: go test -count=1 ./internal/didleupdate ./cmd/didleapp ./cmd/didlepack
+
       # release/fork-pins.json "mac": the macOS engine comes from its own fork run (branch line, not the Linux/Windows tag
       # run), so it is checked against ITS commit prefix and must be green. run_id null means "not pinned yet": fail here.
       - name: Fetch the fork's macOS arm64 d2d folder and check it against the pin

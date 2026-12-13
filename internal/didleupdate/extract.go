@@ -8,7 +8,9 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
@@ -30,11 +32,17 @@ type Limits struct {
 	// macOS stage path sets it: a Flutter .app bundle carries relative in-bundle framework links.
 	AllowLinks bool
 	MaxLinks   int // symlinks per archive; 0 with AllowLinks refuses every link
+	// LinkScope, when set, is the slash path (below the wrapper) of the one folder that may hold links and that every
+	// link must resolve into (UIAppScope in DefaultLimits). Empty means the looser rule: any program item.
+	LinkScope string
 }
+
+// UIAppScope is where the Flutter .app bundle lives in the archive; the only place a link may sit or point.
+const UIAppScope = "bin/didle-ui.app"
 
 // DefaultLimits are U until a real bundle exists (design 14): generous for the
 // current bundle, far below a bomb.
-var DefaultLimits = Limits{MaxEntries: 20000, MaxFile: 1 << 30, MaxTotal: 4 << 30, MaxPath: 200, MaxLinks: 256}
+var DefaultLimits = Limits{MaxEntries: 20000, MaxFile: 1 << 30, MaxTotal: 4 << 30, MaxPath: 200, MaxLinks: 256, LinkScope: UIAppScope}
 
 // programItems is the allow-list of top-level names an archive may carry
 // (design 5). Everything else, data/ and .upd/ included, refuses the archive.
@@ -245,19 +253,42 @@ func SafeLinkTarget(rel, target string, maxLen int) (top string, err error) {
 	return resolved[0], nil
 }
 
+// CheckLink is the one rule for where a link may live and point, shared by the extractor, the packer and the install
+// copy. With a scope, the link and its resolved target must both sit under it; without one, the target must resolve
+// into a program item.
+func CheckLink(rel, target string, maxLen int, scope string) error {
+	top, err := SafeLinkTarget(rel, target, maxLen)
+	if err != nil {
+		return err
+	}
+	if scope == "" {
+		if !programItems[top] {
+			return refuse(rel, "link target is not inside a program item")
+		}
+		return nil
+	}
+	if !strings.HasPrefix(rel, scope+"/") {
+		return refuse(rel, "a symlink outside "+scope)
+	}
+	resolved := path.Join(path.Dir(rel), target)
+	if !strings.HasPrefix(resolved, scope+"/") {
+		return refuse(rel, "link target leaves "+scope)
+	}
+	return nil
+}
+
+// linkOS is a seam for tests; links are a darwin-only feature whoever calls the extractor.
+var linkOS = runtime.GOOS
+
 func (t *tree) symlink(name, target string) error {
-	if !t.lim.AllowLinks {
+	if !t.lim.AllowLinks || linkOS != "darwin" {
 		return refuse(name, "links are not allowed in this archive")
 	}
 	if t.links >= t.lim.MaxLinks {
 		return refuse(name, "too many links")
 	}
-	top, err := SafeLinkTarget(name, target, t.lim.MaxPath)
-	if err != nil {
+	if err := CheckLink(name, target, t.lim.MaxPath, t.lim.LinkScope); err != nil {
 		return err
-	}
-	if !programItems[top] {
-		return refuse(name, "link target is not inside a program item")
 	}
 	p, err := t.admit(name, false)
 	if err != nil {
@@ -310,6 +341,9 @@ func fileMode(name string, m os.FileMode) (os.FileMode, error) {
 func (t *tree) writeFile(name string, declared int64, mode os.FileMode, r io.Reader) error {
 	if declared < 0 || declared > t.lim.MaxFile {
 		return refuse(name, "file size over the cap")
+	}
+	if t.total+declared > t.lim.MaxTotal {
+		return refuse(name, "total size over the cap")
 	}
 	mode, err := fileMode(name, mode)
 	if err != nil {
