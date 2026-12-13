@@ -15,7 +15,7 @@ import (
 //
 //	"gate": {"quests_cleared": ["horadric_cube"], "quests_open": ["duriel"], "min_clvl": 24, "min_resist": 30, "needs": ["teleport"]}
 //
-// quests_cleared: stage cleared (the objective is met, not necessarily handed in) or later. quests_open: stage below cleared (the quest is not finished yet). min_resist: floor
+// quests_cleared: stage cleared (the objective is met, not necessarily handed in) or later. quests_open: stage below cleared, an untouched quest included (the quest is not finished yet). min_resist: floor
 // of fire, cold and lightning as the char panel reads them. needs: capabilities by name (gateCaps).
 type StepGate struct {
 	QuestsCleared []string `json:"quests_cleared,omitempty"`
@@ -89,8 +89,10 @@ func (r *Runner) gateReading(s *d2.Snapshot) *GateReading {
 	}
 	p := s.Player
 	var quests map[string]task.QuestState
+	answered := false
 	if td := r.d.Task; td != nil && td.Quests != nil {
 		if v, ok := td.Quests.Read(int(p.Difficulty)); ok {
+			answered = true
 			quests = make(map[string]task.QuestState, len(v.Quests))
 			for q, st := range v.Quests {
 				quests[q] = st
@@ -108,16 +110,21 @@ func (r *Runner) gateReading(s *d2.Snapshot) *GateReading {
 			quests[q] = task.QuestState{Stage: st, Raw: cur.Raw}
 		}
 	}
+	// The Cube has no quest word and the Staff's "cleared" bit is not proven (review 2026-12-13): the items are the evidence.
+	// The reader's Cleared for the Staff is taken back to Started unless the Staff is held (pack, worn or stash) or placed.
+	if st, ok := quests[task.QStaff]; ok && st.Stage == task.StageCleared {
+		quests[task.QStaff] = task.QuestState{Stage: task.StageStarted, Raw: st.Raw, Ev: st.Ev}
+	}
 	if held[task.ItemCube] > 0 {
 		raise(task.QCube, task.StageDone)
 	}
-	if held[task.ItemStaff] > 0 {
+	if held[task.ItemStaff] > 0 || r.staffInStash(s) {
 		raise(task.QStaff, task.StageCleared)
 	}
 	if r.killedBoss(task.BossRadament) {
 		raise(task.QRadament, task.StageCleared)
 	}
-	return newGateReading(quests, p.Skills, func(name string) (int, bool) {
+	g := newGateReading(quests, p.Skills, func(name string) (int, bool) {
 		if r.e.Data == nil {
 			return 0, false
 		}
@@ -127,11 +134,43 @@ func (r *Runner) gateReading(s *d2.Snapshot) *GateReading {
 		}
 		return sk.ID, true
 	})
+	if !answered {
+		// no quest reader: only what the pack proves is known, every other quest (Duriel untouched or not) stays unknown
+		known := g.Quest
+		g.Quest = func(n string) (task.Stage, bool) {
+			if _, ok := quests[n]; !ok {
+				return task.StageNone, false
+			}
+			return known(n)
+		}
+	}
+	return g
+}
+
+// staffInStash: the Horadric Staff lies in the stash (the pack scan reads the pack and worn only).
+func (r *Runner) staffInStash(s *d2.Snapshot) bool {
+	if r.d.Catalog == nil || s.Inventory == nil {
+		return false
+	}
+	for i := range s.Inventory.Items {
+		u := &s.Inventory.Items[i]
+		if u.Item == nil || u.Item.Where != d2.ContStash {
+			continue
+		}
+		if m, ok := r.d.Catalog.Item(u.Class); ok && questItemCodes[m.Code] == task.ItemStaff {
+			return true
+		}
+	}
+	return false
 }
 
 func newGateReading(quests map[string]task.QuestState, skills []d2.Skill, skillID func(name string) (int, bool)) *GateReading {
 	return &GateReading{
-		Quest: func(n string) (task.Stage, bool) { q, ok := quests[n]; return q.Stage, ok },
+		// a reader that answered knows an untouched quest too (the view leaves it out): not started, hence open
+		Quest: func(n string) (task.Stage, bool) {
+			q, ok := quests[n]
+			return q.Stage, ok || quests != nil
+		},
 		Has: func(c string) bool {
 			name, ok := gateCaps[c]
 			id, known := skillID(name)

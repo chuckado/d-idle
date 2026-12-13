@@ -33,6 +33,12 @@ func farmReady() map[string]task.QuestState {
 	}
 }
 
+func withoutDuriel() map[string]task.QuestState {
+	q := farmReady()
+	delete(q, task.QDuriel)
+	return q
+}
+
 func hasArea(steps []Step, area int) bool {
 	for _, s := range steps {
 		if s.Area == area {
@@ -67,6 +73,8 @@ func TestSanctuaryRowIsGated(t *testing.T) {
 		{"paladin, no teleport", hero, pally, false},
 		{"no cube", hero, newGateReading(noCube, []d2.Skill{{ID: skTeleportID, Level: 1}}, gateSkillID), false},
 		{"duriel done", hero, newGateReading(durielDead, []d2.Skill{{ID: skTeleportID, Level: 1}}, gateSkillID), false},
+		{"duriel untouched", hero, newGateReading(withoutDuriel(), []d2.Skill{{ID: skTeleportID, Level: 1}}, gateSkillID), true},
+		{"no quest reader", hero, newGateReading(nil, []d2.Skill{{ID: skTeleportID, Level: 1}}, gateSkillID), false},
 		{"cold 29", lowRes, sorc, false},
 		{"no hero reading", nil, sorc, false},
 		{"no gate reading", hero, nil, false},
