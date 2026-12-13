@@ -563,6 +563,7 @@
 | uiqafix | proposed | - | `ui/lib/data/client.dart`<br>`ui/lib/live/action_api.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/api_client_test.dart`<br>`ui/test/client_test.dart`<br>`ui/test/goldens/macos/live_data.png`<br>`ui/test/goldens/macos/live_disconnected.png`<br>`ui/test/goldens/macos/live_noquests.png`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png`<br>`ui/test/live_test.dart`<br>`ui/test/vault_tabs_test.dart`<br>`ui/test/video_panel_test.dart`<br>`ui/test/video_words_test.dart` | - |
 | uitestkit3 | proposed | - | `docs/ui-test-howto.md`<br>`docs/ui/window-rc2` | - |
 | uipolish3 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/test/video_words_test.dart`<br>`ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/assets/tokens.json`<br>`ui/test/uipolish3_test.dart`<br>`ui/test/goldens/macos/*.png` | - |
+| uitestkit4 | proposed | - | `docs/ui-test-howto.md`<br>`docs/ui/window-rc3` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -622,6 +623,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ff692f67c 12-13 18:38 `Merge agent/uitestkit4: uitestkit4: final test dmg path and hash, window-rc3 screenshots` (uitestkit4)
 - 70fc0f40a 12-13 18:25 `Merge agent/uipolish3: uipolish3: format fix, vault cell fit, hero two columns, name shrink, order dismiss` (uipolish3)
 - c56aef2ed 12-13 18:24 `Merge branch 'main' into uipolish3` (-)
 - 8a2900840 12-13 18:15 `Merge agent/uitestkit3: uitestkit3: test kit refresh, new dmg path and hash, window-rc2 screenshots` (uitestkit3)
@@ -631,5 +633,4 @@
 - 88852cf00 12-13 17:54 `Merge branch 'main' into uiqa` (-)
 - 761d429ac 12-13 17:49 `Merge agent/uipolish: uipolish: hero scroll, vault width tokens, nav glow, ring slots, wear set, pin/discard, quest item pick` (uipolish)
 - 1c0610028 12-13 17:48 `Merge branch 'main' into uipolish` (-)
-- fdaf9a8ce 12-13 17:48 `Merge agent/uipanels2: uipanels2: why-line, away digest and unlocks panels on Live` (uipanels2)
 <!-- statusgen:end -->

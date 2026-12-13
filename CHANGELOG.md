@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- uitestkit4: final test dmg path and hash, window-rc3 screenshots <!--sg:agent/uitestkit4-->
 - uipolish3: format fix, vault cell fit, hero two columns, name shrink, order dismiss <!--sg:agent/uipolish3-->
 - uitestkit3: test kit refresh, new dmg path and hash, window-rc2 screenshots <!--sg:agent/uitestkit3-->
 - uiqafix: vault mouse selection, client contract 1.5, plain-word errors, focus, wrong-token text <!--sg:agent/uiqafix-->
