@@ -26,6 +26,8 @@ owns:
   - "internal/nav/testdata/arcane74.grid.gz"
   - "internal/d2dworld/gridcapture.go"
   - "data/stepgrounds/steps.json"
+  - "tools/provingground/scenarios/stepexec-act2chunks.json"
+  - "tools/provingground/golden/setup-played.tsv"
   - "tools/provingground/golden/setup-banked.tsv"
   - "tools/provingground/scenarios/stepgrounds_gen.json"
   - "internal/nav/arcane74pads_test.go"
