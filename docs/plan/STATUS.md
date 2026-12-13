@@ -565,6 +565,7 @@
 | uipolish3 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/test/video_words_test.dart`<br>`ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/assets/tokens.json`<br>`ui/test/uipolish3_test.dart`<br>`ui/test/goldens/macos/*.png` | - |
 | uitestkit4 | proposed | - | `docs/ui-test-howto.md`<br>`docs/ui/window-rc3` | - |
 | uirc2 | proposed | - | `docs/ui-rc.md`<br>`THIRD_PARTY.md`<br>`ui/DEPENDENCIES.md` | - |
+| watchapi2 | proposed | - | `internal/watch/watchapi2.go`<br>`internal/watch/watchapi2_test.go`<br>`internal/watch/glance.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/hub.go`<br>`internal/watch/funwire.go`<br>`internal/watch/serve.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/**`<br>`docs/contracts/watch-api/vq.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -624,6 +625,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eeec7f593 12-13 18:49 `Merge agent/watchapi2: watchapi2: contract 1.6 verdict, return/automation/unlocks topics, since mode, deathRecords` (watchapi2)
+- 45423dbb8 12-13 18:47 `Merge branch 'main' into watchapi2` (-)
 - 296c25396 12-13 18:44 `Merge agent/uirc2: uirc2: RC checklist re-derived (22 rows), THIRD_PARTY rows` (uirc2)
 - ded52288f 12-13 18:42 `Merge branch 'main' into uirc2` (-)
 - ff692f67c 12-13 18:38 `Merge agent/uitestkit4: uitestkit4: final test dmg path and hash, window-rc3 screenshots` (uitestkit4)
@@ -632,6 +635,4 @@
 - 8a2900840 12-13 18:15 `Merge agent/uitestkit3: uitestkit3: test kit refresh, new dmg path and hash, window-rc2 screenshots` (uitestkit3)
 - 6d8ae10d9 12-13 18:07 `Merge agent/uiqafix: uiqafix: vault mouse selection, client contract 1.5, plain-word errors, focus, wrong-token text` (uiqafix)
 - acd781804 12-13 18:06 `Merge branch 'main' into uiqafix` (-)
-- 8789cc479 12-13 17:55 `Merge agent/uiqa: uiqa: Marionette QA findings doc` (uiqa)
-- 88852cf00 12-13 17:54 `Merge branch 'main' into uiqa` (-)
 <!-- statusgen:end -->
