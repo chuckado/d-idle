@@ -23,6 +23,8 @@ owns:
   - "internal/task/act2.go"
   - "internal/task/act2tomb_test.go"
   - "internal/bot/goal.go"
+  - "internal/nav/walk.go"
+  - "internal/nav/nearwho_test.go"
   - "internal/bot/waypoints_test.go"
 exclusive: []
 contracts: []
