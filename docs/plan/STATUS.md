@@ -555,6 +555,7 @@
 | uivideopolicy | proposed | - | `ui/lib/state/video_model.dart`<br>`ui/lib/panels/video_panel.dart`<br>`ui/test/video_panel_test.dart`<br>`ui/test/live_view_test.dart`<br>`ui/test/live_fps_test.dart` | - |
 | uitestkit | proposed | - | `docs/ui-test-howto.md`<br>`ui/tools/testkit.sh`<br>`ui/tools/testkit_proxy.py` | - |
 | flutterplugin | proposed | - | `docs/research/flutter-agent-tooling-2026-12-13.md` | - |
+| uimarionette | proposed | - | `ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`ui/lib/main_marionette.dart`<br>`ui/DEPENDENCIES.md`<br>`docs/research/marionette-trial-2026-12-13.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -614,6 +615,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fa938fa4d 12-13 17:23 `Merge agent/uimarionette: uimarionette: Marionette dev-only entrypoint, trial doc, licence row` (uimarionette)
+- 038dfdfdf 12-13 17:22 `Merge branch 'main' into uimarionette` (-)
 - dd0f8614f 12-13 17:21 `Merge agent/flutterplugin: flutterplugin: Dart and Flutter agent tooling research` (flutterplugin)
 - 4e797378e 12-13 17:20 `Merge branch 'main' into flutterplugin` (-)
 - 1bed2a32c 12-13 17:14 `Merge agent/uitestkit: uitestkit: owner test kit, testkit.sh, proxy fix, how-to, dmg` (uitestkit)
@@ -622,6 +625,4 @@
 - 40006cc60 12-13 17:03 `Merge branch 'main' into uivideopolicy` (-)
 - e2233c7d8 12-13 17:02 `Merge agent/uiwindow: uiwindow: first real-window run, gates, screenshots, scroll fix, mac.sh ad hoc dmg` (uiwindow)
 - e2a65a471 12-13 16:58 `uiwindow: merge origin/main (uifixes: video and progress built once; live scroll kept)` (uiwindow)
-- ab3347cb3 12-13 16:45 `Merge agent/uivault: uivault: item art on a D2 tab grid, art retry, fixture viewer art for the app` (uivault)
-- 2794af6d2 12-13 16:44 `Merge branch 'main' into uivault` (-)
 <!-- statusgen:end -->
