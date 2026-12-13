@@ -150,6 +150,8 @@ type settingsUpdater struct {
 	on, avail bool
 }
 
+func (s *settingsUpdater) Channel() string         { return "rc" }
+func (s *settingsUpdater) DataDir() string         { return "/d" }
 func (s *settingsUpdater) SettingsAvailable() bool { return s.avail }
 func (s *settingsUpdater) CheckOnStart() bool      { return s.on }
 func (s *settingsUpdater) SetCheckOnStart(on bool) error {
@@ -170,7 +172,7 @@ func TestUpdateSettingsRoutes(t *testing.T) {
 	}
 	s := &settingsUpdater{avail: true}
 	view, answer = serveUpdate(t, "tok", s)
-	if code, body := req(t, "GET", view+"/api/update/settings", "tok", "", nil); code != 200 || !strings.Contains(body, `"available":true`) || !strings.Contains(body, `"check_on_start":false`) {
+	if code, body := req(t, "GET", view+"/api/update/settings", "tok", "", nil); code != 200 || !strings.Contains(body, `"available":true`) || !strings.Contains(body, `"check_on_start":false`) || !strings.Contains(body, `"channel":"rc"`) || !strings.Contains(body, `"data_dir":"/d"`) {
 		t.Fatalf("off by default: %d %s", code, body)
 	}
 	if code, _ := req(t, "POST", answer+"/api/update/setting", "", `{"check_on_start":true}`, nil); code != 401 || s.on {

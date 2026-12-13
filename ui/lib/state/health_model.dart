@@ -22,7 +22,14 @@ class HealthLight {
 }
 
 class HealthModel {
-  HealthModel._(this.lights, this.resists, this.defense, this.damage);
+  HealthModel._(
+    this.lights,
+    this.resists,
+    this.defense,
+    this.damage,
+    this.readyReason,
+    this.lifeLostPerMin,
+  );
 
   /// [glance] and [hero] are the raw replies; either may be null (not loaded yet).
   factory HealthModel.from(
@@ -35,6 +42,8 @@ class HealthModel {
     final stats = m(hero?['stats']);
     final r = m(stats?['resists']);
     final d = m(stats?['damage']);
+    final rd = m(stats?['readiness']);
+    final intake = m(glance?['intake']);
     return HealthModel._(
       [
         for (final k in const ['life', 'gear', 'readiness', 'merc', 'supplies'])
@@ -47,7 +56,14 @@ class HealthModel {
                 if (r[k] is num) k: (r[k] as num).toInt(),
             },
       (stats?['defense'] as num?)?.toInt(),
-      d == null ? null : ((d['min'] as num).toInt(), (d['max'] as num).toInt()),
+      d?['min'] is num && d?['max'] is num
+          ? ((d!['min'] as num).toInt(), (d['max'] as num).toInt())
+          : null,
+      [
+        if (rd?['area'] is String && rd!['area'] != '') rd['area'],
+        if (rd?['reason'] is String && rd!['reason'] != '') rd['reason'],
+      ].join(': '),
+      (intake?['lifeLostPerMin'] as num?)?.toDouble(),
     );
   }
 
@@ -57,6 +73,21 @@ class HealthModel {
   final Map<String, int> resists;
   final int? defense;
   final (int, int)? damage;
+
+  /// `stats.readiness` area and first reason ("Cave: no fire resistance"); '' when the bot reports none (V: HeroReadiness).
+  final String readyReason;
+
+  /// `glance.intake.lifeLostPerMin`, life lost per minute over the last few minutes; null when absent (V: GlanceIntake).
+  final double? lifeLostPerMin;
+
+  /// Lights worth a sentence under the strip: anything not ok, with the bot's own detail.
+  List<HealthLight> get notes => [
+    for (final l in lights)
+      if (l.light != Light.ok &&
+          l.light != Light.unknown &&
+          l.detail.isNotEmpty)
+        l,
+  ];
 
   /// False when the reply carried no health block at all: the strip is then left out.
   bool get hasLights => lights.any((l) => l.light != Light.unknown);

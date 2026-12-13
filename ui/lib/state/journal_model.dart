@@ -13,8 +13,12 @@ class JournalLine {
     : id = j['id'] as String? ?? '',
       t = (j['t'] as num?)?.toDouble() ?? 0,
       kind = j['kind'] as String? ?? '',
-      text = j['text'] as String? ?? '';
+      text = j['text'] as String? ?? '',
+      why = j['why'] == true;
   final String id, kind, text;
+
+  /// The bot offers a "why did you do that?" answer for this line; shown as a hint only, the route is not called here.
+  final bool why;
 
   /// Seconds into the run (JournalLine.T).
   final double t;

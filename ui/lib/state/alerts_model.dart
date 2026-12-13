@@ -13,12 +13,17 @@ class AlertRow {
       t = (j['t'] as num?)?.toDouble() ?? 0,
       kind = j['kind'] as String? ?? '',
       severity = j['severity'] as String? ?? '',
-      text = j['text'] as String? ?? '';
+      text = j['text'] as String? ?? '',
+      rule = j['rule'] as String? ?? '',
+      free = j['free'] == true;
   final int seq;
 
   /// Seconds into the run, as the bot stamps it (Alert.T).
   final double t;
-  final String kind, severity, text;
+  final String kind, severity, text, rule;
+
+  /// A free alert stays visible while the alerts unlock is locked (V: unlockalerts.go Alert.Free).
+  final bool free;
 }
 
 class AlertsView {
@@ -27,6 +32,8 @@ class AlertsView {
       open = j['open'] as bool? ?? false,
       title = j['title'] as String? ?? '',
       teaser = j['teaser'] as String? ?? '',
+      consent = ((j['outbound'] as Map?)?['consent']) as String? ?? '',
+      outboundOn = ((j['outbound'] as Map?)?['enabled']) == true,
       rows = [
         for (final a in (j['alerts'] as List?) ?? const [])
           AlertRow(a as Map<String, dynamic>),
@@ -35,7 +42,10 @@ class AlertsView {
 
   /// False while the alerts unlock is still locked: the list then holds only the free alerts and `teaser` says what is behind it.
   final bool open;
-  final String title, teaser;
+  final String title, teaser, consent;
+
+  /// Outbound alerts (leave this machine) are on; false or absent is off (V: AlertsView.outbound).
+  final bool outboundOn;
   final List<AlertRow> rows;
 }
 

@@ -114,7 +114,7 @@ func cmdOpen(d deps, dataDir string) int {
 		fmt.Fprintln(d.Stderr, "didle: the dashboard has no token yet (still starting); try again in a few seconds")
 		return exitStarting
 	}
-	if !d.openWhenUp(context.Background(), st.Dashboard, DashboardURL(st.Dashboard, tok), d.poll) {
+	if !d.openAppWhenUp(context.Background(), st.Dashboard, tokFile, DashboardURL(st.Dashboard, tok), d.poll) {
 		fmt.Fprintln(d.Stderr, "didle: the dashboard did not answer within "+openWaitMax.String()+"; opened the page anyway, refresh it in a moment")
 		return exitOK
 	}

@@ -81,4 +81,34 @@ void main() {
     await pump(t, HealthModel.from({}, {}));
     expect(find.byType(Container), findsNothing);
   });
+
+  test('real replies: readiness reason, intake and a short damage block', () {
+    final g = fx('glance_real');
+    final h = fx('hero_real');
+    (h['stats'] as Map)['readiness'] = {
+      'light': 'amber',
+      'area': 'Cave',
+      'reason': 'no fire resistance',
+    };
+    final m = HealthModel.from(g, h);
+    expect(m.readyReason, 'Cave: no fire resistance');
+    expect(m.lifeLostPerMin, 95.2);
+    expect(m.notes.map((l) => l.label), ['Merc', 'Supplies']);
+    expect(m.damage, (2, 7));
+    (h['stats'] as Map)['damage'] = {'min': 3};
+    expect(HealthModel.from(g, h).damage, isNull);
+    expect(HealthModel.from(g, {'stats': {}}).readyReason, '');
+    expect(HealthModel.from({}, {}).lifeLostPerMin, isNull);
+  });
+
+  testWidgets('a light that is not ok says why under the strip', (t) async {
+    await pump(t, HealthModel.from(fx('glance_real'), fx('hero_real')));
+    expect(
+      find.text('Supplies: healing 0 of 3, mana 0 of 1, portal yes'),
+      findsOneWidget,
+    );
+    expect(find.text('Merc: No mercenary is hired'), findsOneWidget);
+    expect(find.text('Losing about 95 life a minute'), findsOneWidget);
+    expect(find.byKey(const ValueKey('ready-reason')), findsNothing);
+  });
 }

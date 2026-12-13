@@ -137,6 +137,57 @@ void main() {
     );
   });
 
+  test('level progress: null stays null, hero fills the gaps', () {
+    final p = LevelProgress.from(fx('glance'), fx('hero'));
+    expect((p.from, p.to, p.pct, p.etaSeconds), (7, 8, 62.0, 1500));
+    expect(p.xpPerHour, 12400);
+    expect(p.goldPerHour, 2100);
+    expect(p.xpSeries.length, 30);
+    final real = LevelProgress.from(
+      {
+        'progress': {
+          'level': {'from': 17, 'to': 18, 'pct': null},
+          'xpPerHour': null,
+          'goldPerHour': 0,
+        },
+      },
+      {'xpPct': 16.3},
+    );
+    expect(real.pct, 16.3);
+    expect(real.xpPerHour, isNull);
+    expect(real.goldPerHour, 0);
+    expect(real.etaSeconds, isNull);
+    expect(LevelProgress.from(null, null).isEmpty, isTrue);
+    expect(LevelProgress.from({}, {'xpPct': 0}).isEmpty, isFalse);
+  });
+
+  test('level line says building up for a null rate and keeps a real 0', () {
+    expect(
+      ProgressPanel.levelLine(
+        LevelProgress.from({
+          'progress': {
+            'level': {'from': 17, 'to': 18, 'pct': 16.3, 'etaSeconds': 5577},
+            'xpPerHour': null,
+            'goldPerHour': 0,
+          },
+        }, null),
+      ),
+      'Level 17 to 18: 16% done, about 1 h 33 min to go. '
+      'experience rate building up. 0 gold per hour.',
+    );
+  });
+
+  testWidgets('the level line shows next to the sparkline', (t) async {
+    await pump(t, ProgressView.from(fx('history'), fx('points')));
+    expect(
+      find.text(
+        'Level 7 to 8: 62% done, about 25 min to go. '
+        '12400 experience per hour. 2100 gold per hour.',
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('before the first load it says loading', (t) async {
     await pump(t, null, hero: false);
     expect(find.text('Loading progress...'), findsOneWidget);

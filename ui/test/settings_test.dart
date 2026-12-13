@@ -60,6 +60,27 @@ class FakeSettingsApi implements SettingsApi {
     return setResult;
   }
 
+  List<Map<String, dynamic>>? autos;
+  final autoCalls = <(String, bool)>[];
+  CheckResult autoResult = const CheckResult(true, '');
+  @override
+  Future<List<AutomationRow>> automations() async {
+    final a = autos;
+    if (a == null) throw const ApiError(ApiErrorKind.notFound, 'x');
+    return a.map(AutomationRow.new).toList();
+  }
+
+  @override
+  Future<CheckResult> setAutomation(ConfigSummary c, String id, bool on) async {
+    autoCalls.add((id, on));
+    if (autoResult.ok) {
+      autos = [
+        for (final a in autos!) id == a['id'] ? {...a, 'on': on} : a,
+      ];
+    }
+    return autoResult;
+  }
+
   @override
   Future<CheckResult> checkNow(ConfigSummary c) {
     checks++;
@@ -295,6 +316,90 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+  });
+
+  group('automation switches', () {
+    final rows = [
+      {
+        'id': 'pots',
+        'title': 'Potions',
+        'text': 'Drinks for you.',
+        'unlocked': true,
+        'on': true,
+      },
+      {
+        'id': 'gamble',
+        'title': 'Gambling',
+        'text': 'Gambles.',
+        'unlockText': 'Earn 3 feats',
+        'unlocked': false,
+        'have': 1,
+        'need': 3,
+      },
+    ];
+
+    testWidgets('hidden when the bot has no desk', (tester) async {
+      final api = FakeSettingsApi();
+      await pumpPanel(tester, api);
+      await tester.pumpAndSettle();
+      expect(text('Automation'), findsNothing);
+    });
+
+    testWidgets(
+      'unlocked flips and shows what the bot holds; locked has no button',
+      (tester) async {
+        final api = FakeSettingsApi()..autos = rows;
+        await pumpPanel(tester, api);
+        await tester.pumpAndSettle();
+        expect(text('Earn 3 feats (1 of 3)'), findsOneWidget);
+        expect(find.byKey(const ValueKey('auto-gamble')), findsNothing);
+        await tester.tap(find.byKey(const ValueKey('auto-pots')));
+        await tester.pumpAndSettle();
+        expect(api.autoCalls, [('pots', false)]);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('auto-pots')),
+            matching: find.text('Turn on'),
+          ),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets('a refusal shows the bot words and the row stays', (
+      tester,
+    ) async {
+      final api = FakeSettingsApi()
+        ..autos = rows
+        ..autoResult = const CheckResult(
+          false,
+          'this automation is still locked or unknown',
+        );
+      await pumpPanel(tester, api);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('auto-pots')));
+      await tester.pumpAndSettle();
+      expect(text('still locked or unknown'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('auto-pots')),
+          matching: find.text('Turn off'),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('no token sends nothing', (tester) async {
+      final api = FakeSettingsApi()
+        ..autos = rows
+        ..token = false;
+      await pumpPanel(tester, api);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('auto-pots')));
+      await tester.pumpAndSettle();
+      expect(api.autoCalls, isEmpty);
+      expect(text('access token'), findsWidgets);
     });
   });
 }

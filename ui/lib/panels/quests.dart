@@ -53,12 +53,18 @@ class QItem {
       title = j['title'] as String? ?? '',
       act = (j['act'] as num?)?.toInt() ?? 0,
       state = j['state'] as String? ?? '',
+      auto = j['auto'] as bool? ?? false,
+      autoOk = j['autoOk'] as bool? ?? false,
       chunks = [
         for (final c in (j['chunks'] as List?) ?? const [])
           QChunk(c as Map<String, dynamic>),
       ];
   final String id, title, state;
   final int act;
+
+  /// The player's opt-in to have the board start this quest by itself when safe, and whether the data allows it (V
+  /// questboard.QuestRow Auto, AutoOK).
+  final bool auto, autoOk;
   final List<QChunk> chunks;
   int get done => chunks.where((c) => c.state == 'done').length;
 
@@ -83,11 +89,21 @@ class QuestsView {
         for (final q in (j['quests'] as List?) ?? const [])
           QItem(q as Map<String, dynamic>),
       ],
+      mode = j['mode'] as String? ?? '',
+      awayLines = [
+        for (final e
+            in ((j['whileAway'] as Map?)?['events'] as List?) ?? const [])
+          (e as Map)['text'] as String? ?? '',
+      ],
       stripQuest = ((j['strip'] as Map?)?['quest']) as String? ?? '',
       stepNo = (((j['strip'] as Map?)?['stepNo']) as num?)?.toInt() ?? 0,
       stepCount = (((j['strip'] as Map?)?['stepCount']) as num?)?.toInt() ?? 0,
       npc = ((j['strip'] as Map?)?['npc']) as String? ?? '';
   final bool enabled;
+
+  /// The between-chunks mode (train, idle, farm) and the lines of the "while you were away" card (V questboard.View).
+  final String mode;
+  final List<String> awayLines;
   final String reason, caption, stripQuest, npc;
   final int stepNo, stepCount;
   final List<QItem> quests;
@@ -145,6 +161,43 @@ class QuestsModel extends ChangeNotifier {
       }
     }
   }
+
+  /// A board-level or per-quest verb with no chunk: mode, auto-start, dismiss the away card. [key] is where the bot's words
+  /// show (a quest id, or 'board'). Re-reads afterwards. Never throws.
+  Future<void> post(
+    String key,
+    String path,
+    Map<String, dynamic> body,
+    String label,
+  ) async {
+    final api = actions;
+    if (busy != null) return;
+    if (api == null || !api.hasToken) {
+      notes[key] = 'Needs the access token before an action can be sent.';
+      notifyListeners();
+      return;
+    }
+    busy = 'post:$path';
+    notes.remove(key);
+    notifyListeners();
+    try {
+      notes[key] = (await api.send(path, body)).line(label);
+    } catch (_) {
+      notes[key] = '$label: failed, the bot did not answer';
+    } finally {
+      busy = null;
+    }
+    notifyListeners();
+    await _load();
+  }
+
+  Future<void> setMode(String mode) => post('board', '/api/quests/mode', {
+    'mode': mode,
+  }, 'Mode ${mode[0].toUpperCase()}${mode.substring(1)}');
+  Future<void> setAuto(QItem q, bool on) =>
+      post(q.id, '/api/quests/${q.id}/auto', {'on': on}, 'Auto-start');
+  Future<void> dismissAway() =>
+      post('board', '/api/quests/away/dismiss', const {}, 'Dismiss');
 
   /// One tap. [confirm] is the second tap of a confirm verb. Always re-reads the board afterwards. Never throws.
   Future<void> act(QItem q, QChunk c, {bool confirm = false}) async {
@@ -240,6 +293,7 @@ class QuestsPanel extends StatelessWidget {
                       ),
                     ),
                   ),
+                _BoardBar(model: model, v: v),
                 _Head('Accepted', accepted.length),
                 if (accepted.isEmpty)
                   const _Note(
@@ -454,8 +508,101 @@ class _OpenRow extends StatelessWidget {
             ],
           ),
           if (c != null) _ActionBar(model: model, q: q, c: c),
+          if (q.autoOk) _AutoToggle(model: model, q: q),
         ],
       ),
+    );
+  }
+}
+
+/// The opt-in to let the board start this quest by itself when it is safe; the label shows what the bot holds.
+class _AutoToggle extends StatelessWidget {
+  const _AutoToggle({required this.model, required this.q});
+  final QuestsModel model;
+  final QItem q;
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    return Padding(
+      padding: EdgeInsets.only(top: t.space('x1')),
+      child: Row(
+        children: [
+          Text(
+            q.auto ? 'Starts by itself when safe' : 'You start this one',
+            style: TextStyle(
+              color: t.color('textDim'),
+              fontSize: t.type('small'),
+            ),
+          ),
+          SizedBox(width: t.space('x3')),
+          PanelButton(
+            q.auto ? 'Stop auto-start' : 'Allow auto-start',
+            model.busy != null ? null : () => model.setAuto(q, !q.auto),
+            semanticLabel:
+                '${q.auto ? 'Stop auto-start for' : 'Allow auto-start for'} ${q.title}',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// What the hero does between quests (train, idle, farm) as three buttons, and the away card with its Dismiss.
+class _BoardBar extends StatelessWidget {
+  const _BoardBar({required this.model, required this.v});
+  final QuestsModel model;
+  final QuestsView v;
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final note = model.notes['board'] ?? '';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (v.awayLines.isNotEmpty) ...[
+          _Head('While you were away', v.awayLines.length),
+          for (final l in v.awayLines) _Note(l),
+          Padding(
+            padding: EdgeInsets.only(top: t.space('x2')),
+            child: PanelButton(
+              'Dismiss',
+              model.busy != null ? null : model.dismissAway,
+              semanticLabel: 'Dismiss the while-you-were-away card',
+            ),
+          ),
+        ],
+        if (v.mode.isNotEmpty) ...[
+          Padding(
+            padding: EdgeInsets.only(top: t.space('x4'), bottom: t.space('x2')),
+            child: Text(
+              'Between quests',
+              style: TextStyle(
+                color: t.color('textDim'),
+                fontSize: t.type('small'),
+              ),
+            ),
+          ),
+          Wrap(
+            spacing: t.space('x2'),
+            runSpacing: t.space('x2'),
+            children: [
+              for (final m in const ['train', 'idle', 'farm'])
+                PanelButton(
+                  m == v.mode
+                      ? '${m[0].toUpperCase()}${m.substring(1)} (now)'
+                      : '${m[0].toUpperCase()}${m.substring(1)}',
+                  model.busy != null || m == v.mode
+                      ? null
+                      : () => model.setMode(m),
+                  semanticLabel: m == v.mode
+                      ? 'Mode $m, current'
+                      : 'Switch to mode $m',
+                ),
+            ],
+          ),
+        ],
+        if (note.isNotEmpty) _Note(note),
+      ],
     );
   }
 }

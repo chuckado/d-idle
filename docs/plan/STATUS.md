@@ -529,6 +529,13 @@
 | uitrip | proposed | - | `docs/research/ui-tripwires-2026-12-13.md`<br>`ui/test/tripwire_test.dart` | - |
 | uifeed | proposed | - | `ui/` | - |
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| tyraellinux | proposed | - | `docs/probes/act2-tyrael-linux-2026-12-13.md` | - |
+| uiart | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/art`<br>`ui/test/art_test.dart` | - |
+| livegame | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live_view/`<br>`ui/test/video_panel_test.dart`<br>`ui/test/live_view_test.dart`<br>`ui/test/live_fps_test.dart` | - |
+| uirc | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/data/connection.dart`<br>`ui/lib/main.dart`<br>`ui/tools/`<br>`ui/macos/`<br>`ui/pubspec.yaml`<br>`ui/test/rc_test.dart`<br>`docs/ui-rc.md` | - |
+| uihero | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/progress_panel.dart`<br>`ui/lib/panels/journal.dart`<br>`ui/lib/panels/characters.dart`<br>`ui/lib/panels/alerts.dart`<br>`ui/lib/state/health_model.dart`<br>`ui/lib/state/progress_model.dart`<br>`ui/lib/state/journal_model.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/hero_data_test.dart`<br>`ui/test/health_strip_test.dart`<br>`ui/test/progress_test.dart`<br>`ui/test/progress_golden_test.dart`<br>`ui/test/goldens/macos` | - |
+| uiact | proposed | - | `ui/lib/panels/orders.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/quest_strip.dart`<br>`ui/lib/live/action_api.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test/orders_actions_test.dart`<br>`ui/test/quests_board_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/actions_test.dart`<br>`ui/test/answer_base_test.dart` | - |
+| uigo | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/background.go`<br>`docs/ui-go-side.md`<br>`internal/watch/capture.go`<br>`internal/watch/video_test.go`<br>`cmd/d2bot/ladder.go`<br>`internal/watch/glance.go`<br>`internal/watch/glance_test.go`<br>`internal/watch/testdata/glance/*`<br>`internal/watch/update.go`<br>`internal/watch/update_test.go`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`cmd/d2dview/frames.go`<br>`cmd/d2dview/pacing_test.go`<br>`cmd/d2dview/fps_test.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/tapvideo_test.go`<br>`cmd/didlebundle/drift_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -588,14 +595,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- d9b7e80aa 12-13 12:56 `Merge agent/ui-quests-settings: uifeed: feed rarity colour, null gold shows ?, test import fix` (ui-quests-settings)
-- 1116f87ad 12-13 12:54 `Merge branch 'main' into TASK-74370` (-)
-- ce00e7899 12-13 12:19 `Merge agent/casterband: casterband: SME caster band for all families, Barbarian band overlap fixed (hash 06c3ea44b075)` (casterband)
-- 86b57f0cb 12-13 12:19 `Merge agent/act2-cube-amulet-triage: act2 cube/amulet drill rows set combat.arrivalRowOff 1 (confirmed GREEN 3/3 on lab engine)` (act2-cube-amulet-triage)
-- 4729c22ef 12-13 03:03 `Merge agent/land019-p10: land019 piece 10: Act 2 Elder Side damage and Duriel aura findings (elsidedmg, durielaura)` (land019-p10)
-- 3c4a106f0 12-13 02:54 `land019 piece 10: Act 2 Elder Side damage and Duriel aura findings (elsidedmg, durielaura)` (-)
-- 3466ffb2b 12-13 02:54 `land019 piece 10a: merge agent/elsidedmg (TASK-1874)` (-)
-- be91e6304 12-13 02:24 `Merge agent/land019-p9: land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column` (land019-p9)
-- 6828621d7 12-13 01:39 `land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column` (-)
-- 5e041126d 12-13 01:39 `land019 piece 9a: merge agent/pinwire (pinFight from the fight loop, TASK-74319)` (-)
+- e428863b0 12-13 14:18 `Merge agent/uigo: agent/uigo` (uigo)
+- e87dee1f9 12-13 14:16 `Merge branch 'main' into uigo` (-)
+- 2ca79be1d 12-13 14:16 `Merge agent/uiact: agent/uiact` (uiact)
+- a01182fec 12-13 14:15 `Merge branch 'main' into uiact` (-)
+- add58c67a 12-13 14:14 `Merge agent/tyrael-linux: agent/tyrael-linux` (tyrael-linux)
+- 41a05305f 12-13 14:13 `Merge branch 'main' into tyrael-linux` (-)
+- 819ff79d9 12-13 14:12 `Merge agent/uiart: agent/uiart` (uiart)
+- 1a6b3c1eb 12-13 14:11 `Merge branch 'main' into uiart` (-)
+- a36584603 12-13 14:11 `Merge agent/uihero: uihero: health strip detail, progress line, HeroSheet, characters/journal/alerts polish` (uihero)
+- 879363a61 12-13 14:09 `Merge branch 'main' into uihero` (-)
 <!-- statusgen:end -->

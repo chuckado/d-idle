@@ -14,6 +14,9 @@ func TestTapAsksForVideoRateAndRing(t *testing.T) {
 	if f["-fps"] != TapFPS || TapFPS != "25" {
 		t.Errorf("-fps = %q, want 25", f["-fps"])
 	}
+	if f["-frame-backoff"] != TapBackoff {
+		t.Errorf("-frame-backoff = %q", f["-frame-backoff"])
+	}
 	if f["-feed"] != "auto" {
 		t.Errorf("-feed = %q, want auto", f["-feed"])
 	}

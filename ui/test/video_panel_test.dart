@@ -359,13 +359,14 @@ void main() {
     final src = FakeSource();
     final m = VideoModel(src, policy: fast, now: () => now)
       ..update(visible: true, focused: true);
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < 50; i++) {
       src.c!.add(frameOf(i));
       await Future<void>.delayed(Duration.zero); // delivered at this `now`
       now = now.add(const Duration(milliseconds: 20)); // 50 fps in, cap is 10
     }
-    expect(m.framesShown, 2, reason: 'one per 100 ms over 180 ms');
-    expect(m.framesDropped, 8);
+    // 10 a second plus the one frame of credit the cap allows (bunching after a hiccup)
+    expect(m.framesShown, inInclusiveRange(10, 11));
+    expect(m.framesDropped, 50 - m.framesShown);
     expect(m.frame, isNotNull);
     m.dispose();
   });
