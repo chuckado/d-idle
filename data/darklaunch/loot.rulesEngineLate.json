@@ -12,5 +12,6 @@
   "bundle": "loot.rulesEngineLate",
   "window": "2h"
  },
- "reviewed_on": "2026-12-11"
+ "reviewed_on": "2026-12-11",
+ "note": "2026-12-12 tidy019: owner decision (popup 2026-12-11) ships stage 2 (tidy stash and drop) ON in the 0.1.9 stack: code default is now 1 (replay 0 mismatches in 264,600 decisions). Value 2 (sell) stays dark, so the knob and this row stay open."
 }

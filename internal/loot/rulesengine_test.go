@@ -91,7 +91,7 @@ func TestEngineStageSwitches(t *testing.T) {
 	u := synthUnit(t, db, 7, "r01", d2.QualityNormal, d2.FlagIdentified, d2.ContGround)
 	u.Mode = d2.ItemModeGround
 	for stage, want := range map[int][2]bool{0: {false, false}, 1: {true, false}, 2: {true, true}, 3: {true, true}, 9: {true, true}} {
-		l.e.Tune.Loot.RulesEngine = stage
+		l.e.Tune.Loot.RulesEngine, l.e.Tune.Loot.RulesEngineLate = stage, 0 // late 0: the stages come from RulesEngine alone
 		l.e.Tune.Bot.LootShadow = 0
 		s := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{Class: d2.Sorceress, Level: 12, Area: 2}, Inventory: &d2.Inventory{}}
 		p := l.ShadowPass(s, 0, 0)
@@ -206,16 +206,16 @@ func TestEngineSellStage(t *testing.T) {
 	}
 }
 
-// Stage 1 is the shipped default (card lootq-stage1): a looter built from the default tuning decides the ground with the
-// engine and leaves stash, drop and sell on today's code.
+// The shipped default is stage 2 (ground plus tidy; loot.rulesEngineLate 1 since 0.1.9): a looter built from the default
+// tuning decides ground, stash and drop with the engine and leaves sell on today's code.
 func TestEngineDefaultStageIsGround(t *testing.T) {
 	l, _ := synthLooter(t)
-	if got := l.EngineStage(); got != StageGround {
-		t.Fatalf("default stage %d, want %d (ground)", got, StageGround)
+	if got := l.EngineStage(); got != StageTidy {
+		t.Fatalf("default stage %d, want %d (ground plus tidy, loot.rulesEngineLate 1 since 0.1.9)", got, StageTidy)
 	}
 }
 
-// loot.rulesEngineLate carries stages 2 and 3; the higher of the two knobs wins and nothing moves at the defaults.
+// loot.rulesEngineLate carries stages 2 and 3; the higher of the two knobs wins and the default late value is 1 (tidy).
 func TestEngineStageLate(t *testing.T) {
 	l, _ := synthLooter(t)
 	for _, c := range []struct{ engine, late, want int }{
