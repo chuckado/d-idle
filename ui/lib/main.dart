@@ -1,7 +1,8 @@
 // d.idle native window: the shell (Live, Vault, Quests, Settings) over one shared client and one SSE connection.
 // Env: DIDLE_UI_ADDR (base URL, default the watch port), DIDLE_UI_TOKEN (access token, never argv; D2_API and D2_TOKEN
 // still work with a deprecation note), SHOT_OUT (write one PNG of the window once the Live view has data, then exit: the
-// in-app screenshot harness), D2_VIEW=vault and D2_BENCH=vault (measurement windows of the Vault grid alone).
+// in-app screenshot harness), DIDLE_INITIAL_SECTION (open this section first: live, vault, quests, alerts, journal, settings;
+// also --dart-define; unknown gives live and a stderr line), D2_VIEW=vault and D2_BENCH=vault (measurement windows of the Vault grid alone).
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -12,6 +13,7 @@ import 'app.dart';
 import 'data/client.dart';
 import 'data/token.dart';
 import 'live/live_main.dart' show shootLive;
+import 'panels/shell.dart' show parseInitialSection;
 import 'panels/vault.dart';
 import 'shot.dart';
 import 'theme/tokens.dart';
@@ -47,7 +49,15 @@ Future<void> main() async {
   runApp(
     RepaintBoundary(
       key: shotKey,
-      child: DidleApp(tokens: tokens, services: sv),
+      child: DidleApp(
+        tokens: tokens,
+        services: sv,
+        initialSection: parseInitialSection(
+          env['DIDLE_INITIAL_SECTION'] ??
+              const String.fromEnvironment('DIDLE_INITIAL_SECTION'),
+          log: (m) => stderr.writeln(m),
+        ),
+      ),
     ),
   );
   if (out != null && out.isNotEmpty) shootLive(sv.liveVm, out);

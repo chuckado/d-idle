@@ -144,6 +144,7 @@ class DidleApp extends StatefulWidget {
     this.budget,
     this.collapsed,
     this.ownsServices = true,
+    this.initialSection = 'live',
   });
   final Tokens tokens;
   final Services services;
@@ -151,6 +152,9 @@ class DidleApp extends StatefulWidget {
   /// Tests inject a budget with a fake clock; null builds one from the environment knobs.
   final EffectsBudget? budget;
   final bool? collapsed;
+
+  /// Section id opened first (see parseInitialSection); an unknown id falls back in the shell lookup, not here.
+  final String initialSection;
 
   /// True when this app tears the services down on close (main builds them for it); a caller that shares or keeps
   /// services passes false and disposes them itself.
@@ -203,6 +207,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
         builder: (c, _) => EffectsScope(
           budget: _budget,
           child: Shell(
+            initial: widget.initialSection,
             forceCollapsed: widget.collapsed,
             banner: LinkBanner(session: sv.session),
             content: (c, section) => switch (section) {

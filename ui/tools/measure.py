@@ -16,6 +16,12 @@ from gates_lib import CPU_MAX, RSS_MAX
 # measured, never gated (owner 2026-12-11): only the focused scenario runs and nothing breaches.
 EXTRA = "".join(" --env %s" % kv for kv in os.environ.get("MEASURE_ENV", "").split())
 INFO = os.environ.get("MEASURE_INFO") == "1"
+# MEASURE_SECTION=quests opens that section first (DIDLE_INITIAL_SECTION) and tags the results; only the live section runs the
+# INFO "active" scenario (MEASURE_ACTIVE=0 skips it).
+SECTION = os.environ.get("MEASURE_SECTION", "live")
+if SECTION != "live":
+    EXTRA += " --env DIDLE_INITIAL_SECTION=%s" % SECTION
+ACTIVE = os.environ.get("MEASURE_ACTIVE", "1" if SECTION == "live" else "0") == "1"
 
 
 def sh(cmd):
@@ -35,7 +41,7 @@ def scenario(name):
     time.sleep(3)
     pids = sh("pgrep -f '%s'" % BIN).split()
     if not pids:
-        return {"scenario": name, "error": "app did not start"}
+        return {"scenario": name, "section": SECTION, "error": "app did not start"}
     pid = int(pids[0])
     sh("osascript -e 'tell application \"%s\" to activate'" % ("didle_ui" if name in ("focused", "active") else "Finder"))
     time.sleep(SETTLE)
@@ -52,13 +58,13 @@ def scenario(name):
     rss = max(rss, float(sh("ps -o rss= -p %d" % pid)) / 1024)
     sh("kill %d" % pid)
     time.sleep(2)
-    return {"scenario": name, "cpu_pct_of_one_core": round(cpu, 2), "rss_mb": round(rss, 1),
+    return {"scenario": name, "section": SECTION, "cpu_pct_of_one_core": round(cpu, 2), "rss_mb": round(rss, 1),
             "ok": INFO or name == "active" or (cpu <= CPU_MAX and rss <= RSS_MAX)}
 
 
 if "true" in sh("ioreg -n Root -d1 -a | grep -A1 CGSSessionScreenIsLocked").lower():
     print(json.dumps({"error": "console locked: stop and report"}))
     sys.exit(2)
-res = [scenario("focused")] if INFO else [scenario("focused"), scenario("unfocused"), scenario("active")]
+res = [scenario("focused")] if INFO else [scenario("focused"), scenario("unfocused")] + ([scenario("active")] if ACTIVE else [])
 print(json.dumps({"gates": {"cpu_pct_max": CPU_MAX, "rss_mb_max": RSS_MAX}, "api": API, "results": res}))
 sys.exit(0 if all(r.get("ok") for r in res) else 1)

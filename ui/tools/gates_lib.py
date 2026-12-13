@@ -5,25 +5,34 @@ import json, struct, zlib
 CPU_MAX, RSS_MAX = 10.0, 250.0
 
 
-def eval_measure(m):
-    """m = measure.py JSON. Returns rows (name, status, detail); status is PASS, FAIL, INFO or MISSING.
-    A missing hard-gate scenario is a FAIL: a gate that did not run must not pass."""
+# Section ids of the shell (lib/panels/shell.dart `sections`; test_gates.py checks the two lists agree) and the pair --fast measures.
+SECTIONS = ("live", "vault", "quests", "alerts", "journal", "settings")
+FAST_SECTIONS = ("live", "vault")
+
+
+def eval_measure(m, sections=("live",)):
+    """m = measure.py JSON (results carry "section", default live). Returns rows (name, status, detail); status is PASS, FAIL,
+    INFO or MISSING. Every section in `sections` needs a focused and an unfocused scenario: one that did not run is a FAIL,
+    a gate that did not run must not pass. Peak RSS is judged per section."""
     rows = []
-    by = {r.get("scenario"): r for r in m.get("results", [])}
-    for sc in ("focused", "unfocused"):
-        r = by.get(sc)
-        if not r or "cpu_pct_of_one_core" not in r:
-            rows.append(("cpu " + sc, "FAIL", "not measured: %s" % (r or {}).get("error", "missing")))
-            continue
-        c = r["cpu_pct_of_one_core"]
-        rows.append(("cpu " + sc, "PASS" if c <= CPU_MAX else "FAIL", "%.2f %% of one core (max %g)" % (c, CPU_MAX)))
-    rss = [r["rss_mb"] for r in by.values() if "rss_mb" in r and r.get("scenario") in ("focused", "unfocused")]
-    if not rss:
-        rows.append(("rss", "FAIL", "not measured"))
-    else:
-        v = max(rss)
-        rows.append(("rss", "PASS" if v <= RSS_MAX else "FAIL", "%.1f MB peak (max %g)" % (v, RSS_MAX)))
-    a = by.get("active")
+    by = {(r.get("section", "live"), r.get("scenario")): r for r in m.get("results", [])}
+    for sec in sections:
+        rss = []
+        for sc in ("focused", "unfocused"):
+            r = by.get((sec, sc))
+            name = "cpu %s [%s]" % (sc, sec)
+            if not r or "cpu_pct_of_one_core" not in r:
+                rows.append((name, "FAIL", "not measured: %s" % (r or {}).get("error", "missing")))
+                continue
+            c = r["cpu_pct_of_one_core"]
+            rss.append(r["rss_mb"])
+            rows.append((name, "PASS" if c <= CPU_MAX else "FAIL", "%.2f %% of one core (max %g)" % (c, CPU_MAX)))
+        if not rss:
+            rows.append(("rss [%s]" % sec, "FAIL", "not measured"))
+        else:
+            v = max(rss)
+            rows.append(("rss [%s]" % sec, "PASS" if v <= RSS_MAX else "FAIL", "%.1f MB peak (max %g)" % (v, RSS_MAX)))
+    a = by.get(("live", "active"))
     if a and "cpu_pct_of_one_core" in a:
         rows.append(("cpu active (info)", "INFO", "%.2f %% of one core, %.1f MB, not gated" % (a["cpu_pct_of_one_core"], a["rss_mb"])))
     else:
