@@ -5,6 +5,7 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-13T05:02:00Z'
+result: "Gates cover all nine shell sections (progress and video live inside live); full table run on the Mac, all PASS, record in docs/research/ui-gates-2026-12-13.md; pixel refs blessed for hero, characters, orders. Verified live on the lab Mac mini (fixture viewer, not a real bot)."
 labels:
   - docs
   - chore
@@ -32,7 +33,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 gates.sh and gates_lib.py cover the nine shell sections; a section that did not run FAILs
-- [ ] #2 full table run on the lab Mac mini, numbers in docs/research/ui-gates-2026-12-13.md
-- [ ] #3 INFO pixel refs blessed for hero, characters, orders
+- [x] #1 gates.sh and gates_lib.py cover the nine shell sections; a section that did not run FAILs
+- [x] #2 full table run on the lab Mac mini, numbers in docs/research/ui-gates-2026-12-13.md
+- [x] #3 INFO pixel refs blessed for hero, characters, orders
 <!-- AC:END -->
