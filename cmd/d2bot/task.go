@@ -24,6 +24,12 @@ import (
 
 // Task-layer capabilities for campaign goals (docs/task.md section 3.5).
 
+// clearedBits are quest words whose objective-met state is not the generic reward-pending bit 1. The Seven Tombs word
+// gets bit 5 when Duriel dies and bits 13 and 3 at Tyrael, never bit 1 (bit 5 at death V lab drill act2drill5, the rest
+// S d2d SevenTombsQuest; data/questspec/act2.json). Without this the board never read Duriel as cleared and the sail
+// stayed locked.
+var clearedBits = map[string]uint16{"seven_tombs": 1<<5 | 1<<13}
+
 // taskQuestIDs maps the task layer's quest ids to the saves table ids.
 var taskQuestIDs = map[string]string{
 	task.QDen:      "den_of_evil",
@@ -237,6 +243,8 @@ func (r *saveQuestReader) Read(diff int) (bot.QuestView, bool) {
 		switch {
 		case info.Status == quest.Done:
 			st.Stage = task.StageDone
+		case info.Raw&clearedBits[sid] != 0:
+			st.Stage = task.StageCleared
 		case info.Status == quest.Started && info.Pending:
 			st.Stage = task.StageCleared
 		case info.Status == quest.Started:

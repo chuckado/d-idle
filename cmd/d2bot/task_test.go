@@ -145,3 +145,32 @@ func TestStatusReadsTheLiveDifficulty(t *testing.T) {
 		t.Errorf("no difficulty source: %v, want Normal's Done", got)
 	}
 }
+
+// The Seven Tombs word never carries the reward-pending bit: Duriel's death sets bit 5, Tyrael's line bits 13 and 3.
+// The reader must still read it as cleared, or the board never offers the sail (drill.act2.sail locked, 2026-12-12).
+func TestQuestReaderReadsDurielDeadFromBit5(t *testing.T) {
+	cases := []struct {
+		name string
+		word uint16
+		want task.Stage
+	}{
+		{"duriel dead", 0x0020, task.StageCleared},
+		{"tyrael talked", 0x0020 | 0x2000 | 0x0008, task.StageCleared},
+		{"jerhyn reward", 0x2038 | 0x0010, task.StageCleared},
+		{"meshif done", 0x2039, task.StageDone},
+		{"in the tomb", 0x0008, task.StageStarted},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			r := newSaveQuestReader(func() string { return "" }, func() string { return "" })
+			r.mem = fakeMem{words: map[string]uint16{"seven_tombs": c.word}}
+			v, ok := r.Read(0)
+			if !ok {
+				t.Fatal("no view")
+			}
+			if got := v.Quests[task.QDuriel]; got.Stage != c.want || got.Ev != task.EvMemory {
+				t.Errorf("word %#04x: %+v want stage %d from memory", c.word, got, c.want)
+			}
+		})
+	}
+}
