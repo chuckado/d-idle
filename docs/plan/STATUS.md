@@ -511,6 +511,7 @@
 | land019gold5 | proposed | - | `tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/levelfresh.json` | - |
 | land019knobs | proposed | - | `cmd/d2bot/resource_test.go` | - |
 | land019zero | proposed | - | `internal/plandata/farmband_zerofloor_test.go` | - |
+| tidy019 | proposed | - | `data/darklaunch/loot.rulesEngineLate.json`<br>`internal/env/tuning_loot.go`<br>`internal/loot/rulesengine_test.go` | - |
 | act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | act2sailgate | proposed | - | `cmd/d2bot/task.go`<br>`cmd/d2bot/task_test.go` | - |
 | tyrbot | proposed | - | `data/questboard/act2.json`<br>`internal/questboard/def.go`<br>`internal/questboard/state.go`<br>`internal/questboard/state_test.go`<br>`internal/bot/stepexec.go`<br>`internal/bot/stepexec_act2chunks_test.go`<br>`internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/bot/fakes_test.go`<br>`backlog/tasks/` | - |
@@ -582,6 +583,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 13526c768 12-13 01:06 `Merge agent/land019-p8: Merge branch 'main' into TASK-74356` (land019-p8)
+- 8ba38a23f 12-13 01:04 `Merge branch 'main' into TASK-74356` (-)
 - 4dca27c3d 12-13 01:00 `Merge agent/uifinal: Merge branch 'main' into uireal` (uifinal)
 - 90830a7b3 12-13 00:59 `Merge branch 'main' into uireal` (-)
 - 2dea1e9ca 12-13 00:55 `Merge agent/updharden: Merge branch 'main' into task-74364` (updharden)
@@ -590,6 +593,4 @@
 - 825f35db2 12-13 00:52 `Merge agent/updreview: Merge branch 'main' into task-74361` (updreview)
 - 0ee985535 12-13 00:52 `Merge agent/uideps: Merge branch 'main' into task-74360` (uideps)
 - 9a84a8099 12-13 00:51 `Merge branch 'main' into task-74361` (-)
-- 7ddd64a41 12-13 00:51 `Merge branch 'main' into task-74360` (-)
-- 81aa42a70 12-13 00:27 `Merge agent/land019-p7fix: p7 fix: twoWeapons answers false when gear tables are missing (main CI red)` (land019-p7fix)
 <!-- statusgen:end -->

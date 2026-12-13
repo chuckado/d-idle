@@ -374,6 +374,7 @@ data/darklaunch  credit-runner  deathrules
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/loot.rulesEngineLate.json  credit-runner  darkext
+data/darklaunch/loot.rulesEngineLate.json  credit-runner  tidy019
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/respec.planSwitch.json  credit-runner  darkext
@@ -1254,6 +1255,7 @@ internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  act2arrivalknob
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
+internal/env/tuning_loot.go  credit-runner  tidy019
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
@@ -1299,6 +1301,7 @@ internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/leveler/score.go  live-agent  slgear
 internal/leveler/shop.go  live-agent  slgear
 internal/levelplan/levelplan.go  live-agent  sorcfields
+internal/loot/rulesengine_test.go  credit-runner  tidy019
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  bosscap
 internal/merc/  credit-runner  bosscapneeds
