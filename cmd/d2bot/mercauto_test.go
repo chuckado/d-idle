@@ -62,7 +62,7 @@ func TestMercAutoOffNothingActsByItself(t *testing.T) {
 func TestMercAutoOffNoHireByItself(t *testing.T) {
 	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		w, _, _ := testWire(t, &fakeReader{st: merc.MercState{Known: true}}, nil)
-		h := &fakeHirer{rows: desertRows, paid: 400}
+		h := &fakeHirer{rows: desertRows, paid: 402}
 		w.hirer = h
 		s := lutSnap(5000)
 		s.Player.Class = cls

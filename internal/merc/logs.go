@@ -29,7 +29,7 @@ func tok(s string) string {
 	return strings.ReplaceAll(strings.TrimSpace(s), " ", "_")
 }
 
-// LogHired: `merc: hired class=271 aura=Defiance price=360 gold_before=1500 gold_after=1140`.
+// LogHired: `merc: hired class=271 aura=Defiance price=350 gold_before=1500 gold_after=1150`.
 func LogHired(class int, aura string, price, goldBefore, goldAfter int) string {
 	return fmt.Sprintf("%shired class=%d aura=%s price=%d gold_before=%d gold_after=%d", Prefix, class, tok(aura), price, goldBefore, goldAfter)
 }
@@ -46,7 +46,7 @@ func LogRevived(price, level, estimate int) string {
 }
 
 // LogHireWindow is the one-shot read-only line per hire window row: `merc: hire window row=0 name=Aliza class=338
-// level=9 aura=Defiance price=360 gold=1500 clvl=12`. It answers what the SME has no formula for.
+// level=9 aura=Defiance price=350 gold=1500 clvl=12`. It answers what the SME has no formula for.
 func LogHireWindow(o HireOffer, gold, clvl int) string {
 	return fmt.Sprintf("%shire window row=%d name=%s class=%d level=%d aura=%s price=%d gold=%d clvl=%d", Prefix, o.Row, tok(o.Name), o.Class, o.Level, tok(o.Aura), o.Price, gold, clvl)
 }

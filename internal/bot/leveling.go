@@ -512,6 +512,7 @@ func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c contro
 	known := r.merc.known
 	r.merc.mu.Unlock()
 	if known || d2.FindMerc(snap).Present {
+		MercClaimOrder.Store(false) // an open order is moot once a merc exists
 		return r.rogueGate("a merc is already known")
 	}
 	if met, ok := r.questObjectiveMet(task.QBurial); !ok {
