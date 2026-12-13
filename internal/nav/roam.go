@@ -32,6 +32,7 @@ const (
 type coverage struct {
 	lm      *d2map.LevelMap // identity of the level in this game (d2dworld swaps the Grid inside it on refresh)
 	level   int
+	reach   int // cells the hero could reach when pts were made: a way that opens later changes it and the points are made again
 	pts     []input.Point
 	seen    []bool
 	failed  []bool
@@ -65,6 +66,14 @@ func (n *Navigator) Coverage() (visited, total int) {
 		return 0, 0
 	}
 	return n.cov.visited(), len(n.cov.pts)
+}
+
+// RefetchMap makes the next observation read the level's collision again: a door that opened without the hero moving
+// (Tyrael's door after Duriel dies) changes cells the grid only re-reads after 60 subtiles of walking.
+func (n *Navigator) RefetchMap() {
+	if r, ok := n.w.(interface{ Refetch() }); ok {
+		r.Refetch()
+	}
 }
 
 // ForgetCoverage drops every level's roam coverage: a new game is a new zone (its monsters are back), so the visited
@@ -304,12 +313,36 @@ func (n *Navigator) roam(ctx context.Context, done func() bool) error {
 			return ErrExplored
 		}
 		dist := floodHops(f, sx, sy)
+		reach := 0
+		for _, d := range dist {
+			if d >= 0 {
+				reach++
+			}
+		}
 		n.covMu.Lock()
 		c := n.covs[o.lm.No]
 		sp, cv := roamParams(t)
+		if c != nil && c.lm == o.lm && c.reach != reach {
+			// V lab 2026-12-12 (drill tyrbot-1): Tyrael's door opened after the points were made, the 12 arena points stayed
+			// the whole list. Make them again for the ground the hero reaches now and keep what was seen of the old ones.
+			old := c
+			c = nil
+			pts := dropNearExits(samplePoints(f, dist, sp), o.lm.Exits)
+			nc := &coverage{lm: o.lm, level: o.level, reach: reach, spacing: sp, cover: cv, pts: pts, seen: make([]bool, len(pts)), failed: make([]bool, len(pts)), legs: old.legs}
+			for i, p := range pts {
+				for j, q := range old.pts {
+					if p == q {
+						nc.seen[i], nc.failed[i] = old.seen[j], old.failed[j]
+					}
+				}
+			}
+			n.covs[o.lm.No] = nc
+			c = nc
+			n.log.Info("roam: ground changed, coverage points made again", "level", o.level, "points", len(pts), "reach", reach)
+		}
 		if c == nil || c.lm != o.lm {
 			pts := dropNearExits(samplePoints(f, dist, sp), o.lm.Exits)
-			c = &coverage{lm: o.lm, level: o.level, spacing: sp, cover: cv, pts: pts, seen: make([]bool, len(pts)), failed: make([]bool, len(pts))}
+			c = &coverage{lm: o.lm, level: o.level, reach: reach, spacing: sp, cover: cv, pts: pts, seen: make([]bool, len(pts)), failed: make([]bool, len(pts))}
 			if n.covs == nil {
 				n.covs = map[int]*coverage{}
 			}
