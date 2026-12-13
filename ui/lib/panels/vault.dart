@@ -35,9 +35,25 @@ class VaultItem {
       baseName = ((j['base'] as Map?)?['name']) as String? ?? '',
       props = [for (final p in (j['props'] as List?) ?? const []) '$p'],
       sockets = (j['sockets'] as num?)?.toInt() ?? 0,
-      sellPrice = (j['sellPrice'] as num?)?.toInt() ?? 0;
+      sellPrice = (j['sellPrice'] as num?)?.toInt() ?? 0,
+      at = j['at'] is Map && (j['at'] as Map)['slot'] == null
+          ? VaultAt(
+              (j['at'] as Map)['tab'] as String? ?? '',
+              (((j['at'] as Map)['x']) as num?)?.toInt() ?? 0,
+              (((j['at'] as Map)['y']) as num?)?.toInt() ?? 0,
+              (j['w'] as num?)?.toInt() ??
+                  (((j['at'] as Map)['w']) as num?)?.toInt() ??
+                  1,
+              (j['h'] as num?)?.toInt() ??
+                  (((j['at'] as Map)['h']) as num?)?.toInt() ??
+                  1,
+            )
+          : null;
   final String id, code, name, quality, baseName, art, tint;
   final int ilvl, sockets, sellPrice;
+
+  /// Grid position and footprint (server: loot.vaultTabs on); null on the shelf, a currency slot, or with tabs off.
+  final VaultAt? at;
   final bool identified;
   final List<String> props;
   Rarity get rarity => rarityOf(quality);
@@ -45,6 +61,41 @@ class VaultItem {
   /// Key for `/watch/art/KEY.png`, empty without an icon name.
   String get artKey => art_.artKey(art, tint);
   String get glyph => (name.isEmpty ? code : name).characters.first;
+}
+
+/// A cell position on a tab grid with the item's footprint in cells (w by h).
+class VaultAt {
+  const VaultAt(this.tab, this.x, this.y, this.w, this.h);
+  final String tab;
+  final int x, y, w, h;
+}
+
+/// One tab of the `tabs` block of GET /api/vault (web: vault-logic.js tabTitle, tabUsage).
+class VaultTab {
+  VaultTab(Map<String, dynamic> j)
+    : id = j['id'] as String? ?? '',
+      kind = j['kind'] as String? ?? '',
+      name = j['name'] as String? ?? '',
+      grid = j['grid'] as bool? ?? false,
+      cols = (j['cols'] as num?)?.toInt() ?? 0,
+      rows = (j['rows'] as num?)?.toInt() ?? 0,
+      used = (j['used'] as num?)?.toInt() ?? 0,
+      cells = (j['cells'] as num?)?.toInt() ?? 0;
+  final String id, kind, name;
+  final bool grid;
+  final int cols, rows, used, cells;
+
+  String title(int i) {
+    if (name.isNotEmpty) return name;
+    const kinds = {'main': 'Main', 'gems': 'Gems', 'runes': 'Runes'};
+    final k = kinds[kind];
+    if (k != null) return k;
+    final m = RegExp(r'^t(\d{1,4})$').firstMatch(id);
+    return 'Tab ${m != null ? m.group(1) : i + 1}';
+  }
+
+  String get usage => grid ? '$used/$cells' : '$used';
+  bool get full => grid && cells > 0 && used >= cells;
 }
 
 class TipLine {
@@ -115,13 +166,33 @@ class VaultModel extends ChangeNotifier {
   String error = '';
   List<VaultItem> items = const [];
   int total = 0;
+
+  /// The vault's tabs (empty with loot.vaultTabs off: the list view) and the open one.
+  List<VaultTab> tabs = const [];
+  String tab = '';
+  VaultTab? get openTab {
+    for (final t in tabs) {
+      if (t.id == tab) return t;
+    }
+    return null;
+  }
+
+  /// True when the open tab is drawn as the game's grid.
+  bool get gridMode => openTab?.grid ?? false;
   final _tips = <String, VaultTip>{};
   bool _stop = false;
   Timer? _debounce;
   StreamSubscription<Change>? _sub;
 
   @visibleForTesting
-  void seed(List<VaultItem> its, {int? total}) {
+  void seed(
+    List<VaultItem> its, {
+    int? total,
+    List<VaultTab>? tabs,
+    String? tab,
+  }) {
+    if (tabs != null) this.tabs = tabs;
+    if (tab != null) this.tab = tab;
     items = its;
     this.total = total ?? its.length;
     state = its.isEmpty ? VaultState.empty : VaultState.ok;
@@ -174,13 +245,45 @@ class VaultModel extends ChangeNotifier {
     }
   }
 
+  /// Opens a tab and loads its items.
+  Future<void> setTab(String id) async {
+    if (id == tab) return;
+    tab = id;
+    notifyListeners();
+    await load();
+  }
+
+  /// The tab to open: the remembered one while it exists, else the main tab, else the first (web: pickTab).
+  static String pickTab(List<VaultTab> tabs, String want) {
+    if (tabs.isEmpty) return '';
+    if (tabs.any((t) => t.id == want)) return want;
+    return (tabs.where((t) => t.kind == 'main').firstOrNull ?? tabs.first).id;
+  }
+
   Future<void> load() async {
     final out = <VaultItem>[];
     var total = 0;
+    var tabs = this.tabs;
+    var want = tab;
     // 2000 cells is the planned ceiling of the grid (card 69116): stop paging there.
     while (out.length < 2000) {
-      final j = await api!.getJson('/api/vault?limit=200&offset=${out.length}');
+      final q = want.isEmpty ? '' : '&tab=${Uri.encodeQueryComponent(want)}';
+      final j = await api!.getJson(
+        '/api/vault?limit=200&offset=${out.length}$q',
+      );
       total = (j['total'] as num?)?.toInt() ?? 0;
+      if (out.isEmpty && j['tabs'] is Map) {
+        tabs = [
+          for (final t in ((j['tabs'] as Map)['tabs'] as List?) ?? const [])
+            VaultTab(t as Map<String, dynamic>),
+        ];
+        final pick = pickTab(tabs, want);
+        if (pick != want) {
+          // First load, or the tab went away: this page held every tab's items, ask again for the one that opens.
+          want = pick;
+          continue;
+        }
+      }
       final page = [
         for (final m in (j['items'] as List?) ?? const [])
           VaultItem(m as Map<String, dynamic>),
@@ -188,7 +291,7 @@ class VaultModel extends ChangeNotifier {
       out.addAll(page);
       if (page.isEmpty || out.length >= total) break;
     }
-    seed(out, total: total);
+    seed(out, total: total, tabs: tabs, tab: want);
   }
 
   Future<VaultTip> tip(VaultItem it) async {
@@ -213,7 +316,10 @@ class VaultModel extends ChangeNotifier {
   }
 }
 
-const _cell = 60.0, _gap = 6.0, _tipDelay = Duration(milliseconds: 400);
+const _cell = 60.0,
+    _gap = 6.0,
+    _gridCell = 40.0,
+    _tipDelay = Duration(milliseconds: 400);
 
 class VaultPanel extends StatefulWidget {
   const VaultPanel({
@@ -238,6 +344,7 @@ class _VaultPanelState extends State<VaultPanel> {
   late final _scroll = widget.scroll ?? ScrollController();
   final _cursor = ValueNotifier<int?>(null);
   int _cols = 1;
+  double _cs = _gridCell; // cell size of the tab grid at the current width
   int? _tipIndex;
   bool _initDone = false;
   VaultTip? _tip;
@@ -280,6 +387,16 @@ class _VaultPanelState extends State<VaultPanel> {
     final cur = _cursor.value ?? -1;
     final k = e.logicalKey;
     int? next;
+    if (m.gridMode) {
+      if (k == LogicalKeyboardKey.escape) {
+        _setCursor(null);
+        return KeyEventResult.handled;
+      }
+      final to = _gridStep(cur, k);
+      if (to == null) return KeyEventResult.ignored;
+      _setCursor(to);
+      return KeyEventResult.handled;
+    }
     if (k == LogicalKeyboardKey.arrowRight) next = cur + 1;
     if (k == LogicalKeyboardKey.arrowLeft) next = cur - 1;
     if (k == LogicalKeyboardKey.arrowDown) next = cur < 0 ? 0 : cur + _cols;
@@ -295,6 +412,55 @@ class _VaultPanelState extends State<VaultPanel> {
     _setCursor(next);
     _reveal(next);
     return KeyEventResult.handled;
+  }
+
+  /// Next place of the tab grid in the pressed direction (indexes into m.items, the first item of a place); the place whose
+  /// centre is nearest on the other axis wins. Home and End go to the first and last place in reading order.
+  int? _gridStep(int cur, LogicalKeyboardKey k) {
+    final ps = gridPlaces(m.items);
+    if (ps.isEmpty) return null;
+    if (k == LogicalKeyboardKey.home) return ps.first.index;
+    if (k == LogicalKeyboardKey.end) return ps.last.index;
+    final at = cur < 0 || cur >= m.items.length ? null : m.items[cur].at;
+    if (at == null) return ps.first.index;
+    final dx = k == LogicalKeyboardKey.arrowRight
+        ? 1
+        : k == LogicalKeyboardKey.arrowLeft
+        ? -1
+        : 0;
+    final dy = k == LogicalKeyboardKey.arrowDown
+        ? 1
+        : k == LogicalKeyboardKey.arrowUp
+        ? -1
+        : 0;
+    if (dx == 0 && dy == 0) return null;
+    final cx = at.x + at.w / 2, cy = at.y + at.h / 2;
+    GridPlace? best;
+    var bestD = double.infinity;
+    for (final p in ps) {
+      final a = p.at;
+      final px = a.x + a.w / 2, py = a.y + a.h / 2;
+      final along = dx != 0 ? (px - cx) * dx : (py - cy) * dy;
+      if (along <= 0.01) continue;
+      final across = dx != 0 ? (py - cy).abs() : (px - cx).abs();
+      final d = along + across * 3;
+      if (d < bestD) {
+        bestD = d;
+        best = p;
+      }
+    }
+    final b = best;
+    if (b == null) return null;
+    if (_scroll.hasClients) {
+      final top = b.at.y * _cs, view = _scroll.position.viewportDimension;
+      final bottom = (b.at.y + b.at.h) * _cs;
+      if (top < _scroll.offset) {
+        _scroll.jumpTo(top);
+      } else if (bottom > _scroll.offset + view) {
+        _scroll.jumpTo(bottom - view);
+      }
+    }
+    return b.index;
   }
 
   void _reveal(int i) {
@@ -337,6 +503,7 @@ class _VaultPanelState extends State<VaultPanel> {
                     onChanged: () => m.load().catchError((_) {}),
                   ),
                 ),
+              if (m.tabs.isNotEmpty) _tabStrip(t),
               SizedBox(height: t.space('x3')),
               Expanded(child: _body(t)),
             ],
@@ -345,6 +512,28 @@ class _VaultPanelState extends State<VaultPanel> {
       ),
     );
   }
+
+  Widget _tabStrip(Tokens t) => Padding(
+    padding: EdgeInsets.only(top: t.space('x3')),
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (var i = 0; i < m.tabs.length; i++)
+            _TabChip(
+              key: ValueKey('vault-tab-${m.tabs[i].id}'),
+              tab: m.tabs[i],
+              title: m.tabs[i].title(i),
+              on: m.tabs[i].id == m.tab,
+              onTap: () {
+                _setCursor(null);
+                m.setTab(m.tabs[i].id).catchError((_) {});
+              },
+            ),
+        ],
+      ),
+    ),
+  );
 
   Widget _header(Tokens t) => Row(
     children: [
@@ -398,7 +587,7 @@ class _VaultPanelState extends State<VaultPanel> {
       color: t.color('bad'),
       retry: true,
     ),
-    VaultState.ok => _grid(t),
+    VaultState.ok => m.gridMode ? _tabGrid(t) : _grid(t),
   };
 
   Widget _grid(Tokens t) {
@@ -460,13 +649,93 @@ class _VaultPanelState extends State<VaultPanel> {
     );
   }
 
+  /// The open tab as the game draws a stash: cols by rows squares, each item at its position over its w by h footprint.
+  Widget _tabGrid(Tokens t) {
+    final tab = m.openTab!;
+    return LayoutBuilder(
+      builder: (c, box) {
+        _cs = (box.maxWidth / math.max(1, tab.cols)).clamp(24.0, 48.0);
+        final places = gridPlaces(m.items);
+        final w = tab.cols * _cs, h = tab.rows * _cs;
+        return Focus(
+          focusNode: _focus,
+          autofocus: true,
+          onKeyEvent: _key,
+          child: Listener(
+            onPointerHover: (_) => budgetPoke(c),
+            onPointerDown: (_) => _focus.requestFocus(),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: SingleChildScrollView(
+                    controller: _scroll,
+                    child: SizedBox(
+                      key: const ValueKey('vault-tab-grid'),
+                      width: w,
+                      height: h,
+                      child: ListenableBuilder(
+                        listenable: _focus,
+                        builder: (c, _) => Stack(
+                          children: [
+                            Positioned.fill(
+                              child: CustomPaint(
+                                painter: _GridLines(
+                                  tab.cols,
+                                  tab.rows,
+                                  t.color('inset'),
+                                  t.color('line'),
+                                ),
+                              ),
+                            ),
+                            for (final p in places)
+                              Positioned(
+                                key: ValueKey('vault-place-${p.index}'),
+                                left: p.at.x * _cs,
+                                top: p.at.y * _cs,
+                                width: p.at.w * _cs,
+                                height: p.at.h * _cs,
+                                child: _PlaceView(
+                                  item: m.items[p.index],
+                                  count: p.count,
+                                  index: p.index,
+                                  cursor: _cursor,
+                                  art: m.art,
+                                  focused: _focus.hasFocus,
+                                  frozen: widget.frozenGlow,
+                                  onHover: _setCursor,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (_tip != null) _tooltip(t, box, _tipIndex!, _tip!),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Widget _tooltip(Tokens t, BoxConstraints box, int i, VaultTip tip) {
     const tw = 270.0;
     final off = _scroll.hasClients ? _scroll.offset : 0.0;
-    final x = (i % _cols) * (_cell + _gap),
-        y = (i ~/ _cols) * (_cell + _gap) - off;
-    final right = x + _cell + 12 + tw <= box.maxWidth;
-    final left = right ? x + _cell + 12 : math.max(0.0, x - 12 - tw);
+    double x = (i % _cols) * (_cell + _gap),
+        y = (i ~/ _cols) * (_cell + _gap) - off,
+        cw = _cell;
+    final at = m.gridMode && i < m.items.length ? m.items[i].at : null;
+    if (at != null) {
+      x = at.x * _cs;
+      y = at.y * _cs - off;
+      cw = at.w * _cs;
+    }
+    final right = x + cw + 12 + tw <= box.maxWidth;
+    final left = right ? x + cw + 12 : math.max(0.0, x - 12 - tw);
     return Positioned(
       left: left,
       top: y.clamp(0.0, math.max(0.0, box.maxHeight - 40)),
@@ -526,14 +795,7 @@ class _CellView extends StatelessWidget {
             child: ArtImage(
               cache: art,
               artKey: item.artKey,
-              fallback: Text(
-                item.glyph,
-                style: TextStyle(
-                  color: col,
-                  fontSize: t.type('title'),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              fallback: NoArt(name: item.name, glyph: item.glyph, color: col),
             ),
           );
           final mark = rarityMark(r);
@@ -718,6 +980,297 @@ class _VaultAppState extends State<VaultApp> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// One drawn place of a tab grid: the first item at a position and how many share it (a stack).
+class GridPlace {
+  const GridPlace(this.index, this.at, this.count);
+  final int index, count;
+  final VaultAt at;
+}
+
+/// Items with a position, one place each (stacked items share a position), in reading order. Items without a position
+/// (a reply with tabs off) are left out: the caller draws those in the list view.
+List<GridPlace> gridPlaces(List<VaultItem> items) {
+  final by = <String, int>{};
+  final out = <GridPlace>[];
+  for (var i = 0; i < items.length; i++) {
+    final a = items[i].at;
+    if (a == null) continue;
+    final k = '${a.x},${a.y},${a.w},${a.h}';
+    final j = by[k];
+    if (j == null) {
+      by[k] = out.length;
+      out.add(GridPlace(i, a, 1));
+    } else {
+      out[j] = GridPlace(out[j].index, a, out[j].count + 1);
+    }
+  }
+  out.sort((p, q) => p.at.y != q.at.y ? p.at.y - q.at.y : p.at.x - q.at.x);
+  return out;
+}
+
+/// What a cell shows when the bot has no picture for the item (no game install on the bot, or the icon is not in the
+/// archives): the item's name on a hatched ground, so it reads as "no art" and not as an empty square.
+class NoArt extends StatelessWidget {
+  const NoArt({
+    super.key,
+    required this.name,
+    required this.glyph,
+    required this.color,
+    this.compact = true,
+  });
+  final String name, glyph;
+  final Color color;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    return CustomPaint(
+      key: const ValueKey('no-art'),
+      painter: _Hatch(t.color('line')),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(2),
+          child: Text(
+            name.isEmpty ? glyph : name,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            maxLines: compact ? 3 : 2,
+            style: TextStyle(
+              color: color,
+              fontSize: t.type('small'),
+              fontWeight: FontWeight.w600,
+              height: 1.1,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Hatch extends CustomPainter {
+  _Hatch(this.c);
+  final Color c;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = c.withValues(alpha: 0.5)
+      ..strokeWidth = 1;
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    for (var d = -size.height; d < size.width; d += 8) {
+      canvas.drawLine(Offset(d, size.height), Offset(d + size.height, 0), p);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_Hatch o) => o.c != c;
+}
+
+class _GridLines extends CustomPainter {
+  _GridLines(this.cols, this.rows, this.bg, this.line);
+  final int cols, rows;
+  final Color bg, line;
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = bg);
+    final p = Paint()
+      ..color = line
+      ..strokeWidth = 1;
+    final cw = size.width / cols, ch = size.height / rows;
+    for (var x = 0; x <= cols; x++) {
+      canvas.drawLine(Offset(x * cw, 0), Offset(x * cw, size.height), p);
+    }
+    for (var y = 0; y <= rows; y++) {
+      canvas.drawLine(Offset(0, y * ch), Offset(size.width, y * ch), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GridLines o) =>
+      o.cols != cols || o.rows != rows || o.bg != bg || o.line != line;
+}
+
+class _TabChip extends StatefulWidget {
+  const _TabChip({
+    super.key,
+    required this.tab,
+    required this.title,
+    required this.on,
+    required this.onTap,
+  });
+  final VaultTab tab;
+  final String title;
+  final bool on;
+  final VoidCallback onTap;
+  @override
+  State<_TabChip> createState() => _TabChipState();
+}
+
+/// A tab label the keyboard reaches (Enter or Space opens it; the focus ring is the same 2 px outline as PanelButton).
+class _TabChipState extends State<_TabChip> {
+  bool _focus = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final tab = widget.tab, on = widget.on;
+    return Semantics(
+      button: true,
+      selected: on,
+      label: '${widget.title}, ${tab.usage}${tab.full ? ' full' : ''}',
+      onTap: widget.onTap,
+      excludeSemantics: true,
+      child: FocusableActionDetector(
+        onShowFocusHighlight: (v) => setState(() => _focus = v),
+        shortcuts: const {
+          SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+          SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+        },
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onTap();
+              return null;
+            },
+          ),
+        },
+        mouseCursor: SystemMouseCursors.click,
+        child: Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerUp: (_) => widget.onTap(),
+          child: Container(
+            margin: EdgeInsets.only(right: t.space('x2')),
+            padding: EdgeInsets.symmetric(
+              horizontal: t.space('x3'),
+              vertical: t.space('x2'),
+            ),
+            decoration: BoxDecoration(
+              color: on ? t.color('cell') : null,
+              border: _focus
+                  ? Border.all(color: t.color('gold'), width: 2)
+                  : Border(
+                      bottom: BorderSide(
+                        color: on ? t.color('gold') : t.color('line'),
+                        width: 3,
+                      ),
+                    ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.title,
+                  style: TextStyle(
+                    color: on ? t.color('text') : t.color('textDim'),
+                    fontSize: t.type('body'),
+                  ),
+                ),
+                Text(
+                  tab.full ? '${tab.usage} full' : tab.usage,
+                  style: TextStyle(
+                    color: tab.full ? t.color('bad') : t.color('textMute'),
+                    fontSize: t.type('small'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// An item of a tab grid at its footprint: the art filling it, a rarity border, the stack count.
+class _PlaceView extends StatelessWidget {
+  const _PlaceView({
+    required this.item,
+    required this.count,
+    required this.index,
+    required this.cursor,
+    required this.art,
+    required this.focused,
+    required this.onHover,
+    this.frozen,
+  });
+  final VaultItem item;
+  final int count, index;
+  final ValueNotifier<int?> cursor;
+  final ArtCache? art;
+  final bool focused;
+  final void Function(int?) onHover;
+  final double? frozen;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final r = item.rarity;
+    final col = rarityColor(t, r);
+    return MouseRegion(
+      onEnter: (_) => onHover(index),
+      onExit: (_) => onHover(null),
+      child: ValueListenableBuilder<int?>(
+        valueListenable: cursor,
+        builder: (c, cur, _) {
+          final on = cur == index;
+          final cell = Container(
+            margin: const EdgeInsets.all(1),
+            decoration: BoxDecoration(
+              color: t.color('cell'),
+              border: Border.all(
+                color: on && focused
+                    ? t.color('focus')
+                    : (hasGlow(r)
+                          ? col.withValues(alpha: 0.8)
+                          : t.color('line')),
+                width: on && focused ? 2 : rarityEdge(r),
+              ),
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(2),
+                  child: ArtImage(
+                    cache: art,
+                    artKey: item.artKey,
+                    fallback: NoArt(
+                      name: item.name,
+                      glyph: item.glyph,
+                      color: col,
+                      compact: false,
+                    ),
+                  ),
+                ),
+                if (count > 1)
+                  Positioned(
+                    right: 3,
+                    bottom: 2,
+                    child: Text(
+                      '$count',
+                      key: ValueKey('stack-$index'),
+                      style: TextStyle(
+                        color: t.color('text'),
+                        fontSize: t.type('small'),
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          );
+          return on
+              ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: cell)
+              : cell;
+        },
       ),
     );
   }
