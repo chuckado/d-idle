@@ -583,7 +583,9 @@ class _VaultPanelState extends State<VaultPanel> {
       const Spacer(),
       if (m.state == VaultState.ok)
         Text(
-          '${m.total} items',
+          m.tabs.length > 1
+              ? '${m.total} items in this tab'
+              : '${m.total} items',
           style: TextStyle(
             color: t.color('textDim'),
             fontSize: t.type('small'),
@@ -702,10 +704,12 @@ class _VaultPanelState extends State<VaultPanel> {
     return LayoutBuilder(
       builder: (c, box) {
         // Square cells that use the width; the range is a token (the game's own cells are square, so the aspect stays).
-        _cs = (box.maxWidth / math.max(1, tab.cols)).clamp(
-          t.size('vaultCellMin'),
-          t.size('vaultCellMax'),
-        );
+        // Fit the width and, when the height is bounded, the height too, so a typical tab shows whole; a taller tab scrolls.
+        var fit = box.maxWidth / math.max(1, tab.cols);
+        if (box.maxHeight.isFinite) {
+          fit = math.min(fit, box.maxHeight / math.max(1, tab.rows));
+        }
+        _cs = fit.clamp(t.size('vaultCellMin'), t.size('vaultCellMax'));
         final places = gridPlaces(m.items);
         final w = tab.cols * _cs, h = tab.rows * _cs;
         return Focus(
@@ -756,7 +760,7 @@ class _VaultPanelState extends State<VaultPanel> {
                                   focused: _focus.hasFocus,
                                   frozen: widget.frozenGlow,
                                   onHover: _hover,
-                          onSelect: _select,
+                                  onSelect: _select,
                                 ),
                               ),
                           ],
@@ -832,58 +836,63 @@ class _CellView extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onPointerDown: (_) => onSelect(index),
         child: ValueListenableBuilder<int?>(
-        valueListenable: cursor,
-        builder: (c, cur, _) {
-          final on = cur == index;
-          final cell = Container(
-            decoration: BoxDecoration(
-              color: t.color('cell'),
-              borderRadius: BorderRadius.circular(t.radius('md')),
-              border: Border.all(
-                color: on && focused
-                    ? t.color('focus')
-                    : (hasGlow(r)
-                          ? col.withValues(alpha: 0.7)
-                          : t.color('line')),
-                width: on && focused ? 2 : rarityEdge(r),
+          valueListenable: cursor,
+          builder: (c, cur, _) {
+            final on = cur == index;
+            final cell = Container(
+              decoration: BoxDecoration(
+                color: t.color('cell'),
+                borderRadius: BorderRadius.circular(t.radius('md')),
+                border: Border.all(
+                  color: on && focused
+                      ? t.color('focus')
+                      : (hasGlow(r)
+                            ? col.withValues(alpha: 0.7)
+                            : t.color('line')),
+                  width: on && focused ? 2 : rarityEdge(r),
+                ),
               ),
-            ),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.all(4),
-            child: ArtImage(
-              cache: art,
-              artKey: item.artKey,
-              fallback: NoArt(name: item.name, glyph: item.glyph, color: col),
-            ),
-          );
-          final mark = rarityMark(r);
-          final marked = mark == null
-              ? cell
-              : Stack(
-                  children: [
-                    Positioned.fill(child: cell),
-                    Positioned(
-                      top: 3,
-                      right: 5,
-                      child: Text(
-                        mark,
-                        key: ValueKey('rarity-mark-$index'),
-                        style: TextStyle(
-                          color: col,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          height: 1,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.all(4),
+              child: ArtImage(
+                cache: art,
+                artKey: item.artKey,
+                fallback: NoArt(name: item.name, glyph: item.glyph, color: col),
+              ),
+            );
+            final mark = rarityMark(r);
+            final marked = mark == null
+                ? cell
+                : Stack(
+                    children: [
+                      Positioned.fill(child: cell),
+                      Positioned(
+                        top: 3,
+                        right: 5,
+                        child: Text(
+                          mark,
+                          key: ValueKey('rarity-mark-$index'),
+                          style: TextStyle(
+                            color: col,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            height: 1,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                );
-          // Only the cell under the cursor gets the shader; every other cell is a plain border.
-          return on
-              ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: marked)
-              : marked;
-        },
-      ),
+                    ],
+                  );
+            // Only the cell under the cursor gets the shader; every other cell is a plain border.
+            return on
+                ? RarityGlow(
+                    rarity: r,
+                    frozenAt: frozen,
+                    pad: 16,
+                    child: marked,
+                  )
+                : marked;
+          },
+        ),
       ),
     );
   }
@@ -1095,17 +1104,44 @@ class NoArt extends StatelessWidget {
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(2),
-          child: Text(
-            name.isEmpty ? glyph : name,
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            maxLines: compact ? 3 : 2,
-            style: TextStyle(
-              color: color,
-              fontSize: t.type('small'),
-              fontWeight: FontWeight.w600,
-              height: 1.1,
-            ),
+          // Whole words only: the font shrinks until the longest word fits the cell, so a word never breaks mid-way.
+          child: LayoutBuilder(
+            builder: (c, box) {
+              final base = t.type('small');
+              final label = name.isEmpty ? glyph : name;
+              var size = base;
+              if (box.maxWidth.isFinite) {
+                var longest = 0.0;
+                for (final w in label.split(RegExp(r'\s+'))) {
+                  final p = TextPainter(
+                    text: TextSpan(
+                      text: w,
+                      style: TextStyle(
+                        fontSize: base,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    textDirection: TextDirection.ltr,
+                  )..layout();
+                  longest = math.max(longest, p.width);
+                }
+                if (longest > box.maxWidth) {
+                  size = base * box.maxWidth / longest;
+                }
+              }
+              return Text(
+                label,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                maxLines: compact ? 3 : 2,
+                style: TextStyle(
+                  color: color,
+                  fontSize: size,
+                  fontWeight: FontWeight.w600,
+                  height: 1.1,
+                ),
+              );
+            },
           ),
         ),
       ),
@@ -1283,60 +1319,60 @@ class _PlaceView extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onPointerDown: (_) => onSelect(index),
         child: ValueListenableBuilder<int?>(
-        valueListenable: cursor,
-        builder: (c, cur, _) {
-          final on = cur == index;
-          final cell = Container(
-            margin: const EdgeInsets.all(1),
-            decoration: BoxDecoration(
-              color: t.color('cell'),
-              border: Border.all(
-                color: on && focused
-                    ? t.color('focus')
-                    : (hasGlow(r)
-                          ? col.withValues(alpha: 0.8)
-                          : t.color('line')),
-                width: on && focused ? 2 : rarityEdge(r),
-              ),
-            ),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(2),
-                  child: ArtImage(
-                    cache: art,
-                    artKey: item.artKey,
-                    fallback: NoArt(
-                      name: item.name,
-                      glyph: item.glyph,
-                      color: col,
-                      compact: false,
-                    ),
-                  ),
+          valueListenable: cursor,
+          builder: (c, cur, _) {
+            final on = cur == index;
+            final cell = Container(
+              margin: const EdgeInsets.all(1),
+              decoration: BoxDecoration(
+                color: t.color('cell'),
+                border: Border.all(
+                  color: on && focused
+                      ? t.color('focus')
+                      : (hasGlow(r)
+                            ? col.withValues(alpha: 0.8)
+                            : t.color('line')),
+                  width: on && focused ? 2 : rarityEdge(r),
                 ),
-                if (count > 1)
-                  Positioned(
-                    right: 3,
-                    bottom: 2,
-                    child: Text(
-                      '$count',
-                      key: ValueKey('stack-$index'),
-                      style: TextStyle(
-                        color: t.color('text'),
-                        fontSize: t.type('small'),
-                        fontWeight: FontWeight.w700,
+              ),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: ArtImage(
+                      cache: art,
+                      artKey: item.artKey,
+                      fallback: NoArt(
+                        name: item.name,
+                        glyph: item.glyph,
+                        color: col,
+                        compact: false,
                       ),
                     ),
                   ),
-              ],
-            ),
-          );
-          return on
-              ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: cell)
-              : cell;
-        },
-      ),
+                  if (count > 1)
+                    Positioned(
+                      right: 3,
+                      bottom: 2,
+                      child: Text(
+                        '$count',
+                        key: ValueKey('stack-$index'),
+                        style: TextStyle(
+                          color: t.color('text'),
+                          fontSize: t.type('small'),
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            );
+            return on
+                ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: cell)
+                : cell;
+          },
+        ),
       ),
     );
   }
