@@ -3,12 +3,13 @@
 // disposes this widget, which closes the connection. One decoded frame is held; a frame that arrives while the previous
 // one is still decoding replaces the waiting one (the rest are dropped). No animation: the picture is the only thing
 // that repaints, and only while the stream runs, so the effects budget is untouched.
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../effects/budget.dart';
+import '../live_view/overlay.dart';
 import '../state/video_model.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
@@ -45,6 +46,10 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
   ui.Image? _img;
   Uint8List? _pending, _lastSeen;
   bool _decoding = false, _inDeps = false;
+  bool _fill = false, _info = true, _full = false;
+  final _tick = ValueNotifier<int>(
+    0,
+  ); // bumps on every repaint cause; the fullscreen route listens
 
   static bool _focusedNow() {
     final s = WidgetsBinding.instance.lifecycleState;
@@ -77,7 +82,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
     // tickers off for reduce-motion and unfocus; there the budget and the lifecycle decide.
     _inDeps = true;
     _m.update(
-      visible: b != null || TickerMode.valuesOf(context).enabled,
+      visible: _full || b != null || TickerMode.valuesOf(context).enabled,
       focused: _focusedNow(),
     );
     _inDeps = false;
@@ -101,6 +106,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
       _decodeNext();
     }
     if (mounted && !_inDeps) setState(() {});
+    _tick.value++;
   }
 
   Future<void> _decodeNext() async {
@@ -123,6 +129,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
         _img?.dispose();
         _img = next;
         setState(() {});
+        _tick.value++;
       }
     } finally {
       _decoding = false;
@@ -136,18 +143,56 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
     _m.removeListener(_onModel);
     _m.dispose();
     _img?.dispose();
+    _tick.dispose();
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
+  void _openFull() {
+    setState(() => _full = true);
+    Navigator.of(context)
+        .push<void>(
+          PageRouteBuilder<void>(
+            opaque: true,
+            pageBuilder: (c, _, _) => _FullView(
+              tick: _tick,
+              picture: _picture,
+              onClose: () => Navigator.of(c).pop(),
+            ),
+          ),
+        )
+        .whenComplete(() {
+          if (!mounted) return;
+          setState(() => _full = false);
+          _m.update(visible: true);
+        });
+  }
+
+  /// The picture and its states, shared by the inline box and the fullscreen route.
+  Widget _picture(BuildContext context, {required bool big}) {
     final t = TokenScope.of(context);
-    final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
+    final keep =
+        _img != null && (_m.reconnecting || _m.state == VideoState.live);
     final Widget inner = switch (_m.state) {
-      VideoState.live when _img != null => RawImage(
-        image: _img,
-        fit: BoxFit.contain,
-        filterQuality: FilterQuality.low,
+      _ when keep => Stack(
+        fit: StackFit.expand,
+        children: [
+          RawImage(
+            image: _img,
+            fit: _fill ? BoxFit.cover : BoxFit.contain,
+            filterQuality: FilterQuality.low,
+          ),
+          if (_m.reconnecting || _m.stalled)
+            Align(
+              alignment: Alignment.topCenter,
+              child: _chip(
+                t,
+                _m.stalled
+                    ? 'No new frames. Reconnecting...'
+                    : 'Reconnecting...',
+              ),
+            ),
+          if (_info) _overlay(context, t),
+        ],
       ),
       VideoState.live ||
       VideoState.connecting => _note(t, 'Connecting to the game video...'),
@@ -171,23 +216,118 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
         'Game video paused while the window is inactive.',
       ),
     };
+    return Container(
+      key: big ? const ValueKey('video-full-box') : const ValueKey('video-box'),
+      alignment: Alignment.center,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: t.color('inset'),
+        borderRadius: BorderRadius.circular(big ? 0 : t.radius('lg')),
+        border: big ? null : Border.all(color: t.color('line')),
+      ),
+      child: inner,
+    );
+  }
+
+  Widget _chip(Tokens t, String text) => Container(
+    margin: EdgeInsets.all(t.space('x2')),
+    padding: EdgeInsets.symmetric(
+      horizontal: t.space('x2'),
+      vertical: t.space('x1'),
+    ),
+    decoration: BoxDecoration(
+      color: t.color('inset').withValues(alpha: 0.85),
+      borderRadius: BorderRadius.circular(t.radius('sm')),
+    ),
+    child: Semantics(
+      liveRegion: true,
+      label: text,
+      child: ExcludeSemantics(
+        child: Text(
+          text,
+          style: TextStyle(color: t.color('warn'), fontSize: t.type('small')),
+        ),
+      ),
+    ),
+  );
+
+  Widget _overlay(BuildContext context, Tokens t) {
+    final o = LiveOverlayScope.of(context);
+    if (o == null) return const SizedBox.shrink();
+    final small = TextStyle(color: t.color('text'), fontSize: t.type('small'));
+    return Align(
+      alignment: Alignment.bottomLeft,
+      child: Container(
+        key: const ValueKey('video-overlay'),
+        width: double.infinity,
+        padding: EdgeInsets.all(t.space('x2')),
+        color: t.color('inset').withValues(alpha: 0.72),
+        child: ExcludeSemantics(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${o.name}  ${o.line}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: small.copyWith(color: t.color('gold')),
+              ),
+              if (o.activity.isNotEmpty)
+                Text(
+                  o.activity,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: small,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
+    final has = _img != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Game', style: dim),
+        Wrap(
+          spacing: t.space('x2'),
+          runSpacing: t.space('x1'),
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text('Game', style: dim),
+            if (has) ...[
+              PanelButton(
+                _fill ? 'Fit' : 'Fill',
+                () => setState(() => _fill = !_fill),
+                key: const ValueKey('video-fit'),
+                semanticLabel: _fill
+                    ? 'Show the whole game picture'
+                    : 'Fill the box with the game picture',
+              ),
+              PanelButton(
+                _info ? 'Hide info' : 'Show info',
+                () => setState(() => _info = !_info),
+                key: const ValueKey('video-info'),
+              ),
+              PanelButton(
+                'Fullscreen',
+                _openFull,
+                key: const ValueKey('video-fullscreen'),
+                semanticLabel: 'Show the game video fullscreen',
+              ),
+            ],
+          ],
+        ),
         SizedBox(height: t.space('x1')),
         AspectRatio(
           aspectRatio: widget.policy.aspect,
-          child: Container(
-            key: const ValueKey('video-box'),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: t.color('inset'),
-              borderRadius: BorderRadius.circular(t.radius('lg')),
-              border: Border.all(color: t.color('line')),
-            ),
-            child: inner,
-          ),
+          child: _picture(context, big: false),
         ),
       ],
     );
@@ -204,4 +344,58 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
       ),
     ),
   );
+}
+
+/// Fullscreen route: the same picture on the whole window; Escape, a tap or the button closes it.
+class _FullView extends StatelessWidget {
+  const _FullView({
+    required this.tick,
+    required this.picture,
+    required this.onClose,
+  });
+  final ValueNotifier<int> tick;
+  final Widget Function(BuildContext, {required bool big}) picture;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    return Focus(
+      autofocus: true,
+      onKeyEvent: (_, e) {
+        if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.escape) {
+          onClose();
+          return KeyEventResult.handled;
+        }
+        return KeyEventResult.ignored;
+      },
+      child: ColoredBox(
+        color: t.color('bg'),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onClose,
+                child: ListenableBuilder(
+                  listenable: tick,
+                  builder: (c, _) => picture(c, big: true),
+                ),
+              ),
+            ),
+            Positioned(
+              top: t.space('x3'),
+              right: t.space('x3'),
+              child: PanelButton(
+                'Close',
+                onClose,
+                key: const ValueKey('video-full-close'),
+                semanticLabel: 'Leave fullscreen',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

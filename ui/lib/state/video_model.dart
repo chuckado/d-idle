@@ -27,7 +27,12 @@ class VideoPolicy {
     this.retryAfter = const Duration(seconds: 5),
     this.noFeedRetryAfter = const Duration(seconds: 30),
     this.aspect = 4 / 3,
+    this.stallAfter = const Duration(seconds: 6),
   });
+
+  /// An open stream that delivers no frame for this long is called stalled, then closed and opened again (the server
+  /// can hold a connection open while the game has no picture; U: not seen live).
+  final Duration stallAfter;
 
   /// No input for this long: the stream is closed until the next input.
   final Duration idleAfter;
@@ -82,9 +87,16 @@ class VideoModel extends ChangeNotifier {
   Uint8List? frame;
   int framesShown = 0, framesDropped = 0;
 
+  /// True while an open stream has been silent for [VideoPolicy.stallAfter]; cleared by the next frame.
+  bool stalled = false;
+
+  /// True from a failure or stall that follows a live picture until the next frame: the panel keeps the last frame
+  /// under a "Reconnecting" note instead of blanking.
+  bool reconnecting = false;
+
   bool _visible = false, _focused = false, _disposed = false;
   StreamSubscription<Uint8List>? _sub;
-  Timer? _idle, _retry;
+  Timer? _idle, _retry, _stall;
   DateTime _lastShown = DateTime.fromMillisecondsSinceEpoch(0);
 
   bool get wanted => _visible && _focused && _sinceInput() < policy.idleAfter;
@@ -112,6 +124,8 @@ class VideoModel extends ChangeNotifier {
     if (!wanted) {
       _retry?.cancel();
       _retry = null;
+      _stall?.cancel();
+      stalled = reconnecting = false;
       _close();
       state = VideoState.stopped; // a refocus asks the server afresh
       frame = null; // do not hold a frame while stopped
@@ -154,6 +168,7 @@ class VideoModel extends ChangeNotifier {
           onError: (Object e) {
             if (_sub != s) return;
             _close();
+            reconnecting = frame != null && e is! NoFeed;
             if (e is NoFeed) {
               state = VideoState.noFeed;
               detail = e.status == 404
@@ -171,6 +186,7 @@ class VideoModel extends ChangeNotifier {
           onDone: () {
             if (_sub != s) return;
             _close();
+            reconnecting = frame != null;
             state = VideoState.error;
             detail = 'The stream ended.';
             notifyListeners();
@@ -178,9 +194,23 @@ class VideoModel extends ChangeNotifier {
           },
         );
     _sub = s;
+    _armStall();
+  }
+
+  void _armStall() {
+    _stall?.cancel();
+    _stall = Timer(policy.stallAfter, () {
+      if (_sub == null || _disposed) return;
+      stalled = true;
+      reconnecting = frame != null;
+      notifyListeners();
+      _close(); // open again: a half-dead connection does not recover by itself
+      _start();
+    });
   }
 
   void _onFrame(Uint8List f) {
+    _armStall(); // any part, shown or dropped, proves the stream is alive
     final t = _now();
     if (t.difference(_lastShown) < policy.frameInterval) {
       framesDropped++; // behind or faster than the cap: the newest wins, the rest is dropped
@@ -189,6 +219,7 @@ class VideoModel extends ChangeNotifier {
     _lastShown = t;
     frame = f;
     framesShown++;
+    stalled = reconnecting = false;
     state = VideoState.live;
     notifyListeners();
   }
@@ -203,6 +234,7 @@ class VideoModel extends ChangeNotifier {
     _disposed = true;
     _idle?.cancel();
     _retry?.cancel();
+    _stall?.cancel();
     _close();
     super.dispose();
   }
