@@ -22,6 +22,8 @@ owns:
   - "docs/ui/window-rc"
   - "ui/tools"
   - "ui/lib/app.dart"
+  - "ui/lib/shot.dart"
+  - "docs/ui-rc.md"
   - "ui/macos/Runner/MainFlutterWindow.swift"
 exclusive: []
 contracts: []

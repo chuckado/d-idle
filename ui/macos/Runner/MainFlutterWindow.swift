@@ -34,6 +34,10 @@ class MainFlutterWindow: NSWindow {
         }
       }
     }
+    // test aid: D2_FULLSCREEN=1 enters the native full screen 1 s after start (the window run checks Live in it)
+    if ProcessInfo.processInfo.environment["D2_FULLSCREEN"] == "1" {
+      DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { self.toggleFullScreen(nil) }
+    }
     // test aid: D2_AUTOCLOSE=<seconds> runs the same path as the red close button (performClose); the app must then quit
     if let s = ProcessInfo.processInfo.environment["D2_AUTOCLOSE"], let secs = Double(s) {
       DispatchQueue.main.asyncAfter(deadline: .now() + secs) { self.performClose(nil) }
