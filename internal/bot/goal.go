@@ -1447,7 +1447,7 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 			return nil
 		}
 		hops, err := r.d.Mover.Route(cur, target) // nav owns the exit graph, with its own seen-exit and hint fallbacks
-		if (err != nil || len(hops) == 0) && (r.wpOnly(ctx, cur, target) || r.wpActTown(ctx, cur, target)) {
+		if (err != nil || len(hops) == 0) && (r.wpOnly(ctx, cur, target) || r.wpHub(ctx, cur, target) || r.wpActTown(ctx, cur, target)) {
 			continue
 		}
 		if err != nil || len(hops) == 0 {
@@ -1570,6 +1570,45 @@ func (r *Runner) wpOnly(ctx context.Context, cur, target int) bool {
 		return false
 	}
 	r.markTouched(snap, cur, target)
+	return true
+}
+
+// wpHub is the way back from a level that only a waypoint leaves (the Arcane Sanctuary, linked by a portal object) to a
+// target that has no waypoint of its own (Halls of the Dead 3, V run 20261213-145031: a Sorceress at clvl 22 farmed the
+// Sanctuary first, then the Cube chunk failed "no route from Arcane Sanctuary (74) to Halls of the Dead Level 3 (60)"
+// and parked). It takes the waypoint of the level with a known walk to target that has the fewest hops, never one
+// that failed lately. The rule reads no class: Plan.Waypoints and the route graph are data. It reports whether the hero moved.
+func (r *Runner) wpHub(ctx context.Context, cur, target int) bool {
+	if !r.e.Tune.Nav.UseWaypoints || !r.d.Plan.Waypoints[cur] {
+		return false
+	}
+	snap := r.latest()
+	r.loop.wp.init()
+	best, bestN := 0, 1<<30
+	for w := range r.d.Plan.Waypoints {
+		if w == cur || w == target || !r.d.Plan.Waypoints[w] || r.e.Clock.Now().Before(r.loop.wp.failed[wpKey{diffOf(snap), w}]) {
+			continue
+		}
+		hops, err := r.d.Mover.Route(w, target)
+		if err != nil || len(hops) == 0 {
+			continue
+		}
+		if len(hops) < bestN || (len(hops) == bestN && w < best) {
+			best, bestN = w, len(hops)
+		}
+	}
+	if best == 0 {
+		return false
+	}
+	if err := r.d.Mover.TakeWaypoint(ctx, best); err != nil {
+		r.e.Log.Info("wp: hub not usable", "from", cur, "to", best, "err", err)
+		r.loop.wp.failed[wpKey{diffOf(snap), best}] = r.e.Clock.Now().Add(wpFailedFor)
+		return false
+	}
+	if err := r.waitArea(ctx, best, 30*time.Second); err != nil {
+		return false
+	}
+	r.markTouched(snap, cur, best)
 	return true
 }
 
