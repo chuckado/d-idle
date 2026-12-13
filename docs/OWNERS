@@ -1045,6 +1045,7 @@ internal/bot/plan_farmband.go  credit-runner  farmgates
 internal/bot/plan_farmband.go  credit-runner  nofallback
 internal/bot/plan_farmband.go  credit-runner  past30b
 internal/bot/plan_farmband_late_test.go  credit-runner  bandfix
+internal/bot/plan_farmband_late_test.go  credit-runner  casterband
 internal/bot/plan_farmband_nm_test.go  credit-runner  past30b
 internal/bot/plan_farmband_test.go  credit-runner  nofallback
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019
@@ -1363,12 +1364,14 @@ internal/plandata/farmband.go  credit-runner  bandfix
 internal/plandata/farmband.go  credit-runner  farmgates
 internal/plandata/farmband.go  credit-runner  past30b
 internal/plandata/farmband.json  credit-runner  bandfix
+internal/plandata/farmband.json  credit-runner  casterband
 internal/plandata/farmband.json  credit-runner  past30b
 internal/plandata/farmband.json  credit-runner  w-barb019
 internal/plandata/farmband.json  credit-runner  w-barb019c
 internal/plandata/farmband.json  credit-runner  w-barb019d
 internal/plandata/farmband_gates_test.go  credit-runner  farmgates
 internal/plandata/farmband_gates_test.go  credit-runner  past30b
+internal/plandata/farmband_test.go  credit-runner  casterband
 internal/plandata/farmband_test.go  credit-runner  w-barb019
 internal/plandata/farmband_test.go  credit-runner  w-barb019c
 internal/plandata/farmband_test.go  credit-runner  w-barb019d

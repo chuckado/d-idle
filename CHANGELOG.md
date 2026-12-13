@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- casterband: SME caster band for all families, Barbarian band overlap fixed (hash 06c3ea44b075) <!--sg:agent/casterband-->
 - act2 cube/amulet drill rows set combat.arrivalRowOff 1 (confirmed GREEN 3/3 on lab engine) <!--sg:agent/act2-cube-amulet-triage-->
 - land019 piece 10: Act 2 Elder Side damage and Duriel aura findings (elsidedmg, durielaura) <!--sg:agent/land019-p10-->
 - land019 piece 9: pinFight wired into the fight loop and Act 2 threat from the Run column <!--sg:agent/land019-p9-->

@@ -527,6 +527,7 @@
 | uifixture | proposed | - | `tools/uishots/`<br>`docs/research/data/bake-flutter/` | - |
 | uitrip | proposed | - | `docs/research/ui-tripwires-2026-12-13.md`<br>`ui/test/tripwire_test.dart` | - |
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| casterband | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/bot/plan_farmband_late_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -586,6 +587,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ce00e7899 12-13 12:19 `Merge agent/casterband: casterband: SME caster band for all families, Barbarian band overlap fixed (hash 06c3ea44b075)` (casterband)
 - 86b57f0cb 12-13 12:19 `Merge agent/act2-cube-amulet-triage: act2 cube/amulet drill rows set combat.arrivalRowOff 1 (confirmed GREEN 3/3 on lab engine)` (act2-cube-amulet-triage)
 - 4729c22ef 12-13 03:03 `Merge agent/land019-p10: land019 piece 10: Act 2 Elder Side damage and Duriel aura findings (elsidedmg, durielaura)` (land019-p10)
 - 3c4a106f0 12-13 02:54 `land019 piece 10: Act 2 Elder Side damage and Duriel aura findings (elsidedmg, durielaura)` (-)
@@ -595,5 +597,4 @@
 - 5e041126d 12-13 01:39 `land019 piece 9a: merge agent/pinwire (pinFight from the fight loop, TASK-74319)` (-)
 - f4cfc898a 12-13 01:06 `Merge agent/act2fix3: Merge branch 'main' into TASK-74362` (act2fix3)
 - 13526c768 12-13 01:06 `Merge agent/land019-p8: Merge branch 'main' into TASK-74356` (land019-p8)
-- 8dfe2b387 12-13 01:04 `Merge branch 'main' into TASK-74362` (-)
 <!-- statusgen:end -->
