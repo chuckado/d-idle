@@ -287,8 +287,8 @@
   "table": "barbarian_melee_normal30",
   "class": "barbarian",
   "clvl": 12,
-  "profile": "Double Swing",
-  "plan": "Double Swing",
+  "profile": "Bash",
+  "plan": "Bash",
   "best": "Bash",
   "agree": true
  },
@@ -305,9 +305,9 @@
   "table": "barbarian_melee_normal30",
   "class": "barbarian",
   "clvl": 24,
-  "profile": "Frenzy",
-  "plan": "Frenzy",
-  "best": "Frenzy",
+  "profile": "Double Swing",
+  "plan": "Double Swing",
+  "best": "Bash",
   "agree": true
  },
  {

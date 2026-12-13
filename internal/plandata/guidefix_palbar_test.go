@@ -1,9 +1,11 @@
 package plandata_test
 
 import (
+	"encoding/json"
 	"testing"
 
 	"d2lod-bot/internal/leveler"
+	"d2lod-bot/internal/plandata"
 )
 
 // skillsAt returns the cumulative points per skill after the rows up to and including clvl.
@@ -49,7 +51,7 @@ func TestPaladinV2ConcentrationWithHammer(t *testing.T) {
 
 // guidefix-pal-bar, amended by barbshouts (owner approval 2026-12-04): the Barbarian default still follows the Singer
 // start (Bash, Axe Mastery, Double Swing from 6), but it now buys the shouts and Frenzy its own combat profile names
-// (Howl and Shout as prerequisites by 13, Double Throw at 14, Battle Orders at 30, Frenzy from 24), so no setup write
+// (Howl and Shout as prerequisites by 13, Double Throw at 14, Battle Orders at 24, Frenzy from 25), so no setup write
 // is needed. No Increased Stamina or Iron Skin.
 func TestBarbarianMeleeSingerRoute(t *testing.T) {
 	const table = "barbarian_melee_normal30"
@@ -73,12 +75,9 @@ func TestBarbarianMeleeSingerRoute(t *testing.T) {
 	if g := skillsAt(t, table, 11); g["Double Swing"] != 6 {
 		t.Errorf("clvl 11: Double Swing %d, want 6", g["Double Swing"])
 	}
-	// 0.1.9 spec D4: two one-handers from clvl 24 (Frenzy reqlevel 24, 6th point at 29), Battle Orders waits to clvl 30.
-	if g := skillsAt(t, table, 24); g["Frenzy"] != 1 || g["Battle Orders"] != 0 {
-		t.Errorf("clvl 24: Frenzy %d Battle Orders %d, want 1 and 0", g["Frenzy"], g["Battle Orders"])
-	}
-	if g := skillsAt(t, table, 29); g["Frenzy"] != 6 || g["Battle Orders"] != 0 {
-		t.Errorf("clvl 29: Frenzy %d Battle Orders %d, want 6 and 0", g["Frenzy"], g["Battle Orders"])
+	// 0.1.9 spec D4 amended by the SME review and the owner: Battle Orders at 24, Frenzy from 25 (TestBarbarianBattleOrdersAt25AndMainAttack).
+	if g := skillsAt(t, table, 29); g["Frenzy"] != 5 || g["Battle Orders"] != 1 {
+		t.Errorf("clvl 29: Frenzy %d Battle Orders %d, want 5 and 1", g["Frenzy"], g["Battle Orders"])
 	}
 	if g := skillsAt(t, "paladin-normal30", 22); g["Blessed Aim"] != 1 {
 		t.Errorf("other class table moved: paladin-normal30 clvl 22 %v", g)
@@ -99,5 +98,48 @@ func TestBarbarianMeleeSingerRoute(t *testing.T) {
 func TestBarbarianFrenzyGuideUntouched(t *testing.T) {
 	if g := skillsAt(t, "barbarian_frenzy_guide", 30); g["Frenzy"] < 5 || g["Battle Orders"] != 1 {
 		t.Errorf("frenzy guide at 30: %v", g)
+	}
+}
+
+// SME review 2026-12-10 (S) with the owner decision "Battle Orders first": Battle Orders at 24, Frenzy from 25, Double Swing is the main attack only from clvl 18 (the first
+// tier with two weapons; T10 keeps the shield and Bash). Totals at clvl 30 stay; another class' table is untouched.
+func TestBarbarianBattleOrdersAt25AndMainAttack(t *testing.T) {
+	const table = "barbarian_melee_normal30"
+	if g := skillsAt(t, table, 24); g["Frenzy"] != 0 || g["Battle Orders"] != 1 {
+		t.Errorf("clvl 24: %v, want Frenzy 0 Battle Orders 1", g)
+	}
+	if g := skillsAt(t, table, 25); g["Frenzy"] != 1 || g["Battle Orders"] != 1 {
+		t.Errorf("clvl 25: %v, want Frenzy 1 Battle Orders 1", g)
+	}
+	if g := skillsAt(t, table, 30); g["Frenzy"] != 6 || g["Battle Orders"] != 1 {
+		t.Errorf("clvl 30: %v, want Frenzy 6 Battle Orders 1", g)
+	}
+	raw, err := plandata.FS.ReadFile("build-" + table + ".json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var b struct {
+		MainAttack []struct {
+			FromClvl  int    `json:"from_clvl"`
+			UntilClvl int    `json:"until_clvl"`
+			Skill     string `json:"skill"`
+		} `json:"main_attack"`
+	}
+	if err := json.Unmarshal(raw, &b); err != nil {
+		t.Fatal(err)
+	}
+	for clvl, want := range map[int]string{1: "Bash", 12: "Bash", 17: "Bash", 18: "Double Swing", 23: "Double Swing", 24: "Double Swing", 25: "Frenzy"} {
+		got := ""
+		for _, m := range b.MainAttack {
+			if clvl >= m.FromClvl && clvl <= m.UntilClvl {
+				got = m.Skill
+			}
+		}
+		if got != want {
+			t.Errorf("main attack at clvl %d: %q, want %q", clvl, got, want)
+		}
+	}
+	if g := skillsAt(t, "sorceress_fire_normal30", 25); g["Battle Orders"] != 0 {
+		t.Errorf("other class table moved: %v", g)
 	}
 }

@@ -129,7 +129,7 @@ func TestActGatePaladin18AndMeleeArchetypeUnchanged(t *testing.T) {
 	if sor.Level != 18 || sor.LevelMerc != 18 {
 		t.Errorf("sorceress %+v", sor)
 	}
-	if bar.Level != 15 || bar.LevelMerc != 14 || bar.RequiresRetreat {
+	if bar.Level != 16 || bar.LevelMerc != 15 || bar.RequiresRetreat {
 		t.Errorf("melee archetype (barbarian) %+v", bar)
 	}
 	// an archetype class without a row of its own still reads the archetype (the Amazon, two classes)
@@ -138,7 +138,7 @@ func TestActGatePaladin18AndMeleeArchetypeUnchanged(t *testing.T) {
 	}
 }
 
-// 0.1.9 Barbarian card: its own PROVISIONAL class row (15 / 14 with a merc, SME answer d), distinct from the archetype.
+// 0.1.9 Barbarian card: its own PROVISIONAL class row (SME answer d; 16 / 15 with a merc since the SME review 2026-12-10), distinct from the archetype.
 func TestActGateBarbarianOwnRow(t *testing.T) {
 	bar, err := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
 	if err != nil {
@@ -148,7 +148,7 @@ func TestActGateBarbarianOwnRow(t *testing.T) {
 	if !bar.Provisional || arch.Provisional {
 		t.Errorf("barbarian %+v archetype %+v: want a provisional class row over an unflagged archetype", bar, arch)
 	}
-	if bar.Level != 15 || bar.LevelMerc != 14 || bar.Potions != 6 || !bar.Torso || bar.RequiresRetreat {
+	if bar.Level != 16 || bar.LevelMerc != 15 || bar.Potions != 6 || !bar.Torso || bar.RequiresRetreat {
 		t.Errorf("barbarian %+v", bar)
 	}
 }
@@ -164,6 +164,48 @@ func TestActGateWithLevel(t *testing.T) {
 		}
 		if got := g.WithLevel(11); got.Level != 11 || got.LevelMerc != 11 || got.Potions != g.Potions || got.Torso != g.Torso {
 			t.Fatalf("%s: WithLevel(11) = %+v", class, got)
+		}
+	}
+}
+
+// SME review 2026-12-10 (S): the Barbarian row is 16 / 15 with a merc, life 260, 6 potions, 3 antidotes and two weapons; it stays
+// provisional. The Sorceress row and the melee archetype carry none of the new requirements.
+func TestActGateBarbarianSMEReviewRow(t *testing.T) {
+	bar, err := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if bar.Level != 16 || bar.LevelMerc != 15 || bar.MinLife != 260 || bar.Potions != 6 || bar.Antidotes != 3 || !bar.TwoWeapons || !bar.Provisional {
+		t.Errorf("barbarian row %+v", bar)
+	}
+	for _, c := range [][2]string{{"caster", "sorceress"}, {"melee", "amazon"}} {
+		g, _ := ActGateFor(GateAndariel, "normal", c[0], c[1])
+		if g.MinLife != 0 || g.Antidotes != 0 || g.TwoWeapons {
+			t.Errorf("%s row %+v carries the Barbarian requirements", c[1], g)
+		}
+	}
+	ready := ActHero{Level: 16, Potions: 6, Torso: true, MaxLife: 270, Antidotes: 3, TwoWeapons: true}
+	if s := bar.Short(ready); len(s) != 0 {
+		t.Errorf("ready hero is short: %+v", s)
+	}
+	merc := ready
+	merc.Level, merc.MercAlive = 15, true
+	if s := bar.Short(merc); len(s) != 0 {
+		t.Errorf("clvl 15 with a merc is short: %+v", s)
+	}
+	for code, h := range map[string]ActHero{
+		"gate_level":     {Level: 15, Potions: 6, Torso: true, MaxLife: 270, Antidotes: 3, TwoWeapons: true},
+		"gate_life":      {Level: 16, Potions: 6, Torso: true, MaxLife: 259, Antidotes: 3, TwoWeapons: true},
+		"gate_antidotes": {Level: 16, Potions: 6, Torso: true, MaxLife: 270, Antidotes: 2, TwoWeapons: true},
+		"gate_weapons":   {Level: 16, Potions: 6, Torso: true, MaxLife: 270, Antidotes: 3},
+		"gate_potions":   {Level: 16, Potions: 5, Torso: true, MaxLife: 270, Antidotes: 3, TwoWeapons: true},
+	} {
+		found := false
+		for _, s := range bar.Short(h) {
+			found = found || s.Code == code
+		}
+		if !found {
+			t.Errorf("%s: hero %+v not short of it: %+v", code, h, bar.Short(h))
 		}
 	}
 }
