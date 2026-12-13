@@ -32,7 +32,7 @@ Other pieces that already exist and matter later: a lossless delta feed `/stream
 
 ## 3. Method and what is NOT real (read this before the numbers)
 
-- No game was started and no screen captured. I have no recorded d2d frames in the repo (the probe frames stayed on the builder, never committed, S). I wrote a synthetic 800x600 sequence at 25 fps, 400 frames (`genframes.go`): isometric noisy ground that scrolls by whole pixels, a river, a hero, six wandering monsters, spell blobs, a HUD with orbs and belt, and an inventory-like panel; four scenes of 100 frames (idle, walk, fight, panel).
+- No game was started and no screen captured. I have no recorded d2d frames in the repo (the probe frames stayed on the builder, never committed, S). I wrote a synthetic 800x600 sequence at 25 fps, 400 frames (`genframes.go.txt`): isometric noisy ground that scrolls by whole pixels, a river, a hero, six wandering monsters, spell blobs, a HUD with orbs and belt, and an inventory-like panel; four scenes of 100 frames (idle, walk, fight, panel).
 - Calibration: the ground noise amplitude is set so the mean Go JPEG q72 frame is 69 KB, matching the real d2d frames measured earlier (68 to 79 KB at q72, flat across idle, walk and fight; `docs/probes/video-feed-2026-11-15.md`, S). So the JPEG numbers are a reasonable stand-in (JPEG size does not depend on motion). The H.264 numbers are NOT: my ground texture is deterministic per world pixel and the camera moves by whole pixels, so motion compensation finds exact matches. Real frames have lit and animated ground, translucent missiles and monsters in every tile. Treat H.264 sizes as a best case (U); the real lossless delta codec needed about 50 KB per walking frame on real frames (S), which suggests real H.264 would also be several times larger than mine on walking frames.
 - Machine: the worker host (16 cores, 64 GB), everything under `nice -n 19`, one run at a time, temp files in `/tmp/vs` deleted at the end. CPU is user+sys of the process (Go: `getrusage`; ffmpeg: shell `time`, minus a 0.21 s baseline for reading 400 PPM files). the worker host's other load was not controlled, so read CPU as +/- 20 %.
 - Quality match: SSIM over the whole sequence against the lossless source, all three YUV444 (`ssim` filter, "All" value), not a subjective test.
@@ -40,10 +40,10 @@ Other pieces that already exist and matter later: a lossless delta feed `/stream
 Reproduce (all from `docs/research/data/video-spike/`):
 
 ```
-go run genframes.go -out /tmp/vs/frames -n 100 -noise 10
-nice -n 19 go run jpegsize.go -dir /tmp/vs/frames -q 35,50,65,72,85,92 -reps 2     # Go image/jpeg, size and CPU
+cp genframes.go.txt genframes.go && go run genframes.go -out /tmp/vs/frames -n 100 -noise 10
+cp jpegsize.go.txt jpegsize.go && nice -n 19 go run jpegsize.go -dir /tmp/vs/frames -q 35,50,65,72,85,92 -reps 2     # Go image/jpeg, size and CPU
 nice -n 19 ./ffcompare.sh /tmp/vs/frames /tmp/vs/enc                                 # ffmpeg mjpeg, x264, VAAPI, NVENC
-go run relaybench.go -size 69000 -fps 25 -clients 3 -secs 6                         # relay half only
+cp relaybench.go.txt relaybench.go && go run relaybench.go -size 69000 -fps 25 -clients 3 -secs 6                         # relay half only
 ```
 
 ## 4. Numbers
@@ -81,7 +81,7 @@ Frame sizes: MJPEG sizes do not depend on fps. H.264 frames grow as fps falls (l
 
 At 25 fps the real recordings measured 1.78 MB/s for JPEG q72 (S, probe doc) and 1.9 MB/s in the sandbox (S, viewer-fps), which agrees with 1.73 here. Three viewers triple the server-to-viewer bytes (5.1 MB/s, V, section 4.3); the capture and encode are shared and do not triple. 14 Mbit/s is fine on a LAN or loopback (the app and the bot are on the same machine in the normal case, ADR 0032) and heavy over a phone tunnel.
 
-### 4.3 Relay half only (V, `relaybench.go`: same multipart framing as `video.go`, 69 KB parts, loopback)
+### 4.3 Relay half only (V, `relaybench.go.txt`: same multipart framing as `video.go`, 69 KB parts, loopback)
 
 | Case | Result |
 |---|---|

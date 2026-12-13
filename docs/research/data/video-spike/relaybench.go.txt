@@ -4,8 +4,8 @@
 // like cmd/d2watch/stream.go and internal/watch/video.go (header, Content-Length, body, CRLF, Flush), from a
 // pre-encoded JPEG held in memory, to N loopback clients. It reports frames/s delivered and the server process CPU.
 //
-//	go run relaybench.go -size 69000 -fps 25 -clients 1 -secs 10      (paced)
-//	go run relaybench.go -size 69000 -fps 0  -clients 1 -secs 5       (unpaced: theoretical ceiling over loopback)
+//	go run relaybench.go.txt -size 69000 -fps 25 -clients 1 -secs 10      (paced)
+//	go run relaybench.go.txt -size 69000 -fps 0  -clients 1 -secs 5       (unpaced: theoretical ceiling over loopback)
 package main
 
 import (

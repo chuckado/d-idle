@@ -4,7 +4,7 @@
 // d2dview's tap path does) and reports mean and p95 bytes per frame per scene and per quality, plus the CPU time
 // of one encode (process user+sys CPU, single goroutine, frames already in memory as *image.RGBA).
 //
-//	nice -n 19 go run jpegsize.go -dir /tmp/vs/frames -q 50,65,72,85
+//	nice -n 19 go run jpegsize.go.txt -dir /tmp/vs/frames -q 50,65,72,85
 package main
 
 import (
