@@ -19,8 +19,10 @@ verified: U
 owns:
   - "docs/ui-test-howto.md"
   - "ui/tools/testkit.sh"
+  - "ui/tools/testkit_proxy.py"
 exclusive: []
 contracts: []
+result: "dmg 0.1.8 built on the lab Mac (sha256 0e5351ff...3716c, 9.3 MB), testkit.sh + testkit_proxy.py run the app on fixture data with placeholder vault art, screenshots of Live, Vault, Hero, Quests checked in the real window on the lab Mac; real-bot path not run (verified live: fixture only)."
 ---
 
 ## Description
@@ -31,7 +33,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 dmg built from merged main, size and sha256 recorded
-- [ ] #2 testkit.sh runs the app with fixture data and vault art, screenshots checked
-- [ ] #3 docs/ui-test-howto.md one page
+- [x] #1 dmg built from merged main, size and sha256 recorded
+- [x] #2 testkit.sh runs the app with fixture data and vault art, screenshots checked
+- [x] #3 docs/ui-test-howto.md one page
 <!-- AC:END -->
