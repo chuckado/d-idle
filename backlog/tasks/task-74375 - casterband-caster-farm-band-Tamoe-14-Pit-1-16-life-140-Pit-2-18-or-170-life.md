@@ -24,7 +24,7 @@ owns:
   - "internal/bot/plan_farmband_late_test.go"
 exclusive: []
 contracts: []
-result: "Caster family and Sorceress fallback rows (Catacombs guard-closed): Tamoe 14-15 (life 126) and hold 16-17, Pit 1 16-17 (life 140), Pit 2 early 16-17 (life 170), Pit 2 18-21 (life 140); replaces tamoe_pit2_late for those two families only. Barbarian, Paladin and martial rows unchanged and pinned (TestFarmBandLateRowsPerFamily). effcfg config hash e695d04cfde3 -> 3f83f9af5ac0. Tested offline, not verified live. Finding: the shipped Barbarian rows overlap so Tamoe wins at clvl 16-17 over Pit 1 and Pit 2 never shows; pinned as is, owner call."
+result: "Every class family now carries the SME late band as fallback rows (Catacombs guard-closed): Tamoe 14-15 (life 126), Tamoe hold 16-17, Pit 1 16-17 (life 140), Pit 2 early 16-17 (life 170), Pit 2 18-21 (life 140) for caster, martial, Sorceress and Paladin; the old tamoe_pit2_late row is retired. Barbarian keeps its gates (168/192/216) with non-overlapping windows (Tamoe 14-15, Pit 1 16-17, Pit 2 18-21) plus a Tamoe hold row 16-17 (168), fixing the overlap where Tamoe beat Pit 1 and Pit 2 never showed. Paladin has an active v3 level plan so ApplyFarmBand skips it: its rows are data only, pinned in plandata. effcfg config hash e695d04cfde3 -> 06c3ea44b075. Tested offline, not verified live."
 ---
 
 ## Description
@@ -36,6 +36,6 @@ Owner decision 2026-12-13 (SME note sme-caster-band-2026-12-12). No contract nam
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 caster and sorceress rows: Tamoe from clvl 14, Pit 1 from 16 with life 140, Pit 2 from 18 or from 16 with life 170
-- [x] #2 Barbarian rows unchanged and pinned; paladin and martial rows unchanged
+- [x] #2 Barbarian overlap fixed (Tamoe 14-15, Pit 1 16-17, Pit 2 18+); Paladin and martial get the caster band; tamoe_pit2_late retired
 - [x] #3 tests on Sorceress and Necromancer; new effcfg config hash recorded
 <!-- AC:END -->

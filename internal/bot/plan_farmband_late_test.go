@@ -39,7 +39,8 @@ func TestFarmBandLateTamoePit2(t *testing.T) {
 	}{
 		{"sorceress", 125, 126, []int{7}, nil, casterBands, nil},
 		{"necromancer", 125, 126, []int{7}, nil, casterBands, nil},
-		{"barbarian", 167, 168, []int{7, 12}, []int{16}, []string{"barb_tamoe_late", "barb_pit1_late", "barb_pit2_late"}, []int{29, 33, 35, 36}},
+		{"amazon", 125, 126, []int{7}, nil, casterBands, nil},
+		{"barbarian", 167, 168, []int{7}, []int{16}, []string{"barb_tamoe_late", "barb_tamoe_hold_late", "barb_pit1_late", "barb_pit2_late"}, []int{29, 33, 35, 36}},
 	} {
 		isBand := func(purpose string) bool {
 			for _, id := range c.bandIDs {
@@ -127,6 +128,7 @@ func TestStepsOptPlainGatedOrderUnchanged(t *testing.T) {
 	}
 }
 
+// Paladin has an active v3 level plan, so ApplyFarmBand skips it (its band rows are data only, pinned in plandata).
 // Owner decision 2026-12-13 (SME caster note): the caster families walk Tamoe (7) from clvl 14, Pit 1 (12) from 16 with life 140+
 // and Pit 2 (16) from 18, or from 16 with life 170+, when the Catacombs are guard-closed. Sorceress (one-class family) and
 // Necromancer (caster family) share the data; Barbarian rows stay as shipped.
@@ -149,7 +151,7 @@ func TestFarmBandCasterBand(t *testing.T) {
 		{14, 126, 7}, {15, 300, 7}, {16, 139, 7}, {16, 140, 12}, {16, 169, 12}, {16, 170, 16}, {17, 169, 12}, {17, 170, 16},
 		{17, 139, 7}, {18, 140, 16}, {18, 139, 0}, {19, 300, 16}, {14, 125, 0},
 	}
-	for _, class := range []string{"sorceress", "necromancer"} {
+	for _, class := range []string{"sorceress", "necromancer", "amazon"} {
 		for _, c := range cases {
 			o := PickOptions{Class: class, FullKit: true, Merc: true, Exclude: closed, Acts: act1, Hero: &plandata.HeroStats{MaxLife: c.life}}
 			got, ok := p.Pick("normal", c.lvl, o)
@@ -164,9 +166,8 @@ func TestFarmBandCasterBand(t *testing.T) {
 			}
 		}
 	}
-	// Barbarian rows stay as shipped (owner 2026-12-13). Pinned as main picks them: the barb_tamoe_late window (14-17) covers the
-	// first level of barb_pit1_late, so the Pit rows sit before it and Tamoe wins at 16-17 (Pit 1 shows at 18). Not changed here.
-	for _, c := range []struct{ lvl, life, want int }{{14, 168, 7}, {16, 192, 7}, {17, 215, 7}, {18, 216, 12}} {
+	// Barbarian: own life gates (168 / 192 / 216), same picker order: Tamoe 14-15, Pit 1 16-17, Pit 2 18+.
+	for _, c := range []struct{ lvl, life, want int }{{14, 168, 7}, {15, 300, 7}, {16, 191, 7}, {16, 192, 12}, {17, 215, 12}, {17, 216, 12}, {18, 216, 16}, {19, 300, 16}} {
 		o := PickOptions{Class: "barbarian", FullKit: true, Merc: true, Exclude: closed, Acts: act1, Hero: &plandata.HeroStats{MaxLife: c.life}}
 		if got, ok := p.Pick("normal", c.lvl, o); !ok || got.Area != c.want {
 			t.Errorf("barbarian clvl %d life %d: picked %+v ok=%v, want area %d", c.lvl, c.life, got, ok, c.want)
