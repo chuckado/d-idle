@@ -19,6 +19,7 @@ import (
 func advLim(max int) Limits {
 	l := DefaultLimits
 	l.AllowLinks = true
+	l.LinkScope = "" // these tests exercise the generic link rules
 	l.MaxLinks = max
 	return l
 }
