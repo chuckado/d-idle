@@ -496,6 +496,7 @@
 | flgates2 | proposed | - | `ui/tools`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/initial_section_test.dart`<br>`docs/research/data/bake-flutter` | - |
 | flprogress | proposed | - | `ui/lib/panels/progress_panel.dart`<br>`ui/lib/state/progress_model.dart`<br>`ui/test/progress_test.dart`<br>`ui/test/progress_golden_test.dart`<br>`ui/test/fixtures/history.json`<br>`ui/test/fixtures/points.json`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/macos/progress_panel.png` | - |
 | flactions | proposed | - | `ui/lib/live/action_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/test/actions_test.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/test/quests_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/goldens/` | - |
+| act2tests | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`tools/provingground/scenarios/act2town.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/stepgrounds/steps.json`<br>`cmd/d2bot/mercact2hire_test.go`<br>`internal/bot/mercact2hire_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/act2-tests-2026-12-12.md` | - |
 | land019docs | proposed | - | `docs/watch-api.md` | - |
 | act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -557,6 +558,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e3061f6b3 12-12 21:00 `Merge agent/act2tests: Merge remote-tracking branch 'origin/main' into agent/act2tests` (act2tests)
+- 8a4c82f85 12-12 20:51 `Merge remote-tracking branch 'origin/main' into agent/act2tests` (-)
 - 9c10f436a 12-12 20:38 `Merge agent/act2fix2: act2arrivalknob: combat.arrivalRowOff knob (default off) and Sorceress cube kit for Act 2 drills` (act2fix2)
 - 2785bcfe9 12-12 20:37 `Merge agent/land019-p2: Merge branch 'main' into TASK-54002` (land019-p2)
 - e850eb2c4 12-12 20:35 `Merge branch 'main' into act2arrivalknob` (-)
@@ -565,6 +568,4 @@
 - fa8fea589 12-12 20:25 `Merge remote-tracking branch 'origin/main' into agent/act2fix2` (-)
 - b3a60638e 12-12 20:25 `flactions: live smoke result in the card` (-)
 - 6f925b00b 12-12 20:24 `land019 piece 2: skill caps and the bosscap Needs-you row (stack019 steps 2-4: w-bosscap2, w-capdata4, capbotrule)` (-)
-- 49ec6fbfd 12-12 20:00 `Merge agent/uigates2: flgates2: all-section idle gates, DIDLE_INITIAL_SECTION, blessed pixel refs` (uigates2)
-- 4e07481f4 12-12 20:00 `Merge agent/land019-p1: Merge branch 'main' into TASK-49900` (land019-p1)
 <!-- statusgen:end -->
