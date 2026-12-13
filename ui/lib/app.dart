@@ -23,8 +23,8 @@ import 'panels/video_panel.dart';
 import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
+import 'state/pause_model.dart';
 import 'state/panel_models.dart';
-
 import 'state/progress_model.dart';
 import 'state/video_model.dart';
 import 'theme/tokens.dart';
@@ -37,6 +37,7 @@ class Services {
     required this.session,
     required this.live,
     required this.liveVm,
+    this.pause,
     this.makeVideo,
     this.makeVault,
     this.makeQuests,
@@ -54,17 +55,16 @@ class Services {
     final api = ApiClient(env.addr, tokenSource: env.token);
     final session = Session(api);
     final live = LiveModel(api, session: session);
+    final liveApi = HttpLiveApi(api, questsReferer: questsReferer);
     return Services(
       api: api,
       session: session,
       live: live,
-      liveVm: LiveViewModel(
-        live,
-        HttpLiveApi(api, questsReferer: questsReferer),
-      ),
+      liveVm: LiveViewModel(live, liveApi),
+      pause: PauseModel(() => api.getJson('/api/pause'), liveApi),
       makeVideo: () => HttpFrameSource(api),
       makeVault: () => VaultModel(api, session: session),
-      makeQuests: () => QuestsModel(api, session: session),
+      makeQuests: () => QuestsModel(api, session: session, actions: liveApi),
       makeAlerts: () => AlertsModel(api, session: session),
       makeJournal: () => JournalModel(api, session: session),
       makeLoadout: () => loadoutModel(api, session),
@@ -80,6 +80,9 @@ class Services {
   final Session session;
   final LiveModel live;
   final LiveViewModel liveVm;
+
+  /// The Pause/Resume model of the Live header; null leaves the control out.
+  final PauseModel? pause;
 
   /// The game video source; null leaves the Video panel out of the Live view.
   final FrameSource Function()? makeVideo;
@@ -178,6 +181,7 @@ class Services {
   void start() {
     session.run();
     live.run();
+    pause?.run();
   }
 
   bool _disposed = false;
@@ -190,11 +194,11 @@ class Services {
     _quests?.dispose();
     _alerts?.dispose();
     _journal?.dispose();
+    pause?.dispose();
     _loadout?.dispose();
     _codex?.dispose();
     _characters?.dispose();
     _commands?.dispose();
-
     _progress?.dispose();
     liveVm.dispose();
     live.dispose();
@@ -280,6 +284,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
             content: (c, section) => switch (section) {
               'live' => LivePanel(
                 vm: sv.liveVm,
+                pause: sv.pause,
                 video: sv.makeVideo == null
                     ? null
                     : VideoPanel(source: sv.makeVideo!()),
