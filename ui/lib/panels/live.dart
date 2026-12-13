@@ -8,6 +8,7 @@ import '../effects/glow.dart';
 import '../live/live_view_model.dart';
 import '../live_view/overlay.dart';
 import '../theme/tokens.dart';
+import '../theme/typography.dart';
 import 'section_bits.dart';
 import '../state/health_model.dart';
 import '../state/pause_model.dart';
@@ -70,7 +71,7 @@ class LivePanel extends StatelessWidget {
 
   Widget _card(BuildContext c, Tokens t, double width, bool wide) {
     return DefaultTextStyle(
-      style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+      style: bodyStyle(t),
       child: Container(
         width: width,
         padding: EdgeInsets.all(t.space('x4')),

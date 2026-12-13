@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../data/models.dart';
 import '../state/live_model.dart';
 import '../theme/tokens.dart';
+import '../theme/typography.dart';
 import 'merc_bar.dart';
 
 class HeroPanel extends StatelessWidget {
@@ -28,7 +29,7 @@ class HeroPanel extends StatelessWidget {
       borderRadius: BorderRadius.circular(t.radius('lg')),
       border: Border.all(color: t.color('line')),
     );
-    final style = TextStyle(color: t.color('text'), fontSize: t.type('body'));
+    final style = bodyStyle(t);
     return DefaultTextStyle(
       style: style,
       child: Container(
