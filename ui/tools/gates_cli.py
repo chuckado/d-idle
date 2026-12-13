@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs on the dev box. Turns files into the gate table.
-  gates_cli.py table --measure M.json [--shot NAME=NEW.png:REF.png ...] [--conf gates.conf] [--pre NAME=PASS|FAIL:detail ...]
+  gates_cli.py table --measure M.json [--measure M2.json ...] [--sections a,b,c] [--shot NAME=NEW.png:REF.png ...] [--conf gates.conf] [--pre NAME=PASS|FAIL:detail ...]
   gates_cli.py diff NEW.png REF.png          prints the three percentages
   gates_cli.py bless NEW.png REF.png         copies NEW over REF (HUMAN ONLY; refuses when CI=1)
 Exit 1 on a hard-gate FAIL."""
@@ -29,7 +29,8 @@ def main(argv):
     while i < len(argv):
         k, v = argv[i], argv[i + 1]
         i += 2
-        if k == "--measure": opts["m"] = v
+        if k == "--measure": opts.setdefault("m", []).append(v)
+        elif k == "--sections": opts["sec"] = tuple(x for x in v.split(",") if x)
         elif k == "--shot": shots.append(v)
         elif k == "--pre": pre.append(v)
         elif k == "--conf": conf = v
@@ -38,7 +39,11 @@ def main(argv):
         n, rest = p.split("=", 1)
         st, _, d = rest.partition(":")
         rows.append((n, st, d))
-    rows += g.eval_measure(json.load(open(opts["m"]))) if "m" in opts else []
+    if "m" in opts:
+        merged = {"results": []}
+        for f in opts["m"]:
+            merged["results"] += json.load(open(f)).get("results", [])
+        rows += g.eval_measure(merged, opts.get("sec", g.SECTIONS))
     c = g.read_conf(open(conf).read()) if os.path.exists(conf) else {}
     tl = int(c["pixel_tol_level"]) if c.get("pixel_tol_level") else None
     tp = float(c["pixel_max_pct"]) if c.get("pixel_max_pct") else None

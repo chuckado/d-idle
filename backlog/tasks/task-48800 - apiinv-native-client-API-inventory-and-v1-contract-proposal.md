@@ -1,7 +1,7 @@
 ---
 id: TASK-48800
 title: 'apiinv: native client API inventory and v1 contract proposal'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'
@@ -19,7 +19,10 @@ owns:
   - "docs/research/native-client-api-inventory-2026-12-10.md"
 exclusive: []
 contracts: []
-result: "docs-only inventory of the watch API for a native client; not verified live, no code"
+result: "Closed by owner chat 'all of them' 2026-12-12 (all criteria evidenced on main): docs-only inventory of the watch API for a native client; not verified live, no code"
+evidence: "docs/research/native-client-api-inventory-2026-12-10.md (367 lines, sections at lines 5,14,116,141); merge 28d61e98a 'Merge agent/apiinv'"
+verified: offline
+closed_by: owner 2026-12-12 chat 'all of them'
 ---
 
 ## Description

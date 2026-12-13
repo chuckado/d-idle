@@ -137,11 +137,11 @@ func TestPaladinHammerdinProfile(t *testing.T) {
 	}
 }
 
-// barb1: the Barbarian Frenzy line is a second profile selected by name; the class default stays the Bash, Double Swing
-// and Frenzy-from-18 line, and an unknown Barbarian profile (or another class asking for "frenzy") is an error that names it.
+// barb1: the Barbarian Frenzy line is a second profile selected by name; the class default (0.1.9) is Bash alone to clvl 11, Double Swing from 12
+// and Frenzy-from-24 line, and an unknown Barbarian profile (or another class asking for "frenzy") is an error that names it.
 func TestBarbarianFrenzyProfile(t *testing.T) {
 	def, err := LookupProfile(d2.Barbarian, "")
-	if err != nil || def.Build != "" || def.Bands[0].Attack[0] != "Frenzy" || def.Bands[0].MinLevel != 18 {
+	if err != nil || def.Build != "" || def.Bands[0].Attack[0] != "Frenzy" || def.Bands[0].MinLevel != 24 {
 		t.Fatalf("barbarian default changed: %v %+v", err, def)
 	}
 	fr, err := LookupProfile(d2.Barbarian, "frenzy")

@@ -5,13 +5,13 @@
 | Gate | Kind | Rule |
 |---|---|---|
 | static (format, analyze, test, `pub get --enforce-lockfile`) | HARD | `mac.sh check` |
-| cpu focused (idle) | HARD | <= 10 % of one core (ps cputime delta, 30 s after 60 s settle) |
-| cpu unfocused (Finder active) | HARD | <= 10 % |
-| rss | HARD | <= 250 MB (peak of the two idle scenarios) |
+| cpu focused (idle), per section | HARD | <= 10 % of one core (ps cputime delta, 30 s after 60 s settle), for each of live, vault, quests, alerts, journal, settings (opened by `DIDLE_INITIAL_SECTION`, no keystrokes) |
+| cpu unfocused (Finder active), per section | HARD | <= 10 % |
+| rss, per section | HARD | <= 250 MB (peak of the two idle scenarios of that section) |
 | cpu active | INFO | tab-key presses into our own window; never fails (needs Accessibility, else it reads as idle) |
-| pixel live | INFO until set | real-window capture (`SHOT_OUT`, RepaintBoundary) vs `docs/research/data/bake-flutter/bake-flutter-live.png` |
+| pixel per section | INFO until set | real-window capture (`SHOT_OUT`, RepaintBoundary, `SHOT_SECTION`) vs `docs/research/data/bake-flutter/bake-flutter-live.png` (live) and `gates-<section>.png` (the other five) |
 
-A hard-gate scenario that did not run counts as FAIL. Thresholds live in `gates_lib.py`, tested by `python3 -I ui/tools/test_gates.py` (boundary values, missing data, CLI and `tools/ci/ui-gates.sh` exit codes with a seeded failure).
+A hard-gate scenario that did not run counts as FAIL, a whole section included. `--fast` measures live and vault only (15 s settle, 10 s window). Thresholds live in `gates_lib.py`, tested by `python3 -I ui/tools/test_gates.py` (boundary values, missing data, CLI and `tools/ci/ui-gates.sh` exit codes with a seeded failure).
 
 Pixel diff: a pixel differs at level L when its largest |R,G,B| difference is above L (alpha ignored); the table prints the percent over 0, 2 and 10. `gates.conf` holds the tolerance (`pixel_tol_level`, `pixel_max_pct`); it is UNSET (owner decision pending), so the rows are INFO. A size mismatch is reported (FAIL once a tolerance is set).
 `gates_cli.py diff NEW REF` prints the percentages. `gates_cli.py bless NEW REF` copies a capture over a reference; humans only, it refuses when `CI` is set and no workflow may call it.

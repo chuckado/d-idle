@@ -2,7 +2,7 @@
  "version": "didle.geartiers/1",
  "class": "Barbarian",
  "source": "U: item codes from memory of the 1.14d base tables (reqstr listed in the test geartier_barbarian_test.go), axe class because the default table buys Axe Mastery; strength budget from the default table at its clvl (30 base, 45 from clvl 14, 60 from clvl 24). Card barbarianfull (2410). Fixed, never earned: SETUP-EQUIPPED",
- "note": "Fixed Normal gear tiers for the Barbarian arena (card barbarianfull). quality 0 is the code's normal quality.",
+ "note": "Fixed Normal gear tiers for the Barbarian arena (card barbarianfull). quality 0 is the code's normal quality. From clvl 12 the main attack is Double Swing and from 24 Frenzy; both need a melee item in BOTH hands (decomp80, V run), so T18, T24 and T30 hold two one-handed weapons and no shield (0.1.9 Barbarian card); T10 plays Bash and keeps the shield.",
  "tiers": {
   "T10": {
    "clvl": 10,
@@ -77,7 +77,7 @@
     },
     {
      "slot": "lhand",
-     "code": "lrg"
+     "code": "2ax"
     },
     {
      "slot": "torso",
@@ -133,7 +133,7 @@
     },
     {
      "slot": "lhand",
-     "code": "kit"
+     "code": "mpi"
     },
     {
      "slot": "torso",
@@ -189,7 +189,7 @@
     },
     {
      "slot": "lhand",
-     "code": "kit"
+     "code": "mpi"
     },
     {
      "slot": "torso",
