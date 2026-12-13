@@ -54,6 +54,7 @@ class AlertsPanel extends StatelessWidget {
                   ),
                 ),
                 if (!v.open && v.teaser.isNotEmpty) _Note(v.teaser),
+                if (v.consent.isNotEmpty) _Note(v.consent),
                 if (rows.isEmpty)
                   const _Note(
                     'No alerts. The bot will list anything it raises here.',
@@ -101,6 +102,7 @@ class _Row extends StatelessWidget {
     final tone = switch (r.severity) {
       'alarm' => 'bad',
       'warn' => 'warn',
+      'good' => 'good',
       _ => 'textDim',
     };
     final kind = r.kind.isEmpty ? '' : '${r.kind}  -  ';

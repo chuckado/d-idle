@@ -844,6 +844,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-build.md](ui-build.md): Building and measuring ui/ (the Flutter window) (status: current (card uisdk, TASK-69108, first slice). Plan: flutter-app-week-one-plan. Tags: V = run on the lab...)
 - [ui-design-system.md](ui-design-system.md): d.idle watch UI design system (TASK-228, uidesign) (status: accepted design (user decisions 2026-11-09 in section 13), being implemented in small PRs (section 15)....)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
+- [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: draft, 2026-12-13 (card uirc). Tags: V = read or run this session (source named), S = secondary, U =...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
 
 `ui/`
@@ -1356,6 +1357,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [act2-offline-results-2026-12-10.md](probes/act2-offline-results-2026-12-10.md): Act 2 offline validation, results (2026-12-10) (status: probe result (card act2off). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2; earlier...)
 - [act2-stepexec-drill-2026-11-27.md](probes/act2-stepexec-drill-2026-11-27.md): Act 2 step executor drill (card stepexec1, 2026-11-27) (status: current (lab drill of TASK-976 AC #4; docs/design/stepexec-p9.md is the design).)
 - [act2-tests-2026-12-12.md](probes/act2-tests-2026-12-12.md): Act 2 tests: sail drill, town drill, no auto hire (card act2tests, 2026-12-12) (status: current. Runs are on lab engines with CHEATED setup (stand-in hero, SETUP verbs before the run start,...)
+- [act2-tyrael-linux-2026-12-13.md](probes/act2-tyrael-linux-2026-12-13.md): Tyrael door patch on Linux: root cause and a line-20261209 build (2026-12-13, card tyraellinux) (status: finding. Follow-up to docs/probes/act2-tyrael-rerun-2026-12-13.md (Mac lab GREEN 3/3) and the engineflip...)
 - [actmetrics.md](probes/actmetrics.md): Per-act segment metrics for Proving Ground runs (card actmetrics, 2026-12-02) (status: tool and assert merged with the card; numbers below are from the finished Paladin quests proof...)
 - [admission-differential-2026-11-28.md](probes/admission-differential-2026-11-28.md): Admission differential, 2026-11-28 (card admissiondiff) (status: current. Offline only: no game, no soak, no live run. Tags: V = run today in this worktree, U = not verified.)
 - [akara-handin-click-2026-11-27.md](probes/akara-handin-click-2026-11-27.md): Hand in to Akara (Search for Cain): why a click can be a silent no-op (2026-11-27) (status: read-only code diagnosis, nothing run, sandbox untouched. Tags: V = read in the code at main 388dcc3da...)

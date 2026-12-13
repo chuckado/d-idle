@@ -17,6 +17,39 @@ class ProgressPoint {
   final int level, xp;
 }
 
+/// The progress block of /api/glance and the experience fields of /api/hero (V: internal/watch/glance.go GlanceProgress,
+/// hero.go Hero). Every number is nullable: null means "not known yet" and is never shown as 0.
+class LevelProgress {
+  LevelProgress.from(Map<String, dynamic>? glance, Map<String, dynamic>? hero)
+    : _g = _m(glance?['progress']),
+      _h = hero;
+  final Map<String, dynamic>? _g;
+  final Map<String, dynamic>? _h;
+
+  static Map<String, dynamic>? _m(Object? v) =>
+      v is Map ? v.cast<String, dynamic>() : null;
+  static double? _d(Object? v) => v is num ? v.toDouble() : null;
+
+  Map<String, dynamic>? get _lv => _m(_g?['level']);
+  int? get from => (_lv?['from'] as num?)?.toInt();
+  int? get to => (_lv?['to'] as num?)?.toInt();
+
+  /// Percent through the level; the glance value first, then the hero's.
+  double? get pct => _d(_lv?['pct']) ?? _d(_h?['xpPct']);
+  int? get etaSeconds => (_lv?['etaSeconds'] as num?)?.toInt();
+  double? get xpPerHour => _d(_h?['xpPerHour']) ?? _d(_g?['xpPerHour']);
+  double? get goldPerHour => _d(_g?['goldPerHour']);
+
+  /// Experience per bucket, oldest first (not used as a sparkline: the bucket width is not in the reply, U).
+  List<double> get xpSeries => [
+    for (final x in (_g?['xpSeries'] as List?) ?? const [])
+      if (x is num) x.toDouble(),
+  ];
+
+  bool get isEmpty =>
+      pct == null && xpPerHour == null && goldPerHour == null && from == null;
+}
+
 class ProgressView {
   ProgressView._(this.points, this.statPoints, this.skillPoints);
 

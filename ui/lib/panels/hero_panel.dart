@@ -1,4 +1,4 @@
-// Live hero status panel: placeholder portrait, name and class, life/mana/xp bars, activity, glance sentence, needs.
+// Live hero status panel: class badge, name and class, life/mana/xp bars, activity, glance sentence, needs.
 // Pure function of the model; no animation, so an idle window costs no frames.
 import 'package:flutter/widgets.dart';
 
@@ -137,7 +137,8 @@ class HeroPanel extends StatelessWidget {
   }
 }
 
-/// Placeholder art: a class letter on a disc. No game art.
+/// Class badge: the class initial on a gold-ringed disc. The bot serves no class portrait (/watch/art keys are item, slot, skill
+/// and panel-inv only; V: internal/art/store.go ValidKey), so this is the finished look, not a stand-in.
 class _Portrait extends StatelessWidget {
   const _Portrait({required this.letter, required this.t});
   final String letter;
