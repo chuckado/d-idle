@@ -60,11 +60,21 @@ func (f *Fighter) manaBurnClose(p *d2.Player, hs []Target) bool {
 		return false
 	}
 	for _, t := range hs {
-		if t.Affixes&AffixManaBurn != 0 && t.Dist <= manaBurnReach {
+		if t.drainsMana() && t.Dist <= manaBurnReach {
 			return true
 		}
 	}
 	return false
+}
+
+// drainsMana reports whether the target burns mana on hit: the unique mod, or a monster row with a mana El side part
+// (Specter, Apparition). A row the model cannot read is not a drainer here; the damage side reports it.
+func (t Target) drainsMana() bool {
+	if t.Affixes&AffixManaBurn != 0 {
+		return true
+	}
+	rows, err := resource.ElSideRows(t.Mon)
+	return err == nil && resource.HasElType(rows, "mana")
 }
 
 // antidoteDuration is how long a drunk antidote's poison-resist boost lasts. S: classic D2 antidote is 30 s; the
@@ -125,7 +135,7 @@ func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, 
 		f.info("mana burn: pool draining, backing off", "mana", p.Mana, "max", p.MaxMana)
 		var pts []input.Point
 		for _, h := range hs {
-			if h.Affixes&AffixManaBurn != 0 {
+			if h.drainsMana() {
 				pts = append(pts, input.Point{X: h.Unit.X, Y: h.Unit.Y})
 			}
 		}

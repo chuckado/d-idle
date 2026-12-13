@@ -1,6 +1,9 @@
 package resource
 
 import (
+	"fmt"
+	"strings"
+
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 )
@@ -93,6 +96,12 @@ type Scenario struct {
 	// Sorceress names (Fire Bolt, Staff). WithLadder takes both from a class profile's attack ladder.
 	MainAttack, WeaponSkill string
 	Belt                    int // belt rows
+	// El are the monster's side parts (ElSideRows) and HitsPerSec its landed attacks per second in contact: each hit
+	// rolls the rows' chance, so the expected life and mana loss are chance x mean x hits. Zero HitsPerSec keeps
+	// the scenario without side parts. ElRes is the hero's resist per element type (data.MonElem.Type words).
+	El         []ElSide
+	HitsPerSec float64
+	ElRes      map[string]int
 }
 
 // WithLadder names the main attack and the weapon skill after a profile attack ladder (first rung and the free
@@ -226,6 +235,12 @@ func (w *world) advance(dt float64, contact int) {
 		w.mana = float64(w.sc.MaxMana)
 	}
 	w.life -= float64(contact) * w.sc.MonsterDps * w.sc.Exposure * dt
+	if w.sc.HitsPerSec > 0 && contact > 0 {
+		hits := float64(contact) * w.sc.HitsPerSec * w.sc.Exposure * dt
+		life, mana := ElSideLoss(w.sc.El, w.sc.ElRes)
+		w.life -= hits * life
+		w.mana = max(0, w.mana-hits*mana)
+	}
 	if w.mana < float64(w.rep.MinMana) {
 		w.rep.MinMana = int(w.mana)
 	}
@@ -441,4 +456,62 @@ func LifeCycle(db *data.DB, d data.Difficulty, mlvl int, mons []*data.Monster, w
 		}
 	}
 	return out
+}
+
+// ElSide is one effective El side part of a monster row: what game.exe rolls, not what the columns say.
+type ElSide struct {
+	Type          string // lower case monstats El type: fire cold ltng pois mag mana stam life stun
+	Pct, Min, Max int
+}
+
+// elTypes are the El type words the model knows; an unknown word is an error that names the row, never a silent zero.
+var elTypes = map[string]bool{"fire": true, "cold": true, "ltng": true, "pois": true, "mag": true, "mana": true, "stam": true, "life": true, "stun": true}
+
+// ElSideRows reads the side parts of a monstats row as game.exe applies them (V run, docs/probes/el-slot-numbers-2026-12-11.md
+// Q2 and Q3): a slot with chance 0 or no type never rolls, and slots 2 and 3 take slot 1's min and max (decomp56 D1).
+// Rows of type stun carry a length only and add no damage. Unknown type words return an error naming the row.
+func ElSideRows(m *data.Monster) ([]ElSide, error) {
+	if m == nil {
+		return nil, fmt.Errorf("resource: El side rows of a nil monster row")
+	}
+	var out []ElSide
+	for k, e := range m.Elem {
+		t := strings.ToLower(e.Type)
+		if t == "" || e.Pct <= 0 {
+			continue
+		}
+		if !elTypes[t] {
+			return nil, fmt.Errorf("resource: monster %q El%d has unknown type %q", m.Key, k+1, e.Type)
+		}
+		out = append(out, ElSide{Type: t, Pct: min(e.Pct, 100), Min: m.Elem[0].Min, Max: m.Elem[0].Max})
+	}
+	return out, nil
+}
+
+// HasElType reports whether any row has the El type.
+func HasElType(rows []ElSide, typ string) bool {
+	for _, r := range rows {
+		if r.Type == typ && r.Max > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// ElSideLoss is the expected life and mana lost per landed hit: chance x mean points x (1 - resist%) for the damage
+// types (res maps the type word to the hero's effective resist, missing = 0), the plain mean for mana and life drains.
+// Stamina and stun cost neither pool.
+func ElSideLoss(rows []ElSide, res map[string]int) (life, mana float64) {
+	for _, r := range rows {
+		mean := float64(r.Pct) / 100 * float64(r.Min+r.Max) / 2
+		switch r.Type {
+		case "fire", "cold", "ltng", "pois", "mag":
+			life += mean * (1 - float64(min(max(res[r.Type], -100), 100))/100)
+		case "life":
+			life += mean
+		case "mana":
+			mana += mean
+		}
+	}
+	return life, mana
 }
