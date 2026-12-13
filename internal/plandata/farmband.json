@@ -1,7 +1,7 @@
 {
  "schema": "farmband/1",
  "doc": "docs/research/farm-schedule-2026-12-05.md",
- "note": "Level banded farm schedule (card farmband, TASK-2041). Per difficulty, per class family, an ordered list of bands. A band holds the hero while minLevel <= clvl <= maxLevel (both inclusive); areas are in route order (first fresh one is open); needs names a flag the caller must hold (Tal Rasha's tombs: summoner_done); lowGold marks a gold errand run only while gold is short (Koolo's lowGoldRun idea, docs/research/priorart/other-bots-and-tools-2026-12-05.md 3.2). Our measured kill XP per area (internal/levelplan/areaxp.csv, V game.exe room population, I time model) beats any imported band: where Koolo or the guides differ, the doc says so. Act 1 bands only (the part backed by measured XP); Act 2 entries are proposals in the doc. A class with no level plan keeps its shipped Act 2 and later rows; classes whose v3 level plan is active keep it (the schedule never overrides one). A band with gates needs a stat reading; one with \"fallback\": true ranks below every step covering its first level and is used only when those are excluded (dropped when none covers it). The barbarian family (0.1.9 spec docs/process/barbarian-0.1.9-card-spec-2026-12-10.md) has its own rows; the row ORDER is the behaviour (later row wins). Nightmare (card past30b, held 0.1.9): sorceress and paladin are one-class families so only they carry the clvl 38-43 Nightmare rows; every row is gated (displayed resist and life floors, fail closed to the shipped Nightmare rows). Floors are the SME DISPLAYED numbers (-10 fire/cold/lightning, poison -40 in Nightmare Act 1) compared with the displayed Player.Resist the d2d backend reads (docs/research/player-resist-raw-vs-displayed-2026-12-11.md).",
+ "note": "Level banded farm schedule (card farmband, TASK-2041). Per difficulty, per class family, an ordered list of bands. A band holds the hero while minLevel <= clvl <= maxLevel (both inclusive); areas are in route order (first fresh one is open); needs names a flag the caller must hold (Tal Rasha's tombs: summoner_done); lowGold marks a gold errand run only while gold is short (Koolo's lowGoldRun idea, docs/research/priorart/other-bots-and-tools-2026-12-05.md 3.2). Our measured kill XP per area (internal/levelplan/areaxp.csv, V game.exe room population, I time model) beats any imported band: where Koolo or the guides differ, the doc says so. Act 1 bands only (the part backed by measured XP); Act 2 entries are proposals in the doc. A class with no level plan keeps its shipped Act 2 and later rows; classes whose v3 level plan is active keep it (the schedule never overrides one). A band with gates needs a stat reading; one with \"fallback\": true ranks below every step covering its first level and is used only when those are excluded (dropped when none covers it). The barbarian family (0.1.9 spec docs/process/barbarian-0.1.9-card-spec-2026-12-10.md) has its own rows; the row ORDER is the behaviour (later row wins). Caster late rows (owner 2026-12-13): a fallback row is inserted before the first step covering its first level, so rows sharing a first level are listed highest priority first (Pit 2 early, then Pit 1); the Barbarian rows use non-overlapping windows (Tamoe 14-15, Pit 1 16-17, Pit 2 18-21) with a Tamoe hold row for 16-17 listed after Pit 1 and the Tamoe hold row for clvl 16 and 17 comes after them so it ranks below both. Nightmare (card past30b, held 0.1.9): sorceress and paladin are one-class families so only they carry the clvl 38-43 Nightmare rows; every row is gated (displayed resist and life floors, fail closed to the shipped Nightmare rows). Floors are the SME DISPLAYED numbers (-10 fire/cold/lightning, poison -40 in Nightmare Act 1) compared with the displayed Player.Resist the d2d backend reads (docs/research/player-resist-raw-vs-displayed-2026-12-11.md).",
  "families": {
   "caster": [
    "necromancer",
@@ -103,20 +103,76 @@
       "why": "Catacombs 3 and 2 paid about 600 XP/min at clvl 15-20 in the lab logs and the Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains paid 3 to 70 (act1-leveling-curve 3.2); Act 1 pays nothing after 21. This replaces those five fields for clvl 13 to 21; the shipped caster rows keep them, which is the measured slowdown"
      },
      {
-      "id": "tamoe_pit2_late",
+      "id": "caster_tamoe_late",
       "areas": [
-       7,
-       16
+       7
       ],
       "minLevel": 14,
-      "maxLevel": 16,
+      "maxLevel": 15,
       "fallback": true,
       "gates": {
        "minLife": 126
       },
       "tag": "S",
-      "why": "fallback when the Catacombs are guard-closed: Tamoe (63 / 43 XP per kill at clvl 14 / 16) and Pit 2 (95 / 71) pay 3 to 5x the Black Marsh and Stony Field the picker fell back to (docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md sections 4 and 7; V areaxp.csv population, I kill rate), and need no Monastery road. Ends at 16 (owner 2026-12-11; clvl 17 is left to the next row): from clvl 18 both pay 5 to 8 per kill (the 10-level gap step). Gate: life 9 x 14 for a caster, 12 x 14 for a martial class (sme3145 life rule, U); Normal has no resist penalty (S), so no resist floor"
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Tamoe Highland from clvl 14; life 126 is only the Tamoe floor (9 x 14); fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit2_late",
+      "areas": [
+       16
+      ],
+      "minLevel": 18,
+      "maxLevel": 21,
+      "fallback": true,
+      "gates": {
+       "minLife": 140
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 2 from clvl 18; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit2_early_late",
+      "areas": [
+       16
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 170
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 2 before clvl 18 only with life 170 or more; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit1_late",
+      "areas": [
+       12
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 140
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 1 from clvl 16 with life 140 or more (the belt part of the note, 6 potions, is not data); fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_tamoe_hold_late",
+      "areas": [
+       7
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 126
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): keeps Tamoe at clvl 16 and 17 for a hero below the Pit 1 life gate; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
      }
+
     ]
    },
    "martial": {
@@ -294,19 +350,74 @@
       "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
      },
      {
-      "id": "tamoe_pit2_late",
+      "id": "caster_tamoe_late",
       "areas": [
-       7,
-       16
+       7
       ],
       "minLevel": 14,
-      "maxLevel": 16,
+      "maxLevel": 15,
       "fallback": true,
       "gates": {
-       "minLife": 168
+       "minLife": 126
       },
       "tag": "S",
-      "why": "fallback when the Catacombs are guard-closed: Tamoe (63 / 43 XP per kill at clvl 14 / 16) and Pit 2 (95 / 71) pay 3 to 5x the Black Marsh and Stony Field the picker fell back to (docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md sections 4 and 7; V areaxp.csv population, I kill rate), and need no Monastery road. Ends at 16 (owner 2026-12-11; clvl 17 is left to the next row): from clvl 18 both pay 5 to 8 per kill (the 10-level gap step). Gate: life 9 x 14 for a caster, 12 x 14 for a martial class (sme3145 life rule, U); Normal has no resist penalty (S), so no resist floor"
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Tamoe Highland from clvl 14; life 126 is only the Tamoe floor (9 x 14); fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit2_late",
+      "areas": [
+       16
+      ],
+      "minLevel": 18,
+      "maxLevel": 21,
+      "fallback": true,
+      "gates": {
+       "minLife": 140
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 2 from clvl 18; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit2_early_late",
+      "areas": [
+       16
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 170
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 2 before clvl 18 only with life 170 or more; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit1_late",
+      "areas": [
+       12
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 140
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 1 from clvl 16 with life 140 or more (the belt part of the note, 6 potions, is not data); fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_tamoe_hold_late",
+      "areas": [
+       7
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 126
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): keeps Tamoe at clvl 16 and 17 for a hero below the Pit 1 life gate; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
      }
     ]
    },
@@ -490,7 +601,7 @@
        7
       ],
       "minLevel": 14,
-      "maxLevel": 17,
+      "maxLevel": 15,
       "fallback": true,
       "gates": {
        "minLife": 168
@@ -504,7 +615,7 @@
        12
       ],
       "minLevel": 16,
-      "maxLevel": 19,
+      "maxLevel": 17,
       "fallback": true,
       "gates": {
        "minLife": 192
@@ -525,7 +636,22 @@
       },
       "tag": "S",
       "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-barb-band-chicken-2026-12-12.md; docs copy not made): Pit level 2 only from about clvl 18; own Barbarian row, not the caster/martial Tamoe/Pit 2 band; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Gate: life 12 x 18 (the martial life rule, U); Normal has no resist penalty (S)"
+     },
+     {
+      "id": "barb_tamoe_hold_late",
+      "areas": [
+       7
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 168
+      },
+      "tag": "S",
+      "why": "Owner 2026-12-13: keeps Tamoe at clvl 16 and 17 for a Barbarian below the Pit 1 life gate (the old Tamoe window ended at 17); the Tamoe, Pit 1 and Pit 2 windows no longer overlap so the later row wins. Row ORDER matters (see the note). Area xp V areaxp.csv"
      }
+
     ]
    },
    "sorceress": {
@@ -608,20 +734,76 @@
       "why": "Catacombs 3 and 2 paid about 600 XP/min at clvl 15-20 in the lab logs and the Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains paid 3 to 70 (act1-leveling-curve 3.2); Act 1 pays nothing after 21. This replaces those five fields for clvl 13 to 21; the shipped caster rows keep them, which is the measured slowdown"
      },
      {
-      "id": "tamoe_pit2_late",
+      "id": "caster_tamoe_late",
       "areas": [
-       7,
-       16
+       7
       ],
       "minLevel": 14,
-      "maxLevel": 16,
+      "maxLevel": 15,
       "fallback": true,
       "gates": {
        "minLife": 126
       },
       "tag": "S",
-      "why": "fallback when the Catacombs are guard-closed: Tamoe (63 / 43 XP per kill at clvl 14 / 16) and Pit 2 (95 / 71) pay 3 to 5x the Black Marsh and Stony Field the picker fell back to (docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md sections 4 and 7; V areaxp.csv population, I kill rate), and need no Monastery road. Ends at 16 (owner 2026-12-11; clvl 17 is left to the next row): from clvl 18 both pay 5 to 8 per kill (the 10-level gap step). Gate: life 9 x 14 for a caster, 12 x 14 for a martial class (sme3145 life rule, U); Normal has no resist penalty (S), so no resist floor"
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Tamoe Highland from clvl 14; life 126 is only the Tamoe floor (9 x 14); fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit2_late",
+      "areas": [
+       16
+      ],
+      "minLevel": 18,
+      "maxLevel": 21,
+      "fallback": true,
+      "gates": {
+       "minLife": 140
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 2 from clvl 18; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit2_early_late",
+      "areas": [
+       16
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 170
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 2 before clvl 18 only with life 170 or more; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit1_late",
+      "areas": [
+       12
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 140
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 1 from clvl 16 with life 140 or more (the belt part of the note, 6 potions, is not data); fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_tamoe_hold_late",
+      "areas": [
+       7
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 126
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): keeps Tamoe at clvl 16 and 17 for a hero below the Pit 1 life gate; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
      }
+
     ]
    },
    "paladin": {
@@ -799,19 +981,74 @@
       "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
      },
      {
-      "id": "tamoe_pit2_late",
+      "id": "caster_tamoe_late",
       "areas": [
-       7,
-       16
+       7
       ],
       "minLevel": 14,
-      "maxLevel": 16,
+      "maxLevel": 15,
       "fallback": true,
       "gates": {
-       "minLife": 168
+       "minLife": 126
       },
       "tag": "S",
-      "why": "fallback when the Catacombs are guard-closed: Tamoe (63 / 43 XP per kill at clvl 14 / 16) and Pit 2 (95 / 71) pay 3 to 5x the Black Marsh and Stony Field the picker fell back to (docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md sections 4 and 7; V areaxp.csv population, I kill rate), and need no Monastery road. Ends at 16 (owner 2026-12-11; clvl 17 is left to the next row): from clvl 18 both pay 5 to 8 per kill (the 10-level gap step). Gate: life 9 x 14 for a caster, 12 x 14 for a martial class (sme3145 life rule, U); Normal has no resist penalty (S), so no resist floor"
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Tamoe Highland from clvl 14; life 126 is only the Tamoe floor (9 x 14); fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit2_late",
+      "areas": [
+       16
+      ],
+      "minLevel": 18,
+      "maxLevel": 21,
+      "fallback": true,
+      "gates": {
+       "minLife": 140
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 2 from clvl 18; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit2_early_late",
+      "areas": [
+       16
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 170
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 2 before clvl 18 only with life 170 or more; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_pit1_late",
+      "areas": [
+       12
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 140
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): Pit level 1 from clvl 16 with life 140 or more (the belt part of the note, 6 potions, is not data); fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
+     },
+     {
+      "id": "caster_tamoe_hold_late",
+      "areas": [
+       7
+      ],
+      "minLevel": 16,
+      "maxLevel": 17,
+      "fallback": true,
+      "gates": {
+       "minLife": 126
+      },
+      "tag": "S",
+      "why": "SME 2026-12-12 (S: veteran opinion, 65% confidence, ~/.cache/tick/sme-caster-band-2026-12-12.md; owner decision 2026-12-13 for 0.1.9): keeps Tamoe at clvl 16 and 17 for a hero below the Pit 1 life gate; fallback when the Catacombs are guard-closed. Area xp V areaxp.csv. Normal has no resist penalty (S), so no resist floor"
      }
     ]
    }

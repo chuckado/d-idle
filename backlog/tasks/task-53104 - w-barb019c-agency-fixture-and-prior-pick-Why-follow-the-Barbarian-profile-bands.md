@@ -1,7 +1,7 @@
 ---
 id: TASK-53104
 title: 'w-barb019c: agency fixture and prior-pick Why follow the Barbarian profile bands'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:18:00Z'
@@ -42,6 +42,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline, not verified live. Stacked on w-barb019 (extra owns paths are its files, listed so ownscheck passes; merge w-barb019 first). Cause: the Barbarian profile bands moved so agreement.json rows 31-33 were stale (legit golden update, 3 rows) and the prior-pick Why dropped the skipped-skill note (derive.go, text only). effcfg hash 3b452674f857 unchanged."
+updated_date: '2026-12-13 17:44'
 ---
 
 ## Description

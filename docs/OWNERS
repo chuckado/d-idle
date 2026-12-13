@@ -198,11 +198,8 @@ backlog/tasks/task-47000 - nextprs-next-upstream-PR-candidates-after-Fire-Hit.md
 backlog/tasks/task-47400 - barbstall-Neo-Barbarian-stall-after-Den-of-Evil-from-the-code.md  credit-runner  docdrift2
 backlog/tasks/task-47600 - barbplan-Barbarian-level-plan-proposal.md  credit-runner  docdrift2
 backlog/tasks/task-48100 - lpprogram-level-plan-for-every-class-program-spec.md  credit-runner  docdrift2
-backlog/tasks/task-48601 - w-dualwield-dual-wield-gate-in-gear.SkillUsable-itypeb-allowlisted-shield-kits.md  credit-runner  w-barb019
-backlog/tasks/task-48601 - w-dualwield-dual-wield-gate-in-gear.SkillUsable-itypeb-allowlisted-shield-kits.md  credit-runner  w-barb019c
 backlog/tasks/task-48800 - apiinv-native-client-API-inventory-and-v1-contract-proposal.md  credit-runner  docdrift2
 backlog/tasks/task-48801 - gearschema-gear-tables-schema-2-re-extraction-note.md  credit-runner  docdrift2
-backlog/tasks/task-49900 - w-barb019-Barbarian-0.1.9-data-card-farmband-family-Frenzy-kit-gate-row.md  credit-runner  w-barb019c
 backlog/tasks/task-50200 - standin-earned-run-player-stand-in-design.md  credit-runner  docdrift2
 backlog/tasks/task-50700 - baalverify-independent-verification-of-the-Baal-kill-credit-upstream-PR.md  credit-runner  docdrift2
 backlog/tasks/task-50901 - bosscap-cap-boss-purse-and-merc-revive-gold-on-a-failing-optional-quest.md  credit-runner  mercplayer
@@ -216,15 +213,25 @@ backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release
 backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md  credit-runner  flakes2
 backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md  credit-runner  cleanupfix
 backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md  credit-runner  uisdk
+backlog/tasks/task-69108*  credit-runner  flutterweek1
 backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md  credit-runner  uisdk
+backlog/tasks/task-69109*  credit-runner  flutterweek1
 backlog/tasks/task-69110 - uiextract-update-extractor-admits-safe-in-bundle-symlinks-darwin.md  credit-runner  uisdk
+backlog/tasks/task-69110*  credit-runner  flutterweek1
 backlog/tasks/task-69111 - uiclient-Dart-JSON-and-SSE-client-with-token-handling.md  credit-runner  uisdk
+backlog/tasks/task-69111*  credit-runner  flutterweek1
 backlog/tasks/task-69112 - uishell-window-shell-sidebar-and-effects-budget.md  credit-runner  uisdk
+backlog/tasks/task-69112*  credit-runner  flutterweek1
 backlog/tasks/task-69113 - uigates-UI-gate-scripts-idle-CPU-RSS-analyzer-pixel-diff.md  credit-runner  uisdk
+backlog/tasks/task-69113*  credit-runner  flutterweek1
 backlog/tasks/task-69114 - uilive-Live-view-with-quest-strip.md  credit-runner  uisdk
+backlog/tasks/task-69114*  credit-runner  flutterweek1
 backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md  credit-runner  uisdk
+backlog/tasks/task-69116*  credit-runner  flutterweek1
 backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md  credit-runner  uisdk
+backlog/tasks/task-69117*  credit-runner  flutterweek1
 backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md  credit-runner  uisdk
+backlog/tasks/task-69118*  credit-runner  flutterweek1
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
@@ -382,8 +389,6 @@ data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/respec.planSwitch.json  credit-runner  darkext
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
 data/gates  credit-runner  resistown
-data/gearTiers/barbarian.json  credit-runner  w-barb019
-data/gearTiers/barbarian.json  credit-runner  w-barb019c
 data/gearTiers/barbarian.json  credit-runner  w-barb019d
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
@@ -509,6 +514,7 @@ docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/act1-waypoints-reachability-2026-12-11.md  credit-runner  waypoints
+docs/probes/act2-cube-amulet-triage-2026-12-13.md  credit-runner  act2cubeamulet
 docs/probes/act2-earned-m4-2026-12-10.md  credit-runner  act2m4
 docs/probes/act2-entry-2026-12-12.md  credit-runner  act2entry
 docs/probes/act2-tests-2026-12-12.md  credit-runner  act2tests
@@ -543,6 +549,7 @@ docs/probes/gidbinn-guardian-verification-2026-12-11.md  credit-runner  gidgveri
 docs/probes/gidbinn-pr-verification-2026-12-10.md  credit-runner  gidverify
 docs/probes/group1-main-validation-2026-12-11.md  live-agent  g1val
 docs/probes/healer-stamina-2026-12-11.md  credit-runner  decompnext
+docs/probes/healer-stamina-verification-2026-12-11.md  credit-runner  healerverify
 docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow
 docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow2
 docs/probes/imbue-oracle-rerun-2026-12-11.md  credit-runner  imbueoracle
@@ -803,6 +810,7 @@ docs/research/farmband-past30b-2026-12-11.md  credit-runner  past30b
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  flutterweek1
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/flutter-codesign-recipe-2026-12-10.md  credit-runner  fcodesign
 docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
@@ -916,7 +924,6 @@ experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
 experiments/uifair  credit-runner  uifair
 internal/admit/admit.go  credit-runner  land019lean
-internal/agency  credit-runner  w-barb019c
 internal/agency/  credit-runner  capbotrule
 internal/agency/buildrules_test.go  credit-runner  capdata3
 internal/agency/derive.go  credit-runner  w-barb019d
@@ -1046,8 +1053,6 @@ internal/bot/plan_farmband.go  credit-runner  past30b
 internal/bot/plan_farmband_late_test.go  credit-runner  bandfix
 internal/bot/plan_farmband_nm_test.go  credit-runner  past30b
 internal/bot/plan_farmband_test.go  credit-runner  nofallback
-internal/bot/plan_farmband_test.go  credit-runner  w-barb019
-internal/bot/plan_farmband_test.go  credit-runner  w-barb019c
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019d
 internal/bot/plan_farmgates_runtime_test.go  credit-runner  farmgates
 internal/bot/plan_farmgates_test.go  credit-runner  farmgates
@@ -1129,14 +1134,10 @@ internal/combat/classdata.go  live-agent  barbsmelevers
 internal/combat/classdata.go  live-agent  engagefix
 internal/combat/classdata.go  live-agent  palskills
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/classdata/profiles.json  credit-runner  w-barb019
-internal/combat/classdata/profiles.json  credit-runner  w-barb019c
 internal/combat/classdata/profiles.json  credit-runner  w-barb019d
 internal/combat/classdata/profiles.json  live-agent  barbsmelevers
 internal/combat/classdata/profiles.json  live-agent  engagefix
 internal/combat/classdata/profiles.json  live-agent  palskills
-internal/combat/cls_profiles_test.go  credit-runner  w-barb019
-internal/combat/cls_profiles_test.go  credit-runner  w-barb019c
 internal/combat/cls_profiles_test.go  credit-runner  w-barb019d
 internal/combat/commit.go  credit-runner  navstall
 internal/combat/commit.go  live-agent  engagefix
@@ -1145,7 +1146,6 @@ internal/combat/escapecc_test.go  credit-runner  wiredeliv
 internal/combat/evademask.go  credit-runner  wiredeliv
 internal/combat/evademask_test.go  credit-runner  wiredeliv
 internal/combat/fight.go  credit-runner  navstall
-internal/combat/fight.go  credit-runner  pinwire
 internal/combat/fight.go  credit-runner  wiredeliv
 internal/combat/fight.go  live-agent  engagefix
 internal/combat/fight.go  live-agent  palskills
@@ -1154,12 +1154,8 @@ internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
 internal/combat/fighter.go  live-agent  engagefix
 internal/combat/fighter.go  live-agent  palskills
-internal/combat/gearcheck.go  credit-runner  w-barb019
-internal/combat/gearcheck.go  credit-runner  w-barb019c
 internal/combat/gearcheck.go  credit-runner  w-barb019d
 internal/combat/gearcheck.go  credit-runner  w-dualwield
-internal/combat/gearcheck_test.go  credit-runner  w-barb019
-internal/combat/gearcheck_test.go  credit-runner  w-barb019c
 internal/combat/gearcheck_test.go  credit-runner  w-barb019d
 internal/combat/gearcheck_test.go  credit-runner  w-dualwield
 internal/combat/hammerspot.go  live-agent  palskills
@@ -1171,13 +1167,10 @@ internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/mercfield_test.go  credit-runner  andystage
 internal/combat/necro.go  live-agent  palskills
 internal/combat/palprobe_test.go  live-agent  engagefix
-internal/combat/pinfight_test.go  credit-runner  pinwire
 internal/combat/position.go  credit-runner  andystage
 internal/combat/position.go  credit-runner  awaydensity
 internal/combat/position_test.go  credit-runner  awaydensity
 internal/combat/preset.go  live-agent  palskills
-internal/combat/profileid_test.go  credit-runner  w-barb019
-internal/combat/profileid_test.go  credit-runner  w-barb019c
 internal/combat/profileid_test.go  credit-runner  w-barb019d
 internal/combat/pure_test.go  credit-runner  andystage
 internal/combat/reach.go  live-agent  engagefix
@@ -1192,8 +1185,6 @@ internal/combat/target.go  live-agent  engagefix
 internal/combat/testdata/  credit-runner  capdata
 internal/combat/testdata/  credit-runner  capdata2
 internal/combat/testdata/  credit-runner  capdata3
-internal/combat/testdata/tablerotations.golden.txt  credit-runner  w-barb019
-internal/combat/testdata/tablerotations.golden.txt  credit-runner  w-barb019c
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  w-barb019d
 internal/combat/upkeep.go  live-agent  palskills
 internal/d2/  credit-runner  missilekind
@@ -1279,15 +1270,17 @@ internal/env/tuning_route.go  credit-runner  gatekn2
 internal/env/tuning_route.go  credit-runner  w-mercprice
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
-internal/gear  credit-runner  w-barb019
-internal/gear  credit-runner  w-barb019c
 internal/gear  credit-runner  w-dualwield
 internal/gear/dualwield_test.go  credit-runner  w-barb019d
 internal/gear/fixture_test.go  credit-runner  w-barb019d
 internal/gear/gear.go  credit-runner  w-barb019d
 internal/gear/gear_test.go  credit-runner  w-barb019d
+internal/gear/lock_other.go  credit-runner  tablesrace
+internal/gear/lock_unix.go  credit-runner  tablesrace
 internal/gear/schema1_test.go  credit-runner  w-barb019d
+internal/gear/tables.go  credit-runner  tablesrace
 internal/gear/tables.go  credit-runner  w-barb019d
+internal/gear/tables_race_test.go  credit-runner  tablesrace
 internal/input/evasive.go  credit-runner  wiredeliv
 internal/leveler/  credit-runner  capdata
 internal/leveler/  credit-runner  capdata2
@@ -1317,7 +1310,6 @@ internal/merc/logs.go  credit-runner  w-mercprice
 internal/merc/logs_test.go  credit-runner  andystage
 internal/merc/logs_test.go  credit-runner  w-mercprice
 internal/nav/  credit-runner  navexec
-internal/nav/act2plan_test.go  credit-runner  act2nav
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
 internal/nav/coverage_test.go  credit-runner  navracefast
@@ -1348,14 +1340,8 @@ internal/plandata/  credit-runner  capdata
 internal/plandata/  credit-runner  capdata2
 internal/plandata/  credit-runner  capdata3
 internal/plandata/actgates.go  credit-runner  w-barb019d
-internal/plandata/actgates.json  credit-runner  w-barb019
-internal/plandata/actgates.json  credit-runner  w-barb019c
 internal/plandata/actgates.json  credit-runner  w-barb019d
-internal/plandata/actgates_test.go  credit-runner  w-barb019
-internal/plandata/actgates_test.go  credit-runner  w-barb019c
 internal/plandata/actgates_test.go  credit-runner  w-barb019d
-internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019
-internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019c
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019d
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/plandata/farmband.go  credit-runner  bandfix
@@ -1363,17 +1349,11 @@ internal/plandata/farmband.go  credit-runner  farmgates
 internal/plandata/farmband.go  credit-runner  past30b
 internal/plandata/farmband.json  credit-runner  bandfix
 internal/plandata/farmband.json  credit-runner  past30b
-internal/plandata/farmband.json  credit-runner  w-barb019
-internal/plandata/farmband.json  credit-runner  w-barb019c
 internal/plandata/farmband.json  credit-runner  w-barb019d
 internal/plandata/farmband_gates_test.go  credit-runner  farmgates
 internal/plandata/farmband_gates_test.go  credit-runner  past30b
-internal/plandata/farmband_test.go  credit-runner  w-barb019
-internal/plandata/farmband_test.go  credit-runner  w-barb019c
 internal/plandata/farmband_test.go  credit-runner  w-barb019d
 internal/plandata/farmband_zerofloor_test.go  credit-runner  land019zero
-internal/plandata/guidefix_palbar_test.go  credit-runner  w-barb019
-internal/plandata/guidefix_palbar_test.go  credit-runner  w-barb019c
 internal/plandata/guidefix_palbar_test.go  credit-runner  w-barb019d
 internal/plandata/hireprice.go  credit-runner  w-mercprice
 internal/plandata/hireprice.json  credit-runner  w-mercprice
@@ -1435,12 +1415,8 @@ internal/resource/tuning.go  credit-runner  gatekn2
 internal/resource/tuning.go  credit-runner  potionA
 internal/resource/types.go  credit-runner  beltrefill
 internal/scenario/earned.go  credit-runner  saveedit
-internal/scenario/geartier_attack.go  credit-runner  w-barb019
-internal/scenario/geartier_attack.go  credit-runner  w-barb019c
 internal/scenario/geartier_attack.go  credit-runner  w-barb019d
 internal/scenario/geartier_attack.go  credit-runner  w-dualwield
-internal/scenario/geartier_attack_test.go  credit-runner  w-barb019
-internal/scenario/geartier_attack_test.go  credit-runner  w-barb019c
 internal/scenario/geartier_attack_test.go  credit-runner  w-barb019d
 internal/scenario/geartier_attack_test.go  credit-runner  w-dualwield
 internal/scenario/geartier_test.go  credit-runner  arenagates
@@ -1451,8 +1427,6 @@ internal/scenario/scenario.go  credit-runner  saveedit
 internal/scenario/setup.go  credit-runner  arenagates
 internal/scenario/setup.go  credit-runner  saveedit
 internal/scenario/setup_test.go  credit-runner  arenagates
-internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019
-internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019c
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019d
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-dualwield
 internal/selfupdate/engine.go  credit-runner  apifields
@@ -1733,6 +1707,7 @@ tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-banked.tsv  credit-runner  act2cubeamulet
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entry
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2fix3
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
@@ -1744,8 +1719,6 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  w-barb019d
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
 tools/provingground/golden/setup-played.tsv  credit-runner  act2arrivalknob
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
-tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019
-tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019c
 tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019d
 tools/provingground/golden/setup-played.tsv  live-agent  engagefix
 tools/provingground/levelfresh.sh  live-agent  slgear
@@ -1786,6 +1759,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/questdrill.json  credit-runner  act2cubeamulet
 tools/provingground/scenarios/questdrill.json  credit-runner  act2fix3
 tools/provingground/scenarios/questdrill.json  credit-runner  act2tests
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
@@ -1836,8 +1810,8 @@ ui/lib/app.dart  credit-runner  flactions
 ui/lib/app.dart  credit-runner  flalerts
 ui/lib/app.dart  credit-runner  flgates2
 ui/lib/app.dart  credit-runner  fljournal
-ui/lib/app.dart  credit-runner  flpanels
 ui/lib/app.dart  credit-runner  flprogress
+ui/lib/app.dart  credit-runner  flsettings
 ui/lib/app.dart  credit-runner  flvideo
 ui/lib/app.dart  credit-runner  uiquests
 ui/lib/app.dart  credit-runner  uishell
@@ -1869,24 +1843,20 @@ ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uiwire2
 ui/lib/panels/  credit-runner  uifocus
 ui/lib/panels/alerts.dart  credit-runner  flalerts
-ui/lib/panels/characters.dart  credit-runner  flpanels
-ui/lib/panels/hero_section.dart  credit-runner  flpanels
 ui/lib/panels/journal.dart  credit-runner  fljournal
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  flprogress
 ui/lib/panels/live.dart  credit-runner  flvideo
 ui/lib/panels/live.dart  credit-runner  uilive
-ui/lib/panels/orders.dart  credit-runner  flpanels
 ui/lib/panels/progress_panel.dart  credit-runner  flprogress
 ui/lib/panels/quest_strip.dart  credit-runner  uilive
 ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/quests.dart  credit-runner  uiquests
-ui/lib/panels/section_bits.dart  credit-runner  flpanels
 ui/lib/panels/settings.dart  credit-runner  flactions
+ui/lib/panels/settings.dart  credit-runner  flsettings
 ui/lib/panels/shell.dart  credit-runner  flalerts
 ui/lib/panels/shell.dart  credit-runner  flgates2
 ui/lib/panels/shell.dart  credit-runner  fljournal
-ui/lib/panels/shell.dart  credit-runner  flpanels
 ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/shell.dart  credit-runner  uiwire2
 ui/lib/panels/vault.dart  credit-runner  fwvault
@@ -1897,10 +1867,8 @@ ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/state/alerts_model.dart  credit-runner  flalerts
 ui/lib/state/journal_model.dart  credit-runner  fljournal
 ui/lib/state/live_model.dart  credit-runner  uiwire2
-ui/lib/state/panel_models.dart  credit-runner  flpanels
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/progress_model.dart  credit-runner  flprogress
-ui/lib/state/read_model.dart  credit-runner  flpanels
 ui/lib/state/video_model.dart  credit-runner  flvideo
 ui/macos/  credit-runner  uishell
 ui/pubspec.yaml  credit-runner  fwvault
@@ -1913,13 +1881,8 @@ ui/test/api_client_test.dart  credit-runner  uiqueryfix
 ui/test/effects_budget_test.dart  credit-runner  uishell
 ui/test/effects_budget_test.dart  credit-runner  uiwire2
 ui/test/fixtures/  credit-runner  uiclient
-ui/test/fixtures/*_real.json  credit-runner  flpanels
-ui/test/fixtures/characters.json  credit-runner  flpanels
-ui/test/fixtures/codex.json  credit-runner  flpanels
-ui/test/fixtures/commands.json  credit-runner  flpanels
 ui/test/fixtures/history.json  credit-runner  flprogress
 ui/test/fixtures/journal.json  credit-runner  fljournal
-ui/test/fixtures/loadout.json  credit-runner  flpanels
 ui/test/fixtures/log_now.json  credit-runner  uilive
 ui/test/fixtures/points.json  credit-runner  flprogress
 ui/test/fixtures/quests_running.json  credit-runner  uilive
@@ -1938,7 +1901,6 @@ ui/test/goldens/macos/live_noquests.png  credit-runner  uilive
 ui/test/goldens/macos/progress_panel.png  credit-runner  flprogress
 ui/test/goldens/macos/shell_*.png  credit-runner  flalerts
 ui/test/goldens/macos/shell_*.png  credit-runner  fljournal
-ui/test/goldens/macos/shell_*.png  credit-runner  flpanels
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uishell
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uiwire2
 ui/test/goldens/macos/shell_expanded_1280.png  credit-runner  uishell
@@ -1962,7 +1924,6 @@ ui/test/live_golden_test.dart  credit-runner  uilive
 ui/test/live_support.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uiports
-ui/test/panels_test.dart  credit-runner  flpanels
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
 ui/test/progress_golden_test.dart  credit-runner  flprogress
@@ -1970,11 +1931,12 @@ ui/test/progress_test.dart  credit-runner  flprogress
 ui/test/quests_test.dart  credit-runner  flactions
 ui/test/quests_test.dart  credit-runner  uiquests
 ui/test/settings_test.dart  credit-runner  flactions
+ui/test/settings_test.dart  credit-runner  flsettings
 ui/test/shell_golden_test.dart  credit-runner  uishell
 ui/test/shell_golden_test.dart  credit-runner  uiwire2
 ui/test/shell_test.dart  credit-runner  flalerts
 ui/test/shell_test.dart  credit-runner  fljournal
-ui/test/shell_test.dart  credit-runner  flpanels
+ui/test/shell_test.dart  credit-runner  flsettings
 ui/test/shell_test.dart  credit-runner  uiquests
 ui/test/shell_test.dart  credit-runner  uishell
 ui/test/shell_test.dart  credit-runner  uiwire2
@@ -1984,9 +1946,9 @@ ui/test/vault_golden_test.dart  credit-runner  fwvault
 ui/test/video_panel_test.dart  credit-runner  flvideo
 ui/test/wire_support.dart  credit-runner  flalerts
 ui/test/wire_support.dart  credit-runner  fljournal
-ui/test/wire_support.dart  credit-runner  flpanels
 ui/test/wire_support.dart  credit-runner  uiquests
 ui/test/wire_support.dart  credit-runner  uiwire2
+ui/test/wire_test.dart  credit-runner  flsettings
 ui/test/wire_test.dart  credit-runner  uiports
 ui/test/wire_test.dart  credit-runner  uiquests
 ui/test/wire_test.dart  credit-runner  uiwire2
