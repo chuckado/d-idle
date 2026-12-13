@@ -275,6 +275,7 @@
 | prnext2 | in-progress | - | `docs/research/pn2-gidbinn-guardian-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/data/pn2-gidpack-game.txt`<br>`tools/emu/pn2_gidpack.py`<br>`tools/emu/pn2_expect.py`<br>`docs/research/data/pn2-gidpack-d2d-before.txt`<br>`docs/research/data/pn2-gidpack-d2d-after.txt` | - |
 | cut018plan | proposed | - | `docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | barbsme2 | in-progress | - | `docs/research/barb-data-sme-review-2026-12-10.md` | - |
+| w-barb019d | proposed | - | `data/gearTiers/barbarian.json`<br>`data/seeds/heldout.d/andyrecert.json`<br>`internal/agency/derive.go`<br>`internal/agency/testdata/agreement.json`<br>`internal/bot/actgate.go`<br>`internal/bot/plan_farmband_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/cls_profiles_test.go`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`internal/combat/profileid_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/gear/dualwield_test.go`<br>`internal/gear/fixture_test.go`<br>`internal/gear/gear.go`<br>`internal/gear/gear_test.go`<br>`internal/gear/schema1_test.go`<br>`internal/gear/tables.go`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`internal/plandata/farmband.json`<br>`internal/plandata/farmband_test.go`<br>`internal/plandata/guidefix_palbar_test.go`<br>`internal/scenario/geartier_attack.go`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json`<br>`tools/provingground/andyrecert.py`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_test.py`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/golden/setup-played.tsv`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json` | - |
 | apiadd | proposed | - | `internal/watch`<br>`docs/watch.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | gidgverify | in-progress | - | `docs/probes/gidbinn-guardian-verification-2026-12-11.md` | - |
@@ -285,6 +286,7 @@
 | w-mercprice | proposed | - | `internal/plandata/hireprice.go`<br>`internal/plandata/hireprice.json`<br>`internal/plandata/hireprice_test.go`<br>`internal/task/world.go`<br>`internal/task/act2.go`<br>`internal/task/act3.go`<br>`internal/task/act5.go`<br>`internal/task/hiregold_test.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_bot.go`<br>`internal/bot/resource.go`<br>`internal/bot/merchiregate_test.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/mercwire_test.go`<br>`cmd/d2bot/mercauto_test.go`<br>`internal/town/merc.go`<br>`internal/merc/logs.go`<br>`internal/merc/logs_test.go`<br>`docs/merc.md`<br>`docs/sme/mercenary.md`<br>`docs/sme/economy-data.md`<br>`docs/sme/blood-raven-caster.md`<br>`docs/survival/ledger.md` | - |
 | notes018e | proposed | - | `docs/releases/0.1.8-draft.md` | - |
 | morning0117 | in-progress | - | `tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/morning-0.1.7-checklist-2026-12-11.md` | - |
+| past30b | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband.go`<br>`internal/plandata/farmband_gates_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan_farmband_nm_test.go`<br>`docs/research/farmband-past30b-2026-12-11.md` | - |
 | lp4 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
 | lp4sme | proposed | - | `docs/research/levelplan-four-classes-sme-2026-12-11.md` | - |
 | prnext3 | in-progress | - | `docs/research/prnext3-council-rounds-2026-12-11.md`<br>`docs/upstream/drafts/council-rounds.md`<br>`docs/research/data/prnext3-*.txt`<br>`tools/emu/pn3_*`<br>`tools/emu/council_rounds.expect` | - |
@@ -508,6 +510,7 @@
 | land019lean | proposed | - | `internal/admit/admit.go` | - |
 | land019gold5 | proposed | - | `tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/levelfresh.json` | - |
 | land019knobs | proposed | - | `cmd/d2bot/resource_test.go` | - |
+| land019zero | proposed | - | `internal/plandata/farmband_zerofloor_test.go` | - |
 | act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | act2sailgate | proposed | - | `cmd/d2bot/task.go`<br>`cmd/d2bot/task_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -569,6 +572,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0f6047909 12-12 23:31 `Merge agent/land019-p7: land019 piece 7: Barbarian SME changes (barb019d) and the past30c Nightmare bands` (land019-p7)
+- fa17787bc 12-12 23:24 `land019 piece 7: Barbarian SME changes (barb019d) and the past30c Nightmare bands` (-)
+- 5884c28cb 12-12 23:24 `Merge commit '42fd1fb4e' into agent/land019-p7` (-)
 - 2ca3afb9d 12-12 22:55 `Merge agent/land019-p6: land019 piece 6: displayed resist penalty applied once and potion policy A` (land019-p6)
 - 58b14c592 12-12 22:47 `land019 piece 6: displayed resist penalty applied once and potion policy A` (-)
 - 6c810509c 12-12 22:36 `Merge agent/tyraeldoor2: Merge branch 'main' into task-74338` (tyraeldoor2)
@@ -576,7 +582,4 @@
 - fe79d32d2 12-12 22:16 `Merge agent/land019-p5: land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (land019-p5)
 - ffaae4acb 12-12 22:09 `land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (-)
 - cb1131fcd 12-12 21:45 `Merge agent/land019-p4: land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows` (land019-p4)
-- fe0d39510 12-12 21:39 `land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows` (-)
-- 599b04543 12-12 21:14 `Merge agent/act2sailgate: Merge branch 'main' into act2sailgate` (act2sailgate)
-- 8d131ac82 12-12 21:13 `Merge agent/land019-p3: Merge branch 'main' into TASK-56901` (land019-p3)
 <!-- statusgen:end -->

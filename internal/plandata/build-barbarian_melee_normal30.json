@@ -3,7 +3,7 @@
  "class": "barbarian",
  "combat": "barbarian",
  "schema": "per-clvl allocation, same shape as build-paladin-normal30.json (leveler.ParseBuild). main_attack: extra, for combat: skill to use as main attack per clvl range, weapon says which equipped weapon type it needs ('any' = none). Quest points (Den, Radament, Izual) are skill entries with a quest key on the row where the guide spends them: rows count level points only, and a tagged point is bought as soon as its quest point is granted.",
- "tags": "Skills: V Maxroll Barbarian leveling https://maxroll.gg/d2/guides/barbarian-leveling (docs/classes/barbarian.md): Bash then Double Swing, Howl/Shout/Battle Orders, masteries, Double Throw only as the prerequisite of Frenzy (reqlevel 24). U: the exact row order is this agent's reading of the guide (BARBLIVE), Axe Mastery instead of the guide's Mace Mastery because the starting weapon is an axe (U, check live), the Whirlwind/War Cry respec at 30+ is not used (needs a physical-immune answer, docs/classes/barbarian.md section 1). Quest points (Den, Radament, Izual) tagged (quest key) on rows 5 Den, 15 Radament, 21 Izual. Stats: V Maxroll (mostly Vitality, Dexterity then Strength early); the 5-point rows are U. Weapon: any melee weapon (Bash/Double Swing/Frenzy itypea mele, V skills.txt). Prerequisites and reqlevels checked by gen_builds.py against skills.txt (V Patch_D2.mpq). Guidefix 2026-11-30 (docs/research/guides-paladin-barbarian-2026-11-30.md, sources Maxroll and Icy Veins, D2R, classic differences U): no respec, so the rows follow the Singer route before its clvl 30 War Cry respec: Bash 2, weapon mastery 3 to 5 (Axe kept, U), Double Swing from 6 with Bash second, and no Howl, Shout, Double Throw, Increased Stamina, Iron Skin, Frenzy or Battle Orders (neither guide buys them before clvl 30). Same points per level; quest points stay on Den 5, Radament 15, Izual 21. Questpoints 2026-11-30: the second Izual point is spent, both Izual points go into Bash (Double Swing is at 20, the base-point ceiling the Singer test keeps; Bash is the second skill in both guides, S). Not verified live. Barbshouts 2026-12-04 (owner approval, skill-usage review docs/research/skill-usage-review-2026-12-04.md): the default profile names Frenzy, Shout and Battle Orders, so Howl and Shout (prerequisites) come at 12 and 13, Double Throw at 14 (Frenzy prerequisite), Battle Orders at 24, Frenzy 25 to 30, all taken from Bash and Double Swing rows; the Singer-route note above no longer holds for those four skills. S: Maxroll buys shouts at the same levels, not verified live.",
+ "tags": "Skills: V Maxroll Barbarian leveling https://maxroll.gg/d2/guides/barbarian-leveling (docs/classes/barbarian.md): Bash then Double Swing, Howl/Shout/Battle Orders, masteries, Double Throw only as the prerequisite of Frenzy (reqlevel 24). U: the exact row order is this agent's reading of the guide (BARBLIVE), Axe Mastery instead of the guide's Mace Mastery because the starting weapon is an axe (U, check live), the Whirlwind/War Cry respec at 30+ is not used (needs a physical-immune answer, docs/classes/barbarian.md section 1). Quest points (Den, Radament, Izual) tagged (quest key) on rows 5 Den, 15 Radament, 21 Izual. Stats: V Maxroll (mostly Vitality, Dexterity then Strength early); the 5-point rows are U. Weapon: any melee weapon (Bash/Double Swing/Frenzy itypea mele, V skills.txt). Prerequisites and reqlevels checked by gen_builds.py against skills.txt (V Patch_D2.mpq). Guidefix 2026-11-30 (docs/research/guides-paladin-barbarian-2026-11-30.md, sources Maxroll and Icy Veins, D2R, classic differences U): no respec, so the rows follow the Singer route before its clvl 30 War Cry respec: Bash 2, weapon mastery 3 to 5 (Axe kept, U), Double Swing from 6 with Bash second, and no Howl, Shout, Double Throw, Increased Stamina, Iron Skin, Frenzy or Battle Orders (neither guide buys them before clvl 30). Same points per level; quest points stay on Den 5, Radament 15, Izual 21. Questpoints 2026-11-30: the second Izual point is spent, both Izual points go into Bash (Double Swing is at 20, the base-point ceiling the Singer test keeps; Bash is the second skill in both guides, S). Not verified live. Barbshouts 2026-12-04 (owner approval, skill-usage review docs/research/skill-usage-review-2026-12-04.md): the default profile names Frenzy, Shout and Battle Orders, so Howl and Shout (prerequisites) come at 12 and 13, Double Throw at 14 (Frenzy prerequisite), Battle Orders at 24, Frenzy 25 to 30 (SME review 2026-12-10, owner decision Battle Orders first 2026-12-10: Battle Orders 24, Frenzy 25 to 30), all taken from Bash and Double Swing rows; the Singer-route note above no longer holds for those four skills. S: Maxroll buys shouts at the same levels, not verified live.",
  "respec": {
   "enabled": false
  },
@@ -11,19 +11,20 @@
  "main_attack": [
   {
    "from_clvl": 1,
-   "until_clvl": 11,
+   "until_clvl": 17,
    "skill": "Bash",
-   "weapon": "any"
+   "weapon": "any",
+   "note": "Double Swing needs a melee item in both hands and the kit holds the shield until tier T18 (SME review 2026-12-10)"
   },
   {
-   "from_clvl": 12,
-   "until_clvl": 23,
+   "from_clvl": 18,
+   "until_clvl": 24,
    "skill": "Double Swing",
    "weapon": "any",
    "note": "Bash is the fallback"
   },
   {
-   "from_clvl": 24,
+   "from_clvl": 25,
    "until_clvl": 30,
    "skill": "Frenzy",
    "weapon": "any",
@@ -340,7 +341,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Frenzy",
+     "skill": "Battle Orders",
      "points": 1
     }
    ]
@@ -418,7 +419,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Battle Orders",
+     "skill": "Frenzy",
      "points": 1
     }
    ]

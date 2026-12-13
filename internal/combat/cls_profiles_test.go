@@ -54,8 +54,14 @@ func TestBarbarianDefaultAttackBands(t *testing.T) {
 			t.Errorf("barbarian clvl 11 ranks Double Swing: %v", b.AttackNames(11, has("Bash", "Double Swing")))
 		}
 	}
-	if o := b.AttackNames(12, has("Bash", "Double Swing")); len(o) == 0 || o[0] != "Double Swing" {
-		t.Errorf("barbarian clvl 12: %v, want Double Swing first", o)
+	if o := b.AttackNames(17, has("Bash", "Double Swing")); len(o) == 0 || o[0] != "Bash" {
+		t.Errorf("barbarian clvl 17: %v, want Bash first (the shield kit cannot cast Double Swing)", o)
+	}
+	if o := b.AttackNames(18, has("Bash", "Double Swing")); len(o) == 0 || o[0] != "Double Swing" {
+		t.Errorf("barbarian clvl 18: %v, want Double Swing first", o)
+	}
+	if o := ProfileFor(d2.Sorceress, BuildBlizzard).AttackNames(18, has("Bash", "Double Swing")); len(o) != 0 && (o[0] == "Double Swing") {
+		t.Errorf("sorceress ranks Double Swing: %v", o)
 	}
 	if o := b.AttackNames(24, has("Bash", "Double Swing", "Frenzy")); len(o) == 0 || o[0] != "Frenzy" {
 		t.Errorf("barbarian clvl 24: %v, want Frenzy first", o)

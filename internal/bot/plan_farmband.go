@@ -60,6 +60,11 @@ func (p *Plan) ApplyFarmBand() error {
 							KitLvl: b.KitLevel, Farm: true, Purpose: fmt.Sprintf("farm band %s: %s", b.ID, b.Why)})
 					}
 				}
+				// A difficulty whose bands are all gated (Nightmare) adds only the gated steps at pick time: the shipped
+				// rows stay as they are, so an unmet gate falls back to them instead of dropping their Act 1.
+				if len(steps) == 0 {
+					continue
+				}
 				// Act 1 comes from the bands; the shipped rows of Act 2 and later (and the kept areas) follow unchanged.
 				for _, s := range p.Steps[diff] {
 					if p.Areas[s.Area].Act > 1 || keep[s.Area] {

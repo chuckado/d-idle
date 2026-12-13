@@ -11,11 +11,14 @@ import (
 // ActGate is the readiness the quest board needs before it starts an act boss quest by itself. It is data per archetype
 // (the board's class family) and difficulty; a class row overrides its archetype. It never blocks a player's tap.
 type ActGate struct {
-	Level     int  `json:"level"`     // character level without a living merc
-	LevelMerc int  `json:"levelMerc"` // with a living merc
-	Potions   int  `json:"potions"`   // healing potions (belt and pack)
-	Torso     bool `json:"torso"`     // the body-armour slot must not be empty
-	MinResist int  `json:"minResist"` // lowest of the four resists; 0 passes in Normal
+	Level      int  `json:"level"`                // character level without a living merc
+	LevelMerc  int  `json:"levelMerc"`            // with a living merc
+	Potions    int  `json:"potions"`              // healing potions (belt and pack)
+	Torso      bool `json:"torso"`                // the body-armour slot must not be empty
+	MinResist  int  `json:"minResist"`            // lowest of the four resists; 0 passes in Normal
+	MinLife    int  `json:"minLife,omitempty"`    // max life the hero stands at (0: not checked)
+	Antidotes  int  `json:"antidotes,omitempty"`  // antidote potions carried (0: not checked)
+	TwoWeapons bool `json:"twoWeapons,omitempty"` // a melee item in both hands (the dual-wield skills, decomp80)
 	// RequiresRetreat marks a row whose Level and LevelMerc are only safe with the staged boss retreat on (knob boss.retreat
 	// or the class row's onByDefault in internal/boss/encounters.json). With it off the gate wants NoRetreatLevel and
 	// NoRetreatLevelMerc instead.
@@ -99,6 +102,9 @@ type ActHero struct {
 	Torso        bool
 	LowestResist int
 	ResistKnown  bool
+	MaxLife      int
+	Antidotes    int
+	TwoWeapons   bool
 	RetreatOn    bool // the staged boss retreat runs for this hero (a row with RequiresRetreat reads it)
 }
 
@@ -116,6 +122,15 @@ func (g ActGate) Short(h ActHero) []ActShort {
 		out = append(out, ActShort{"gate_potions", "have not counted the potions yet"})
 	case h.Potions < g.Potions:
 		out = append(out, ActShort{"gate_potions", fmt.Sprintf("carry %d healing potions of the %d the boss wants", h.Potions, g.Potions)})
+	}
+	if g.MinLife > 0 && h.MaxLife < g.MinLife {
+		out = append(out, ActShort{"gate_life", fmt.Sprintf("stand at %d life of the %d the boss wants", h.MaxLife, g.MinLife)})
+	}
+	if g.Antidotes > 0 && h.Antidotes < g.Antidotes {
+		out = append(out, ActShort{"gate_antidotes", fmt.Sprintf("carry %d antidotes of the %d the boss wants", h.Antidotes, g.Antidotes)})
+	}
+	if g.TwoWeapons && !h.TwoWeapons {
+		out = append(out, ActShort{"gate_weapons", "do not hold a melee weapon in each hand"})
 	}
 	if h.ResistKnown && h.LowestResist < g.MinResist {
 		out = append(out, ActShort{"gate_resist", "have a resist under the boss line"})

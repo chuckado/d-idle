@@ -6,6 +6,7 @@ import (
 
 	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/gear"
 	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/questboard"
 )
@@ -132,7 +133,7 @@ func (rt *boardRT) logGate(quest string, short []questboard.Reason) {
 func (rt *boardRT) actHero(s *d2.Snapshot, bossName string) plandata.ActHero {
 	p := s.Player
 	return plandata.ActHero{
-		Level: p.Level, MercAlive: rt.w.HasMerc, Potions: rt.w.Potions, Torso: s.Inventory.Equipped(d2.BodyTorso) != nil,
+		Level: p.Level, MercAlive: rt.w.HasMerc, Potions: rt.w.Potions, MaxLife: p.MaxLife, Antidotes: rt.w.Antidotes, TwoWeapons: rt.twoWeapons(s), Torso: s.Inventory.Equipped(d2.BodyTorso) != nil,
 		LowestResist: min(p.Resist.Fire, p.Resist.Cold, p.Resist.Lightning, p.Resist.Poison), ResistKnown: true,
 		RetreatOn: boss.RetreatOn(bossName, boss.Hero{Class: strings.ToLower(p.Class.String()), Melee: MeleeTank(p.Class), Hardcore: rt.r.Mode().Mode == Hardcore}, rt.r.e.Tune.Boss.Retreat != 0),
 	}
@@ -185,4 +186,18 @@ func (r *Runner) andarielKitFrom(class d2.Class) int {
 	}
 	g = g.WithLevel(r.e.Tune.Quests.AndarielGateLevel)
 	return max(low, min(g.Level, g.LevelMerc))
+}
+
+// twoWeapons reports a melee item in both hands, by the same pair rule the fighter casts Double Swing with (decomp80).
+func (rt *boardRT) twoWeapons(s *d2.Snapshot) bool {
+	code := func(body int) string {
+		u := s.Inventory.Equipped(body)
+		if u == nil || rt.r.e.Data == nil || u.Class < 0 || u.Class >= len(rt.r.e.Data.Items) || rt.r.e.Data.Items[u.Class] == nil {
+			return ""
+		}
+		return rt.r.e.Data.Items[u.Class].Code
+	}
+	e := gear.Equipped{Weapon: code(d2.BodyRHand), Offhand: code(d2.BodyLHand)}
+	ok, _ := gear.SkillHandsOK("Double Swing", e)
+	return e.Weapon != "" && e.Offhand != "" && ok
 }
