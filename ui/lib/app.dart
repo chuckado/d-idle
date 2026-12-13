@@ -92,7 +92,6 @@ class Services {
   final CharactersModel Function()? makeCharacters;
   final CommandsModel Function()? makeCommands;
 
-
   /// The progress model of the Live view; null leaves the sparkline and hero stats out.
   final ProgressModel Function()? makeProgress;
   ProgressModel? _progress;
