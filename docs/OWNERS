@@ -537,6 +537,7 @@ docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/act1-waypoints-reachability-2026-12-11.md  credit-runner  waypoints
 docs/probes/act2-cube-amulet-triage-2026-12-13.md  credit-runner  act2cubeamulet
+docs/probes/act2-duriel-2026-12-13.md  credit-runner  act2duriel
 docs/probes/act2-earned-m4-2026-12-10.md  credit-runner  act2m4
 docs/probes/act2-entry-2026-12-12.md  credit-runner  act2entry
 docs/probes/act2-sorccube-2026-12-13.md  credit-runner  act2sorccube
@@ -1044,6 +1045,7 @@ internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/flail_test.go  credit-runner  roamloop
 internal/bot/freshratio_test.go  live-agent  sorcfields
+internal/bot/goal.go  credit-runner  act2duriel
 internal/bot/goal.go  credit-runner  act2fix3
 internal/bot/goal.go  credit-runner  act2sancgate
 internal/bot/goal.go  credit-runner  act2sorccube
@@ -1156,6 +1158,7 @@ internal/bot/task_test.go  credit-runner  campaignflake
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/waypoints.go  credit-runner  probes
+internal/bot/waypoints_test.go  credit-runner  act2duriel
 internal/bot/waypoints_test.go  credit-runner  act2sorccube
 internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
@@ -1378,6 +1381,7 @@ internal/nav/monkgate_test.go  live-agent  monkgatenav
 internal/nav/nav.go  credit-runner  act2summoner
 internal/nav/nav.go  credit-runner  navbot
 internal/nav/navdump.go  credit-runner  navsweep
+internal/nav/nearwho_test.go  credit-runner  act2duriel
 internal/nav/pads.go  credit-runner  padfix
 internal/nav/pads_test.go  credit-runner  padfix
 internal/nav/roam.go  credit-runner  tyrbot
@@ -1390,6 +1394,7 @@ internal/nav/testdata/arcane74.grid.gz  credit-runner  act2summoner
 internal/nav/testdata/arcane74.presets.txt  credit-runner  act2summoner
 internal/nav/transition_acts_test.go  credit-runner  navracefast
 internal/nav/transition_test.go  credit-runner  navracefast
+internal/nav/walk.go  credit-runner  act2duriel
 internal/nav/walk.go  credit-runner  wiredeliv
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  capdata
@@ -1498,8 +1503,10 @@ internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
 internal/task/  credit-runner  mercplayer
 internal/task/act1.go  credit-runner  wpsteps
+internal/task/act2.go  credit-runner  act2duriel
 internal/task/act2.go  credit-runner  w-mercprice
 internal/task/act2.go  live-agent  act2chain
+internal/task/act2tomb_test.go  credit-runner  act2duriel
 internal/task/act3.go  credit-runner  act3portal
 internal/task/act3.go  credit-runner  w-act3
 internal/task/act3.go  credit-runner  w-act3b

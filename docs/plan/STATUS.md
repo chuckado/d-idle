@@ -542,6 +542,7 @@
 | uigo2 | proposed | - | `cmd/didlebundle/uiaddr.go`<br>`cmd/didlebundle/uiaddr_test.go`<br>`cmd/didlebundle/main.go`<br>`docs/ui-go-side.md` | - |
 | act2town | proposed | - | `tools/provingground/scenarios/act2waypoints.json`<br>`tools/provingground/scenarios/act2merc.json`<br>`docs/probes/act2-town-waypoints-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | uireal2 | proposed | - | `docs/probes/ui-real-bot-2026-12-13.md`<br>`ui/tools/realbot2.sh` | `instance:i4` |
+| act2duriel | proposed | - | `docs/probes/act2-duriel-2026-12-13.md`<br>`internal/task/act2.go`<br>`internal/task/act2tomb_test.go`<br>`internal/bot/goal.go`<br>`internal/nav/walk.go`<br>`internal/nav/nearwho_test.go`<br>`internal/bot/waypoints_test.go` | - |
 | act2summoner | proposed | - | `internal/bot/runner.go`<br>`internal/bot/actallowed_test.go`<br>`internal/bot/runner_test.go`<br>`internal/boss/run.go`<br>`internal/boss/anchorwalk_test.go`<br>`internal/nav/arcane74_test.go`<br>`internal/nav/testdata/arcane74.grid.gz`<br>`internal/d2dworld/gridcapture.go`<br>`data/stepgrounds/steps.json`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/stepgrounds_gen.json`<br>`internal/nav/arcane74pads_test.go`<br>`internal/nav/nav.go`<br>`internal/nav/testdata/arcane74.presets.txt`<br>`internal/d2dworld/world.go`<br>`docs/probes/act2-summoner-2026-12-13.md` | - |
 | vault404 | proposed | - | `cmd/d2bot/charwire.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/charwire_gameexe_test.go` | - |
 | uigo3 | proposed | - | `cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
@@ -608,14 +609,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bf88836f2 12-13 16:32 `Merge agent/act2-duriel: act2-duriel: canyon site hop, town hop for waypoint-only targets, Duriel findings (merged with main)` (act2-duriel)
+- 9203e1a0a 12-13 16:31 `Merge branch 'main' into act2-duriel` (-)
 - 1ed84f535 12-13 16:20 `Merge agent/act2-summoner: act2-summoner: summoner GREEN 3/3 both classes, grid capture, goto anchor, pad hop on stuck walk` (act2-summoner)
 - 4199e87a1 12-13 16:19 `Merge agent/uifixes: uifixes: contrast tokens, rarity cue, Plex font, scoped Live refresh, tripwire tests` (uifixes)
 - a7534c828 12-13 16:18 `Merge branch 'main' into act2-summoner` (-)
 - 66c76273f 12-13 16:18 `Merge branch 'main' into uifixes` (-)
+- d4985313e 12-13 16:12 `Merge origin/main into agent/act2-duriel: keep wpHub and townHopForWaypoint` (act2duriel)
 - f4b7e385a 12-13 16:07 `Merge agent/act2-sancgate: act2-sancgate: gate the Arcane Sanctuary farm row and summoner chain (config hash changes)` (act2-sancgate)
 - f89725371 12-13 16:06 `Merge origin/main into agent/uifixes` (-)
 - f7bc80109 12-13 16:06 `Merge branch 'main' into act2-sancgate` (-)
-- 1cf203cd8 12-13 16:05 `Merge agent/uiaudit: uiaudit: UI principles audit of the Flutter app` (uiaudit)
-- 8b4f039b8 12-13 16:04 `Merge branch 'main' into uiaudit` (-)
-- efe113aaf 12-13 15:54 `Merge agent/act2-sorccube: act2-sorccube: hub waypoint when the target has none, Sorceress cube drill GREEN` (act2-sorccube)
 <!-- statusgen:end -->
