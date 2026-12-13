@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
@@ -18,7 +19,8 @@ func TestPublishUIAddr(t *testing.T) {
 		if err != nil || string(b) != "http://127.0.0.1:4242\n" {
 			t.Fatalf("%s: %q %v", goos, b, err)
 		}
-		if fi, _ := os.Stat(p); fi.Mode().Perm() != 0o600 {
+		// Windows reports 0666 for every file; production calls securePath (an ACL) there instead.
+		if fi, _ := os.Stat(p); runtime.GOOS != "windows" && fi.Mode().Perm() != 0o600 {
 			t.Errorf("%s mode %v", goos, fi.Mode().Perm())
 		}
 		if _, err := os.Stat(p + ".tmp"); err == nil {
