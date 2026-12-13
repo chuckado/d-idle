@@ -925,10 +925,12 @@ docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uiwindow
 docs/ui-test-howto.md  credit-runner  uitestkit
 docs/ui-test-howto.md  credit-runner  uitestkit3
+docs/ui-test-howto.md  credit-runner  uitestkit4
 docs/ui-vault.md  credit-runner  uivaultart
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/ui/window-rc  credit-runner  uiwindow
 docs/ui/window-rc2  credit-runner  uitestkit3
+docs/ui/window-rc3  credit-runner  uitestkit4
 docs/upstream/drafts/baal-credit-pr1041.md  credit-runner  prwatch
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalfix
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalpr
