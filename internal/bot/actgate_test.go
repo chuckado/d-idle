@@ -2,6 +2,7 @@ package bot
 
 import (
 	"bytes"
+	"fmt"
 	"log/slog"
 	"strconv"
 	"strings"
@@ -109,7 +110,7 @@ func TestActGateMetLiftsTheMarginWall(t *testing.T) {
 				level int
 				knob  int
 				want  questboard.Word
-			}{{"gate met", 20, 1, questboard.ReadyRisky}, {"under gate", 12, 1, questboard.ReadyTooHard}, {"knob off", 20, 0, questboard.ReadyTooHard}} {
+			}{{"gate met", 20, 1, questboard.ReadyRisky}, {"under gate", 10, 1, questboard.ReadyTooHard}, {"knob off", 20, 0, questboard.ReadyTooHard}} {
 				t.Run(class.String()+"/"+mc.name+"/"+tc.name, func(t *testing.T) {
 					g, _, _ := smBoardRig(t, class, func(tn *env.Tuning) { tn.Quests.GateOverWall = tc.knob })
 					g.w.set(func(w *world) { w.level, w.maxL, w.life = tc.level, 1400, 1400 })
@@ -197,5 +198,43 @@ func TestActGateAndarielLevelKnob(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+// Card deathrules R4 (owner decision 2026-12-11): at the DEFAULT tuning the Andariel gate no longer asks clvl 18; a clvl 11 hero
+// meets the level item, for a melee and a caster class.
+func TestActGateAndarielLevelDefaultIsEleven(t *testing.T) {
+	for _, tc := range []struct {
+		class d2.Class
+		clvl  int
+	}{{d2.Paladin, 10}, {d2.Paladin, 11}, {d2.Sorceress, 10}, {d2.Sorceress, 11}} {
+		class, clvl := tc.class, tc.clvl
+		t.Run(fmt.Sprintf("%v-%d", class, clvl), func(t *testing.T) {
+			g, _, _ := smBoardRig(t, class, func(*env.Tuning) {})
+			g.w.set(func(w *world) { w.level, w.maxL, w.life = clvl, 1400, 1400 })
+			g.w.belt(101, 102, 103, 104, 105, 106, 107, 108)
+			g.r.SetQuestMargin(func(s *d2.Snapshot, boss, diff string, potions int) (questboard.Hero, *questboard.Encounter, bool) {
+				h := questboard.Hero{Class: class.String(), Level: s.Player.Level, MercHired: true, MercAlive: true, Potions: 8}
+				if boss == "" {
+					return h, nil, true
+				}
+				return h, &questboard.Encounter{Name: boss, Kind: "boss", Best: 3, Low: 2, Known: true}, true
+			})
+			g.run()
+			defer g.finish()
+			g.waitFor("snapshot", func() bool { return g.r.QuestClass() != "" })
+			q, c := sistersAndariel(t, g.r)
+			rd, ok := g.r.QuestReadiness(q, c)
+			if !ok {
+				t.Fatal("no readiness")
+			}
+			short := false
+			for _, r := range rd.Reasons {
+				short = short || r.Code == "gate_level"
+			}
+			if want := clvl < 11; short != want {
+				t.Fatalf("clvl %d: gate_level short = %v, want %v: %+v", clvl, short, want, rd.Reasons)
+			}
+		})
 	}
 }

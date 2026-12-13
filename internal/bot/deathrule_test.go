@@ -158,6 +158,7 @@ func TestAutopsySummaryTagsBug(t *testing.T) {
 // Escalation: the second repeat-site ban of an area within 12 h lasts 4x, the third 12x (cap 6 h).
 func TestRepeatSiteEscalates(t *testing.T) {
 	g, _, _ := repeatRig(t)
+	g.r.e.Tune.Bot.RepeatSiteEscalate = 1 // the knob is off by default since card deathrules
 	left := func() time.Duration { return g.r.avoid[2].Sub(g.clock.Now()) }
 	near := func(got, want time.Duration) bool { return got > want-time.Minute && got <= want+time.Minute }
 	dieAt(g, -200*time.Minute, 2)

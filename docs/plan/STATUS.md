@@ -267,6 +267,7 @@
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
 | capdata3 | proposed | - | `internal/buildfile/`<br>`internal/plandata/`<br>`internal/buildlint/lint.go`<br>`internal/agency/buildrules_test.go`<br>`docs/plan/data/`<br>`internal/buildlint/allowlist.json`<br>`data/build-cap-ratchet.json`<br>`internal/agency/testdata/agreement.json`<br>`internal/leveler/`<br>`internal/points/tables_test.go`<br>`internal/combat/testdata/`<br>`backlog/tasks/task-41301 - capdata-legal-per-skill-cap-for-hammerdin-x3-and-sorceress_normal30_atk-0.1.8-do-not-queue.md`<br>`backlog/tasks/task-54002 - capdata2-reorder-the-remaining-plan-tables-to-the-game.exe-skill-cap-0.1.9-hash-changing-held.md` | - |
 | w-lastchar | proposed | - | `deploy/d2d-container/**`<br>`cmd/didlebundle/**` | - |
+| farmgates | proposed | - | `internal/plandata/farmband.go`<br>`internal/plandata/farmband_gates_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan.go`<br>`internal/bot/goal.go`<br>`internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/plan_farmgates_test.go`<br>`internal/bot/plan_farmgates_runtime_test.go` | - |
 | fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
 | raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
 | readme016 | proposed | - | `README.md` | - |
@@ -320,6 +321,7 @@
 | leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
 | xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
 | imbueverify | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
+| bandfix | proposed | - | `internal/plandata/farmband.json`<br>`internal/bot/plan_farmband_late_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/plandata/farmband.go` | - |
 | workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
 | imbueverify2 | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -439,6 +441,7 @@
 | utcdate | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`tools/ci/docs_hygiene.py`<br>`tools/ci/ownscheck.py` | - |
 | deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
 | archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
+| deathrules | proposed | - | `internal/bot`<br>`internal/env`<br>`internal/questboard`<br>`data/questboard/act1.json`<br>`data/darklaunch`<br>`docs/knobs.md` | - |
 | stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
 | evidmask | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | reportutc | proposed | - | `tools/darklaunch/report.py`<br>`tools/darklaunch/test_check.py` | - |
@@ -500,6 +503,8 @@
 | act2tests | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`tools/provingground/scenarios/act2town.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/stepgrounds/steps.json`<br>`cmd/d2bot/mercact2hire_test.go`<br>`internal/bot/mercact2hire_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/act2-tests-2026-12-12.md` | - |
 | land019docs | proposed | - | `docs/watch-api.md` | - |
 | land019claim | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go` | - |
+| land019lean | proposed | - | `internal/admit/admit.go` | - |
+| land019gold5 | proposed | - | `tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/levelfresh.json` | - |
 | act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | act2sailgate | proposed | - | `cmd/d2bot/task.go`<br>`cmd/d2bot/task_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -561,14 +566,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fe79d32d2 12-12 22:16 `Merge agent/land019-p5: land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (land019-p5)
+- ffaae4acb 12-12 22:09 `land019 piece 5: death rules softened for 0.1.9, the IsLean fix and the gate-11 goldens` (-)
+- cb1131fcd 12-12 21:45 `Merge agent/land019-p4: land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows` (land019-p4)
+- fe0d39510 12-12 21:39 `land019 piece 4: farm band gates, the clvl 14-16 Tamoe/Pit 2 band and the Barbarian late rows` (-)
 - 599b04543 12-12 21:14 `Merge agent/act2sailgate: Merge branch 'main' into act2sailgate` (act2sailgate)
 - 8d131ac82 12-12 21:13 `Merge agent/land019-p3: Merge branch 'main' into TASK-56901` (land019-p3)
 - 65abdb9b3 12-12 21:11 `Merge branch 'main' into act2sailgate` (-)
 - bc794ebb0 12-12 21:11 `Merge branch 'main' into TASK-56901` (-)
 - e3061f6b3 12-12 21:00 `Merge agent/act2tests: Merge remote-tracking branch 'origin/main' into agent/act2tests` (act2tests)
 - 46a80e434 12-12 20:54 `land019 piece 3: merc hire price (stack019 steps 5-7) and step 17's claim-order clear` (-)
-- 8a4c82f85 12-12 20:51 `Merge remote-tracking branch 'origin/main' into agent/act2tests` (-)
-- 9c10f436a 12-12 20:38 `Merge agent/act2fix2: act2arrivalknob: combat.arrivalRowOff knob (default off) and Sorceress cube kit for Act 2 drills` (act2fix2)
-- 2785bcfe9 12-12 20:37 `Merge agent/land019-p2: Merge branch 'main' into TASK-54002` (land019-p2)
-- e850eb2c4 12-12 20:35 `Merge branch 'main' into act2arrivalknob` (-)
 <!-- statusgen:end -->

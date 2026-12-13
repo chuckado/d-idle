@@ -364,6 +364,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch  credit-runner  deathrules
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/loot.rulesEngineLate.json  credit-runner  darkext
@@ -377,6 +378,7 @@ data/gearTiers/barbarian.json  credit-runner  w-barb019c
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard  credit-runner  resistown
+data/questboard/act1.json  credit-runner  deathrules
 data/questboard/act3.json  credit-runner  act34auto
 data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
@@ -453,6 +455,7 @@ docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  bosscap
 docs/knobs.md  credit-runner  bosscapneeds
 docs/knobs.md  credit-runner  brgate
+docs/knobs.md  credit-runner  deathrules
 docs/knobs.md  credit-runner  gatekn2
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  planrespecgold
@@ -891,6 +894,7 @@ experiments/raylib-mac/**  credit-runner  raylibmac
 experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
 experiments/uifair  credit-runner  uifair
+internal/admit/admit.go  credit-runner  land019lean
 internal/agency  credit-runner  w-barb019c
 internal/agency/  credit-runner  capbotrule
 internal/agency/buildrules_test.go  credit-runner  capdata3
@@ -940,6 +944,7 @@ internal/boss/summit_test.go  credit-runner  wstairs
 internal/boss/types.go  credit-runner  hcwire
 internal/boss/waves.go  credit-runner  w-act5
 internal/boss/waves_test.go  credit-runner  w-act5
+internal/bot  credit-runner  deathrules
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  bosscap
 internal/bot/  credit-runner  bosscapneeds
@@ -970,6 +975,7 @@ internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/flail_test.go  credit-runner  roamloop
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/goal.go  credit-runner  farmgates
 internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  navexec
 internal/bot/goal.go  credit-runner  roamloop
@@ -979,6 +985,7 @@ internal/bot/goal.go  live-agent  wpark
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leanfar_test.go  credit-runner  leanloop
+internal/bot/leveling.go  credit-runner  farmgates
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/leveling.go  credit-runner  land019claim
 internal/bot/leveling.go  credit-runner  w-rogue
@@ -1001,12 +1008,18 @@ internal/bot/observe.go  credit-runner  probes
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
+internal/bot/plan.go  credit-runner  farmgates
 internal/bot/plan.go  credit-runner  nofallback
 internal/bot/plan.go  live-agent  sorcfields
+internal/bot/plan_farmband.go  credit-runner  bandfix
+internal/bot/plan_farmband.go  credit-runner  farmgates
 internal/bot/plan_farmband.go  credit-runner  nofallback
+internal/bot/plan_farmband_late_test.go  credit-runner  bandfix
 internal/bot/plan_farmband_test.go  credit-runner  nofallback
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019c
+internal/bot/plan_farmgates_runtime_test.go  credit-runner  farmgates
+internal/bot/plan_farmgates_test.go  credit-runner  farmgates
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playcapsynth_test.go  live-agent  wpark
 internal/bot/povertyfarm.go  credit-runner  leanloop
@@ -1015,6 +1028,7 @@ internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard.go  credit-runner  smithbudget
 internal/bot/resource.go  credit-runner  beltrefill
+internal/bot/resource.go  credit-runner  farmgates
 internal/bot/resource.go  credit-runner  leanloop
 internal/bot/resource.go  credit-runner  w-mercprice
 internal/bot/respec.go  credit-runner  planrespecgold
@@ -1188,6 +1202,7 @@ internal/didleupdate/extract_links_adv_test.go  credit-runner  winfix4
 internal/didleupdate/extract_links_test.go  credit-runner  winfix4
 internal/didleupdate/extract_links_test.go  credit-runner  winfix5
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/env  credit-runner  deathrules
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  brgate
 internal/env/tuning_boss.go  credit-runner  stage2
@@ -1279,8 +1294,12 @@ internal/plandata/actgates_test.go  credit-runner  w-barb019c
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019c
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
+internal/plandata/farmband.go  credit-runner  bandfix
+internal/plandata/farmband.go  credit-runner  farmgates
+internal/plandata/farmband.json  credit-runner  bandfix
 internal/plandata/farmband.json  credit-runner  w-barb019
 internal/plandata/farmband.json  credit-runner  w-barb019c
+internal/plandata/farmband_gates_test.go  credit-runner  farmgates
 internal/plandata/farmband_test.go  credit-runner  w-barb019
 internal/plandata/farmband_test.go  credit-runner  w-barb019c
 internal/plandata/guidefix_palbar_test.go  credit-runner  w-barb019
@@ -1310,6 +1329,7 @@ internal/quest/act3.go  credit-runner  act3portal
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/quest/hops.go  credit-runner  act3portal
 internal/quest/state.go  credit-runner  radfix
+internal/questboard  credit-runner  deathrules
 internal/questboard  credit-runner  resistown
 internal/questboard/  credit-runner  bosscap
 internal/questboard/  credit-runner  bosscapneeds
@@ -1631,6 +1651,7 @@ tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entry
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2tests
+tools/provingground/golden/setup-banked.tsv  credit-runner  land019gold5
 tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
@@ -1649,6 +1670,7 @@ tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/earnedsave.json  credit-runner  act2entry
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  land019gold5
 tools/provingground/scenarios/levelfresh.json  credit-runner  nightv2
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
 tools/provingground/scenarios/levelfresh.json  live-agent  slgear

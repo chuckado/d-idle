@@ -117,9 +117,10 @@ func TestFarmBandBarbarianOwnFamily(t *testing.T) {
 		t.Errorf("sorceress clvl 8: %s, want stony_field unchanged", b.ID)
 	}
 	// no fallback: the barbarian bands are not the martial bands.
+	// 16 shipped barbarian rows + the three SME late fallback rows (barb_tamoe_late, barb_pit1_late, barb_pit2_late)
 	bb, _ := f.Bands("normal", "barbarian")
 	mb, _ := f.Bands("normal", "paladin")
-	if len(bb) == 0 || len(bb) != 16 || (len(mb) > 0 && bb[3].ID == mb[3].ID && bb[3].MinLevel == mb[3].MinLevel) {
+	if len(bb) == 0 || len(bb) != 19 || (len(mb) > 0 && bb[3].ID == mb[3].ID && bb[3].MinLevel == mb[3].MinLevel) {
 		t.Errorf("barbarian rows: %d, same as martial at index 3", len(bb))
 	}
 }
