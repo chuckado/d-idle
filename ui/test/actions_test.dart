@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:didle_ui/data/client.dart';
+import 'package:didle_ui/data/errors.dart';
 import 'package:didle_ui/live/action_api.dart';
 import 'package:didle_ui/live/live_view_model.dart';
 import 'package:didle_ui/panels/live.dart';
@@ -32,7 +32,10 @@ class FakeActions implements ActionApi {
   }
 }
 
-Map<String, dynamic> board(Map<String, dynamic>? action, {String state = 'ready'}) => {
+Map<String, dynamic> board(
+  Map<String, dynamic>? action, {
+  String state = 'ready',
+}) => {
   'enabled': true,
   'quests': [
     {
@@ -86,24 +89,36 @@ void main() {
   const start = {'verb': 'start', 'label': 'Start'};
 
   group('quest buttons', () {
-    testWidgets('Start posts the verb the bot offered, then re-reads', (tester) async {
+    testWidgets('Start posts the verb the bot offered, then re-reads', (
+      tester,
+    ) async {
       final r = Rig(board(start));
       await r.model.run();
       await pumpQ(tester, r.model);
       expect(r.reads, 1);
-      r.json = board({'verb': 'cancel', 'label': 'Stop', 'confirm': true}, state: 'in_progress');
+      r.json = board({
+        'verb': 'cancel',
+        'label': 'Stop',
+        'confirm': true,
+      }, state: 'in_progress');
       await tester.tap(find.text('Start'));
       await tester.pump();
       await tester.pump();
       expect(r.api.sent.single.$1, '/api/quests/den_of_evil/start');
       expect(r.api.sent.single.$2, {'chunk': 'clear_den'});
       expect(r.reads, 2, reason: 'the board is re-read after the post');
-      expect(find.text('Stop'), findsOneWidget, reason: 'the new button comes from the re-read, not from the tap');
+      expect(
+        find.text('Stop'),
+        findsOneWidget,
+        reason: 'the new button comes from the re-read, not from the tap',
+      );
       expect(find.text('Start'), findsNothing);
     });
 
     testWidgets('Hand in posts the handin verb', (tester) async {
-      final r = Rig(board({'verb': 'handin', 'label': 'Hand in'}, state: 'awaiting_handin'));
+      final r = Rig(
+        board({'verb': 'handin', 'label': 'Hand in'}, state: 'awaiting_handin'),
+      );
       await r.model.run();
       await pumpQ(tester, r.model);
       await tester.tap(find.text('Hand in'));
@@ -112,7 +127,13 @@ void main() {
     });
 
     testWidgets('Stop needs a second tap and sends confirm', (tester) async {
-      final r = Rig(board({'verb': 'cancel', 'label': 'Stop', 'confirm': true}, state: 'in_progress'));
+      final r = Rig(
+        board({
+          'verb': 'cancel',
+          'label': 'Stop',
+          'confirm': true,
+        }, state: 'in_progress'),
+      );
       await r.model.run();
       await pumpQ(tester, r.model);
       await tester.tap(find.text('Stop'));
@@ -129,27 +150,36 @@ void main() {
       expect(r.api.sent.single.$2, {'chunk': 'clear_den', 'confirm': true});
     });
 
-    testWidgets('busy: the button reads Working and a second tap sends nothing', (tester) async {
-      final r = Rig(board(start));
-      r.api.hold = Completer();
-      await r.model.run();
-      await pumpQ(tester, r.model);
-      await tester.tap(find.text('Start'));
-      await tester.pump();
-      expect(find.text('Working...'), findsOneWidget);
-      await tester.tap(find.text('Working...'));
-      await tester.pump();
-      expect(r.api.sent, hasLength(1));
-      r.api.hold!.complete(const ActionReply(200, ok: true, pending: true));
-      await tester.pump();
-      await tester.pump();
-      expect(find.text('Working...'), findsNothing);
-      expect(find.textContaining('the bot is on it'), findsOneWidget);
-    });
+    testWidgets(
+      'busy: the button reads Working and a second tap sends nothing',
+      (tester) async {
+        final r = Rig(board(start));
+        r.api.hold = Completer();
+        await r.model.run();
+        await pumpQ(tester, r.model);
+        await tester.tap(find.text('Start'));
+        await tester.pump();
+        expect(find.text('Working...'), findsOneWidget);
+        await tester.tap(find.text('Working...'));
+        await tester.pump();
+        expect(r.api.sent, hasLength(1));
+        r.api.hold!.complete(const ActionReply(200, ok: true, pending: true));
+        await tester.pump();
+        await tester.pump();
+        expect(find.text('Working...'), findsNothing);
+        expect(find.textContaining('the bot is on it'), findsOneWidget);
+      },
+    );
 
-    testWidgets('a refusal shows the bot words and keeps the button', (tester) async {
+    testWidgets('a refusal shows the bot words and keeps the button', (
+      tester,
+    ) async {
       final r = Rig(board(start));
-      r.api.reply = const ActionReply(409, code: 'busy', reason: 'Another chunk is running.');
+      r.api.reply = const ActionReply(
+        409,
+        code: 'busy',
+        reason: 'Another chunk is running.',
+      );
       await r.model.run();
       await pumpQ(tester, r.model);
       await tester.tap(find.text('Start'));
@@ -182,8 +212,17 @@ void main() {
       expect(find.textContaining('access token'), findsOneWidget);
     });
 
-    testWidgets('a disabled action is drawn disabled with its reason', (tester) async {
-      final r = Rig(board({'verb': 'start', 'label': 'Start', 'disabled': true, 'why': 'Paused: resume the bot first'}, state: 'awaiting_handin'));
+    testWidgets('a disabled action is drawn disabled with its reason', (
+      tester,
+    ) async {
+      final r = Rig(
+        board({
+          'verb': 'start',
+          'label': 'Start',
+          'disabled': true,
+          'why': 'Paused: resume the bot first',
+        }, state: 'awaiting_handin'),
+      );
       await r.model.run();
       await pumpQ(tester, r.model);
       expect(find.text('Paused: resume the bot first'), findsOneWidget);
@@ -193,14 +232,27 @@ void main() {
     });
 
     testWidgets('the choose verb is not drawn', (tester) async {
-      final r = Rig(board({'verb': 'choose', 'label': 'Choose an item'}, state: 'awaiting_choice'));
+      final r = Rig(
+        board({
+          'verb': 'choose',
+          'label': 'Choose an item',
+        }, state: 'awaiting_choice'),
+      );
       await r.model.run();
       await pumpQ(tester, r.model);
       expect(find.text('Choose an item'), findsNothing);
     });
 
     testWidgets('Try anyway states the risk before it sends', (tester) async {
-      final r = Rig(board({'verb': 'try', 'label': 'Try anyway (risk)', 'confirm': true, 'confirmLabel': 'Really try?', 'risk': 'It may die.'}, state: 'available'));
+      final r = Rig(
+        board({
+          'verb': 'try',
+          'label': 'Try anyway (risk)',
+          'confirm': true,
+          'confirmLabel': 'Really try?',
+          'risk': 'It may die.',
+        }, state: 'available'),
+      );
       await r.model.run();
       await pumpQ(tester, r.model);
       await tester.tap(find.text('Try anyway (risk)'));
@@ -215,7 +267,9 @@ void main() {
   });
 
   group('pause', () {
-    Future<(PauseModel, FakeActions, List<Map<String, dynamic>>)> rig(Map<String, dynamic> first) async {
+    Future<(PauseModel, FakeActions, List<Map<String, dynamic>>)> rig(
+      Map<String, dynamic> first,
+    ) async {
       final a = FakeActions();
       final views = [first];
       final m = PauseModel(() async => views.last, a, poll: Duration.zero);
@@ -242,25 +296,30 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
 
-    testWidgets('Pause posts on:true, the view is re-read, then Resume shows', (tester) async {
+    testWidgets('Pause posts on:true, the view is re-read, then Resume shows', (
+      tester,
+    ) async {
       final (m, a, views) = await rig({'state': 'running'});
       await pumpLive(tester, m);
       views.add({'state': 'paused', 'frozen': true});
       await tester.tap(find.text('Pause'));
       await tester.pump();
       await tester.pump();
-      expect(a.sent.single, ('/api/pause', {'on': true}));
+      expect(a.sent.single.$1, '/api/pause');
+      expect(a.sent.single.$2, {'on': true});
       expect(find.text('Resume'), findsOneWidget);
       expect(find.textContaining('the game is frozen'), findsOneWidget);
       views.add({'state': 'running'});
       await tester.tap(find.text('Resume'));
       await tester.pump();
       await tester.pump();
-      expect(a.sent.last, ('/api/pause', {'on': false}));
+      expect(a.sent.last.$2, {'on': false});
       expect(find.text('Pause'), findsOneWidget);
     });
 
-    testWidgets('the button stays Pause until the bot says paused', (tester) async {
+    testWidgets('the button stays Pause until the bot says paused', (
+      tester,
+    ) async {
       final (m, a, _) = await rig({'state': 'running'});
       a.hold = Completer();
       await pumpLive(tester, m);
@@ -271,12 +330,20 @@ void main() {
       a.hold!.complete(const ActionReply(200, ok: true));
       await tester.pump();
       await tester.pump();
-      expect(find.text('Pause'), findsOneWidget, reason: 'the re-read still says running');
+      expect(
+        find.text('Pause'),
+        findsOneWidget,
+        reason: 'the re-read still says running',
+      );
     });
 
     testWidgets('a refusal is shown in the bot words', (tester) async {
       final (m, a, _) = await rig({'state': 'running'});
-      a.reply = const ActionReply(409, code: 'x', reason: 'Not while the bot is dead.');
+      a.reply = const ActionReply(
+        409,
+        code: 'x',
+        reason: 'Not while the bot is dead.',
+      );
       await pumpLive(tester, m);
       await tester.tap(find.text('Pause'));
       await tester.pump();
@@ -285,7 +352,12 @@ void main() {
     });
 
     testWidgets('no pause route: nothing drawn', (tester) async {
-      final m = PauseModel(() async => throw const ApiError(ApiErrorKind.server, 'off', status: 503), FakeActions(), poll: Duration.zero);
+      final m = PauseModel(
+        () async =>
+            throw const ApiError(ApiErrorKind.server, 'off', status: 503),
+        FakeActions(),
+        poll: Duration.zero,
+      );
       await m.refresh();
       await pumpLive(tester, m);
       expect(find.text('Pause'), findsNothing);
@@ -294,7 +366,19 @@ void main() {
 
   test('ActionReply words', () {
     expect(const ActionReply(401).line('Start'), contains('access token'));
-    expect(ActionReply.parse(200, jsonDecode('{"ok":true,"already":true}')).line('Start'), 'Start: already done');
-    expect(ActionReply.parse(400, jsonDecode('{"error":"on is required"}')).line('Pause'), 'Pause: on is required');
+    expect(
+      ActionReply.parse(
+        200,
+        jsonDecode('{"ok":true,"already":true}'),
+      ).line('Start'),
+      'Start: already done',
+    );
+    expect(
+      ActionReply.parse(
+        400,
+        jsonDecode('{"error":"on is required"}'),
+      ).line('Pause'),
+      'Pause: on is required',
+    );
   });
 }

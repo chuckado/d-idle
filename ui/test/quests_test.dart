@@ -34,7 +34,9 @@ void main() {
     expect(v.quests.first.chunks.first.hint, contains('Akara is waiting'));
   });
 
-  testWidgets('hand-in quest shows the hint and the Hand in button', (tester) async {
+  testWidgets('hand-in quest shows the hint and the Hand in button', (
+    tester,
+  ) async {
     final m = QuestsModel(null)..seed(fixtureView('quests'));
     await pump(tester, m);
     expect(find.text('Den of Evil'), findsOneWidget);

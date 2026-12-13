@@ -258,7 +258,9 @@ void main() {
       return api;
     }
 
-    testWidgets('needs the confirm tap, then posts and re-reads', (tester) async {
+    testWidgets('needs the confirm tap, then posts and re-reads', (
+      tester,
+    ) async {
       final api = await ready(tester);
       await tester.tap(find.byKey(const ValueKey('cos-toggle')));
       await tester.pump();
@@ -277,14 +279,22 @@ void main() {
 
     testWidgets('a refusal leaves the value and says why', (tester) async {
       final api = await ready(tester);
-      api.setResult = const CheckResult(false, 'this install keeps no update setting');
+      api.setResult = const CheckResult(
+        false,
+        'this install keeps no update setting',
+      );
       await tester.tap(find.byKey(const ValueKey('cos-toggle')));
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('cos-confirm')));
       await tester.pump();
       await tester.pump();
       expect(find.text('Off'), findsOneWidget);
-      expect(find.textContaining('Not changed: this install keeps no update setting'), findsOneWidget);
+      expect(
+        find.textContaining(
+          'Not changed: this install keeps no update setting',
+        ),
+        findsOneWidget,
+      );
     });
   });
 }

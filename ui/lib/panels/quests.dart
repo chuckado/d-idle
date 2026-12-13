@@ -135,11 +135,7 @@ class QuestsModel extends ChangeNotifier {
 
   Future<void> _load() async {
     try {
-      seed(
-        QuestsView(
-          await (reader?.call() ?? api!.getJson('/api/quests')),
-        ),
-      );
+      seed(QuestsView(await (reader?.call() ?? api!.getJson('/api/quests'))));
     } catch (e) {
       if (view == null) {
         error = '$e';

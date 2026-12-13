@@ -108,13 +108,23 @@ class HttpSettingsApi implements SettingsApi {
       UpdateSettings(await api.getJson('/api/update/settings'));
 
   @override
-  Future<CheckResult> checkNow(ConfigSummary cfg) => _post(cfg, '/api/update/check', '{}', 'check');
+  Future<CheckResult> checkNow(ConfigSummary cfg) =>
+      _post(cfg, '/api/update/check', '{}', 'check');
 
   @override
-  Future<CheckResult> setCheckOnStart(ConfigSummary cfg, bool on) =>
-      _post(cfg, '/api/update/setting', jsonEncode({'check_on_start': on}), 'change');
+  Future<CheckResult> setCheckOnStart(ConfigSummary cfg, bool on) => _post(
+    cfg,
+    '/api/update/setting',
+    jsonEncode({'check_on_start': on}),
+    'change',
+  );
 
-  Future<CheckResult> _post(ConfigSummary cfg, String path, String json, String what) async {
+  Future<CheckResult> _post(
+    ConfigSummary cfg,
+    String path,
+    String json,
+    String what,
+  ) async {
     final b = Uri.parse(api.base);
     final to = cfg.answerBase.isNotEmpty
         ? Uri.parse(cfg.answerBase)
@@ -150,7 +160,7 @@ class HttpSettingsApi implements SettingsApi {
         err.isEmpty ? 'The $what was refused (${rs.statusCode})' : err,
       );
     } on TimeoutException {
-      return const CheckResult(false, 'The $what timed out');
+      return CheckResult(false, 'The $what timed out');
     } on IOException {
       return const CheckResult(false, 'd.idle did not answer');
     }
@@ -443,8 +453,7 @@ class _SettingsPanelState extends State<SettingsPanel> {
           t,
         ),
       if (s.lastError.isNotEmpty) _row('Last error', s.lastError, t),
-      if (us != null && us.available)
-        _CheckOnStartRow(m: m, us: us, t: t),
+      if (us != null && us.available) _CheckOnStartRow(m: m, us: us, t: t),
       _row('Updates enabled', s.checkEnabled ? 'Yes' : 'No', t),
       SizedBox(height: t.space('x3')),
       Row(
@@ -554,12 +563,18 @@ class _CheckOnStartRowState extends State<_CheckOnStartRow> {
                 width: 190,
                 child: Text(
                   'Check on start',
-                  style: TextStyle(color: t.color('textDim'), fontSize: t.type('body')),
+                  style: TextStyle(
+                    color: t.color('textDim'),
+                    fontSize: t.type('body'),
+                  ),
                 ),
               ),
               Text(
                 on ? 'On' : 'Off',
-                style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+                style: TextStyle(
+                  color: t.color('text'),
+                  fontSize: t.type('body'),
+                ),
               ),
               SizedBox(width: t.space('x3')),
               if (_armed) ...[
@@ -591,7 +606,10 @@ class _CheckOnStartRowState extends State<_CheckOnStartRow> {
               child: Text(
                 m.settingLine,
                 key: const ValueKey('cos-line'),
-                style: TextStyle(color: t.color('warn'), fontSize: t.type('small')),
+                style: TextStyle(
+                  color: t.color('warn'),
+                  fontSize: t.type('small'),
+                ),
               ),
             ),
         ],
