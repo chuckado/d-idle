@@ -209,3 +209,14 @@ func setArg(args []string, name, val string) []string {
 	}
 	return append(out, name, val)
 }
+
+// wireGameExeDesks gives the Game.exe backend (--attach, --managed) the Vault and Characters routes the d2d backend has,
+// so the app's pages answer 200 instead of 404. The vault root is the d2d recorder's (<data>/vaults): without a recorded
+// vault the page says exists:false. The Characters desk has no Leave: it lists, deletes and restores, create and switch
+// answer 501 (the Game.exe backend cannot leave a game itself). The save folder is the instance's own (saveDirOf).
+func wireGameExeDesks(l *ladderOptions, dataDir string, ip paths.Instance, name func() string, saveDir string, r *bot.Runner) {
+	if dataDir != "" {
+		l.vaultRoot = filepath.Join(dataDir, "vaults")
+	}
+	l.characters = charactersDesk(ip, name, func() string { return saveDir }, r, nil)
+}
