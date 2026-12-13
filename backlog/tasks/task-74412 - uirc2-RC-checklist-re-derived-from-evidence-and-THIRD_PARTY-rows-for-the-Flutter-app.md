@@ -32,6 +32,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/ui-rc.md rows re-derived from merged evidence, each DONE/PARTLY/OPEN with tag and file
-- [ ] #2 THIRD_PARTY.md rows for font, shipped pub packages and dev-only marionette_flutter, with an OWNER legal-reading line
+- [x] #1 docs/ui-rc.md rows re-derived from merged evidence, each DONE/PARTLY/OPEN with tag and file
+- [x] #2 THIRD_PARTY.md rows for font, shipped pub packages and dev-only marionette_flutter, with an OWNER legal-reading line
 <!-- AC:END -->
