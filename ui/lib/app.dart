@@ -14,6 +14,7 @@ import 'panels/characters.dart';
 import 'panels/hero_section.dart';
 import 'panels/orders.dart';
 import 'panels/journal.dart';
+import 'panels/licenses.dart';
 import 'panels/live.dart';
 import 'panels/merc_bar.dart';
 import 'panels/settings.dart';
@@ -425,10 +426,24 @@ class AboutLine extends StatelessWidget {
     final t = TokenScope.of(context);
     return Padding(
       padding: EdgeInsets.all(t.space('x2')),
-      child: Text(
-        text,
-        key: const ValueKey('about-line'),
-        style: TextStyle(color: t.color('textDim'), fontSize: t.type('small')),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              text,
+              key: const ValueKey('about-line'),
+              style: TextStyle(
+                color: t.color('textDim'),
+                fontSize: t.type('small'),
+              ),
+            ),
+          ),
+          PanelButton(
+            'Licences',
+            () => openLicenses(context),
+            key: const ValueKey('about-licences'),
+          ),
+        ],
       ),
     );
   }
