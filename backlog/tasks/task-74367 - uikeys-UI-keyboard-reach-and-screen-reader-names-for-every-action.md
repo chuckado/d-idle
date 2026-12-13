@@ -1,0 +1,37 @@
+---
+id: TASK-74367
+title: 'uikeys: UI keyboard reach and screen-reader names for every action'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-13T05:41:00Z'
+result: "Live, Quests, Settings, Vault and Video buttons now share PanelButton (focusable, Enter and Space, ring, named); tests in ui/test/a11y_test.dart fail on the old GestureDetector buttons. Widget tests only; not heard with VoiceOver (see ui-tripwires doc)."
+labels:
+  - docs
+  - chore
+dependencies: []
+priority: medium
+ordinal: 68736000
+card: "uikeys"
+no_milestone: "owner decided Flutter 2026-12-10; native app UI, parallel to release work"
+branch: agent/uifinal
+lane: next
+verified: U
+owns:
+  - "ui/lib/panels/"
+  - "ui/test/a11y_test.dart"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 one PanelButton for all action buttons: Tab, Enter, Space, focus ring, named, disabled state
+- [x] #2 widget tests for tab order, activation, sidebar names
+<!-- AC:END -->

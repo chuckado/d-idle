@@ -12,6 +12,7 @@ import '../data/client.dart';
 import '../data/session.dart';
 import '../effects/glow.dart';
 import '../theme/tokens.dart';
+import 'section_bits.dart';
 
 class VaultItem {
   VaultItem(Map<String, dynamic> j)
@@ -583,29 +584,8 @@ class _RetryButton extends StatelessWidget {
   const _RetryButton({required this.onTap});
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) {
-    final t = TokenScope.of(context);
-    return GestureDetector(
-      onTap: onTap,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: t.space('x4'),
-            vertical: t.space('x2'),
-          ),
-          decoration: BoxDecoration(
-            border: Border.all(color: t.color('gold')),
-            borderRadius: BorderRadius.circular(t.radius('md')),
-          ),
-          child: Text(
-            'Retry',
-            style: TextStyle(color: t.color('gold'), fontSize: t.type('body')),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      PanelButton('Retry', onTap, large: true);
 }
 
 /// The window of the Vault view (env D2_VIEW=vault): panel over the app background, with the effects budget.

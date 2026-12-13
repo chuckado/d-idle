@@ -13,6 +13,7 @@ import '../data/client.dart';
 import '../data/errors.dart';
 import '../data/session.dart';
 import '../theme/tokens.dart';
+import 'section_bits.dart';
 
 /// The /api/config fields this panel shows; unknown fields are ignored.
 class ConfigSummary {
@@ -499,39 +500,7 @@ class _Btn extends StatelessWidget {
   final Tokens t;
   final VoidCallback? onTap;
   @override
-  Widget build(BuildContext context) {
-    final on = onTap != null;
-    final col = t.color(on ? 'gold' : 'textMute');
-    return Semantics(
-      button: true,
-      enabled: on,
-      label: label,
-      onTap: onTap,
-      child: ExcludeSemantics(
-        child: MouseRegion(
-          cursor: on ? SystemMouseCursors.click : MouseCursor.defer,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onTap,
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: t.space('x3'),
-                vertical: t.space('x1'),
-              ),
-              decoration: BoxDecoration(
-                border: Border.all(color: col),
-                borderRadius: BorderRadius.circular(t.radius('sm')),
-              ),
-              child: Text(
-                label,
-                style: TextStyle(color: col, fontSize: t.type('small')),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => PanelButton(label, onTap);
 }
 
 /// Check on start, editable behind a confirm: the first tap arms, the second sends. A bot that refuses (no token, no
