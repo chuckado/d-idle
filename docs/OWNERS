@@ -961,7 +961,9 @@ internal/bot/  credit-runner  bosscapneeds
 internal/bot/  credit-runner  mercplayer
 internal/bot/actgate.go  credit-runner  act34auto
 internal/bot/actgate.go  credit-runner  hcwire
+internal/bot/actgate.go  credit-runner  land019p7fix
 internal/bot/actgate.go  credit-runner  w-barb019d
+internal/bot/actgate_notables_test.go  credit-runner  land019p7fix
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
 internal/bot/broke.go  live-agent  w-brcount
