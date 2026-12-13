@@ -61,10 +61,11 @@ func ResistGate(target d2.Difficulty, r d2.Resists) ResistGateDecision {
 // Flip it here if the live check shows the opposite.
 var ReadContainsPenalty = false
 
-// RawResists returns the pre-penalty resists of p for ResistGate.
+// RawResists returns the pre-penalty resists of p for ResistGate. A player whose reader reports the panel value
+// (ResistShown, d2d) is always undone; ReadContainsPenalty stays the override for a raw-reporting backend.
 func RawResists(p *d2.Player) d2.Resists {
 	r := p.Resist
-	if !ReadContainsPenalty {
+	if !ReadContainsPenalty && !p.ResistShown {
 		return r
 	}
 	pen := p.Difficulty.ResistPenalty() // read values are post-penalty: undo it

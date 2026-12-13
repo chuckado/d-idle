@@ -90,7 +90,9 @@ func TownTripTrigger(in Input, t Tuning) Trip {
 	if potion == "" && heal == "" {
 		potion = packBufferLow(in) // the spares ran down before the road guard or the belt would notice
 	}
+	lifeHeal := false
 	if in.LifeRegen <= 0 && in.LifePct() < t.TripHealPct {
+		lifeHeal = heal == "" // a mana-starved heal also wants the healer: that one still portals
 		heal = "life low, cannot regenerate, free heal"
 	}
 	// Poor and already went to town twice for nothing: the free heal alone no longer justifies a trip while the
@@ -100,6 +102,15 @@ func TownTripTrigger(in Input, t Tuning) Trip {
 	}
 	if potion == "" && heal == "" {
 		return Trip{Reason: "nothing needed"}
+	}
+	// Potion policy A: a trip that only wants the free life heal burns a portal scroll (about 94 gold) for life the
+	// hero can walk home with or drink. Above HealPortalPct it walks near town and otherwise carries on; the potion
+	// reasons and the low-life portal stay as they were.
+	if potion == "" && lifeHeal && t.HealPortalPct > 0 && in.LifePct() >= t.HealPortalPct && method == ByPortal {
+		if !in.NearTown {
+			return Trip{Reason: "heal-only trip: life above the portal line, no scroll for a free heal"}
+		}
+		method = ByWalk
 	}
 	futile := false
 	if potion != "" {
