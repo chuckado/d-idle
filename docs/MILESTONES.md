@@ -44,12 +44,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 941 | 231 | 46 | 8 | 362 | 0 | 294 | 25% | 2026-12-13 | 212 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 942 | 231 | 46 | 8 | 362 | 0 | 295 | 25% | 2026-12-13 | 212 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-1 Friends build | 59 | 50 | 0 | 0 | 1 | 0 | 4 | 85% | 2026-12-13 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-8 Fork and upstream sync | 18 | 16 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-13 | 0 | TASK-74376 tyraellinux |
 | m-10 Backlog and merge tooling | 38 | 28 | 2 | 0 | 5 | 0 | 3 | 74% | 2026-12-13 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-71903 redfix |
 | m-16 Quests and navigation | 140 | 112 | 5 | 1 | 7 | 0 | 14 | 80% | 2026-12-13 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
-| m-19 Watch screen and UI | 146 | 122 | 0 | 2 | 2 | 0 | 20 | 84% | 2026-12-13 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
+| m-19 Watch screen and UI | 148 | 122 | 0 | 2 | 2 | 0 | 22 | 82% | 2026-12-13 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 112 | 24 | 0 | 3 | 0 | 20 | 70% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-21 Bot core and arbiter | 168 | 134 | 2 | 0 | 16 | 0 | 13 | 80% | 2026-12-12 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |

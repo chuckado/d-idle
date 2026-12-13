@@ -52,5 +52,7 @@
     },
     "word": "Paused"
   },
-  "seq": 4
+  "seq": 4,
+  "verdict": "check",
+  "verdictReason": "Readiness: Lightning resistance is under the line."
 }
