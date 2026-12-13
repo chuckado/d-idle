@@ -21,7 +21,7 @@ owns:
   - "internal/combat/arrival.go"
   - "internal/combat/arrival_test.go"
   - "tools/provingground/scenarios/stepexec-act2chunks.json"
-  - "tools/provingground/golden/setup-banked.tsv"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 result: "Verified in the lab (engine d2d rebase-20261208-e1c33aac, Tower, seed 11, CHEATED setup, writes after start 0): the arrival row was the blocker (runs 20261212-194622, 20261212-182812: crowd-abandon in Halls 2 and Claw Viper 1, area banned, step parked too_weak). New knob combat.arrivalRowOff (default 0, rule stays on) declared via D2SCEN_KNOBS=combat.arrivalRowOff=1,combat.chickenPct=10; with it and a stronger Sorceress kit (life 6000, mana 500, belt mana) drill.act2.cube.stepexec Sorceress is GREEN 2/2 (run 20261212-201240). Without the stronger kit the hero died in Halls 2 (mana 0): SURVIVAL. Bot default unchanged."
