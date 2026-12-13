@@ -55,3 +55,6 @@ No bot was alive and no game was started (rule). The earlier uireal run recorded
 
 ## What remains
 Full-screen and keyboard in a real window (needs a focused window or Accessibility); the cosmetic spacing items in section 2; a fresh dmg from the final tree; Developer ID signing and notarization (owner). Bundle id `com.didle.ui` recorded as decided in docs/ui-rc.md.
+
+## Vault art (coordinator note, U)
+The vault tiles are letters, not item art, in every Vault shot above. I re-shot the Vault with the agent/uivault fixture viewer (b4ecb4c3b, built for darwin and primed with `vault=tabs-art`; V: it answers with items) but the app on main still draws letter tiles: the art and the D2 tab grid are drawn by app code in that branch (36 files under ui/, outside this card's owns), so no art shot exists yet. Re-shoot the Vault once agent/uivault is merged: `mac.sh sync` plus the same `curl` priming, then `SHOT_SECTION=vault mac.sh shot`.
