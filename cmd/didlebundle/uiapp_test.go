@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -50,10 +51,10 @@ func TestOpenUIDarwin(t *testing.T) {
 	if err != nil || string(b) != "secret-token\n" {
 		t.Fatalf("published token: %q %v", b, err)
 	}
-	if fi, _ := os.Stat(pub); fi.Mode().Perm() != 0o600 {
+	if fi, _ := os.Stat(pub); runtime.GOOS != "windows" && fi.Mode().Perm() != 0o600 {
 		t.Errorf("mode %v", fi.Mode().Perm())
 	}
-	if fi, _ := os.Stat(filepath.Dir(pub)); fi.Mode().Perm() != 0o700 {
+	if fi, _ := os.Stat(filepath.Dir(pub)); runtime.GOOS != "windows" && fi.Mode().Perm() != 0o700 {
 		t.Errorf("dir mode %v", fi.Mode().Perm())
 	}
 }
