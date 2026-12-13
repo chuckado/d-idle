@@ -15,11 +15,15 @@ ordinal: 739000
 card: "act2threat"
 no_milestone: "from the Act 2 fidelity bot findings"
 lane: next
+branch: agent/land019-p9
 owns:
   - "internal/combat/threat.go"
   - "internal/combat/act2threat_test.go"
+  - "internal/combat/evidence_test.go"
+  - "internal/combat/mercfield_test.go"
 exclusive: []
 contracts: []
+result: "Runs() now reads the monstats Run column (or Flying), no AI name list; ShooterPeakPct raises the percent-column peak to the missile and skill record sizes (new ShooterPeakRecords, unknown names error naming the row). Offline tests only (combat package); NOT verified live (nothing verified live); one bot-package failure, TestCorpseResetAfterFailedTriesAndTakenInTown, passed alone on rerun; real Run values and base-level record damage (monster skill level scaling) unverified. Build-flexibility: pure data, build-independent."
 ---
 
 ## Description
@@ -30,7 +34,7 @@ threat.go:162-164 runnerAIs holds only Act 1 AIs (zombie, brute, bloodhawk, corr
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Runner status comes from a data field of the monster table (AI plus pace or Run columns), not a name list in Go; the Act 2 runners above are covered
-- [ ] #2 ShooterPeak uses the real record size of the missile or skill, not a percent column, and a unit test covers one Act 2 row
-- [ ] #3 Tests run for the default Sorceress and one other build; the card result says what is verified live and what is not
+- [x] #1 Runner status comes from a data field of the monster table (AI plus pace or Run columns), not a name list in Go; the Act 2 runners above are covered
+- [x] #2 ShooterPeak uses the real record size of the missile or skill, not a percent column, and a unit test covers one Act 2 row
+- [x] #3 Tests run for the default Sorceress and one other build; the card result says what is verified live and what is not
 <!-- AC:END -->

@@ -186,7 +186,7 @@ func TestSafetyCrowdWithMercDownLeaves(t *testing.T) {
 
 // RunnerGuard interplay: a retreat is a walk away, which a close runner makes pointless, so the fight goes on.
 func TestMercDownLeaveRetreatRespectsRunnerGuard(t *testing.T) {
-	cat := MapCatalog{Monsters: map[int]*data.Monster{3: {Key: "zombie1", AI: "Zombie", Killable: true}}}
+	cat := MapCatalog{Monsters: map[int]*data.Monster{3: {Key: "zombie1", AI: "Zombie", Run: 3, Killable: true}}}
 	snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5},
 		Monsters: []d2.Unit{{ID: 11, Class: 3, Mode: 1, X: 102, Y: 100}}}
 	down := merc.MercState{Known: true, Owned: true}

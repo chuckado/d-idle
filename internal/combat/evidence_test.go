@@ -152,7 +152,7 @@ func TestThreatDodgeEvidence(t *testing.T) {
 }
 
 func TestStandKept(t *testing.T) {
-	fallen, zombie := &data.Monster{AI: "Fallen"}, &data.Monster{AI: "Zombie"}
+	fallen, zombie := &data.Monster{AI: "Fallen"}, &data.Monster{AI: "Zombie", Run: 3}
 	if !standKept(1, fallen) || standKept(0, fallen) || standKept(1, zombie) || standKept(1, nil) {
 		t.Fatal("only a stander is kept, and only with the knob on")
 	}
