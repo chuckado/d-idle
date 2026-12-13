@@ -23,12 +23,8 @@ import 'panels/video_panel.dart';
 import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
-<<<<<<< HEAD
 import 'state/pause_model.dart';
-=======
 import 'state/panel_models.dart';
-
->>>>>>> origin/main
 import 'state/progress_model.dart';
 import 'state/video_model.dart';
 import 'theme/tokens.dart';
@@ -198,15 +194,11 @@ class Services {
     _quests?.dispose();
     _alerts?.dispose();
     _journal?.dispose();
-<<<<<<< HEAD
     pause?.dispose();
-=======
     _loadout?.dispose();
     _codex?.dispose();
     _characters?.dispose();
     _commands?.dispose();
-
->>>>>>> origin/main
     _progress?.dispose();
     liveVm.dispose();
     live.dispose();
