@@ -679,6 +679,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 69b4b2507 12-14 16:59 `Merge agent/lanemanifest: lanemanifest: enforced lane manifest, check.py with tests, wired into check.sh` (lanemanifest)
 - 0f42c01dd 12-14 15:41 `Merge agent/lanedec2: lanedec2: the card owns the three new card files` (lanedec2)
 - f9d521795 12-14 15:03 `Merge agent/lanes: lanes: owner decisions 2026-12-14 recorded (lanedec-01..11 Done), first pilot cards To Do, red-main source verified` (lanes)
 - 932a8baf0 12-14 14:54 `Merge remote-tracking branch 'origin/main' into agent/lanes` (-)
@@ -688,5 +689,4 @@
 - ea27c263a 12-14 12:22 `Merge agent/wimpv: Merge branch 'main' into wimpv` (wimpv)
 - a27f90f38 12-14 12:22 `Merge agent/uilinux: Merge branch 'main' into uilinux` (uilinux)
 - 4421f10f1 12-14 12:20 `Merge branch 'main' into wimpv` (-)
-- 802410843 12-14 12:20 `Merge branch 'main' into uilinux` (-)
 <!-- statusgen:end -->
