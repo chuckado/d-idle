@@ -16,6 +16,7 @@ no_milestone: "owner decision 2026-12-13, pre-RC"
 branch: agent/h264prod-go
 lane: next
 verified: U
+result: "Contract 1.7 (GET /stream.h264 fMP4, video block in /api/config), relay wired into watch.Serve and d2bot --watch-video-codec mjpeg|h264|auto, ffmpeg/encoder discovery, didlepack --ffmpeg hook, docs/ffmpeg-packaging.md. Tested with a fake ffmpeg; NOT verified live (tap to ffmpeg to mpv, VAAPI, VideoToolbox)."
 owns:
   - "experiments/h264proto"
   - "backlog/tasks/task-74424 - h264proto-H.264-live-video-prototype.md"
@@ -32,7 +33,10 @@ owns:
   - "cmd/didlepack"
   - "docs/contracts/watch-api/vq.md"
   - "docs/ffmpeg-packaging.md"
-  - "docs/knobs.md"
+  - "internal/watch/hub.go"
+  - "internal/watch/apiadd_test.go"
+  - "internal/watch/events_resume_test.go"
+  - "internal/watch/testdata/config.json"
   - "data/ffmpeg"
   - "docs/research/h264-prototype-2026-12-13.md"
 exclusive: []
@@ -47,9 +51,9 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 contract 1.7 doc committed
-- [ ] #2 relay wired into watch.Serve and d2bot --watch-video-codec
-- [ ] #3 ffmpeg discovery and encoder choice with fallback to MJPEG
-- [ ] #4 didlepack carries an ffmpeg binary, licence and release step documented
-- [ ] #5 tests with a fake ffmpeg pass, GOOS=windows vet clean
+- [x] #1 contract 1.7 doc committed
+- [x] #2 relay wired into watch.Serve and d2bot --watch-video-codec
+- [x] #3 ffmpeg discovery and encoder choice with fallback to MJPEG
+- [x] #4 didlepack carries an ffmpeg binary, licence and release step documented
+- [x] #5 tests with a fake ffmpeg pass, GOOS=windows vet clean
 <!-- AC:END -->
