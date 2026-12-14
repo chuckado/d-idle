@@ -9,7 +9,7 @@ set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/.." && pwd)
 . "$here/lib/portable.sh"
 : "${PC_REPO:=$HOME/code/d2lod-bot}" "${PC_WT:=$HOME/code/d2lod-wt/nightrun}" "${PC_NIGHT:=$here/night.sh}" "${PC_MORNING:=$here/morning.sh}"
-: "${PC_CFG:=bfaf8094fdc6}" "${PC_EFFCFG:=env -u D2BOT_RUN go run ./cmd/effcfg --app --check}" "${PC_PIN:=e882f88b}"
+: "${PC_CFG:=8d39e0c57491}" "${PC_EFFCFG:=env -u D2BOT_RUN go run ./cmd/effcfg --app --check}" "${PC_PIN:=e882f88b}"
 : "${PC_ROAMLOOP:=4173c0238}" "${PC_SOAKFREEZE:=244196ce3}" "${PC_TIMERS:=d2-nightly-race.timer d2-pg-nightly.timer d2-gate-measure.timer}"
 : "${PC_DATE:=pt_date}" "${PC_AGENTS:=$repo/tools/agentreap.sh --list}" "${PC_HOST:=${D2_LABRUN_HOST:-}}" "${PC_MIN_FREE_GB:=20}" "${PC_TMP:=/tmp}"
 : "${PC_CACHE:=$HOME/.cache/tick}" "${PC_SOAK_DIR:=$HOME/.cache/linuxsoak5}" "${PC_ANDY_BASE:=$HOME/.cache/andyrecert}" "${PC_TMP_MAX:=80}"
