@@ -16,6 +16,7 @@ card: "h264prod-sign"
 branch: agent/h264prod-sign
 lane: next
 verified: U
+result: "macsign.sh now signs every nested Mach-O and bundle of a 23-framework media_kit app deepest first with stable identifiers (--hardened, --audit added); ffmpeg hook, manifest and notarization checklist script written. Verified on the lab Mac with ad hoc signing only: no Developer ID, no notarization, Gatekeeper rejects ad hoc as expected; no entitlement beyond sandbox-off was shown necessary."
 owns:
   - "tools/macsign.sh"
   - "tools/macapp.sh"
@@ -32,11 +33,11 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: the H.264 video app brings ~23 nested frameworks and an ffmpeg binary; the release signing had to cover them. Done when: nested signing, hardened-runtime test, entitlement decision, ffmpeg hook and notarization checklist are in and tested on the lab Mac (ad hoc).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 macsign.sh signs every nested Mach-O and bundle of a media_kit app inside-out and deterministically; hardened ad hoc verified on the lab Mac
-- [ ] #2 entitlements need decided and justified; ffmpeg hook and manifest; notarization checklist script; CI workflow text in docs/ui-build.md
+- [x] #1 macsign.sh signs every nested Mach-O and bundle of a media_kit app inside-out and deterministically; hardened ad hoc verified on the lab Mac
+- [x] #2 entitlements need decided and justified; ffmpeg hook and manifest; notarization checklist script; CI workflow text in docs/ui-build.md
 <!-- AC:END -->
