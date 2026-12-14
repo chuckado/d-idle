@@ -1,6 +1,6 @@
 # Lane: bot (play logic)
 
-> status: DRAFT of `lanes/bot/CLAUDE.md` (placeholder card lane3-bot; starts only after lanes 1 and 2 have their go records). Rules for every agent are in `AGENTS.md`.
+> status: DRAFT of `lanes/bot/CLAUDE.md` (placeholder card lane3-bot; starts only after lanes 1 and 2 have their go records). Rules for every agent are in `AGENTS.md`. First revision of the lane layout (owner, 2026-12-14), not permanent.
 
 ## What this lane owns
 - `tools/lanes/check.py --list bot`: `internal/bot`, combat, nav, town, boss, quests and the quest board, leveler, loot, merc, vault, the other play packages, `cmd/d2bot`, the knob files `internal/env/tuning*.go` (not `tuning_watch.go`), the plan and build tables under `internal/plandata` and `data/`.

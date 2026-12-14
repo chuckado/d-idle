@@ -12,6 +12,7 @@ labels:
 milestone: m-10
 dependencies:
   - TASK-74474
+  - TASK-74478
 priority: medium
 ordinal: 68780000
 card: "uici"
@@ -29,7 +30,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: no workflow runs Flutter today, and a ui-only push runs the whole Go test job for nothing. Step: (1) the scope step of the test job treats ui/ and experiments/ like docs (skip the Go steps when nothing else changed); (2) a new job ui runs tools/ci/ui-gates.sh on ubuntu-latest when the diff touches ui/, with the SDK cloned at the tag in ui/.flutter-version (no third-party action), continue-on-error: true (owner decision 2026-12-14: non-blocking at first). It is a job-level condition inside the one workflow, never an on.paths filter (a skipped workflow leaves a required check pending). Unknown until run: whether the golden tests pass on Linux fonts; if they do not, tag them and say so in result:. Rollback: git revert of the merge commit; nothing else depends on it. Green checks: tools/ci/scripts.sh; python3 -I tools/ci/test_windows_check.py (it parses ci.yml); the first run of the new job on the merge commit, linked in result:. Done when: the boxes below hold.
+Why: no workflow runs Flutter today, and a ui-only push runs the whole Go test job for nothing. Step: (1) the scope step of the test job treats ui/ and experiments/ like docs (skip the Go steps when nothing else changed); (2) a new job ui runs tools/ci/ui-gates.sh on ubuntu-latest when the diff touches ui/, with the SDK cloned at the tag in ui/.flutter-version (no third-party action), continue-on-error: true (owner decision 2026-12-14: non-blocking at first). It becomes REQUIRED at a set point (owner note 2026-12-14): after 20 consecutive green runs of this job on main over at least 7 days, card uici-required (TASK-74504) removes continue-on-error; docs/ci.md states that criterion. It is a job-level condition inside the one workflow, never an on.paths filter (a skipped workflow leaves a required check pending). Unknown until run: whether the golden tests pass on Linux fonts; if they do not, tag them and say so in result:. Rollback: git revert of the merge commit; nothing else depends on it. Green checks: tools/ci/scripts.sh; python3 -I tools/ci/test_windows_check.py (it parses ci.yml); the first run of the new job on the merge commit, linked in result:. ORDER (owner, 2026-12-14): the tooling cards run one at a time, each merged before the next starts: main green first, then lanemanifest, lanelink, uici, wirepin. Done when: the boxes below hold.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

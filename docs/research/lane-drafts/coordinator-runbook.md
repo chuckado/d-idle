@@ -13,6 +13,7 @@
 | Lane boundaries | `tools/lanes/lanes.tsv` | `python3 -I tools/lanes/check.py --list <lane>` |
 | The wire contract | `internal/watch/testdata/contract/`, `docs/watch-api.md` | `python3 -I ui/tools/wirecheck.py` |
 | Work in flight that is not merged | the `agent/*` branches and their worktrees | `git worktree list`, `git branch --no-merged origin/main` |
+| What the lab last checked and found | the lab's result index, outside the repo on the machine that ran it (`~/.cache/d2lab/index.tsv`); the findings themselves are cards | read the last lines of the index on that machine; the cards are on the board like any other |
 | The merge queue | the queue's own store, outside the repo (ops) | `tools/ops.sh run mergeq.sh list` |
 | What the last session was in the middle of | the handoff file (ops repo, private) | read it |
 
@@ -50,6 +51,16 @@ tools/ops.sh run mergeq.sh add agent/board-$(date +%F)
 2. One card per lane, bottom-up (core, bot, api, ui), each `--after` the one below.
 3. Each card states: what it adds, that main is green after it alone, the rollback, the green checks.
 4. The lower card's `result:` carries what the upper card needs (function name, JSON path and type).
+
+## Session lanes (first revision, owner 2026-12-14)
+
+| Lane | Session | Workers | Writes |
+|---|---|---|---|
+| ui, api, bot | a lead each (api only if the split is decided after the pilot) | yes, one per card | its paths, through cards |
+| lab | a lead | none | run results outside the repo, and cards; never code |
+| core, release (ship), ops | none | workers briefed by the coordinator or by the lane that needs the change | through cards |
+
+The lab's cards reach main the same way as yours: a card-only branch that you queue.
 
 ## Reconcile after merges
 

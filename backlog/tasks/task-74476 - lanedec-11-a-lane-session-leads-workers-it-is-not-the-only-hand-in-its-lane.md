@@ -16,7 +16,7 @@ ordinal: 68776000
 card: "lanedec-11"
 branch: agent/lanedec-11
 verified: offline
-result: "DECIDED. A lane session is the lane's lead: it pulls its ready cards, briefs one worker per card on its own agent/<card> branch and worktree, and tells the coordinator what to queue. Reason: one serial session per lane cannot carry the merge rate. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. The docs/decisions.md line is the coordinator's to file (agents may not edit that file); box 2 stays open until it is filed."
+result: "DECIDED. A lane session is the lane's lead: it pulls its ready cards, briefs one worker per card on its own agent/<card> branch and worktree, and tells the coordinator what to queue. Reason: one serial session per lane cannot carry the merge rate. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. Owner reviewed 2026-12-14 (one by one, relayed by the coordinator): KEPT: a lane lead plus workers (the lab lane of decision 12 is the exception: a lead and no workers). The docs/decisions.md line is drafted in docs/research/lanes-decisions-lines-draft-2026-12-14.md for the owner to check; the coordinator files it (agents may not edit that file); box 2 stays open until it is filed."
 evidence: "git log --merges --first-parent since 2026-11-14: 2,329 merged branches in 30 days, 1,499 of them code; 52 ui branches merged on 2026-12-11 to 13."
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"

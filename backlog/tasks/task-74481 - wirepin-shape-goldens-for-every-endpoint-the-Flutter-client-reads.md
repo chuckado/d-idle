@@ -12,6 +12,7 @@ labels:
 milestone: m-10
 dependencies:
   - TASK-74470
+  - TASK-74480
 priority: medium
 ordinal: 68781000
 card: "wirepin"
@@ -29,7 +30,7 @@ contracts:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: the additive-only shape goldens cover 3 of the 18 endpoints the client reads, so a reply can lose a field the client parses with every gate green. Step (tests and goldens only, no reply changes): one checkShape call per endpoint of the list in ui/tools/botsample.sh, for both rig classes where the reply differs, goldens written with UPDATE_CONTRACT=1 and read before commit. Rollback: git revert of the merge commit; nothing else depends on it. Green checks, without game tables as in CI: D2_TABLES_DIR=/nonexistent go vet ./internal/watch && D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./internal/watch; tools/preflight-local.sh. Done when: the boxes below hold.
+Why: the additive-only shape goldens cover 3 of the 18 endpoints the client reads, so a reply can lose a field the client parses with every gate green. Step (tests and goldens only, no reply changes): one checkShape call per endpoint of the list in ui/tools/botsample.sh, for both rig classes where the reply differs, goldens written with UPDATE_CONTRACT=1 and read before commit. Rollback: git revert of the merge commit; nothing else depends on it. Green checks, without game tables as in CI: D2_TABLES_DIR=/nonexistent go vet ./internal/watch && D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./internal/watch; tools/preflight-local.sh. ORDER (owner, 2026-12-14): the tooling cards run one at a time, each merged before the next starts: main green first, then lanemanifest, lanelink, uici, wirepin. Done when: the boxes below hold.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
