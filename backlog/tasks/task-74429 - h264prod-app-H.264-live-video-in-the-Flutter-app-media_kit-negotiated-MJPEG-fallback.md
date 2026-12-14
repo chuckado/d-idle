@@ -40,6 +40,7 @@ owns:
   - "docs/research/data/h264-app"
 exclusive: []
 contracts: []
+result: "H.264 player (media_kit, pinned) behind AutoVideoPanel with a tested MJPEG fallback table; mac.sh check green. Measured on the lab Mac, release app, focused: 16.0 % CPU (+3.8 % VideoToolbox helper) against 32.1 % for MJPEG in the same session, bundle +24 MB. Unfocused run and real-game frames not done. Verified live on the lab Mac only against a test pattern, not the game. See docs/research/h264-app-2026-12-13.md."
 ---
 
 ## Description
@@ -52,5 +53,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [x] #1 media_kit pinned, DEPENDENCIES.md rows, tests and mac.sh check green
 - [x] #2 H.264 player behind VideoSource seam with MJPEG fallback table tested
-- [ ] #3 release app CPU and bundle measured on the lab Mac
+- [x] #3 release app CPU and bundle measured on the lab Mac
 <!-- AC:END -->
