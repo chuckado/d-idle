@@ -16,7 +16,7 @@ ordinal: 68775000
 card: "lanedec-10"
 branch: agent/lanedec-10
 verified: offline
-result: "DECIDED. The pilot's tooling cards start now; the ui lane is the pilot; lanes 2 and 3 wait for the pilot's go and the order of work. Reason: the tooling cards are docs and tooling, and the pilot's ui cards are ui work that happens anyway. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. Owner reviewed 2026-12-14 (one by one, relayed by the coordinator): KEPT, in this ORDER, each merged before the next starts: main green first, then lanemanifest, lanelink, uici, wirepin (the cards' dependencies now form exactly that chain). Note: lanemanifest must leave room for the AREAS level another agent may add (branch agent/areas): its manifest accepts an optional area field per path and ignores it for lane checks (acceptance box 5 of TASK-74477). The docs/decisions.md line is drafted in docs/research/lanes-decisions-lines-draft-2026-12-14.md for the owner to check; the coordinator files it (agents may not edit that file); box 2 stays open until it is filed."
+result: "DECIDED. The pilot's tooling cards start now; the ui lane is the pilot; lanes 2 and 3 wait for the pilot's go and the order of work. Reason: the tooling cards are docs and tooling, and the pilot's ui cards are ui work that happens anyway. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. Owner reviewed 2026-12-14 (one by one, relayed by the coordinator): KEPT, in this ORDER, each merged before the next starts: main green first, then lanemanifest, lanelink, uici, wirepin (the cards' dependencies now form exactly that chain). Note: lanemanifest must leave room for the AREAS level another agent may add (branch agent/areas): its manifest accepts an optional area field per path and ignores it for lane checks (acceptance box 5 of TASK-74477). The docs/decisions.md line is drafted in docs/research/lanes-decisions-lines-draft-2026-12-14.md for the owner to check; the coordinator files it (agents may not edit that file); box 2 stays open until it is filed. FILED 2026-12-14 by card lanesfile (TASK-74506): docs/decisions.md index line, approved by the owner as written."
 evidence: "docs/decisions.md Current truth, Order of work (2026-12-14) and review decision 11."
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"
@@ -33,5 +33,5 @@ Why: structural decision 10 of the lane split (answered by the owner on 2026-12-
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The owner's answer is written in result: with its date and source (chat or popup)
-- [ ] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
+- [x] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
 <!-- AC:END -->

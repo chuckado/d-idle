@@ -16,7 +16,7 @@ ordinal: 68768000
 card: "lanedec-03"
 branch: agent/lanedec-03
 verified: offline
-result: "DECIDED. Core is a protected path class with no standing session: core files may ride along in another lane's card when owns: names them; a change of an exported name in a kernel package is its own lane-core card, one in flight. Knob files and plan tables belong to the lane of their content. Reason: core is not small and three quarters of its commits belong to another lane's change. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. Owner reviewed 2026-12-14 (one by one, relayed by the coordinator): KEPT: the core rule as written. The docs/decisions.md line is drafted in docs/research/lanes-decisions-lines-draft-2026-12-14.md for the owner to check; the coordinator files it (agents may not edit that file); box 2 stays open until it is filed."
+result: "DECIDED. Core is a protected path class with no standing session: core files may ride along in another lane's card when owns: names them; a change of an exported name in a kernel package is its own lane-core card, one in flight. Knob files and plan tables belong to the lane of their content. Reason: core is not small and three quarters of its commits belong to another lane's change. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. Owner reviewed 2026-12-14 (one by one, relayed by the coordinator): KEPT: the core rule as written. The docs/decisions.md line is drafted in docs/research/lanes-decisions-lines-draft-2026-12-14.md for the owner to check; the coordinator files it (agents may not edit that file); box 2 stays open until it is filed. FILED 2026-12-14 by card lanesfile (TASK-74506): docs/decisions.md index line, approved by the owner as written."
 evidence: "lanegraph.py: core 60 packages, 56,047 lines; internal/data imported by 53 packages outside core, internal/d2 by 52; 48 of 195 core commits in 30 days touch core only."
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"
@@ -33,5 +33,5 @@ Why: structural decision 03 of the lane split (answered by the owner on 2026-12-
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The owner's answer is written in result: with its date and source (chat or popup)
-- [ ] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
+- [x] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
 <!-- AC:END -->
