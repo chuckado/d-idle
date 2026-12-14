@@ -47,6 +47,7 @@ Future<void> main(List<String> args) async {
         cenv.addr,
         tokenSource: cenv.token,
         addrSource: cenv.addrSource,
+        verifyBase: cenv.verifyBase,
       ),
       initialCursor: int.tryParse(env['D2_HOVER'] ?? ''),
     );
