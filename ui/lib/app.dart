@@ -26,7 +26,7 @@ import 'panels/whyline.dart';
 import 'panels/quests.dart';
 import 'panels/shell.dart';
 import 'panels/vault.dart';
-import 'panels/video_panel.dart';
+import 'panels/h264_panel.dart';
 import 'state/alerts_model.dart';
 import 'state/journal_model.dart';
 import 'state/live_model.dart';
@@ -38,6 +38,7 @@ import 'state/scoped_loader.dart';
 import 'state/unlocks_model.dart';
 import 'state/why_model.dart';
 import 'state/video_model.dart';
+import 'state/video_source.dart';
 import 'theme/tokens.dart';
 import 'theme/typography.dart';
 
@@ -51,6 +52,8 @@ class Services {
     required this.liveVm,
     this.pause,
     this.makeVideo,
+    this.h264Backend,
+    this.makeH264,
     this.makeVault,
     this.makeQuests,
     this.makeAlerts,
@@ -67,7 +70,12 @@ class Services {
     this.makeUnlocks,
   });
 
-  factory Services.fromEnv(ClientEnv env, {String questsReferer = ''}) {
+  /// [h264Backend] is the H.264 player of this build (main.dart passes media_kit's); null keeps the Live video on MJPEG.
+  factory Services.fromEnv(
+    ClientEnv env, {
+    String questsReferer = '',
+    H264Backend Function()? h264Backend,
+  }) {
     final api = ApiClient(
       env.addr,
       tokenSource: env.token,
@@ -83,6 +91,8 @@ class Services {
       liveVm: LiveViewModel(live, liveApi),
       pause: PauseModel(() => api.getJson('/api/pause'), liveApi),
       makeVideo: () => HttpFrameSource(api),
+      h264Backend: h264Backend,
+      makeH264: h264Backend == null ? null : () => ApiH264Setup(api),
       makeVault: () => VaultModel(api, session: session, actions: liveApi),
       makeQuests: () => QuestsModel(api, session: session, actions: liveApi),
       makeAlerts: () => AlertsModel(api, session: session),
@@ -113,6 +123,10 @@ class Services {
 
   /// The game video source; null leaves the Video panel out of the Live view.
   final FrameSource Function()? makeVideo;
+
+  /// The H.264 player and where its stream is; both null = MJPEG only (state/video_source.dart).
+  final H264Backend Function()? h264Backend;
+  final H264Setup Function()? makeH264;
   final VaultModel Function()? makeVault;
   final QuestsModel Function()? makeQuests;
   final AlertsModel Function()? makeAlerts;
@@ -299,7 +313,11 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
   // video, its frame source and the progress chart are not rebuilt or reopened with it.
   late final Widget? _video = widget.services.makeVideo == null
       ? null
-      : VideoPanel(source: widget.services.makeVideo!());
+      : AutoVideoPanel(
+          mjpeg: widget.services.makeVideo!(),
+          h264: widget.services.makeH264?.call(),
+          makeBackend: widget.services.h264Backend,
+        );
   late final Widget? _progress = widget.services.progress == null
       ? null
       : ProgressPanel(

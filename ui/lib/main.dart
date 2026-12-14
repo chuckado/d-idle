@@ -18,6 +18,8 @@ import 'panels/licenses.dart' show registerAppLicenses;
 import 'panels/shell.dart' show parseInitialSection;
 import 'panels/vault.dart';
 import 'shot.dart';
+import 'state/media_kit_backend.dart';
+import 'state/video_source.dart' show H264Backend;
 import 'theme/tokens.dart';
 
 Future<void> main(List<String> args) async {
@@ -60,8 +62,21 @@ Future<void> main(List<String> args) async {
     vm.run();
     return;
   }
-  final sv = Services.fromEnv(cenv, questsReferer: env['D2_QUESTS_REF'] ?? '')
-    ..aboutLine = AboutInfo.load().line;
+  // H.264 video: if the player library cannot be set up, the Live video stays on MJPEG (no backend = no negotiation).
+  H264Backend Function()? h264;
+  try {
+    initVideoPlayer();
+    h264 = MediaKitBackend.new;
+  } catch (e) {
+    stderr.writeln(
+      'video: H.264 player unavailable (${e.runtimeType}); using MJPEG',
+    );
+  }
+  final sv = Services.fromEnv(
+    cenv,
+    questsReferer: env['D2_QUESTS_REF'] ?? '',
+    h264Backend: h264,
+  )..aboutLine = AboutInfo.load().line;
   runApp(
     RepaintBoundary(
       key: shotKey,
