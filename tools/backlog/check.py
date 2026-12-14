@@ -343,6 +343,8 @@ def check(tasks_dir, ledger_dir=None):
             findings.append(f"{f.name}: {card} has wireframe {wf!r}, allowed: an https URL or n/a")
         findings += lane_findings(f.name, card, fm)
         findings += ship_findings(f.name, card, fm, rows)
+        if "fixes" in fm and fm["fixes"] != "main-red":
+            findings.append(f"{f.name}: {card} has fixes {fm['fixes']!r}, the only allowed value is main-red (merge queue --fix-red lane)")
         findings += branch_findings(f.name, card, fm)
         ms = fm.get("milestone")
         if ms and milestones is not None and ms not in milestones:
