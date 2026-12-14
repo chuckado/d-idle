@@ -23,6 +23,7 @@ owns:
   - "docs/ui-build.md"
 exclusive: []
 contracts: []
+result: "Release app/dmg builds use a wiped private PUB_CACHE verified against pubspec.lock (archive hashes plus byte compare); SDK version and dirty refusal; manifest in dist. Verified on the lab Mac, tampered file fails; h264prod-app not landed, not merged."
 ---
 
 ## Description
