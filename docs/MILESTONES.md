@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 960 | 231 | 47 | 8 | 362 | 0 | 312 | 24% | 2026-12-14 | 213 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
-| m-10 Backlog and merge tooling | 39 | 28 | 2 | 0 | 5 | 0 | 4 | 72% | 2026-12-14 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-71903 redfix |
+| m-10 Backlog and merge tooling | 40 | 28 | 2 | 0 | 5 | 0 | 5 | 70% | 2026-12-14 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-71903 redfix |
 | m-15 Town and economy | 69 | 51 | 0 | 0 | 3 | 0 | 11 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 142 | 112 | 5 | 1 | 7 | 0 | 16 | 79% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
 | m-19 Watch screen and UI | 155 | 122 | 0 | 2 | 2 | 0 | 29 | 79% | 2026-12-14 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
