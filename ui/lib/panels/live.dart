@@ -177,7 +177,6 @@ class LivePanel extends StatelessWidget {
         SizedBox(height: t.space('x1')),
         Text(vm.actionMsg, style: dim),
       ],
-      if (unlocks != null) ...[gap, unlocks!],
     ];
     if (wide) {
       return Row(
@@ -190,6 +189,7 @@ class LivePanel extends StatelessWidget {
               children: [
                 if (video != null) ...[video!, gap],
                 if (why != null) ...[why, gap],
+                if (unlocks != null) ...[unlocks!, gap],
                 _feed(t, dim),
               ],
             ),
@@ -212,6 +212,7 @@ class LivePanel extends StatelessWidget {
         ...head,
         if (video != null) ...[gap, video!],
         if (why != null) ...[gap, why],
+        if (unlocks != null) ...[gap, unlocks!],
         gap,
         ...stats,
         gap,
