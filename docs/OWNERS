@@ -568,6 +568,7 @@ docs/probes/act2-cube-amulet-triage-2026-12-13.md  credit-runner  act2cubeamulet
 docs/probes/act2-earned-m4-2026-12-10.md  credit-runner  act2m4
 docs/probes/act2-entry-2026-12-12.md  credit-runner  act2entry
 docs/probes/act2-integration-2026-12-13.md  live-agent  act2integ
+docs/probes/act2-rerun-2026-12-14.md  credit-runner  act2rerun
 docs/probes/act2-sorccube-2026-12-13.md  credit-runner  act2sorccube
 docs/probes/act2-tests-2026-12-12.md  credit-runner  act2tests
 docs/probes/act2-town-waypoints-2026-12-13.md  credit-runner  act2town
@@ -1111,6 +1112,7 @@ internal/bot/flail_test.go  credit-runner  roamloop
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  act2fix3
 internal/bot/goal.go  credit-runner  act2fixes
+internal/bot/goal.go  credit-runner  act2rerun
 internal/bot/goal.go  credit-runner  act2sancgate
 internal/bot/goal.go  credit-runner  act2sorccube
 internal/bot/goal.go  credit-runner  cainfix4
@@ -1154,6 +1156,7 @@ internal/bot/plan.go  credit-runner  act2sancgate
 internal/bot/plan.go  credit-runner  farmgates
 internal/bot/plan.go  credit-runner  nofallback
 internal/bot/plan.go  live-agent  sorcfields
+internal/bot/plan_farmband.go  credit-runner  act2rerun
 internal/bot/plan_farmband.go  credit-runner  act2sancgate
 internal/bot/plan_farmband.go  credit-runner  bandfix
 internal/bot/plan_farmband.go  credit-runner  farmgates
@@ -1168,8 +1171,10 @@ internal/bot/plan_farmband_test.go  credit-runner  w-barb019d
 internal/bot/plan_farmgates_runtime_test.go  credit-runner  farmgates
 internal/bot/plan_farmgates_test.go  credit-runner  farmgates
 internal/bot/plan_gate.go  credit-runner  act2fixes
+internal/bot/plan_gate.go  credit-runner  act2rerun
 internal/bot/plan_gate.go  credit-runner  act2sancgate
 internal/bot/plan_gate_test.go  credit-runner  act2fixes
+internal/bot/plan_gate_test.go  credit-runner  act2rerun
 internal/bot/plan_gate_test.go  credit-runner  act2sancgate
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playcapsynth_test.go  live-agent  wpark
@@ -1921,6 +1926,7 @@ tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2cubeamulet
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2entry
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2fix3
+tools/provingground/golden/setup-banked.tsv  credit-runner  act2rerun
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2tests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2town
@@ -1931,6 +1937,7 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  credit-runner  w-barb019d
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
 tools/provingground/golden/setup-played.tsv  credit-runner  act2arrivalknob
+tools/provingground/golden/setup-played.tsv  credit-runner  act2rerun
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
 tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019
 tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019c
@@ -1942,6 +1949,7 @@ tools/provingground/rowmetrics_test.sh  credit-runner  rowmetrics
 tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios/act1more.json  credit-runner  act2fix3
 tools/provingground/scenarios/act2merc.json  credit-runner  act2town
+tools/provingground/scenarios/act2rerun.json  credit-runner  act2rerun
 tools/provingground/scenarios/act2town.json  credit-runner  act2tests
 tools/provingground/scenarios/act2waypoints.json  credit-runner  act2town
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
@@ -1949,6 +1957,7 @@ tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/earnedsave.json  credit-runner  act2entry
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/labstat.json  credit-runner  act2rerun
 tools/provingground/scenarios/labstat.json  credit-runner  labstat
 tools/provingground/scenarios/levelfresh.json  credit-runner  land019gold5
 tools/provingground/scenarios/levelfresh.json  credit-runner  nightv2
@@ -1984,6 +1993,7 @@ tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/stepexec-act2.json  credit-runner  act2sorckit
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2arrivalknob
 tools/provingground/scenarios/tiers.json  credit-runner  act2entry
+tools/provingground/scenarios/tiers.json  credit-runner  act2rerun
 tools/provingground/scenarios/tiers.json  credit-runner  act2tests
 tools/provingground/scenarios/tiers.json  credit-runner  act2town
 tools/provingground/scenarios/tiers.json  credit-runner  labstat
