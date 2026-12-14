@@ -1,0 +1,39 @@
+---
+id: TASK-74436
+title: 'rcpair: focused vs unfocused H.264 and MJPEG with the real game picture'
+status: Proposed
+assignee:
+  - live-agent
+created_date: '2026-12-14T02:40:00Z'
+labels:
+  - docs
+  - probe
+milestone: m-19
+dependencies: []
+priority: medium
+ordinal: 68756000
+card: "rcpair"
+branch: agent/rcpair
+lane: next
+verify: live
+verified: U
+controls: TODO
+owns:
+  - "docs/probes/ui-rc-pair-2026-12-14.md"
+  - "docs/ui/window-final/"
+exclusive:
+  - "instance:i4"
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Table H.264 and MJPEG x focused and unfocused (app CPU, helper, RSS, bytes/s) with gate verdicts
+- [ ] #2 Real-picture PNGs read, V/U tags, decode-rate hook proposal
+<!-- AC:END -->
