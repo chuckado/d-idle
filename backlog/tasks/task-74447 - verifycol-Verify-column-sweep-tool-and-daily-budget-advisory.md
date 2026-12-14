@@ -1,10 +1,11 @@
 ---
 id: TASK-74447
 title: 'verifycol: Verify-column sweep tool and daily budget advisory'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T04:20:00Z'
+updated_date: '2026-12-14T05:03:00Z'
 labels:
   - ops
   - chore
