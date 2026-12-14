@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 68756000
 card: "rcpair"
+result: "Pair measured on the release app, verified live: H.264 16.4 % app CPU (20.2 % with the decode helper) focused and unfocused, MJPEG 35.7 / 39.2 %, RSS <= 153 MB; H.264 passes the 25 % gate, MJPEG fails. fps cap and latency not measurable without an app hook (proposal in docs/probes/ui-rc-pair-2026-12-14.md)."
 branch: agent/rcpair
 lane: next
 verify: live
