@@ -14,21 +14,47 @@ import '../state/video_model.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
 
-/// Turns JPEG bytes into a picture; tests pass a fake.
+/// Turns JPEG bytes into a picture; tests pass a fake. The default (null) decodes at the size the picture is shown at.
 typedef FrameDecoder = Future<ui.Image> Function(Uint8List bytes);
+
+/// Decodes a JPEG, at [targetWidth] pixels wide when given. The engine then asks libjpeg for a DCT-scaled decode (1/8 to
+/// 8/8 of the size), which skips most of the inverse DCT and colour conversion instead of decoding in full and scaling on
+/// the GPU. V on the lab Mac, release build, 800x600 source at 25 fps: 45 % of a core in full, 35 % at 600 wide, 29 % at
+/// 400 wide (docs/research/video-cpu-2026-12-13.md). Never pass a width above the source: the engine would upscale.
+Future<ui.Image> decodeFrame(Uint8List bytes, {int? targetWidth}) async {
+  final codec = await ui.instantiateImageCodec(bytes, targetWidth: targetWidth);
+  try {
+    return (await codec.getNextFrame()).image;
+  } finally {
+    codec.dispose();
+  }
+}
+
+/// The width in device pixels to decode at, or null for a full decode: only when the picture is shown smaller than the
+/// source (a 1x display, a small window); a high-DPI display shows it at or above the source size and gets a full decode.
+@visibleForTesting
+int? decodeWidthFor({
+  required double shownLogicalWidth,
+  required double devicePixelRatio,
+  required int? sourceWidth,
+}) {
+  if (sourceWidth == null || shownLogicalWidth <= 0) return null;
+  final need = (shownLogicalWidth * devicePixelRatio).ceil();
+  return need < sourceWidth ? need : null;
+}
 
 class VideoPanel extends StatefulWidget {
   const VideoPanel({
     super.key,
     required this.source,
     this.policy = const VideoPolicy(),
-    this.decoder = decodeImageFromList,
+    this.decoder,
     this.sinceInput,
     this.now,
   });
   final FrameSource source;
   final VideoPolicy policy;
-  final FrameDecoder decoder;
+  final FrameDecoder? decoder;
 
   /// Time since the last user input; null reads the effects budget of the window (none: never idle).
   final Duration Function()? sinceInput;
@@ -48,6 +74,9 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
   final _imgN = ValueNotifier<ui.Image?>(null);
   ui.Image? get _img => _imgN.value;
   Object? _sig;
+  int? _sourceW; // width of the last full decode: the size of the stream
+  double _shownW = 0,
+      _dpr = 1; // logical width the picture is drawn at, set by layout
   Uint8List? _pending, _lastSeen;
   bool _decoding = false, _inDeps = false;
   bool _fill = false, _info = true, _full = false;
@@ -135,7 +164,16 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
         _pending = null;
         ui.Image? next;
         try {
-          next = await widget.decoder(bytes);
+          final d = widget.decoder;
+          final tw = decodeWidthFor(
+            shownLogicalWidth: _shownW,
+            devicePixelRatio: _dpr,
+            sourceWidth: _sourceW,
+          );
+          next = d != null
+              ? await d(bytes)
+              : await decodeFrame(bytes, targetWidth: tw);
+          if (d == null && tw == null) _sourceW = next.width;
         } catch (_) {
           continue; // a bad frame is skipped
         }
@@ -200,13 +238,27 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
         fit: StackFit.expand,
         children: [
           RepaintBoundary(
-            child: ValueListenableBuilder<ui.Image?>(
-              valueListenable: _imgN,
-              builder: (_, img, _) => RawImage(
-                image: img,
-                fit: _fill ? BoxFit.cover : BoxFit.contain,
-                filterQuality: FilterQuality.low,
-              ),
+            child: LayoutBuilder(
+              builder: (c, box) {
+                // the width the picture is drawn at (contain keeps the stream's aspect), for the next decode
+                final a = widget.policy.aspect;
+                _shownW = _fill
+                    ? (box.maxWidth > box.maxHeight * a
+                          ? box.maxWidth
+                          : box.maxHeight * a)
+                    : (box.maxWidth < box.maxHeight * a
+                          ? box.maxWidth
+                          : box.maxHeight * a);
+                _dpr = MediaQuery.maybeDevicePixelRatioOf(c) ?? 1;
+                return ValueListenableBuilder<ui.Image?>(
+                  valueListenable: _imgN,
+                  builder: (_, img, _) => RawImage(
+                    image: img,
+                    fit: _fill ? BoxFit.cover : BoxFit.contain,
+                    filterQuality: FilterQuality.low,
+                  ),
+                );
+              },
             ),
           ),
           if (_m.reconnecting || _m.stalled)
