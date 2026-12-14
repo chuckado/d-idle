@@ -12,8 +12,7 @@
 - Rebuild any time: `UI_MAC_DIR=maclab/uitestkit4 ui/tools/mac.sh sync && ... dmg` (lab Mac only).
 
 ## 2. First launch (Gatekeeper)
-Ad hoc signed, not notarized: double click is refused once. Right-click the app, Open, Open again. If macOS still blocks it:
-`xattr -dr com.apple.quarantine /Applications/d.idle-ui.app`. Launched from Finder it reads the token and address from
+Ad hoc signed, not notarized: double click is refused once. Right-click the app, Open, Open again (macOS 15: System Settings, Privacy & Security, Open Anyway). Do not strip the quarantine attribute with `xattr`: it hides exactly the check that tells you the file came from outside. Launched from Finder it reads the token and address from
 `~/Library/Application Support/d.idle/ui-token` and `ui-addr` (the bot writes both; with no bot you see the "bot not running" banner).
 
 ## 3. With data and no bot (fixture server, vault art)

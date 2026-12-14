@@ -49,6 +49,11 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0036-idle-vs-play-balance.md](adr/0036-idle-vs-play-balance.md): 0036: The agency contract: the hero survives on its own, the choices are the player's until earned
 - [0037-release-gates-and-night-window.md](adr/0037-release-gates-and-night-window.md): 0037: Release gates for the soaks and the night window
 - [0038-flutter-second-toolchain.md](adr/0038-flutter-second-toolchain.md): 0038: Dart and Flutter as the second toolchain, for the d.idle native UI only
+- [0039-free-rogue-auto-claim.md](adr/0039-free-rogue-auto-claim.md): 0039: The free Rogue is claimed by the untended hero
+- [0040-quest-auto-start-at-andariel.md](adr/0040-quest-auto-start-at-andariel.md): 0040: Quest auto-start unlocks at the Andariel kill on Normal
+- [0041-play-time-cap-ab.md](adr/0041-play-time-cap-ab.md): 0041: Play-time cap, A/B in the tester evening
+- [0042-softcore-boss-room-reflex.md](adr/0042-softcore-boss-room-reflex.md): 0042: Softcore boss-room reflex: potion, portal, then accept the death
+- [0043-ui-cpu-gate-with-video.md](adr/0043-ui-cpu-gate-with-video.md): 0043: UI CPU gate while the live video plays
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -1295,6 +1300,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [update-drill-neo.md](process/update-drill-neo.md): Update drill on the Neo: paste block and evidence tool (status: PROCESS. Gate G5 (`release/gates.json`) needs `docs/probes/update-drill-real-*.md` with a line `GATE G5:...)
 - [upstream-pr-standard.md](process/upstream-pr-standard.md): Upstream PR standard: what a d2decomped PR of ours must prove first (status: current (agent PRPROOF, 2026-10-30; bundling allowed 2026-10-31, card upstream-bundle). User rule...)
 - [variable-control.md](process/variable-control.md): Variable control: the checklist for tests, probes and gates (status: current (card testrules, owner decisions 2026-12-04 on the testing methodology review, sections C, E and...)
+- [verify-sweep-2026-12-14.md](process/verify-sweep-2026-12-14.md): Verify column sweep, 2026-12-14 (status: current. Owner decision 2026-12-14 (project review, decision 11): admit the Verify debt once, then enforce...)
 - [windows-soak.md](process/windows-soak.md): Windows bundle smoke and soak (card winsmoke) (status: current. One command from the head box runs a release's Windows zip on the owner's Windows PC. Tags: V =...)
 - [worker-capacity.md](process/worker-capacity.md): Worker capacity (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-capacity.md`). Not part of the public tree.)
 - [worker-compute.md](process/worker-compute.md): Worker compute (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-compute.md`). Not part of the public tree.)
@@ -1359,6 +1365,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [act2-earned-m4-2026-12-10.md](probes/act2-earned-m4-2026-12-10.md): Earned Paladin Act 2 on the M4: launcher and how to read it (2026-12-10) (status: current (card act2m4). Reading guide for the first EARNED Act 2 runs; the row design is in...)
 - [act2-entry-2026-12-12.md](probes/act2-entry-2026-12-12.md): Act 2 entry saves (card act2entry, 2026-12-12)
 - [act2-integration-2026-12-13.md](probes/act2-integration-2026-12-13.md): Act 2 integration run on merged main (2026-12-13, card act2integ) (status: finding. Every run is a CHEATED setup (SETUP verbs, mechanics only), Unverified, `writes after start: 0`...)
+- [act2-maggot-2026-12-14.md](probes/act2-maggot-2026-12-14.md): Act 2: Maggot Lair exit loop and merc.standin row (card act2maggot, 2026-12-14) (status: finding, fixed offline and live. Every run is a CHEATED setup (SETUP verbs, mechanics only), Unverified,...)
 - [act2-offline-2026-12-09.md](probes/act2-offline-2026-12-09.md): Act 2 offline checks O1-O7 (2026-12-09) (status: probe result (card act2offline). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2. No...)
 - [act2-offline-results-2026-12-10.md](probes/act2-offline-results-2026-12-10.md): Act 2 offline validation, results (2026-12-10) (status: probe result (card act2off). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2; earlier...)
 - [act2-rerun-2026-12-14.md](probes/act2-rerun-2026-12-14.md): Act 2 reruns on merged main (card act2rerun, 2026-12-13/14) (status: finding. Every run is a CHEATED setup (SETUP verbs, mechanics only), Unverified, `writes after start: 0`...)

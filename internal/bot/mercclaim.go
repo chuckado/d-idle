@@ -2,8 +2,10 @@ package bot
 
 import (
 	"sync/atomic"
+	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/task"
 )
 
@@ -64,4 +66,32 @@ func (r *Runner) OrderMercClaim() bool {
 	}
 	MercClaimOrder.Store(true)
 	return true
+}
+
+// claimErrandGap is the pause after an errand trip for the free Rogue: the claim step runs on arrival, so a second trip
+// inside it would only repeat a claim that something else blocks.
+const claimErrandGap = 30 * time.Minute
+
+// rogueErrandDue says an untended Act 1 hero in the field should go home once for the free Rogue: the claim is open (Blood
+// Raven dead, no merc ever seen, Normal) and the hero is below merc.claimErrandClvl or the claim has been open
+// merc.claimErrandWaitMin virtual minutes. Town trips for chores claim on arrival (mercChore), so this only covers a hero
+// that stays in the field. It never runs without a claim backend, below Act 1, or inside the claim backoff.
+func (r *Runner) rogueErrandDue(snap *d2.Snapshot) bool {
+	l := &r.loop
+	if snap == nil || snap.Player == nil || r.e.Tune == nil || (r.e.Tune.Merc.Enabled == 0 && !MercClaimOrder.Load()) ||
+		snap.Player.Difficulty != 0 || data.ActOfArea(snap.Player.Area) != 1 || !r.mercClaimable() {
+		l.rogueOpenAt = time.Time{}
+		return false
+	}
+	now := r.e.Clock.Now()
+	if l.rogueOpenAt.IsZero() {
+		l.rogueOpenAt = now
+	}
+	t := r.e.Tune.Merc
+	if snap.Player.InTown() || now.Before(l.rogueClaimUntil) || (!l.rogueErrandAt.IsZero() && now.Sub(l.rogueErrandAt) < claimErrandGap) {
+		return false
+	}
+	byLevel := t.ClaimErrandClvl > 0 && snap.Player.Level < t.ClaimErrandClvl
+	byWait := t.ClaimErrandWaitMin > 0 && now.Sub(l.rogueOpenAt) >= time.Duration(t.ClaimErrandWaitMin)*time.Minute
+	return byLevel || byWait
 }

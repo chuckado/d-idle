@@ -73,7 +73,13 @@ func TownTripTrigger(in Input, t Tuning) Trip {
 		potion = "healing potions low"
 	}
 	if in.manaNeed() >= 2 && in.Belt.MP <= t.TripMPMin {
-		starved := in.ManaPct() < t.RestStartManaPct && in.RestSecs(ManaTarget(in, t)) > float64(t.RestMaxSec)
+		rest := in.RestSecs(ManaTarget(in, t))
+		starved := in.ManaPct() < t.RestStartManaPct && rest > float64(t.RestMaxSec)
+		// With a swing to fall back on the hero fights on while the pool refills: a trip (about TripTownSec of
+		// farming time and a scroll) only wins when the rest is longer than the trip. A walk home costs no scroll: unchanged.
+		if starved && method == ByPortal && t.TripTownSec > 0 && in.hasFallbackAttack(t) && rest <= float64(t.TripTownSec) {
+			starved = false
+		}
 		if starved && in.Belt.MP == 0 {
 			// The healer refills mana as well as life and is free, so a starved caster with no mana potion gets
 			// the heal even when too poor to buy anything (live: Soaky "out of mana: backing off" for 10 minutes).

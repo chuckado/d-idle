@@ -589,11 +589,18 @@
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | projreview | proposed | - | `docs/research/project-review-2026-12-14.md` | - |
+| act2maggot | proposed | - | `internal/nav/exit.go`<br>`internal/nav/transition.go`<br>`internal/nav/pocketexit_test.go`<br>`internal/nav/testdata/maggot63.grid.gz`<br>`tools/provingground/scenarios/act2merc.json`<br>`tools/provingground/golden`<br>`docs/probes/act2-maggot-2026-12-14.md` | - |
 | earnedrogue | proposed | - | `cmd/d2scenario/tapmerc.go`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`tools/macsoak.sh`<br>`internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/task/claim.go`<br>`internal/task/mercmanual_test.go`<br>`internal/env/tuning_merc.go`<br>`docs/merc-wire.md`<br>`docs/automation-unlocks.md` | - |
 | earned-potions | proposed | - | `internal/town/shop.go`<br>`internal/town/earnedpotions_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/resource/manaheavy.go`<br>`internal/resource/poverty.go`<br>`internal/env/tuning_town.go` | - |
 | earnedreflex | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/softcorereflex_test.go`<br>`internal/combat/portal_test.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/sim_test.go`<br>`internal/boss/run.go`<br>`internal/boss/fake_test.go`<br>`internal/boss/boss_test.go`<br>`internal/boss/wire_test.go` | - |
 | mqreread | proposed | - | `docs/research/merge-queue-reread-2026-12-14.md` | - |
 | earnedpicker | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`internal/bot/farmmodel_test.go` | - |
+| earnedtrips | proposed | - | `internal/resource/town.go`<br>`internal/resource/preengage.go`<br>`internal/resource/types.go`<br>`internal/resource/tuning.go`<br>`internal/resource/sim.go`<br>`internal/resource/sim_test.go`<br>`internal/resource/trips_sim_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/bot/goal.go`<br>`cmd/d2bot/resource_test.go` | - |
+| decisions-draft | proposed | - | `docs/research/decisions-draft-2026-12-14.md` | - |
+| uisec2 | proposed | - | `ui/tools/mac.sh`<br>`ui/tools/testkit.sh`<br>`ui/tools/testkit_proxy.py`<br>`ui/tools/test_testkit.py`<br>`docs/ui-test-howto.md`<br>`docs/ui-build.md` | - |
+| earned-rogue2 | proposed | - | `internal/bot/mercclaim.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/bot/rogueerrand_test.go`<br>`internal/bot/playeraction.go`<br>`internal/bot/resource.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_merc.go` | - |
+| nightly-uistamp | proposed | - | `tools/buildstamp.sh` | - |
+| decisions-apply | proposed | - | `docs/decisions.md`<br>`docs/adr/0039-free-rogue-auto-claim.md`<br>`docs/adr/0040-quest-auto-start-at-andariel.md`<br>`docs/adr/0041-play-time-cap-ab.md`<br>`docs/adr/0042-softcore-boss-room-reflex.md`<br>`docs/adr/0043-ui-cpu-gate-with-video.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/adr/0035-one-system-mode-keyed-variables.md`<br>`docs/adr/0038-flutter-second-toolchain.md`<br>`docs/adr/README.md`<br>`AGENTS.md`<br>`docs/watch-api.md`<br>`docs/merc-revive.md`<br>`docs/watch.md`<br>`docs/ui-rc.md`<br>`docs/automation-unlocks.md`<br>`docs/questboard.md`<br>`docs/standalone-quickstart.md`<br>`release/features.json`<br>`THIRD_PARTY.md`<br>`docs/research/decisions-draft-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -653,14 +660,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 26d08fa2c 12-13 22:52 `Merge agent/mqreread: mqreread: second Fable read of the queue lane (findings fixed in redfix2-ops)` (mqreread)
-- c72982700 12-13 22:51 `Merge branch 'main' into mqreread` (-)
-- 8f3597219 12-13 22:40 `Merge agent/earned-rogue: earned-rogue: untended hero claims the free Blood Raven Rogue automatically` (earned-rogue)
-- 060a3ce23 12-13 22:40 `Merge agent/earned-picker: earned-picker: admission kitFloor tier so a potion-poor hero farms Black Marsh/Tamoe, not Blood Moor` (earned-picker)
-- fc02b85c8 12-13 22:40 `Merge agent/earned-reflex: earned-reflex: softcore potion, portal, then accept the fight; exit only with neither` (earned-reflex)
-- a2dae7519 12-13 22:40 `Merge agent/earned-potions: earned-potions: mana buy by skills open, per-visit potion spend cap, simulator numbers` (earned-potions)
-- 2ebb8a868 12-13 22:37 `Merge branch 'main' into earned-rogue` (-)
-- 70285178f 12-13 22:37 `Merge branch 'main' into earned-picker` (-)
-- f83f61600 12-13 22:37 `Merge branch 'main' into earned-reflex` (-)
-- 011f9dfb1 12-13 22:37 `Merge branch 'main' into earned-potions` (-)
+- 731b0913b 12-14 08:34 `Merge agent/decisions-apply: decisions-apply: decisions index, ADRs 0039-0043 proposed, AGENTS.md blocks, stale statement fixes` (decisions-apply)
+- 04dd7f1c7 12-14 08:33 `Merge branch 'main' into decisions-apply` (-)
+- eeb254507 12-13 23:36 `Merge agent/earned-rogue2: agent/earned-rogue2` (earned-rogue2)
+- ab16e38e0 12-13 23:35 `Merge branch 'main' into earned-rogue2` (-)
+- a8587d7a2 12-13 23:35 `Merge agent/nightly-uistamp: agent/nightly-uistamp` (nightly-uistamp)
+- e15304383 12-13 23:34 `Merge branch 'main' into nightly-uistamp` (-)
+- a6b34b307 12-13 23:31 `Merge agent/verify-sweep: verify-sweep: dry-run tool for the Verify column, budget advisory, class counts` (verify-sweep)
+- e0c92f17f 12-13 23:31 `Merge agent/uisec2: uisec2: token file instead of argv for shots, testkit bind race, howto no xattr` (uisec2)
+- dc502fa11 12-13 23:29 `Merge branch 'main' into verify-sweep` (-)
+- 3ab856359 12-13 23:29 `Merge branch 'main' into uisec2` (-)
 <!-- statusgen:end -->

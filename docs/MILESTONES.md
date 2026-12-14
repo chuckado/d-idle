@@ -44,11 +44,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 959 | 231 | 47 | 8 | 362 | 0 | 311 | 24% | 2026-12-14 | 213 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
-| m-10 Backlog and merge tooling | 39 | 28 | 2 | 0 | 5 | 0 | 4 | 72% | 2026-12-14 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-71903 redfix |
-| m-15 Town and economy | 68 | 51 | 0 | 0 | 3 | 0 | 10 | 75% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-16 Quests and navigation | 141 | 112 | 5 | 1 | 7 | 0 | 15 | 79% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
-| m-19 Watch screen and UI | 154 | 122 | 0 | 2 | 2 | 0 | 28 | 79% | 2026-12-14 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
+| (none) no milestone | 961 | 231 | 47 | 8 | 362 | 0 | 313 | 24% | 2026-12-14 | 213 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| m-10 Backlog and merge tooling | 41 | 28 | 2 | 0 | 6 | 0 | 5 | 68% | 2026-12-14 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-71903 redfix |
+| m-15 Town and economy | 70 | 51 | 0 | 0 | 3 | 0 | 12 | 73% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-16 Quests and navigation | 142 | 112 | 5 | 1 | 7 | 0 | 16 | 79% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
+| m-19 Watch screen and UI | 155 | 122 | 0 | 2 | 2 | 0 | 29 | 79% | 2026-12-14 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
 | m-21 Bot core and arbiter | 169 | 134 | 2 | 0 | 16 | 0 | 14 | 79% | 2026-12-14 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
 | m-26 Skill proof | 54 | 28 | 0 | 1 | 2 | 0 | 23 | 52% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 50 | 0 | 0 | 1 | 0 | 4 | 85% | 2026-12-13 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |

@@ -7,7 +7,7 @@ The packaged app starts every hero with the player's choices manual. Four automa
 | Automation (id) | Knobs it lays | Hero unlock | Account unlock |
 |---|---|---|---|
 | Auto-equip (`auto_equip`) | `resource.gearDecisions` (1), `leveler.gearScore` (1) | Baal killed on Nightmare | the same feat counting 3 (softcore hero 1, hardcore hero 2) |
-| Quest auto-start (`auto_quests`) | `quests.autoAll` (1), `quests.autoGapMin` (10), `quests.autoDayCap` (24) | Baal killed on Normal | the same feat counting 3 (softcore hero 1, hardcore hero 2) |
+| Quest auto-start (`auto_quests`) | `quests.autoAll` (1), `quests.autoGapMin` (10), `quests.autoDayCap` (24) | Baal killed on Normal in the shipped data; DECIDED 2026-12-14 (owner, ADR 0040 proposed): Andariel killed on Normal, data change pending | the same feat counting 3 (softcore hero 1, hardcore hero 2) |
 | Vault tidy (`auto_vault_tidy`) | `loot.vaultTidyAuto` (1) | Baal killed on Normal (PLACEHOLDER rung, TBD: the unlock ladder is parked for a later grill; the row's `note` says so) | the same feat counting 3 |
 | Mercenary care (`auto_merc`) | `merc.auto` (1), `merc.revivePursePct` (50) | Andariel killed on Normal (U: the quest word, see below) | the same feat counting 3 (softcore hero 1, hardcore hero 2) |
 

@@ -68,7 +68,7 @@ func PreEngage(in Input, t Tuning) PreDecision {
 		case in.Belt.HP > t.HPReserve && (lp < t.MinEngageLifePct || in.PackDanger >= 1):
 			return PreDecision{Action: DrinkLife, Reason: "life below engage line, spare potion"}
 		case in.HasTP || in.NearTown:
-			if lp < t.MinEngageLifePct || in.PackDanger >= 1 || in.Belt.HP == 0 {
+			if lp < t.MinEngageLifePct || in.PackDanger >= 1 || in.Belt.HP == 0 && heavyEnoughToTrip(in, t) {
 				return PreDecision{Action: TownHeal, Reason: "life low, free heal"}
 			}
 		case lp < t.MinEngageLifePct:
@@ -109,4 +109,29 @@ func restAction(in Input, t Tuning) PreAction {
 		return RetreatRest
 	}
 	return RestHere
+}
+
+// heavyEnoughToTrip is the hysteresis of the potionless heal trip: a trip that can buy potions (gold for them) goes
+// as soon as life is under the engage line; a poor hero's trip only fixes life (a scroll for a free heal), so it waits
+// until life is under TripHealPct and the heal is worth the scroll and the time. TripHealPct 0 keeps the old rule
+// (every potionless hero under the engage line trips), and so does a value at or above EngageLifePct: that is the
+// stricter setting a hardcore profile gives it.
+func heavyEnoughToTrip(in Input, t Tuning) bool {
+	return t.TripHealPct <= 0 || in.LifePct() < t.TripHealPct || in.Gold >= t.TripMinGold
+}
+
+// FieldHealHold says the low-life gate of the goal loop should carry on instead of going home for a heal: out of
+// town, nothing hostile, life between the never-engage line and TripHealPct (a hero that cannot regenerate), no
+// dangerous pack in view, and the trip trigger itself has no reason (no potion to buy, kit fine). Each such trip
+// burns a portal scroll (about a third of a poor hero's gold) and about a minute of farming for life the hero can
+// spend first. The potion reasons still send it home: those trips buy something.
+func FieldHealHold(in Input, t Tuning) bool {
+	if in.InTown || in.Hostiles > 0 || t.TripHealPct <= 0 || in.PackDanger >= 1 || in.LifeRegen > 0 {
+		return false
+	}
+	lp := in.LifePct()
+	if lp < t.TripHealPct || lp < t.MinEngageLifePct {
+		return false
+	}
+	return !TownTripTrigger(in, t).Go
 }

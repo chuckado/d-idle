@@ -175,6 +175,12 @@ func (n *Navigator) exitToLegacy(ctx context.Context, levelNo int) (err error) {
 			// that is fully known, and an ErrNoExit would condemn the link for everyone (TOWNWEDGE). Walk to the nearest
 			// cell that connects to the gate instead.
 			if target, pocket := n.pocketTarget(o, levelNo); pocket {
+				if n.openPocketDoor(ctx, o, levelNo) {
+					if doorOpened() {
+						attempt--
+					}
+					continue
+				}
 				n.log.Info("nav: cut off from the gate, stepping to the nearest connected cell", "to", levelNo, "from", o.pos, "cell", target)
 				ok, refused := n.leavePocket(ctx, o, target)
 				if ok {
@@ -1111,6 +1117,65 @@ func (n *Navigator) pocketTarget(o *obs, levelNo int) (input.Point, bool) {
 		return safe, true
 	}
 	return best, found
+}
+
+// openPocketDoor: the character stands in a pocket of the known grid that no gate to levelNo connects to, and a shut door
+// touches the pocket. A sealed room (V live, Maggot Lair Level 2: the arrival room is walled in, its only openings the stairs back
+// up and a shut door on the far side from the gate) has no door "nearer to the goal than the character", which is what
+// doorOnTheWay asks for, so the pocket rule walked toward the connected cell, left through the stairs and bounced between the two
+// levels for the whole budget. Here any untried door the pocket touches counts, the one nearest to the gate first; doorTried
+// bounds the retries (a door that did not open is not clicked again). It reports whether it acted.
+func (n *Navigator) openPocketDoor(ctx context.Context, o *obs, levelNo int) bool {
+	cands := n.gateCands(o, levelNo)
+	if len(cands) == 0 {
+		return false
+	}
+	var doors []input.Point
+	for _, p := range o.lm.Presets {
+		if p.Kind == d2map.PresetObject && n.isDoorClass(p.ID) && n.doorTried[p.Pos] < maxDoorTries && !doorAlreadyOpen(o.lm, p.Pos.X, p.Pos.Y) {
+			doors = append(doors, input.Point{X: p.Pos.X, Y: p.Pos.Y})
+		}
+	}
+	for i := range o.snap.Objects {
+		u := &o.snap.Objects[i]
+		if n.isDoorClass(u.Class) && n.doorTried[d2map.Point{X: u.X, Y: u.Y}] < maxDoorTries && !doorAlreadyOpen(o.lm, u.X, u.Y) {
+			doors = append(doors, input.Point{X: u.X, Y: u.Y})
+		}
+	}
+	if len(doors) == 0 {
+		return false
+	}
+	n.planMu.Lock()
+	f := n.fieldFor(o.lm)
+	f.ClearDyn()
+	sx, sy, ok := f.nearestWalkable(o.pos.X, o.pos.Y, 8)
+	if !ok {
+		n.planMu.Unlock()
+		return false
+	}
+	here := floodHops(f, sx, sy)
+	best, bestD, found := input.Point{}, math.MaxFloat64, false
+	for _, d := range doors {
+		near := math.MaxFloat64
+		for i, h := range here {
+			if h < 0 {
+				continue
+			}
+			x, y := f.pt(int32(i))
+			near = math.Min(near, dist(input.Point{X: x, Y: y}, d))
+		}
+		if near > gateDoorReach {
+			continue
+		}
+		if dg := dist(d, cands[0].at); dg < bestD {
+			best, bestD, found = d, dg, true
+		}
+	}
+	n.planMu.Unlock()
+	if !found {
+		return false
+	}
+	return n.useDoorAt(ctx, o, best, levelNo)
 }
 
 // leavePocket clicks toward target in steps of at most 10 subtiles (a click on a far cell the game cannot path to

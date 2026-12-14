@@ -457,7 +457,9 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | merc.auto | 1 | 0..1 | bool | 1 | 4 | 1: the bot hires and revives the mercenary by itself (lab and measured runs, and the packaged app once Andariel is dead on Normal: the earned automation auto_merc). 0: the packaged app's start state, the mercenary is the player's: the bot does not hire, rehire or revive, and does not detour to earn gold for it; the Revive button acts on the player's order only. The free Blood Raven Rogue is claimed by the bot whatever this says (owner 2026-12-14); the Claim row stays for a claim not yet made. The reader and the status stay on (merc.enabled). A hero that already employs a mercenary keeps him; nothing dismisses him (the game has no dismiss). Owner decision 2026-12-10; docs/research/merc-player-managed-spec-2026-12-10.md. |
 | merc.autoHire | 0 | 0..1 | bool | 0 | 2 | 1: the bot hires and rehires the mercenary by itself (the Act 2 hire, the rehire rule and the legacy hire chore). 0 (default): hiring stays the player's, whatever merc.auto says; revive and the free Rogue claim follow merc.auto. Owner decision 2026-12-10: an automated buy-best hire is a later unlock at the Duriel kill (not built yet; nothing lays this knob today). |
 | merc.revivePursePct | 0 | 0..100 | % | 0 | 5 | An AUTOMATIC revive (merc.auto 1) is refused while its price is more than this percent of the gold held (pack plus stash): the 22 revives for 19.4k gold of docs/research/earned-hero-broke-2026-12-10.md passed every other limit. The player's own Revive order ignores it. 0 (default, lab and measured runs: unchanged) = no share limit; the earned automation auto_merc lays 50. U: 50 is a first value, the spec leaves the number to the owner (Q3). |
-| merc.enabled | 1 | 0..1 | bool | 1 | 4 | 1 runs the mercenary policy in the bot (revive, Act 2 hire, merc state for the route guards, status line); 0 leaves the bot exactly as it was. On by default since the 2026-11-02 merc decision (docs/merc-wire.md). |
+| merc.claimErrandClvl | 20 | 0..99 | levels | 20 | 0 | A Normal Act 1 hero in the field whose free Rogue claim is open (Blood Raven dead, no merc ever seen) goes home once at the next safe moment when its clvl is below this; the claim then runs in town. Town trips for chores claim on arrival anyway. 0 = no level trigger. |
+| merc.claimErrandWaitMin | 15 | 0..600 | min | 15 | 0 | The same one trip home at any clvl once the claim has been open this many virtual minutes (counted from the first tick the quest word allowed it), so a hero cannot skip the Rogue for hours. 0 = no wait trigger. |
+| merc.enabled | 1 | 0..1 | bool | 1 | 5 | 1 runs the mercenary policy in the bot (revive, Act 2 hire, merc state for the route guards, status line); 0 leaves the bot exactly as it was. On by default since the 2026-11-02 merc decision (docs/merc-wire.md). |
 
 ### campaign.*
 
@@ -516,7 +518,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | resource.castsPerMonster | 3 | 1..6 | count | 1 | 3 | Casts budgeted per monster of the next pack when deciding how much mana is enough. |
 | resource.restMaxSec | 45 | 10..120 | s | 10 | 5 | Longest rest before a pack; beyond it the policy drinks, falls back to melee or goes on. |
 | resource.engageLifePct | 65 | 40..90 | % | 40 | 4 | Life percent below which the bot fixes its life before a pack. |
-| resource.minEngageLifePct | 40 | 25..70 | % | 25 | 7 | Life percent below which a pack is not engaged at all. |
+| resource.minEngageLifePct | 40 | 25..70 | % | 25 | 8 | Life percent below which a pack is not engaged at all. |
 | resource.retreatDanger | 2 | 1..3 | level | 3 | 1 | Pack danger at which resting happens out of sight. |
 | resource.hpReserve | 1 | 0..4 | count | 0 | 1 | Healing potions kept for emergencies, not spent on engaging. |
 | resource.economyManaPct | 40 | 10..70 | % | 10 | 1 | Below this mana percent the cheapest attack skill is used. |
@@ -525,7 +527,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | resource.lowManaWaitMs | 700 | 300..2000 | ms | 2000 | 2 | Wait when out of mana and nothing else is possible. |
 | resource.waitMaxSec | 8 | 2..30 | s | 30 | local var | Longest stretch of waiting for mana inside a fight before retreating. |
 | resource.backoffMaxSteps | 8 | 0..30 | steps | 30 | 2 | Consecutive out-of-mana back-off steps before a weak caster swings its weapon instead of running on (any pack size, danger below 3, life above the melee line). 0 = never. |
-| resource.idleBasicClvl | 12 | 0..30 | clvl | 30 | 2 | Below this character level a caster that is out of mana, holds no mana potion and has a weapon swings it instead of waiting for mana (any pack size, danger below 2, life above the melee line; Kolbot-SoloPlay issue 31). 0 = off. |
+| resource.idleBasicClvl | 12 | 0..30 | clvl | 30 | 4 | Below this character level a caster that is out of mana, holds no mana potion and has a weapon swings it instead of waiting for mana (any pack size, danger below 2, life above the melee line; Kolbot-SoloPlay issue 31). 0 = off. |
 | resource.recoveryManaFloor | 2 | 0..4 | count | 0 | 1 | While recovering, a caster may also buy mana potions up to this many (belt plus pack), after the healing floor. 0 = none. |
 | resource.poorGold | 150 | 50..500 | gold | 50 | 1 | Below this gold life potions come before mana potions. |
 | resource.reserveGold | 30 | 0..200 | gold | 0 | 2 | Never spend below this on potions. |
@@ -534,13 +536,14 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | resource.mpFirst | 2 | 0..6 | count | 0 | 4 | Mana potions bought for casters after the first healing potions. |
 | resource.tripHPMin | 1 | 0..4 | count | 0 | 2 | Town trip when healing potions are at or below this. |
 | resource.tripMPMin | 0 | 0..4 | count | 0 | 1 | Town trip (casters) when mana potions are at or below this. |
-| resource.tripMinGold | 60 | 30..300 | gold | 30 | 2 | Below this gold a potion trip is futile. |
+| resource.tripMinGold | 60 | 30..300 | gold | 30 | 3 | Below this gold a potion trip is futile. |
 | resource.futileStep | 100 | 30..500 | gold | 30 | 1 | After a trip that could not fix a need, gold must grow this much before the next. |
-| resource.tripHealPct | 50 | 25..80 | % | 25 | 1 | Life percent below which a character that cannot regenerate goes to town for free healing. |
+| resource.tripTownSec | 90 | 0..300 | s | 0 | 2 | A mana-starved caster that can still swing (melee class, free attack, or below idleBasicClvl) goes to town for mana only when resting to its cast budget would take longer than this; a trip costs about this much farming time plus a portal scroll. Earned act 1 trips card: the clvl 8 Sorceress replay spent half an hour in town on 23 starved trips. 0 = old rule (trip as soon as the rest exceeds restMaxSec). |
+| resource.tripHealPct | 50 | 25..80 | % | 25 | 5 | Life percent below which a character that cannot regenerate goes to town for free healing. |
 | resource.healPortalPct | 35 | 0..60 | % | 0 | 2 | A trip that only wants the free heal (no potion needed, kit fine) takes a town portal scroll only below this life percent; above it the hero walks home when near town and otherwise rests and keeps going. Potion trips are unchanged. 0 = every heal trip portals (old rule). Potion policy A of docs/process/potion-spend-policy-proposal-2026-12-11.md; does not touch D3. |
 | resource.mercDeadPack | 2 | 1..6 | count | 6 | 1 | Hostiles at which a fight is left once the merc is dead. |
 | resource.fleeLifePct | 50 | 30..80 | % | 30 | 1 | Life percent below which a character with no healing potion and no portal breaks away from hostiles instead of trading blows. |
-| resource.kitTPGold | 100 | 50..200 | gold | 50 | 12 | Price of one town portal scroll, for the minimal-kit cost. |
+| resource.kitTPGold | 100 | 50..200 | gold | 50 | 13 | Price of one town portal scroll, for the minimal-kit cost. |
 | resource.kitPotionGold | 30 | 20..100 | gold | 20 | 16 | Price of the cheapest healing potion, for the minimal-kit cost. |
 | resource.povertyMargin | 60 | 0..300 | gold | 0 | 1 | Gold above the minimal kit cost at which poverty mode ends. |
 | resource.retreatBelt | 0 | 0..3 | count | 0 | 2 | In a fight with life under the drink line and at most this many healing potions left, leave (portal, or walk home near town) instead of drinking. 0 = off. |

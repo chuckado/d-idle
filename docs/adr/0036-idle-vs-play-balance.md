@@ -7,6 +7,8 @@ decision-makers: user
 
 Source: owner, grill 0006 on 2026-12-09 ([prebrief](../grills/0006-idle-vs-play-balance/prebrief.md), [outcome](../grills/0006-idle-vs-play-balance/outcome.md)). Tags: V = read in a repo file, D = a decision of the user (date given), U = unverified.
 
+Amended (proposed, 2026-12-14) by [ADR 0039](0039-free-rogue-auto-claim.md) (item 1: the free Rogue is claimed by the untended hero; paid hire and revive stay the player's), [ADR 0040](0040-quest-auto-start-at-andariel.md) (item 5: quest auto-start unlocks at the Andariel kill on Normal) and [ADR 0041](0041-play-time-cap-ab.md) (item 6: play-time cap A/B in the tester evening).
+
 Amends [ADR 0018](0018-fun-loop-expedition-ledger-2026-11-07.md) item 3 (zones). Refines, without amending, ADR 0018 item 5 and [ADR 0034](0034-no-live-questions.md) item 2 (the play-time cap bounds the safe farming). Withdraws the 2026-12-08 rule "no advertised feature ships off in the app" for automation (`cmd/d2bot/ladder.go:644`, V) and reverses the 2026-12-08 app preset decision (card appprog) that turned gear decisions and quest auto-start on in the packaged app. Reaffirms the 2026-12-03 gear rule (memory:d2-solid-build-definition, D) and [docs/gear-policy.md](../gear-policy.md) ("Fully player-only", Gear Sets later as an unlock). Reverses the "the item exists in exactly one place" rule of [the vault design](../design/loot-vault-2026-11-16.md) section 1.2.
 
 ## Context
