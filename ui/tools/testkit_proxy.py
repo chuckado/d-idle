@@ -59,4 +59,7 @@ class S(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
 
 
-S(("127.0.0.1", PORT), H).serve_forever()
+if __name__ == "__main__":
+    srv = S(("127.0.0.1", PORT), H)  # PORT 0: the kernel picks; the caller reads the line below (no probe-then-bind race)
+    print("PORT %d" % srv.server_address[1], flush=True)
+    srv.serve_forever()
