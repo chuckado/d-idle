@@ -743,6 +743,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0.1.7.md](releases/0.1.7.md): d.idle 0.1.7 (status: published as didle-v0.1.7 on 2026-12-12. The notes of the 0.1.6 test version stay in 0.1.6.md. Where a...)
 - [0.1.8-draft.md](releases/0.1.8-draft.md): d.idle 0.1.8 (draft) (status: draft notes; nothing is tagged or published. Owner decision 2026-12-11: cut as a release candidate (rc),...)
 - [0.1.8.md](releases/0.1.8.md): d.idle 0.1.8 (release candidate) (status: published as didle-v0.1.8 on 2026-12-12 (pre-release, rc channel). The notes of 0.1.7 stay in 0.1.7.md.)
+- [0.1.9.md](releases/0.1.9.md): d.idle 0.1.9 (release candidate) (status: DRAFT, prepared 2026-12-14 on agent/rel019; not tagged, not published. The notes of 0.1.8 stay in...)
 - [next-draft.md](releases/next-draft.md): Friends release notes: draft for the next cut (status: DRAFT. The version number is not chosen (the owner picks it at cut time). Covers what merged on main after...)
 - [repair.md](repair.md): Manual repair (TASK-226, repairmanual) and the repair trip (TASK-303, repairtrip) (status: since 2026-11-11 "Repair now" is a TRIP, not a wait for the next town visit (user decision, section "The...)
 - [reset.md](reset.md): Reset: leave the game and rejoin (status: current (botreset + resetinstant, 2026-11-15). Offline tested only; not verified live (checklist at the end).)
@@ -1859,6 +1860,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [waits-audit.md](probes/waits-audit.md): Waits audit: wall-clock waits for the game (card waits-audit) (status: current. Offline audit of every wait in the bot, the d2d wiring and the d2d backends; fixes in the same...)
 - [waiver-G1-0.1.7-2026-12-11.md](probes/waiver-G1-0.1.7-2026-12-11.md): Waiver G1 for 0.1.7 (Andariel table) (status: owner waiver, 2026-12-11. Quoted decision, recorded for `tools/didle-gate-check.sh` (release/gates.json)....)
 - [waiver-G1-0.1.8-2026-12-12.md](probes/waiver-G1-0.1.8-2026-12-12.md): Waiver G1 for 0.1.8 (Andariel table) (status: owner waiver, 2026-12-12. Quoted decision, recorded for `tools/didle-gate-check.sh` (release/gates.json)....)
+- [waiver-G1-0.1.9-2026-12-14.md](probes/waiver-G1-0.1.9-2026-12-14.md): Waiver G1 for 0.1.9 (Andariel table and earned Act 1 gate) (status: owner waiver, 2026-12-14. Quoted decision, recorded for `tools/didle-gate-check.sh` (release/gates.json)....)
 - [waiver-G2-0.1.7-2026-12-11.md](probes/waiver-G2-0.1.7-2026-12-11.md): Waiver G2 for 0.1.7 (Linux soak, stand-in half) (status: owner waiver, 2026-12-11. Quoted decision, recorded for `tools/didle-gate-check.sh` (release/gates.json)....)
 - [wallclock-vs-gameclock-2026-12-07.md](probes/wallclock-vs-gameclock-2026-12-07.md): Wall clock versus game clock in the bot's decision cadence (2026-12-07) (status: current (card gameclock, TASK-8417). Offline audit and fix, NOT verified live or in the arena; the...)
 - [warp-sandbox-2026-11-12.md](probes/warp-sandbox-2026-11-12.md): Warp-arrival fix on the play sandbox (devp4), 2026-11-12

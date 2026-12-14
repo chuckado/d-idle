@@ -707,6 +707,7 @@ docs/probes/update-drill-standin-2026-12-10.md  pro-runner  gatelines
 docs/probes/vendor-restock-2026-12-11.md  credit-runner  decompnext2
 docs/probes/waiver-G1-0.1.7-2026-12-11.md  credit-runner  rel017main
 docs/probes/waiver-G1-0.1.8-2026-12-12.md  credit-runner  rel018main
+docs/probes/waiver-G1-0.1.9-2026-12-14.md  credit-runner  rel019
 docs/probes/waiver-G2-0.1.7-2026-12-11.md  credit-runner  rel017main
 docs/probes/windows-smoke-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
@@ -804,6 +805,7 @@ docs/releases/0.1.8-draft.md  credit-runner  notes018g
 docs/releases/0.1.8-draft.md  credit-runner  notes018h
 docs/releases/0.1.8-draft.md  credit-runner  ready018b
 docs/releases/0.1.8.md  credit-runner  rel018main
+docs/releases/0.1.9.md  credit-runner  rel019
 docs/research/act2-combined-review-2026-12-13.md  credit-runner  act2review
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
@@ -1817,11 +1819,13 @@ release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  gateglobs
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  rel018main
+release/gates.json  credit-runner  rel019
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
 release/macos/ffmpeg.manifest  credit-runner  h264prod-sign
 release/release.json  credit-runner  rel017main
 release/release.json  credit-runner  rel018main
+release/release.json  credit-runner  rel019
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
@@ -1960,9 +1964,11 @@ tools/morning_test.sh  credit-runner  stallfreeze
 tools/night-precheck.sh  credit-runner  nightfix
 tools/night-precheck.sh  credit-runner  precheck
 tools/night-precheck.sh  credit-runner  quietpub
+tools/night-precheck.sh  credit-runner  rel019
 tools/night-precheck_test.sh  credit-runner  nightfix
 tools/night-precheck_test.sh  credit-runner  precheck
 tools/night-precheck_test.sh  credit-runner  quietpub
+tools/night-precheck_test.sh  credit-runner  rel019
 tools/night.sh  credit-runner  longrows
 tools/night.sh  credit-runner  nightfix
 tools/night.sh  credit-runner  nightharden
