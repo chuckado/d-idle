@@ -19,6 +19,7 @@ card: "lanelink"
 branch: agent/lanelink
 lane: next
 verified: U
+result: "ops.sh link --lane L validates lanes/L/CLAUDE.md first (exit 2, one line, file untouched), then writes the private import plus @lanes/L/CLAUDE.md; status prints lane L. tools/ops-link-test.sh passes (fake ops dir, red on old ops.sh). Not verified live; not wired into tools/ci/scripts.sh (not in owns)."
 owns:
   - "tools/ops.sh"
   - "tools/ops-link-test.sh"
@@ -34,7 +35,7 @@ Why: a lane session must load its lane file at start, and the only file that is 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ops.sh link with no --lane writes exactly the one import line it writes today (test compares the bytes)
-- [ ] #2 ops.sh link --lane ui writes two lines and ops.sh status prints lane ui; --lane nosuch exits 2 and leaves CLAUDE.local.md unchanged (test)
-- [ ] #3 The test runs with a fake ops checkout from a temp directory and names no private path
+- [x] #1 ops.sh link with no --lane writes exactly the one import line it writes today (test compares the bytes)
+- [x] #2 ops.sh link --lane ui writes two lines and ops.sh status prints lane ui; --lane nosuch exits 2 and leaves CLAUDE.local.md unchanged (test)
+- [x] #3 The test runs with a fake ops checkout from a temp directory and names no private path
 <!-- AC:END -->
