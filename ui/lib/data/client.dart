@@ -112,14 +112,20 @@ class ApiClient {
         (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0'),
       ).join();
       final rq = await _http
-          .getUrl(Uri.parse(b).replace(path: '/api/hello', queryParameters: {'n': nonce}))
+          .getUrl(
+            Uri.parse(b)
+                .replace(path: '/api/hello', queryParameters: {'n': nonce}),
+          )
           .timeout(const Duration(seconds: 3));
       final rs = await rq.close().timeout(const Duration(seconds: 3));
       if (rs.statusCode != 200) {
         await rs.drain<void>();
         return false;
       }
-      final body = await rs.transform(utf8.decoder).join().timeout(const Duration(seconds: 3));
+      final body = await rs
+          .transform(utf8.decoder)
+          .join()
+          .timeout(const Duration(seconds: 3));
       final j = jsonDecode(body);
       final got = j is Map ? j['proof'] : null;
       final want = hmacSha256Hex(tok.reveal(), 'hello:$nonce');
