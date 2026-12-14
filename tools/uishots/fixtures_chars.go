@@ -85,6 +85,15 @@ func charsFixture(w http.ResponseWriter, r *http.Request) {
 		caps["delete"], caps["restore"] = false, false
 		caps["why"] = "a measured run is in progress (D2BOT_RUN)"
 	}
+	if r.Referer() == "" && mode == "3" { // the native app: the hero being played is the served class
+		for _, h := range chars {
+			m := h.(map[string]any)
+			m["active"] = m["class"] == fxClass
+			if m["active"] == true {
+				v["active"] = m["name"]
+			}
+		}
+	}
 	v["characters"], v["deleted"] = chars, deleted
 	js(w, v)
 }

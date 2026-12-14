@@ -545,6 +545,7 @@ docs/probes/act1-waypoints-reachability-2026-12-11.md  credit-runner  waypoints
 docs/probes/act2-cube-amulet-triage-2026-12-13.md  credit-runner  act2cubeamulet
 docs/probes/act2-earned-m4-2026-12-10.md  credit-runner  act2m4
 docs/probes/act2-entry-2026-12-12.md  credit-runner  act2entry
+docs/probes/act2-integration-2026-12-13.md  live-agent  act2integ
 docs/probes/act2-sorccube-2026-12-13.md  credit-runner  act2sorccube
 docs/probes/act2-tests-2026-12-12.md  credit-runner  act2tests
 docs/probes/act2-town-waypoints-2026-12-13.md  credit-runner  act2town
@@ -648,6 +649,7 @@ docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-npc-presets-2026-12-04.md  credit-runner  townnpcpreset
 docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
+docs/probes/ui-live-video-2026-12-13.md  credit-runner  uilivevideo
 docs/probes/ui-qa-marionette-2026-12-13.md  credit-runner  uiqa
 docs/probes/ui-real-bot-2026-12-13.md  live-agent  uireal2
 docs/probes/ui-window-run-2026-12-13.md  credit-runner  uiwindow
@@ -864,6 +866,7 @@ docs/research/marionette-trial-2026-12-13.md  credit-runner  uimarionette
 docs/research/merc-and-sellprompt-2026-12-10.md  credit-runner  mercprice
 docs/research/merc-hire-price-correction-2026-12-11.md  credit-runner  mercprice
 docs/research/merc-player-managed-spec-2026-12-10.md  credit-runner  mercprice
+docs/research/merge-queue-review-2026-12-13.md  credit-runner  mqreview
 docs/research/next-upstream-prs-2026-12-10.md  credit-runner  gidfix
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
@@ -927,11 +930,13 @@ docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uirc2
 docs/ui-rc.md  credit-runner  uiwindow
+docs/ui-test-howto.md  credit-runner  uifixture2
 docs/ui-test-howto.md  credit-runner  uitestkit
 docs/ui-test-howto.md  credit-runner  uitestkit3
 docs/ui-test-howto.md  credit-runner  uitestkit4
 docs/ui-vault.md  credit-runner  uivaultart
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/ui/window-live/  credit-runner  uilivevideo
 docs/ui/window-rc  credit-runner  uiwindow
 docs/ui/window-rc2  credit-runner  uitestkit3
 docs/ui/window-rc3  credit-runner  uitestkit4
@@ -1913,11 +1918,21 @@ tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
 tools/uishots/  credit-runner  uifixture
+tools/uishots/fixtures_actions.go  credit-runner  uifixture2
+tools/uishots/fixtures_actions_test.go  credit-runner  uifixture2
 tools/uishots/fixtures_builds.go  credit-runner  planrespecgold
+tools/uishots/fixtures_chars.go  credit-runner  uifixture2
+tools/uishots/fixtures_glance.go  credit-runner  uifixture2
+tools/uishots/fixtures_loadout.go  credit-runner  uifixture2
 tools/uishots/fixtures_phone.go  credit-runner  uivaultart
+tools/uishots/fixtures_quests.go  credit-runner  uifixture2
 tools/uishots/fixtures_update.go  live-agent  setupupd
+tools/uishots/fixtures_vault.go  credit-runner  uifixture2
+tools/uishots/fixtures_vaulttabs.go  credit-runner  uifixture2
 tools/uishots/fixtures_vaulttabs_test.go  credit-runner  uivaultart
+tools/uishots/main.go  credit-runner  uifixture2
 tools/uishots/plancheck.py  credit-runner  planrespecgold
+tools/uishots/serve.go  credit-runner  uifixture2
 tools/uishots/serve.go  live-agent  setupupd
 tools/uishots/setupcheck.py  live-agent  setupupd
 tools/updatedrill-evidence.sh  credit-runner  evidmask
@@ -2221,6 +2236,8 @@ ui/tools/dartmcp-wrapper.sh  credit-runner  dartmcp
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
+ui/tools/replay.py  credit-runner  uifixture2
+ui/tools/test_replay.py  credit-runner  uifixture2
 ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 # END GENERATED OWNERS
