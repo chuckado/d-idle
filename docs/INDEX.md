@@ -49,6 +49,11 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0036-idle-vs-play-balance.md](adr/0036-idle-vs-play-balance.md): 0036: The agency contract: the hero survives on its own, the choices are the player's until earned
 - [0037-release-gates-and-night-window.md](adr/0037-release-gates-and-night-window.md): 0037: Release gates for the soaks and the night window
 - [0038-flutter-second-toolchain.md](adr/0038-flutter-second-toolchain.md): 0038: Dart and Flutter as the second toolchain, for the d.idle native UI only
+- [0039-free-rogue-auto-claim.md](adr/0039-free-rogue-auto-claim.md): 0039: The free Rogue is claimed by the untended hero
+- [0040-quest-auto-start-at-andariel.md](adr/0040-quest-auto-start-at-andariel.md): 0040: Quest auto-start unlocks at the Andariel kill on Normal
+- [0041-play-time-cap-ab.md](adr/0041-play-time-cap-ab.md): 0041: Play-time cap, A/B in the tester evening
+- [0042-softcore-boss-room-reflex.md](adr/0042-softcore-boss-room-reflex.md): 0042: Softcore boss-room reflex: potion, portal, then accept the death
+- [0043-ui-cpu-gate-with-video.md](adr/0043-ui-cpu-gate-with-video.md): 0043: UI CPU gate while the live video plays
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
