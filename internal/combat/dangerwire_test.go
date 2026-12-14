@@ -13,6 +13,7 @@ func dangerHarness(t *testing.T, class d2.Class, on bool) *harness {
 	dangerTables = testDangerTables()
 	t.Cleanup(func() { dangerTables = old })
 	h := newHarness(t)
+	h.f.SetHardcore(true) // pins the hardcore exit rule (softcorereflex_test.go has the softcore one)
 	cat := testCatalog()
 	cat.Monsters[clsFallen] = rowFallen()
 	cat.Monsters[clsShaman] = rowZombie()
