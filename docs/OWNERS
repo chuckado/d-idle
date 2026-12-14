@@ -337,13 +337,16 @@ cmd/d2scenario/splitwatch_test.go  credit-runner  splitpromote
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/tap.go  credit-runner  act2fix3
+cmd/d2scenario/tap.go  credit-runner  earnedrogue
 cmd/d2scenario/tap.go  credit-runner  m4relaunch
 cmd/d2scenario/tap.go  credit-runner  tapskip
 cmd/d2scenario/tap.go  credit-runner  tapswitch
 cmd/d2scenario/tap_test.go  credit-runner  act2fix3
+cmd/d2scenario/tap_test.go  credit-runner  earnedrogue
 cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  tapswitch
+cmd/d2scenario/tapmerc.go  credit-runner  earnedrogue
 cmd/didleapp/install.go  credit-runner  buildstamp
 cmd/didleapp/install.go  credit-runner  uiextract
 cmd/didleapp/install.go  credit-runner  updharden
@@ -479,6 +482,7 @@ docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
 docs/adr/0037-release-gates-and-night-window.md  user  decisions1210
 docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38
 docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38b
+docs/automation-unlocks.md  credit-runner  earnedrogue
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
@@ -533,6 +537,7 @@ docs/knobs.md  live-agent  barbsmelevers
 docs/live-checks.md  credit-runner  relreviewer
 docs/liveruns-checks.md  pro-runner  durielhp
 docs/merc-revive.md  credit-runner  mercplayer
+docs/merc-wire.md  credit-runner  earnedrogue
 docs/merc-wire.md  credit-runner  mercplayer
 docs/merc.md  credit-runner  w-mercprice
 docs/modevars.md  credit-runner  hcwire
@@ -1133,6 +1138,7 @@ internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leanfar_test.go  credit-runner  leanloop
 internal/bot/leveling.go  credit-runner  act2sancgate
+internal/bot/leveling.go  credit-runner  earnedrogue
 internal/bot/leveling.go  credit-runner  farmgates
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/leveling.go  credit-runner  land019claim
@@ -1147,6 +1153,7 @@ internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/loop.go  credit-runner  wiredeliv
 internal/bot/loop.go  live-agent  engagefix
 internal/bot/mercact2hire_test.go  credit-runner  act2tests
+internal/bot/mercclaim_test.go  credit-runner  earnedrogue
 internal/bot/mercclaim_test.go  credit-runner  land019claim
 internal/bot/merchiregate_test.go  credit-runner  w-mercprice
 internal/bot/mode.go  credit-runner  hcwire
@@ -1412,6 +1419,7 @@ internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_loot.go  credit-runner  tidy019
 internal/env/tuning_merc.go  credit-runner  andystage
+internal/env/tuning_merc.go  credit-runner  earnedrogue
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_nav.go  credit-runner  navexec
@@ -1638,10 +1646,12 @@ internal/task/act3_test.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  w-act3b
 internal/task/act3town_test.go  credit-runner  act3portal
 internal/task/act5.go  credit-runner  w-mercprice
+internal/task/claim.go  credit-runner  earnedrogue
 internal/task/cloisterwp_test.go  credit-runner  wpsteps
 internal/task/gate.go  credit-runner  brgate
 internal/task/gate_test.go  credit-runner  brgate
 internal/task/hiregold_test.go  credit-runner  w-mercprice
+internal/task/mercmanual_test.go  credit-runner  earnedrogue
 internal/task/openandtake_test.go  live-agent  act2chain
 internal/task/testdata/plans/act1.txt  credit-runner  wpsteps
 internal/task/world.go  credit-runner  w-mercprice
@@ -1876,6 +1886,7 @@ tools/macsign_test.sh  credit-runner  h264prod-sign
 tools/macsoak-gate-evidence.sh  live-agent  macE
 tools/macsoak-gate-evidence.sh  pro-runner  g3prep
 tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
+tools/macsoak.sh  credit-runner  earnedrogue
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  soakfreeze
 tools/macsoak.sh  credit-runner  soakmerc
