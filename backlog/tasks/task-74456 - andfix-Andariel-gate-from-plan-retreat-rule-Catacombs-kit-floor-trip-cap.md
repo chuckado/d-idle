@@ -40,10 +40,18 @@ owns:
   - "docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md"
   - "backlog/tasks/task-74455 - andlog-Andariel-retreat-and-town-trip-decision-logging-loop-diagnosis.md"
   - "internal/boss/encounters.json"
+  - "internal/bot/observe.go"
+  - "internal/boss/lines_test.go"
+  - "internal/boss/yield_test.go"
+  - "internal/boss/encounter_test.go"
+  - "internal/env/tuning_route.go"
+  - "internal/task/route.go"
+  - "data/darklaunch/route.catacombsMinHealing.json"
 exclusive: []
 contracts: []
 knob:
   - "boss.andarielGateFromPlan"
+  - "route.catacombsMinHealing"
 ---
 
 ## Description

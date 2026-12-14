@@ -211,6 +211,9 @@ func (r *Runner) towerWhy(w task.World, p *d2.Player) string {
 func (r *Runner) areaGuardWhy(s *d2.Snapshot, a int) string {
 	switch {
 	case task.RouteGuarded(task.Area(a)):
+		if why := r.catacombsEntryWhy(s, a, 0); why != "" {
+			return why
+		}
 		if why := r.routeGuardWhy(s); why != "" {
 			return why
 		}
@@ -219,6 +222,35 @@ func (r *Runner) areaGuardWhy(s *d2.Snapshot, a int) string {
 		return r.towerGuardWhy(s)
 	}
 	return r.admitEnter(s, a)
+}
+
+// catacombsEntryWhy refuses a ENTRY into the Cathedral or Catacombs (areas 33 to 37) with fewer healing potions than knob
+// route.catacombsMinHealing, without the kit self-heal relax (card andfix P4: the hero farms an easier area instead). cur is the
+// area a walk starts in (0 = unknown or the hero's own area); a hero that already stands in 33 to 37 is not sent out by it.
+func (r *Runner) catacombsEntryWhy(s *d2.Snapshot, a, cur int) string {
+	n := r.e.Tune.Route.CatacombsMinHealing
+	if n <= 0 || !task.CatacombsArea(task.Area(a)) || s == nil || s.Player == nil || s.Player.Difficulty != d2.Normal {
+		return ""
+	}
+	if cur == 0 {
+		cur = s.Player.Area
+	}
+	if task.CatacombsArea(task.Area(cur)) || task.TryActive() {
+		return ""
+	}
+	w := r.guardWorld(s)
+	if w == nil || w.Potions >= n {
+		return ""
+	}
+	why := fmt.Sprintf("route guard: catacombs entry needs %d healing potions (have %d, never relaxed)", n, w.Potions)
+	r.obMu.Lock()
+	changed := r.ob.catacombsLine != why
+	r.ob.catacombsLine = why
+	r.obMu.Unlock()
+	if changed {
+		r.e.Log.Info(why, "area", a)
+	}
+	return why
 }
 
 // areaLeaveWhy is areaGuardWhy for a hero that already stands in area a: the road and the tower guards use their
@@ -258,6 +290,9 @@ func (r *Runner) areaLeaveWhy(s *d2.Snapshot, a int) string {
 // 2026-11-29, Sorceress sorceress/cold: 11 refusals "1 mana potions < 2" at Black Marsh, the Catacombs never entered, clvl 15 to 16 for
 // 700 virtual minutes).
 func (r *Runner) hopGuardWhy(s *d2.Snapshot, h, cur int) string {
+	if why := r.catacombsEntryWhy(s, h, cur); why != "" {
+		return why
+	}
 	if cur != 0 && !r.d.Plan.IsTown(cur) && task.AreaGuarded(task.Area(h)) {
 		return r.areaLeaveWhy(s, h)
 	}

@@ -38,3 +38,38 @@ func TestFillAndarielPlan(t *testing.T) {
 		t.Errorf("unknown class: %+v", w.AndarielPlan)
 	}
 }
+
+// Knob route.catacombsMinHealing (card andfix P4): the Cathedral and Catacombs are not entered with fewer healing potions than the
+// knob, the kit relax does not forgive it, a hero already inside is not sent out, and the other areas are untouched. Two builds.
+func TestCatacombsEntryNeedsHealing(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, tc := range []struct {
+			knob, potions, from, area int
+			refused                   bool
+		}{
+			{0, 0, 0, 33, false}, // knob off: today's behaviour
+			{3, 2, 0, 33, true},
+			{3, 3, 0, 33, false},
+			{3, 2, 0, 37, true},
+			{3, 2, 0, 17, false},  // Burial Grounds is not a Catacombs area
+			{3, 2, 34, 35, false}, // already inside
+		} {
+			g := admitRig(t, class, 25, 1, 176, tc.potions, true)
+			g.r.e.Tune.Route.CatacombsMinHealing = tc.knob
+			g.r.e.Tune.Route.KitRelaxMin = 1 // the relax never lifts this refusal
+			s := g.r.latest()
+			got := g.r.catacombsEntryWhy(s, tc.area, tc.from)
+			if (got != "") != tc.refused || tc.refused && !strings.Contains(got, "catacombs entry needs 3 healing potions") {
+				t.Errorf("%v %+v: %q", class, tc, got)
+			}
+			if tc.refused {
+				if why := g.r.areaGuardWhy(s, tc.area); !strings.Contains(why, "catacombs entry") {
+					t.Errorf("%v %+v: areaGuardWhy %q", class, tc, why)
+				}
+				if why := g.r.hopGuardWhy(s, tc.area, 5); !strings.Contains(why, "catacombs entry") {
+					t.Errorf("%v %+v: hopGuardWhy %q", class, tc, why)
+				}
+			}
+		}
+	}
+}

@@ -127,6 +127,7 @@ type observer struct {
 	recovering    bool              // recovery phase running (broke.go), counts as poor
 	poor          bool              // poverty mode (resource.PovertyCheck), read by the guard
 	routeLine     string            // last route guard verdict (task.RouteLine), for the death autopsy
+	catacombsLine string            // last catacombs entry refusal (catacombsEntryWhy), logged on change
 	sellLeft      int               // sellable items still in the pack after the last poverty sell trip
 	packFullUntil time.Time         // a trip left the pack full: the full-pack reason is quiet until then
 	lastStat      time.Time

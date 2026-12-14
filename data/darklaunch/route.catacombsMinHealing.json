@@ -1,0 +1,11 @@
+{
+ "name": "route.catacombsMinHealing",
+ "built_by": "andfix",
+ "dark_since": "2026-12-14",
+ "why_off": "Refuses the Cathedral and Catacombs (areas 33 to 37) below N healing potions with no kit relax, which reverses part of the 2026-12-11 owner rule that a floor the hero cannot hold costs more than the potion; it can leave a poor hero farming lower areas longer.",
+ "enable_criteria": "Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall.",
+ "owner": "owner",
+ "review_by": "2026-12-31",
+ "status": "dark",
+ "note": "Card andfix, proposal P4 of docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md. Offline tests only. The area level gate is the existing Barracks floor (route.barracks*)."
+}
