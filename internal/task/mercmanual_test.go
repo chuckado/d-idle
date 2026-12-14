@@ -2,8 +2,7 @@ package task
 
 import "testing"
 
-// Card mercplayer: World.MercManual (merc.auto 0) takes the claim and World.MercNoHire (merc.autoHire 0) every hire step out of the bot's hands; the player's
-// claim order (MercClaimAsked) puts the claim back. A caster and a melee hero see the same.
+// Card mercplayer: World.MercManual (merc.auto 0) leaves the free claim alone and World.MercNoHire (merc.autoHire 0) every hire step out of the bot's hands. A caster and a melee hero see the same.
 func TestMercManualSilencesClaimAndHireSteps(t *testing.T) {
 	for _, caster := range []bool{true, false} {
 		base := World{Act: 1, Caster: caster, Difficulty: "normal", Items: map[string]int{},
@@ -13,12 +12,8 @@ func TestMercManualSilencesClaimAndHireSteps(t *testing.T) {
 		}
 		manual := base
 		manual.MercManual = true
-		if ClaimNeeded(manual) {
-			t.Errorf("caster %v: claim needed with merc.auto 0 and no order", caster)
-		}
-		manual.MercClaimAsked = true
-		if !ClaimNeeded(manual) {
-			t.Errorf("caster %v: the player's order did not bring the claim back", caster)
+		if !ClaimNeeded(manual) { // owner 2026-12-14: the free Rogue is a quest reward, merc.auto 0 does not hold it back
+			t.Errorf("caster %v: claim not needed with merc.auto 0", caster)
 		}
 		for act, nodes := range map[int]func() []Node{2: mercNodes, 3: merc3Nodes, 5: merc5Nodes} {
 			w := base

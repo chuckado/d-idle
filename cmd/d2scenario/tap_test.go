@@ -889,3 +889,46 @@ func TestTapperChoosesTheFirstCandidate(t *testing.T) {
 		t.Fatalf("empty list tapped: %q", tap)
 	}
 }
+
+// The stand-in player takes the free Rogue when the glance lists the claim row, and only then (card earnedrogue).
+func TestTapperTakesTheFreeRogueRow(t *testing.T) {
+	var mu sync.Mutex
+	var posts []string
+	glance := `{"needs":[]}`
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		if r.Method == http.MethodPost {
+			posts = append(posts, r.URL.Path)
+			w.WriteHeader(200)
+			return
+		}
+		if r.URL.Path == "/api/glance" {
+			io.WriteString(w, glance)
+			return
+		}
+		io.WriteString(w, `{"quests":[]}`)
+	}))
+	defer srv.Close()
+	tp := newTapper(srv.URL, srv.URL, "tok", "x", nil, io.Discard)
+	if _, _, err := tp.Step(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if len(posts) != 0 {
+		t.Fatalf("no row, no tap: %v", posts)
+	}
+	mu.Lock()
+	glance = `{"needs":[{"id":"merc:claim","actions":[{"label":"Take her","post":"/api/merc/claim"}]}]}`
+	mu.Unlock()
+	tp.vnow = 100
+	if _, _, err := tp.Step(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	tp.vnow = 200 // inside the 5 minute pause
+	if _, _, err := tp.Step(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if len(posts) != 1 || posts[0] != "/api/merc/claim" || len(tp.Taps) != 1 || tp.Taps[0] != "claim rogue" {
+		t.Fatalf("posts %v taps %v", posts, tp.Taps)
+	}
+}

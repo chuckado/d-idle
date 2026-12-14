@@ -490,21 +490,20 @@ func (r *Runner) claimStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 // rogueClaimStep takes Kashya's free Rogue once Blood Raven is dead (ADR 0006). The leveling loop runs Burial Grounds as
 // a boss run, which has no reward claim of its own, so without this the claim step of the campaign layer was the only
 // way to a merc and a reach-level hero never got one (docs/research/sorceress-merc-2026-12-01.md). One try per backoff;
-// a merc that was ever seen (r.merc.known, also a dead Rogue) ends it for the run, the reward is spent at the first grant.
+// merc.auto does not gate it (owner 2026-12-14: the free reward is part of the quest; paid hire and revive stay the
+// player's). A merc that was ever seen (r.merc.known, also a dead Rogue) ends it for the run, the reward is spent at the first grant.
 func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	td := r.d.Task
 	p := snap.Player
 	if p == nil || p.Difficulty != 0 || p.Area != areaRogueEncampment {
 		return false
 	}
-	order := MercClaimOrder.Load() // the player's claim order (the Claim row) overrides merc.enabled 0 and merc.auto 0
+	order := MercClaimOrder.Load() // the player's claim order (the Claim row) overrides merc.enabled 0
 	switch {
 	case td == nil || td.ClaimMerc == nil:
 		return r.rogueGate("no claim backend wired")
 	case (r.e.Tune == nil || r.e.Tune.Merc.Enabled == 0) && !order:
 		return r.rogueGate("merc.enabled is 0")
-	case r.mercManual() && !order:
-		return r.rogueGate("merc.auto is 0: waiting for the player's claim order")
 	case r.e.Clock.Now().Before(r.loop.rogueClaimUntil):
 		return false
 	}
