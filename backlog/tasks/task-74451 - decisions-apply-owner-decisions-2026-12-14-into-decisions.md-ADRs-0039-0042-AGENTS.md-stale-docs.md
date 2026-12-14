@@ -16,6 +16,7 @@ no_milestone: "docs-only apply of owner decisions"
 branch: agent/decisions-apply
 lane: next
 verified: U
+result: "Docs only, not verified live. decisions.md lines, ADR 0039-0043 (proposed), amended-by notes, AGENTS.md blocks, stale fixes; open: ui/tools/gates.sh video scenario, THIRD_PARTY count, data/unlocks Baal row."
 allow-adr: true
 owns:
   - "docs/decisions.md"
@@ -46,10 +47,10 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Apply the owner's 2026-12-14 decisions (draft docs/research/decisions-draft-2026-12-14.md): index lines, five ADRs as proposed, AGENTS.md blocks, stale fixes. Docs only.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 decisions.md index lines, ADR 0039-0042 proposed, AGENTS.md blocks, stale fixes applied
+- [x] #1 decisions.md index lines, ADR 0039-0043 proposed, AGENTS.md blocks, stale fixes applied
 <!-- AC:END -->
