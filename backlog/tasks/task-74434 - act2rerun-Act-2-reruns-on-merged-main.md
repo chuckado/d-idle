@@ -25,6 +25,7 @@ owns:
   - "internal/bot/plan_gate_test.go"
   - "tools/provingground/scenarios/labstat.json"
   - "tools/provingground/scenarios/act2rerun.json"
+  - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/setup-banked.tsv"
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
