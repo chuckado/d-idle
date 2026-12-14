@@ -2175,6 +2175,7 @@ ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
 ui/DEPENDENCIES.md  credit-runner  h264prod-app
 ui/DEPENDENCIES.md  credit-runner  uideps
+ui/DEPENDENCIES.md  credit-runner  uidepsfix
 ui/DEPENDENCIES.md  credit-runner  uifixes
 ui/DEPENDENCIES.md  credit-runner  uimarionette
 ui/DEPENDENCIES.md  credit-runner  uirc2
