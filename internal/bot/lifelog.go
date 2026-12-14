@@ -31,6 +31,16 @@ func (r *Runner) vitalsKV(s *d2.Snapshot, p *d2.Player) []any {
 	return []any{"life", p.Life, "maxLife", p.MaxLife, "heal", k.BeltHP + k.PackHP, "beltMP", k.BeltMP, "rejuv", k.BeltRV, "tome", k.TownPortals}
 }
 
+// tripTriggerKV is the trigger values of a starting town trip, added to the `town trip` line so trips per virtual hour and
+// their causes can be counted from the log: `life=<pct> gold=<n> heal=<belt+pack healing> beltMP=<n> tome=<n> resupplyPotions=<floor>
+// area=<id> inTown=<bool> sinceLastTripSec=<n>`. Logging only.
+func (r *Runner) tripTriggerKV(s *d2.Snapshot, since time.Duration) []any {
+	p := s.Player
+	k := r.kitOf(s)
+	return []any{"life", p.LifePct(), "gold", p.Gold, "heal", k.BeltHP + k.PackHP, "beltMP", k.BeltMP, "tome", k.TownPortals,
+		"resupplyPotions", r.e.Tune.Bot.ResupplyPotions, "area", p.Area, "inTown", p.InTown(), "sinceLastTripSec", int(since / time.Second)}
+}
+
 // zoneEntry writes the one line per area change: `zone entry area=<id> clvl=<n> life=<n>/<n> heal=<n> mana=<n>/<n>
 // tome=<n> merc=<alive|dead|none>`. heal is belt plus pack healing potions, tome the town portals in the kit.
 func (r *Runner) zoneEntry(s *d2.Snapshot, p *d2.Player) {

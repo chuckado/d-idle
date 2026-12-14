@@ -47,6 +47,8 @@ type Opts struct {
 	// Restock (knob boss.restockVisit, default on) runs the row's one restock visit at the arrival portal (Encounter.RestockVisit, card
 	// stageonce); MercShare (knob boss.mercShare, default on) adds the merc's antidote share to the stock and feeds it (card mercantidote).
 	Restock, MercShare bool
+	// Log, if set, receives one structured line per retreat, chicken, escape and potion abort (decision, docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md). Logging only.
+	Log func(msg string, kv ...any)
 }
 
 func (o Opts) canTeleport() bool {
@@ -121,6 +123,19 @@ func Run(ctx context.Context, s *Script, w World, a Actions, o Opts) (Result, er
 	err := r.run(ctx)
 	r.res.Elapsed = w.Now().Sub(r.t0)
 	return r.res, err
+}
+
+// decide logs one boss-stage decision with both life percentages and the potion counts (logging only, nothing reads it):
+// `boss decision boss=<name> kind=<retreat|walk-drink|chicken|escape|abort> reason=<why> bossLife=<pct|-1> heroLife=<pct> potions=<n> antidotes=<n>`.
+func (r *runner) decide(kind, reason string, v View) {
+	if r.o.Log == nil {
+		return
+	}
+	bl := -1 // -1: the boss was not seen yet
+	if r.st.Last.MaxLife > 0 || r.st.Last.LifePct > 0 {
+		bl = r.st.Last.LifePct
+	}
+	r.o.Log("boss decision", "boss", r.s.Name, "kind", kind, "reason", reason, "bossLife", bl, "heroLife", v.LifePct(), "potions", v.Potions, "antidotes", v.Antidotes, "trips", r.trips)
 }
 
 func (r *runner) phase(name string) {
@@ -416,11 +431,13 @@ func (r *runner) retreat(ctx context.Context, v View) error {
 	}
 	if max > 0 && r.st.retreats >= max {
 		r.note("retreat %d/%d: leaving the fight", r.st.retreats, max)
+		r.decide("retreat", fmt.Sprintf("retreat limit %d/%d, leaving", r.st.retreats, max), v)
 		r.phase("retreat-limit")
 		return r.escape(ctx, v)
 	}
 	r.phase("retreat")
 	r.note("retreat %d: back to the entry %d,%d", r.st.retreats, r.st.Arrival.X, r.st.Arrival.Y)
+	r.decide("retreat", fmt.Sprintf("life %d%% < script line %d%%", v.LifePct(), r.s.RetreatPct), v)
 	if err := r.a.GoTo(ctx, r.st.Arrival); err != nil {
 		r.note("retreat: %v", err)
 	}
@@ -446,6 +463,7 @@ func (r *runner) approach(ctx context.Context, v View) error {
 	}
 	r.phase("approach")
 	if need := v.PotionFloor(s.MinPotions); s.MinPotions > 0 && v.Potions < need {
+		r.decide("abort", fmt.Sprintf("potions %d < need %d", v.Potions, need), v)
 		return fmt.Errorf("%w: %s needs %d potions, have %d", ErrAborted, s.Name, need, v.Potions)
 	}
 	chain := s.Route
@@ -791,6 +809,7 @@ func (r *runner) cool(name string, d time.Duration) bool {
 }
 
 func (r *runner) escape(ctx context.Context, v View) error {
+	r.decide("escape", fmt.Sprintf("hasTP %v noTP %v", v.HasTP, r.s.NoTP), v)
 	if r.s.NoTP || !v.HasTP {
 		if err := r.a.Chicken(ctx); err != nil {
 			return err
@@ -887,6 +906,7 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 		} else if s.ChickenPct > 0 && life < s.ChickenPct {
 			r.phase("chicken")
+			r.decide("chicken", fmt.Sprintf("life %d%% < chicken %d%%, no potion, no portal", life, s.ChickenPct), v)
 			if err := r.a.Chicken(ctx); err != nil {
 				return err
 			}

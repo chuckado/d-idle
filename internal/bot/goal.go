@@ -174,8 +174,9 @@ func (r *Runner) choresStep(ctx context.Context, snap *d2.Snapshot, c control) b
 		if now.Sub(r.getLastTrip()) >= gap {
 			l.trip = &trip{plan: plan, returnTo: fieldArea(p), emergency: emergency}
 			r.noteRebuyTrip(plan, p.Gold)
+			prevTrip := r.getLastTrip()
 			r.setLastTrip(now) // also bounds retries when the chores keep failing
-			r.e.Log.Info("town trip", "reason", plan.Reason, "emergency", emergency)
+			r.e.Log.Info("town trip", append([]any{"reason", plan.Reason, "emergency", emergency}, r.tripTriggerKV(snap, now.Sub(prevTrip))...)...)
 			return r.advanceTrip(ctx, snap, c)
 		}
 		if inTown && plan.Heal && r.belowResume(p) {
@@ -183,7 +184,7 @@ func (r *Runner) choresStep(ctx context.Context, snap *d2.Snapshot, c control) b
 			// is free and takes seconds (found live 2026-10-29: Booti re-entered at 25% life, the cooldown from the
 			// failed field trip blocked the heal, she walked out and chickened again, about every 20 s).
 			l.trip = &trip{plan: ChorePlan{Heal: true, Reason: "heal below the resume line", GoldFloor: r.e.Tune.Bot.GoldFloor}}
-			r.e.Log.Info("town trip", "reason", l.trip.plan.Reason, "life", p.LifePct())
+			r.e.Log.Info("town trip", "reason", l.trip.plan.Reason, "life", p.LifePct(), "resumeLine", r.resumeLifePct(), "emergency", false, "inTown", true)
 			return r.advanceTrip(ctx, snap, c)
 		}
 	}
