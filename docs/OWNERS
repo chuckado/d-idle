@@ -472,6 +472,7 @@ docs/contracts/soak-gates.md  credit-runner  winsoft
 docs/contracts/watch-api/  credit-runner  apicontract
 docs/contracts/watch-api/vq.md  credit-runner  apifields
 docs/contracts/watch-api/vq.md  credit-runner  apiresume
+docs/contracts/watch-api/vq.md  credit-runner  watchapi2
 docs/decisions.md  credit-runner  adr38
 docs/decisions.md  user  decisions1210
 docs/decisions.md  user  decisions1210b
@@ -752,6 +753,7 @@ docs/releases/0.1.8-draft.md  credit-runner  notes018g
 docs/releases/0.1.8-draft.md  credit-runner  notes018h
 docs/releases/0.1.8-draft.md  credit-runner  ready018b
 docs/releases/0.1.8.md  credit-runner  rel018main
+docs/research/act2-combined-review-2026-12-13.md  credit-runner  act2review
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
@@ -1590,14 +1592,18 @@ internal/watch  credit-runner  apiadd2
 internal/watch/apiadd_test.go  credit-runner  apifields
 internal/watch/apiadd_test.go  credit-runner  apiresume
 internal/watch/apiadd_test.go  credit-runner  apisse
+internal/watch/apiadd_test.go  credit-runner  watchapi2
 internal/watch/capture.go  credit-runner  uigo
 internal/watch/charactersapi.go  credit-runner  apisse
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/contract_test.go  credit-runner  apicontract
 internal/watch/events_resume_test.go  credit-runner  apifields
 internal/watch/events_resume_test.go  credit-runner  apiresume
+internal/watch/events_resume_test.go  credit-runner  watchapi2
 internal/watch/funwire.go  credit-runner  planrespecgold
+internal/watch/funwire.go  credit-runner  watchapi2
 internal/watch/glance.go  credit-runner  uigo
+internal/watch/glance.go  credit-runner  watchapi2
 internal/watch/glance.go  live-agent  wpark
 internal/watch/glance_test.go  credit-runner  uigo
 internal/watch/glance_test.go  live-agent  wpark
@@ -1606,15 +1612,19 @@ internal/watch/http_view.go  credit-runner  apisse
 internal/watch/http_view_test.go  credit-runner  apisse
 internal/watch/hub.go  credit-runner  apiresume
 internal/watch/hub.go  credit-runner  apisse
+internal/watch/hub.go  credit-runner  watchapi2
 internal/watch/mercapi.go  credit-runner  mercplayer
 internal/watch/orders.go  live-agent  wpark
 internal/watch/playcapsynth_test.go  credit-runner  parksynth
 internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
+internal/watch/returnscreen.go  credit-runner  watchapi2
 internal/watch/routetable_test.go  credit-runner  routetable
+internal/watch/serve.go  credit-runner  watchapi2
 internal/watch/tapcapture.go  credit-runner  tapflake
 internal/watch/tapcapture_test.go  credit-runner  tapflake
+internal/watch/testdata/**  credit-runner  watchapi2
 internal/watch/testdata/config.json  credit-runner  apifields
 internal/watch/testdata/config.json  credit-runner  apiresume
 internal/watch/testdata/config.json  credit-runner  apisse
@@ -1634,7 +1644,10 @@ internal/watch/views.go  credit-runner  apicontract
 internal/watch/views.go  credit-runner  apifields
 internal/watch/views.go  credit-runner  apiresume
 internal/watch/views.go  credit-runner  apisse
+internal/watch/views.go  credit-runner  watchapi2
 internal/watch/views_test.go  credit-runner  apicontract
+internal/watch/watchapi2.go  credit-runner  watchapi2
+internal/watch/watchapi2_test.go  credit-runner  watchapi2
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
@@ -1939,6 +1952,7 @@ ui/lib/app.dart  credit-runner  flprogress
 ui/lib/app.dart  credit-runner  flsettings
 ui/lib/app.dart  credit-runner  flvideo
 ui/lib/app.dart  credit-runner  uifixes
+ui/lib/app.dart  credit-runner  uilicense
 ui/lib/app.dart  credit-runner  uipanels2
 ui/lib/app.dart  credit-runner  uipolish2
 ui/lib/app.dart  credit-runner  uiquests
@@ -1971,6 +1985,7 @@ ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  flgates2
 ui/lib/main.dart  credit-runner  fwvault
+ui/lib/main.dart  credit-runner  uilicense
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
 ui/lib/main_marionette.dart  credit-runner  uimarionette
@@ -1988,6 +2003,7 @@ ui/lib/panels/hero_section.dart  credit-runner  uipolish2
 ui/lib/panels/hero_section.dart  credit-runner  uipolish3
 ui/lib/panels/journal.dart  credit-runner  fljournal
 ui/lib/panels/journal.dart  credit-runner  uihero
+ui/lib/panels/licenses.dart  credit-runner  uilicense
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  flprogress
 ui/lib/panels/live.dart  credit-runner  flvideo
@@ -2061,6 +2077,7 @@ ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.lock  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uifixes
+ui/pubspec.yaml  credit-runner  uilicense
 ui/pubspec.yaml  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uifixes
@@ -2131,6 +2148,7 @@ ui/test/hero_panel_golden_test.dart  credit-runner  uishell
 ui/test/hero_scroll_test.dart  credit-runner  uipolish2
 ui/test/initial_section_test.dart  credit-runner  flgates2
 ui/test/journal_test.dart  credit-runner  fljournal
+ui/test/licenses_test.dart  credit-runner  uilicense
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_fps_test.dart  credit-runner  uivideopolicy
 ui/test/live_golden_test.dart  credit-runner  uilive

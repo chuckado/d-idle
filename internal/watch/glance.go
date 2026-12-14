@@ -57,6 +57,10 @@ type GlanceView struct {
 	// Intake is the observed damage intake (docs/survival/ledger.md "Observed intake"); absent while no source is bound or
 	// before the first minute line. Additive: the cockpit turns it into light, moderate or heavy later.
 	Intake *GlanceIntake `json:"intake,omitempty"`
+	// Verdict is going_well, check, needs_you or unknown, folded server side from the needs rows and the health lights
+	// (glanceVerdict); VerdictReason is its one sentence. Additive in contract 1.6.
+	Verdict       string `json:"verdict"`
+	VerdictReason string `json:"verdictReason"`
 }
 
 // GlanceIntake is the life lost per minute averaged over Window minute lines.
@@ -268,6 +272,7 @@ func (h *Hub) Glance() GlanceView {
 			v.Quest = &q
 		}
 	}
+	v.Verdict, v.VerdictReason = glanceVerdict(v.Needs, v.Health)
 	return v
 }
 

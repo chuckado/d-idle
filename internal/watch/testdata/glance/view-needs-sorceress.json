@@ -85,5 +85,7 @@
     },
     "word": "Fighting"
   },
-  "seq": 4
+  "seq": 4,
+  "verdict": "needs_you",
+  "verdictReason": "2 things wait for you, first: Weapon broken"
 }

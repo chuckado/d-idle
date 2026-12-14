@@ -52,5 +52,7 @@
     },
     "word": "Dead"
   },
-  "seq": 4
+  "seq": 4,
+  "verdict": "check",
+  "verdictReason": "Life: 0/120"
 }

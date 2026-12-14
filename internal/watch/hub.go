@@ -191,6 +191,7 @@ const (
 	TopicVault  = "vault"
 	TopicQuests = "quests"
 	TopicAlerts = "alerts"
+	// TopicReturn, TopicAutomation and TopicUnlocks (contract 1.6) are probed too; see watchapi2.go.
 )
 
 const topicRing = 64
