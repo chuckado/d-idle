@@ -21,6 +21,7 @@ owns:
   - "ui/test/vault_tip_glow_test.dart"
 exclusive: []
 contracts: []
+result: "Fixed: the tooltip glow Stack took the tight 270 px slot; VaultTipCard now shrink-wraps (Align widthFactor 1). Widget test passes; not verified visually or live."
 ---
 
 ## Description

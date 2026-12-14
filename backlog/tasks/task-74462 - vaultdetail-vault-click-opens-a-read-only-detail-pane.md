@@ -21,6 +21,7 @@ owns:
   - "ui/test/vault_detail_pane_test.dart"
 exclusive: []
 contracts: []
+result: "Click on a vault item opens a read-only pane (reuses VaultTipCard; beside the grid at 720 px or wider, bottom overlay when narrow); selection tracked by item id. Widget tests and analyze pass; not verified visually or live."
 ---
 
 ## Description
