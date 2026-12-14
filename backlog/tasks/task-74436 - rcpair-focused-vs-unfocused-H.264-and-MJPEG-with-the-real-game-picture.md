@@ -34,6 +34,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Table H.264 and MJPEG x focused and unfocused (app CPU, helper, RSS, bytes/s) with gate verdicts
-- [ ] #2 Real-picture PNGs read, V/U tags, decode-rate hook proposal
+- [x] #1 Table H.264 and MJPEG x focused and unfocused (app CPU, helper, RSS, bytes/s) with gate verdicts
+- [x] #2 Real-picture PNGs read, V/U tags, decode-rate hook proposal
 <!-- AC:END -->
