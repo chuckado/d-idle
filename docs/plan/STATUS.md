@@ -575,6 +575,7 @@
 | act2fixes | proposed | - | `internal/bot/goal.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/waypoints_test.go`<br>`internal/bot/fakes_test.go`<br>`internal/bot/plan_gate.go`<br>`internal/bot/plan_gate_test.go`<br>`internal/bot/task.go`<br>`internal/bot/runner.go`<br>`internal/bot/actgate.go`<br>`internal/boss/run.go`<br>`internal/boss/anchorwalk_test.go`<br>`internal/bot/observe.go`<br>`internal/bot/actallowed_test.go`<br>`internal/bot/plan.go`<br>`data/questspec/act2.json` | - |
 | uilivevideo | proposed | - | `docs/probes/ui-live-video-2026-12-13.md`<br>`docs/ui/window-live/` | `instance:i4` |
 | fixeskey | proposed | - | `tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`docs/backlog-howto.md` | - |
+| labstat | proposed | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/setup_test.go`<br>`tools/provingground/scenarios/labstat.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/labstat-2026-12-13.md`<br>`docs/cheats.md` | `fork-branch:didle/labstat-ext`<br>`d2d-lab-binary` |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -634,14 +635,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a0b79df42 12-13 19:48 `Merge agent/labstat: labstat: pre.resists SETUP verb, probe rows, fork lab verb doc` (labstat)
 - bd32ab22c 12-13 19:47 `Merge agent/fixeskey: fixeskey: card key fixes: main-red for the queue's fix-red lane` (fixeskey)
 - c8d6fb65a 12-13 19:47 `Merge agent/act2fixes: act2fixes: wpHub inactive skip, quest gate fixes, LevelTo reachability, gotoAnchor, pre-snapshot farming` (act2fixes)
+- b39b5fbca 12-13 19:46 `Merge branch 'main' into labstat` (-)
 - 02b9a1d4c 12-13 19:32 `Merge branch 'main' into fixeskey` (-)
 - c57dd9c40 12-13 19:32 `Merge branch 'main' into act2fixes` (-)
 - fbae7d3b6 12-13 19:28 `Merge agent/act2-integ: act2-integ: Act 2 integration run on merged main (Paladin chain)` (act2-integ)
 - f29022b99 12-13 19:27 `Merge branch 'main' into act2-integ` (-)
 - ed1ef09c9 12-13 19:20 `Merge agent/mqreview: mqreview: Fable review of the merge queue changes (findings fixed in redfix-ops)` (mqreview)
 - be7a8ad22 12-13 19:20 `Merge agent/uilivevideo: uilivevideo: real game picture in the release window, CPU measured` (uilivevideo)
-- c10ecda14 12-13 19:18 `Merge branch 'main' into mqreview` (-)
-- 168bc2638 12-13 19:18 `Merge branch 'main' into uilivevideo` (-)
 <!-- statusgen:end -->

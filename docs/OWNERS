@@ -467,6 +467,7 @@ docs/automation-unlocks.md  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
 docs/backlog-howto.md  credit-runner  fixeskey
+docs/cheats.md  credit-runner  labstat
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
@@ -591,6 +592,7 @@ docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify2
 docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
+docs/probes/labstat-2026-12-13.md  credit-runner  labstat
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/m4-act2-andariel-stall-2026-12-10.md  credit-runner  andystall
@@ -1546,10 +1548,13 @@ internal/scenario/geartier_test.go  credit-runner  arenagates
 internal/scenario/saveedit.go  credit-runner  saveedit
 internal/scenario/saveedit_test.go  credit-runner  saveedit
 internal/scenario/scenario.go  credit-runner  arenagates
+internal/scenario/scenario.go  credit-runner  labstat
 internal/scenario/scenario.go  credit-runner  saveedit
 internal/scenario/setup.go  credit-runner  arenagates
+internal/scenario/setup.go  credit-runner  labstat
 internal/scenario/setup.go  credit-runner  saveedit
 internal/scenario/setup_test.go  credit-runner  arenagates
+internal/scenario/setup_test.go  credit-runner  labstat
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019c
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019d
@@ -1860,6 +1865,7 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  act2fix3
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2tests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2town
+tools/provingground/golden/setup-banked.tsv  credit-runner  labstat
 tools/provingground/golden/setup-banked.tsv  credit-runner  land019gold5
 tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
@@ -1884,6 +1890,7 @@ tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/earnedsave.json  credit-runner  act2entry
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/labstat.json  credit-runner  labstat
 tools/provingground/scenarios/levelfresh.json  credit-runner  land019gold5
 tools/provingground/scenarios/levelfresh.json  credit-runner  nightv2
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
@@ -1920,6 +1927,7 @@ tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2arriv
 tools/provingground/scenarios/tiers.json  credit-runner  act2entry
 tools/provingground/scenarios/tiers.json  credit-runner  act2tests
 tools/provingground/scenarios/tiers.json  credit-runner  act2town
+tools/provingground/scenarios/tiers.json  credit-runner  labstat
 tools/provingground/scenarios/tiers.json  credit-runner  nightv2
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
