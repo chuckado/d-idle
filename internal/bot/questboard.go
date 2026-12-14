@@ -1535,7 +1535,8 @@ func (r *Runner) boardRestock(ctx context.Context, snap *d2.Snapshot, c control,
 	}
 	plan := r.withRouteKit(ChorePlan{Reason: "quest guard: " + why, Heal: true, Potions: true, GoldFloor: r.e.Tune.Bot.GoldFloor})
 	l.trip = &trip{plan: plan, returnTo: fieldArea(snap.Player), emergency: true}
+	prevTrip := r.getLastTrip()
 	r.setLastTrip(now)
-	r.e.Log.Info("town trip", "reason", plan.Reason, "emergency", true)
+	r.e.Log.Info("town trip", append([]any{"reason", plan.Reason, "emergency", true}, r.tripTriggerKV(snap, now.Sub(prevTrip))...)...)
 	return r.advanceTrip(ctx, snap, c)
 }

@@ -601,6 +601,7 @@ func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 		r.trips++
 		r.phase("stage-retreat")
 		r.note("retreat %d/%d at %d%% life: back to the staging portal", r.trips, e.MaxTrips, v.LifePct())
+		r.decide("retreat", fmt.Sprintf("stage line %d%% (forced %v), trip %d/%d", line, forced, r.trips, e.MaxTrips), v)
 		if err := r.a.GoTo(ctx, r.stagePoint()); err != nil {
 			r.note("stage goto: %v", err)
 		}
@@ -618,6 +619,7 @@ func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 		}
 		r.trips++
 		r.phase("stage-retreat")
+		r.decide("walk-drink", fmt.Sprintf("stage line %d%%, trip %d/%d", line, r.trips, e.MaxTrips), v)
 		if err := r.a.GoTo(ctx, r.stagePoint()); err != nil {
 			r.note("stage goto: %v", err)
 		}
