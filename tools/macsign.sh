@@ -113,10 +113,10 @@ nested_items() {
   } | LC_ALL=C sort -t "$tab" -k1,1nr -k3
 }
 
-# Stable identifier for a Mach-O that is not a bundle's seal: prefix + file name, so a rebuild keeps it (ad hoc would
-# otherwise append the cdhash). Bundles keep their CFBundleIdentifier.
-idprefix=${MACSIGN_ID_PREFIX:-app.didle.nested}
-sign_file() { run codesign "${copts[@]}" --identifier "$idprefix.$(basename "$1")" "$1"; }
+# Stable identifier for a Mach-O that is not a bundle's seal (folder files and nested files): prefix + file name, so a rebuild
+# keeps it (without one, ad hoc appends a cdhash, e.g. ffmpeg-5555...). Bundles keep their CFBundleIdentifier.
+idprefix=${MACSIGN_ID_PREFIX:-app.didle.bin}
+sign_file() { f=$1; shift; run codesign "${copts[@]}" "$@" --identifier "$idprefix.$(basename "$f")" "$f"; }
 
 # One .app, inside-out: nested items deepest first, then the app, because its seal records every nested cdhash. Never
 # --deep when signing. copts and entargs are set below; sign_app is only called after them.
@@ -191,8 +191,8 @@ while IFS= read -r f; do apps+=("$f"); done < <(find "$bundle" -type d -name '*.
 echo "macsign: ${#dylibs[@]} dylib(s), ${#execs[@]} executable(s) under $bundle"
 
 # bash 3.2 + set -u: an empty array expands as unbound, so guard with ${a[@]+...}
-for f in ${dylibs[@]+"${dylibs[@]}"}; do run codesign "${copts[@]}" "$f"; done
-for f in ${execs[@]+"${execs[@]}"}; do run codesign "${copts[@]}" ${entargs[@]+"${entargs[@]}"} "$f"; done
+for f in ${dylibs[@]+"${dylibs[@]}"}; do sign_file "$f"; done
+for f in ${execs[@]+"${execs[@]}"}; do sign_file "$f" ${entargs[@]+"${entargs[@]}"}; done
 for f in ${apps[@]+"${apps[@]}"}; do sign_app "$f"; done
 
 # A plain folder is not a code bundle, so `codesign --verify --deep` on the folder itself does not apply (U on the Mac:

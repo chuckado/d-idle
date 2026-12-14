@@ -17,15 +17,15 @@ CI=true "$here/macsign.sh" --dry-run --adhoc-test "$b" >/dev/null 2>&1 && fail "
 "$here/macsign.sh" --dry-run --adhoc-test --notarize "$b" >/dev/null 2>&1 && fail "adhoc-test notarize accepted"
 
 o=$(MACSIGN_IDENTITY="Developer ID Application: T (ABC)" MACSIGN_NOTARY_PROFILE=p "$here/macsign.sh" --dry-run --notarize --dmg --tar "$t/x.tar.gz" "$b") || fail "dry-run"
-case $o in *"codesign --force --options runtime --timestamp --sign Developer ID Application: T (ABC) $b/d2d/lib/libSDL3.0.dylib"*) ;; *) fail "no dylib sign line: $o" ;; esac
-case $o in *"--sign Developer ID Application: T (ABC) $b/d2d/d2d"*) ;; *) fail "no d2d sign line" ;; esac
+case $o in *"codesign --force --options runtime --timestamp --sign Developer ID Application: T (ABC) --identifier app.didle.bin.libSDL3.0.dylib $b/d2d/lib/libSDL3.0.dylib"*) ;; *) fail "no dylib sign line: $o" ;; esac
+case $o in *"--sign Developer ID Application: T (ABC) --identifier app.didle.bin.d2d $b/d2d/d2d"*) ;; *) fail "no d2d sign line" ;; esac
 # inside-out: the dylib line comes before the d2d line
 dl=$(printf '%s\n' "$o" | grep -n 'sign.*libSDL3' | head -1 | cut -d: -f1); el=$(printf '%s\n' "$o" | grep -n 'sign.*d2d/d2d$' | head -1 | cut -d: -f1)
 [ "$dl" -lt "$el" ] || fail "dylib not signed before executables"
 case $o in *"codesign --verify --strict"*"spctl -a -vvv -t exec"*"ditto -c -k --keepParent"*"notarytool submit"*"notarytool log"*"stapler staple"*"tar -czf"*) ;; *) fail "step order: $o" ;; esac
 case $o in *"VERSION"*"sign"*) fail "a text file was signed" ;; esac
 a=$("$here/macsign.sh" --dry-run --adhoc-test "$b") || fail "adhoc dry-run"
-case $a in *"--timestamp=none --sign - "*) ;; *) fail "adhoc line: $a" ;; esac
+case $a in *"--timestamp=none --sign - --identifier app.didle.bin."*) ;; *) fail "adhoc line: $a" ;; esac
 case $a in *"--options runtime"*) fail "adhoc used the hardened runtime" ;; esac
 # --hardened: ad hoc plus the runtime flag (the plain ad hoc line above stays without it)
 h=$("$here/macsign.sh" --dry-run --adhoc-test --hardened "$b") || fail "hardened dry-run"
