@@ -2,8 +2,8 @@
  "version": "didle.scenario/1",
  "scenarios": [
   {
-   "id": "gate.sanctuary.resist30",
-   "title": "Sanctuary farm row gate, Sorceress clvl 26, cube and staff held, Radament done, Duriel untouched: resists 30/30/30",
+   "id": "labstat.sanctuary.resist30",
+   "title": "Sanctuary gate inputs (setup proof), Sorceress clvl 24, cube and staff held, Radament done, Duriel untouched: resists 30/30/30",
    "kind": "behaviour",
    "tier": "nightly",
    "covers": [
@@ -18,7 +18,7 @@
     "start": "field",
     "area": 40,
     "rooms_up": true,
-    "level": 26,
+    "level": 24,
     "gold": 6000,
     "waypoints": [
      1
@@ -39,6 +39,10 @@
      {
       "record": 4,
       "word": 8209
+     },
+     {
+      "record": 14,
+      "word": 4
      }
     ],
     "items": [
@@ -96,8 +100,8 @@
      11
     ]
    },
-   "provenance": "CHEATED SETUP (card labstat, mechanics only, never evidence about balance or what a played hero reaches): Act 2 start in Lut Gholein by the goto verb, level 26, gold, the Act 1 and Radament quest words, a Horadric Cube and an assembled Horadric Staff in the pack, one Teleport point (`debug points 54 1`, skills.txt) and, in the resist-30 row, +30 fire, cold and lightning resist through the fork's `debug stat 39 41 43` (pre.resists). All before the run start; nothing written after the start.",
-   "notes": "Card labstat. Needs the fork binary with the resist extension (tag tyraeldoor-labstat); PG_D2D_BIN pinned to it. The pair differs only in pre.resists. U: the picker may choose another row than the Sanctuary even when the gate is met; the assert is on the farm picker line naming area 74.",
+   "provenance": "CHEATED SETUP (card labstat, mechanics only, never evidence about balance or what a played hero reaches): Act 2 start in Lut Gholein by the goto verb, level 24, gold, the Act 1 and Radament quest words, the Seven Tombs word 0x0004 (started, Duriel not killed), a Horadric Cube and an assembled Horadric Staff in the pack, one Teleport point (`debug points 54 1`, skills.txt) and, in the resist-30 row, +30 fire, cold and lightning resist through the fork's `debug stat 39 41 43` (pre.resists). All before the run start; nothing written after the start.",
+   "notes": "Card labstat. Needs the fork binary with the resist extension (tag tyraeldoor-labstat), PG_D2D_BIN pinned to it. The pair differs only in pre.resists. SETUP PROOF, not a gate verdict: V (scratch TMPGATE log of the gate's own reading, not committed) the resist-30 hero reads Fire 30 Cold 30 Lightning 30 and the gate's parts all read true (cube Done by the pack, staff Cleared by the pack, Radament Done, Duriel Started, Teleport known). The farm picker does NOT show the verdict: the picker takes the last row whose window holds the level, and Tal Rasha Tomb 1 (enter 24, listed after the Sanctuary, whose gate min_clvl lifts its entry to 24) always outranks it; with that row excluded the XP fallback (pickByXP) chose Lost City, and `candidates` in the farm picker line is the ungated list. So no committed log line tells the two rows apart; a bot log line for gated-row decisions is proposed in docs/probes/labstat-2026-12-13.md. FINDING: with the Seven Tombs word 0 the reader has no `duriel` entry (cmd/d2bot/task.go skips an untouched quest) and `quests_open: duriel` fails closed, so an untouched hero never sees the Sanctuary row; the rows set record 14 to 0x0004 (started; U that the game sets that at Cain's staff talk).",
    "assert": [
     {
      "kind": "log_line",
@@ -107,9 +111,9 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^farm picker .*\\bchose=74\\b",
+     "pattern": "^farm picker ",
      "min": 1,
-     "why": "the Sanctuary row is offered and picked: the gate holds with resists 30"
+     "why": "the planner ran its farm picker with the gate inputs in place"
     },
     {
      "kind": "no_writes"
@@ -117,8 +121,8 @@
    ]
   },
   {
-   "id": "gate.sanctuary.resist0",
-   "title": "Sanctuary farm row gate, Sorceress clvl 26, cube and staff held, Radament done, Duriel untouched: resists 0",
+   "id": "labstat.sanctuary.resist0",
+   "title": "Sanctuary gate inputs (setup proof), Sorceress clvl 24, cube and staff held, Radament done, Duriel untouched: resists 0",
    "kind": "behaviour",
    "tier": "nightly",
    "covers": [
@@ -133,7 +137,7 @@
     "start": "field",
     "area": 40,
     "rooms_up": true,
-    "level": 26,
+    "level": 24,
     "gold": 6000,
     "waypoints": [
      1
@@ -154,6 +158,10 @@
      {
       "record": 4,
       "word": 8209
+     },
+     {
+      "record": 14,
+      "word": 4
      }
     ],
     "items": [
@@ -206,8 +214,8 @@
      11
     ]
    },
-   "provenance": "CHEATED SETUP (card labstat, mechanics only, never evidence about balance or what a played hero reaches): Act 2 start in Lut Gholein by the goto verb, level 26, gold, the Act 1 and Radament quest words, a Horadric Cube and an assembled Horadric Staff in the pack, one Teleport point (`debug points 54 1`, skills.txt) and, in the resist-30 row, +30 fire, cold and lightning resist through the fork's `debug stat 39 41 43` (pre.resists). All before the run start; nothing written after the start.",
-   "notes": "Card labstat. Needs the fork binary with the resist extension (tag tyraeldoor-labstat); PG_D2D_BIN pinned to it. The pair differs only in pre.resists. U: the picker may choose another row than the Sanctuary even when the gate is met; the assert is on the farm picker line naming area 74.",
+   "provenance": "CHEATED SETUP (card labstat, mechanics only, never evidence about balance or what a played hero reaches): Act 2 start in Lut Gholein by the goto verb, level 24, gold, the Act 1 and Radament quest words, the Seven Tombs word 0x0004 (started, Duriel not killed), a Horadric Cube and an assembled Horadric Staff in the pack, one Teleport point (`debug points 54 1`, skills.txt) and, in the resist-30 row, +30 fire, cold and lightning resist through the fork's `debug stat 39 41 43` (pre.resists). All before the run start; nothing written after the start.",
+   "notes": "Card labstat. Needs the fork binary with the resist extension (tag tyraeldoor-labstat), PG_D2D_BIN pinned to it. The pair differs only in pre.resists. SETUP PROOF, not a gate verdict: V (scratch TMPGATE log of the gate's own reading, not committed) the resist-30 hero reads Fire 30 Cold 30 Lightning 30 and the gate's parts all read true (cube Done by the pack, staff Cleared by the pack, Radament Done, Duriel Started, Teleport known). The farm picker does NOT show the verdict: the picker takes the last row whose window holds the level, and Tal Rasha Tomb 1 (enter 24, listed after the Sanctuary, whose gate min_clvl lifts its entry to 24) always outranks it; with that row excluded the XP fallback (pickByXP) chose Lost City, and `candidates` in the farm picker line is the ungated list. So no committed log line tells the two rows apart; a bot log line for gated-row decisions is proposed in docs/probes/labstat-2026-12-13.md. FINDING: with the Seven Tombs word 0 the reader has no `duriel` entry (cmd/d2bot/task.go skips an untouched quest) and `quests_open: duriel` fails closed, so an untouched hero never sees the Sanctuary row; the rows set record 14 to 0x0004 (started; U that the game sets that at Cain's staff talk).",
    "assert": [
     {
      "kind": "log_line",
@@ -217,9 +225,9 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^farm picker .*\\bchose=74\\b",
-     "max": 0,
-     "why": "resists 0: the gate (min_resist 30) keeps the Sanctuary row out"
+     "pattern": "^farm picker ",
+     "min": 1,
+     "why": "the planner ran its farm picker with the gate inputs in place"
     },
     {
      "kind": "no_writes"
