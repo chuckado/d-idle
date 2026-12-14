@@ -24,6 +24,7 @@ import (
 type tapper struct {
 	view, answer, token, quest string
 	chunks                     map[string]bool // empty: every chunk
+	rogueNext                  float64         // no claim-row tap before this virtual second (tapmerc.go)
 	client                     *http.Client
 	log                        io.Writer
 	Taps                       []string  // "start scroll", "handin read" in order
@@ -278,6 +279,35 @@ func (t *tapper) get(ctx context.Context) (boardView, error) {
 	return v, json.NewDecoder(resp.Body).Decode(&v)
 }
 
+// getJSON reads one viewer route into out.
+func (t *tapper) getJSON(ctx context.Context, path string, out any) error {
+	req, _ := http.NewRequestWithContext(ctx, "GET", t.view+path, nil)
+	req.Header.Set("Authorization", "Bearer "+t.token)
+	resp, err := t.client.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		return fmt.Errorf("%s: HTTP %d", path, resp.StatusCode)
+	}
+	return json.NewDecoder(resp.Body).Decode(out)
+}
+
+// postRaw posts an empty JSON body to an answer-port route (a needs-row verb) and returns the status line.
+func (t *tapper) postRaw(ctx context.Context, path string) string {
+	req, _ := http.NewRequestWithContext(ctx, "POST", t.answer+path, strings.NewReader("{}"))
+	req.Header.Set("Authorization", "Bearer "+t.token)
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := t.client.Do(req)
+	if err != nil {
+		return "error " + err.Error()
+	}
+	defer resp.Body.Close()
+	rb, _ := io.ReadAll(io.LimitReader(resp.Body, 300))
+	return fmt.Sprintf("HTTP %d %s", resp.StatusCode, strings.TrimSpace(string(rb)))
+}
+
 func (t *tapper) post(ctx context.Context, path, chunk string) string {
 	b := map[string]any{"chunk": chunk}
 	if strings.HasSuffix(path, "/try") {
@@ -305,6 +335,10 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 	}
 	if t.campaign() {
 		t.rearm(ctx)
+	}
+	if ct := t.claimRogue(ctx); ct != "" {
+		t.Taps = append(t.Taps, ct)
+		t.TapsAt = append(t.TapsAt, t.vnow)
 	}
 	if v.Blocked != nil && t.campaign() && t.wants(v.Blocked.Quest) && t.allowed(v.Blocked.Chunk) {
 		if tap = t.stopParked(ctx, v.Blocked.Quest, v.Blocked.Chunk, v.Blocked.Why); tap != "" {

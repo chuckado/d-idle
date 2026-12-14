@@ -74,6 +74,7 @@ type TownTuning struct {
 	TidyMaxActions        int // tidy: most stash and drop actions of one pass (the safety valve)
 	TidyMinPackPct        int // tidy: a pass runs only when the backpack is at least this full, or something is waiting for the stash
 	MercReserve           int // 1: a dead merc's revive price is kept back from the optional shop buys (tome, spare scrolls, mana); healing potions and the first portal scroll still come first; 0 = off
+	PotionSpendPct        int // a shop visit spends at most this share of its starting gold on potions beyond the kit floor (HPFirst healing, MPFirst mana), less the missing portal scroll; 0 = off
 	FutileGoldStep        int // after a visit that could not fix a trip reason (cannot afford, not sold), NeedsTrip stays quiet about it until gold grew by this
 }
 
@@ -84,7 +85,7 @@ func DefaultTownTuning() TownTuning {
 		BeltFillPct: 100, TPScrollTarget: 2, TPTomeTarget: 7, LooseScrollKeep: 2, TPReserve: 2, TPTomeMinGold: 450, IDScrollTarget: 2, MinGoldReserve: 100, KeyTarget: 0,
 		RepairBelowPct: 30, StashGoldBase: 300, StashGoldPerLvl: 50, SellJunk: 1, BeltBuyLevel: 10,
 		NPCStopDist: 4, NPCOpenTries: 3, UITimeoutMs: 2500, ClickSettleMs: 150, MoveTries: 3, BeltUpgradeMax: 8, DropTries: 6, CursorStuckMax: 3,
-		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, TripEmptyHPBelt: 1, BeltTrigger: 0, MPCapEarly: 0, MPCapLevel: 0, FutileMinutes: 10, MakeRoomMin: 5, LeftBehindPackPct: 80, PovertyWalkMinItems: 4, PovertyPortalMinItems: 6, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
+		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, TripEmptyHPBelt: 1, BeltTrigger: 0, MPCapEarly: 0, MPCapLevel: 0, PotionSpendPct: 70, FutileMinutes: 10, MakeRoomMin: 5, LeftBehindPackPct: 80, PovertyWalkMinItems: 4, PovertyPortalMinItems: 6, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
 		PotionsFirst: 1, TPFirstLevel: 0, TPScrollPotions: 2, SellLowGems: 1, IDScrollNeed: 1, IdentifyTome: 0, IdentifyTopUpBelow: 10, BankFirst: 1, WithdrawShop: 1, RepairLatch: 1, EquipKindFails: 2,
 		TidyEnabled: 1, TidyMaxActions: 12, TidyMinPackPct: 60, MercReserve: 1,
 	}
@@ -125,6 +126,7 @@ func townKnobs() []Knob {
 		townK("beltBuyLevel", "Buy a belt from clvl", "clvl", "From this level on a town visit buys the cheapest belt with more potion slots than the worn one (after the potion kit, never below the gold reserve plus a minimal kit). 0 = never. docs/sme/potion-policy.md.", d.BeltBuyLevel, 0, 40, true),
 		townK("sellJunk", "Sell junk", "bool", "1 sells items the pickit rates as sell; 0 keeps them.", d.SellJunk, 0, 1, true),
 		townK("rebuyGearTier", "Rebuy gear tier", "tier", "After a death: 0 potions only, 1 weapon and body armor, 2 also helm/boots/gloves/belt, 3 also shield.", d.RebuyGearTier, 0, 3, true),
+		townK("potionSpendPct", "Potion spend share", "%", "Share of a visit's starting gold potions beyond the kit floor may use (the rest stays for the portal scroll and the repair); 0 = off.", d.PotionSpendPct, 0, 100, true),
 		townK("rebuyPotionPct", "Rebuy potion share", "%", "Share of the rebuy budget potions may use before gear.", d.RebuyPotionPct, 0, 100, true),
 		townK("rebuyItemMaxPct", "Rebuy item cost cap", "%", "One rebuy item may cost at most this share of the budget.", d.RebuyItemMaxPct, 10, 100, true),
 		townK("npcStopDist", "NPC stop distance", "subtiles", "Distance from an NPC at which the walk ends and the click starts.", d.NPCStopDist, 2, 10, false),

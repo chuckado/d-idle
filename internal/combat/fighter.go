@@ -315,6 +315,7 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 			break
 		}
 	}
+	in.Softcore = !f.hardcore.Load()
 	in.Walking = f.walking.Load()
 	in.Staged = f.staged.Load() && f.e.Tune.Boss.Behaviour != 0
 	in.Quest = f.questCrowd.Load()

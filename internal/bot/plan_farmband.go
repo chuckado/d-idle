@@ -149,9 +149,42 @@ func farmHero(s *d2.Snapshot) *plandata.HeroStats {
 func (p *Plan) openSteps(steps []Step, o PickOptions) []Step {
 	out := make([]Step, 0, len(steps))
 	for _, s := range steps {
-		if s.Gate.met(o.Hero, o.Gate) {
+		ok := s.Gate.met(o.Hero, o.Gate)
+		if s.Gate != nil {
+			logFarmGate(s.Area, ok, s.Gate.describe(o.Hero, o.Gate))
+		}
+		if ok {
 			out = append(out, s)
 		}
 	}
+	return out
+}
+
+var (
+	lastFarmGate    sync.Map // area -> last line, so the picker's repeated calls report a change only
+	farmGateMu      sync.Mutex
+	pendingFarmGate []string // lines the Runner writes to its own log next to "farm picker" (drainFarmGate)
+)
+
+// logFarmGate queues "farm gate: area=<n> open=<bool> parts=<...>" when the answer for the area changed. The plan has no
+// logger of its own: the Runner drains the queue into the bot log (the Proving Ground rows read that log).
+func logFarmGate(area int, open bool, parts string) {
+	line := fmt.Sprintf("farm gate: area=%d open=%v parts=%s", area, open, parts)
+	if prev, ok := lastFarmGate.Load(area); ok && prev == line {
+		return
+	}
+	lastFarmGate.Store(area, line)
+	farmGateMu.Lock()
+	if len(pendingFarmGate) < 32 {
+		pendingFarmGate = append(pendingFarmGate, line)
+	}
+	farmGateMu.Unlock()
+}
+
+func drainFarmGate() []string {
+	farmGateMu.Lock()
+	defer farmGateMu.Unlock()
+	out := pendingFarmGate
+	pendingFarmGate = nil
 	return out
 }

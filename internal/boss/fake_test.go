@@ -40,6 +40,7 @@ type fake struct {
 	presetErr error
 	melee     bool
 	class     string
+	hardcore  bool
 }
 
 type fmon struct {
@@ -81,7 +82,7 @@ func (f *fake) View(ctx context.Context) (View, error) {
 		return View{}, err
 	}
 	v := View{Area: f.area, Difficulty: f.diff, Level: f.level, Pos: f.pos, Life: f.life, Max: f.max, Poisoned: f.poisoned, Melee: f.melee, Class: f.class,
-		Antidotes: f.antidotes, Potions: f.potions, HasTP: f.hasTP, MercAlive: f.mercAlive, Dead: f.life <= 0, Dangers: f.dangers}
+		Antidotes: f.antidotes, Potions: f.potions, HasTP: f.hasTP, MercAlive: f.mercAlive, Dead: f.life <= 0, Dangers: f.dangers, Hardcore: f.hardcore}
 	for _, m := range f.mons {
 		if m.area != f.area {
 			continue

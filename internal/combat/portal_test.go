@@ -74,6 +74,7 @@ func (g *portalGame) snap() (*d2.Snapshot, error) {
 
 func newPortalHarness(t *testing.T) (*harness, *portalGame) {
 	h := newHarness(t)
+	h.f.SetHardcore(true) // these tests pin the hardcore exit rule; the softcore reflex is in softcorereflex_test.go
 	g := &portalGame{sim: h.s}
 	// 800x600 grid: left 417+80 style numbers are made up, the test checks the offset is part of the grid
 	grid := panel.Grid{Name: "inventory", Cols: 10, Rows: 4, Left: 417 + 80, Top: 315 + 60, CellW: 29, CellH: 29}

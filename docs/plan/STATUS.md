@@ -585,9 +585,14 @@
 | uiunlocks | proposed | - | `ui/lib/panels/unlocks.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/test/live_unlocks_golden_test.dart`<br>`ui/test/goldens/macos/live_unlocks_1280.png`<br>`ui/test/goldens/macos/live_unlocks_800.png` | - |
 | uifixture3 | proposed | - | `tools/uishots/fixtures_actions.go`<br>`tools/uishots/fixtures_actions_test.go`<br>`ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | uipubclean | proposed | - | `ui/tools/mac.sh`<br>`ui/tools/verify_pubcache.py`<br>`ui/tools/test_verify_pubcache.py`<br>`docs/ui-build.md` | - |
+| act2rerun | proposed | - | `docs/probes/act2-rerun-2026-12-14.md`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan_gate.go`<br>`internal/bot/goal.go`<br>`internal/bot/plan_gate_test.go`<br>`tools/provingground/scenarios/labstat.json`<br>`tools/provingground/scenarios/act2rerun.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | projreview | proposed | - | `docs/research/project-review-2026-12-14.md` | - |
+| earnedrogue | proposed | - | `cmd/d2scenario/tapmerc.go`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`tools/macsoak.sh`<br>`internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/task/claim.go`<br>`internal/task/mercmanual_test.go`<br>`internal/env/tuning_merc.go`<br>`docs/merc-wire.md`<br>`docs/automation-unlocks.md` | - |
+| earned-potions | proposed | - | `internal/town/shop.go`<br>`internal/town/earnedpotions_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/resource/manaheavy.go`<br>`internal/resource/poverty.go`<br>`internal/env/tuning_town.go` | - |
+| earnedreflex | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/softcorereflex_test.go`<br>`internal/combat/portal_test.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/sim_test.go`<br>`internal/boss/run.go`<br>`internal/boss/fake_test.go`<br>`internal/boss/boss_test.go`<br>`internal/boss/wire_test.go` | - |
+| earnedpicker | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`internal/bot/farmmodel_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -647,14 +652,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 36d2ac774 12-13 22:21 `Merge agent/projreview: projreview: Fable whole-project review, owner decisions recorded` (projreview)
-- 0c00ffe46 12-13 21:56 `Merge agent/rcpair: rcpair: focused and unfocused H.264 vs MJPEG pair with the real picture` (rcpair)
-- e316126f1 12-13 21:24 `Merge agent/rcfinal: rcfinal: final RC video check with the real game picture, H.264 vs MJPEG` (rcfinal)
-- e2f34e2e7 12-13 21:04 `Merge agent/uipubclean: uipubclean: clean locked pub cache for release builds, hash verifier, manifest` (uipubclean)
-- a8ba15ed9 12-13 20:58 `uipubclean: merge origin/main (h264prod-app pod_setup), keep clean-cache steps` (-)
-- 441f0194b 12-13 20:55 `Merge agent/h264prod-app: h264prod-app: media_kit H.264 player with MJPEG fallback, licence rows, CocoaPods in mac.sh` (h264prod-app)
-- b235f54e4 12-13 20:54 `Merge branch 'main' into h264prod-app` (-)
-- 6a247b838 12-13 20:48 `Merge agent/uifixture3: uifixture3: fixtures serve /api/automation and /api/unlocks/next by default` (uifixture3)
-- cea3c6eac 12-13 20:48 `Merge agent/h264prod-go: h264prod-go: contract 1.7, /stream.h264 wired, --watch-video-codec auto, ffmpeg discovery and packaging hook` (h264prod-go)
-- 0c09162af 12-13 20:47 `Merge branch 'main' into uifixture3` (-)
+- 8f3597219 12-13 22:40 `Merge agent/earned-rogue: earned-rogue: untended hero claims the free Blood Raven Rogue automatically` (earned-rogue)
+- 060a3ce23 12-13 22:40 `Merge agent/earned-picker: earned-picker: admission kitFloor tier so a potion-poor hero farms Black Marsh/Tamoe, not Blood Moor` (earned-picker)
+- fc02b85c8 12-13 22:40 `Merge agent/earned-reflex: earned-reflex: softcore potion, portal, then accept the fight; exit only with neither` (earned-reflex)
+- a2dae7519 12-13 22:40 `Merge agent/earned-potions: earned-potions: mana buy by skills open, per-visit potion spend cap, simulator numbers` (earned-potions)
+- 2ebb8a868 12-13 22:37 `Merge branch 'main' into earned-rogue` (-)
+- 70285178f 12-13 22:37 `Merge branch 'main' into earned-picker` (-)
+- f83f61600 12-13 22:37 `Merge branch 'main' into earned-reflex` (-)
+- 011f9dfb1 12-13 22:37 `Merge branch 'main' into earned-potions` (-)
+- c7d607401 12-13 22:27 `Merge agent/act2-rerun: act2-rerun: Act 2 reruns on merged main, farm gate log line, sanctuary gate proven live` (act2-rerun)
+- def2513ae 12-13 22:24 `Merge origin/main` (-)
 <!-- statusgen:end -->

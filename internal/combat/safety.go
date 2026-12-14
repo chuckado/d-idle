@@ -124,6 +124,7 @@ type SafetyInput struct {
 	CastGuard  resource.CastGuard // portal exposure test (resource/castguard.go); the zero value is the old count rule
 	Arrival    bool               // a crowd stood at the arrival in an area with an arrival row (arrival.go): leave at once
 	Staged     bool               // a boss staging portal is open (SetStaged): the retreat line is the escape, a potion comes before leaving the game
+	Softcore   bool               // softcore reflex (card earnedreflex): potion, then portal, then accept the fight; leaving the game only with neither. False keeps the hardcore rule (leave at the chicken line)
 	Quest      bool               // a player-started quest chunk runs: CrowdAbandonQuestN applies (SetQuestCrowd)
 	Danger     Danger             // expected damage over the horizon (danger.go); read only when Tune.DangerScore is on and Known
 	Tune       env.CombatTuning
@@ -162,6 +163,20 @@ func meleeCastGuard(in SafetyInput, a SafetyAction) SafetyAction {
 	if a != TownPortal || !in.InFight {
 		return a
 	}
+	if in.Softcore {
+		// death is inevitable (owner 2026-12-14): an exposed cast is still tried at the chicken line, and above it a ready
+		// potion or the fight goes on instead of leaving the game; only neither potion nor portal leaves (softcoreReflex).
+		if blocked, _ := in.castBlocked(); !blocked || pct(in.Life, in.Max) <= in.chickenLine() {
+			return a
+		}
+		switch {
+		case in.Belt.Count(PotionRejuv) > 0 && in.RejuvReady:
+			return DrinkRejuv
+		case in.Belt.Count(PotionHealing) > 0 && in.HealReady:
+			return DrinkLife
+		}
+		return SafetyNone
+	}
 	if blocked, _ := in.castBlocked(); !blocked {
 		return a
 	}
@@ -170,6 +185,31 @@ func meleeCastGuard(in SafetyInput, a SafetyAction) SafetyAction {
 		return DrinkRejuv
 	case in.Belt.Count(PotionHealing) > 0 && in.HealReady:
 		return DrinkLife
+	}
+	return Chicken
+}
+
+func (in SafetyInput) chickenLine() int {
+	if in.Diff == d2.Hell {
+		return in.Tune.ChickenHellPct
+	}
+	return in.Tune.ChickenPct
+}
+
+// softcoreReflex is the softcore reply at or below the chicken line (owner decision 2026-12-14; the stalled heroes left
+// 222 to 790 times a run and died 0 to 4 times, docs/probes/m4-act2-andariel-stall-2026-12-10.md): a ready potion, else a
+// town portal (the existing return logic brings the hero back healed), else, with a potion on cooldown, the fight goes on;
+// the game is left only with neither potion nor portal.
+func softcoreReflex(in SafetyInput, rejuv, heal bool) SafetyAction {
+	switch {
+	case rejuv && in.RejuvReady:
+		return DrinkRejuv
+	case heal && in.HealReady:
+		return DrinkLife
+	case in.HasPortal && in.InFight:
+		return TownPortal
+	case rejuv || heal:
+		return SafetyNone
 	}
 	return Chicken
 }
@@ -194,6 +234,9 @@ func decideBase(in SafetyInput) SafetyAction {
 	}
 	rejuv := in.Belt.Count(PotionRejuv) > 0
 	heal := in.Belt.Count(PotionHealing) > 0
+	if lp <= chicken && in.Softcore {
+		return softcoreReflex(in, rejuv, heal)
+	}
 	if lp <= chicken {
 		switch {
 		case rejuv && in.RejuvReady:

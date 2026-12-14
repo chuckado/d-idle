@@ -870,7 +870,22 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 			continue
 		}
-		if s.ChickenPct > 0 && life < s.ChickenPct {
+		if s.ChickenPct > 0 && life < s.ChickenPct && !v.Hardcore && (v.Potions > 0 || v.HasTP) {
+			// softcore reflex (card earnedreflex, owner 2026-12-14): potion, else town portal, else the fight goes on; the
+			// game is left only with neither (the branch below). A potion on cooldown is not a reason to leave.
+			if v.Potions > 0 {
+				if r.cool("drink", 1500*time.Millisecond) {
+					r.phase("reflex-drink")
+					if err := r.drink(ctx, v); err != nil {
+						return err
+					}
+					continue
+				}
+			} else {
+				r.phase("reflex-portal")
+				return r.escape(ctx, v)
+			}
+		} else if s.ChickenPct > 0 && life < s.ChickenPct {
 			r.phase("chicken")
 			if err := r.a.Chicken(ctx); err != nil {
 				return err
