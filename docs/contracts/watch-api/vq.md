@@ -35,3 +35,15 @@ exposed (a home path must not leave the machine); see `docs/watch.md` ("Update s
   lines of the window: `t`, `kind`, `text`). Absent means unknown. Belt contents and the active order or goal at the
   moment of death are not recorded by any event today (U) and are not in the shape yet; a later minor adds them when an
   event carries them. V `TestDeathRecords`.
+
+## UI token handling (additive, card tokenfix)
+
+- `GET /api/hello?n=<nonce>` (nonce 8 to 128 characters, no credentials needed, served by `d2bot --watch` and `d2dview`)
+  returns `{"hello":"didle","proof":"<hex>"}` with `proof` = HMAC-SHA256 keyed by the watch token over `hello:<nonce>`.
+  It is not in the route list of the gated API; a server without a token does not serve it. The app sends the token
+  only after this proof checks out when the address came from the `ui-addr` file or the built-in default; an address set
+  in `DIDLE_UI_ADDR` is trusted as given (V `ui/test/token_handshake_test.dart`, `TestHelloGate`).
+- The `d2dview` cookie holds `HMAC-SHA256(token, "d2dview-session-v1")` in hex, not the token; it is HttpOnly and
+  SameSite=Strict. A cookie that holds the raw token is still accepted (V `TestTokenGateCookieIsDerived`).
+- A listener bound to a loopback address with a fixed port refuses a request whose Host is not that port on a loopback
+  name (403, DNS rebinding; V `TestHostGate`). A listener on another address is unchanged.
