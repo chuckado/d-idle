@@ -621,6 +621,8 @@
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
+| lanesfile | proposed | - | `docs/decisions.md`<br>`docs/adr/0044-lanes-first-revision.md`<br>`backlog/tasks/task-7446[6-9] *`<br>`backlog/tasks/task-7447[0-6] *`<br>`backlog/tasks/task-74503 *`<br>`backlog/tasks/task-74507 *` | - |
+| agentsmd-lanes | proposed | - | `AGENTS.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -679,6 +681,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7b66abaff 12-14 17:06 `Merge agent/lanesfile: Merge remote-tracking branch 'origin/main' into agent/lanesfile` (lanesfile)
+- 8e23dfbe7 12-14 17:02 `Merge remote-tracking branch 'origin/main' into agent/lanesfile` (-)
 - 69b4b2507 12-14 16:59 `Merge agent/lanemanifest: lanemanifest: enforced lane manifest, check.py with tests, wired into check.sh` (lanemanifest)
 - 0f42c01dd 12-14 15:41 `Merge agent/lanedec2: lanedec2: the card owns the three new card files` (lanedec2)
 - f9d521795 12-14 15:03 `Merge agent/lanes: lanes: owner decisions 2026-12-14 recorded (lanedec-01..11 Done), first pilot cards To Do, red-main source verified` (lanes)
@@ -687,6 +691,4 @@
 - 5143b5225 12-14 12:25 `Merge agent/andfix: Merge branch 'main' into andfix` (andfix)
 - 0061afa9e 12-14 12:23 `Merge branch 'main' into andfix` (-)
 - ea27c263a 12-14 12:22 `Merge agent/wimpv: Merge branch 'main' into wimpv` (wimpv)
-- a27f90f38 12-14 12:22 `Merge agent/uilinux: Merge branch 'main' into uilinux` (uilinux)
-- 4421f10f1 12-14 12:20 `Merge branch 'main' into wimpv` (-)
 <!-- statusgen:end -->

@@ -135,6 +135,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-release.yml  credit-runner  relreviewer
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 AGENTS.md  credit-runner  agentsadr38
+AGENTS.md  credit-runner  agentsmd-lanes
 AGENTS.md  credit-runner  decisions-apply
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
@@ -241,6 +242,10 @@ backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-sig
 backlog/tasks/task-69118*  credit-runner  flutterweek1
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 backlog/tasks/task-74424 - h264proto-H.264-live-video-prototype.md  credit-runner  h264prod-go
+backlog/tasks/task-7446[6-9] *  credit-runner  lanesfile
+backlog/tasks/task-7447[0-6] *  credit-runner  lanesfile
+backlog/tasks/task-74503 *  credit-runner  lanesfile
+backlog/tasks/task-74507 *  credit-runner  lanesfile
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/  credit-runner  cleanupfix
@@ -506,6 +511,7 @@ docs/adr/0040-quest-auto-start-at-andariel.md  credit-runner  decisions-apply
 docs/adr/0041-play-time-cap-ab.md  credit-runner  decisions-apply
 docs/adr/0042-softcore-boss-room-reflex.md  credit-runner  decisions-apply
 docs/adr/0043-ui-cpu-gate-with-video.md  credit-runner  decisions-apply
+docs/adr/0044-lanes-first-revision.md  credit-runner  lanesfile
 docs/adr/README.md  credit-runner  decisions-apply
 docs/automation-unlocks.md  credit-runner  decisions-apply
 docs/automation-unlocks.md  credit-runner  earnedrogue
@@ -527,6 +533,7 @@ docs/contracts/watch-api/vq.md  credit-runner  tokenfix
 docs/contracts/watch-api/vq.md  credit-runner  watchapi2
 docs/decisions.md  credit-runner  adr38
 docs/decisions.md  credit-runner  decisions-apply
+docs/decisions.md  credit-runner  lanesfile
 docs/decisions.md  user  decisions1210
 docs/decisions.md  user  decisions1210b
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  relreviewer

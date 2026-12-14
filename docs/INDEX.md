@@ -54,6 +54,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0041-play-time-cap-ab.md](adr/0041-play-time-cap-ab.md): 0041: Play-time cap, A/B in the tester evening
 - [0042-softcore-boss-room-reflex.md](adr/0042-softcore-boss-room-reflex.md): 0042: Softcore boss-room reflex: potion, portal, then accept the death
 - [0043-ui-cpu-gate-with-video.md](adr/0043-ui-cpu-gate-with-video.md): 0043: UI CPU gate while the live video plays
+- [0044-lanes-first-revision.md](adr/0044-lanes-first-revision.md): 0044: Lanes, first revision: work is split by path into session lanes
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
