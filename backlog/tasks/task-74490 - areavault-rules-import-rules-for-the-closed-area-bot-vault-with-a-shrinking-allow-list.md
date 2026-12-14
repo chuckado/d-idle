@@ -17,7 +17,9 @@ ordinal: 68790000
 card: "areavault-rules"
 branch: agent/areavault-rules
 lane: next
-verified: U
+verified: offline
+result: "Done offline, nothing live. tools/areas/rules.tsv closes bot/vault (may import core and itself); tools/areas/allow.tsv lists the 8 edges that break that today, each with a reason; tools/areas/rules_test.go (go/parser over import lines, production and test files, no subprocess, 0.13 s) fails on a new edge and on a stale line. go vet ./tools/areas clean; D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./tools/areas ok. Mutation checks run: a file in internal/vault importing internal/town fails with rule 1; a file in internal/combat importing internal/vaultkeep fails with rule 2; an allow line with no edge fails. The test is blocking as written: owner question areadec-06. Not verified: whole-repo gates."
+evidence: "go test ./tools/areas: ok; mutation M1 'new import edge across a closed area: internal/vault -> internal/town rule 1', M2 'internal/combat -> internal/vaultkeep rule 2', M3 'allow.tsv: internal/vault -> internal/nav no longer exists ... delete the line'"
 owns:
   - "tools/areas/rules.tsv"
   - "tools/areas/allow.tsv"
@@ -34,8 +36,8 @@ Why: a chunk is only a chunk while its edges are known. Step (a test and two dat
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 go test ./tools/areas passes on main with the 8 edges of allow.tsv
-- [ ] #2 Adding an import of d2lod-bot/internal/town to a file of internal/vault makes TestClosedAreasKeepTheirImportRules fail and name the edge (rule 1)
-- [ ] #3 Adding an import of d2lod-bot/internal/vaultkeep to a file of internal/combat makes it fail and name the edge (rule 2)
-- [ ] #4 Deleting the import behind an allow.tsv line without deleting the line makes it fail (the list only shrinks)
+- [x] #1 go test ./tools/areas passes on main with the 8 edges of allow.tsv
+- [x] #2 Adding an import of d2lod-bot/internal/town to a file of internal/vault makes TestClosedAreasKeepTheirImportRules fail and name the edge (rule 1)
+- [x] #3 Adding an import of d2lod-bot/internal/vaultkeep to a file of internal/combat makes it fail and name the edge (rule 2)
+- [x] #4 Deleting the import behind an allow.tsv line without deleting the line makes it fail (the list only shrinks)
 <!-- AC:END -->
