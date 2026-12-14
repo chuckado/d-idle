@@ -536,6 +536,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [farm.md](farm.md): Farm runs (FARMRUNS, 2026-10-29)
 - [farmfallback.md](farmfallback.md): farmfallback: the gold farm as data, with a fallback
 - [farmloop.md](farmloop.md): The farm loop: reset a mostly cleared leveling zone with a fresh game (status: current (2026-11-27, farmresetretire). The loop is ALWAYS ON: the knob `bot.farmReset` was removed...)
+- [ffmpeg-packaging.md](ffmpeg-packaging.md): ffmpeg for the H.264 live video: how the bot finds it and how the bundle carries it (status: current, 2026-12-13 (card h264prod-go). Tags: V = verified (test or read this session), S = secondary, U =...)
 - [first-hour.md](first-hour.md): First hour: the daily table tool (status: Audience: maintainers (the daily first-hour metric table). Players: read standalone-quickstart.md, the one...)
 - [first-session.md](first-session.md): First play session guide (TASK-134) (status: Audience: agents and testers running a measured first session. Players: read standalone-quickstart.md, the...)
 - [fixbank.md](fixbank.md): FIXBANK: gold deposit and repair gold (card fix-bank) (status: current. Findings of the D3 drills (docs/probes/drills/2026-10-31-d3.txt); live proof is a drill rerun.)

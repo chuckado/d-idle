@@ -237,6 +237,7 @@ backlog/tasks/task-69117*  credit-runner  flutterweek1
 backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md  credit-runner  uisdk
 backlog/tasks/task-69118*  credit-runner  flutterweek1
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
+backlog/tasks/task-74424 - h264proto-H.264-live-video-prototype.md  credit-runner  h264prod-go
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/  credit-runner  cleanupfix
@@ -264,10 +265,13 @@ cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
 cmd/d2bot/d2dbackend_test.go  credit-runner  timingwave2
 cmd/d2bot/etherwire_test.go  credit-runner  timingwave2
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
+cmd/d2bot/ladder.go  credit-runner  h264prod-go
 cmd/d2bot/ladder.go  credit-runner  orderflake
 cmd/d2bot/ladder.go  credit-runner  orderproof
 cmd/d2bot/ladder.go  credit-runner  uigo
+cmd/d2bot/ladder_h264_test.go  credit-runner  h264prod-go
 cmd/d2bot/ladder_test.go  credit-runner  cleanupmed
+cmd/d2bot/ladder_test.go  credit-runner  h264prod-go
 cmd/d2bot/live.go  credit-runner  vault404
 cmd/d2bot/main_test.go  credit-runner  cleanupmed
 cmd/d2bot/mercact2hire_test.go  credit-runner  act2tests
@@ -379,9 +383,11 @@ cmd/didlebundle/uiapp.go  credit-runner  tokenfix
 cmd/didlebundle/uiapp.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
+cmd/didlepack  credit-runner  h264prod-go
 cmd/didlepack/  credit-runner  uisign
 cmd/didlepack/ui.go  credit-runner  updharden
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
+cmd/h264serve  credit-runner  h264prod-go
 cmd/h264serve  credit-runner  h264proto
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
@@ -421,6 +427,7 @@ data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/respec.planSwitch.json  credit-runner  darkext
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
+data/ffmpeg  credit-runner  h264prod-go
 data/gates  credit-runner  resistown
 data/gearTiers/barbarian.json  credit-runner  w-barb019
 data/gearTiers/barbarian.json  credit-runner  w-barb019c
@@ -484,6 +491,7 @@ docs/contracts/soak-gates.md  credit-runner  winsoft
 docs/contracts/watch-api/  credit-runner  apicontract
 docs/contracts/watch-api/vq.md  credit-runner  apifields
 docs/contracts/watch-api/vq.md  credit-runner  apiresume
+docs/contracts/watch-api/vq.md  credit-runner  h264prod-go
 docs/contracts/watch-api/vq.md  credit-runner  tokenfix
 docs/contracts/watch-api/vq.md  credit-runner  watchapi2
 docs/decisions.md  credit-runner  adr38
@@ -506,6 +514,7 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
+docs/ffmpeg-packaging.md  credit-runner  h264prod-go
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/items.md  credit-runner  mercprice
@@ -873,6 +882,7 @@ docs/research/gate-conflicts-owner-2026-12-12.md  credit-runner  gateown2
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidfix
 docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
+docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
@@ -992,6 +1002,7 @@ docs/watch.md  credit-runner  apislice1
 docs/watch.md  credit-runner  apisse
 experiments/flutter-mac/**  live-agent  macrerun
 experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
+experiments/h264proto  credit-runner  h264prod-go
 experiments/h264proto  credit-runner  h264proto
 experiments/macrerun/**  live-agent  macrerun
 experiments/raylib-mac/**  credit-runner  raylibmac
@@ -1633,6 +1644,7 @@ internal/watch  credit-runner  apiadd2
 internal/watch/apiadd_test.go  credit-runner  apifields
 internal/watch/apiadd_test.go  credit-runner  apiresume
 internal/watch/apiadd_test.go  credit-runner  apisse
+internal/watch/apiadd_test.go  credit-runner  h264prod-go
 internal/watch/apiadd_test.go  credit-runner  watchapi2
 internal/watch/capture.go  credit-runner  uigo
 internal/watch/charactersapi.go  credit-runner  apisse
@@ -1640,6 +1652,7 @@ internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/contract_test.go  credit-runner  apicontract
 internal/watch/events_resume_test.go  credit-runner  apifields
 internal/watch/events_resume_test.go  credit-runner  apiresume
+internal/watch/events_resume_test.go  credit-runner  h264prod-go
 internal/watch/events_resume_test.go  credit-runner  watchapi2
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/funwire.go  credit-runner  watchapi2
@@ -1649,13 +1662,17 @@ internal/watch/glance.go  credit-runner  watchapi2
 internal/watch/glance.go  live-agent  wpark
 internal/watch/glance_test.go  credit-runner  uigo
 internal/watch/glance_test.go  live-agent  wpark
+internal/watch/h264  credit-runner  h264prod-go
 internal/watch/h264  credit-runner  h264proto
+internal/watch/h264wire.go  credit-runner  h264prod-go
+internal/watch/h264wire_test.go  credit-runner  h264prod-go
 internal/watch/http_answer.go  credit-runner  tokenfix
 internal/watch/http_view.go  credit-runner  apiresume
 internal/watch/http_view.go  credit-runner  apisse
 internal/watch/http_view_test.go  credit-runner  apisse
 internal/watch/hub.go  credit-runner  apiresume
 internal/watch/hub.go  credit-runner  apisse
+internal/watch/hub.go  credit-runner  h264prod-go
 internal/watch/hub.go  credit-runner  watchapi2
 internal/watch/mercapi.go  credit-runner  mercplayer
 internal/watch/orders.go  live-agent  wpark
@@ -1667,6 +1684,7 @@ internal/watch/rebind.go  credit-runner  tokenfix
 internal/watch/rebind_test.go  credit-runner  tokenfix
 internal/watch/returnscreen.go  credit-runner  watchapi2
 internal/watch/routetable_test.go  credit-runner  routetable
+internal/watch/serve.go  credit-runner  h264prod-go
 internal/watch/serve.go  credit-runner  tokenfix
 internal/watch/serve.go  credit-runner  watchapi2
 internal/watch/serve_test.go  credit-runner  tokenfix
@@ -1676,6 +1694,8 @@ internal/watch/testdata/**  credit-runner  watchapi2
 internal/watch/testdata/config.json  credit-runner  apifields
 internal/watch/testdata/config.json  credit-runner  apiresume
 internal/watch/testdata/config.json  credit-runner  apisse
+internal/watch/testdata/config.json  credit-runner  h264prod-go
+internal/watch/testdata/contract  credit-runner  h264prod-go
 internal/watch/testdata/contract/  credit-runner  apicontract
 internal/watch/testdata/glance/*  credit-runner  uigo
 internal/watch/testdata/quests/  credit-runner  act34auto
@@ -1692,6 +1712,7 @@ internal/watch/views.go  credit-runner  apicontract
 internal/watch/views.go  credit-runner  apifields
 internal/watch/views.go  credit-runner  apiresume
 internal/watch/views.go  credit-runner  apisse
+internal/watch/views.go  credit-runner  h264prod-go
 internal/watch/views.go  credit-runner  watchapi2
 internal/watch/views_test.go  credit-runner  apicontract
 internal/watch/watchapi2.go  credit-runner  watchapi2
