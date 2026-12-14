@@ -159,7 +159,8 @@ type Plan struct {
 
 // LoadPlan reads areas.json, runs.json and progression-<difficulty>.json from dir, falling back per file to the
 // embedded copies (dir "" uses only the embedded ones). The loader is tolerant: unknown fields are ignored, field
-// aliases are accepted and malformed entries are skipped with a warning rather than failing the load.
+// aliases are accepted and malformed entries are skipped with a warning rather than failing the load; the one exception is a bad `gate` object, which
+// fails the load (an unknown key or capability must not silently open a gated row).
 func LoadPlan(dir string) (*Plan, error) {
 	p := &Plan{
 		Areas: map[int]AreaInfo{}, Steps: map[string][]Step{}, ClassSteps: map[string]map[string][]Step{}, FreshXP: map[string]map[string]FreshRule{}, Runs: map[string]Run{},

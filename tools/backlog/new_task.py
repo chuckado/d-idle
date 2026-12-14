@@ -115,13 +115,13 @@ def resolve_after(tasks_dir, refs):
 
 
 def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None,
-                no_milestone=None, verify=None, wireframe=None, controls=False):
+                no_milestone=None, verify=None, wireframe=None, controls=False, fixes=None):
     out = [f"card: {dq(card)}"]
     if no_milestone:
         out.append(f"no_milestone: {dq(no_milestone)}")
     if branch:
         out.append(f"branch: {branch}")
-    for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence), ("verify", verify), ("wireframe", wireframe)):
+    for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence), ("verify", verify), ("wireframe", wireframe), ("fixes", fixes)):
         if v:
             out.append(f"{k}: {yaml_value(v)}")
     out.append("verified: U")  # live|offline|U; set when the card closes (check.py needs it with result: and evidence: in Verify/Done)
@@ -219,6 +219,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     ap.add_argument("--ship", choices=sorted(scheme.SHIP), help="on (default path, needs --evidence) or dark (needs --knob and its ledger row); docs/process/fast-lane.md")
     ap.add_argument("--evidence", help="ship on: the log line, scenario or drill the canary window judges the change by")
     ap.add_argument("--knob", action="append", default=[], help="ship dark: the default-0 knob(s) with a row in data/darklaunch/")
+    ap.add_argument("--fixes", choices=["main-red"], help="only on a card whose branch fixes a red main: the merge queue --fix-red lane requires it")
     ap.add_argument("--branch", help="agent/<name> the card merges with (default: the current git branch when it is agent/*)")
     ap.add_argument("--ac", action="append", default=[])
     ap.add_argument("-d", "--description")
@@ -277,7 +278,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     if new_id:
         path = renumber(path, new_id)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
-                                                                       a.no_milestone, a.verify, a.wireframe,
+                                                                       a.no_milestone, a.verify, a.wireframe, fixes=a.fixes,
                                                                        controls=bool(({a.kind} | set(a.label)) & (scheme.CONTROL_KINDS | {"gate"}))))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:

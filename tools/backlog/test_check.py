@@ -91,6 +91,10 @@ class T(unittest.TestCase):
         for ev in ("", "evidence: U\n", "evidence: TBD\n"):
             self.assertTrue(any("needs an evidence: line" in x for x in self.run_ship("ship: on\n" + ev)), ev)
 
+    def test_fixes_key(self):
+        self.assertEqual(self.run_ship("fixes: main-red\n"), [])
+        self.assertTrue(any("fixes 'other'" in x for x in self.run_ship("fixes: other\n")))
+
     def test_ship_dark_needs_knob_and_row(self):
         self.assertTrue(any("needs a knob: key" in x for x in self.run_ship("ship: dark\n")))
         self.assertTrue(any("bot.x has no ledger row" in x for x in self.run_ship("ship: dark\nknob: bot.x\n")))

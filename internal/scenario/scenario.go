@@ -176,6 +176,9 @@ type Pre struct {
 	// life and mana are fixed point, value x 256). SETUP only: a hero that stands for a geared one in a mechanics drill
 	// (card qdmatrix), the run is CHEATED.
 	Stats []StatSet `json:"stats,omitempty"`
+	// Resists are the hero's resistances for a gate drill (`debug stat 39..46`, the lab fork's resist extension, docs/probes/labstat-2026-12-13.md).
+	// SETUP only; the run is CHEATED. Without the extension the engine answers an error and the setup is BLOCKED.
+	Resists *ResistSet `json:"resists,omitempty"`
 	// Ether is the Ether balance of the account wallet at the start (a credit line in its ledger).
 	Ether int `json:"ether,omitempty"`
 	// Skills are hard skill points put into a class skill after the level (`debug points <id> <n>`, V docs/d2-spike.md: only a
@@ -675,6 +678,49 @@ func validID(id string) bool {
 type StatSet struct {
 	Stat  int `json:"stat"`
 	Value int `json:"value"`
+}
+
+// ResistSet is Pre.Resists: points added to what the worn items give (the panel shows the sum, Normal has no penalty).
+// Fire, Cold, Lightning and Poison go to ItemStatCost ids 39, 43, 41 and 45; the Max fields to 40, 44, 42 and 46 (the cap is 75 plus these, at most 95).
+// A field left 0 is not written. Range -200..200 (the engine refuses more).
+type ResistSet struct {
+	Fire         int `json:"fire,omitempty"`
+	Cold         int `json:"cold,omitempty"`
+	Lightning    int `json:"lightning,omitempty"`
+	Poison       int `json:"poison,omitempty"`
+	MaxFire      int `json:"max_fire,omitempty"`
+	MaxCold      int `json:"max_cold,omitempty"`
+	MaxLightning int `json:"max_lightning,omitempty"`
+	MaxPoison    int `json:"max_poison,omitempty"`
+}
+
+// ResistLimit is the largest absolute value of one resist write (the fork's d2s::Stats::kLabResLimit).
+const ResistLimit = 200
+
+// resistStat lists the writes of a ResistSet: the name for the ledger reason and the ItemStatCost id (V the fork's
+// panel_stats kRes {39 fire, 43 cold, 41 lightning, 45 poison}; max ids are each one above, 40 44 42 46).
+func (r ResistSet) writes() []struct {
+	Name  string
+	Stat  int
+	Value int
+} {
+	all := []struct {
+		Name  string
+		Stat  int
+		Value int
+	}{{"fire", 39, r.Fire}, {"max fire", 40, r.MaxFire}, {"lightning", 41, r.Lightning}, {"max lightning", 42, r.MaxLightning},
+		{"cold", 43, r.Cold}, {"max cold", 44, r.MaxCold}, {"poison", 45, r.Poison}, {"max poison", 46, r.MaxPoison}}
+	var out []struct {
+		Name  string
+		Stat  int
+		Value int
+	}
+	for _, w := range all {
+		if w.Value != 0 {
+			out = append(out, w)
+		}
+	}
+	return out
 }
 
 // Hero profiles (the same words as internal/scenario/hero).

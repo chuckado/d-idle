@@ -234,6 +234,8 @@ heal.town	Sorceress	10	45	9	-	-	0	fa0739df57b9
 input.cast-point-lands	Paladin	18	85	17	-	-	0	ab398261e56d
 input.cast-point-lands	Sorceress	18	85	17	-	-	0	7082f744b4fb
 input.skill-select-verb	Paladin	12	55	11	-	-	0	0fa212339796
+labstat.sanctuary.resist0	Sorceress	24	115	23	-	-	0	3242b94f6bc4
+labstat.sanctuary.resist30	Sorceress	24	115	23	-	-	0	72d8f8bcc6c9
 level.fresh-act2	Paladin	1	0	0	-	-	0	82538d894cc9
 level.fresh-act2-nostaffx	Paladin	1	0	0	-	-	0	26ce425e15c4
 level.fresh-act2-sorc	Sorceress	1	0	0	-	-	0	1e07334b70b7

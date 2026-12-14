@@ -9,6 +9,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/nav"
 )
 
 // A waypoint trip to an area the reader says is not activated costs a panel round trip for nothing (V live soak
@@ -263,5 +264,107 @@ func TestTravelTakesAHubWaypointWhenTargetHasNone(t *testing.T) {
 	_ = g.r.travelTo(context.Background(), 13)
 	if g.w.count("wp 1") != 0 || g.w.count("wp 3") != 1 {
 		t.Fatalf("calls: %v", g.w.log())
+	}
+}
+
+func hubRig(t *testing.T, wps map[int]bool) *rig {
+	t.Helper()
+	q := &fakeQuests{}
+	q.v.WPs = wps
+	g := campaignRig(t, q, 12)
+	if g.r.d.Plan.Waypoints[2] || !g.r.d.Plan.Waypoints[3] || !g.r.d.Plan.Waypoints[4] {
+		t.Skip("rig plan has other waypoints")
+	}
+	g.mover.routeFn = func(from, to int) ([]int, error) {
+		switch from {
+		case 3:
+			return []int{9, 13}, nil
+		case 1:
+			return []int{2, 5, 9, 13}, nil
+		case 2:
+			return []int{5, 9, 13}, nil
+		case 5:
+			return []int{9, 13}, nil
+		case 9:
+			return []int{13}, nil
+		}
+		if from == to {
+			return nil, nil
+		}
+		return nil, errors.New("no exit to that level")
+	}
+	g.w.set(func(w *world) { w.area = 4 })
+	g.r.poll()
+	return g
+}
+
+// A hub the hero never touched is skipped (the panel click would do nothing): the next hub is taken at once.
+func TestHubSkipsAnInactiveWaypoint(t *testing.T) {
+	g := hubRig(t, map[int]bool{4: true, 1: true}) // 3 (the shorter hub) is not active
+	if err := g.r.travelTo(context.Background(), 13); err != nil {
+		t.Fatalf("travel: %v", err)
+	}
+	if g.w.count("wp 3") != 0 || g.w.count("wp 1") != 1 {
+		t.Fatalf("calls: %v", g.w.log())
+	}
+}
+
+// A hub whose trip fails is followed by the next candidate inside the same travelTo call, and a walk fault is
+// remembered only briefly (nav.ErrNoWaypoint keeps the long memory).
+func TestHubFailureTriesTheNextHub(t *testing.T) {
+	g := hubRig(t, map[int]bool{4: true, 3: true, 1: true})
+	g.mover.wpFail = map[int]error{3: errors.New("stuck at {33 41}")}
+	if err := g.r.travelTo(context.Background(), 13); err != nil {
+		t.Fatalf("travel: %v", err)
+	}
+	if g.w.count("wp 3") != 1 || g.w.count("wp 1") != 1 {
+		t.Fatalf("calls: %v", g.w.log())
+	}
+	now := g.r.e.Clock.Now()
+	k := wpKey{0, 3}
+	if f := g.r.loop.wp.failed[k]; !f.After(now) || f.After(now.Add(wpFailedShort+time.Second)) {
+		t.Fatalf("walk fault memory %v from %v", f, now)
+	}
+	g.r.noteWpFailed(g.r.latest(), 3, nav.ErrNoWaypoint)
+	if f := g.r.loop.wp.failed[k]; f.Before(now.Add(wpFailedFor - time.Second)) {
+		t.Fatalf("dead row memory too short: %v", f)
+	}
+}
+
+// LevelTo's reachability pre-check knows the hub route: it must not ban a target travelTo reaches (review M3).
+func TestUnreachableKnowsTheHubRoute(t *testing.T) {
+	g := hubRig(t, map[int]bool{4: true, 3: true, 1: true})
+	snap, _ := g.w.snapshot()
+	if why := g.r.unreachable(context.Background(), snap, 13); why != "" {
+		t.Fatalf("hub route refused: %s", why)
+	}
+	g.r.loop.wp.failed[wpKey{0, 3}] = g.r.e.Clock.Now().Add(time.Hour)
+	g.r.loop.wp.failed[wpKey{0, 1}] = g.r.e.Clock.Now().Add(time.Hour)
+	if why := g.r.unreachable(context.Background(), snap, 13); why == "" {
+		t.Fatal("every hub failed lately: no route")
+	}
+}
+
+// A hero in a level without a waypoint and a target without one leaves by town portal when the act town has a walk to it
+// (review M7: a tomb to Halls of the Dead 3).
+func TestTravelTownPortalForATargetWithoutWaypoint(t *testing.T) {
+	q := &fakeQuests{}
+	g := campaignRig(t, q, 12)
+	g.mover.routeFn = func(from, to int) ([]int, error) {
+		if from == 1 && to == 13 {
+			return []int{13}, nil
+		}
+		return nil, errors.New("no exit to that level")
+	}
+	g.w.set(func(w *world) {
+		w.area = 8
+		w.items = append(w.items, d2.Unit{ID: 900, Type: d2.TypeItem, Class: 5, Item: &d2.Item{Where: d2.ContInventory}})
+	})
+	g.r.poll()
+	if err := g.r.travelTo(context.Background(), 13); err != nil {
+		t.Fatalf("%v: %s", err, g.w.log())
+	}
+	if g.w.count("totown") != 1 {
+		t.Fatalf("calls: %s", g.w.log())
 	}
 }
