@@ -1047,6 +1047,7 @@ internal/boss/act45.go  credit-runner  wstairs
 internal/boss/act4_test.go  credit-runner  wseals
 internal/boss/act5.go  credit-runner  w-act5
 internal/boss/anchorwalk_test.go  credit-runner  act2fixes
+internal/boss/boss_test.go  credit-runner  earnedreflex
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  hcwire
@@ -1056,11 +1057,13 @@ internal/boss/encounters.json  credit-runner  andystage
 internal/boss/encounters.json  credit-runner  bossnotes57
 internal/boss/encounters.json  credit-runner  smithbudget
 internal/boss/encounters.json  credit-runner  townbuycure
+internal/boss/fake_test.go  credit-runner  earnedreflex
 internal/boss/hcwire_test.go  credit-runner  hcwire
 internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  act2fixes
 internal/boss/run.go  credit-runner  andystage
+internal/boss/run.go  credit-runner  earnedreflex
 internal/boss/run.go  credit-runner  townbuycure
 internal/boss/run.go  credit-runner  w-act3b
 internal/boss/script.go  credit-runner  w-act3b
@@ -1073,6 +1076,7 @@ internal/boss/summit_test.go  credit-runner  wstairs
 internal/boss/types.go  credit-runner  hcwire
 internal/boss/waves.go  credit-runner  w-act5
 internal/boss/waves_test.go  credit-runner  w-act5
+internal/boss/wire_test.go  credit-runner  earnedreflex
 internal/bot  credit-runner  deathrules
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  bosscap
@@ -1273,6 +1277,7 @@ internal/combat/cls_profiles_test.go  credit-runner  w-barb019d
 internal/combat/commit.go  credit-runner  navstall
 internal/combat/commit.go  live-agent  engagefix
 internal/combat/commit_test.go  live-agent  engagefix
+internal/combat/dangerwire_test.go  credit-runner  earnedreflex
 internal/combat/escapecc_test.go  credit-runner  wiredeliv
 internal/combat/evademask.go  credit-runner  wiredeliv
 internal/combat/evademask_test.go  credit-runner  wiredeliv
@@ -1282,6 +1287,7 @@ internal/combat/fight.go  credit-runner  pinwire
 internal/combat/fight.go  credit-runner  wiredeliv
 internal/combat/fight.go  live-agent  engagefix
 internal/combat/fight.go  live-agent  palskills
+internal/combat/fighter.go  credit-runner  earnedreflex
 internal/combat/fighter.go  credit-runner  hcwire
 internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
@@ -1306,6 +1312,7 @@ internal/combat/mercfield_test.go  pro-runner  act2threat
 internal/combat/necro.go  live-agent  palskills
 internal/combat/palprobe_test.go  live-agent  engagefix
 internal/combat/pinfight_test.go  credit-runner  pinwire
+internal/combat/portal_test.go  credit-runner  earnedreflex
 internal/combat/position.go  credit-runner  andystage
 internal/combat/position.go  credit-runner  awaydensity
 internal/combat/position_test.go  credit-runner  awaydensity
@@ -1316,12 +1323,15 @@ internal/combat/profileid_test.go  credit-runner  w-barb019d
 internal/combat/pure_test.go  credit-runner  andystage
 internal/combat/reach.go  live-agent  engagefix
 internal/combat/rotation.go  live-agent  palskills
+internal/combat/safety.go  credit-runner  earnedreflex
 internal/combat/safetyrule.go  live-agent  barbsmelevers
 internal/combat/safetyrule_test.go  live-agent  barbsmelevers
+internal/combat/sim_test.go  credit-runner  earnedreflex
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/combat/skillrows.go  live-agent  palskills
 internal/combat/skillrows_test.go  live-agent  palskills
 internal/combat/slot_test.go  live-agent  barbsmelevers
+internal/combat/softcorereflex_test.go  credit-runner  earnedreflex
 internal/combat/target.go  live-agent  engagefix
 internal/combat/testdata/  credit-runner  capdata
 internal/combat/testdata/  credit-runner  capdata2

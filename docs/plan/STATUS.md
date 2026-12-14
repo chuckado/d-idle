@@ -590,6 +590,7 @@
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | projreview | proposed | - | `docs/research/project-review-2026-12-14.md` | - |
 | earned-potions | proposed | - | `internal/town/shop.go`<br>`internal/town/earnedpotions_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/resource/manaheavy.go`<br>`internal/resource/poverty.go`<br>`internal/env/tuning_town.go` | - |
+| earnedreflex | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/softcorereflex_test.go`<br>`internal/combat/portal_test.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/sim_test.go`<br>`internal/boss/run.go`<br>`internal/boss/fake_test.go`<br>`internal/boss/boss_test.go`<br>`internal/boss/wire_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -649,7 +650,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fc02b85c8 12-13 22:40 `Merge agent/earned-reflex: earned-reflex: softcore potion, portal, then accept the fight; exit only with neither` (earned-reflex)
 - a2dae7519 12-13 22:40 `Merge agent/earned-potions: earned-potions: mana buy by skills open, per-visit potion spend cap, simulator numbers` (earned-potions)
+- f83f61600 12-13 22:37 `Merge branch 'main' into earned-reflex` (-)
 - 011f9dfb1 12-13 22:37 `Merge branch 'main' into earned-potions` (-)
 - c7d607401 12-13 22:27 `Merge agent/act2-rerun: act2-rerun: Act 2 reruns on merged main, farm gate log line, sanctuary gate proven live` (act2-rerun)
 - def2513ae 12-13 22:24 `Merge origin/main` (-)
@@ -657,6 +660,4 @@
 - 9b27f91dc 12-13 22:08 `Merge branch 'main' into act2-rerun` (-)
 - 0c00ffe46 12-13 21:56 `Merge agent/rcpair: rcpair: focused and unfocused H.264 vs MJPEG pair with the real picture` (rcpair)
 - e316126f1 12-13 21:24 `Merge agent/rcfinal: rcfinal: final RC video check with the real game picture, H.264 vs MJPEG` (rcfinal)
-- e2f34e2e7 12-13 21:04 `Merge agent/uipubclean: uipubclean: clean locked pub cache for release builds, hash verifier, manifest` (uipubclean)
-- a8ba15ed9 12-13 20:58 `uipubclean: merge origin/main (h264prod-app pod_setup), keep clean-cache steps` (-)
 <!-- statusgen:end -->
