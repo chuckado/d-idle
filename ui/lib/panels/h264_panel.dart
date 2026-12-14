@@ -2,6 +2,8 @@
 // else the MJPEG [VideoPanel], and a fall back to MJPEG for the rest of the visit when H.264 fails (rules and the table of
 // reasons: state/video_source.dart [VideoFallback]). Leaving the Live section disposes this widget: the model stops, the
 // player is disposed and the connection closes, which also stops the server's capture.
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import '../effects/budget.dart';
@@ -61,13 +63,14 @@ class _AutoVideoPanelState extends State<AutoVideoPanel> {
     });
   }
 
-  void _fallBack(VideoFallback why) {
+  // May be called while the child builds (a player that cannot be created fails in its first build): switch after it.
+  void _fallBack(VideoFallback why) => scheduleMicrotask(() {
     if (!mounted) return;
     setState(() {
       _h264 = false;
       fellBackBecause = why;
     });
-  }
+  });
 
   @override
   Widget build(BuildContext context) {

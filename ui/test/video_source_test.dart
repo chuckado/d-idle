@@ -219,21 +219,23 @@ void main() {
       final r = Rig()..m.update(visible: true, shown: true);
       r.cur.pic.add(586);
       await t.pump();
-      Future<void> stallAndReconnect(int n) async {
+      Future<void> stallAndReconnect(int n, int backoffS) async {
         await t.pump(const Duration(seconds: 4)); // stall
-        await t.pump(const Duration(seconds: 5)); // longest backoff
+        await t.pump(
+          Duration(seconds: backoffS),
+        ); // the backoff of that failure
         expect(r.made.length, n + 1);
         r.cur.pic.add(586);
         await t.pump();
       }
 
-      await stallAndReconnect(1); // fails = 1
+      await stallAndReconnect(1, 1); // fails = 1
       for (var i = 0; i < 21; i++) {
         r.cur.live.add(null); // 21 s alive: healthy, fails back to 0
         await t.pump(sec);
       }
-      await stallAndReconnect(2); // fails = 1 again
-      await stallAndReconnect(3); // fails = 2
+      await stallAndReconnect(2, 1); // fails = 1 again
+      await stallAndReconnect(3, 2); // fails = 2
       expect(
         r.fell,
         isEmpty,
@@ -350,6 +352,7 @@ void main() {
         expect(made, hasLength(1));
         made.single.pic.add(586);
         await t.pump();
+        await t.pump(); // the event is a microtask: the rebuild it asks for needs a second frame
         expect(find.byKey(const ValueKey('fake-surface')), findsOneWidget);
         expect(
           find.byKey(const ValueKey('video-fullscreen')),
@@ -372,7 +375,9 @@ void main() {
         make: () => FakeBackend().._ensure(made),
       );
       made.single.err.add('Failed to open');
-      await t.pump();
+      for (var i = 0; i < 3; i++) {
+        await t.pump(); // event, then the fallback microtask, then the frame
+      }
       expect(find.byKey(const ValueKey('video-mjpeg')), findsOneWidget);
       expect(find.byKey(const ValueKey('video-h264')), findsNothing);
       expect(made.single.disposed, isTrue);
@@ -384,6 +389,8 @@ void main() {
         setup: _Setup(const VideoCaps(h264: true)),
         make: () => throw StateError('no libmpv'),
       );
+      await t.pump();
+      await t.pump();
       expect(find.byKey(const ValueKey('video-mjpeg')), findsOneWidget);
     });
   });
