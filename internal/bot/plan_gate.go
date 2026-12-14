@@ -83,6 +83,50 @@ func (g *StepGate) met(hero *plandata.HeroStats, r *GateReading) bool {
 	return true
 }
 
+// describe lists the parts of the gate with what the hero and the reading say for each, "name=have/want" style, for the
+// "farm gate" log line (act2rerun: the Sanctuary rows assert on it). It reads the same inputs as met and changes nothing.
+func (g *StepGate) describe(hero *plandata.HeroStats, r *GateReading) string {
+	var b []string
+	if g.MinResist != 0 {
+		if hero == nil {
+			b = append(b, fmt.Sprintf("resist=none/%d", g.MinResist))
+		} else {
+			b = append(b, fmt.Sprintf("resist=%d/%d", min(hero.Fire, hero.Cold, hero.Lightning), g.MinResist))
+		}
+	}
+	for _, q := range g.QuestsCleared {
+		b = append(b, "cleared:"+q+"="+gateStage(r, q))
+	}
+	for _, q := range g.QuestsOpen {
+		b = append(b, "open:"+q+"="+gateStage(r, q))
+	}
+	for _, c := range g.Needs {
+		b = append(b, fmt.Sprintf("needs:%s=%v", c, r != nil && r.Has(c)))
+	}
+	return strings.Join(b, ",")
+}
+
+func gateStage(r *GateReading, q string) string {
+	if r == nil {
+		return "noreading"
+	}
+	st, ok := r.Quest(q)
+	if !ok {
+		return "unknown"
+	}
+	switch st {
+	case task.StageNone:
+		return "none"
+	case task.StageStarted:
+		return "started"
+	case task.StageCleared:
+		return "cleared"
+	case task.StageDone:
+		return "done"
+	}
+	return fmt.Sprint(int(st))
+}
+
 // gateReading builds the reading from the runner's quest reader and the character's skills (by name, from the tables).
 func (r *Runner) gateReading(s *d2.Snapshot) *GateReading {
 	if s == nil || s.Player == nil {
