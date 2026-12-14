@@ -97,7 +97,7 @@ func TestStartBackgroundChildDiesAndAlreadyRunning(t *testing.T) {
 	spawned := false
 	d.Spawn = func(string, []string, string) (int, error) { spawned = true; return 1, nil }
 	d3, out, _ := sub(d)
-	if rc := startBackground(d3, nil, data, true, true); rc != exitOK || spawned || opened != "http://127.0.0.1:9/watch?t=tok-abcdefghijklmnop" {
+	if rc := startBackground(d3, nil, data, true, true); rc != exitOK || spawned || strings.Contains(opened, "tok-abcdefghijklmnop") {
 		t.Errorf("already running: rc %d spawned %v opened %q", rc, spawned, opened)
 	}
 	if strings.Contains(out.String(), "tok-abcdefghijklmnop") {

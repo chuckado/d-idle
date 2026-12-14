@@ -247,8 +247,8 @@ func TestAnnounceHidesLinkInLog(t *testing.T) {
 	if strings.Contains(out.String(), "SECRETTOKEN") || !strings.Contains(out.String(), "didle open") {
 		t.Errorf("link in the log: %q", out.String())
 	}
-	if !strings.Contains(opened, "SECRETTOKEN") {
-		t.Errorf("the browser did not get the link: %q", opened)
+	if strings.Contains(opened, "SECRETTOKEN") {
+		t.Errorf("the token is in the browser's argv: %q", opened)
 	}
 }
 
