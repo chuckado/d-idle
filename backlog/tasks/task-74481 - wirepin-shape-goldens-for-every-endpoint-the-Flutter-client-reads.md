@@ -1,0 +1,40 @@
+---
+id: TASK-74481
+title: 'wirepin: shape goldens for every endpoint the Flutter client reads'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-14T19:46:00Z'
+labels:
+  - watch
+  - feature
+  - lane-api
+milestone: m-10
+dependencies:
+  - TASK-74470
+priority: medium
+ordinal: 68781000
+card: "wirepin"
+branch: agent/wirepin
+lane: next
+verified: U
+owns:
+  - "internal/watch/contract_test.go"
+  - "internal/watch/testdata/contract/"
+exclusive: []
+contracts:
+  - "docs/contracts/backend-contract.md"
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: the additive-only shape goldens cover 3 of the 18 endpoints the client reads, so a reply can lose a field the client parses with every gate green. Step (tests and goldens only, no reply changes): one checkShape call per endpoint of the list in ui/tools/botsample.sh, for both rig classes where the reply differs, goldens written with UPDATE_CONTRACT=1 and read before commit. Rollback: git revert of the merge commit; nothing else depends on it. Green checks, without game tables as in CI: D2_TABLES_DIR=/nonexistent go vet ./internal/watch && D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./internal/watch; tools/preflight-local.sh. Done when: the boxes below hold.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 go test ./internal/watch -run TestContractShape passes with D2_TABLES_DIR pointing at a missing directory
+- [ ] #2 Every endpoint named in ui/tools/botsample.sh has a .shape golden, or result: lists the ones the rig cannot serve and why
+- [ ] #3 Deleting one field from one reply struct makes the test fail and name the lost path (try it locally, paste the failure line into result:, do not commit it)
+<!-- AC:END -->
