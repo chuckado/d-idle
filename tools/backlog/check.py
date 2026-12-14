@@ -4,6 +4,8 @@
 Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - every label is in the closed set (config.yml mirrors it): component, kind, d2d area, track, tier T0..T5, gate letter G-A..G-G, modifier soak/parked
   - exactly one COMPONENT (bot d2d container watch ops docs) and exactly one KIND; at most one tier
+  - at most one CODE LANE label (lane-ui lane-api lane-bot lane-core lane-lab lane-ship lane-ops: which session lane does the card,
+    docs/backlog-howto.md "Code lanes"); optional, and not the planning `lane:` key below
   - a `priority` (high medium low)
   - Proposed and In Progress cards: an assignee from the runner set (Deferred and Done are exempt; the Size line is no longer required, owner decision 2026-12-03)
   - `milestone`, when set, names a file in backlog/milestones; every dependency is an existing task id
@@ -48,7 +50,10 @@ TRACKS = {"fidelity", "gate", "tester", "onboarding", "metacurrency", "ladder"}
 TIERS = {f"T{i}" for i in range(6)}
 GATES = {f"G-{c}" for c in "ABCDEFG"}
 MODIFIERS = {"soak", "parked", "dark", "by-design", "unverified-live", "merged-not-verified"}  # dark: mirrors an open dark-launch ledger row (darkcards.py)
-KNOWN = COMPONENTS | KINDS | D2D_AREAS | TRACKS | TIERS | GATES | MODIFIERS
+# Code lanes (docs/backlog-howto.md "Code lanes"): which session lane does the card. A label, so the board and `backlog task list -l`
+# can filter on it. Not the planning `lane:` key (LANES below), which says WHEN a card is worked.
+CODE_LANES = {"lane-" + x for x in "ui api bot core lab ship ops".split()}
+KNOWN = COMPONENTS | KINDS | D2D_AREAS | TRACKS | TIERS | GATES | MODIFIERS | CODE_LANES
 PRIORITIES = {"high", "medium", "low"}
 LANES = {"now", "next", "later", "blocked", "waiting-owner", "parked"}  # planning lanes, docs/backlog-howto.md "Planning lanes"
 ASSIGNEES = {"pro-runner", "credit-runner", "live-agent", "user"}
@@ -323,6 +328,8 @@ def check(tasks_dir, ledger_dir=None):
             findings.append(f"{f.name}: {card} needs exactly one kind ({' '.join(sorted(KINDS))}), has {kind or 'none'}")
         if len(labels & TIERS) > 1:
             findings.append(f"{f.name}: {card} has more than one tier label")
+        if len(labels & CODE_LANES) > 1:
+            findings.append(f"{f.name}: {card} has more than one code lane label ({' '.join(sorted(labels & CODE_LANES))}): one lane does a card, split it")
         if fm.get("priority") not in PRIORITIES:
             findings.append(f"{f.name}: {card} needs priority high|medium|low, has {fm.get('priority')!r}")
         asg = fm["_lists"].get("assignee", [])
