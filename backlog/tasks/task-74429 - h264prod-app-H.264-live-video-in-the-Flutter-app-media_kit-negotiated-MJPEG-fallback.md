@@ -50,7 +50,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 media_kit pinned, DEPENDENCIES.md rows, tests and mac.sh check green
-- [ ] #2 H.264 player behind VideoSource seam with MJPEG fallback table tested
+- [x] #1 media_kit pinned, DEPENDENCIES.md rows, tests and mac.sh check green
+- [x] #2 H.264 player behind VideoSource seam with MJPEG fallback table tested
 - [ ] #3 release app CPU and bundle measured on the lab Mac
 <!-- AC:END -->
