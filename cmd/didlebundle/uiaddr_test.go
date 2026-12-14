@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -34,4 +35,47 @@ func TestPublishUIAddr(t *testing.T) {
 	d, _, _ := uiDeps(t, "linux")
 	d.Home = ""
 	publishUIAddr(d, "http://127.0.0.1:1")() // no per-user folder: nothing, no panic
+}
+
+// The browser fallback never puts the token on a command line: a private local page forwards to the login URL.
+func TestBrowserTargetKeepsTokenOutOfArgv(t *testing.T) {
+	home := t.TempDir()
+	d := deps{GOOS: "linux", Getenv: func(string) string { return "" }, Home: home}
+	url := "http://127.0.0.1:9/watch?t=TOKEN-ABC&x=1"
+	got := d.browserTarget(url)
+	if strings.Contains(got, "TOKEN-ABC") || !strings.HasPrefix(got, filepath.Join(home, ".config", "d.idle", loginPagePrefix)) {
+		t.Fatalf("target %q", got)
+	}
+	b, err := os.ReadFile(got)
+	if err != nil || !strings.Contains(string(b), "t=TOKEN-ABC&amp;x=1") {
+		t.Fatalf("page %q %v", b, err)
+	}
+	if runtime.GOOS != "windows" {
+		if fi, _ := os.Stat(got); fi.Mode().Perm() != 0o600 {
+			t.Errorf("page mode %v", fi.Mode())
+		}
+	}
+	// the clean exit removes the page and the app's files
+	d.Stderr = nil
+	rm := publishUIAddr(d, "http://127.0.0.1:9")
+	if _, err := publishUIToken(d, writeTok(t)); err != nil {
+		t.Fatal(err)
+	}
+	rm()
+	dir := filepath.Dir(got)
+	left, _ := os.ReadDir(dir)
+	if len(left) != 0 {
+		t.Errorf("left behind: %v", left)
+	}
+	if d2 := (deps{GOOS: "linux", Getenv: func(string) string { return "" }}); d2.browserTarget(url) != "http://127.0.0.1:9/watch" {
+		t.Error("no folder known: want the bare address")
+	}
+}
+
+func writeTok(t *testing.T) string {
+	p := filepath.Join(t.TempDir(), "watch.token")
+	if err := os.WriteFile(p, []byte("TOKEN-ABC\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return p
 }

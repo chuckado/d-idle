@@ -165,7 +165,7 @@ func (h *Hub) Serve(ctx context.Context, o ServeOptions) (Served, error) {
 		inner, seen := viewH, o.Fun.OnView
 		viewH = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { seen(); inner.ServeHTTP(w, r) })
 	}
-	view := &http.Server{Handler: o.Access.viewGate(o.Token, viewH)}
+	view := &http.Server{Handler: HostGate(vl.Addr().String(), HelloGate(o.Token, o.Access.viewGate(o.Token, viewH)))}
 	ansOpts := AnswerOptions{Token: o.Token, Origins: Origins(o.Origins, viewURL)}
 	if o.Access != nil {
 		ansOpts.Token = "" // the Access gate judges the token or the passcode cookie before the handler runs
@@ -204,7 +204,7 @@ func (h *Hub) Serve(ctx context.Context, o ServeOptions) (Served, error) {
 	if o.Access != nil {
 		ansH = o.Access.answerGate(o.Token, ansH)
 	}
-	ans := &http.Server{Handler: ansH}
+	ans := &http.Server{Handler: HostGate(al.Addr().String(), ansH)}
 	go view.Serve(vl)
 	go ans.Serve(al)
 	go func() { <-ctx.Done(); view.Close(); ans.Close() }()
@@ -240,7 +240,7 @@ func tokenGate(token string, next http.Handler) http.Handler {
 		return next
 	}
 	setCookie := func(w http.ResponseWriter) {
-		http.SetCookie(w, &http.Cookie{Name: "d2dview", Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode,
+		http.SetCookie(w, &http.Cookie{Name: "d2dview", Value: SessionValue(token), Path: "/", HttpOnly: true, SameSite: http.SameSiteStrictMode,
 			MaxAge: int(tokenCookieAge / time.Second)})
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -255,6 +255,9 @@ func tokenGate(token string, next http.Handler) http.Handler {
 			got = qt
 		} else if c, err := r.Cookie("d2dview"); err == nil && got == "" {
 			got, fromCookie = c.Value, true
+			if CookieOK(got, token) {
+				got = token
+			}
 		}
 		page := r.Method == http.MethodGet && strings.Contains(r.Header.Get("Accept"), "text/html")
 		h := w.Header()

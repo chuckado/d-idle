@@ -7,6 +7,8 @@
 #   tools/macsign.sh --stamp-ui [--version V] [--commit C] [--date D] APP        (any OS: writes APP/Contents/Resources/BUILD)
 #   tools/macsign.sh --adhoc-test --app APP                                       (sign one .app inside-out, then verify)
 #   tools/macsign.sh --adhoc-test --verify-app APP                                (codesign --verify --deep --strict only)
+#   tools/macsign.sh --adhoc-test --hardened --app APP                            (ad hoc plus the hardened runtime: the closest local test of a release)
+#   tools/macsign.sh [--adhoc-test] [--hardened] --audit APP                      (read-only: every Mach-O signed, runtime flag, timestamp; exit 1 on a miss)
 # The optional Flutter window didle-ui.app (docs/ui-build.md): --stamp-ui, then --app, then cmd/didlepack --ui-dir. A BUNDLE_DIR that
 # holds a *.app has it signed by the same inside-out routine (its files are not signed one by one).
 #
@@ -15,10 +17,10 @@
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
-dry=0 notarize=0 dmg=0 adhoc=0 signonly=0 tarout="" out="" ent="$here/../release/macos/entitlements.plist" bundle=""
+dry=0 notarize=0 dmg=0 adhoc=0 hardened=0 signonly=0 tarout="" out="" ent="$here/../release/macos/entitlements.plist" bundle=""
 mode=folder uiver="" uicommit="" uidate=""
 
-usage() { sed -n 2,14p "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
+usage() { sed -n 2,16p "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
 die() { echo "macsign: $*" >&2; exit 1; }
 
 while [ $# -gt 0 ]; do
@@ -28,6 +30,8 @@ while [ $# -gt 0 ]; do
     --dmg) dmg=1 ;;
     --sign-only) signonly=1 ;;   # sign and verify the Mach-O files, nothing else (tools/macapp.sh signs the app around them)
     --adhoc-test) adhoc=1 ;;   # testing the mechanics only: signs with "-", no timestamp, no runtime, refuses in CI
+    --hardened) hardened=1 ;;   # with --adhoc-test: also --options runtime (library validation then applies: see docs/ui-build.md)
+    --audit) mode=audit ;;
     --stamp-ui) mode=stamp ;;
     --app) mode=app ;;
     --verify-app) mode=verify ;;
@@ -71,10 +75,12 @@ if [ "$mode" = stamp ]; then
   exit 0
 fi
 
-if [ "$adhoc" = 1 ]; then
+if [ "$mode" = audit ]; then
+  ident=-   # read-only: no identity needed
+elif [ "$adhoc" = 1 ]; then
   [ -z "${CI:-}${GITHUB_ACTIONS:-}" ] || die "--adhoc-test is for local mechanics tests and refuses in CI"
   [ "$notarize" = 0 ] && [ "$dmg" = 0 ] || die "--adhoc-test cannot notarize or build a dmg"
-  ident=-
+  ident=${MACSIGN_TEST_IDENTITY:--}   # a throwaway local identity (hash) in MACSIGN_TEST_KEYCHAIN gives a Team ID for library validation tests; never a Developer ID
 else
   ident=${MACSIGN_IDENTITY:-}
   [ -n "$ident" ] || die "MACSIGN_IDENTITY is not set (name or hash of the Developer ID Application identity)"
@@ -87,23 +93,68 @@ fi
 
 run() { echo "+ $*"; [ "$dry" = 1 ] || "$@"; }
 
-# One .app, inside-out (the Flutter spike, docs/research/flutter-codesign-recipe-2026-12-10.md): loose dylibs, helper
-# bundles, each framework as a bundle, and the app last, because its seal records every nested cdhash. Never --deep when
-# signing. copts and entargs are set below; sign_app is only called after them.
+# Every signable thing inside one .app, found by content, never by name or by a fixed folder list (the Flutter spike had
+# only App.framework and FlutterMacOS.framework; media_kit adds ~20 frameworks, and a framework may hold helpers or
+# dylibs under Versions/A). Output: "depth<TAB>kind<TAB>path", deepest first, ties by path (byte order), so the result
+# is the same on every run. kind f = a Mach-O file (any name: .dylib, .so, a tool without extension), b = a nested bundle
+# (*.framework *.xpc *.appex *.app *.bundle). Symlinks are never listed (Versions/Current, Libraries): the real file is.
+# The app's own Contents/MacOS is left to the final seal (macapp.sh signs its extra helpers before the app).
+nested_items() {
+  a=$1
+  tab=$(printf '\t')
+  {
+    find "$a/Contents" -type d \( -name '*.framework' -o -name '*.xpc' -o -name '*.appex' -o -name '*.app' -o -name '*.bundle' \) -print |
+      while IFS= read -r x; do printf '%s\tb\t%s\n' "$(printf '%s' "$x" | tr -cd / | wc -c | tr -d ' ')" "$x"; done
+    find "$a/Contents" -path "$a/Contents/MacOS" -prune -o -type f -print |
+      while IFS= read -r x; do
+        file -b "$x" | grep -q 'Mach-O' || continue
+        printf '%s\tf\t%s\n' "$(printf '%s' "$x" | tr -cd / | wc -c | tr -d ' ')" "$x"
+      done
+  } | LC_ALL=C sort -t "$tab" -k1,1nr -k3
+}
+
+# Stable identifier for a Mach-O that is not a bundle's seal (folder files and nested files): prefix + file name, so a rebuild
+# keeps it (without one, ad hoc appends a cdhash, e.g. ffmpeg-5555...). Bundles keep their CFBundleIdentifier.
+idprefix=${MACSIGN_ID_PREFIX:-app.didle.bin}
+sign_file() { f=$1; shift; run codesign "${copts[@]}" "$@" --identifier "$idprefix.$(basename "$f")" "$f"; }
+
+# One .app, inside-out: nested items deepest first, then the app, because its seal records every nested cdhash. Never
+# --deep when signing. copts and entargs are set below; sign_app is only called after them.
 sign_app() {
   a=$1
-  for d in Frameworks PlugIns Helpers XPCServices; do
-    [ -d "$a/Contents/$d" ] || continue
-    find "$a/Contents/$d" -type f \( -name '*.dylib' -o -name '*.so' \) | LC_ALL=C sort | while IFS= read -r x; do run codesign "${copts[@]}" "$x"; done
-    for x in "$a/Contents/$d"/*.xpc "$a/Contents/$d"/*.appex "$a/Contents/$d"/*.app; do [ -e "$x" ] && run codesign "${copts[@]}" "$x"; done
-    for x in "$a/Contents/$d"/*.framework; do [ -e "$x" ] && run codesign "${copts[@]}" "$x"; done
+  nested_items "$a" | while IFS="$(printf '\t')" read -r _d kind x; do
+    if [ "$kind" = f ]; then sign_file "$x"; else run codesign "${copts[@]}" "$x"; fi
   done
   run codesign "${copts[@]}" ${entargs[@]+"${entargs[@]}"} "$a"
   run codesign --verify --strict --deep --verbose=2 "$a"
 }
 
+# Read-only audit of a signed app (any identity): every Mach-O and bundle must carry a signature; unless ad hoc, the
+# hardened-runtime flag and a secure timestamp too (what notarization checks). One line per item, then the totals.
+audit_app() {
+  a=$1; bad=0; n=0; list=$(mktemp)
+  for x in "$a/Contents/MacOS"/*; do [ -f "$x" ] && printf '0\tf\t%s\n' "$x"; done > "$list"
+  nested_items "$a" >> "$list"
+  printf '0\tb\t%s\n' "$a" >> "$list"
+  while IFS="$(printf '\t')" read -r _d kind x; do
+    n=$((n + 1))
+    info=$(codesign -dvv "$x" 2>&1) || { echo "UNSIGNED $x"; bad=$((bad + 1)); continue; }
+    miss=""
+    if [ "$hardened" = 1 ] || [ "$adhoc" = 0 ]; then
+      printf '%s' "$info" | grep -q 'flags=0x[0-9a-f]*([^)]*runtime' || miss="$miss no-runtime"
+    fi
+    if [ "$adhoc" = 0 ]; then printf '%s' "$info" | grep -q '^Timestamp=' || miss="$miss no-timestamp"; fi
+    if [ -n "$miss" ]; then echo "BAD$miss $x"; bad=$((bad + 1)); else echo "ok  $kind $(printf '%s' "$info" | sed -n 's/^Identifier=//p') $x"; fi
+  done < "$list"
+  rm -f "$list"
+  echo "macsign: audited $n item(s), $bad problem(s)"
+  [ "$bad" = 0 ]
+}
+
 if [ "$adhoc" = 1 ]; then
-  copts=(--force --timestamp=none --sign -)
+  copts=(--force --timestamp=none --sign "$ident")
+  [ "$hardened" = 0 ] || copts=(--force --timestamp=none --options runtime --sign "$ident")
+  [ -z "${MACSIGN_TEST_KEYCHAIN:-}" ] || copts+=(--keychain "$MACSIGN_TEST_KEYCHAIN")
 else
   copts=(--force --options runtime --timestamp --sign "$ident")
 fi
@@ -116,6 +167,10 @@ if [ "$mode" = app ]; then
   [ -d "$bundle/Contents" ] || die "$bundle is not an app bundle"
   sign_app "$bundle"
   echo "macsign: signed app $bundle"; exit 0
+fi
+if [ "$mode" = audit ]; then
+  [ -d "$bundle/Contents" ] || die "$bundle is not an app bundle"
+  audit_app "$bundle"; exit $?
 fi
 if [ "$mode" = verify ]; then
   run codesign --verify --strict --deep --verbose=2 "$bundle"; exit 0
@@ -136,8 +191,8 @@ while IFS= read -r f; do apps+=("$f"); done < <(find "$bundle" -type d -name '*.
 echo "macsign: ${#dylibs[@]} dylib(s), ${#execs[@]} executable(s) under $bundle"
 
 # bash 3.2 + set -u: an empty array expands as unbound, so guard with ${a[@]+...}
-for f in ${dylibs[@]+"${dylibs[@]}"}; do run codesign "${copts[@]}" "$f"; done
-for f in ${execs[@]+"${execs[@]}"}; do run codesign "${copts[@]}" ${entargs[@]+"${entargs[@]}"} "$f"; done
+for f in ${dylibs[@]+"${dylibs[@]}"}; do sign_file "$f"; done
+for f in ${execs[@]+"${execs[@]}"}; do sign_file "$f" ${entargs[@]+"${entargs[@]}"}; done
 for f in ${apps[@]+"${apps[@]}"}; do sign_app "$f"; done
 
 # A plain folder is not a code bundle, so `codesign --verify --deep` on the folder itself does not apply (U on the Mac:

@@ -93,7 +93,7 @@ func main() {
 			log.Fatal(err)
 		}
 		s.watch = wh
-		srv := &http.Server{Addr: *addr, Handler: s.watchOnlyRoutes()}
+		srv := &http.Server{Addr: *addr, Handler: watch.HostGate(*addr, watch.HelloGate(s.token, s.watchOnlyRoutes()))}
 		go func() { <-ctx.Done(); srv.Close() }()
 		log.Printf("d2dview: watch screen on %s (no game attached, token %v)", *addr, token != "")
 		if err := srv.ListenAndServe(); err != nil && ctx.Err() == nil {
@@ -166,7 +166,7 @@ func main() {
 			log.Fatal(err)
 		}
 	}
-	srv := &http.Server{Addr: *addr, Handler: s.routes()}
+	srv := &http.Server{Addr: *addr, Handler: watch.HostGate(*addr, watch.HelloGate(s.token, s.routes()))}
 	go func() { <-ctx.Done(); srv.Close() }()
 	log.Printf("d2dview: listening on %s (token %v)", *addr, token != "")
 	if err := srv.ListenAndServe(); err != nil && ctx.Err() == nil {
@@ -223,9 +223,12 @@ func (s *server) auth(next http.Handler) http.Handler {
 			got = strings.TrimPrefix(got, "Bearer ")
 			if q := r.URL.Query().Get("t"); q != "" {
 				got = q
-				http.SetCookie(w, &http.Cookie{Name: "d2dview", Value: q, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode})
+				http.SetCookie(w, &http.Cookie{Name: "d2dview", Value: watch.SessionValue(q), Path: "/", HttpOnly: true, SameSite: http.SameSiteStrictMode})
 			} else if c, err := r.Cookie("d2dview"); err == nil && got == "" {
 				got = c.Value
+				if watch.CookieOK(got, s.token) {
+					got = s.token
+				}
 			}
 			if subtle.ConstantTimeCompare([]byte(got), []byte(s.token)) != 1 {
 				http.Error(w, "unauthorized", http.StatusUnauthorized)

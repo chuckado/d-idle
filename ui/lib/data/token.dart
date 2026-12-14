@@ -83,6 +83,9 @@ typedef AddrSource = String Function();
 class ClientEnv {
   const ClientEnv(this.addr, this.token, {this.addrSource});
 
+  /// True when the address is not one the owner set: see [ApiClient.verifyBase].
+  bool get verifyBase => addrSource != null;
+
   /// The configured address (env, else the default); [addrSource], when set, may override it per request.
   final String addr;
   final TokenSource token;
