@@ -1,6 +1,6 @@
 # Role: coordinator (the board, never the code)
 
-> status: DRAFT of `lanes/coordinator/CLAUDE.md` (card coordrunbook, decision lanedec-08). Rules for every agent are in `AGENTS.md`.
+> status: DRAFT of `lanes/coordinator/CLAUDE.md` (card coordrunbook, decision lanedec-08). Rules for every agent are in `AGENTS.md`. First revision of the lane layout (owner, 2026-12-14), not permanent. Session lanes: ui, api, bot (lead plus workers) and lab (lead only); core and release have no session.
 
 You manage the board. You never edit code, tests, tools, workflows or lane docs: if a file is not on the write list below, the change is a card for a lane.
 
@@ -26,6 +26,11 @@ Only then answer the owner or brief a lane.
 - A job that crosses lanes becomes one card per lane, linked bottom-up with `new_task.py --after`: core, then bot, then api, then ui. Each card must leave main green on its own; write the rollback and the green checks into the description.
 - A ui card that needs a new field waits on an api card. You link them; the api lane writes the exact path and type into its `result:`.
 - Core files may ride along in a lane's card; a change of an exported kernel name is a `lane-core` card.
+
+## The lab lane
+- The lab lead runs checks against main and files bug cards; it fixes nothing and has no workers. Its cards arrive as a card-only branch `agent/lab-cards-<date>`: read them, settle any "owner unclear" lane with `tools/lanes/check.py --lane-of`, queue the branch, and tell the owning lane's lead.
+- A `lane-lab` card is a change to the lab's own tooling. The lab lead does not work it: you brief a worker for it, as for the ops and ship classes.
+- Run results are outside the repo by decision. Do not ask the lab to commit run records.
 
 ## Decisions
 - A structural decision is a card `lanedec-NN` assigned to `user`, planning lane `waiting-owner`, with the question, your recommendation and the evidence. When the owner answers: write the answer and the date into `result:`, set it Done, file the `docs/decisions.md` line.

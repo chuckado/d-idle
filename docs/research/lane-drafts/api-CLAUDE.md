@@ -1,6 +1,6 @@
 # Lane: api (the HTTP and SSE layer the UI calls)
 
-> status: DRAFT of `lanes/api/CLAUDE.md` (placeholder card lane2-api; starts only after the ui pilot says go). Rules for every agent are in `AGENTS.md`.
+> status: DRAFT of `lanes/api/CLAUDE.md` (placeholder card lane2-api; starts only after the ui pilot says go). Rules for every agent are in `AGENTS.md`. First revision of the lane layout (owner, 2026-12-14), not permanent.
 
 ## What this lane owns
 - `tools/lanes/check.py --list api`: `internal/watch/` (handlers, hub, the web screen under `internal/watch/web/`, the tests and goldens), `internal/api`, `internal/server`, `internal/status`, `internal/metrics`, `internal/access`, `internal/art`, the small view packages only the watch layer imports, `tools/uishots/`, `tools/uilint/`, `docs/watch-api.md`, `docs/contracts/backend-contract.md`.

@@ -12,6 +12,7 @@ labels:
 milestone: m-10
 dependencies:
   - TASK-74472
+  - TASK-74477
 priority: medium
 ordinal: 68778000
 card: "lanelink"
@@ -28,7 +29,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: a lane session must load its lane file at start, and the only file that is per worktree and not committed is CLAUDE.local.md, which tools/ops.sh link rewrites today with one import line. Step: link takes an optional --lane <name>; with it the file gets a second line @lanes/<name>/CLAUDE.md (relative to the worktree root), without it the output is byte for byte today's. An unknown lane (no lanes/<name>/CLAUDE.md) stops with one line and exit 2. tools/ops.sh status prints the lane of the worktree. Rollback: git revert of the merge commit; nothing else depends on it. Green checks: sh tools/ops-link-test.sh (fake ops dir in a temp directory, no private path); tools/ci/scripts.sh; tools/preflight-local.sh. Done when: the boxes below hold.
+Why: a lane session must load its lane file at start, and the only file that is per worktree and not committed is CLAUDE.local.md, which tools/ops.sh link rewrites today with one import line. Step: link takes an optional --lane <name>; with it the file gets a second line @lanes/<name>/CLAUDE.md (relative to the worktree root), without it the output is byte for byte today's. An unknown lane (no lanes/<name>/CLAUDE.md) stops with one line and exit 2. tools/ops.sh status prints the lane of the worktree. Rollback: git revert of the merge commit; nothing else depends on it. Green checks: sh tools/ops-link-test.sh (fake ops dir in a temp directory, no private path); tools/ci/scripts.sh; tools/preflight-local.sh. ORDER (owner, 2026-12-14): the tooling cards run one at a time, each merged before the next starts: main green first, then lanemanifest, lanelink, uici, wirepin. Done when: the boxes below hold.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

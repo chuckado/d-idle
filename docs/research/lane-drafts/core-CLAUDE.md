@@ -1,6 +1,6 @@
 # Path class: core (reading and driving the game, the shared kernel)
 
-> status: DRAFT of `lanes/core/CLAUDE.md` (placeholder card lane3-bot, decision lanedec-03). Core has no standing session: this file is loaded by a session that works a `lane-core` card.
+> status: DRAFT of `lanes/core/CLAUDE.md` (placeholder card lane3-bot, decision lanedec-03). Core has no standing session: this file is loaded by a session that works a `lane-core` card. First revision of the lane layout (owner, 2026-12-14), not permanent.
 
 ## What it is
 - `tools/lanes/check.py --list core`: `internal/mem`, `d2`, `d2map`, `input`, `data`, `gclock`, `paths`, `buildinfo`, `saves`, `cheat`, `launch`, the d2d protocol packages (`d2dctl`, `d2dsrc`, `d2dinput`), `quest`, `goals`, `event`, `telemetry`, `store`, the knob registry mechanism in `internal/env` (not the `tuning_*.go` files).
