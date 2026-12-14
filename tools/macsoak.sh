@@ -388,6 +388,10 @@ while [ "$i" -lt "$samples" ]; do
     # the answer port refuses an Origin of its own port (V: 403 origin not allowed); the viewer's port (or none) is accepted
     if orgport=$wpt apicall POST "$apt" /api/playcap/resume "$dsh" '{}' >/dev/null; then note "tap ok"; else note "tap failed"; fi
     lasttap=$(date +%s)
+    # the free Rogue after Blood Raven is the player's "Take her" verb (needs row merc:claim, merc.auto 0): the stand-in takes it
+    if [ -n "$wpt" ] && apicall GET "$wpt" /api/glance "$dsh" 2>/dev/null | grep -q '"id": *"merc:claim"'; then
+      if orgport=$wpt apicall POST "$apt" /api/merc/claim "$dsh" '{}' >/dev/null; then note "tap merc claim ok"; else note "tap merc claim failed"; fi
+    fi
   fi
   pc=""; [ -z "$wpt" ] || [ -z "$dsh" ] || pc=$(apicall GET "$wpt" /api/playcap "$dsh" 2>/dev/null) || true
   note "playcap enabled=$(printf '%s' "$pc" | jv enabled) remainingSec=$(printf '%s' "$pc" | jv remainingSec) parked=$(printf '%s' "$pc" | jv parked)"

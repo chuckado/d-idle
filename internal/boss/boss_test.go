@@ -247,9 +247,39 @@ func TestChickenBelowLine(t *testing.T) {
 	f := newFake()
 	f.area = AreaCatacombs4
 	f.addBoss(Mon{Class: ClassAndariel, Name: "Andariel", Pos: Pt{200, 200}, UniqueNo: -1}, AreaCatacombs4, 100)
-	f.life, f.potions = 8, 3
+	f.life, f.potions, f.hardcore = 8, 3, true
 	if _, err := run(t, NameAndariel, f, Opts{}); !errors.Is(err, ErrChicken) {
 		t.Fatal(err)
+	}
+}
+
+// Softcore reflex (card earnedreflex): under the chicken line a potion is drunk, else a town portal opens; the game is
+// left only with neither. The rule reads no boss or class, so a second boss row stands in for the second build.
+func TestSoftcoreReflexBelowLine(t *testing.T) {
+	for _, name := range []string{NameAndariel, NameDuriel} {
+		area := AreaCatacombs4
+		cls := ClassAndariel
+		if name == NameDuriel {
+			area, cls = AreaDurielsLair, ClassDuriel
+		}
+		for _, c := range []struct {
+			potions int
+			tp      bool
+			want    error
+			drinks  int
+		}{{3, true, nil, 1}, {0, true, ErrEscaped, 0}, {0, false, ErrChicken, 0}} {
+			f := newFake()
+			f.area = area
+			f.addBoss(Mon{Class: cls, Name: name, Pos: Pt{200, 200}, UniqueNo: -1}, area, 100)
+			f.life, f.potions, f.hasTP = 8, c.potions, c.tp
+			_, err := run2(t, name, f, Opts{})
+			if c.want != nil && !errors.Is(err, c.want) {
+				t.Errorf("%s potions=%d tp=%v: %v %v", name, c.potions, c.tp, err, f.log)
+			}
+			if c.drinks > 0 && f.did("drink") == 0 {
+				t.Errorf("%s: no drink %v", name, f.log)
+			}
+		}
 	}
 }
 
