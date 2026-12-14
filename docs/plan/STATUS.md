@@ -576,6 +576,7 @@
 | uilivevideo | proposed | - | `docs/probes/ui-live-video-2026-12-13.md`<br>`docs/ui/window-live/` | `instance:i4` |
 | fixeskey | proposed | - | `tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`docs/backlog-howto.md` | - |
 | labstat | proposed | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/setup_test.go`<br>`tools/provingground/scenarios/labstat.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/labstat-2026-12-13.md`<br>`docs/cheats.md` | `fork-branch:didle/labstat-ext`<br>`d2d-lab-binary` |
+| uivideocpu | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/video_panel_test.dart`<br>`docs/research/video-cpu-2026-12-13.md`<br>`docs/research/data/video-cpu/` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -635,14 +636,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4bd0de2c3 12-13 20:00 `Merge agent/uivideocpu: uivideocpu: repaint only the picture, scaled decode at shown size, video CPU doc` (uivideocpu)
+- b7e34e7df 12-13 19:59 `Merge branch 'main' into uivideocpu` (-)
 - a0b79df42 12-13 19:48 `Merge agent/labstat: labstat: pre.resists SETUP verb, probe rows, fork lab verb doc` (labstat)
 - bd32ab22c 12-13 19:47 `Merge agent/fixeskey: fixeskey: card key fixes: main-red for the queue's fix-red lane` (fixeskey)
 - c8d6fb65a 12-13 19:47 `Merge agent/act2fixes: act2fixes: wpHub inactive skip, quest gate fixes, LevelTo reachability, gotoAnchor, pre-snapshot farming` (act2fixes)
+- 03abdcd0a 12-13 19:46 `Merge origin/main into agent/uivideocpu` (-)
 - b39b5fbca 12-13 19:46 `Merge branch 'main' into labstat` (-)
 - 02b9a1d4c 12-13 19:32 `Merge branch 'main' into fixeskey` (-)
 - c57dd9c40 12-13 19:32 `Merge branch 'main' into act2fixes` (-)
 - fbae7d3b6 12-13 19:28 `Merge agent/act2-integ: act2-integ: Act 2 integration run on merged main (Paladin chain)` (act2-integ)
-- f29022b99 12-13 19:27 `Merge branch 'main' into act2-integ` (-)
-- ed1ef09c9 12-13 19:20 `Merge agent/mqreview: mqreview: Fable review of the merge queue changes (findings fixed in redfix-ops)` (mqreview)
-- be7a8ad22 12-13 19:20 `Merge agent/uilivevideo: uilivevideo: real game picture in the release window, CPU measured` (uilivevideo)
 <!-- statusgen:end -->

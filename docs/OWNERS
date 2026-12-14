@@ -821,6 +821,7 @@ docs/research/data/ui-mac-slint/**  live-agent  slintmac
 docs/research/data/ui-sidebyside-live.png  credit-runner  uipics
 docs/research/data/ui-sidebyside-quest.png  credit-runner  uipics
 docs/research/data/ui-sidebyside-vault.png  credit-runner  uipics
+docs/research/data/video-cpu/  credit-runner  uivideocpu
 docs/research/death-is-inevitable-act1-2026-12-11.md  credit-runner  deathprice
 docs/research/decomp-tyrael-door-2026-12-12.md  credit-runner  tyraeldoor
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
@@ -905,6 +906,7 @@ docs/research/ui-side-by-side-2026-12-10.md  credit-runner  uipics
 docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
 docs/research/updater-symlink-review-2026-12-13.md  credit-runner  updreview
 docs/research/upstream-next.md  credit-runner  upstream-next
+docs/research/video-cpu-2026-12-13.md  credit-runner  uivideocpu
 docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/resource.md  credit-runner  potionA
 docs/respec-driver.md  credit-runner  planrespecgold
@@ -2091,6 +2093,7 @@ ui/lib/panels/vault_actions.dart  credit-runner  uipolish3
 ui/lib/panels/vault_actions.dart  credit-runner  uiqafix
 ui/lib/panels/video_panel.dart  credit-runner  flvideo
 ui/lib/panels/video_panel.dart  credit-runner  livegame
+ui/lib/panels/video_panel.dart  credit-runner  uivideocpu
 ui/lib/panels/video_panel.dart  credit-runner  uivideopolicy
 ui/lib/panels/whyline.dart  credit-runner  uicontract16
 ui/lib/panels/whyline.dart  credit-runner  uipanels2
@@ -2117,6 +2120,7 @@ ui/lib/state/unlocks_model.dart  credit-runner  uipanels2
 ui/lib/state/video_model.dart  credit-runner  flvideo
 ui/lib/state/video_model.dart  credit-runner  livegame
 ui/lib/state/video_model.dart  credit-runner  uiqafix
+ui/lib/state/video_model.dart  credit-runner  uivideocpu
 ui/lib/state/video_model.dart  credit-runner  uivideopolicy
 ui/lib/state/why_model.dart  credit-runner  uicontract16
 ui/lib/state/why_model.dart  credit-runner  uipanels2
@@ -2245,6 +2249,7 @@ ui/test/vault_tabs_test.dart  credit-runner  uivaultart
 ui/test/video_panel_test.dart  credit-runner  flvideo
 ui/test/video_panel_test.dart  credit-runner  livegame
 ui/test/video_panel_test.dart  credit-runner  uiqafix
+ui/test/video_panel_test.dart  credit-runner  uivideocpu
 ui/test/video_panel_test.dart  credit-runner  uivideopolicy
 ui/test/video_words_test.dart  credit-runner  uipolish3
 ui/test/video_words_test.dart  credit-runner  uiqafix
