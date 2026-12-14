@@ -557,6 +557,7 @@
 | flutterplugin | proposed | - | `docs/research/flutter-agent-tooling-2026-12-13.md` | - |
 | uimarionette | proposed | - | `ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`ui/lib/main_marionette.dart`<br>`ui/DEPENDENCIES.md`<br>`docs/research/marionette-trial-2026-12-13.md` | - |
 | dartmcp | proposed | - | `ui/tools/dartmcp-wrapper.sh`<br>`docs/research/dart-mcp-spike-2026-12-13.md` | - |
+| act2integ | proposed | - | `docs/probes/act2-integration-2026-12-13.md` | - |
 | uipanels2 | proposed | - | `ui/lib/panels/whyline.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/panels/unlocks.dart`<br>`ui/lib/state/scoped_loader.dart`<br>`ui/lib/state/why_model.dart`<br>`ui/lib/state/away_model.dart`<br>`ui/lib/state/unlocks_model.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart` | - |
 | uipolish2 | proposed | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/app.dart`<br>`ui/lib/theme/tokens.dart`<br>`ui/assets/tokens.json`<br>`ui/test/hero_scroll_test.dart`<br>`ui/test/quests_choice_test.dart`<br>`ui/test/vault_actions_test.dart`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_focus_ring.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png` | - |
 | uiqa | proposed | - | `docs/probes/ui-qa-marionette-2026-12-13.md` | - |
@@ -568,8 +569,10 @@
 | uifixture2 | in-progress | - | `tools/uishots/main.go`<br>`tools/uishots/serve.go`<br>`tools/uishots/fixtures_actions.go`<br>`tools/uishots/fixtures_actions_test.go`<br>`tools/uishots/fixtures_vault.go`<br>`tools/uishots/fixtures_vaulttabs.go`<br>`tools/uishots/fixtures_glance.go`<br>`tools/uishots/fixtures_chars.go`<br>`tools/uishots/fixtures_loadout.go`<br>`tools/uishots/fixtures_quests.go`<br>`ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | uilicense | proposed | - | `ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/licenses.dart`<br>`ui/test/licenses_test.dart` | - |
 | watchapi2 | proposed | - | `internal/watch/watchapi2.go`<br>`internal/watch/watchapi2_test.go`<br>`internal/watch/glance.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/hub.go`<br>`internal/watch/funwire.go`<br>`internal/watch/serve.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/**`<br>`docs/contracts/watch-api/vq.md` | - |
+| mqreview | proposed | - | `docs/research/merge-queue-review-2026-12-13.md` | - |
 | act2review | proposed | - | `docs/research/act2-combined-review-2026-12-13.md` | - |
 | uicontract16 | proposed | - | `ui/lib/data/client.dart`<br>`ui/lib/data/models.dart`<br>`ui/lib/state/why_model.dart`<br>`ui/lib/state/away_model.dart`<br>`ui/lib/state/unlocks_model.dart`<br>`ui/lib/panels/whyline.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/state/scoped_loader.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/test/api_client_test.dart`<br>`ui/test/client_test.dart` | - |
+| uilivevideo | proposed | - | `docs/probes/ui-live-video-2026-12-13.md`<br>`docs/ui/window-live/` | `instance:i4` |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -629,14 +632,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fbae7d3b6 12-13 19:28 `Merge agent/act2-integ: act2-integ: Act 2 integration run on merged main (Paladin chain)` (act2-integ)
+- f29022b99 12-13 19:27 `Merge branch 'main' into act2-integ` (-)
+- ed1ef09c9 12-13 19:20 `Merge agent/mqreview: mqreview: Fable review of the merge queue changes (findings fixed in redfix-ops)` (mqreview)
+- be7a8ad22 12-13 19:20 `Merge agent/uilivevideo: uilivevideo: real game picture in the release window, CPU measured` (uilivevideo)
+- c10ecda14 12-13 19:18 `Merge branch 'main' into mqreview` (-)
+- 168bc2638 12-13 19:18 `Merge branch 'main' into uilivevideo` (-)
 - bc1212c07 12-13 19:06 `Merge agent/uifixture2: agent/uifixture2` (uifixture2)
 - 350a814ef 12-13 19:04 `Merge branch 'main' into uifixture2` (-)
 - b89d7133e 12-13 19:04 `Merge agent/uicontract16: uicontract16: client contract 1.6, server verdict, return peek, death post-mortem` (uicontract16)
 - d9b88e2e9 12-13 19:01 `Merge branch 'main' into uicontract16` (-)
-- ef80bfa55 12-13 19:01 `Merge agent/act2review: act2review: Fable combined Act 2 logic review` (act2review)
-- 2a856d2d8 12-13 18:58 `Merge branch 'main' into act2review` (-)
-- 48dcb3676 12-13 18:57 `Merge agent/uilicense: uilicense: Plex OFL text in bundle, licence registry, Licences page` (uilicense)
-- 76844630f 12-13 18:55 `Merge branch 'main' into uilicense` (-)
-- ba9e57d9f 12-13 18:55 `Merge remote-tracking branch 'origin/main' into agent/uifixture2` (-)
-- eeec7f593 12-13 18:49 `Merge agent/watchapi2: watchapi2: contract 1.6 verdict, return/automation/unlocks topics, since mode, deathRecords` (watchapi2)
 <!-- statusgen:end -->

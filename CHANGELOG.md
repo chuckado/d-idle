@@ -46,6 +46,9 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- act2-integ: Act 2 integration run on merged main (Paladin chain) <!--sg:agent/act2-integ-->
+- mqreview: Fable review of the merge queue changes (findings fixed in redfix-ops) <!--sg:agent/mqreview-->
+- uilivevideo: real game picture in the release window, CPU measured <!--sg:agent/uilivevideo-->
 - agent/uifixture2 <!--sg:agent/uifixture2-->
 - uicontract16: client contract 1.6, server verdict, return peek, death post-mortem <!--sg:agent/uicontract16-->
 - act2review: Fable combined Act 2 logic review <!--sg:agent/act2review-->
