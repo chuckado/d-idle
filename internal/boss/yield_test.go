@@ -31,11 +31,13 @@ func TestYieldLineFollowsTheRow(t *testing.T) {
 		want          bool
 		wantForcedAct bool
 	}{
-		{"paladin", true, 60, 8, 0, true, true},
+		{"paladin", true, 60, 8, 0, false, false}, // card andfix P1: the crowd line no longer fires at 60
+		{"paladin", true, 44, 8, 0, true, true},
 		{"paladin", true, 60, 2, 0, false, false},
 		{"paladin", true, 40, 0, 0, true, true},
 		{"paladin", true, 40, 0, 5, false, false}, // trips used up: the script's own lines decide
-		{"sorceress", false, 60, 8, 0, true, true},
+		{"sorceress", false, 60, 8, 0, false, false},
+		{"sorceress", false, 44, 8, 0, true, true},
 		{"sorceress", false, 60, 2, 0, false, false},
 		{"sorceress", false, 35, 0, 0, true, true},
 		{"sorceress", false, 35, 0, 3, false, false},
