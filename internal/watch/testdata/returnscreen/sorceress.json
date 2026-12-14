@@ -8,6 +8,29 @@
  "deaths": [
   "killed by Corpsefire in Den of Evil"
  ],
+ "deathRecords": [
+  {
+   "t": 45,
+   "cause": "killed by Corpsefire in Den of Evil",
+   "monster": "Corpsefire",
+   "area": "Den of Evil",
+   "potions": [
+    "healing"
+   ],
+   "decisions": [
+    {
+     "t": 31,
+     "kind": "question",
+     "text": "Question: Life is low. When: Life fell to 30% in Blood Moor, with 4 healing potions in the belt and 3 enemies close. Mea"
+    },
+    {
+     "t": 45,
+     "kind": "incident",
+     "text": "The hero died in Den of Evil."
+    }
+   ]
+  }
+ ],
  "stats": [
   {
    "label": "Time away",

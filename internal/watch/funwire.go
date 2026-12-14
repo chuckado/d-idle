@@ -846,6 +846,12 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 	if f.QuestBoard != nil {
 		f.Hub.AddProbe(TopicQuests, f.QuestBoard.version)
 	}
+	if f.Away != nil {
+		f.Hub.AddProbe(TopicReturn, f.returnVersion)
+	}
+	if f.Unlocks != nil && f.Unlocks.Engine != nil {
+		f.Hub.AddProbe(TopicUnlocks, func() string { return unlocksVersion(f.Unlocks) })
+	}
 	if f.Vault != nil {
 		for _, p := range VaultRoutes {
 			m.Handle(p, f.Vault.Handler())

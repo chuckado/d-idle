@@ -140,6 +140,7 @@ func (h *Hub) Serve(ctx context.Context, o ServeOptions) (Served, error) {
 		viewH = withUpdateBanner(m)
 	}
 	if o.Automation != nil {
+		h.AddAutomationProbe(o.Automation)
 		ah := AutomationHandler(o.Automation)
 		for _, p := range AutomationRoutes {
 			m.Handle(p, ah)
