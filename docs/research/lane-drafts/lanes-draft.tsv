@@ -224,15 +224,11 @@ internal/legit/	lab
 internal/shadowlog/	lab
 internal/smoke/	lab
 internal/effcfg/	lab
-data/seeds/	lab
-data/stepgrounds/	lab
 data/sweeps/	lab
 data/heroes/	lab
 data/gates/	lab
 data/smoke/	lab
 data/legit/	lab
-data/darklaunch/	lab
-data/darklaunch-cap.json	lab
 tools/provingground/	lab
 tools/emu/	lab
 tools/soak/	lab
@@ -309,7 +305,6 @@ docs/releases/	ship
 # --- ops: process tooling, CI, hygiene (tools/ and .github/ default to ops) ---
 cmd/leakcheck/	ops
 cmd/stepcat/	ops
-docs/process/	ops
 docs/agents/	ops
 docs/backlog-howto.md	ops
 docs/ci.md	ops
@@ -318,6 +313,18 @@ docs/contracts/README.md	ops
 docs/contracts/process-hygiene.md	ops
 docs/contracts/upstream-pr.md	ops
 docs/digest/merge-ci-process.md	ops
+#
+# --- evidence that travels with a change: scenario rows, verdicts, seeds, ledger rows, per-change process notes.
+# Any lane adds these under its card's owns:; they are commons, not lab (166 of the 566 multi-lane branches carried them) ---
+tools/provingground/scenarios/	commons
+tools/provingground/golden/	commons
+data/seeds/	commons
+data/stepgrounds/	commons
+data/darklaunch/	commons
+data/darklaunch.json	commons
+data/darklaunch-cap.json	commons
+cmd/d2scenario/invariants.json	commons
+docs/process/	commons
 #
 # --- board: the coordinator's records (generated at merge or decision records; no lane session edits them) ---
 docs/BACKLOG.md	board

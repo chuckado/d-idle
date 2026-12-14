@@ -9,6 +9,7 @@ Reads the draft lane manifest (longest path prefix wins), then prints:
   3. the edges that break the layering (ALLOWED below), most frequent target first
   4. fan-in of every core package from outside core
   5. commits since --since: how many touch one code lane, two, three or more (commons and board files ignored)
+  6. branches merged since --since: one lane, one lane plus core, or more (the ones the split rule would cut in two)
 The layering binds internal/ packages; cmd/, tools/, deploy/ and release/ mains are composition roots and are listed apart.
 """
 import collections
@@ -171,6 +172,37 @@ def main(argv):
         print(f"  {k} code lanes: {spans[k]:5} ({100 * spans[k] // max(tot, 1)} %)")
     print("  commits per lane: " + " ".join(f"{k}={per[k]}" for k in CODE))
     print("  lane pairs in one commit: " + ", ".join(f"{a}+{b}={n}" for (a, b), n in pairs.most_common(12)))
+
+    print(f"\n== 6. branches merged to main since {since} (first-parent merge commits) by the code lanes their diff touches")
+    merges = sh("git", "log", f"--since={since}", "--merges", "--first-parent", "--format=%H").split()
+    shape, split_pairs, n_code = collections.Counter(), collections.Counter(), 0
+    branch_lanes = []
+    for m in merges:
+        names = sh("git", "diff", "--name-only", m + "^1", m).splitlines()
+        lanes = {lane_of(f, rules) for f in names} & set(CODE)
+        if not lanes:
+            shape["no code lane (docs, cards)"] += 1
+            continue
+        n_code += 1
+        branch_lanes.append((m, lanes))
+        rest = lanes - {"core"}
+        if len(lanes) == 1:
+            shape["one lane"] += 1
+        elif len(rest) <= 1:
+            shape["one lane plus core"] += 1
+        else:
+            shape["two or more lanes besides core (would be split into linked cards)"] += 1
+            split_pairs["+".join(sorted(rest))] += 1
+    per_lane, alone = collections.Counter(), collections.Counter()
+    for m, lanes in branch_lanes:
+        for lane in lanes:
+            per_lane[lane] += 1
+            if len(lanes - {"core"}) <= 1 and (lane != "core" or len(lanes) == 1):
+                alone[lane] += 1
+    print("  per lane, branches that stay inside it (core may ride along): " + ", ".join(f"{k} {alone[k]}/{per_lane[k]}" for k in CODE))
+    for k, v in shape.most_common():
+        print(f"  {v:5}  {k}")
+    print(f"  code branches: {n_code}; combinations that would be split: " + ", ".join(f"{k}={v}" for k, v in split_pairs.most_common(10)))
     return 0
 
 
