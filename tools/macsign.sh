@@ -80,7 +80,7 @@ if [ "$mode" = audit ]; then
 elif [ "$adhoc" = 1 ]; then
   [ -z "${CI:-}${GITHUB_ACTIONS:-}" ] || die "--adhoc-test is for local mechanics tests and refuses in CI"
   [ "$notarize" = 0 ] && [ "$dmg" = 0 ] || die "--adhoc-test cannot notarize or build a dmg"
-  ident=-
+  ident=${MACSIGN_TEST_IDENTITY:--}   # a throwaway local identity (hash) in MACSIGN_TEST_KEYCHAIN gives a Team ID for library validation tests; never a Developer ID
 else
   ident=${MACSIGN_IDENTITY:-}
   [ -n "$ident" ] || die "MACSIGN_IDENTITY is not set (name or hash of the Developer ID Application identity)"
@@ -152,8 +152,9 @@ audit_app() {
 }
 
 if [ "$adhoc" = 1 ]; then
-  copts=(--force --timestamp=none --sign -)
-  [ "$hardened" = 0 ] || copts=(--force --timestamp=none --options runtime --sign -)
+  copts=(--force --timestamp=none --sign "$ident")
+  [ "$hardened" = 0 ] || copts=(--force --timestamp=none --options runtime --sign "$ident")
+  [ -z "${MACSIGN_TEST_KEYCHAIN:-}" ] || copts+=(--keychain "$MACSIGN_TEST_KEYCHAIN")
 else
   copts=(--force --options runtime --timestamp --sign "$ident")
 fi

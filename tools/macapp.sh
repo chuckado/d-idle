@@ -2,32 +2,37 @@
 # Build d.idle.app (and a dmg) from a d.idle bundle folder. Runs on a Mac. Design: docs/research/mac-installer-2026-12-04.md.
 #
 #   MACSIGN_IDENTITY=<Developer ID Application identity> MACSIGN_NOTARY_PROFILE=<notarytool keychain profile> \
-#     tools/macapp.sh [--dry-run] [--adhoc-test] [--notarize] [--dmg] [--launcher BIN] [--menubar BIN] [--icon PNG] [--out DIR] [--ui-app APP | --build-ui] BUNDLE_DIR
+#     tools/macapp.sh [--dry-run] [--adhoc-test] [--notarize] [--dmg] [--launcher BIN] [--menubar BIN] [--icon PNG] [--out DIR] [--ui-app APP | --build-ui] [--ffmpeg FILE] BUNDLE_DIR
 #
 # BUNDLE_DIR is a bundle folder (didle, bin/, d2d/, licenses/, VERSION); it is COPIED into the app and signed inside the
 # app, the folder itself is not changed. Without --launcher the Go launcher cmd/didleapp is built with `go` for arm64. Without
 # --menubar the menu bar helper release/macos/menubar/main.swift is compiled with `swiftc` (it goes to Contents/MacOS/d.idle-menubar).
 # --ui-app APP / --build-ui (OPTIONAL, off by default; docs/ui-build.md): also carry the Flutter window as bin/didle-ui.app in the bundle,
 # stamped (macsign.sh --stamp-ui) and signed inside-out with the rest. --build-ui runs `flutter build macos --release` in ui/ first.
+# --ffmpeg FILE (OPTIONAL): the ffmpeg binary for the H.264 encoder of the bot, placed as bin/ffmpeg in the bundle copy and signed
+# like every other executable (hardened runtime). FILE must match release/macos/ffmpeg.manifest (sha256, LGPL-only build:
+# docs/ui-build.md, section "H.264 video: frameworks and ffmpeg"); the check is skipped only with --adhoc-test and a placeholder pin.
 # --notarize: notarize and staple the app, then (with --dmg) the dmg too. Never reads or prints a certificate, key or
 # password. Bash 3.2 compatible (macOS /bin/bash).
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/.." && pwd)
-dry=0 adhoc=0 notarize=0 dmg=0 uiapp="" buildui=0 launcher="" menubar="" icon="$repo/assets/branding/final/icon-512.png" out="" bundle=""
+dry=0 adhoc=0 hardened=0 notarize=0 dmg=0 uiapp="" ffmpeg="" buildui=0 launcher="" menubar="" icon="$repo/assets/branding/final/icon-512.png" out="" bundle=""
 
-usage() { sed -n 2,13p "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
+usage() { sed -n 2,16p "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
 die() { echo "macapp: $*" >&2; exit 1; }
 
 while [ $# -gt 0 ]; do
   case $1 in
     --dry-run) dry=1 ;;
     --adhoc-test) adhoc=1 ;;
+    --hardened) hardened=1 ;;   # with --adhoc-test: ad hoc plus --options runtime (see macsign.sh)
     --notarize) notarize=1 ;;
     --dmg) dmg=1 ;;
     --ui-app) shift; uiapp=${1:?--ui-app needs an app folder} ;;
     --build-ui) buildui=1 ;;
+    --ffmpeg) shift; ffmpeg=${1:?--ffmpeg needs a file} ;;
     --launcher) shift; launcher=${1:?--launcher needs a file} ;;
     --menubar) shift; menubar=${1:?--menubar needs a file} ;;
     --icon) shift; icon=${1:?--icon needs a png} ;;
@@ -63,6 +68,26 @@ else
 fi
 
 run() { echo "+ $*"; [ "$dry" = 1 ] || "$@"; }
+
+# The ffmpeg pin: release/macos/ffmpeg.manifest holds sha256= (64 hex, or the placeholder) and license=lgpl. A pinned file must
+# hash to it; any file must be arm64 and its configuration line must not say --enable-gpl or --enable-nonfree (a GPL build
+# would make the whole d.idle app a GPL work: docs/ui-build.md).
+check_ffmpeg() {
+  f=$1; man="$repo/release/macos/ffmpeg.manifest"
+  [ -f "$man" ] || die "$man is missing"
+  pin=$(sed -n 's/^sha256=//p' "$man" | head -n 1)
+  case $pin in
+    [0-9a-f]*) [ ${#pin} = 64 ] || die "ffmpeg.manifest sha256 is not 64 hex digits" ;;
+    *) [ "$adhoc" = 1 ] || die "ffmpeg.manifest still has the placeholder sha256: pin the release ffmpeg first"; pin="" ;;
+  esac
+  if [ -n "$pin" ]; then
+    got=$(shasum -a 256 "$f" | awk '{print $1}')
+    [ "$got" = "$pin" ] || die "$f sha256 $got does not match ffmpeg.manifest"
+  fi
+  file -b "$f" | grep -q 'Mach-O' || die "$f is not a Mach-O file"
+  lipo -archs "$f" 2>/dev/null | grep -q arm64 || die "$f has no arm64 slice"
+  if "$f" -version 2>&1 | grep -q -e '--enable-gpl' -e '--enable-nonfree'; then die "$f is a GPL or nonfree build (configuration line): use the LGPL build"; fi
+}
 
 # --- the launcher
 if [ -z "$launcher" ]; then
@@ -111,13 +136,20 @@ if [ "$buildui" = 1 ] || [ -n "$uiapp" ]; then
   run ditto "$uistage" "$app/Contents/Resources/bundle/bin/didle-ui.app"
   run rm -rf "$out/ui-stage"
 fi
+# --- the optional ffmpeg (signed with the rest by macsign.sh, folder mode: an executable under bin/)
+if [ -n "$ffmpeg" ]; then
+  [ "$dry" = 1 ] || { [ -f "$ffmpeg" ] || die "$ffmpeg not found"; check_ffmpeg "$ffmpeg"; }
+  run mkdir -p "$app/Contents/Resources/bundle/bin"
+  run cp "$ffmpeg" "$app/Contents/Resources/bundle/bin/ffmpeg"
+  run chmod 755 "$app/Contents/Resources/bundle/bin/ffmpeg"
+fi
 # BUILD stamp: the launcher refreshes the working copy when VERSION is equal but BUILD differs (cmd/didleapp/install.go).
 # Computed from the UNSIGNED input bundle (signing changes the bytes) and written before the app is sealed.
 if [ "$dry" = 1 ]; then
   echo "+ BUILD = tools/buildstamp.sh (sha256 over every file and symlink of the bundle) > $app/Contents/Resources/bundle/BUILD"
 else
   # with the UI app in the copy, the stamp covers the copy (which holds the app); otherwise the input folder, as always
-  if [ -n "$uistage" ]; then src="$app/Contents/Resources/bundle"; else src="$bundle"; fi
+  if [ -n "$uistage" ] || [ -n "$ffmpeg" ]; then src="$app/Contents/Resources/bundle"; else src="$bundle"; fi
   "$here/buildstamp.sh" "$src" > "$app/Contents/Resources/bundle/BUILD"
 fi
 
@@ -136,10 +168,11 @@ fi
 
 # --- sign inside-out: every Mach-O of the embedded bundle, then the launcher, then the app that seals them
 if [ "$adhoc" = 1 ]; then
-  run "$here/macsign.sh" --adhoc-test --sign-only "$app/Contents/Resources/bundle"
-  run codesign --force --timestamp=none --sign - "$app/Contents/MacOS/d.idle-menubar"
-  run codesign --force --timestamp=none --sign - "$app/Contents/MacOS/d.idle"
-  run codesign --force --timestamp=none --sign - "$app"
+  rt=""; ht=""; [ "$hardened" = 0 ] || { rt="--options runtime"; ht="--hardened"; }
+  run "$here/macsign.sh" --adhoc-test $ht --sign-only "$app/Contents/Resources/bundle"
+  run codesign --force --timestamp=none $rt --sign - "$app/Contents/MacOS/d.idle-menubar"
+  run codesign --force --timestamp=none $rt --sign - "$app/Contents/MacOS/d.idle"
+  run codesign --force --timestamp=none $rt --sign - "$app"
 else
   run env MACSIGN_IDENTITY="$ident" "$here/macsign.sh" --sign-only "$app/Contents/Resources/bundle"
   run codesign --force --options runtime --timestamp --identifier app.didle.app.menubar --sign "$ident" "$app/Contents/MacOS/d.idle-menubar"

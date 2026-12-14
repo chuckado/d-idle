@@ -27,4 +27,24 @@ case $o in *"VERSION"*"sign"*) fail "a text file was signed" ;; esac
 a=$("$here/macsign.sh" --dry-run --adhoc-test "$b") || fail "adhoc dry-run"
 case $a in *"--timestamp=none --sign - "*) ;; *) fail "adhoc line: $a" ;; esac
 case $a in *"--options runtime"*) fail "adhoc used the hardened runtime" ;; esac
+# --hardened: ad hoc plus the runtime flag (the plain ad hoc line above stays without it)
+h=$("$here/macsign.sh" --dry-run --adhoc-test --hardened "$b") || fail "hardened dry-run"
+case $h in *"--timestamp=none --options runtime --sign - "*) ;; *) fail "hardened adhoc line: $h" ;; esac
+
+# nested app: every Mach-O and bundle found by content, deepest first, files before their bundle, the app last, never --deep when signing
+a="$t/x.app"; mkdir -p "$a/Contents/MacOS" "$a/Contents/Frameworks/Z.framework/Versions/A/Helpers" "$a/Contents/Frameworks/Z.framework/Versions/A/Libraries" "$a/Contents/Frameworks/B.framework/Versions/A" "$a/Contents/Resources/r.bundle"
+macho "$a/Contents/MacOS/x"; macho "$a/Contents/Frameworks/Z.framework/Versions/A/Z"; macho "$a/Contents/Frameworks/Z.framework/Versions/A/Helpers/zhelper"
+macho "$a/Contents/Frameworks/Z.framework/Versions/A/Libraries/libz2.dylib"; macho "$a/Contents/Frameworks/B.framework/Versions/A/B"; echo t > "$a/Contents/Frameworks/B.framework/Versions/A/notes.txt"
+ln -s A "$a/Contents/Frameworks/Z.framework/Versions/Current"
+n=$("$here/macsign.sh" --dry-run --adhoc-test --hardened --app "$a") || fail "nested dry-run"
+ln_() { printf '%s\n' "$n" | grep -n -e "$1" | head -1 | cut -d: -f1; }
+l1=$(ln_ 'Libraries/libz2.dylib$'); l2=$(ln_ 'Helpers/zhelper$'); l3=$(ln_ 'Versions/A/Z$'); l4=$(ln_ 'Z.framework$'); l5=$(ln_ 'B.framework$'); l6=$(ln_ 'r.bundle$'); l7=$(ln_ 'x.app$')
+for v in "$l1" "$l2" "$l3" "$l4" "$l5" "$l6" "$l7"; do [ -n "$v" ] || fail "an item was not signed: $n"; done
+[ "$l1" -lt "$l4" ] && [ "$l2" -lt "$l4" ] && [ "$l3" -lt "$l4" ] || fail "framework before its contents: $n"
+[ "$l4" -lt "$l7" ] && [ "$l5" -lt "$l7" ] && [ "$l6" -lt "$l7" ] || fail "app not last: $n"
+case $n in *"--deep"*"codesign --force"*) fail "--deep used when signing" ;; esac
+printf '%s\n' "$n" | grep -q 'codesign --force.*--deep' && fail "--deep used when signing"
+printf '%s\n' "$n" | grep -q 'MacOS/x' && fail "the main executable was signed separately"
+printf '%s\n' "$n" | grep -q 'notes.txt' && fail "a text file was signed"
+n2=$("$here/macsign.sh" --dry-run --adhoc-test --hardened --app "$a") && [ "$n" = "$n2" ] || fail "order is not deterministic"
 echo "macsign_test: ok"
