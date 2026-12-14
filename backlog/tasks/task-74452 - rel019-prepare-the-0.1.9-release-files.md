@@ -1,0 +1,40 @@
+---
+id: TASK-74452
+title: 'rel019: prepare the 0.1.9 release files'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-14T14:18:00Z'
+labels:
+  - docs
+  - chore
+dependencies: []
+priority: medium
+ordinal: 68761000
+card: "rel019"
+no_milestone: "release prep"
+branch: agent/rel019
+lane: next
+verified: U
+owns:
+  - "release/release.json"
+  - "release/gates.json"
+  - "tools/night-precheck.sh"
+  - "tools/night-precheck_test.sh"
+  - "docs/releases/0.1.9.md"
+  - "docs/probes/waiver-G1-0.1.9-2026-12-14.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 release.json, gates.json and the night-precheck hash pin follow main's effective config hash
+- [x] #2 docs/releases/0.1.9.md and the G1 waiver say plainly the earned gate was not met and the owner waived it
+<!-- AC:END -->

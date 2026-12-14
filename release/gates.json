@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "config_hash": "bfaf8094fdc6",
+  "config_hash": "8d39e0c57491",
   "ship_digest_blocking": false,
-  "soaked_version": "0.1.8",
+  "soaked_version": "0.1.9",
   "note": "Evidence paths for tools/didle-gate-check.sh (docs/process/didle-promote-rc-to-stable.md section 1). {version} is the tag's version, {soaked} is soaked_version; globs allowed. MET = at least one file matches and every match holds the marker line; PARTIAL = files exist without the marker; MISSING = no file. ship_digest (optional, 12 hex) is the shipped-closure digest `go run ./cmd/effcfg --digest --short` prints for the soaked commit (docs/process/ship-digest.md): a mismatch is a WARNING while ship_digest_blocking is false (owner decision 2026-12-10: report-only in 0.1.8, flip for 0.1.9). config_hash is the effective app config hash that `go run ./cmd/effcfg --app` must print (bump it in the same commit that changes the shipped config).",
   "gates": [
     {
       "id": "G1",
-      "title": "WAIVED: Andariel kill, 8 of 10 seeds per class, shipping engine",
+      "title": "WAIVED: Andariel kill, 8 of 10 seeds per class, shipping engine; and the earned Act 1 gate (5 of 10), owner 2026-12-14",
       "files": [
-        "docs/probes/waiver-G1-0.1.8-2026-12-12.md"
+        "docs/probes/waiver-G1-0.1.9-2026-12-14.md"
       ],
       "marker": "^GATE G1: (MET|WAIVED)"
     },
     {
       "id": "G2",
-      "title": "8 h soak, Linux, shipped config (not run for 0.1.8 yet)",
+      "title": "8 h soak, Linux, shipped config (not run for 0.1.9 yet)",
       "files": [
         "docs/probes/linux-soak-{soaked}-rc-bound-*.md",
         "docs/probes/linux-soak-{soaked}-standin-*.md"
@@ -24,7 +24,7 @@
     },
     {
       "id": "G3",
-      "title": "8 h soak, Mac, final bundle (not run for 0.1.8 yet)",
+      "title": "8 h soak, Mac, final bundle (not run for 0.1.9 yet)",
       "files": [
         "docs/probes/mac-soak-{soaked}-*.md"
       ],
@@ -32,7 +32,7 @@
     },
     {
       "id": "G4",
-      "title": "Windows smoke run (30 min, tools/winsoak.sh smoke) of the exact bundle (not run for 0.1.8 yet); the 8 h Windows soak is not a gate",
+      "title": "Windows smoke run (30 min, tools/winsoak.sh smoke) of the exact bundle (not run for 0.1.9 yet); the 8 h Windows soak is not a gate",
       "files": [
         "docs/probes/windows-smoke-{soaked}-*.md"
       ],
@@ -40,9 +40,9 @@
     },
     {
       "id": "G5",
-      "title": "Update path drill on a real client (0.1.7 to 0.1.8, after publish)",
+      "title": "Update path drill on a real client (0.1.8 to 0.1.9, after publish)",
       "files": [
-        "docs/probes/update-drill-real-0.1.8-*.md"
+        "docs/probes/update-drill-real-0.1.9-*.md"
       ],
       "marker": "^GATE G5: MET"
     },
