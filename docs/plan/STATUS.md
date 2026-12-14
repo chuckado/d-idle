@@ -621,7 +621,6 @@
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
-| lanesfile | proposed | - | `docs/decisions.md`<br>`docs/adr/0044-lanes-first-revision.md`<br>`backlog/tasks/task-7446[6-9] *`<br>`backlog/tasks/task-7447[0-6] *`<br>`backlog/tasks/task-74503 *`<br>`backlog/tasks/task-74507 *` | - |
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
