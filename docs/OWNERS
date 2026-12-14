@@ -362,11 +362,13 @@ cmd/didlebundle/background.go  credit-runner  uigo
 cmd/didlebundle/background_test.go  credit-runner  openwait
 cmd/didlebundle/background_test.go  credit-runner  tokenfix
 cmd/didlebundle/drift_test.go  credit-runner  uigo
+cmd/didlebundle/libcheck.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  tokenfix
 cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/main.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  uigo2
+cmd/didlebundle/main.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  wizfix
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
@@ -388,8 +390,10 @@ cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp.go  credit-runner  tokenfix
 cmd/didlebundle/uiapp.go  credit-runner  uigo
+cmd/didlebundle/uiapp.go  credit-runner  uilaunch
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
+cmd/didlebundle/uiapp_test.go  credit-runner  uilaunch
 cmd/didlebundle/webwizard.go  credit-runner  wizfix
 cmd/didlebundle/webwizard_test.go  credit-runner  wizfix
 cmd/didlebundle/wizard.go  credit-runner  wizfix
