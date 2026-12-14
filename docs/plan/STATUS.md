@@ -568,6 +568,7 @@
 | uilicense | proposed | - | `ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/licenses.dart`<br>`ui/test/licenses_test.dart` | - |
 | watchapi2 | proposed | - | `internal/watch/watchapi2.go`<br>`internal/watch/watchapi2_test.go`<br>`internal/watch/glance.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/hub.go`<br>`internal/watch/funwire.go`<br>`internal/watch/serve.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/**`<br>`docs/contracts/watch-api/vq.md` | - |
 | act2review | proposed | - | `docs/research/act2-combined-review-2026-12-13.md` | - |
+| uicontract16 | proposed | - | `ui/lib/data/client.dart`<br>`ui/lib/data/models.dart`<br>`ui/lib/state/why_model.dart`<br>`ui/lib/state/away_model.dart`<br>`ui/lib/state/unlocks_model.dart`<br>`ui/lib/panels/whyline.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/state/scoped_loader.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/test/api_client_test.dart`<br>`ui/test/client_test.dart` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -627,6 +628,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b89d7133e 12-13 19:04 `Merge agent/uicontract16: uicontract16: client contract 1.6, server verdict, return peek, death post-mortem` (uicontract16)
+- d9b88e2e9 12-13 19:01 `Merge branch 'main' into uicontract16` (-)
 - ef80bfa55 12-13 19:01 `Merge agent/act2review: act2review: Fable combined Act 2 logic review` (act2review)
 - 2a856d2d8 12-13 18:58 `Merge branch 'main' into act2review` (-)
 - 48dcb3676 12-13 18:57 `Merge agent/uilicense: uilicense: Plex OFL text in bundle, licence registry, Licences page` (uilicense)
@@ -635,6 +638,4 @@
 - 45423dbb8 12-13 18:47 `Merge branch 'main' into watchapi2` (-)
 - 296c25396 12-13 18:44 `Merge agent/uirc2: uirc2: RC checklist re-derived (22 rows), THIRD_PARTY rows` (uirc2)
 - ded52288f 12-13 18:42 `Merge branch 'main' into uirc2` (-)
-- ff692f67c 12-13 18:38 `Merge agent/uitestkit4: uitestkit4: final test dmg path and hash, window-rc3 screenshots` (uitestkit4)
-- 70fc0f40a 12-13 18:25 `Merge agent/uipolish3: uipolish3: format fix, vault cell fit, hero two columns, name shrink, order dismiss` (uipolish3)
 <!-- statusgen:end -->
