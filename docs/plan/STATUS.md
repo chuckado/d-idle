@@ -575,8 +575,11 @@
 | act2fixes | proposed | - | `internal/bot/goal.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/waypoints_test.go`<br>`internal/bot/fakes_test.go`<br>`internal/bot/plan_gate.go`<br>`internal/bot/plan_gate_test.go`<br>`internal/bot/task.go`<br>`internal/bot/runner.go`<br>`internal/bot/actgate.go`<br>`internal/boss/run.go`<br>`internal/boss/anchorwalk_test.go`<br>`internal/bot/observe.go`<br>`internal/bot/actallowed_test.go`<br>`internal/bot/plan.go`<br>`data/questspec/act2.json` | - |
 | uilivevideo | proposed | - | `docs/probes/ui-live-video-2026-12-13.md`<br>`docs/ui/window-live/` | `instance:i4` |
 | fixeskey | proposed | - | `tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`docs/backlog-howto.md` | - |
+| h264proto | proposed | - | `internal/watch/h264`<br>`cmd/h264serve`<br>`experiments/h264proto`<br>`docs/research/h264-prototype-2026-12-13.md` | - |
+| tokenfix | proposed | - | `internal/watch/gate_test.go`<br>`cmd/d2dview/main.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/uiaddr.go`<br>`cmd/didlebundle/uiaddr_test.go`<br>`cmd/didlebundle/uiapp.go`<br>`internal/watch/http_answer.go`<br>`internal/watch/rebind.go`<br>`internal/watch/rebind_test.go`<br>`internal/watch/serve.go`<br>`internal/watch/serve_test.go`<br>`ui/lib/app.dart`<br>`ui/lib/data/client.dart`<br>`ui/lib/data/hmac.dart`<br>`ui/lib/data/token.dart`<br>`ui/lib/main.dart`<br>`ui/test/token_handshake_test.dart`<br>`docs/contracts/watch-api/vq.md` | - |
 | labstat | proposed | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/setup_test.go`<br>`tools/provingground/scenarios/labstat.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/labstat-2026-12-13.md`<br>`docs/cheats.md` | `fork-branch:didle/labstat-ext`<br>`d2d-lab-binary` |
 | uivideocpu | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/video_panel_test.dart`<br>`docs/research/video-cpu-2026-12-13.md`<br>`docs/research/data/video-cpu/` | - |
+| h264prod-sign | proposed | - | `tools/macsign.sh`<br>`tools/macapp.sh`<br>`tools/macsign_test.sh`<br>`tools/macapp_test.sh`<br>`tools/macnotarize.sh`<br>`tools/macnotarize_test.sh`<br>`release/macos/ffmpeg.manifest`<br>`docs/ui-build.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -636,14 +639,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 102d52f0b 12-13 20:32 `Merge agent/h264prod-sign: h264prod-sign: macsign nested frameworks inside-out, hardened audit, ffmpeg hook, notarize dry run` (h264prod-sign)
+- 6df0bc86c 12-13 20:30 `Merge branch 'main' into h264prod-sign` (-)
+- ecaaa3c43 12-13 20:25 `Merge agent/tokenfix: tokenfix: handshake before sending the token, remove token files on exit, login page not argv, HMAC cookie, Host gate` (tokenfix)
+- f1967a38d 12-13 20:23 `Merge branch 'main' into tokenfix` (-)
+- 19ab46947 12-13 20:19 `Merge agent/h264proto: h264proto: fMP4/TS H.264 relay package, h264serve test server, media_kit experiment (unwired)` (h264proto)
+- 42771819c 12-13 20:18 `Merge branch 'main' into h264proto` (-)
+- eedc95899 12-13 20:17 `Merge remote-tracking branch 'origin/main' into agent/tokenfix` (-)
 - 4bd0de2c3 12-13 20:00 `Merge agent/uivideocpu: uivideocpu: repaint only the picture, scaled decode at shown size, video CPU doc` (uivideocpu)
 - b7e34e7df 12-13 19:59 `Merge branch 'main' into uivideocpu` (-)
-- a0b79df42 12-13 19:48 `Merge agent/labstat: labstat: pre.resists SETUP verb, probe rows, fork lab verb doc` (labstat)
-- bd32ab22c 12-13 19:47 `Merge agent/fixeskey: fixeskey: card key fixes: main-red for the queue's fix-red lane` (fixeskey)
-- c8d6fb65a 12-13 19:47 `Merge agent/act2fixes: act2fixes: wpHub inactive skip, quest gate fixes, LevelTo reachability, gotoAnchor, pre-snapshot farming` (act2fixes)
-- 03abdcd0a 12-13 19:46 `Merge origin/main into agent/uivideocpu` (-)
-- b39b5fbca 12-13 19:46 `Merge branch 'main' into labstat` (-)
-- 02b9a1d4c 12-13 19:32 `Merge branch 'main' into fixeskey` (-)
-- c57dd9c40 12-13 19:32 `Merge branch 'main' into act2fixes` (-)
-- fbae7d3b6 12-13 19:28 `Merge agent/act2-integ: act2-integ: Act 2 integration run on merged main (Paladin chain)` (act2-integ)
+- f8e6802a0 12-13 19:58 `Merge branch 'main' into tokenfix` (-)
 <!-- statusgen:end -->

@@ -69,20 +69,9 @@ func publishUIToken(d deps, tokenFile string) (string, error) {
 	if tok == "" {
 		return "", fmt.Errorf("token file is empty")
 	}
-	dir := filepath.Dir(dst)
-	if err := os.MkdirAll(dir, 0o700); err != nil {
+	if err := writePrivate(dst, []byte(tok+"\n")); err != nil {
 		return "", err
 	}
-	tmp := dst + ".tmp"
-	if err := os.WriteFile(tmp, []byte(tok+"\n"), 0o600); err != nil {
-		return "", err
-	}
-	_ = os.Chmod(tmp, 0o600) // WriteFile keeps the mode of an older file and the umask can only remove bits
-	if err := os.Rename(tmp, dst); err != nil {
-		_ = os.Remove(tmp)
-		return "", err
-	}
-	securePath(dst, false)
 	return dst, nil
 }
 

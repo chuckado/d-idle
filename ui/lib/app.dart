@@ -80,6 +80,7 @@ class Services {
       env.addr,
       tokenSource: env.token,
       addrSource: env.addrSource,
+      verifyBase: env.verifyBase,
     );
     final session = Session(api);
     final live = LiveModel(api, session: session);
