@@ -42,8 +42,29 @@ Home/End, Enter/Space activate, Escape clears; the tooltip follows after 0.4 s.
 - Live video: policy from uivideopolicy; the fixture has no feed, so it reads "Connecting to the game video...".
 - Not notarized (section 2). No auto update.
 - Hero panel scrolling at 800 px height is untested on your screen; the fixture shows the Codex cut at the bottom edge.
-- Fixture quirk: the hero is a Sorceress but its loadout text says Paladin.
+- Fixture quirks left: Live says "Level 6" next to "Level 7 to 8" (frozen sim hero against a recorded progress line), every journal row reads 00:30 (frozen clock), life 36/120 against "72%" in the why line. The Sorceress hero with Paladin loadout, the Characters list and the quest class are fixed for the app (section 8).
 
 ## 7. Reporting a bug
 Screenshot the window: Cmd+Shift+4, Space, click the window. Paste into the report: the screenshot, what you did, and the
 first line of Settings (build, commit), plus the bot's last lines if a bot was running.
+
+## 8. Action fixtures
+The buttons that POST (Repair now, Go now, Order, merc Claim and Revive, Settings switches, Quests, Vault Sell, Equip, Identify, pin, Discard)
+answer 404 or 405 on a plain fixture. Start the fixture with a scenario and they answer like the real handlers, statefully (V: the real
+`internal/watch` handlers over small desks; unit tests in `tools/uishots/fixtures_actions_test.go`, `ui/tools/test_replay.py`).
+
+    go run ./tools/uishots serve -addr 127.0.0.1:18941 -scenario ok [-merc none|dead|alive]     # or env UISHOTS_SCENARIO, UISHOTS_MERC
+    python3 ui/tools/replay.py ui/test/fixtures 18942 --scenario ok [--merc none]                # or env UIREPLAY_SCENARIO
+
+- `ok`: every verb works and moves state. A sale removes the item and pays the stash (5300 start), Equip moves it out of the vault and the worn
+  piece comes back, Identify costs 80 stash gold, a switch flips, Repair now fixes the gear and drops the "Weapon broken" row, Go now clears the
+  Blood Raven row, a merc revive or claim stays queued 4 s then settles (`-merc dead` shows Revive, `none` shows Claim), a charter order
+  (Dark Wood 20 tally, Black Marsh 40) answers 402 `charter-needed` until the body carries `approve`, the quests desk is the real one (start, hand-in,
+  mode, auto, and a waiting Imbue pick with its nonce).
+- `refuse`: each verb answers with the bot's refusal words: 409 `state` ("the free Rogue is not on offer...", "need N more gold"), 402 `insufficient`
+  (charter, 5 tally), 409 `order-state` (five open orders), 409 `pact` (repair), 409 `locked` (automation), 409 `not_ready`, `paused`,
+  `auto_never`, `list_changed` (quests), Sell "no room in the stash", Equip "only a Paladin can use it", Identify "the stash holds N gold".
+  Wording that is not copied from the Go source is tagged U in the code.
+- No scenario: nothing changes (pictures stay byte-identical). Only requests without a page query (the native app) get the stateful answers.
+- The app needs the answer address: `DIDLE_UI_ANSWER_ADDR` for the Go fixture behind a proxy; the replay server rewrites `answerPort` itself.
+  The vault the app sees under a scenario is the `act` state (40 items on tabs); replay uses `vault_grid.json` when the recorded vault is empty.

@@ -41,6 +41,9 @@ func glanceFixture(h *watch.Hub) http.HandlerFunc {
 		}
 		variant := words[0]
 		cls := q.Get("class")
+		if cls == "" && r.Referer() == "" { // the native app sends no page query: it gets the class of the served hero
+			cls = fxClass
+		}
 		if cls == "sorceress" {
 			cls = "Sorceress"
 		} else {
@@ -101,7 +104,7 @@ func glanceFixture(h *watch.Hub) http.HandlerFunc {
 // fixtureNeeds are the first n of the rows the accepted mockup shows and a few more, worst first.
 func fixtureNeeds(n int) []watch.GlanceNeed {
 	all := []watch.GlanceNeed{
-		{ID: "gear", Kind: "gear", Sev: "danger", Text: "Weapon broken", Sub: "repair is about 180 gold", Actions: []watch.GlanceVerb{{Label: "Repair now", Post: "/api/repair", Body: json.RawMessage(`{"why":"gear"}`)}}},
+		{ID: "gear", Kind: "gear", Sev: "danger", Text: "Weapon broken", Sub: "repair is about 180 gold", Actions: []watch.GlanceVerb{{Label: "Repair now", Post: "/api/repair/request", Body: json.RawMessage(`{}`)}}},
 		{ID: "raven", Kind: "proposal", Sev: "warn", Text: "Go for Blood Raven at level 9? The level guide says so", Actions: []watch.GlanceVerb{{Label: "Go now", Post: "/api/orders"}, {Label: "Not yet", Post: "/api/journey/hold"}}},
 		{ID: "belt", Kind: "belt", Sev: "info", Text: "Belt is empty", Sub: "buy potions in town", Actions: []watch.GlanceVerb{{Label: "Buy", Post: "/api/buy"}}},
 		{ID: "merc", Kind: "merc", Sev: "warn", Text: "Mercenary is dead", Actions: []watch.GlanceVerb{{Label: "Revive", Post: "/api/merc/revive"}}},

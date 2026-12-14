@@ -26,6 +26,67 @@ class AwayTrip {
   final int kills, xp;
 }
 
+/// One structured death (contract 1.6 `deathRecords[]`). Everything but [cause] may be absent: unknown stays unknown.
+class DeathRecord {
+  DeathRecord(Map<String, dynamic> j)
+    : wall = (j['wall'] as num?)?.toInt(),
+      cause = j['cause'] as String? ?? '',
+      monster = j['monster'] as String? ?? '',
+      area = j['area'] as String? ?? '',
+      level = (j['level'] as num?)?.toInt(),
+      lifePct = (((j['lastFight'] as Map?)?['lifePct']) as num?)?.toInt(),
+      fightPotions = (((j['lastFight'] as Map?)?['potions']) as num?)?.toInt(),
+      potions = [
+        for (final p in (j['potions'] as List?) ?? const [])
+          if (p is String && p.isNotEmpty) p,
+      ],
+      decisions = [
+        for (final d in (j['decisions'] as List?) ?? const [])
+          if (d is Map &&
+              d['text'] is String &&
+              (d['text'] as String).isNotEmpty)
+            d['text'] as String,
+      ];
+
+  /// Unix seconds of the death when the event carries it; null when unknown.
+  final int? wall;
+  final String cause, monster, area;
+  final int? level, lifePct, fightPotions;
+  final List<String> potions;
+
+  /// The journal lines before the death, oldest first as sent.
+  final List<String> decisions;
+
+  /// The last (up to) five decisions, oldest first.
+  List<String> get lastDecisions => decisions.length <= 5
+      ? decisions
+      : decisions.sublist(decisions.length - 5);
+
+  /// "Died in Cold Plains, level 17: killed by Mephisto fire." and then what is known of the last fight.
+  String get summary {
+    final head = [
+      'Died',
+      if (area.isNotEmpty) 'in $area',
+      if (level != null) 'at level $level',
+    ].join(' ');
+    final by = cause.isNotEmpty
+        ? cause
+        : monster.isNotEmpty
+        ? 'killed by $monster'
+        : '';
+    return by.isEmpty ? '$head.' : '$head: $by.';
+  }
+
+  /// The last-fight facts that are known, in words; empty when none.
+  String get lastFight => [
+    if (lifePct != null) 'Life was $lifePct% in the last fight',
+    if (potions.isNotEmpty)
+      'drank ${potions.join(', ')}'
+    else if (fightPotions != null && fightPotions! > 0)
+      'drank $fightPotions potion${fightPotions == 1 ? '' : 's'}',
+  ].join('; ');
+}
+
 class AwayView {
   AwayView(Map<String, dynamic> j)
     : headline = j['headline'] as String? ?? '',
@@ -40,7 +101,14 @@ class AwayView {
         for (final t in (j['trips'] as List?) ?? const [])
           if (t is Map<String, dynamic>) AwayTrip(t),
       ],
-      gaps = _strs(j['gaps']);
+      gaps = _strs(j['gaps']),
+      records = [
+        for (final r
+            in (j['deathRecords'] is List
+                ? j['deathRecords'] as List
+                : const []))
+          if (r is Map<String, dynamic>) DeathRecord(r),
+      ];
   static List<String> _strs(Object? v) => [
     for (final s in (v as List?) ?? const [])
       if (s is String) s,
@@ -48,6 +116,9 @@ class AwayView {
   final String headline;
   final int levels;
   final List<String> deaths, deathNotes, waiting, gaps;
+
+  /// Post-mortems (contract 1.6); empty from an older server, which still sends [deaths] strings.
+  final List<DeathRecord> records;
 
   /// Newest first, as the server sends them.
   final List<AwayTrip> trips;
@@ -66,13 +137,21 @@ class AwayView {
   ].take(3).toList();
 
   bool get isEmpty =>
-      headline.isEmpty && deaths.isEmpty && waiting.isEmpty && trips.isEmpty;
+      headline.isEmpty &&
+      deaths.isEmpty &&
+      records.isEmpty &&
+      waiting.isEmpty &&
+      trips.isEmpty;
 }
 
-/// Not topic-driven: the window is "since the last look", so the panel loads once and on the Refresh tap.
+/// The first load and the Refresh tap read the digest since the last look. A `return` topic (contract 1.6) re-reads
+/// passively with an explicit window (`?since=`, a day), a peek that is no look and so cannot reset the digest.
+/// An older server ignores the topic (never sent) and the query (unknown keys are skipped).
 ScopedLoader<AwayView> awayModel(ApiClient api, Session? session) =>
     ScopedLoader(
       () async => AwayView(await api.getJson('/api/return')),
+      peek: () async => AwayView(await api.getJson('/api/return?since=86400')),
       session: session,
+      topics: const {'return'},
       minGap: const Duration(seconds: 30),
     );

@@ -21,7 +21,7 @@ import (
 
 // tabFootprints are the cell sizes of the bases vaultItem makes.
 var tabFootprints = map[string][2]int{"cap": {2, 2}, "wsp": {1, 3}, "lrg": {2, 3}, "lgl": {2, 2}, "rin": {1, 1}, "amu": {1, 1},
-	"bow": {2, 3}, "hax": {1, 3}, "vbt": {2, 2}, "jew": {1, 1}, "r05": {1, 1}, "r16": {1, 1}}
+	"bow": {2, 3}, "hax": {1, 3}, "vbt": {2, 2}, "jew": {1, 1}, "r10": {1, 1}, "r23": {1, 1}}
 
 func tabFootprint(code string) (int, int, bool) {
 	f, ok := tabFootprints[code]
