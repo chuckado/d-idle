@@ -592,6 +592,7 @@
 | earnedrogue | proposed | - | `cmd/d2scenario/tapmerc.go`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`tools/macsoak.sh`<br>`internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/task/claim.go`<br>`internal/task/mercmanual_test.go`<br>`internal/env/tuning_merc.go`<br>`docs/merc-wire.md`<br>`docs/automation-unlocks.md` | - |
 | earned-potions | proposed | - | `internal/town/shop.go`<br>`internal/town/earnedpotions_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/resource/manaheavy.go`<br>`internal/resource/poverty.go`<br>`internal/env/tuning_town.go` | - |
 | earnedreflex | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/softcorereflex_test.go`<br>`internal/combat/portal_test.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/sim_test.go`<br>`internal/boss/run.go`<br>`internal/boss/fake_test.go`<br>`internal/boss/boss_test.go`<br>`internal/boss/wire_test.go` | - |
+| mqreread | proposed | - | `docs/research/merge-queue-reread-2026-12-14.md` | - |
 | earnedpicker | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`internal/bot/farmmodel_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -652,6 +653,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 26d08fa2c 12-13 22:52 `Merge agent/mqreread: mqreread: second Fable read of the queue lane (findings fixed in redfix2-ops)` (mqreread)
+- c72982700 12-13 22:51 `Merge branch 'main' into mqreread` (-)
 - 8f3597219 12-13 22:40 `Merge agent/earned-rogue: earned-rogue: untended hero claims the free Blood Raven Rogue automatically` (earned-rogue)
 - 060a3ce23 12-13 22:40 `Merge agent/earned-picker: earned-picker: admission kitFloor tier so a potion-poor hero farms Black Marsh/Tamoe, not Blood Moor` (earned-picker)
 - fc02b85c8 12-13 22:40 `Merge agent/earned-reflex: earned-reflex: softcore potion, portal, then accept the fight; exit only with neither` (earned-reflex)
@@ -660,6 +663,4 @@
 - 70285178f 12-13 22:37 `Merge branch 'main' into earned-picker` (-)
 - f83f61600 12-13 22:37 `Merge branch 'main' into earned-reflex` (-)
 - 011f9dfb1 12-13 22:37 `Merge branch 'main' into earned-potions` (-)
-- c7d607401 12-13 22:27 `Merge agent/act2-rerun: act2-rerun: Act 2 reruns on merged main, farm gate log line, sanctuary gate proven live` (act2-rerun)
-- def2513ae 12-13 22:24 `Merge origin/main` (-)
 <!-- statusgen:end -->
