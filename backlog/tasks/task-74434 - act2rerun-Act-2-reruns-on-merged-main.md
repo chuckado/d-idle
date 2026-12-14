@@ -19,6 +19,11 @@ verified: U
 controls: TODO
 owns:
   - "docs/probes/act2-rerun-2026-12-14.md"
+  - "internal/bot/plan_farmband.go"
+  - "internal/bot/plan_gate.go"
+  - "internal/bot/plan_gate_test.go"
+  - "tools/provingground/scenarios/labstat.json"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 ---

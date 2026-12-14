@@ -116,6 +116,12 @@
      "why": "the planner ran its farm picker with the gate inputs in place"
     },
     {
+     "kind": "log_line",
+     "pattern": "^farm gate: area=74 open=true",
+     "min": 1,
+     "why": "every gate part is met (resists 30, cube, staff, Radament, Duriel started, Teleport): the row is open"
+    },
+    {
      "kind": "no_writes"
     }
    ]
@@ -228,6 +234,133 @@
      "pattern": "^farm picker ",
      "min": 1,
      "why": "the planner ran its farm picker with the gate inputs in place"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^farm gate: area=74 open=false parts=resist=0/30",
+     "min": 1,
+     "why": "resists 0: the resist part keeps the Sanctuary row closed"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "labstat.sanctuary.duriel0",
+   "title": "Sanctuary gate, Sorceress clvl 24, resists 30, Seven Tombs word 0 (Duriel untouched): the row is open",
+   "kind": "behaviour",
+   "tier": "nightly",
+   "covers": [
+    "hook.farm"
+   ],
+   "touches": [
+    "internal/bot/plan_gate.go",
+    "internal/plandata/"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 40,
+    "rooms_up": true,
+    "level": 24,
+    "gold": 6000,
+    "waypoints": [
+     1
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 9,
+      "word": 1
+     },
+     {
+      "record": 4,
+      "word": 8209
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     },
+     {
+      "code": "box",
+      "where": "pack"
+     },
+     {
+      "code": "hst",
+      "where": "pack"
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "mp1",
+     "mp1"
+    ],
+    "skills": [
+     {
+      "skill": 54,
+      "points": 1
+     }
+    ],
+    "resists": {
+     "fire": 30,
+     "cold": 30,
+     "lightning": 30
+    }
+   },
+   "trigger": {
+    "goals": "reach:28",
+    "knobs": {
+     "town.plan": 5,
+     "town.bankFirst": 0,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 4
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "provenance": "CHEATED SETUP (card labstat, mechanics only, never evidence about balance or what a played hero reaches): Act 2 start in Lut Gholein by the goto verb, level 24, gold, the Act 1 and Radament quest words, the Seven Tombs word 0x0004 (started, Duriel not killed), a Horadric Cube and an assembled Horadric Staff in the pack, one Teleport point (`debug points 54 1`, skills.txt) and, in the resist-30 row, +30 fire, cold and lightning resist through the fork's `debug stat 39 41 43` (pre.resists). All before the run start; nothing written after the start.",
+   "notes": "Card labstat. Needs the fork binary with the resist extension (tag tyraeldoor-labstat), PG_D2D_BIN pinned to it. The pair differs only in pre.resists. SETUP PROOF, not a gate verdict: V (scratch TMPGATE log of the gate's own reading, not committed) the resist-30 hero reads Fire 30 Cold 30 Lightning 30 and the gate's parts all read true (cube Done by the pack, staff Cleared by the pack, Radament Done, Duriel Started, Teleport known). The farm picker does NOT show the verdict: the picker takes the last row whose window holds the level, and Tal Rasha Tomb 1 (enter 24, listed after the Sanctuary, whose gate min_clvl lifts its entry to 24) always outranks it; with that row excluded the XP fallback (pickByXP) chose Lost City, and `candidates` in the farm picker line is the ungated list. So no committed log line tells the two rows apart; a bot log line for gated-row decisions is proposed in docs/probes/labstat-2026-12-13.md. FINDING: with the Seven Tombs word 0 the reader has no `duriel` entry (cmd/d2bot/task.go skips an untouched quest) and `quests_open: duriel` fails closed, so an untouched hero never sees the Sanctuary row; the rows set record 14 to 0x0004 (started; U that the game sets that at Cain's staff talk).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "the hero stands in the Act 2 town"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^farm picker ",
+     "min": 1,
+     "why": "the planner ran its farm picker with the gate inputs in place"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^farm gate: area=74 open=true",
+     "min": 1,
+     "why": "the quest reader has no Duriel entry (word 0): untouched counts as open, so the row is open (act2fixes M1)"
     },
     {
      "kind": "no_writes"

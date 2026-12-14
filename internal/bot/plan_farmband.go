@@ -149,9 +149,25 @@ func farmHero(s *d2.Snapshot) *plandata.HeroStats {
 func (p *Plan) openSteps(steps []Step, o PickOptions) []Step {
 	out := make([]Step, 0, len(steps))
 	for _, s := range steps {
-		if s.Gate.met(o.Hero, o.Gate) {
+		ok := s.Gate.met(o.Hero, o.Gate)
+		if s.Gate != nil {
+			logFarmGate(s.Area, ok, s.Gate.describe(o.Hero, o.Gate))
+		}
+		if ok {
 			out = append(out, s)
 		}
 	}
 	return out
+}
+
+var lastFarmGate sync.Map // area -> last logged line, so the picker's repeated calls log a change only
+
+// logFarmGate writes "farm gate: area=<n> open=<bool> parts=<...>" when the answer for the area changed.
+func logFarmGate(area int, open bool, parts string) {
+	line := fmt.Sprintf("farm gate: area=%d open=%v parts=%s", area, open, parts)
+	if prev, ok := lastFarmGate.Load(area); ok && prev == line {
+		return
+	}
+	lastFarmGate.Store(area, line)
+	slog.Info(line)
 }
