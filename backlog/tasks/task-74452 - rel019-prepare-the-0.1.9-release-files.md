@@ -25,6 +25,7 @@ owns:
   - "docs/probes/waiver-G1-0.1.9-2026-12-14.md"
 exclusive: []
 contracts: []
+result: "Release files for 0.1.9 prepared (rc, seq 10, hash pin 8d39e0c57491, G1 waived by owner 2026-12-14); offline only, not verified live, not queued, tagged or published."
 ---
 
 ## Description
