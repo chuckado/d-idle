@@ -599,6 +599,7 @@
 | decisions-draft | proposed | - | `docs/research/decisions-draft-2026-12-14.md` | - |
 | verifycol | proposed | - | `tools/backlog/verify_sweep.py`<br>`tools/backlog/verify_budget.py`<br>`tools/backlog/test_verify_sweep.py`<br>`docs/process/verify-sweep-2026-12-14.md`<br>`tools/backlog/check.py`<br>`backlog/config.yml` | - |
 | uisec2 | proposed | - | `ui/tools/mac.sh`<br>`ui/tools/testkit.sh`<br>`ui/tools/testkit_proxy.py`<br>`ui/tools/test_testkit.py`<br>`docs/ui-test-howto.md`<br>`docs/ui-build.md` | - |
+| earned-rogue2 | proposed | - | `internal/bot/mercclaim.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/bot/rogueerrand_test.go`<br>`internal/bot/playeraction.go`<br>`internal/bot/resource.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_merc.go` | - |
 | nightly-uistamp | proposed | - | `tools/buildstamp.sh` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -659,6 +660,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eeb254507 12-13 23:36 `Merge agent/earned-rogue2: agent/earned-rogue2` (earned-rogue2)
+- ab16e38e0 12-13 23:35 `Merge branch 'main' into earned-rogue2` (-)
 - a8587d7a2 12-13 23:35 `Merge agent/nightly-uistamp: agent/nightly-uistamp` (nightly-uistamp)
 - e15304383 12-13 23:34 `Merge branch 'main' into nightly-uistamp` (-)
 - a6b34b307 12-13 23:31 `Merge agent/verify-sweep: verify-sweep: dry-run tool for the Verify column, budget advisory, class counts` (verify-sweep)
@@ -667,6 +670,4 @@
 - 3ab856359 12-13 23:29 `Merge branch 'main' into uisec2` (-)
 - 7a93daf94 12-13 23:29 `Merge agent/decisions-draft: decisions-draft: proposed index lines, ADR texts, AGENTS.md blocks, stale statements` (decisions-draft)
 - dff20b2e4 12-13 23:06 `Merge agent/act2-maggot: act2-maggot: open the sealed arrival-room door (Maggot Lair 63), Sorceress shaft GREEN, kit mana for merc.standin` (act2-maggot)
-- 6e8bdfc88 12-13 23:05 `Merge branch 'main' into act2-maggot` (-)
-- 9c9f8015c 12-13 22:54 `Merge agent/earned-trips: earned-trips: fewer scroll-burning field heal trips (tripTownSec, tripHealPct, FieldHealHold)` (earned-trips)
 <!-- statusgen:end -->

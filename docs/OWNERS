@@ -1162,6 +1162,8 @@ internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/loop.go  credit-runner  wiredeliv
 internal/bot/loop.go  live-agent  engagefix
 internal/bot/mercact2hire_test.go  credit-runner  act2tests
+internal/bot/mercclaim.go  credit-runner  earned-rogue2
+internal/bot/mercclaim_test.go  credit-runner  earned-rogue2
 internal/bot/mercclaim_test.go  credit-runner  earnedrogue
 internal/bot/mercclaim_test.go  credit-runner  land019claim
 internal/bot/merchiregate_test.go  credit-runner  w-mercprice
@@ -1200,6 +1202,7 @@ internal/bot/plan_gate_test.go  credit-runner  act2rerun
 internal/bot/plan_gate_test.go  credit-runner  act2sancgate
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playcapsynth_test.go  live-agent  wpark
+internal/bot/playeraction.go  credit-runner  earned-rogue2
 internal/bot/povertyfarm.go  credit-runner  leanloop
 internal/bot/questboard.go  credit-runner  act34auto
 internal/bot/questboard.go  credit-runner  cainfix4
@@ -1210,6 +1213,7 @@ internal/bot/readinessfacts.go  credit-runner  resistpen
 internal/bot/resistbasis_test.go  credit-runner  resistpen
 internal/bot/resource.go  credit-runner  act2sancgate
 internal/bot/resource.go  credit-runner  beltrefill
+internal/bot/resource.go  credit-runner  earned-rogue2
 internal/bot/resource.go  credit-runner  farmgates
 internal/bot/resource.go  credit-runner  leanloop
 internal/bot/resource.go  credit-runner  w-mercprice
@@ -1225,11 +1229,13 @@ internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/roadprobe.go  credit-runner  probes
 internal/bot/roadprobe_test.go  credit-runner  probes
 internal/bot/roguclaim_test.go  credit-runner  w-rogue
+internal/bot/rogueerrand_test.go  credit-runner  earned-rogue2
 internal/bot/routeguard.go  credit-runner  beltrefill
 internal/bot/routeguard.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  act2fixes
 internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
+internal/bot/runner.go  credit-runner  earned-rogue2
 internal/bot/runner.go  credit-runner  navstall
 internal/bot/runner.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  roamloop
@@ -1428,6 +1434,7 @@ internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_loot.go  credit-runner  tidy019
 internal/env/tuning_merc.go  credit-runner  andystage
+internal/env/tuning_merc.go  credit-runner  earned-rogue2
 internal/env/tuning_merc.go  credit-runner  earnedrogue
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
