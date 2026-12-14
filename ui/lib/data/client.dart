@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'errors.dart';
+import 'hmac.dart';
 import 'models.dart';
 import 'sse.dart';
 import 'token.dart';
@@ -61,11 +62,18 @@ class ApiClient {
     String token = '',
     TokenSource? tokenSource,
     this.addrSource,
+    this.verifyBase = false,
     this.timeout = const Duration(seconds: 10),
   }) : _source = tokenSource ?? fixedToken(token),
        _http = HttpClient()..connectionTimeout = const Duration(seconds: 3);
   final String _base;
   final String Function()? addrSource;
+
+  /// True when the address did not come from the owner (the `ui-addr` file or the built-in default): the token then goes
+  /// only to a loopback address whose server first proves it holds the token (`GET /api/hello`), so a stale file or
+  /// another program on the default port gets nothing. An address the owner set (DIDLE_UI_ADDR) is trusted as given.
+  final bool verifyBase;
+  final Set<String> _vouched = {};
 
   /// The address now: [addrSource] (the `ui-addr` file) when it gives one, else the configured address. Asked on every
   /// request, so a bot that restarted on another port is found by the next retry.
@@ -80,8 +88,57 @@ class ApiClient {
   bool _closed = false;
 
   /// The current token, for the few callers that build their own request (the Live view's posts). Never log it.
-  Secret get secret => _source();
+  Secret get secret =>
+      !verifyBase || _vouched.contains(base) ? _source() : const Secret('');
   bool get hasToken => !_source().isEmpty;
+
+  /// The token to send to [base] now: [tok] for a trusted address or a server that proved itself, else none.
+  Future<Secret> _gate(Secret tok) async {
+    if (!verifyBase || tok.isEmpty) return tok;
+    final b = base;
+    if (_vouched.contains(b)) return tok;
+    if (!isLoopbackAddr(b)) return const Secret('');
+    if (!await _hello(b, tok)) return const Secret('');
+    _vouched.add(b);
+    return tok;
+  }
+
+  /// Asks [b] for HMAC(token, nonce) and compares; the token itself is not sent. Any failure is "not proven".
+  Future<bool> _hello(String b, Secret tok) async {
+    try {
+      final r = Random.secure();
+      final nonce = List.generate(
+        16,
+        (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0'),
+      ).join();
+      final rq = await _http
+          .getUrl(
+            Uri.parse(b)
+                .replace(path: '/api/hello', queryParameters: {'n': nonce}),
+          )
+          .timeout(const Duration(seconds: 3));
+      final rs = await rq.close().timeout(const Duration(seconds: 3));
+      if (rs.statusCode != 200) {
+        await rs.drain<void>();
+        return false;
+      }
+      final body = await rs
+          .transform(utf8.decoder)
+          .join()
+          .timeout(const Duration(seconds: 3));
+      final j = jsonDecode(body);
+      final got = j is Map ? j['proof'] : null;
+      final want = hmacSha256Hex(tok.reveal(), 'hello:$nonce');
+      if (got is! String || got.length != want.length) return false;
+      var diff = 0;
+      for (var i = 0; i < want.length; i++) {
+        diff |= got.codeUnitAt(i) ^ want.codeUnitAt(i);
+      }
+      return diff == 0;
+    } on Object {
+      return false;
+    }
+  }
 
   /// The token goes only in the request header, never in the URL, so no proxy or access log of the URL has it.
   Future<HttpClientResponse> _open(
@@ -91,16 +148,22 @@ class ApiClient {
     Secret tok,
     String? lastEventId,
   ) async {
+    tok = await _gate(tok);
     final b = Uri.parse(base);
     final uri = b.replace(
       path: path,
       queryParameters: query == null || query.isEmpty ? null : query,
     );
-    final rq = await _http.getUrl(uri);
-    rq.headers.set('Accept', accept);
-    if (lastEventId != null) rq.headers.set('Last-Event-ID', lastEventId);
-    if (!tok.isEmpty) rq.headers.set(_hdr, '$_scheme ${tok.reveal()}');
-    return rq.close();
+    try {
+      final rq = await _http.getUrl(uri);
+      rq.headers.set('Accept', accept);
+      if (lastEventId != null) rq.headers.set('Last-Event-ID', lastEventId);
+      if (!tok.isEmpty) rq.headers.set(_hdr, '$_scheme ${tok.reveal()}');
+      return await rq.close();
+    } on IOException {
+      _vouched.clear(); // the bot may have restarted elsewhere: prove it again
+      rethrow;
+    }
   }
 
   /// GET with the 401 rule: re-read the token once; retry only when it changed; a second 401 is [unauthorized].
