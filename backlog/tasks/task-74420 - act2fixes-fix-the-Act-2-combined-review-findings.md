@@ -16,6 +16,7 @@ no_milestone: "review fixes"
 branch: agent/act2fixes
 lane: next
 verified: U
+result: "Review findings H1, M1-M7 and Low L1, L5, L6 fixed offline with tests (wpHub inactive-hub skip and next-candidate try, short walk-fault memory, Duriel-untouched gate, staff proof by item, LevelTo pre-check and town hop, gotoAnchor, blind farm goal recheck, hop-area farming flag); unread questspec pre/initial lines removed; H2, L2, L3, L4, L7 not changed. Not verified live; drill rerun needed."
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/waypoints.go"
@@ -44,7 +45,7 @@ Findings of docs/research/act2-combined-review-2026-12-13.md (branch agent/act2r
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 H1 wpHub skips inactive hubs and tries the next
-- [ ] #2 M1 to M7 fixed or documented
-- [ ] #3 Low one-liners
+- [x] #1 H1 wpHub skips inactive hubs and tries the next
+- [x] #2 M1 to M7 fixed or documented
+- [x] #3 Low one-liners
 <!-- AC:END -->
