@@ -117,7 +117,7 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^farm gate: area=74 open=true",
+     "pattern": "farm gate: area=74 open=true",
      "min": 1,
      "why": "every gate part is met (resists 30, cube, staff, Radament, Duriel started, Teleport): the row is open"
     },
@@ -237,7 +237,7 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^farm gate: area=74 open=false parts=resist=0/30",
+     "pattern": "farm gate: area=74 open=false parts=resist=0/30",
      "min": 1,
      "why": "resists 0: the resist part keeps the Sanctuary row closed"
     },
@@ -358,7 +358,7 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^farm gate: area=74 open=true",
+     "pattern": "farm gate: area=74 open=true",
      "min": 1,
      "why": "the quest reader has no Duriel entry (word 0): untouched counts as open, so the row is open (act2fixes M1)"
     },

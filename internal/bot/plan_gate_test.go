@@ -1,7 +1,6 @@
 package bot
 
 import (
-	"log/slog"
 	"os"
 	"path/filepath"
 	"strings"
@@ -131,10 +130,7 @@ func TestFarmGateLine(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var buf strings.Builder
-	old := slog.Default()
-	slog.SetDefault(slog.New(slog.NewTextHandler(&buf, nil)))
-	defer slog.SetDefault(old)
+	drainFarmGate()
 	lastFarmGate.Delete(areaSanctuary)
 	sorc := newGateReading(farmReady(), []d2.Skill{{ID: skTeleportID, Level: 1}}, gateSkillID)
 	hi := &plandata.HeroStats{Fire: 30, Cold: 30, Lightning: 30, MaxLife: 400}
@@ -142,7 +138,7 @@ func TestFarmGateLine(t *testing.T) {
 	p.stepsOpt("normal", PickOptions{Class: "sorceress", Hero: hi, Gate: sorc})
 	p.stepsOpt("normal", PickOptions{Class: "sorceress", Hero: hi, Gate: sorc}) // same answer: no second line
 	p.stepsOpt("normal", PickOptions{Class: "sorceress", Hero: lo, Gate: sorc})
-	out := buf.String()
+	out := strings.Join(drainFarmGate(), "\n")
 	if n := strings.Count(out, "farm gate: area=74 open=true"); n != 1 {
 		t.Errorf("open=true lines: %d, want 1\n%s", n, out)
 	}
