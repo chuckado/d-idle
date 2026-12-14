@@ -30,6 +30,7 @@ internal/bot/vaultkeep	bot/vault
 internal/loot/vault	bot/vault
 internal/lootrules/vault	bot/vault
 internal/town/bulkid	bot/vault
+internal/env/tuning_vault.go	bot/vault
 # the same slice in the other lanes (same area name, the lane's own rules apply)
 internal/watch/vault	api/vault
 internal/watch/etherapi	api/vault

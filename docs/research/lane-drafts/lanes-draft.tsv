@@ -179,6 +179,7 @@ internal/env/tuning_respec.go	bot
 internal/env/tuning_route.go	bot
 internal/env/tuning_senses.go	bot
 internal/env/tuning_town.go	bot
+internal/env/tuning_vault.go	bot
 internal/goals/sim/	bot
 cmd/d2bot/	bot
 cmd/d2arbiter/	bot
