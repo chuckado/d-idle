@@ -19,6 +19,7 @@ card: "uici"
 branch: agent/uici
 lane: next
 verified: U
+result: "ui job (needs changes, continue-on-error, Flutter cloned at ui/.flutter-version, goldens excluded) and a ui-only skip of the Go test steps are in ci.yml; wiring test tools/ci/ui-gates.sh --check-workflow fails on the old tree and passes now. NOT verified on GitHub: no run exists yet; first-run expectations are in docs/ci.md. Promotion is card uici-required, not done."
 owns:
   - ".github/workflows/ci.yml"
   - "docs/ci.md"
@@ -37,6 +38,6 @@ Why: no workflow runs Flutter today, and a ui-only push runs the whole Go test j
 <!-- AC:BEGIN -->
 - [ ] #1 A push that changes only ui/ shows the ui job run and the Go test steps skipped (link the run)
 - [ ] #2 A push that changes only internal/ shows the ui job skipped and the Go test steps run (link the run)
-- [ ] #3 A failing flutter test does not turn main red while the job is non-blocking (continue-on-error is set; say so in docs/ci.md with the promotion rule)
-- [ ] #4 The Windows gate still reads the test-windows package list from ci.yml (python3 -I tools/ci/test_windows_check.py passes)
+- [x] #3 A failing flutter test does not turn main red while the job is non-blocking (continue-on-error is set; say so in docs/ci.md with the promotion rule)
+- [x] #4 The Windows gate still reads the test-windows package list from ci.yml (python3 -I tools/ci/test_windows_check.py passes)
 <!-- AC:END -->
