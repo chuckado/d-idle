@@ -27,13 +27,15 @@ type MercTuning struct {
 	Enabled              int // 1: the bot runs the merc policy (revive, guard input, status); 0: Game.exe and d2d behave as before
 	Auto                 int // 1: the bot claims, hires and revives the mercenary by itself; 0: only the player's orders act (card mercplayer)
 	AutoHire             int // 1: the bot hires and rehires the mercenary by itself (a later unlock); 0: hiring stays the player's
+	ClaimErrandClvl      int // the free Rogue errand (one trip home) leaves at once below this clvl; 0 = never by level
+	ClaimErrandWaitMin   int // ... and at any clvl once the claim has been open this many virtual minutes; 0 = never by wait
 	RevivePursePct       int // an automatic revive may take at most this % of the gold held; 0 = no share limit
 }
 
 func DefaultMercTuning() MercTuning {
 	return MercTuning{ReviveMaxPerHour: 2, ReviveGoldMult: 1, StopDeathsPerHour: 3, StopGoldMult: 5, HireGoldMult: 1,
 		FreeRogueOnly: 0, ReplaceAtAct2: 1, SwapGainPct: 10, ReqStrDex: 1, PotionLifePct: 75, KitReservePct: 100, GoldFarmMaxLevel: 17,
-		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1, Auto: 1, AutoHire: 0, RevivePursePct: 0}
+		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1, Auto: 1, AutoHire: 0, RevivePursePct: 0, ClaimErrandClvl: 20, ClaimErrandWaitMin: 15}
 }
 
 func mercKnobs() []Knob {
@@ -86,6 +88,10 @@ func mercKnobs() []Knob {
 			Desc: "1: the bot hires and rehires the mercenary by itself (the Act 2 hire, the rehire rule and the legacy hire chore). 0 (default): hiring stays the player's, whatever merc.auto says; revive and the free Rogue claim follow merc.auto. Owner decision 2026-12-10: an automated buy-best hire is a later unlock at the Duriel kill (not built yet; nothing lays this knob today)."},
 		{Key: "merc.revivePursePct", Label: "Merc revive share of purse", Unit: "%", Default: 0, Min: 0, Max: 100, NoHandicap: true,
 			Desc: "An AUTOMATIC revive (merc.auto 1) is refused while its price is more than this percent of the gold held (pack plus stash): the 22 revives for 19.4k gold of docs/research/earned-hero-broke-2026-12-10.md passed every other limit. The player's own Revive order ignores it. 0 (default, lab and measured runs: unchanged) = no share limit; the earned automation auto_merc lays 50. U: 50 is a first value, the spec leaves the number to the owner (Q3)."},
+		{Key: "merc.claimErrandClvl", Label: "Free Rogue errand below clvl", Unit: "levels", Default: 20, Min: 0, Max: 99, NoHandicap: true,
+			Desc: "A Normal Act 1 hero in the field whose free Rogue claim is open (Blood Raven dead, no merc ever seen) goes home once at the next safe moment when its clvl is below this; the claim then runs in town. Town trips for chores claim on arrival anyway. 0 = no level trigger."},
+		{Key: "merc.claimErrandWaitMin", Label: "Free Rogue errand wait", Unit: "min", Default: 15, Min: 0, Max: 600, NoHandicap: true,
+			Desc: "The same one trip home at any clvl once the claim has been open this many virtual minutes (counted from the first tick the quest word allowed it), so a hero cannot skip the Rogue for hours. 0 = no wait trigger."},
 		{Key: "merc.enabled", Label: "Merc policy on", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 runs the mercenary policy in the bot (revive, Act 2 hire, merc state for the route guards, status line); 0 leaves the bot exactly as it was. On by default since the 2026-11-02 merc decision (docs/merc-wire.md)."},
 	}

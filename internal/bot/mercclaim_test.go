@@ -133,7 +133,7 @@ func TestMercClaimOfferNeedsBloodRavenAndNoMerc(t *testing.T) {
 }
 
 // The claim order is a town errand like the player's other orders: in the field the hero goes home at a safe moment (the
-// errand trip, Town.ToTown), and not before the order, nor with merc.auto 1 (the claim step walks itself then).
+// errand trip, Town.ToTown), and not before the order, nor with merc.auto 1 (the claim step walks itself then). The automatic errand (rogueerrand_test.go) is off here.
 func TestMercClaimOrderTakesTheHeroHomeLikeAnErrand(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		t.Run(class.String(), func(t *testing.T) {
@@ -142,7 +142,7 @@ func TestMercClaimOrderTakesTheHeroHomeLikeAnErrand(t *testing.T) {
 			q := &fakeQuests{}
 			q.set(task.QBurial, task.QuestState{Stage: task.StageCleared, Ev: task.EvMemory})
 			g := newRig(t)
-			if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.auto": 0}); err != nil {
+			if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.auto": 0, "merc.claimErrandClvl": 0, "merc.claimErrandWaitMin": 0}); err != nil {
 				t.Fatal(err)
 			}
 			g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true, ClaimMerc: func(context.Context) error { return nil }}
