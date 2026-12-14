@@ -534,4 +534,50 @@ void main() {
       );
     });
   });
+
+  test('decodeWidthFor: a scaled decode only where the picture is shown below the source size', () {
+    int? w(double shown, double dpr, int? src) => decodeWidthFor(
+      shownLogicalWidth: shown,
+      devicePixelRatio: dpr,
+      sourceWidth: src,
+    );
+    expect(
+      w(586, 1, 800),
+      586,
+      reason: '1x display, box smaller than the source',
+    );
+    expect(
+      w(586, 2, 800),
+      isNull,
+      reason: 'high-DPI shows it above the source size: full decode',
+    );
+    expect(w(800, 1, 800), isNull);
+    expect(w(900, 1, 800), isNull, reason: 'never upscale in the codec');
+    expect(
+      w(300, 1, null),
+      isNull,
+      reason: 'source size unknown until the first full decode',
+    );
+    expect(w(0, 1, 800), isNull);
+  });
+
+  testWidgets(
+    'decodeFrame with a target width returns a picture of that width (aspect kept)',
+    (t) async {
+      final png = await t.runAsync(() async {
+        final rec = ui.PictureRecorder();
+        Canvas(rec).drawRect(
+          const Rect.fromLTWH(0, 0, 800, 600),
+          Paint()..color = const Color(0xFF204060),
+        );
+        final pic = await rec.endRecording().toImage(800, 600);
+        return (await pic.toByteData(format: ui.ImageByteFormat.png))!.buffer
+            .asUint8List();
+      });
+      final full = await t.runAsync(() => decodeFrame(png!));
+      final small = await t.runAsync(() => decodeFrame(png!, targetWidth: 400));
+      expect((full!.width, full.height), (800, 600));
+      expect((small!.width, small.height), (400, 300));
+    },
+  );
 }
