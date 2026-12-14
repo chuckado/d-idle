@@ -91,6 +91,7 @@ type Hub struct {
 	ladder    atomic.Pointer[func() *MapLadder] // the Loop and queue state the act map shows (SetMapLadder)
 	gl        glanceState                       // sources and sample ring of /api/glance (glance.go); its own mutex
 
+	h264    *VideoCaps                 // the H.264 route of contract 1.7 (SetH264); nil: MJPEG only
 	engine  atomic.Pointer[func() any] // the pending-restart source of /api/config (SetEngineSource)
 	pmu     sync.Mutex                 // guards probes and probeAt; never held with mu
 	probes  []*probe

@@ -1,0 +1,9 @@
+{
+  "comment": "Pinned ffmpeg builds for the bundle's H.264 live video (docs/ffmpeg-packaging.md). The release process fills url, sha256 and sourceUrl; an entry with all three empty is pending, and the bundle then ships without ffmpeg (viewers get MJPEG). Never commit the binary.",
+  "builds": {
+    "darwin-arm64": {"url": "", "sha256": "", "sourceUrl": "", "licence": "LGPL-2.1-or-later (no --enable-gpl, no libx264), h264_videotoolbox", "encoders": ["h264_videotoolbox"]},
+    "darwin-amd64": {"url": "", "sha256": "", "sourceUrl": "", "licence": "LGPL-2.1-or-later (no --enable-gpl, no libx264), h264_videotoolbox", "encoders": ["h264_videotoolbox"]},
+    "windows-amd64": {"url": "", "sha256": "", "sourceUrl": "", "licence": "LGPL-2.1-or-later (no --enable-gpl); hardware encoder h264_mf or none: viewers fall back to MJPEG", "encoders": []},
+    "linux-amd64": {"url": "", "sha256": "", "sourceUrl": "", "licence": "LGPL-2.1-or-later with h264_vaapi, or a GPL build with libx264 (see docs/ffmpeg-packaging.md)", "encoders": ["h264_vaapi"]}
+  }
+}

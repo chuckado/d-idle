@@ -6,6 +6,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"io"
+	"io/fs"
 	"net/http"
 	"os/exec"
 	"strings"
@@ -28,6 +29,10 @@ type Config struct {
 	// Command is a seam for tests; default exec.CommandContext.
 	Command func(ctx context.Context, name string, arg ...string) *exec.Cmd
 	Binary  string // default "ffmpeg"
+	// Backoff bounds the restart delay after an encoder death: 1 s, doubling to this (default 30 s); a run of at least 10 s resets it.
+	Backoff time.Duration
+	// Now is a seam for tests.
+	Now func() time.Time
 	// WaitKey: a joining viewer gets the init segment only and starts at the next keyframe (up to Keyint frames of startup
 	// delay, no lag). Default false sends the current GOP at once: instant start, but a player that does not drop frames
 	// stays behind live by the GOP's age (measured 290 ms extra in docs/research/h264-prototype-2026-12-13.md).
@@ -46,6 +51,12 @@ type Relay struct {
 	gop    [][]byte // fMP4 fragments since the last keyframe
 	starts int
 	bytes  int64
+
+	began    time.Time // when the running encoder started
+	fails    int       // consecutive short runs
+	notUntil time.Time // no restart before this (backoff)
+	closed   bool
+	done     chan struct{} // closed when the running encoder's goroutine ended; nil when none runs
 }
 
 // New validates the options (the ffmpeg arguments are built once so a bad setup fails at start, not on the first viewer).
@@ -68,6 +79,12 @@ func New(c Config) (*Relay, error) {
 	if c.Binary == "" {
 		c.Binary = "ffmpeg"
 	}
+	if c.Backoff <= 0 {
+		c.Backoff = 30 * time.Second
+	}
+	if c.Now == nil {
+		c.Now = time.Now
+	}
 	return &Relay{c: c, subs: map[chan []byte]struct{}{}}, nil
 }
 
@@ -78,9 +95,17 @@ func (r *Relay) Bytes() int64 { r.mu.Lock(); defer r.mu.Unlock(); return r.bytes
 
 var errFull = errors.New("h264: viewer limit reached")
 
-func (r *Relay) join() (chan []byte, [][]byte, func(), error) {
+var (
+	errBackoff = errors.New("no game picture yet, the encoder is restarting")
+	errClosed  = errors.New("h264: closed")
+)
+
+func (r *Relay) join(waitKey bool) (chan []byte, [][]byte, func(), error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	if r.closed {
+		return nil, nil, nil, errClosed
+	}
 	if len(r.subs) >= r.c.MaxViewers {
 		return nil, nil, nil, errFull
 	}
@@ -89,6 +114,9 @@ func (r *Relay) join() (chan []byte, [][]byte, func(), error) {
 		r.timer = nil
 	}
 	if r.cancel == nil {
+		if r.c.Now().Before(r.notUntil) {
+			return nil, nil, nil, errBackoff
+		}
 		ctx, cancel := context.WithCancel(context.Background())
 		if err := r.start(ctx); err != nil {
 			cancel()
@@ -101,7 +129,7 @@ func (r *Relay) join() (chan []byte, [][]byte, func(), error) {
 	var first [][]byte
 	if r.init != nil {
 		first = append(first, r.init)
-		if !r.c.WaitKey {
+		if !waitKey {
 			first = append(first, r.gop...)
 		}
 	}
@@ -134,6 +162,7 @@ func (r *Relay) start(ctx context.Context) error {
 	args, _ := r.c.Options.Args()
 	cmd := r.c.Command(ctx, r.c.Binary, args...)
 	cmd.WaitDelay = 2 * time.Second
+	groupKill(cmd) // ffmpeg and anything it spawned die together; never leaves an orphan
 	out, err := cmd.StdoutPipe()
 	if err != nil {
 		return err
@@ -148,6 +177,9 @@ func (r *Relay) start(ctx context.Context) error {
 		return err
 	}
 	r.starts++
+	r.began = r.c.Now()
+	done := make(chan struct{})
+	r.done = done
 	if in != nil {
 		frames, err := r.c.Frames(ctx)
 		if err != nil {
@@ -173,9 +205,18 @@ func (r *Relay) start(ctx context.Context) error {
 		}()
 	}
 	go func() {
+		defer close(done)
 		defer cmd.Wait()
 		r.pump(ctx, out)
-		r.mu.Lock() // the encoder ended (or was stopped): viewers see EOF, the next join starts a new one
+		r.mu.Lock()           // the encoder ended (or was stopped): viewers see EOF, the next join starts a new one
+		if ctx.Err() == nil { // it died on its own: back off before the next start
+			if r.c.Now().Sub(r.began) >= 10*time.Second {
+				r.fails = 0
+			}
+			d := time.Second << min(r.fails, 6)
+			r.fails++
+			r.notUntil = r.c.Now().Add(min(d, r.c.Backoff))
+		}
 		for ch := range r.subs {
 			close(ch)
 			delete(r.subs, ch)
@@ -236,10 +277,44 @@ func (r *Relay) pump(ctx context.Context, out io.Reader) {
 	})
 }
 
-// Handler serves the stream at any path it is mounted on (the prototype mounts it at /stream.h264, ?fmt=ts is not
-// needed: the format is chosen by Config). Auth is the Authorization: Bearer header, or the d2dview cookie is NOT read here.
+// Info is what /api/config advertises: the resolved encoder name, the frame rate and the keyframe interval.
+func (r *Relay) Info() (encoder string, fps, keyint int) {
+	o := r.c.Options
+	o.defaults()
+	return string(o.Encoder), o.FPS, o.Keyint
+}
+
+// Close stops the encoder (its process group) and waits for it; later joins fail. Safe to call twice.
+func (r *Relay) Close() {
+	r.mu.Lock()
+	r.closed = true
+	if r.timer != nil {
+		r.timer.Stop()
+		r.timer = nil
+	}
+	cancel, done := r.cancel, r.done
+	r.mu.Unlock()
+	if cancel != nil {
+		cancel()
+	}
+	if done != nil {
+		select {
+		case <-done:
+		case <-time.After(5 * time.Second):
+		}
+	}
+}
+
+// Handler serves the stream at any path it is mounted on (the bot mounts /stream.h264, contract 1.7). The caller's gate
+// has already authenticated; Config.Token adds the Bearer check for the standalone prototype. A "token" query parameter
+// is refused whatever the setup: credentials travel in the Authorization header only. "wait-key=0" asks for the current GOP at
+// once; the default (or Config.WaitKey) starts at the next keyframe.
 func (r *Relay) Handler() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		if req.URL.Query().Has("token") {
+			http.Error(w, "send the token in the Authorization header, not in the address", http.StatusBadRequest)
+			return
+		}
 		if r.c.Token != "" {
 			got := strings.TrimPrefix(req.Header.Get("Authorization"), "Bearer ")
 			if subtle.ConstantTimeCompare([]byte(got), []byte(r.c.Token)) != 1 {
@@ -256,13 +331,20 @@ func (r *Relay) Handler() http.Handler {
 			http.Error(w, "no streaming", http.StatusInternalServerError)
 			return
 		}
-		ch, first, leave, err := r.join()
+		waitKey := r.c.WaitKey
+		if v := req.URL.Query().Get("wait-key"); v != "" {
+			waitKey = v != "0"
+		}
+		ch, first, leave, err := r.join(waitKey)
 		if err != nil {
-			code := http.StatusServiceUnavailable
-			if errors.Is(err, errFull) {
-				code = http.StatusTooManyRequests
+			code, msg := http.StatusServiceUnavailable, "no game picture yet"
+			switch {
+			case errors.Is(err, errFull):
+				code, msg = http.StatusTooManyRequests, "too many viewers"
+			case errors.Is(err, exec.ErrNotFound), errors.Is(err, fs.ErrNotExist):
+				code, msg = http.StatusNotImplemented, "ffmpeg is not installed or has no H.264 encoder"
 			}
-			http.Error(w, err.Error(), code)
+			http.Error(w, msg, code)
 			return
 		}
 		defer leave()
@@ -290,7 +372,7 @@ func (r *Relay) Handler() http.Handler {
 				return
 			}
 		}
-		gated := r.c.WaitKey && r.c.Format != TS
+		gated := waitKey && r.c.Format != TS
 		for {
 			select {
 			case <-req.Context().Done():
