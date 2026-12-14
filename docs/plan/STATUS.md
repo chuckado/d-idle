@@ -610,6 +610,16 @@
 | uilaunch | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/libcheck.go`<br>`cmd/didlebundle/main.go` | - |
 | wimpv | proposed | - | `docs/research/windows-libmpv-licence-2026-12-14.md` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
+| lanes | proposed | - | `docs/research/lanes-proposal-2026-12-14.md`<br>`docs/research/lane-drafts/`<br>`backlog/tasks/` | - |
+| lanetags | proposed | - | `backlog/config.yml`<br>`tools/backlog/check.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/new_task.py`<br>`docs/backlog-howto.md` | - |
+| laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md` | - |
+| uiwirecheck | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
+| coordrunbook | proposed | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
+| uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
+| laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
+| lane2-api | proposed | - | `lanes/api/` | - |
+| lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
+| laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -669,6 +679,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f9d521795 12-14 15:03 `Merge agent/lanes: lanes: owner decisions 2026-12-14 recorded (lanedec-01..11 Done), first pilot cards To Do, red-main source verified` (lanes)
+- 932a8baf0 12-14 14:54 `Merge remote-tracking branch 'origin/main' into agent/lanes` (-)
 - a4004fe8c 12-14 14:28 `Merge agent/uidepsfix: uidepsfix: DEPENDENCIES.md stale lines, owner decisions, hangul absent from app` (uidepsfix)
 - 5143b5225 12-14 12:25 `Merge agent/andfix: Merge branch 'main' into andfix` (andfix)
 - 0061afa9e 12-14 12:23 `Merge branch 'main' into andfix` (-)
@@ -677,6 +689,4 @@
 - 4421f10f1 12-14 12:20 `Merge branch 'main' into wimpv` (-)
 - 802410843 12-14 12:20 `Merge branch 'main' into uilinux` (-)
 - 5d8ff80a4 12-14 12:18 `Merge agent/uilaunch: uilaunch: launcher starts the Flutter folder bundle bin/didle-ui/ on linux and windows` (uilaunch)
-- bd151526b 12-14 11:28 `Merge agent/andlog: Merge branch 'main' into andlog` (andlog)
-- 0ec390c5c 12-14 11:26 `Merge branch 'main' into andlog` (-)
 <!-- statusgen:end -->

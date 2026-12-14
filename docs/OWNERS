@@ -146,6 +146,8 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/config.yml  credit-runner  lanetags
+backlog/tasks/  credit-runner  lanes
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md  credit-runner  cardclose3
@@ -512,6 +514,7 @@ docs/automation-unlocks.md  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
 docs/backlog-howto.md  credit-runner  fixeskey
+docs/backlog-howto.md  credit-runner  lanetags
 docs/cheats.md  credit-runner  labstat
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
@@ -647,6 +650,7 @@ docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify2
 docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/labstat-2026-12-13.md  credit-runner  labstat
+docs/probes/lane-pilot-ui.md  live-agent  uipilot
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/m4-act2-andariel-stall-2026-12-10.md  credit-runner  andystall
@@ -728,6 +732,7 @@ docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/cleanup-order-audit-2026-12-11.md  credit-runner  cleanupaudit
 docs/process/coordinator-handoff-2026-12-11.md  credit-runner  handoff2
+docs/process/coordinator-runbook.md  credit-runner  coordrunbook
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  63900
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  finalsteps
@@ -755,6 +760,7 @@ docs/process/handoff-2026-12-12.md  credit-runner  69500
 docs/process/handoff-2026-12-12.md  credit-runner  71700
 docs/process/handoff-2026-12-12.md  credit-runner  handoff3
 docs/process/labdriver-migration.md  credit-runner  labdriver2
+docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/long-rows-switch-2026-12-11.md  credit-runner  longrows
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
@@ -928,6 +934,8 @@ docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
 docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
+docs/research/lane-drafts/  credit-runner  lanes
+docs/research/lanes-proposal-2026-12-14.md  credit-runner  lanes
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
 docs/research/levelplan-four-classes-sme-2026-12-11.md  credit-runner  lp4sme
@@ -1850,6 +1858,11 @@ internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/vault.js  credit-runner  w-tidy1
 internal/watch/web/vault.json  credit-runner  w-tidy1
+lanes/  credit-runner  laneui-claude
+lanes/api/  credit-runner  lane2-api
+lanes/bot/  credit-runner  lane3-bot
+lanes/coordinator/  credit-runner  coordrunbook
+lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  decisions-apply
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  andfix
@@ -1867,8 +1880,11 @@ tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
 tools/backlog/check.py  credit-runner  fixeskey
+tools/backlog/check.py  credit-runner  lanetags
 tools/backlog/new_task.py  credit-runner  fixeskey
+tools/backlog/new_task.py  credit-runner  lanetags
 tools/backlog/test_check.py  credit-runner  fixeskey
+tools/backlog/test_check.py  credit-runner  lanetags
 tools/backlog/test_new_task.py  credit-runner  fixeskey
 tools/buildstamp.sh  credit-runner  buildstamp
 tools/buildstamp.sh  credit-runner  nightly-uistamp
@@ -1876,6 +1892,7 @@ tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  redfix
 tools/ci/check.sh  credit-runner  rowmetrics
+tools/ci/check.sh  credit-runner  uiwirecheck
 tools/ci/docs_hygiene.py  credit-runner  utcdate
 tools/ci/ownscheck.py  credit-runner  utcdate
 tools/ci/test_windows_check.py  credit-runner  redfix
@@ -1946,6 +1963,8 @@ tools/gaming-mode  credit-runner  quietpub
 tools/gaming-mode_test.sh  credit-runner  quietpub
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
+tools/lanes/imports-allow.txt  credit-runner  laneimports
+tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lib/portable.sh  credit-runner  portable
 tools/lib/portable.sh  credit-runner  portable2
 tools/lib/portable_test.sh  credit-runner  portable
@@ -2173,6 +2192,7 @@ tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
+ui/CLAUDE.md  credit-runner  laneui-claude
 ui/DEPENDENCIES.md  credit-runner  h264prod-app
 ui/DEPENDENCIES.md  credit-runner  uideps
 ui/DEPENDENCIES.md  credit-runner  uidepsfix
@@ -2504,9 +2524,11 @@ ui/tools/test_replay.py  credit-runner  uifixture2
 ui/tools/test_replay.py  credit-runner  uifixture3
 ui/tools/test_testkit.py  credit-runner  uisec2
 ui/tools/test_verify_pubcache.py  credit-runner  uipubclean
+ui/tools/test_wirecheck.py  credit-runner  uiwirecheck
 ui/tools/testkit.sh  credit-runner  uisec2
 ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uisec2
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 ui/tools/verify_pubcache.py  credit-runner  uipubclean
+ui/tools/wirecheck.py  credit-runner  uiwirecheck
 # END GENERATED OWNERS
