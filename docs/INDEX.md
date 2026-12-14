@@ -1479,6 +1479,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
+- [earned-act1-baseline-2026-12-14.md](probes/earned-act1-baseline-2026-12-14.md): Earned Act 1 baseline, 2026-12-14 (fresh Paladin and Sorceress to Andariel)
 - [earned-paladin-andariel-2-2026-12-04.md](probes/earned-paladin-andariel-2-2026-12-04.md): Earned Paladin to Andariel, held-out seeds 411-413, 2026-12-04 (card earnedpal) (status: INFORMATIONAL. Stopped early by the owner (decision 2026-12-04: unkitted earned runs are never quality...)
 - [earned-paladin-andariel-accel-2026-12-03.md](probes/earned-paladin-andariel-accel-2026-12-03.md): Earned Paladin to Andariel, accelerated lockstep, seed 13, 2026-12-03 (card earnedandy) (status: current, ONE seed, run stopped by me at game minute 1127 of 3000 (about 72 min wall) because the hero had...)
 - [earned-save-row-2026-12-08.md](probes/earned-save-row-2026-12-08.md): Row from the earned before_andariel save (card earnedsave, 2026-12-08)

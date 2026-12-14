@@ -596,6 +596,7 @@
 | mqreread | proposed | - | `docs/research/merge-queue-reread-2026-12-14.md` | - |
 | earnedpicker | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`internal/bot/farmmodel_test.go` | - |
 | earnedtrips | proposed | - | `internal/resource/town.go`<br>`internal/resource/preengage.go`<br>`internal/resource/types.go`<br>`internal/resource/tuning.go`<br>`internal/resource/sim.go`<br>`internal/resource/sim_test.go`<br>`internal/resource/trips_sim_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/bot/goal.go`<br>`cmd/d2bot/resource_test.go` | - |
+| earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
 | decisions-draft | proposed | - | `docs/research/decisions-draft-2026-12-14.md` | - |
 | uisec2 | proposed | - | `ui/tools/mac.sh`<br>`ui/tools/testkit.sh`<br>`ui/tools/testkit_proxy.py`<br>`ui/tools/test_testkit.py`<br>`docs/ui-test-howto.md`<br>`docs/ui-build.md` | - |
 | earned-rogue2 | proposed | - | `internal/bot/mercclaim.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/bot/rogueerrand_test.go`<br>`internal/bot/playeraction.go`<br>`internal/bot/resource.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_merc.go` | - |
@@ -660,6 +661,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 52f4c4654 12-14 09:37 `Merge agent/earned-baseline: Merge branch 'main' into earned-baseline` (earned-baseline)
+- cf4d864f9 12-14 09:36 `Merge branch 'main' into earned-baseline` (-)
 - 731b0913b 12-14 08:34 `Merge agent/decisions-apply: decisions-apply: decisions index, ADRs 0039-0043 proposed, AGENTS.md blocks, stale statement fixes` (decisions-apply)
 - 04dd7f1c7 12-14 08:33 `Merge branch 'main' into decisions-apply` (-)
 - eeb254507 12-13 23:36 `Merge agent/earned-rogue2: agent/earned-rogue2` (earned-rogue2)
@@ -668,6 +671,4 @@
 - e15304383 12-13 23:34 `Merge branch 'main' into nightly-uistamp` (-)
 - a6b34b307 12-13 23:31 `Merge agent/verify-sweep: verify-sweep: dry-run tool for the Verify column, budget advisory, class counts` (verify-sweep)
 - e0c92f17f 12-13 23:31 `Merge agent/uisec2: uisec2: token file instead of argv for shots, testkit bind race, howto no xattr` (uisec2)
-- dc502fa11 12-13 23:29 `Merge branch 'main' into verify-sweep` (-)
-- 3ab856359 12-13 23:29 `Merge branch 'main' into uisec2` (-)
 <!-- statusgen:end -->
