@@ -648,6 +648,7 @@ docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-npc-presets-2026-12-04.md  credit-runner  townnpcpreset
 docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
+docs/probes/ui-live-video-2026-12-13.md  credit-runner  uilivevideo
 docs/probes/ui-qa-marionette-2026-12-13.md  credit-runner  uiqa
 docs/probes/ui-real-bot-2026-12-13.md  live-agent  uireal2
 docs/probes/ui-window-run-2026-12-13.md  credit-runner  uiwindow
@@ -933,6 +934,7 @@ docs/ui-test-howto.md  credit-runner  uitestkit3
 docs/ui-test-howto.md  credit-runner  uitestkit4
 docs/ui-vault.md  credit-runner  uivaultart
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/ui/window-live/  credit-runner  uilivevideo
 docs/ui/window-rc  credit-runner  uiwindow
 docs/ui/window-rc2  credit-runner  uitestkit3
 docs/ui/window-rc3  credit-runner  uitestkit4

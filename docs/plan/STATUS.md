@@ -570,6 +570,7 @@
 | watchapi2 | proposed | - | `internal/watch/watchapi2.go`<br>`internal/watch/watchapi2_test.go`<br>`internal/watch/glance.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/hub.go`<br>`internal/watch/funwire.go`<br>`internal/watch/serve.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/**`<br>`docs/contracts/watch-api/vq.md` | - |
 | act2review | proposed | - | `docs/research/act2-combined-review-2026-12-13.md` | - |
 | uicontract16 | proposed | - | `ui/lib/data/client.dart`<br>`ui/lib/data/models.dart`<br>`ui/lib/state/why_model.dart`<br>`ui/lib/state/away_model.dart`<br>`ui/lib/state/unlocks_model.dart`<br>`ui/lib/panels/whyline.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/state/scoped_loader.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/test/api_client_test.dart`<br>`ui/test/client_test.dart` | - |
+| uilivevideo | proposed | - | `docs/probes/ui-live-video-2026-12-13.md`<br>`docs/ui/window-live/` | `instance:i4` |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -629,6 +630,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- be7a8ad22 12-13 19:20 `Merge agent/uilivevideo: uilivevideo: real game picture in the release window, CPU measured` (uilivevideo)
+- 168bc2638 12-13 19:18 `Merge branch 'main' into uilivevideo` (-)
 - bc1212c07 12-13 19:06 `Merge agent/uifixture2: agent/uifixture2` (uifixture2)
 - 350a814ef 12-13 19:04 `Merge branch 'main' into uifixture2` (-)
 - b89d7133e 12-13 19:04 `Merge agent/uicontract16: uicontract16: client contract 1.6, server verdict, return peek, death post-mortem` (uicontract16)
@@ -637,6 +640,4 @@
 - 2a856d2d8 12-13 18:58 `Merge branch 'main' into act2review` (-)
 - 48dcb3676 12-13 18:57 `Merge agent/uilicense: uilicense: Plex OFL text in bundle, licence registry, Licences page` (uilicense)
 - 76844630f 12-13 18:55 `Merge branch 'main' into uilicense` (-)
-- ba9e57d9f 12-13 18:55 `Merge remote-tracking branch 'origin/main' into agent/uifixture2` (-)
-- eeec7f593 12-13 18:49 `Merge agent/watchapi2: watchapi2: contract 1.6 verdict, return/automation/unlocks topics, since mode, deathRecords` (watchapi2)
 <!-- statusgen:end -->
