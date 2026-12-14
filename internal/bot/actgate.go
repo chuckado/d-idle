@@ -7,7 +7,9 @@ import (
 	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/gear"
+	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/plandata"
+	"d2lod-bot/internal/quest"
 	"d2lod-bot/internal/questboard"
 )
 
@@ -142,7 +144,7 @@ func (rt *boardRT) actHero(s *d2.Snapshot, bossName string) plandata.ActHero {
 // autoInput is what the auto-start controller reads each tick: the pause and fight state and the hero state that the retry
 // rule of a boss quest compares between attempts (level, body armour, a living merc).
 func (r *Runner) autoInput(snap *d2.Snapshot) questboard.AutoInput {
-	in := questboard.AutoInput{Paused: r.PlayerPauseView().State != PauseRunning, Calm: r.safeToPause(snap), Farming: r.goldFarmOn() || r.boardFarming()}
+	in := questboard.AutoInput{Paused: r.PlayerPauseView().State != PauseRunning, Calm: r.safeToPause(snap), Farming: r.goldFarmOn() || r.boardFarming() || r.goalOnHopArea()}
 	if snap != nil && snap.Player != nil {
 		in.Level = snap.Player.Level
 		in.Torso = snap.Inventory.Equipped(d2.BodyTorso) != nil
@@ -150,6 +152,23 @@ func (r *Runner) autoInput(snap *d2.Snapshot) questboard.AutoInput {
 		in.Gold, in.Kit = releaseWake(snap)
 	}
 	return in
+}
+
+// goalOnHopArea: the running farm or kill goal stands on the area an act hop starts from (Durance of Hate 3 for the red
+// portal). Owner rule 2026-12-10: a bot farming Mephisto must not take the hop, so the goal counts as farming for it.
+func (r *Runner) goalOnHopArea() bool {
+	r.mu.Lock()
+	g, area := r.goal, r.spec.area
+	r.mu.Unlock()
+	if g == nil || (g.Type != goals.FarmArea && g.Type != goals.KillBoss) || area <= 0 {
+		return false
+	}
+	for _, h := range quest.Hops {
+		if h.FromArea == area {
+			return true
+		}
+	}
+	return false
 }
 
 var (

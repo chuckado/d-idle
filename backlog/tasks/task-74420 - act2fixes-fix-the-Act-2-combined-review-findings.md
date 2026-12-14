@@ -27,6 +27,10 @@ owns:
   - "internal/bot/runner.go"
   - "internal/bot/actgate.go"
   - "internal/boss/run.go"
+  - "internal/boss/anchorwalk_test.go"
+  - "internal/bot/observe.go"
+  - "internal/bot/actallowed_test.go"
+  - "internal/bot/plan.go"
   - "data/questspec/act2.json"
 exclusive: []
 contracts: []

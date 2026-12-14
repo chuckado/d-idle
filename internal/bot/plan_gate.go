@@ -16,7 +16,8 @@ import (
 //	"gate": {"quests_cleared": ["horadric_cube"], "quests_open": ["duriel"], "min_clvl": 24, "min_resist": 30, "needs": ["teleport"]}
 //
 // quests_cleared: stage cleared (the objective is met, not necessarily handed in) or later. quests_open: stage below cleared, an untouched quest included (the quest is not finished yet). min_resist: floor
-// of fire, cold and lightning as the char panel reads them. needs: capabilities by name (gateCaps).
+// of fire, cold and lightning as stored (Player.Resist, before any display clamping; equal to the panel in Normal, the only gated
+// difficulty today: a Nightmare or Hell row must convert first, review L1). needs: capabilities by name (gateCaps).
 type StepGate struct {
 	QuestsCleared []string `json:"quests_cleared,omitempty"`
 	QuestsOpen    []string `json:"quests_open,omitempty"`
