@@ -210,7 +210,7 @@ func TestAndarielAntidoteFailureDoesNotEndRun(t *testing.T) {
 func TestAndarielChickenKeepsCharacterAliveWithoutTP(t *testing.T) {
 	f := newFake()
 	f.level, f.area = 30, AreaCatacombs4
-	f.life = 10 // under ChickenPct 12
+	f.life, f.hardcore = 10, true // under ChickenPct 12; hardcore keeps the exit (softcore drinks first, boss_test.go)
 	f.addBoss(Mon{Class: ClassAndariel, Name: "Andariel", Pos: Pt{200, 100}, UniqueNo: -1}, AreaCatacombs4, 100)
 	_, err := run(t, NameAndariel, f, Opts{})
 	if !errors.Is(err, ErrChicken) || f.did("chicken") != 1 {
