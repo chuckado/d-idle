@@ -134,8 +134,8 @@ drill.act2.duriel	Paladin	30	0	29	-	-	0	73558688f901
 drill.act2.duriel	Sorceress	30	0	29	-	-	0	7bade698d797
 drill.act2.duriel.stepexec	Paladin	30	0	29	-	-	0	1f7fe9715f34
 drill.act2.duriel.stepexec	Sorceress	30	0	29	-	-	0	723bba4034e6
-drill.act2.merc.standin	Paladin	30	145	29	-	-	0	4db29b004bd8
-drill.act2.merc.standin	Sorceress	30	145	29	-	-	0	ef1cc219cc3d
+drill.act2.merc.standin	Paladin	30	145	29	-	-	0	b34f2122d77c
+drill.act2.merc.standin	Sorceress	30	145	29	-	-	0	18f3b6482487
 drill.act2.radament	Paladin	24	115	23	-	-	0	24479fda1bbb
 drill.act2.radament	Sorceress	24	115	23	-	-	0	93fdf6758447
 drill.act2.radament.handin	Paladin	24	115	23	-	-	0	c61d17c52a89

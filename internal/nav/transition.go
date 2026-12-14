@@ -299,6 +299,12 @@ func (n *Navigator) Cross(ctx context.Context, t Transition) (err error) {
 		}
 		if !ok && n.badTTL() > 0 && n.fullyKnown() {
 			if target, pocket := n.pocketTarget(o, levelNo); pocket {
+				if n.openPocketDoor(ctx, o, levelNo) { // a sealed room: its shut door first (exit.go)
+					if cleared() {
+						attempt--
+					}
+					continue
+				}
 				n.log.Info("nav: cut off from the gate, stepping to the nearest connected cell", "to", levelNo, "from", o.pos, "cell", target)
 				ok, refused := n.leavePocket(ctx, o, target)
 				if ok {
