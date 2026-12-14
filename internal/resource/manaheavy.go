@@ -97,6 +97,17 @@ func ManaNeedFor(c d2.Class, build string) int {
 	return ManaNeed(c)
 }
 
+// ManaSkillsOpen says whether the build already spends mana at this character level. A build that names the level its
+// mana skills open (belt_mana_from_clvl, e.g. a Paladin whose Blessed Hammer opens at clvl 23) does not before it; a
+// build with no such field, or a mana-heavy one, always does. Data, not a class check (AGENTS.md build flexibility).
+func ManaSkillsOpen(build string, level int) bool {
+	loadManaHeavy()
+	if ManaHeavyBuild(build) {
+		return true
+	}
+	return level >= manaBeltFrom[build]
+}
+
 func (in Input) manaNeed() int { return ManaNeedFor(in.Class, in.Build) }
 
 // PlanForBuild is PlanForDiff with the columns of the build's mana need. A mana-heavy build gets the mana-heavy

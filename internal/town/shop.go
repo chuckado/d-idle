@@ -293,8 +293,9 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 	hpHave := bs.Count[belt.HP] + bs.Count[belt.RV] + belt.PackCount(t.e.Data, s.Inventory, belt.HP)
 	mpHave := bs.Count[belt.MP] + belt.PackCount(t.e.Data, s.Inventory, belt.MP)
 	// The player's own plan (a template or column override) outranks the class default: see ManaBuyRule.ForPlan.
-	manaRule := resource.ManaBuy(manaNeed, resource.FromEnv(*t.e.Tune)).ForPlan(resource.SpecOfEnv(r), band.Capacity(belt.HP, bs.Slots)+band.Capacity(belt.RV, bs.Slots))
+	manaRule := resource.ManaBuyFor(manaNeed, t.build, s.Player.Level, resource.FromEnv(*t.e.Tune)).ForPlan(resource.SpecOfEnv(r), band.Capacity(belt.HP, bs.Slots)+band.Capacity(belt.RV, bs.Slots))
 	// buyKind buys up to limit potions of kind k; it returns true when the visit is over (budget).
+	startGold := max(rep.GoldBefore, s.Player.Gold) // the visit's gold: the kit pass and the fill pass share one cap
 	buyKind := func(k belt.Kind, limit int) (bool, error) {
 		src := k
 		for bought := 0; want[k] > 0 && bought < limit; bought++ {
@@ -325,6 +326,10 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 					t.e.Log.Info("shop: mana potion skipped", "gold", cur.Player.Gold, "price", t.base(it).Cost, "healing", t.healingCarried(cur), "manaNeed", manaNeed)
 					break // little mana use: healing and the kit first
 				}
+			}
+			if ok && floor == 0 && t.overPotionCap(cur, k, startGold, rep.Spent+t.base(it).Cost) {
+				t.e.Log.Info("shop: potion spend cap", "kind", k.String(), "spent", rep.Spent, "price", t.base(it).Cost, "startGold", startGold)
+				break // the kit floor is bought; the rest keeps its share of the gold for the scroll and the repair
 			}
 			if !ok {
 				if _, sold := t.pickPotion(stock, src, band.MaxTier(src), 1<<30); sold {
@@ -364,6 +369,31 @@ func (t *Town) buyPotions(ctx context.Context, npc d2.Unit, floor int, rep *Chor
 		t.logManaRestock(s, mpHave, boughtMana(rep.Bought)-boughtBefore)
 	}
 	return nil
+}
+
+// overPotionCap says a potion purchase would take this visit's potion spend (spentAfter, everything bought this visit) past the knob share of
+// the gold the visit started with, less the portal scroll the pack still lacks. The kit floor is exempt: healing up to
+// HPFirst (belt, pack) and mana up to MPFirst are always bought, so the cap only limits the fill beyond a safe kit.
+// town.potionSpendPct 0 turns it off.
+func (t *Town) overPotionCap(cur *d2.Snapshot, k belt.Kind, startGold, spentAfter int) bool {
+	pct := t.tune().PotionSpendPct
+	if pct <= 0 {
+		return false
+	}
+	r := t.e.Tune.Resource
+	if k == belt.MP {
+		mp := belt.Read(t.e.Data, cur.Inventory).Count[belt.MP] + belt.PackCount(t.e.Data, cur.Inventory, belt.MP)
+		if mp < r.MPFirst {
+			return false
+		}
+	} else if t.healingCarried(cur) < r.HPFirst {
+		return false
+	}
+	room := startGold * pct / 100
+	if n, hasTome := t.scrollCount(cur, "tsc", "tbk"); n == 0 && !hasTome {
+		room = min(room, startGold-r.KitTPGold)
+	}
+	return spentAfter > room
 }
 
 // boughtMana counts the mana potions in a ChoreReport.Bought map.
