@@ -330,3 +330,41 @@ func TestHubFailureTriesTheNextHub(t *testing.T) {
 		t.Fatalf("dead row memory too short: %v", f)
 	}
 }
+
+// LevelTo's reachability pre-check knows the hub route: it must not ban a target travelTo reaches (review M3).
+func TestUnreachableKnowsTheHubRoute(t *testing.T) {
+	g := hubRig(t, map[int]bool{4: true, 3: true, 1: true})
+	snap, _ := g.w.snapshot()
+	if why := g.r.unreachable(context.Background(), snap, 13); why != "" {
+		t.Fatalf("hub route refused: %s", why)
+	}
+	g.r.loop.wp.failed[wpKey{0, 3}] = g.r.e.Clock.Now().Add(time.Hour)
+	g.r.loop.wp.failed[wpKey{0, 1}] = g.r.e.Clock.Now().Add(time.Hour)
+	if why := g.r.unreachable(context.Background(), snap, 13); why == "" {
+		t.Fatal("every hub failed lately: no route")
+	}
+}
+
+// A hero in a level without a waypoint and a target without one leaves by town portal when the act town has a walk to it
+// (review M7: a tomb to Halls of the Dead 3).
+func TestTravelTownPortalForATargetWithoutWaypoint(t *testing.T) {
+	q := &fakeQuests{}
+	g := campaignRig(t, q, 12)
+	g.mover.routeFn = func(from, to int) ([]int, error) {
+		if from == 1 && to == 13 {
+			return []int{13}, nil
+		}
+		return nil, errors.New("no exit to that level")
+	}
+	g.w.set(func(w *world) {
+		w.area = 8
+		w.items = append(w.items, d2.Unit{ID: 900, Type: d2.TypeItem, Class: 5, Item: &d2.Item{Where: d2.ContInventory}})
+	})
+	g.r.poll()
+	if err := g.r.travelTo(context.Background(), 13); err != nil {
+		t.Fatalf("%v: %s", err, g.w.log())
+	}
+	if g.w.count("totown") != 1 {
+		t.Fatalf("calls: %s", g.w.log())
+	}
+}
