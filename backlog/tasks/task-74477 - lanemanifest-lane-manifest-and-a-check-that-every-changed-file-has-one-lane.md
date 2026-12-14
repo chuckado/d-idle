@@ -24,6 +24,7 @@ owns:
   - "tools/ci/check.sh"
 exclusive: []
 contracts: []
+result: "tools/lanes/lanes.tsv (draft manifest + optional area field), check.py (--lane-of, --list, FAIL on unmatched/malformed/duplicate, WARN on two code lanes and card label mismatch), test_check.py (12 tests), wired into tools/ci/check.sh hygiene. Offline; not verified live (no game involved)."
 ---
 
 ## Description
@@ -34,9 +35,9 @@ Why: lanes are path ownership, so one file must say which lane every path belong
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 python3 -I tools/lanes/check.py exits 0 on main and prints the lane of every changed file of the branch
-- [ ] #2 Adding a new top-level file that no rule matches makes tools/ci/check.sh --hygiene-only exit 1 and name the file (test in tools/lanes/test_check.py)
-- [ ] #3 A branch that changes ui/ and internal/bot/ gets a WARN line naming both lanes; a branch that changes ui/ only gets none (test)
-- [ ] #4 tools/lanes/check.py --lane-of <path> and --list <lane> work, so a lane session can ask what it owns
-- [ ] #5 The manifest accepts an optional third field area per path and ignores it for lane checks: a sample line with an area (ui/lib/panels/<TAB>ui<TAB>panels) gives the same lane answers as without it, and a line with a malformed area (upper case, a space or a fourth field) makes check.py exit 1 and name the line (both cases in tools/lanes/test_check.py)
+- [x] #1 python3 -I tools/lanes/check.py exits 0 on main and prints the lane of every changed file of the branch
+- [x] #2 Adding a new top-level file that no rule matches makes tools/ci/check.sh --hygiene-only exit 1 and name the file (test in tools/lanes/test_check.py)
+- [x] #3 A branch that changes ui/ and internal/bot/ gets a WARN line naming both lanes; a branch that changes ui/ only gets none (test)
+- [x] #4 tools/lanes/check.py --lane-of <path> and --list <lane> work, so a lane session can ask what it owns
+- [x] #5 The manifest accepts an optional third field area per path and ignores it for lane checks: a sample line with an area (ui/lib/panels/<TAB>ui<TAB>panels) gives the same lane answers as without it, and a line with a malformed area (upper case, a space or a fourth field) makes check.py exit 1 and name the line (both cases in tools/lanes/test_check.py)
 <!-- AC:END -->
