@@ -9,22 +9,26 @@ import (
 	"strings"
 )
 
-// The Flutter window (ui/, ADR 0038) travels in the bundle as bin/didle-ui.app (macOS, shipped) or bin/didle-ui[.exe]
-// (Windows, Linux: the name is reserved, nothing builds it yet, U). When it is there the launcher opens it instead of a
+// The Flutter window (ui/, ADR 0038) travels in the bundle as bin/didle-ui.app (macOS, shipped) or as the folder
+// bin/didle-ui/ holding didle-ui[.exe] with its libs and data beside it (Linux, Windows; owner decision 2026-12-14; nothing
+// builds the folder yet, U). When it is there the launcher opens it instead of a
 // browser tab; DIDLE_NO_UI=1 keeps the browser. The app gets the dashboard address and the PATH of the token file
 // (DIDLE_UI_ADDR, DIDLE_UI_TOKEN_FILE), never the token itself, so it is in no argv or environment dump.
 const relUIApp = "bin/didle-ui"
 
-// uiAppPath is the app inside the bundle rooted at root, "" when the bundle has none.
+// uiAppPath is the app inside the bundle rooted at root, "" when the bundle has none. Linux and Windows want the
+// executable inside the folder bin/didle-ui/ (a plain file of that name is not a bundle and is ignored).
 func uiAppPath(root, goos string) string {
 	p := filepath.Join(root, filepath.FromSlash(relUIApp))
 	switch goos {
 	case "darwin":
 		p += ".app"
 	case "windows":
-		p += ".exe"
+		p = filepath.Join(p, "didle-ui.exe")
+	default:
+		p = filepath.Join(p, "didle-ui")
 	}
-	if _, err := os.Stat(p); err != nil {
+	if fi, err := os.Stat(p); err != nil || fi.IsDir() != (goos == "darwin") {
 		return ""
 	}
 	return p
@@ -94,21 +98,32 @@ func (d deps) openUI(base, tokenFile string) bool {
 	addr := base
 	vars := []string{"DIDLE_UI_ADDR=" + addr, "DIDLE_UI_TOKEN_FILE=" + tokenFile}
 	name, args, env := app, []string(nil), append(append([]string(nil), d.Environ...), vars...)
+	dir := filepath.Dir(app) // libs and data sit next to the binary
+	if goos == "linux" {
+		if lr := CheckLibs(app, filepath.Join(dir, "lib"), d.Getenv("LD_LIBRARY_PATH"), systemDirs()); !lr.OK() {
+			if d.Stderr != nil {
+				fmt.Fprintf(d.Stderr, "didle: %s; opening the browser instead\n", lr.MessageFor("the d.idle app"))
+			}
+			return false
+		}
+	}
 	if goos == "darwin" {
+		dir = ""
 		// open(1) activates a running copy instead of starting a second window. --env needs macOS 10.15 or later (S: man page).
 		name, args, env = "open", []string{"-a", app, "--env", vars[0], "--env", vars[1]}, nil
 	}
 	run := d.RunUI
 	if run == nil {
-		run = func(name string, args, env []string) error {
+		run = func(name string, args, env []string, dir string) error {
 			c := exec.Command(name, args...)
+			c.Dir = dir
 			if env != nil {
 				c.Env = env
 			}
 			return c.Start()
 		}
 	}
-	if err := run(name, args, env); err != nil {
+	if err := run(name, args, env, dir); err != nil {
 		if d.Stderr != nil {
 			fmt.Fprintf(d.Stderr, "didle: could not start the app (%v); opening the browser instead\n", err)
 		}
