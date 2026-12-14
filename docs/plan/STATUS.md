@@ -579,6 +579,7 @@
 | tokenfix | proposed | - | `internal/watch/gate_test.go`<br>`cmd/d2dview/main.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/uiaddr.go`<br>`cmd/didlebundle/uiaddr_test.go`<br>`cmd/didlebundle/uiapp.go`<br>`internal/watch/http_answer.go`<br>`internal/watch/rebind.go`<br>`internal/watch/rebind_test.go`<br>`internal/watch/serve.go`<br>`internal/watch/serve_test.go`<br>`ui/lib/app.dart`<br>`ui/lib/data/client.dart`<br>`ui/lib/data/hmac.dart`<br>`ui/lib/data/token.dart`<br>`ui/lib/main.dart`<br>`ui/test/token_handshake_test.dart`<br>`docs/contracts/watch-api/vq.md` | - |
 | labstat | proposed | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/setup_test.go`<br>`tools/provingground/scenarios/labstat.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/labstat-2026-12-13.md`<br>`docs/cheats.md` | `fork-branch:didle/labstat-ext`<br>`d2d-lab-binary` |
 | uivideocpu | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/video_panel_test.dart`<br>`docs/research/video-cpu-2026-12-13.md`<br>`docs/research/data/video-cpu/` | - |
+| h264prod-sign | proposed | - | `tools/macsign.sh`<br>`tools/macapp.sh`<br>`tools/macsign_test.sh`<br>`tools/macapp_test.sh`<br>`tools/macnotarize.sh`<br>`tools/macnotarize_test.sh`<br>`release/macos/ffmpeg.manifest`<br>`docs/ui-build.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -638,6 +639,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 102d52f0b 12-13 20:32 `Merge agent/h264prod-sign: h264prod-sign: macsign nested frameworks inside-out, hardened audit, ffmpeg hook, notarize dry run` (h264prod-sign)
+- 6df0bc86c 12-13 20:30 `Merge branch 'main' into h264prod-sign` (-)
 - ecaaa3c43 12-13 20:25 `Merge agent/tokenfix: tokenfix: handshake before sending the token, remove token files on exit, login page not argv, HMAC cookie, Host gate` (tokenfix)
 - f1967a38d 12-13 20:23 `Merge branch 'main' into tokenfix` (-)
 - 19ab46947 12-13 20:19 `Merge agent/h264proto: h264proto: fMP4/TS H.264 relay package, h264serve test server, media_kit experiment (unwired)` (h264proto)
@@ -646,6 +649,4 @@
 - 4bd0de2c3 12-13 20:00 `Merge agent/uivideocpu: uivideocpu: repaint only the picture, scaled decode at shown size, video CPU doc` (uivideocpu)
 - b7e34e7df 12-13 19:59 `Merge branch 'main' into uivideocpu` (-)
 - f8e6802a0 12-13 19:58 `Merge branch 'main' into tokenfix` (-)
-- a0b79df42 12-13 19:48 `Merge agent/labstat: labstat: pre.resists SETUP verb, probe rows, fork lab verb doc` (labstat)
-- bd32ab22c 12-13 19:47 `Merge agent/fixeskey: fixeskey: card key fixes: main-red for the queue's fix-red lane` (fixeskey)
 <!-- statusgen:end -->
