@@ -20,6 +20,7 @@ owns:
   - "docs/research/merge-queue-reread-2026-12-14.md"
 exclusive: []
 contracts: []
+result: "Re-read doc written: verdict KEEP WITH FIXES. B1 fixed; H1, H3, L2 partly; M4 not fixed (accepted). New: two High (one-per-red skipped on the exit-5 path; forgeable owner token with no deny rule), six Medium, one Low. Branch tests run unchanged in a scratch copy (19 and 70 pass); probe findings observed with the fake queue fixtures, the rest from reading; one warm gate run measured (12.1 s), cold compile not measured; no live FIXRED merge, nothing verified live. Not build-specific."
 ---
 
 ## Description
@@ -30,6 +31,6 @@ Why: owner decision 14 (2026-12-14): the fixes for the first review were reporte
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/merge-queue-reread-2026-12-14.md says fixed, partly or not fixed for each finding of the first review (B1, H1 to H3, M1 to M4, L1, L2) with file:line and the scenario tried
-- [ ] #2 The doc ranks the new issues (Blocker/High/Medium/Low), reports the test runs and concludes SAFE TO KEEP, KEEP WITH FIXES or REVERT
+- [x] #1 docs/research/merge-queue-reread-2026-12-14.md says fixed, partly or not fixed for each finding of the first review (B1, H1 to H3, M1 to M4, L1, L2) with file:line and the scenario tried
+- [x] #2 The doc ranks the new issues (Blocker/High/Medium/Low), reports the test runs and concludes SAFE TO KEEP, KEEP WITH FIXES or REVERT
 <!-- AC:END -->
