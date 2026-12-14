@@ -363,8 +363,42 @@ class _VaultPanelState extends State<VaultPanel> {
 
   VaultModel get m => widget.model;
 
+  /// Id of the selected item: the detail pane and the selection follow the item through a data refresh, not its index.
+  String? _selId;
+
+  @override
+  void initState() {
+    super.initState();
+    _cursor.addListener(_cursorMoved);
+    m.addListener(_resync);
+  }
+
+  @override
+  void didUpdateWidget(VaultPanel old) {
+    super.didUpdateWidget(old);
+    if (old.model != m) {
+      old.model.removeListener(_resync);
+      m.addListener(_resync);
+    }
+  }
+
+  void _cursorMoved() {
+    final i = _cursor.value;
+    _selId = i != null && i < m.items.length ? m.items[i].id : null;
+  }
+
+  /// After a re-read the same item may sit at another index (or be gone): keep the selection on its id.
+  void _resync() {
+    final id = _selId;
+    if (id == null || m.state != VaultState.ok) return;
+    final i = m.items.indexWhere((e) => e.id == id);
+    _cursor.value = i < 0 ? null : i;
+  }
+
   @override
   void dispose() {
+    m.removeListener(_resync);
+    _cursor.removeListener(_cursorMoved);
     _timer?.cancel();
     _focus.dispose();
     if (widget.scroll == null) _scroll.dispose();
@@ -390,7 +424,8 @@ class _VaultPanelState extends State<VaultPanel> {
 
   void _select(int? i) {
     _cellDown = true;
-    _setCursor(i);
+    // A second click on the selected item closes its detail pane.
+    _setCursor(i != null && _cursor.value == i ? null : i);
   }
 
   /// Pointer hover only previews the tooltip; it never changes the selection.
@@ -540,13 +575,58 @@ class _VaultPanelState extends State<VaultPanel> {
                 ),
               if (m.tabs.isNotEmpty) _tabStrip(t),
               SizedBox(height: t.space('x3')),
-              Expanded(child: _body(t)),
+              Expanded(child: _bodyWithPane(t)),
             ],
           ),
         ),
       ),
     );
   }
+
+  /// The grid, plus the detail pane of the selected item: beside the grid when the panel is wide, over its bottom edge when
+  /// narrow so the grid is never squeezed. Read-only: it shows the tooltip card and offers no verb.
+  Widget _bodyWithPane(Tokens t) => LayoutBuilder(
+    builder: (c, box) => ValueListenableBuilder<int?>(
+      valueListenable: _cursor,
+      builder: (c, i, _) {
+        final it = i != null && i < m.items.length && m.state == VaultState.ok
+            ? m.items[i]
+            : null;
+        if (it == null) return _body(t);
+        final pane = _DetailPane(
+          key: ValueKey('vault-detail-${it.id}'),
+          model: m,
+          item: it,
+          frozen: widget.frozenGlow,
+          onClose: () => _setCursor(null),
+        );
+        if (box.maxWidth >= 720) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _body(t)),
+              SizedBox(width: t.space('x4')),
+              SizedBox(width: 300, child: pane),
+            ],
+          );
+        }
+        return Stack(
+          children: [
+            Positioned.fill(child: _body(t)),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: box.maxHeight * 0.5),
+                child: pane,
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
 
   Widget _tabStrip(Tokens t) => Padding(
     padding: EdgeInsets.only(top: t.space('x3')),
@@ -986,6 +1066,76 @@ class VaultTipCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Full details of the selected item: the tooltip card (shown at once from the list row, then from the item reply) and a
+/// close button. No verbs; gear decisions stay in the game.
+class _DetailPane extends StatefulWidget {
+  const _DetailPane({
+    super.key,
+    required this.model,
+    required this.item,
+    required this.onClose,
+    this.frozen,
+  });
+  final VaultModel model;
+  final VaultItem item;
+  final VoidCallback onClose;
+  final double? frozen;
+  @override
+  State<_DetailPane> createState() => _DetailPaneState();
+}
+
+class _DetailPaneState extends State<_DetailPane> {
+  late VaultTip _tip = VaultTip.fromItem(widget.item);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.model.tip(widget.item).then((t) {
+      if (mounted) setState(() => _tip = t);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    return Container(
+      key: const ValueKey('vault-detail'),
+      decoration: BoxDecoration(
+        color: t.color('panel'),
+        borderRadius: BorderRadius.circular(t.radius('md')),
+        border: Border.all(color: t.color('line')),
+      ),
+      child: Stack(
+        children: [
+          SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(28, 28, 28, 28),
+            child: VaultTipCard(tip: _tip, frozen: widget.frozen),
+          ),
+          Positioned(
+            top: 4,
+            right: 4,
+            child: GestureDetector(
+              key: const ValueKey('vault-detail-close'),
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onClose,
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Text(
+                  'X',
+                  style: TextStyle(
+                    color: t.color('textDim'),
+                    fontSize: t.type('body'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
