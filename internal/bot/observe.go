@@ -940,9 +940,13 @@ func (r *Runner) updateCharacter(s *d2.Snapshot) {
 		}
 	}
 	r.mu.Lock()
+	blind := r.char.Level == 0
 	r.char = c
 	r.act0 = p.Act
 	r.mu.Unlock()
+	if blind && c.Level > 0 {
+		r.recheckGoalAct()
+	}
 }
 
 // qualityValue multiplies a base price into a rough market value. A crude estimate: UNVERIFIED, tune against real prices.

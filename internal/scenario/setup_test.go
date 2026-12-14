@@ -228,3 +228,39 @@ func TestKitExtraAfterTheKit(t *testing.T) {
 		t.Errorf("kit_extra without a tier: %v", err)
 	}
 }
+
+// pre.resists becomes ledgered `debug stat 39..46` verbs on two classes, tagged as a stat write; a zero field writes nothing and
+// an out-of-range value is refused naming the resist.
+func TestResistsSetup(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		pre := Pre{HeroProfile: HeroBanked, Resists: &ResistSet{Fire: 30, Cold: 31, Lightning: 32, MaxCold: 5}}
+		su, err := BuildSetup(Scenario{ID: "x.res", Pre: pre}, class, 3)
+		if err != nil {
+			t.Fatalf("%s: %v", class, err)
+		}
+		var lines []string
+		for _, v := range su.Verbs {
+			if strings.HasPrefix(v.Line, "debug stat ") {
+				lines = append(lines, v.Line)
+				if v.Reason == "" {
+					t.Errorf("%s: %q has no reason", class, v.Line)
+				}
+			}
+		}
+		want := []string{"debug stat 39 30", "debug stat 41 32", "debug stat 43 31", "debug stat 44 5"}
+		if !slices.Equal(lines, want) {
+			t.Errorf("%s: verbs %v, want %v", class, lines, want)
+		}
+		if !slices.Contains(su.Tags, "stat-write") || !slices.Contains(su.Tags, "CHEATED") {
+			t.Errorf("%s: tags %v", class, su.Tags)
+		}
+		pre.Resists = &ResistSet{Poison: 201}
+		if _, err := BuildSetup(Scenario{ID: "x.res", Pre: pre}, class, 3); err == nil || !strings.Contains(err.Error(), "poison") {
+			t.Errorf("%s: out of range accepted or unnamed: %v", class, err)
+		}
+		pre.Resists = &ResistSet{}
+		if su, _ := BuildSetup(Scenario{ID: "x.res", Pre: pre}, class, 3); slices.Contains(su.Tags, "stat-write") {
+			t.Errorf("%s: empty resists tagged as a write", class)
+		}
+	}
+}

@@ -831,13 +831,17 @@ func (r *Runner) resolveArea(g goals.Goal) (int, error) {
 
 // actAllowed: configured acts plus the act the character currently stands in.
 func (r *Runner) actAllowed(act int) bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.actAllowedLocked(act)
+}
+
+func (r *Runner) actAllowedLocked(act int) bool {
 	for _, a := range r.cfg.Acts {
 		if a == act {
 			return true
 		}
 	}
-	r.mu.Lock()
-	defer r.mu.Unlock()
 	if r.char.Level == 0 {
 		return true // no snapshot seen yet: act0 is its zero value, not the hero's act (act2summoner: a farm goal started before the first poll failed for an act 2 hero)
 	}
@@ -865,3 +869,26 @@ func (r *Runner) LastStep() time.Time {
 }
 
 type exploreFail struct{ n, kills int }
+
+// recheckGoalAct runs once the first snapshot arrives (wasBlind: r.char had no level before). A farm or kill goal that
+// compile accepted blind (actAllowed lets every act through until a snapshot is seen) is refused now with the message Start
+// would have given: without it the travel tried hubs of a closed act until the memories expired and never said why.
+func (r *Runner) recheckGoalAct() {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	g := r.goal
+	if g == nil || (g.Type != goals.FarmArea && g.Type != goals.KillBoss) || r.spec.area <= 0 {
+		return
+	}
+	act := r.d.Plan.Act(r.spec.area)
+	if act <= 0 || r.actAllowedLocked(act) {
+		return
+	}
+	msg := fmt.Sprintf("%s is in act %d; the bot cannot change acts yet", r.areaName(r.spec.area), act)
+	r.e.Log.Warn("goal refused at the first snapshot", "why", msg)
+	r.goal = nil
+	r.gen++
+	r.stopped = true
+	r.setLocked(StateIdle, msg)
+	r.cancelLocked(errStop)
+}

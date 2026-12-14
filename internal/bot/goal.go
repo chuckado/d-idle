@@ -1478,7 +1478,7 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 						return context.Cause(ctx)
 					}
 					r.e.Log.Info("wp: not usable", "from", cur, "to", w, "err", err)
-					r.loop.wp.failed[wpKey{diffOf(snap), w}] = r.e.Clock.Now().Add(wpFailedFor)
+					r.noteWpFailed(snap, w, err)
 					continue
 				}
 				if err := r.waitArea(ctx, w, 30*time.Second); err != nil {
@@ -1568,7 +1568,7 @@ func (r *Runner) wpOnly(ctx context.Context, cur, target int) bool {
 	// Save and Exit) does not know the waypoint active; a failure is remembered like any other waypoint failure.
 	if err := r.d.Mover.TakeWaypoint(ctx, target); err != nil {
 		r.e.Log.Info("wp: not usable", "from", cur, "to", target, "err", err)
-		r.loop.wp.failed[wpKey{diffOf(snap), target}] = r.e.Clock.Now().Add(wpFailedFor)
+		r.noteWpFailed(snap, target, err)
 		return false
 	}
 	if err := r.waitArea(ctx, target, 30*time.Second); err != nil {
@@ -1578,15 +1578,13 @@ func (r *Runner) wpOnly(ctx context.Context, cur, target int) bool {
 	return true
 }
 
-// townHopForWaypoint leaves a field or dungeon level by town portal when no walk reaches target but its waypoint does:
+// townHopForWaypoint leaves a field or dungeon level by town portal when no walk reaches target but a way from the act town
+// does (its waypoint, a hub waypoint or a walk; review M7: a tomb to Halls of the Dead 3):
 // the Canyon of the Magi has no exit from the desert, only the waypoint, and a hero standing in the Ancient Tunnels
 // (no waypoint there) had "no route from 65 to 46" and the quest chunk parked (drill.act2.duriel.stepexec Paladin 11,
 // 2026-12-13). In town the next pass takes the waypoint (wpOnly). It reports whether the hero is now in town.
 func (r *Runner) townHopForWaypoint(ctx context.Context, cur, target int) bool {
-	if r.d.Town == nil || r.d.Plan.IsTown(cur) || r.d.Plan.Waypoints[cur] || !r.d.Plan.Waypoints[target] || !r.e.Tune.Nav.UseWaypoints {
-		return false
-	}
-	if r.deadNow() || !r.resInput(r.latest()).HasTP {
+	if r.deadNow() || !r.townHopOK(r.latest(), cur, target) {
 		return false
 	}
 	r.e.Log.Info("travel: no walk to a waypoint-only area, leaving by town portal first", "from", r.areaName(cur), "to", r.areaName(target))
@@ -1609,33 +1607,103 @@ func (r *Runner) wpHub(ctx context.Context, cur, target int) bool {
 		return false
 	}
 	snap := r.latest()
+	cands := r.hubCandidates(snap, cur, target)
+	for i, c := range cands {
+		if i >= wpHubTries || ctx.Err() != nil {
+			break
+		}
+		if err := r.d.Mover.TakeWaypoint(ctx, c.w); err != nil {
+			r.e.Log.Info("wp: hub not usable", "from", cur, "to", c.w, "err", err)
+			r.noteWpFailed(snap, c.w, err)
+			continue
+		}
+		if err := r.waitArea(ctx, c.w, 30*time.Second); err != nil {
+			return false
+		}
+		r.markTouched(snap, cur, c.w)
+		return true
+	}
+	return false
+}
+
+type hubCand struct{ w, n int }
+
+// hubCandidates lists the waypoints worth a trip from cur (a waypoint level) to a target that has none: a known walk to
+// target, not failed lately, not known inactive (unknown counts as allowed, a town always works); fewest hops first.
+func (r *Runner) hubCandidates(snap *d2.Snapshot, cur, target int) []hubCand {
 	r.loop.wp.init()
-	best, bestN := 0, 1<<30
+	active, known := r.activeWaypoints(snap)
+	var cands []hubCand
 	for w := range r.d.Plan.Waypoints {
 		if w == cur || w == target || !r.d.Plan.Waypoints[w] || r.e.Clock.Now().Before(r.loop.wp.failed[wpKey{diffOf(snap), w}]) {
 			continue
+		}
+		if known && !active[w] && !r.d.Plan.IsTown(w) {
+			continue // a waypoint the hero never touched: the panel click does nothing
 		}
 		hops, err := r.d.Mover.Route(w, target)
 		if err != nil || len(hops) == 0 {
 			continue
 		}
-		if len(hops) < bestN || (len(hops) == bestN && w < best) {
-			best, bestN = w, len(hops)
+		cands = append(cands, hubCand{w, len(hops)})
+	}
+	sort.Slice(cands, func(i, j int) bool {
+		if cands[i].n != cands[j].n {
+			return cands[i].n < cands[j].n
+		}
+		return cands[i].w < cands[j].w
+	})
+	return cands
+}
+
+// actTownOf is the town of the act of area (0: none known).
+func (r *Runner) actTownOf(area int) int {
+	if _, ok := r.d.Plan.Areas[area]; !ok {
+		return 0
+	}
+	act := r.d.Plan.Act(area)
+	for a, ar := range r.d.Plan.Areas {
+		if ar.Town && ar.Act == act && act != 0 {
+			return a
 		}
 	}
-	if best == 0 {
+	return 0
+}
+
+// townWayTo: from the act town of cur there is a way to target (a walk, its waypoint, or a hub waypoint).
+func (r *Runner) townWayTo(snap *d2.Snapshot, cur, target int) bool {
+	town := r.actTownOf(cur)
+	if town == 0 || town == cur {
 		return false
 	}
-	if err := r.d.Mover.TakeWaypoint(ctx, best); err != nil {
-		r.e.Log.Info("wp: hub not usable", "from", cur, "to", best, "err", err)
-		r.loop.wp.failed[wpKey{diffOf(snap), best}] = r.e.Clock.Now().Add(wpFailedFor)
+	if hops, err := r.d.Mover.Route(town, target); err == nil && len(hops) > 0 {
+		return true
+	}
+	if !r.e.Tune.Nav.UseWaypoints || !r.d.Plan.Waypoints[town] {
 		return false
 	}
-	if err := r.waitArea(ctx, best, 30*time.Second); err != nil {
+	return r.d.Plan.Waypoints[target] || len(r.hubCandidates(snap, town, target)) > 0
+}
+
+// otherWay answers "does travelTo have a way besides a plain walk from cur to target" without moving: the target's
+// waypoint, a hub waypoint, or the town portal and a way from town. LevelTo's
+// reachability pre-check asks it so it does not ban a target that travelTo can reach.
+func (r *Runner) otherWay(snap *d2.Snapshot, cur, target int) bool {
+	pl := r.d.Plan
+	if r.e.Tune.Nav.UseWaypoints && pl.Waypoints[cur] {
+		if pl.Waypoints[target] || len(r.hubCandidates(snap, cur, target)) > 0 {
+			return true
+		}
+	}
+	return r.townHopOK(snap, cur, target)
+}
+
+// townHopOK: the town portal is possible now and leads to a way to target.
+func (r *Runner) townHopOK(snap *d2.Snapshot, cur, target int) bool {
+	if r.d.Town == nil || r.d.Plan.IsTown(cur) || snap == nil || snap.Player == nil || !r.resInput(snap).HasTP {
 		return false
 	}
-	r.markTouched(snap, cur, best)
-	return true
+	return r.townWayTo(snap, cur, target)
 }
 
 // wpActTown takes the waypoint to the town of target's act when target lies in another act and nothing else reaches it
