@@ -15,7 +15,9 @@ ordinal: 68764000
 card: "lanes"
 branch: agent/lanes
 lane: now
-verified: U
+verified: offline
+result: "Proposal docs/research/lanes-proposal-2026-12-14.md with plan corrections, lane classes, numbers, pilot, how to run it, sources and 12 open questions; draft manifest and lanegraph.py reproduce the numbers (0 unmatched files, 10 layering violations); draft lane files for ui, api, bot, core and the coordinator; 11 decision cards, 8 pilot cards, 4 placeholders created. Research and card batch only: no lane is live, nothing is enforced. Not verified live (no game involved); the workspace tool commands and the Linux run of the Flutter tests are unverified, listed in section 16."
+evidence: "python3 -I docs/research/lane-drafts/lanegraph.py on agent/lanes: files no rule matches: 0; layering violations among internal/ packages: 10 edges; code branches: 1499. Backlog.md timings from a throwaway clone (board export 0.8 s off, 42.7 s on). Five headless claude runs for the CLAUDE.md loading rules."
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"
   - "docs/research/lane-drafts/"
@@ -32,8 +34,8 @@ Why: the owner asked to split d.idle into session lanes (UI, bot, backend, coord
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/lanes-proposal-2026-12-14.md gives lane path lists, file counts and the cross-lane import edges, each tagged V or U
-- [ ] #2 python3 -I docs/research/lane-drafts/lanegraph.py reproduces the numbers from the draft manifest and reports zero unmatched files
-- [ ] #3 The proposal has Plan corrections, Sources, How to run it and OPEN QUESTIONS FOR THE OWNER sections
-- [ ] #4 Draft lane CLAUDE.md files and the coordinator runbook draft exist under docs/research/lane-drafts/
+- [x] #1 docs/research/lanes-proposal-2026-12-14.md gives lane path lists, file counts and the cross-lane import edges, each tagged V or U
+- [x] #2 python3 -I docs/research/lane-drafts/lanegraph.py reproduces the numbers from the draft manifest and reports zero unmatched files
+- [x] #3 The proposal has Plan corrections, Sources, How to run it and OPEN QUESTIONS FOR THE OWNER sections
+- [x] #4 Draft lane CLAUDE.md files and the coordinator runbook draft exist under docs/research/lane-drafts/
 <!-- AC:END -->
