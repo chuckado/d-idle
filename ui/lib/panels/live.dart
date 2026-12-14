@@ -177,7 +177,6 @@ class LivePanel extends StatelessWidget {
         SizedBox(height: t.space('x1')),
         Text(vm.actionMsg, style: dim),
       ],
-      if (unlocks != null) ...[gap, unlocks!],
     ];
     if (wide) {
       return Row(
@@ -190,6 +189,7 @@ class LivePanel extends StatelessWidget {
               children: [
                 if (video != null) ...[video!, gap],
                 if (why != null) ...[why, gap],
+                if (unlocks != null) ...[unlocks!, gap],
                 _feed(t, dim),
               ],
             ),
@@ -210,8 +210,10 @@ class LivePanel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ...head,
-        if (video != null) ...[gap, video!],
+        // narrow: the video is tall, so the status line and the automation summary sit above it to stay above the fold
         if (why != null) ...[gap, why],
+        if (unlocks != null) ...[gap, unlocks!],
+        if (video != null) ...[gap, video!],
         gap,
         ...stats,
         gap,

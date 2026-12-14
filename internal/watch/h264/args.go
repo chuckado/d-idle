@@ -1,5 +1,6 @@
-// Package h264 is the PROTOTYPE of an H.264 live video route for the watch viewer (card h264proto, docs/research/h264-prototype-2026-12-13.md).
-// It is additive: internal/watch's MJPEG /stream is untouched and nothing here is wired into the bot yet. One shared ffmpeg
+// Package h264 is the H.264 live video route of the watch viewer (contract 1.7 in docs/contracts/watch-api/vq.md;
+// prototype and measurements: docs/research/h264-prototype-2026-12-13.md). It is additive: internal/watch's MJPEG
+// /stream is untouched and stays the fallback. One shared ffmpeg
 // encodes the instance picture; every viewer gets the same bytes as fragmented MP4 or MPEG-TS over a plain HTTP response.
 package h264
 
@@ -30,6 +31,9 @@ const (
 	Videot Encoder = "videotoolbox"
 )
 
+// DefaultKeyint is the keyframe interval in frames (about 0.5 s at 25 fps): a late viewer with wait-key waits at most this long.
+const DefaultKeyint = 12
+
 // Options describe one encoder process. Exactly one source is used: Frames (JPEG pictures piped to ffmpeg's stdin, for
 // the d2dview tap or any CaptureFunc), Display (ffmpeg x11grab of an instance's private display) or Input (raw ffmpeg
 // input arguments, for tests and the lavfi test pattern).
@@ -40,7 +44,7 @@ type Options struct {
 	FromFrames bool
 
 	FPS     int // default 25: the game's native rate, never lower (owner rule 2026-12-13)
-	Keyint  int // default FPS (one keyframe per second)
+	Keyint  int // default DefaultKeyint
 	Format  Format
 	Encoder Encoder
 	CRF     int // x264 quality (lower is better); default 26
@@ -55,7 +59,7 @@ func (o *Options) defaults() {
 		o.FPS = 25
 	}
 	if o.Keyint <= 0 {
-		o.Keyint = o.FPS
+		o.Keyint = DefaultKeyint
 	}
 	if o.Format == "" {
 		o.Format = FMP4
@@ -88,7 +92,9 @@ func (o Options) Args() ([]string, error) {
 	}
 	switch {
 	case o.FromFrames:
-		a = append(a, "-f", "image2pipe", "-framerate", fps, "-c:v", "mjpeg", "-i", "-")
+		// Wall-clock stamps: the tap's rate is not exactly ours (and a still scene may send fewer), so the fps filter below
+		// resamples to a steady rate instead of playing frames at the nominal one (which would drift behind live).
+		a = append(a, "-use_wallclock_as_timestamps", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-i", "-")
 	case o.Display != "":
 		a = append(a, "-f", "x11grab", "-draw_mouse", "0", "-framerate", fps, "-i", o.Display)
 	case len(o.Input) > 0:
@@ -96,14 +102,16 @@ func (o Options) Args() ([]string, error) {
 	default:
 		return nil, fmt.Errorf("h264: no source (set Display, Input or FromFrames)")
 	}
+	// even sides (yuv420p), steady rate
+	pre := "fps=" + fps + ",scale=trunc(iw/2)*2:trunc(ih/2)*2,"
 	switch o.Encoder {
 	case X264:
-		a = append(a, "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency",
+		a = append(a, "-vf", pre+"format=yuv420p", "-c:v", "libx264", "-preset", "ultrafast", "-tune", "zerolatency",
 			"-profile:v", "main", "-crf", strconv.Itoa(o.CRF), "-g", key, "-keyint_min", key, "-sc_threshold", "0", "-bf", "0")
 	case VAAPI:
-		a = append(a, "-vf", "format=nv12,hwupload", "-c:v", "h264_vaapi", "-profile:v", "main", "-qp", strconv.Itoa(o.CRF-2), "-g", key, "-bf", "0")
+		a = append(a, "-vf", pre+"format=nv12,hwupload", "-c:v", "h264_vaapi", "-profile:v", "main", "-qp", strconv.Itoa(o.CRF-2), "-g", key, "-bf", "0")
 	case Videot:
-		a = append(a, "-vf", "format=yuv420p", "-c:v", "h264_videotoolbox", "-realtime", "1", "-profile:v", "main", "-b:v", "1500k", "-g", key, "-bf", "0")
+		a = append(a, "-vf", pre+"format=yuv420p", "-c:v", "h264_videotoolbox", "-realtime", "1", "-profile:v", "main", "-b:v", "1500k", "-g", key, "-bf", "0")
 	default:
 		return nil, fmt.Errorf("h264: unknown encoder %q", o.Encoder)
 	}

@@ -9,10 +9,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../effects/budget.dart';
-import '../live_view/overlay.dart';
 import '../state/video_model.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
+import 'video_parts.dart';
 
 /// Turns JPEG bytes into a picture; tests pass a fake. The default (null) decodes at the size the picture is shown at.
 typedef FrameDecoder = Future<ui.Image> Function(Uint8List bytes);
@@ -214,7 +214,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
         .push<void>(
           PageRouteBuilder<void>(
             opaque: true,
-            pageBuilder: (c, _, _) => _FullView(
+            pageBuilder: (c, _, _) => FullVideoView(
               tick: _tick,
               picture: _picture,
               onClose: () => Navigator.of(c).pop(),
@@ -264,23 +264,23 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
           if (_m.reconnecting || _m.stalled)
             Align(
               alignment: Alignment.topCenter,
-              child: _chip(
+              child: videoChip(
                 t,
                 _m.stalled
                     ? 'No new frames. Reconnecting...'
                     : 'Reconnecting...',
               ),
             ),
-          if (_info) _overlay(context, t),
+          if (_info) videoInfoOverlay(context, t),
         ],
       ),
       VideoState.live ||
-      VideoState.connecting => _note(t, 'Connecting to the game video...'),
-      VideoState.noFeed => _note(t, 'No game video. ${_m.detail}'),
+      VideoState.connecting => videoNote(t, 'Connecting to the game video...'),
+      VideoState.noFeed => videoNote(t, 'No game video. ${_m.detail}'),
       VideoState.error => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _note(t, 'Game video failed. ${_m.detail}'),
+          videoNote(t, 'Game video failed. ${_m.detail}'),
           SizedBox(height: t.space('x2')),
           PanelButton(
             'Retry',
@@ -291,7 +291,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
           ),
         ],
       ),
-      VideoState.stopped => _note(
+      VideoState.stopped => videoNote(
         t,
         'Game video paused while the window is hidden.',
       ),
@@ -306,64 +306,6 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
         border: big ? null : Border.all(color: t.color('line')),
       ),
       child: inner,
-    );
-  }
-
-  Widget _chip(Tokens t, String text) => Container(
-    margin: EdgeInsets.all(t.space('x2')),
-    padding: EdgeInsets.symmetric(
-      horizontal: t.space('x2'),
-      vertical: t.space('x1'),
-    ),
-    decoration: BoxDecoration(
-      color: t.color('inset').withValues(alpha: 0.85),
-      borderRadius: BorderRadius.circular(t.radius('sm')),
-    ),
-    child: Semantics(
-      liveRegion: true,
-      label: text,
-      child: ExcludeSemantics(
-        child: Text(
-          text,
-          style: TextStyle(color: t.color('warn'), fontSize: t.type('small')),
-        ),
-      ),
-    ),
-  );
-
-  Widget _overlay(BuildContext context, Tokens t) {
-    final o = LiveOverlayScope.of(context);
-    if (o == null) return const SizedBox.shrink();
-    final small = TextStyle(color: t.color('text'), fontSize: t.type('small'));
-    return Align(
-      alignment: Alignment.bottomLeft,
-      child: Container(
-        key: const ValueKey('video-overlay'),
-        width: double.infinity,
-        padding: EdgeInsets.all(t.space('x2')),
-        color: t.color('inset').withValues(alpha: 0.72),
-        child: ExcludeSemantics(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${o.name}  ${o.line}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: small.copyWith(color: t.color('gold')),
-              ),
-              if (o.activity.isNotEmpty)
-                Text(
-                  o.activity,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: small,
-                ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
@@ -416,23 +358,12 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
       ],
     );
   }
-
-  Widget _note(Tokens t, String msg) => Semantics(
-    liveRegion: true,
-    label: msg,
-    child: ExcludeSemantics(
-      child: Text(
-        msg,
-        textAlign: TextAlign.center,
-        style: TextStyle(color: t.color('textDim'), fontSize: t.type('small')),
-      ),
-    ),
-  );
 }
 
-/// Fullscreen route: the same picture on the whole window; Escape or the Close button closes it.
-class _FullView extends StatelessWidget {
-  const _FullView({
+/// Fullscreen route (also used by the H.264 panel): the same picture on the whole window; Escape or Close leaves it.
+class FullVideoView extends StatelessWidget {
+  const FullVideoView({
+    super.key,
     required this.tick,
     required this.picture,
     required this.onClose,

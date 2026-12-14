@@ -4,6 +4,8 @@ import (
 	"archive/tar"
 	"archive/zip"
 	"compress/gzip"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -26,6 +28,9 @@ type Inputs struct {
 	Libs                       []string
 	Licenses                   string
 	UIDir                      string // optional (darwin only): a built, signed Flutter didle-ui.app tree; goes to bin/didle-ui.app with its symlinks
+	FFmpeg                     string // optional: the ffmpeg binary of the H.264 live video (docs/ffmpeg-packaging.md); goes to bin/ffmpeg[.exe]
+	FFmpegSHA256               string // optional: the sha256 the FFmpeg file must have (the pinned entry of data/ffmpeg/manifest.json)
+	FFmpegSource               string // public https URL of the source of that exact build (the LGPL offer); required with FFmpeg
 	Overlay                    string // folder with excel/*.txt: the d.idle table fragments (data/overlay/didle-v1), goes to d2d/overlay
 	D2DRepo, D2DCommit, D2DTag string
 	BotRepo, BotCommit, BotTag string
@@ -38,12 +43,13 @@ var (
 
 // Layout of the folder, the same names cmd/didlebundle/layout.go looks for.
 const (
-	relDidle = "didle"
-	relBot   = "bin/d2bot"
-	relTap   = "bin/d2dview"
-	relD2D   = "d2d/d2d"
-	relLibs  = "d2d/lib"
-	relLic   = "licenses"
+	relDidle  = "didle"
+	relBot    = "bin/d2bot"
+	relTap    = "bin/d2dview"
+	relD2D    = "d2d/d2d"
+	relFFmpeg = "bin/ffmpeg"
+	relLibs   = "d2d/lib"
+	relLic    = "licenses"
 	// relOverlay sits inside d2d/ on purpose: d2d is a top-level name every installed launcher's update allow-list and swap
 	// already know, so a bundle with the overlay can still be installed by an older launcher.
 	relOverlay = "d2d/overlay"
@@ -78,6 +84,9 @@ func (in Inputs) validate() error {
 		if fi, err := os.Stat(l); err != nil || !fi.Mode().IsRegular() {
 			return fmt.Errorf("--lib %q is not a file", l)
 		}
+	}
+	if err := in.validateFFmpeg(); err != nil {
+		return err
 	}
 	if err := in.validateUI(); err != nil {
 		return err
@@ -151,6 +160,15 @@ func Assemble(in Inputs) (err error) {
 			return err
 		}
 	}
+	if in.FFmpeg != "" {
+		name := relFFmpeg
+		if in.OS == "windows" {
+			name += ".exe"
+		}
+		if err = put(in.FFmpeg, name, 0o755); err != nil {
+			return err
+		}
+	}
 	if in.UIDir != "" {
 		if err = copyUIApp(in.UIDir, filepath.Join(in.Out, relUIApp)); err != nil {
 			return err
@@ -182,11 +200,11 @@ This bundle contains these programs.
   - %s (the game engine), GPL-3.0-or-later, our modified version of d2decomped by psi29a.
     %s
     The build recipe is in that commit.
-Third-party libraries and their licences are in licenses/. The libraries in %s are loaded by d2d at run time
+%sThird-party libraries and their licences are in licenses/. The libraries in %s are loaded by d2d at run time
 and can be replaced by a build of your own.
 You can get the source of everything in this bundle at the addresses above. We keep these addresses available for as
 long as we offer this bundle and for at least three years after we last distribute it.
-`, in.Version, nDidle, nBot, nTap, ref(in.BotRepo, in.BotTag, in.BotCommit), nD2D, ref(in.D2DRepo, in.D2DTag, in.D2DCommit), libDir+"/")
+`, in.Version, nDidle, nBot, nTap, ref(in.BotRepo, in.BotTag, in.BotCommit), nD2D, ref(in.D2DRepo, in.D2DTag, in.D2DCommit), ffmpegText(in), libDir+"/")
 }
 
 func VersionText(in Inputs) string {
@@ -358,4 +376,59 @@ func copyInto(w io.Writer, path string) error {
 	defer src.Close()
 	_, err = io.Copy(w, src)
 	return err
+}
+
+// ffmpegLicence is the licence text a bundle with ffmpeg must carry in licenses/ (the release process provides it with the build).
+const ffmpegLicence = "FFmpeg-LICENSE.txt"
+
+var sha256RE = regexp.MustCompile(`^[0-9a-f]{64}$`)
+
+// validateFFmpeg checks the optional ffmpeg inputs: a file, the pinned sha256 when given, a public source URL and the
+// licence text. Without --ffmpeg nothing else of the ffmpeg flags may be set.
+func (in Inputs) validateFFmpeg() error {
+	if in.FFmpeg == "" {
+		if in.FFmpegSHA256 != "" || in.FFmpegSource != "" {
+			return errors.New("--ffmpeg-sha256 and --ffmpeg-source need --ffmpeg")
+		}
+		return nil
+	}
+	fi, err := os.Stat(in.FFmpeg)
+	if err != nil || !fi.Mode().IsRegular() {
+		return fmt.Errorf("--ffmpeg %q is not a file", in.FFmpeg)
+	}
+	if in.FFmpegSHA256 != "" {
+		if !sha256RE.MatchString(in.FFmpegSHA256) {
+			return fmt.Errorf("--ffmpeg-sha256 must be 64 lowercase hex digits")
+		}
+		f, err := os.Open(in.FFmpeg)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		h := sha256.New()
+		if _, err := io.Copy(h, f); err != nil {
+			return err
+		}
+		if got := hex.EncodeToString(h.Sum(nil)); got != in.FFmpegSHA256 {
+			return fmt.Errorf("--ffmpeg %q has sha256 %s, the pinned one is %s", in.FFmpeg, got, in.FFmpegSHA256)
+		}
+	}
+	if !strings.HasPrefix(in.FFmpegSource, "https://") {
+		return errors.New("--ffmpeg-source must be the public https URL of the source of that ffmpeg build (the LGPL offer)")
+	}
+	if fi, err := os.Stat(filepath.Join(in.Licenses, ffmpegLicence)); err != nil || !fi.Mode().IsRegular() {
+		return fmt.Errorf("--licenses %q must hold %s when --ffmpeg is given", in.Licenses, ffmpegLicence)
+	}
+	return nil
+}
+
+func ffmpegText(in Inputs) string {
+	if in.FFmpeg == "" {
+		return ""
+	}
+	name := "bin/ffmpeg"
+	if in.OS == "windows" {
+		name += ".exe"
+	}
+	return "  - " + name + " (encodes the live H.264 video), a separate program under its own licence (licenses/" + ffmpegLicence + ").\n    Source of this exact build: " + in.FFmpegSource + "\n"
 }

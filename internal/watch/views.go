@@ -451,29 +451,30 @@ func (h *Hub) Uptime() UptimeView {
 
 // ConfigView is GET /api/config: what the page needs to find the answer route.
 type ConfigView struct {
-	Schema      string `json:"schema"`
-	AnswerBase  string `json:"answerBase,omitempty"`
-	AnswerPort  int    `json:"answerPort,omitempty"`
-	FadeSec     int    `json:"fadeSec"`
-	FrameURL    string `json:"frameUrl,omitempty"`   // the viewer's frame stream, empty when there is no game
-	Build       string `json:"build,omitempty"`      // this viewer's build id, for the stream monitor's header
-	PalFeedURL  string `json:"palFeedUrl,omitempty"` // the lossless feed (palfeed.go), empty while the knob is off
-	Currency    bool   `json:"currency,omitempty"`   // the page shows the balance strip (d.idle mode)
-	Contract    string `json:"contract"`             // the API contract version a native client checks (additive changes only within one major)
-	ContractMin string `json:"contractMin"`          // the oldest contract this server still honours
-	Engine      any    `json:"engine,omitempty"`     // present only while the engine is about to restart (charsel.EngineView)
+	Schema      string     `json:"schema"`
+	AnswerBase  string     `json:"answerBase,omitempty"`
+	AnswerPort  int        `json:"answerPort,omitempty"`
+	FadeSec     int        `json:"fadeSec"`
+	FrameURL    string     `json:"frameUrl,omitempty"`   // the viewer's frame stream, empty when there is no game
+	Build       string     `json:"build,omitempty"`      // this viewer's build id, for the stream monitor's header
+	PalFeedURL  string     `json:"palFeedUrl,omitempty"` // the lossless feed (palfeed.go), empty while the knob is off
+	Currency    bool       `json:"currency,omitempty"`   // the page shows the balance strip (d.idle mode)
+	Contract    string     `json:"contract"`             // the API contract version a native client checks (additive changes only within one major)
+	ContractMin string     `json:"contractMin"`          // the oldest contract this server still honours
+	Video       *VideoCaps `json:"video,omitempty"`      // H.264 stream capability (contract 1.7); absent: use frameUrl (MJPEG)
+	Engine      any        `json:"engine,omitempty"`     // present only while the engine is about to restart (charsel.EngineView)
 }
 
 // Contract and ContractMin: major.minor of the watch API. Minor grows with every additive change (a new field, route
-// or event topic); major changes only with a breaking one. 1.1: contract fields, change-event topics, item tipText. 1.2: vault, quests and alerts topics, /api/log seq and since, the engine block, choice words.  1.3: the glance topic also fires when the needs rows of the pluggable sources change. 1.4: the event stream honours Last-Event-ID (or ?since=) and replays the retained bumps, hello gains resumed or gap on a reconnect. 1.5: GET /api/update/status gains channel (the bundle updater's release channel, stable or rc). 1.6: GET /api/glance gains verdict and verdictReason, the event stream names the topics return, automation and unlocks, GET /api/return gains deathRecords and the since=<seconds> window (never a look).
+// or event topic); major changes only with a breaking one. 1.1: contract fields, change-event topics, item tipText. 1.2: vault, quests and alerts topics, /api/log seq and since, the engine block, choice words.  1.3: the glance topic also fires when the needs rows of the pluggable sources change. 1.4: the event stream honours Last-Event-ID (or ?since=) and replays the retained bumps, hello gains resumed or gap on a reconnect. 1.5: GET /api/update/status gains channel (the bundle updater's release channel, stable or rc). 1.6: GET /api/glance gains verdict and verdictReason, the event stream names the topics return, automation and unlocks, GET /api/return gains deathRecords and the since=<seconds> window (never a look). 1.7: GET /api/config gains video (the H.264 capability) and GET /stream.h264 serves fragmented MP4 (docs/contracts/watch-api/vq.md).
 const (
-	Contract    = "1.6"
+	Contract    = "1.7"
 	ContractMin = "1.0"
 )
 
 func (h *Hub) Config() ConfigView {
 	return ConfigView{Schema: configSchema, AnswerBase: strings.TrimRight(h.cfg.AnswerBase, "/"), AnswerPort: h.cfg.AnswerPort,
-		FadeSec: h.cfg.Cat.Config.FadeSec, FrameURL: h.cfg.FrameURL, PalFeedURL: h.palFeedURL(), Build: h.build, Currency: h.cur.Load() != nil, Contract: Contract, ContractMin: ContractMin, Engine: h.engineState()}
+		FadeSec: h.cfg.Cat.Config.FadeSec, FrameURL: h.cfg.FrameURL, PalFeedURL: h.palFeedURL(), Build: h.build, Currency: h.cur.Load() != nil, Contract: Contract, ContractMin: ContractMin, Video: h.h264, Engine: h.engineState()}
 }
 
 // SetEngineSource tells /api/config where to read a pending restart from (nil result: running). Call before serving.

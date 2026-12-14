@@ -4,11 +4,14 @@ import (
 	"bytes"
 	"context"
 	"encoding/binary"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"os/exec"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -198,13 +201,13 @@ func TestArgs(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := strings.Join(a, " ")
-	for _, want := range []string{"x11grab", "-framerate 25", "-tune zerolatency", "-preset ultrafast", "-g 25", "-bf 0", "frag_every_frame"} {
+	for _, want := range []string{"x11grab", "-framerate 25", "-tune zerolatency", "-preset ultrafast", "-g 12", "-bf 0", "frag_every_frame"} {
 		if !strings.Contains(s, want) {
 			t.Errorf("missing %q in %s", want, s)
 		}
 	}
 	v, _ := Options{Display: ":1", FPS: 30, Format: TS, Stat: func(string) (os.FileInfo, error) { return nil, nil }}.Args()
-	if s := strings.Join(v, " "); !strings.Contains(s, "h264_vaapi") || !strings.Contains(s, "mpegts") || !strings.Contains(s, "-g 30") {
+	if s := strings.Join(v, " "); !strings.Contains(s, "h264_vaapi") || !strings.Contains(s, "mpegts") || !strings.Contains(s, "-g 12") {
 		t.Errorf("vaapi/ts args: %s", s)
 	}
 	f, _ := Options{FromFrames: true}.Args()
@@ -286,5 +289,156 @@ func TestWaitKeyStartsAtKeyframe(t *testing.T) {
 	}
 	if !isKeyFragment(firstFrag) {
 		t.Fatal("first fragment of a WaitKey viewer is not a keyframe")
+	}
+}
+
+func TestChooseEncoder(t *testing.T) {
+	list := func(names ...string) func(context.Context, string, ...string) ([]byte, error) {
+		return func(context.Context, string, ...string) ([]byte, error) {
+			s := " V..... mpeg4  MPEG-4\n A..... aac  AAC\n"
+			for _, n := range names {
+				s += " V....D " + n + " enc\n"
+			}
+			return []byte(s), nil
+		}
+	}
+	have := func(string) (os.FileInfo, error) { return nil, nil }
+	none := func(string) (os.FileInfo, error) { return nil, os.ErrNotExist }
+	for _, c := range []struct {
+		goos  string
+		names []string
+		stat  func(string) (os.FileInfo, error)
+		want  Encoder
+	}{
+		{"darwin", []string{"h264_videotoolbox", "libx264"}, none, Videot},
+		{"darwin", []string{"libx264"}, none, X264},
+		{"linux", []string{"h264_vaapi", "libx264"}, have, VAAPI},
+		{"linux", []string{"h264_vaapi", "libx264"}, none, X264}, // no render node
+		{"windows", []string{"h264_videotoolbox"}, have, ""},
+		{"linux", nil, have, ""},
+	} {
+		got, err := ChooseEncoder("ffmpeg", c.goos, "", list(c.names...), c.stat)
+		if got != c.want || (c.want == "") != (err != nil) {
+			t.Errorf("%s %v: got %q err %v, want %q", c.goos, c.names, got, err, c.want)
+		}
+	}
+	if _, err := ChooseEncoder("ffmpeg", "linux", "", func(context.Context, string, ...string) ([]byte, error) { return nil, errors.New("boom") }, have); err == nil {
+		t.Error("a binary that fails to list must be an error")
+	}
+}
+
+func TestFindFFmpeg(t *testing.T) {
+	d := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(d, "bin"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	name := "ffmpeg"
+	if runtime.GOOS == "windows" {
+		name += ".exe"
+	}
+	p := filepath.Join(d, "bin", name)
+	os.WriteFile(p, []byte("x"), 0o755)
+	if got, err := FindFFmpeg("", d); err != nil || got != p {
+		t.Errorf("next to exe: %q %v", got, err)
+	}
+	if got, err := FindFFmpeg(p, ""); err != nil || got != p {
+		t.Errorf("explicit: %q %v", got, err)
+	}
+	if _, err := FindFFmpeg(filepath.Join(d, "nope"), ""); err == nil {
+		t.Error("a missing explicit path must fail")
+	}
+	t.Setenv("PATH", t.TempDir())
+	if _, err := FindFFmpeg("", t.TempDir()); err == nil {
+		t.Error("no ffmpeg anywhere must fail")
+	}
+}
+
+func TestQueryTokenRefusedAndWaitKeyParam(t *testing.T) {
+	r := newRelay(t, "")
+	srv := httptest.NewServer(r.Handler())
+	defer srv.Close()
+	if resp, _ := http.Get(srv.URL + "?token=x"); resp.StatusCode != 400 {
+		t.Fatalf("token in the address: %d", resp.StatusCode)
+	}
+	first, err := http.Get(srv.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer first.Body.Close()
+	time.Sleep(300 * time.Millisecond)
+	late, err := http.Get(srv.URL + "?wait-key=1") // the default relay bursts; the parameter overrides it
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer late.Body.Close()
+	var types []string
+	readBoxes(late.Body, 1<<20, func(typ string, b []byte) bool {
+		types = append(types, typ)
+		return len(types) < 2
+	})
+	if len(types) != 2 {
+		t.Fatalf("init only expected first, got %v", types)
+	}
+}
+
+func TestMissingFFmpegIs501(t *testing.T) {
+	r, err := New(Config{Options: Options{Input: []string{"-i", "x"}, Encoder: X264}, Binary: filepath.Join(t.TempDir(), "no-such-ffmpeg"), Linger: 50 * time.Millisecond})
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(r.Handler())
+	defer srv.Close()
+	resp, _ := http.Get(srv.URL)
+	if resp.StatusCode != 501 {
+		t.Fatalf("status %d", resp.StatusCode)
+	}
+}
+
+func TestBackoffAfterEncoderDeath(t *testing.T) {
+	now := time.Unix(1000, 0)
+	r, err := New(Config{Options: Options{Input: []string{"-i", "x"}, Encoder: X264}, Command: func(ctx context.Context, _ string, _ ...string) *exec.Cmd {
+		return exec.CommandContext(ctx, os.Args[0], "-test.run=TestHelperExit") // ends at once
+	}, Linger: 50 * time.Millisecond, Now: func() time.Time { return now }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(r.Handler())
+	defer srv.Close()
+	resp, _ := http.Get(srv.URL)
+	io.Copy(io.Discard, resp.Body) // EOF: the encoder died
+	resp.Body.Close()
+	time.Sleep(100 * time.Millisecond)
+	if resp, _ := http.Get(srv.URL); resp.StatusCode != 503 {
+		t.Fatalf("inside the backoff: %d", resp.StatusCode)
+	}
+	if r.Starts() != 1 {
+		t.Fatalf("starts %d", r.Starts())
+	}
+	now = now.Add(2 * time.Second)
+	resp, _ = http.Get(srv.URL)
+	resp.Body.Close()
+	if r.Starts() != 2 {
+		t.Fatalf("no restart after the backoff: %d", r.Starts())
+	}
+}
+
+func TestHelperExit(t *testing.T) {}
+
+func TestCloseKillsEncoder(t *testing.T) {
+	r := newRelay(t, "")
+	srv := httptest.NewServer(r.Handler())
+	defer srv.Close()
+	resp, _ := http.Get(srv.URL)
+	io.ReadFull(resp.Body, make([]byte, 16))
+	defer resp.Body.Close()
+	done := make(chan struct{})
+	go func() { r.Close(); close(done) }()
+	select {
+	case <-done:
+	case <-time.After(6 * time.Second):
+		t.Fatal("Close did not return")
+	}
+	if resp2, _ := http.Get(srv.URL); resp2.StatusCode != 503 {
+		t.Fatalf("join after Close: %d", resp2.StatusCode)
 	}
 }
