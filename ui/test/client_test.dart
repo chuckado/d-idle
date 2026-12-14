@@ -90,7 +90,7 @@ void main() {
       throwsA(isA<ContractMismatch>()),
     );
     expect(
-      () => checkContract(ApiConfig({'contract': '1.9', 'contractMin': '1.6'})),
+      () => checkContract(ApiConfig({'contract': '1.9', 'contractMin': '1.7'})),
       throwsA(isA<ContractMismatch>()),
     );
     expect(

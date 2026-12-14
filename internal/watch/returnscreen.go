@@ -362,6 +362,8 @@ type ReturnData struct {
 	Headline string   `json:"headline"`
 	Levels   int      `json:"levelsGained"`
 	Deaths   []string `json:"deaths"`
+	// DeathRecords has one structured item per death of the window (contract 1.6); Deaths keeps the cause strings.
+	DeathRecords []DeathRecord `json:"deathRecords"`
 	// Stats is the at-a-glance row; DeathNotes say what the hero did after each death; Waiting is what needs the player.
 	Stats      []Stat         `json:"stats"`
 	DeathNotes []string       `json:"deathNotes"`
@@ -480,7 +482,7 @@ func deathCause(e AwayEvent) string {
 // part empty and the part is named in Gaps.
 func BuildReturn(in ReturnInput) ReturnData {
 	d := ReturnData{Schema: returnSchema, Since: in.Since, Now: in.Now, Class: in.Hero.Class,
-		Deaths: []string{}, Stats: []Stat{}, DeathNotes: []string{}, Waiting: in.Waiting, Drops: []string{}, Areas: []string{}, Quests: []string{}, Moments: []Moment{}, Trips: []Trip{},
+		Deaths: []string{}, DeathRecords: []DeathRecord{}, Stats: []Stat{}, DeathNotes: []string{}, Waiting: in.Waiting, Drops: []string{}, Areas: []string{}, Quests: []string{}, Moments: []Moment{}, Trips: []Trip{},
 		Decided: []DecidedGroup{}, Sections: []SectionView{}, Gaps: []string{}}
 	var evs []AwayEvent
 	for _, e := range in.Events {
@@ -672,6 +674,7 @@ func BuildReturn(in ReturnInput) ReturnData {
 	for _, q := range d.Quests {
 		d.QuestNames = append(d.QuestNames, questTitle(q))
 	}
+	d.DeathRecords = buildDeathRecords(evs, in.Events, in.Journal)
 	d.Stats, d.DeathNotes = glance(&d, evs, away, kills, nd)
 
 	// Gaps: what no event provides today. U items are listed in docs/return-screen.md.
@@ -1046,6 +1049,11 @@ func (c ReturnConfig) ReturnHandler(next http.Handler) http.Handler {
 		if h := r.URL.Query().Get("hours"); h != "" {
 			fmt.Sscanf(h, "%f", &s)
 			s *= 3600
+		}
+		// since=<seconds back> (contract 1.6): an explicit window. /api/return never counts as a look (only the live page
+		// and /api/thoughts do), so a client can read the digest at any time; the HTML page alone calls OnRead.
+		if q := r.URL.Query().Get("since"); q != "" {
+			fmt.Sscanf(q, "%f", &s)
 		}
 		if s < 0 || s > 7*86400 {
 			s = 0

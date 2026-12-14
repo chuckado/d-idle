@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:didle_ui/data/models.dart' show Glance;
 import 'package:didle_ui/panels/away.dart';
 import 'package:didle_ui/panels/unlocks.dart';
 import 'package:didle_ui/panels/whyline.dart';
@@ -94,6 +95,24 @@ void main() {
     expect(find.textContaining('hunt in Cold Plains (farm)'), findsOneWidget);
   });
 
+  testWidgets('status line: the 1.6 server verdict wins, a 1.5 reply derives', (
+    tester,
+  ) async {
+    final v6 = WhyView(whyLine, null, {
+      'verdict': 'check',
+      'verdictReason': 'The gear light is yellow.',
+    });
+    final m = ScopedLoader<WhyView>(() async => v6)..seed(v6);
+    await host(tester, WhyPanel(model: m, needs: 3, worst: Light.bad));
+    expect(find.textContaining('Check'), findsOneWidget);
+    expect(find.textContaining('Needs you'), findsNothing);
+    expect(find.text('The gear light is yellow.'), findsOneWidget);
+    expect(Glance({'verdict': 'needs_you'}).verdict, 'needs_you');
+    expect(Glance({}).verdict, '');
+    expect(serverVerdictOf('weird'), isNull);
+    expect(serverVerdictOf('going_well'), Verdict.ok);
+  });
+
   testWidgets('status line before data and after a failed read', (
     tester,
   ) async {
@@ -162,6 +181,73 @@ void main() {
     );
     expect(find.textContaining('Not recorded: gold gained'), findsOneWidget);
   });
+
+  final record = {
+    'deathRecords': [
+      {
+        't': 100.0,
+        'cause': 'Mephisto fire',
+        'area': 'Cold Plains',
+        'level': 17,
+        'lastFight': {'lifePct': 12, 'potions': 2},
+        'decisions': [
+          for (var i = 1; i <= 7; i++) {'t': i, 'kind': 'k', 'text': 'step $i'},
+        ],
+      },
+    ],
+  };
+
+  test('post-mortem: words, last five decisions, absent stays absent', () {
+    final r = AwayView(record).records.single;
+    expect(r.summary, 'Died in Cold Plains at level 17: Mephisto fire.');
+    expect(r.lastFight, 'Life was 12% in the last fight; drank 2 potions');
+    expect(r.lastDecisions, ['step 3', 'step 4', 'step 5', 'step 6', 'step 7']);
+    final bare = DeathRecord({'cause': 'Fire'});
+    expect(bare.summary, 'Died: Fire.');
+    expect(bare.lastFight, '');
+    expect('${bare.summary}${bare.lastFight}', isNot(contains('null')));
+    expect(AwayView({'deathRecords': 'x'}).records, isEmpty);
+  });
+
+  testWidgets('post-mortem: one line, decisions behind a disclosure', (
+    tester,
+  ) async {
+    final v = AwayView(record);
+    final m = ScopedLoader<AwayView>(() async => v)..seed(v);
+    await host(tester, AwayPanel(model: m));
+    expect(
+      find.textContaining('Died in Cold Plains at level 17'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Life was 12%'), findsOneWidget);
+    expect(find.text('step 7'), findsNothing);
+    await tester.tap(find.textContaining('What the bot decided'));
+    await tester.pump();
+    expect(find.text('step 7'), findsOneWidget);
+    expect(find.text('step 2'), findsNothing);
+  });
+
+  test(
+    'away: a passive read peeks, the first load and Refresh do not',
+    () async {
+      final seen = <String>[];
+      final m = ScopedLoader<int>(
+        () async {
+          seen.add('full');
+          return 1;
+        },
+        peek: () async {
+          seen.add('peek');
+          return 2;
+        },
+      );
+      await m.reload();
+      await m.reload(passive: true);
+      expect(seen, ['full', 'peek']);
+      expect(m.value, 2);
+      m.dispose();
+    },
+  );
 
   testWidgets(
     'unlocks: a locked row shows its condition and progress in words',

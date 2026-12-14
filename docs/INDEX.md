@@ -845,7 +845,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-design-system.md](ui-design-system.md): d.idle watch UI design system (TASK-228, uidesign) (status: accepted design (user decisions 2026-11-09 in section 13), being implemented in small PRs (section 15)....)
 - [ui-go-side.md](ui-go-side.md): d.idle window: Go side (launcher) (status: current, 2026-12-13 (card uigo). Closes RC blockers B1 and B2 of docs/ui-rc.md. Tags: V = test run, S =...)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
-- [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: draft, 2026-12-13 (card uirc). Tags: V = read or run this session (source named), S = secondary, U =...)
+- [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: re-derived 2026-12-13 (card uirc2) from origin/main b36379383; first written by card uirc. Tags: V = read...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
 - [ui-test-howto.md](ui-test-howto.md): Testing the d.idle window (owner test kit) (status: current. Build 0.1.8 from main at b36379383 (ad hoc signed, not notarized), card uitestkit4; screenshots...)
 - [ui-vault.md](ui-vault.md): Flutter vault: art and grid (card uivaultart) (status: current for ui/lib/panels/vault.dart. The reference is the web vault (internal/watch/web/vault.js,...)
