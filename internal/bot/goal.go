@@ -1262,6 +1262,9 @@ func (r *Runner) target0(s *d2.Snapshot, c control) (int, bool) {
 			l.run = &run
 			r.e.Log.Info("planner", "level", p.Level, "difficulty", diff, "area", step.Area, "name", step.Name, "run", run.Key, "kind", run.Kind, "why", step.Purpose)
 			r.zoneShadow(s, step.Area, diff)
+			for _, ln := range drainFarmGate() {
+				r.e.Log.Info(ln)
+			}
 			r.e.Log.Info("farm picker", "level", p.Level, "chose", step.Area, "excluded", sortedAreas(ex), "cleared", sortedAreas(cleared), "guards", guardWhy, "candidates", r.d.Plan.candidateLine(diff, planClass(p.Class), p.Level, t.LevelMargin))
 		}
 		r.e.Log.Info(levelPlanLine(p.Level, step, t.LevelMargin, t.LeaveSlack))
