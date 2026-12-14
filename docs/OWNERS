@@ -574,6 +574,7 @@ docs/probes/act2-cube-amulet-triage-2026-12-13.md  credit-runner  act2cubeamulet
 docs/probes/act2-earned-m4-2026-12-10.md  credit-runner  act2m4
 docs/probes/act2-entry-2026-12-12.md  credit-runner  act2entry
 docs/probes/act2-integration-2026-12-13.md  live-agent  act2integ
+docs/probes/act2-maggot-2026-12-14.md  credit-runner  act2maggot
 docs/probes/act2-rerun-2026-12-14.md  credit-runner  act2rerun
 docs/probes/act2-sorccube-2026-12-13.md  credit-runner  act2sorccube
 docs/probes/act2-tests-2026-12-12.md  credit-runner  act2tests
@@ -1488,6 +1489,7 @@ internal/nav/breakers.go  credit-runner  navbot
 internal/nav/coverage_test.go  credit-runner  navracefast
 internal/nav/evasive_test.go  credit-runner  wiredeliv
 internal/nav/execpairs_test.go  credit-runner  navracefast
+internal/nav/exit.go  credit-runner  act2maggot
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/farside_test.go  credit-runner  navbot
@@ -1499,12 +1501,15 @@ internal/nav/nav.go  credit-runner  navbot
 internal/nav/navdump.go  credit-runner  navsweep
 internal/nav/pads.go  credit-runner  padfix
 internal/nav/pads_test.go  credit-runner  padfix
+internal/nav/pocketexit_test.go  credit-runner  act2maggot
 internal/nav/roam.go  credit-runner  tyrbot
 internal/nav/roam_test.go  credit-runner  tyrbot
 internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
 internal/nav/teleport.go  credit-runner  wiredeliv
+internal/nav/testdata/maggot63.grid.gz  credit-runner  act2maggot
+internal/nav/transition.go  credit-runner  act2maggot
 internal/nav/transition_acts_test.go  credit-runner  navracefast
 internal/nav/transition_test.go  credit-runner  navracefast
 internal/nav/walk.go  credit-runner  wiredeliv
@@ -1961,6 +1966,7 @@ tools/provingground/andyrecert_test.py  credit-runner  w-barb019d
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/bossarena.sh  credit-runner  nightv2
 tools/provingground/engagement_stats.py  live-agent  engagefix
+tools/provingground/golden  credit-runner  act2maggot
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
@@ -1989,6 +1995,7 @@ tools/provingground/rowmetrics.py  credit-runner  rowmetrics
 tools/provingground/rowmetrics_test.sh  credit-runner  rowmetrics
 tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios/act1more.json  credit-runner  act2fix3
+tools/provingground/scenarios/act2merc.json  credit-runner  act2maggot
 tools/provingground/scenarios/act2merc.json  credit-runner  act2town
 tools/provingground/scenarios/act2rerun.json  credit-runner  act2rerun
 tools/provingground/scenarios/act2town.json  credit-runner  act2tests

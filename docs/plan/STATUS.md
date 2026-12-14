@@ -589,6 +589,7 @@
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | projreview | proposed | - | `docs/research/project-review-2026-12-14.md` | - |
+| act2maggot | proposed | - | `internal/nav/exit.go`<br>`internal/nav/transition.go`<br>`internal/nav/pocketexit_test.go`<br>`internal/nav/testdata/maggot63.grid.gz`<br>`tools/provingground/scenarios/act2merc.json`<br>`tools/provingground/golden`<br>`docs/probes/act2-maggot-2026-12-14.md` | - |
 | earnedrogue | proposed | - | `cmd/d2scenario/tapmerc.go`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`tools/macsoak.sh`<br>`internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/task/claim.go`<br>`internal/task/mercmanual_test.go`<br>`internal/env/tuning_merc.go`<br>`docs/merc-wire.md`<br>`docs/automation-unlocks.md` | - |
 | earned-potions | proposed | - | `internal/town/shop.go`<br>`internal/town/earnedpotions_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/resource/manaheavy.go`<br>`internal/resource/poverty.go`<br>`internal/env/tuning_town.go` | - |
 | earnedreflex | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/softcorereflex_test.go`<br>`internal/combat/portal_test.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/sim_test.go`<br>`internal/boss/run.go`<br>`internal/boss/fake_test.go`<br>`internal/boss/boss_test.go`<br>`internal/boss/wire_test.go` | - |
@@ -654,6 +655,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dff20b2e4 12-13 23:06 `Merge agent/act2-maggot: act2-maggot: open the sealed arrival-room door (Maggot Lair 63), Sorceress shaft GREEN, kit mana for merc.standin` (act2-maggot)
+- 6e8bdfc88 12-13 23:05 `Merge branch 'main' into act2-maggot` (-)
 - 9c9f8015c 12-13 22:54 `Merge agent/earned-trips: earned-trips: fewer scroll-burning field heal trips (tripTownSec, tripHealPct, FieldHealHold)` (earned-trips)
 - de4ba94e5 12-13 22:53 `Merge branch 'main' into earned-trips` (-)
 - 26d08fa2c 12-13 22:52 `Merge agent/mqreread: mqreread: second Fable read of the queue lane (findings fixed in redfix2-ops)` (mqreread)
@@ -662,6 +665,4 @@
 - 060a3ce23 12-13 22:40 `Merge agent/earned-picker: earned-picker: admission kitFloor tier so a potion-poor hero farms Black Marsh/Tamoe, not Blood Moor` (earned-picker)
 - fc02b85c8 12-13 22:40 `Merge agent/earned-reflex: earned-reflex: softcore potion, portal, then accept the fight; exit only with neither` (earned-reflex)
 - a2dae7519 12-13 22:40 `Merge agent/earned-potions: earned-potions: mana buy by skills open, per-visit potion spend cap, simulator numbers` (earned-potions)
-- 2ebb8a868 12-13 22:37 `Merge branch 'main' into earned-rogue` (-)
-- 70285178f 12-13 22:37 `Merge branch 'main' into earned-picker` (-)
 <!-- statusgen:end -->
