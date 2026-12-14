@@ -2,9 +2,9 @@
 // video_model.dart untouched). No media_kit import here: the player sits behind [H264Backend] (state/media_kit_backend.dart),
 // so every rule below is tested with a fake backend and a fake clock.
 //
-// Server side: Contract 1.7 "H.264 stream" of docs/contracts/watch-api/vq.md (parallel card h264prod-go). Until that text is
-// merged the capability shape below is U: [VideoCaps.fromConfig] is the ONE place that reads it; the stream path defaults to
-// the prototype's `/stream.h264` (V: cmd/h264serve on agent/h264proto).
+// Server side: Contract 1.7 "H.264 stream" of docs/contracts/watch-api/vq.md (card h264prod-go, branch agent/h264prod-go at
+// the time of writing; V: read there). [VideoCaps.fromConfig] is the ONE place that reads /api/config. The reply is fragmented
+// MP4 over a chunked 200; the server sends `wait-key=1` by default, so the client adds no query.
 //
 // Rules shared with the MJPEG model (owner decisions 2026-12-13): the stream runs while the panel is on screen AND the window
 // is shown (focus does not matter), a hidden or minimized window stops it. Leaving Live disposes the model and the player.
@@ -35,23 +35,18 @@ class VideoCaps {
 
   static const mjpegOnly = VideoCaps();
 
-  /// Accepts `video.formats: ["mjpeg","h264"]` (and `video.h264: true | {"path": ...}`) as in the h264proto notes (U until
-  /// Contract 1.7 is merged: adjust here only).
+  /// Contract 1.7 (docs/contracts/watch-api/vq.md): `video: {"h264":true,"container":"fmp4","url":"/stream.h264",...}`. Absent
+  /// `video`, `h264` not exactly true or another container means MJPEG. The url must be a plain path (no query, so no token).
   factory VideoCaps.fromConfig(Map<String, dynamic> j) {
     final v = j['video'];
-    if (v is! Map) return mjpegOnly;
-    var on = false;
-    var path = defaultH264Path;
-    final f = v['formats'];
-    if (f is List && f.contains('h264')) on = true;
-    final h = v['h264'];
-    if (h == true) on = true;
-    if (h is Map) {
-      on = h['enabled'] != false;
-      final p = h['path'];
-      if (p is String && p.startsWith('/') && !p.contains('?')) path = p;
-    }
-    return VideoCaps(h264: on, h264Path: path);
+    if (v is! Map || v['h264'] != true) return mjpegOnly;
+    final c = v['container'];
+    if (c != null && c != 'fmp4') return mjpegOnly;
+    final u = v['url'];
+    final path = u is String && u.startsWith('/') && !u.contains('?')
+        ? u
+        : defaultH264Path;
+    return VideoCaps(h264: true, h264Path: path);
   }
 }
 

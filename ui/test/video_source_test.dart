@@ -67,62 +67,41 @@ const sec = Duration(seconds: 1);
 
 void main() {
   group('VideoCaps.fromConfig', () {
+    Map<String, dynamic> v(Map<String, dynamic> m) => {'video': m};
+    const ok = {
+      'h264': true,
+      'encoder': 'videotoolbox',
+      'container': 'fmp4',
+      'url': '/stream.h264',
+      'fps': 25,
+      'keyint': 12,
+    };
     final table = <String, (Map<String, dynamic>, bool, String)>{
-      'absent': ({'contract': '1.6'}, false, '/stream.h264'),
-      'video without formats': ({'video': {}}, false, '/stream.h264'),
-      'formats list': (
-        {
-          'video': {
-            'formats': ['mjpeg', 'h264'],
-          },
-        },
-        true,
-        '/stream.h264',
-      ),
-      'mjpeg only': (
-        {
-          'video': {
-            'formats': ['mjpeg'],
-          },
-        },
+      'absent (a 1.6 server)': ({'contract': '1.6'}, false, '/stream.h264'),
+      'contract 1.7 example': (v(ok), true, '/stream.h264'),
+      'h264 false': (v({...ok, 'h264': false}), false, '/stream.h264'),
+      'h264 as a string is not true': (
+        v({...ok, 'h264': 'true'}),
         false,
         '/stream.h264',
       ),
-      'h264 true': (
-        {
-          'video': {'h264': true},
-        },
+      'other container': (v({...ok, 'container': 'ts'}), false, '/stream.h264'),
+      'no container field': (
+        v({'h264': true, 'url': '/s.h264'}),
+        true,
+        '/s.h264',
+      ),
+      'url with a query is refused, default used': (
+        v({...ok, 'url': '/stream.h264?token=x'}),
         true,
         '/stream.h264',
       ),
-      'h264 object with path': (
-        {
-          'video': {
-            'h264': {'path': '/v/live.mp4'},
-          },
-        },
-        true,
-        '/v/live.mp4',
-      ),
-      'h264 disabled': (
-        {
-          'video': {
-            'h264': {'enabled': false},
-          },
-        },
-        false,
-        '/stream.h264',
-      ),
-      'path with a query is refused': (
-        {
-          'video': {
-            'h264': {'path': '/v?token=x'},
-          },
-        },
+      'relative url is refused, default used': (
+        v({...ok, 'url': 'http://elsewhere/x'}),
         true,
         '/stream.h264',
       ),
-      'junk': ({'video': 'yes'}, false, '/stream.h264'),
+      'video is not an object': ({'video': 'yes'}, false, '/stream.h264'),
     };
     table.forEach((name, row) {
       test(name, () {
