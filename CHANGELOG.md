@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- wizfix: expand ~ in wizard game path; hand the setup page a signed-in dashboard link <!--sg:agent/wizfix-->
 - Merge branch 'main' into rel019 <!--sg:agent/rel019-->
 - Merge branch 'main' into earned-baseline <!--sg:agent/earned-baseline-->
 - decisions-apply: decisions index, ADRs 0039-0043 proposed, AGENTS.md blocks, stale statement fixes <!--sg:agent/decisions-apply-->

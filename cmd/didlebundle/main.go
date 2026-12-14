@@ -426,7 +426,7 @@ func run(ctx context.Context, args []string, d deps) int {
 		return fail(exitSetup, "%v", err)
 	}
 	if web != nil {
-		web.Ready(plan.Dashboard)
+		web.Ready(plan.Dashboard, func() string { b, _ := os.ReadFile(plan.TokenFile); return string(b) })
 	}
 	withLibPath(&plan, filepath.Join(filepath.Dir(l.Daemon), "lib"), firstNonEmpty(d.GOOS, runtime.GOOS))
 	if *dry {

@@ -367,6 +367,7 @@ cmd/didlebundle/main.go  credit-runner  tokenfix
 cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/main.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  uigo2
+cmd/didlebundle/main.go  credit-runner  wizfix
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
@@ -389,6 +390,10 @@ cmd/didlebundle/uiapp.go  credit-runner  tokenfix
 cmd/didlebundle/uiapp.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
+cmd/didlebundle/webwizard.go  credit-runner  wizfix
+cmd/didlebundle/webwizard_test.go  credit-runner  wizfix
+cmd/didlebundle/wizard.go  credit-runner  wizfix
+cmd/didlebundle/wizard_test.go  credit-runner  wizfix
 cmd/didlepack  credit-runner  h264prod-go
 cmd/didlepack/  credit-runner  uisign
 cmd/didlepack/ui.go  credit-runner  updharden

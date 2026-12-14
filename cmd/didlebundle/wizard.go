@@ -220,10 +220,26 @@ func ExtractZip(zipPath, dest string, maxBytes int64) (err error) {
 const MaxZipBytes = 8 << 30
 
 // Wizard asks the questions. All machine access is a field so tests run it on fakes.
+// expandHome turns a leading ~ or ~/ (also ~\ on Windows) into the home folder; ~user and a ~ inside the path stay as typed.
+func (w *Wizard) expandHome(in string) string {
+	if in != "~" && !strings.HasPrefix(in, "~/") && !strings.HasPrefix(in, `~\`) {
+		return in
+	}
+	home := w.Home
+	if home == "" {
+		home, _ = os.UserHomeDir()
+	}
+	if home == "" {
+		return in
+	}
+	return filepath.Join(home, filepath.FromSlash(strings.ReplaceAll(in[1:], `\`, "/")))
+}
+
 type Wizard struct {
 	In         *bufio.Reader
 	Out        io.Writer
 	Data       string                 // the bundle's data folder
+	Home       string                 // the user's home folder, for a typed ~ (empty: os.UserHomeDir)
 	Candidates []string               // CandidateDirs
 	Open       func(dir string) fs.FS // os.DirFS
 	IsDir      func(string) bool      // is this an existing folder
@@ -359,6 +375,8 @@ func (w *Wizard) chooseGame(ctx context.Context, current string) (string, error)
 			w.say("Nothing was entered.")
 			continue
 		}
+		typed := dir
+		dir = w.expandHome(dir)
 		if !w.IsDir(dir) && w.IsFile(dir) && strings.EqualFold(filepath.Ext(dir), ".zip") {
 			into, err := w.unpack(dir)
 			if err != nil {
@@ -368,7 +386,7 @@ func (w *Wizard) chooseGame(ctx context.Context, current string) (string, error)
 			dir = into
 		}
 		if !w.IsDir(dir) {
-			w.say("%s is not a folder or a .zip file on this computer.", dir)
+			w.say("%s is not a folder or a .zip file on this computer.", typed)
 			continue
 		}
 		abs, err := filepath.Abs(dir)
@@ -534,7 +552,7 @@ func newWizard(d deps, data string, t Tables, offer bool) (*Wizard, error) {
 		return nil, err
 	}
 	return &Wizard{
-		In: bufio.NewReader(d.Stdin), Out: d.Stdout, Data: data, SaveDirs: d.SaveDirs, Candidates: CandidateDirs(d.GOOS, d.Home),
+		In: bufio.NewReader(d.Stdin), Out: d.Stdout, Data: data, Home: d.Home, SaveDirs: d.SaveDirs, Candidates: CandidateDirs(d.GOOS, d.Home),
 		Open:   func(dir string) fs.FS { return os.DirFS(dir) },
 		IsDir:  func(p string) bool { fi, err := os.Stat(p); return err == nil && fi.IsDir() },
 		IsFile: func(p string) bool { fi, err := os.Stat(p); return err == nil && fi.Mode().IsRegular() },
