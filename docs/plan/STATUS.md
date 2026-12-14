@@ -565,6 +565,7 @@
 | uipolish3 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/test/video_words_test.dart`<br>`ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/assets/tokens.json`<br>`ui/test/uipolish3_test.dart`<br>`ui/test/goldens/macos/*.png` | - |
 | uitestkit4 | proposed | - | `docs/ui-test-howto.md`<br>`docs/ui/window-rc3` | - |
 | uirc2 | proposed | - | `docs/ui-rc.md`<br>`THIRD_PARTY.md`<br>`ui/DEPENDENCIES.md` | - |
+| uifixture2 | in-progress | - | `tools/uishots/main.go`<br>`tools/uishots/serve.go`<br>`tools/uishots/fixtures_actions.go`<br>`tools/uishots/fixtures_actions_test.go`<br>`tools/uishots/fixtures_vault.go`<br>`tools/uishots/fixtures_vaulttabs.go`<br>`tools/uishots/fixtures_glance.go`<br>`tools/uishots/fixtures_chars.go`<br>`tools/uishots/fixtures_loadout.go`<br>`tools/uishots/fixtures_quests.go`<br>`ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | uilicense | proposed | - | `ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/licenses.dart`<br>`ui/test/licenses_test.dart` | - |
 | watchapi2 | proposed | - | `internal/watch/watchapi2.go`<br>`internal/watch/watchapi2_test.go`<br>`internal/watch/glance.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/hub.go`<br>`internal/watch/funwire.go`<br>`internal/watch/serve.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/**`<br>`docs/contracts/watch-api/vq.md` | - |
 | act2review | proposed | - | `docs/research/act2-combined-review-2026-12-13.md` | - |
@@ -628,14 +629,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bc1212c07 12-13 19:06 `Merge agent/uifixture2: agent/uifixture2` (uifixture2)
+- 350a814ef 12-13 19:04 `Merge branch 'main' into uifixture2` (-)
 - b89d7133e 12-13 19:04 `Merge agent/uicontract16: uicontract16: client contract 1.6, server verdict, return peek, death post-mortem` (uicontract16)
 - d9b88e2e9 12-13 19:01 `Merge branch 'main' into uicontract16` (-)
 - ef80bfa55 12-13 19:01 `Merge agent/act2review: act2review: Fable combined Act 2 logic review` (act2review)
 - 2a856d2d8 12-13 18:58 `Merge branch 'main' into act2review` (-)
 - 48dcb3676 12-13 18:57 `Merge agent/uilicense: uilicense: Plex OFL text in bundle, licence registry, Licences page` (uilicense)
 - 76844630f 12-13 18:55 `Merge branch 'main' into uilicense` (-)
+- ba9e57d9f 12-13 18:55 `Merge remote-tracking branch 'origin/main' into agent/uifixture2` (-)
 - eeec7f593 12-13 18:49 `Merge agent/watchapi2: watchapi2: contract 1.6 verdict, return/automation/unlocks topics, since mode, deathRecords` (watchapi2)
-- 45423dbb8 12-13 18:47 `Merge branch 'main' into watchapi2` (-)
-- 296c25396 12-13 18:44 `Merge agent/uirc2: uirc2: RC checklist re-derived (22 rows), THIRD_PARTY rows` (uirc2)
-- ded52288f 12-13 18:42 `Merge branch 'main' into uirc2` (-)
 <!-- statusgen:end -->
