@@ -4,7 +4,7 @@
 
 ## 1. How this was read
 
-- Package list: `ui/pubspec.lock` (V, read). It has 27 entries: 24 hosted on pub.dev (23 transitive, 1 direct dev: `flutter_lints`), plus 3 from the Flutter SDK (`flutter`, `flutter_test`, `sky_engine`). The only direct runtime dependency is `flutter`; `ui/pubspec.yaml` lists no other package (V).
+- Package list: `ui/pubspec.lock` (V, read). It has 27 entries (before card h264prod-app; section 2c adds the media_kit family): 24 hosted on pub.dev (23 transitive, 1 direct dev: `flutter_lints`), plus 3 from the Flutter SDK (`flutter`, `flutter_test`, `sky_engine`). The only direct runtime dependency is `flutter`; `ui/pubspec.yaml` lists no other package (V).
 - Licence text: for the 24 hosted packages I read each `LICENSE` file in a local pub cache holding exactly the locked versions (V: directory names match the lock; the archive hash was not re-checked, U). Flutter SDK 3.50.3 and the Dart SDK 3.14.3 `LICENSE` heads were read on the lab Mac mini under `~/maclab/flutterspike/flutter` (V). The shipped bundle's own notice file was decompressed and its component list read (V, section 3).
 - Native code and network: grep of each package's `lib/` and `pubspec.yaml` for `dart:ffi`, `package:ffi`, `plugin:`/`pluginClass`, and `HttpClient`, `WebSocket`, `Socket.connect`, `HttpServer`; no package has `android/ios/macos/linux/windows` plugin directories (V). The app itself registers no plugins: `ui/macos/Flutter/GeneratedPluginRegistrant.swift` on the Mac has an empty `RegisterGeneratedPlugins` (V).
 
@@ -56,6 +56,71 @@ Notes on the table:
 
 The release bundle does not contain it (V: release build on the lab Mac, no `marionette_flutter` or `MarionetteBinding` string in the app binary or App.framework). The MCP server `marionette_mcp` 1.0.0 (Apache-2.0) is a tool on the Mac, not a dependency of the app. Details: docs/research/marionette-trial-2026-12-13.md.
 
+## 2c. H.264 live video addition (card h264prod-app, 2026-12-13)
+
+`ui/pubspec.yaml` now pins three direct dependencies, `media_kit` 1.2.6, `media_kit_video` 1.3.1 and `media_kit_libs_macos_video` 1.1.4 (exact versions, no caret), which add 31 hosted packages and `flutter_web_plugins` (Flutter SDK) to `ui/pubspec.lock` (V: `git diff` of the lock; 27 entries before, 59 after). Licence column: the `LICENSE` file of each package read in the pub cache on the lab Mac (V); the SPDX id is S (not diffed). Only `lib/state/media_kit_backend.dart` and `lib/main.dart` import media_kit; the MJPEG path does not need it.
+
+| Package | Version | Source | Role | Licence (text read, V) | Native code |
+|---|---|---|---|---|---|
+| archive | 4.7.1 | pub.dev | transitive of image | MIT (Copyright (c) 2013-2021 Brendan Duncan.) | dart:ffi |
+| args | 2.7.0 | pub.dev | dev-time CLI of other packages, transitive | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2013, the Dart project authors.) | none |
+| crypto | 3.0.8 | pub.dev | transitive of http/uuid | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2015, the Dart project authors.) | none |
+| dbus | 0.8.1 | pub.dev | Linux-only, via wakelock_plus (not used on macOS) | MPL-2.0 () | dart:ffi |
+| ffi | 2.2.0 | pub.dev | transitive of media_kit | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2019, the Dart project authors.) | dart:ffi |
+| ffi_leak_tracker | 0.1.2 | pub.dev | transitive of media_kit | BSD-3-Clause (Copyright (c) 2026, Halil Durmus) | dart:ffi |
+| fixnum | 1.1.1 | pub.dev | transitive | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2014, the Dart project authors.) | none |
+| http | 1.7.0 | pub.dev | transitive of media_kit_video/package_info_plus | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2014, the Dart project authors.) | none |
+| http_parser | 4.1.3 | pub.dev | transitive of http | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2014, the Dart project authors.) | none |
+| image | 4.13.1 | pub.dev | transitive of media_kit | MIT (Copyright (c) 2013-2022 Brendan Duncan.) | none |
+| media_kit | 1.2.6 | pub.dev | DIRECT: player (libmpv binding) | MIT (Copyright (c) 2021 & onwards Hitesh Kumar Saini) | dart:ffi |
+| media_kit_libs_macos_video | 1.1.4 | pub.dev | DIRECT: ships libmpv and FFmpeg frameworks (macOS) | MIT (Copyright (c) 2021 & onwards Hitesh Kumar Saini) | native macOS code (CocoaPods plugin) |
+| media_kit_video | 1.3.1 | pub.dev | DIRECT: Video widget, texture | MIT (Copyright (c) 2021 & onwards Hitesh Kumar Saini) | native macOS code (CocoaPods plugin) |
+| package_info_plus | 10.2.2 | pub.dev | transitive of media_kit_video | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2017 The Chromium Authors. All rights reserved.) | native macOS code (CocoaPods plugin) |
+| package_info_plus_platform_interface | 4.1.0 | pub.dev | transitive | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2017 The Chromium Authors. All rights reserved.) | none |
+| petitparser | 7.3.0 | pub.dev | transitive of xml | MIT (Copyright (c) 2006-2026 Lukas Renggli.) | none |
+| plugin_platform_interface | 2.1.8 | pub.dev | transitive | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2013 The Flutter Authors. All rights reserved.) | none |
+| posix | 6.5.4 | pub.dev | transitive of media_kit | MIT (Copyright (c) 2020 Brett Sutton) | dart:ffi |
+| safe_local_storage | 2.0.7 | pub.dev | transitive of media_kit | MIT (Copyright (c) 2022 Hitesh Kumar Saini) | none |
+| screen_brightness_android | 2.1.7 | pub.dev | Android only, via media_kit_video (not shipped on macOS) | MIT (Copyright (c) 2021 Jack Liu) | none |
+| screen_brightness_platform_interface | 2.1.2 | pub.dev | via media_kit_video | MIT (Copyright (c) 2021 Jack Liu) | none |
+| synchronized | 3.6.1+3 | pub.dev | transitive | MIT (Copyright (c) 2016, Alexandre Roux Tekartik.) | none |
+| typed_data | 1.4.0 | pub.dev | transitive | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2015, the Dart project authors.) | none |
+| universal_platform | 1.1.0 | pub.dev | transitive of media_kit | MIT (Copyright (c) 2019 gskinner.com) | none |
+| uri_parser | 3.0.2 | pub.dev | transitive of media_kit | MIT (Copyright (c) 2021 & onwards Hitesh Kumar Saini) | none |
+| uuid | 4.7.0 | pub.dev | transitive of media_kit | MIT (Copyright (c) 2021 Yulian Kuncheff) | none |
+| volume_controller | 3.7.1 | pub.dev | transitive of media_kit_video (native macOS plugin) | MIT (Copyright (c) 2021 kurenai7968) | native macOS code (CocoaPods plugin) |
+| wakelock_plus | 1.8.2 | pub.dev | transitive of media_kit_video (native macOS plugin; the app passes wakelock: false) | BSD-3-Clause (Copyright (c) 2020-2023, creativecreatorormaybenot) | native macOS code (CocoaPods plugin) |
+| wakelock_plus_platform_interface | 1.7.0 | pub.dev | transitive | BSD-3-Clause (Copyright (c) 2020-2023, creativecreatorormaybenot) | none |
+| win32 | 6.4.0 | pub.dev | Windows only, via wakelock_plus (not used on macOS) | BSD-3-Clause (Copyright (c) 2024, Halil Durmus) | dart:ffi |
+| xml | 7.2.0 | pub.dev | transitive | MIT (Copyright (c) 2006-2026 Lukas Renggli.) | none |
+
+Notes:
+- `dbus` is MPL-2.0 (file-level copyleft). It is a Linux-only dependency of `wakelock_plus`; no macOS code path calls it, but whether any of its Dart code is compiled into the macOS binary is U (tree-shaking). We ship it unmodified, so MPL-2.0 asks only for the notice and for the source of that file to stay available (S). Flagged for the owner in section 5, item 9.
+- `win32` and `screen_brightness_android` are listed by pub but belong to Windows and Android builds; the macOS app has no Windows/Android runner (V: only `ui/macos`).
+- The `image`/`archive` pair (MIT) are used by media_kit for screenshots, not at runtime of the live view (S).
+
+### Native libraries shipped inside the app bundle (V unless tagged)
+
+`media_kit_libs_macos_video` 1.1.4 downloads the prebuilt frameworks of `media-kit/libmpv-darwin-build` release v0.6.0 ("video-default" flavour, S: its `macos/Makefile`) and CocoaPods embeds them as 20 `.framework` bundles in `didle_ui.app/Contents/Frameworks` (V: `ls` of the release build on the lab Mac, arm64 only in this build). Licence evidence is from the strings of the built binaries:
+
+| Component | Licence | Evidence |
+|---|---|---|
+| libmpv (`Mpv.framework`, 3.5 MB) | LGPL-2.1-or-later, GPL parts off | configuration string contains `-Dgpl=false -Dcplayer=false -Dlibmpv=true` (V) |
+| FFmpeg (`Avcodec`, `Avformat`, `Avutil`, `Avfilter`, `Swscale`, `Swresample`) | LGPL-3.0-or-later | `libavcodec license: LGPL version 3 or later`; configure line has `--enable-version3`, no `--enable-gpl` (0 hits), no `--enable-nonfree`, no libx264 (V). The H.264 decoder is FFmpeg's own (`--enable-decoder=h264`); on macOS decoding goes to VideoToolbox (`--enable-hwaccel=h264_videotoolbox`) |
+| dav1d (`Dav1d`) | BSD-2-Clause | S: upstream licence, not read here |
+| mbedTLS (`Mbedtls`, `Mbedcrypto`, `Mbedx509`) | Apache-2.0 (dual-licensed with GPL-2.0-or-later: we take Apache-2.0) | S |
+| libass (`Ass`) | ISC | S |
+| FreeType (`Freetype`) | FreeType Licence (dual with GPL-2.0: we take FTL) | S |
+| HarfBuzz (`Harfbuzz`, 6.6 MB) | MIT ("Old MIT") | S |
+| FriBidi (`Fribidi`) | LGPL-2.1-or-later | string "the terms of the GNU Lesser General Public License" in the binary (V) |
+| uchardet (`Uchardet`) | MPL-1.1 / GPL-2.0 / LGPL-2.1 tri-licence: we take MPL-1.1 | S |
+| libxml2 (`Xml2`) | MIT | S |
+| libpng (`Png16`) | libpng licence | S |
+
+LGPL obligations (S, not legal advice): the libraries are dynamic frameworks in the bundle, so a user can replace them; the licence texts must ship (the app's licence view and the bundle notice), and the corresponding source of the exact binaries is available from the build project above (release v0.6.0). Nothing here is GPL, so the GPL-vs-LGPL trap of the prototype brief does not apply to this build. Which notice text ships and how the source offer is worded are for the owner and for the packaging card.
+
+Bundle size (V, `du -sk` of the release `.app` on the lab Mac): see docs/research/h264-app-2026-12-13.md.
+
 ## 3. Flutter, Dart and the engine
 
 | Component | Version | Source | Licence | Native code / network |
@@ -87,6 +152,8 @@ Not network: the app talks only to the bot's loopback API (V, ADR draft item 2).
 6. U: Apple. Developer ID signing/notarization (ADR draft tripwire T6, untested) brings Apple terms; the macOS system font is used from the OS, not redistributed.
 7. U: App icon and shader provenance (section 4): confirm they are own work or licensed.
 8. U: Engine and Dart SDK licence files were read only at their heads here (clause count, owner line); the full engine licence set is what NOTICES.Z represents; nobody has read it end to end.
+
+9. U: H.264 video (section 2c). (a) LGPL-3.0 FFmpeg and LGPL-2.1 libmpv/FriBidi ship as frameworks: wording of the notice and source offer. (b) `dbus` is MPL-2.0 and may be linked into the macOS binary. (c) H.264 itself is a patent-pool question separate from copyright (docs/research/h264-prototype-2026-12-13.md section 6; ask counsel before a public release). (d) Notarization of the 20 nested frameworks (packaging card).
 
 ## 6. How to refresh
 
