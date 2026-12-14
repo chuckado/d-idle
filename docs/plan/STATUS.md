@@ -599,6 +599,7 @@
 | decisions-draft | proposed | - | `docs/research/decisions-draft-2026-12-14.md` | - |
 | verifycol | proposed | - | `tools/backlog/verify_sweep.py`<br>`tools/backlog/verify_budget.py`<br>`tools/backlog/test_verify_sweep.py`<br>`docs/process/verify-sweep-2026-12-14.md`<br>`tools/backlog/check.py`<br>`backlog/config.yml` | - |
 | uisec2 | proposed | - | `ui/tools/mac.sh`<br>`ui/tools/testkit.sh`<br>`ui/tools/testkit_proxy.py`<br>`ui/tools/test_testkit.py`<br>`docs/ui-test-howto.md`<br>`docs/ui-build.md` | - |
+| nightly-uistamp | proposed | - | `tools/buildstamp.sh` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -658,6 +659,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a8587d7a2 12-13 23:35 `Merge agent/nightly-uistamp: agent/nightly-uistamp` (nightly-uistamp)
+- e15304383 12-13 23:34 `Merge branch 'main' into nightly-uistamp` (-)
 - a6b34b307 12-13 23:31 `Merge agent/verify-sweep: verify-sweep: dry-run tool for the Verify column, budget advisory, class counts` (verify-sweep)
 - e0c92f17f 12-13 23:31 `Merge agent/uisec2: uisec2: token file instead of argv for shots, testkit bind race, howto no xattr` (uisec2)
 - dc502fa11 12-13 23:29 `Merge branch 'main' into verify-sweep` (-)
@@ -666,6 +669,4 @@
 - dff20b2e4 12-13 23:06 `Merge agent/act2-maggot: act2-maggot: open the sealed arrival-room door (Maggot Lair 63), Sorceress shaft GREEN, kit mana for merc.standin` (act2-maggot)
 - 6e8bdfc88 12-13 23:05 `Merge branch 'main' into act2-maggot` (-)
 - 9c9f8015c 12-13 22:54 `Merge agent/earned-trips: earned-trips: fewer scroll-burning field heal trips (tripTownSec, tripHealPct, FieldHealHold)` (earned-trips)
-- de4ba94e5 12-13 22:53 `Merge branch 'main' into earned-trips` (-)
-- 26d08fa2c 12-13 22:52 `Merge agent/mqreread: mqreread: second Fable read of the queue lane (findings fixed in redfix2-ops)` (mqreread)
 <!-- statusgen:end -->

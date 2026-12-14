@@ -1807,6 +1807,7 @@ tools/backlog/test_verify_sweep.py  credit-runner  verifycol
 tools/backlog/verify_budget.py  credit-runner  verifycol
 tools/backlog/verify_sweep.py  credit-runner  verifycol
 tools/buildstamp.sh  credit-runner  buildstamp
+tools/buildstamp.sh  credit-runner  nightly-uistamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  redfix
