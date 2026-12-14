@@ -446,6 +446,12 @@ func (r *Runner) askMerc(s *d2.Snapshot, merc string) bool {
 
 // mercChore runs the wanted merc action once and backs off MercRetryMin minutes whatever the outcome.
 func (r *Runner) mercChore(ctx context.Context, s *d2.Snapshot) {
+	// A town trip walks the hero out again in one action, so claimStep (runGoal) never sees its visit: claim the free Rogue
+	// here, in the Rogue Encampment, on the first visit after the quest word allows it.
+	r.mu.Lock()
+	gen := r.gen
+	r.mu.Unlock()
+	r.rogueClaimStep(ctx, s, control{gen: gen})
 	what := r.mercWanted(s)
 	if what == "" {
 		return

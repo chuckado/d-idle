@@ -123,6 +123,9 @@ const errandBackoff = 5 * time.Minute
 // chores. Once in town the same playerActionStep runs the errand. The walk home is Town.ToTown, as the claim trip's.
 func (r *Runner) errandTripStep(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	claim := MercClaimOrder.Load() && r.mercManual() && r.mercClaimable() // the player's free Rogue claim is an errand too
+	if !claim {
+		claim = r.rogueErrandDue(snap)
+	}
 	k, ok := r.d.PlayerGear.(playerKinds)
 	if r.d.Town == nil || snap == nil || snap.Player == nil || snap.Player.InTown() || !(claim || ok && k.ErrandsWaiting() > 0) {
 		return false
@@ -141,6 +144,9 @@ func (r *Runner) errandTripStep(ctx context.Context, snap *d2.Snapshot, c contro
 		what = ek.ErrandKind()
 	}
 	r.setWhy(WhyPlayerItems, "what", what)
+	if claim && !MercClaimOrder.Load() {
+		l.rogueErrandAt = r.e.Clock.Now()
+	}
 	if r.do(ctx, c, StateResupplying, "Going to town for the errand you asked for", sec(r.cfg.TownTimeoutSec), "errand trip", r.d.Town.ToTown) {
 		return true
 	}
