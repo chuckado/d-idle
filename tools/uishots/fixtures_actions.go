@@ -316,6 +316,40 @@ func newFxAutomation(dir string) (watch.AutomationDesk, error) {
 	return g, nil
 }
 
+// fxUnlocksNext is GET /api/unlocks/next: the first locked ladder entry as its teaser (shape V: watch.UnlocksNext; the words are U).
+func fxUnlocksNext(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Write([]byte(`{"schema":"watch.unlocks.next/1","next":{"id":"vault_tab_2","group":"vault","tier":2,"open":false,"title":"A second vault tab","teaser":"Clear Act II on Normal with any hero.","price":400,"how":"Earn it, or pay 400 tally."}}`))
+}
+
+// newFxUnlocksOnly is the default mode: the two read routes of the Unlocks panel over the same desk as the scenarios, so a
+// plain fixture shows On, Off and Locked rows and the teaser. A request with a Referer (a picture page) is next's, as before.
+func newFxUnlocksOnly(dir string, next http.Handler) (http.Handler, error) {
+	desk, err := newFxAutomation(dir)
+	if err != nil {
+		return nil, err
+	}
+	auto := watch.AutomationHandler(desk)
+	// the default state shows one Off row: the viewer starts with every earned switch On, so turn one off here
+	if _, err := desk.SetSwitch("auto_vault_tidy", false); err != nil {
+		return nil, err
+	}
+	mux := http.NewServeMux()
+	for _, p := range watch.AutomationRoutes[:1] {
+		mux.Handle(p, auto)
+	}
+	mux.HandleFunc(watch.UnlocksNextRoute, fxUnlocksNext)
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet && r.Referer() == "" {
+			if _, pattern := mux.Handler(r); pattern != "" {
+				mux.ServeHTTP(w, r)
+				return
+			}
+		}
+		next.ServeHTTP(w, r)
+	}), nil
+}
+
 // fxLockedDesk shows the switches but refuses every change, like a bot whose automation was locked after the page loaded.
 type fxLockedDesk struct{ watch.AutomationDesk }
 
@@ -486,12 +520,12 @@ func ao(r *http.Request) watch.AnswerOptions {
 
 // newActionFx builds the desks and the routes in front of next. It returns next itself when no scenario is set.
 func newActionFx(hub *watch.Hub, next http.Handler) (http.Handler, error) {
-	if !fxActive() {
-		return next, nil
-	}
 	dir, err := os.MkdirTemp("", "uishots-actions-")
 	if err != nil {
 		return nil, err
+	}
+	if !fxActive() {
+		return newFxUnlocksOnly(dir, next)
 	}
 	fxWallet.mu.Lock()
 	fxWallet.gold, fxWallet.stash = 1240, 5300
@@ -549,6 +583,7 @@ func newActionFx(hub *watch.Hub, next http.Handler) (http.Handler, error) {
 	for _, p := range watch.AutomationRoutes {
 		fx.mux.Handle(p, watch.AutomationHandler(desk))
 	}
+	fx.mux.HandleFunc(watch.UnlocksNextRoute, fxUnlocksNext)
 	fx.mux.HandleFunc("/api/automation/switch", func(w http.ResponseWriter, r *http.Request) {
 		watch.AutomationAnswerHandler(desk, ao(r)).ServeHTTP(w, r)
 	})

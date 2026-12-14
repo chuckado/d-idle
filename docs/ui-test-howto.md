@@ -65,6 +65,8 @@ answer 404 or 405 on a plain fixture. Start the fixture with a scenario and they
   (charter, 5 tally), 409 `order-state` (five open orders), 409 `pact` (repair), 409 `locked` (automation), 409 `not_ready`, `paused`,
   `auto_never`, `list_changed` (quests), Sell "no room in the stash", Equip "only a Paladin can use it", Identify "the stash holds N gold".
   Wording that is not copied from the Go source is tagged U in the code.
-- No scenario: nothing changes (pictures stay byte-identical). Only requests without a page query (the native app) get the stateful answers.
+- The Unlocks panel reads `GET /api/automation` and `GET /api/unlocks/next`; both answer in every mode, scenario or not (On, Off and Locked rows with
+  unlock condition and have-of-need, and the next-unlock teaser; a request with a Referer keeps the old 404). Under `ok` the switch POST flips what the GET serves.
+- No scenario: nothing else changes (pictures stay byte-identical). Only requests without a page query (the native app) get the stateful answers.
 - The app needs the answer address: `DIDLE_UI_ANSWER_ADDR` for the Go fixture behind a proxy; the replay server rewrites `answerPort` itself.
   The vault the app sees under a scenario is the `act` state (40 items on tabs); replay uses `vault_grid.json` when the recorded vault is empty.
