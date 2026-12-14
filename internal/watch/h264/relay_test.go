@@ -49,9 +49,14 @@ func TestHelperFFmpeg(t *testing.T) {
 	}
 	os.Stdout.Write(box("ftyp", []byte("isom")))
 	os.Stdout.Write(box("moov", []byte("moov-data")))
-	for i := 0; i < 12; i++ {
+	n, pace := 12, time.Duration(0)
+	if os.Getenv("H264_FAKE") == "paced" {
+		n, pace = 60, 30*time.Millisecond
+	}
+	for i := 0; i < n; i++ {
 		os.Stdout.Write(moofFor(i%5 == 0))
 		os.Stdout.Write(box("mdat", []byte{byte(i)}))
+		time.Sleep(pace)
 	}
 	time.Sleep(10 * time.Second)
 }
@@ -59,6 +64,12 @@ func TestHelperFFmpeg(t *testing.T) {
 func fakeCmd(ctx context.Context, _ string, arg ...string) *exec.Cmd {
 	c := exec.CommandContext(ctx, os.Args[0], "-test.run=TestHelperFFmpeg")
 	c.Env = append(os.Environ(), "H264_FAKE=1")
+	return c
+}
+
+func pacedCmd(ctx context.Context, _ string, arg ...string) *exec.Cmd {
+	c := exec.CommandContext(ctx, os.Args[0], "-test.run=TestHelperFFmpeg")
+	c.Env = append(os.Environ(), "H264_FAKE=paced")
 	return c
 }
 
@@ -241,5 +252,39 @@ func TestRealFFmpeg(t *testing.T) {
 	})
 	if frag != 30 || keys != 3 {
 		t.Fatalf("fragments %d keyframes %d, want 30 and 3", frag, keys)
+	}
+}
+
+func TestWaitKeyStartsAtKeyframe(t *testing.T) {
+	r := newRelay(t, "")
+	r.c.WaitKey = true
+	r.c.Command = pacedCmd
+	srv := httptest.NewServer(r.Handler())
+	defer srv.Close()
+	first, err := http.Get(srv.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer first.Body.Close()
+	time.Sleep(400 * time.Millisecond) // about fragment 13 is out; the next keyframe is 15
+	late, err := http.Get(srv.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer late.Body.Close()
+	var types []string
+	var firstFrag []byte
+	readBoxes(late.Body, 1<<20, func(typ string, b []byte) bool {
+		types = append(types, typ)
+		if typ == "moof" {
+			firstFrag = b
+		}
+		return len(types) < 3
+	})
+	if len(types) != 3 || types[0] != "ftyp" || types[1] != "moov" || types[2] != "moof" {
+		t.Fatalf("late joiner with WaitKey got %v", types)
+	}
+	if !isKeyFragment(firstFrag) {
+		t.Fatal("first fragment of a WaitKey viewer is not a keyframe")
 	}
 }

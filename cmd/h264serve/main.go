@@ -33,15 +33,20 @@ func main() {
 	enc := flag.String("encoder", "", "libx264 | vaapi | videotoolbox (default auto)")
 	fps := flag.Int("fps", 25, "frames per second (the game's native rate; keep >= 25)")
 	size := flag.String("size", "586x440", "test pattern size")
+	waitKey := flag.Bool("waitkey", false, "a joining viewer starts at the next keyframe instead of the current GOP (no lag, up to keyint frames startup)")
+	keyint := flag.Int("keyint", 0, "keyframe interval in frames (default: fps)")
 	flag.Parse()
 
-	o := h264.Options{FPS: *fps, Format: h264.Format(*fmtName), Encoder: h264.Encoder(*enc)}
+	o := h264.Options{FPS: *fps, Format: h264.Format(*fmtName), Encoder: h264.Encoder(*enc), Keyint: *keyint}
 	c := h264.Config{}
 	switch *source {
 	case "test":
-		// a moving pattern plus a wall clock burn-in (centiseconds) for glass-to-glass latency estimates
-		vf := "drawtext=text='%{localtime\\:%S}.%{eif\\:mod(t*100\\,100)\\:d\\:2}':fontsize=64:x=20:y=20:fontcolor=white:box=1:boxcolor=black"
-		o.Input = []string{"-re", "-f", "lavfi", "-i", fmt.Sprintf("testsrc2=size=%s:rate=%d", *size, *fps), "-vf", vf}
+		// a moving pattern plus the wall clock burned in (seconds.centiseconds of the UTC minute): setpts=RTCTIME makes the pts
+		// the epoch time so drawtext can print it, the last setpts restores a clean 25 fps timeline for the encoder. A screenshot
+		// of the player next to the player host's clock gives the generation-to-display latency (both hosts NTP-synced; offset
+		// measured with a persistent ssh connection, docs/research/h264-prototype-2026-12-13.md).
+		vf := fmt.Sprintf("setpts=RTCTIME/(TB*1000000),drawtext=text='%%{pts\\:gmtime\\:0\\:%%S}.%%{eif\\:mod(t*100\\,100)\\:d\\:2}':fontsize=56:x=300:y=380:fontcolor=white:box=1:boxcolor=black,setpts=N/(%d*TB)", *fps)
+		o.Input = []string{"-re", "-f", "lavfi", "-i", fmt.Sprintf("testsrc2=size=%s:rate=%d,%s", *size, *fps, vf)}
 	case "display":
 		o.Display = *display
 	case "tap":
@@ -60,7 +65,7 @@ func main() {
 		}
 		c.Token = strings.TrimSpace(string(b))
 	}
-	c.Options = o
+	c.Options, c.WaitKey = o, *waitKey
 	r, err := h264.New(c)
 	if err != nil {
 		log.Fatal(err)

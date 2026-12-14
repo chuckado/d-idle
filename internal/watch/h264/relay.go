@@ -3,6 +3,7 @@ package h264
 import (
 	"context"
 	"crypto/subtle"
+	"encoding/binary"
 	"errors"
 	"io"
 	"net/http"
@@ -27,6 +28,10 @@ type Config struct {
 	// Command is a seam for tests; default exec.CommandContext.
 	Command func(ctx context.Context, name string, arg ...string) *exec.Cmd
 	Binary  string // default "ffmpeg"
+	// WaitKey: a joining viewer gets the init segment only and starts at the next keyframe (up to Keyint frames of startup
+	// delay, no lag). Default false sends the current GOP at once: instant start, but a player that does not drop frames
+	// stays behind live by the GOP's age (measured 290 ms extra in docs/research/h264-prototype-2026-12-13.md).
+	WaitKey bool
 }
 
 // Relay is one shared encoder and its viewers. Create with New, mount Handler. Nothing runs until the first viewer.
@@ -95,7 +100,10 @@ func (r *Relay) join() (chan []byte, [][]byte, func(), error) {
 	r.subs[ch] = struct{}{}
 	var first [][]byte
 	if r.init != nil {
-		first = append(append(first, r.init), r.gop...)
+		first = append(first, r.init)
+		if !r.c.WaitKey {
+			first = append(first, r.gop...)
+		}
 	}
 	return ch, first, func() { r.leave(ch) }, nil
 }
@@ -282,11 +290,21 @@ func (r *Relay) Handler() http.Handler {
 				return
 			}
 		}
+		gated := r.c.WaitKey && r.c.Format != TS
 		for {
 			select {
 			case <-req.Context().Done():
 				return
 			case b, ok := <-ch:
+				if gated {
+					if len(b) < 8 || string(b[4:8]) != "moof" || !isKeyFragment(b[:binary.BigEndian.Uint32(b[:4])]) {
+						if len(b) >= 8 && string(b[4:8]) == "moof" {
+							continue // not a keyframe yet
+						}
+					} else {
+						gated = false
+					}
+				}
 				if !ok || !write(b) {
 					return
 				}

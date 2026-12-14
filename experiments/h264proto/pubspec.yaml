@@ -1,0 +1,16 @@
+name: h264proto
+description: "Prototype player for the d.idle H.264 live video (card h264proto). NOT part of the release app: separate project, separate dependency graph."
+publish_to: 'none'
+version: 0.0.1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  media_kit: ^1.1.11
+  media_kit_video: ^1.2.5
+  # libmpv + ffmpeg dylibs for macOS; the "video" flavour is the one that ships the player libraries. Licence verdict:
+  # docs/research/h264-prototype-2026-12-13.md section 5.
+  media_kit_libs_macos_video: ^1.1.4
