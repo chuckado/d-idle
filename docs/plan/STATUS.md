@@ -603,6 +603,8 @@
 | nightly-uistamp | proposed | - | `tools/buildstamp.sh` | - |
 | decisions-apply | proposed | - | `docs/decisions.md`<br>`docs/adr/0039-free-rogue-auto-claim.md`<br>`docs/adr/0040-quest-auto-start-at-andariel.md`<br>`docs/adr/0041-play-time-cap-ab.md`<br>`docs/adr/0042-softcore-boss-room-reflex.md`<br>`docs/adr/0043-ui-cpu-gate-with-video.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/adr/0035-one-system-mode-keyed-variables.md`<br>`docs/adr/0038-flutter-second-toolchain.md`<br>`docs/adr/README.md`<br>`AGENTS.md`<br>`docs/watch-api.md`<br>`docs/merc-revive.md`<br>`docs/watch.md`<br>`docs/ui-rc.md`<br>`docs/automation-unlocks.md`<br>`docs/questboard.md`<br>`docs/standalone-quickstart.md`<br>`release/features.json`<br>`THIRD_PARTY.md`<br>`docs/research/decisions-draft-2026-12-14.md` | - |
 | rel019 | proposed | - | `release/release.json`<br>`release/gates.json`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`docs/releases/0.1.9.md`<br>`docs/probes/waiver-G1-0.1.9-2026-12-14.md` | - |
+| uiscope | proposed | - | `docs/research/ui-all-platforms-scope-2026-12-14.md` | - |
+| wizfix | proposed | - | `cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/webwizard.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard_test.go`<br>`cmd/didlebundle/webwizard_test.go` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -662,6 +664,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c3cd70711 12-14 11:21 `Merge agent/uiscope: Merge branch 'main' into uiscope` (uiscope)
+- 1db25dd9c 12-14 11:19 `Merge branch 'main' into uiscope` (-)
+- 7570e4f2a 12-14 11:16 `Merge agent/wizfix: wizfix: expand ~ in wizard game path; hand the setup page a signed-in dashboard link` (wizfix)
 - 2ee2aa84c 12-14 09:39 `Merge agent/rel019: Merge branch 'main' into rel019` (rel019)
 - cb1e8c73e 12-14 09:38 `Merge branch 'main' into rel019` (-)
 - 52f4c4654 12-14 09:37 `Merge agent/earned-baseline: Merge branch 'main' into earned-baseline` (earned-baseline)
@@ -669,7 +674,4 @@
 - 731b0913b 12-14 08:34 `Merge agent/decisions-apply: decisions-apply: decisions index, ADRs 0039-0043 proposed, AGENTS.md blocks, stale statement fixes` (decisions-apply)
 - 04dd7f1c7 12-14 08:33 `Merge branch 'main' into decisions-apply` (-)
 - eeb254507 12-13 23:36 `Merge agent/earned-rogue2: agent/earned-rogue2` (earned-rogue2)
-- ab16e38e0 12-13 23:35 `Merge branch 'main' into earned-rogue2` (-)
-- a8587d7a2 12-13 23:35 `Merge agent/nightly-uistamp: agent/nightly-uistamp` (nightly-uistamp)
-- e15304383 12-13 23:34 `Merge branch 'main' into nightly-uistamp` (-)
 <!-- statusgen:end -->

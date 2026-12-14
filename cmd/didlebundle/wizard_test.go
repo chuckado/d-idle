@@ -382,3 +382,21 @@ func TestHeadlineIsPlainForAnEmptyFolder(t *testing.T) {
 		t.Errorf("headline %q", h)
 	}
 }
+
+func TestWizardTerminalExpandsHome(t *testing.T) {
+	home := t.TempDir()
+	good := filepath.Join(home, "Games", "x", "Program Files (x86)", "Diablo II")
+	writeGame(t, good, "patch-114d")
+	r := newWiz(t, "~/missing\n~/Games/x/Program Files (x86)/Diablo II\nZapp\nsorceress\n")
+	r.w.Home = home
+	set, err := r.w.Run(context.Background(), Settings{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if set.Game != good {
+		t.Errorf("game %q, want %q", set.Game, good)
+	}
+	if !strings.Contains(r.out.String(), "~/missing is not a folder") {
+		t.Errorf("the message must name what was typed:\n%s", r.out)
+	}
+}

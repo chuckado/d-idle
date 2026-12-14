@@ -367,6 +367,7 @@ cmd/didlebundle/main.go  credit-runner  tokenfix
 cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/main.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  uigo2
+cmd/didlebundle/main.go  credit-runner  wizfix
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
@@ -389,6 +390,10 @@ cmd/didlebundle/uiapp.go  credit-runner  tokenfix
 cmd/didlebundle/uiapp.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
+cmd/didlebundle/webwizard.go  credit-runner  wizfix
+cmd/didlebundle/webwizard_test.go  credit-runner  wizfix
+cmd/didlebundle/wizard.go  credit-runner  wizfix
+cmd/didlebundle/wizard_test.go  credit-runner  wizfix
 cmd/didlepack  credit-runner  h264prod-go
 cmd/didlepack/  credit-runner  uisign
 cmd/didlepack/ui.go  credit-runner  updharden
@@ -950,6 +955,7 @@ docs/research/slint-decision-pack-2026-12-10.md  credit-runner  slintpack
 docs/research/softened-arm-experiment-2026-12-12.md  credit-runner  softarm
 docs/research/sololeveling-act1-vs-ours-2026-12-11.md  credit-runner  slact1
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
+docs/research/ui-all-platforms-scope-2026-12-14.md  credit-runner  uiscope
 docs/research/ui-fair-pixel-compare-2026-12-10.md  credit-runner  uifair
 docs/research/ui-gates-2026-12-13.md  credit-runner  uigates9
 docs/research/ui-mac-window-raylib-2026-12-10.md  credit-runner  raylibmac
