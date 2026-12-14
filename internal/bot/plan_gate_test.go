@@ -123,3 +123,26 @@ func TestStepGateLoadAndEntry(t *testing.T) {
 		}
 	}
 }
+
+// The picker logs one "farm gate" line per area when the answer changes; the Proving Ground rows labstat.sanctuary.* assert on it.
+func TestFarmGateLine(t *testing.T) {
+	p, err := LoadPlan("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	drainFarmGate()
+	lastFarmGate.Delete(areaSanctuary)
+	sorc := newGateReading(farmReady(), []d2.Skill{{ID: skTeleportID, Level: 1}}, gateSkillID)
+	hi := &plandata.HeroStats{Fire: 30, Cold: 30, Lightning: 30, MaxLife: 400}
+	lo := &plandata.HeroStats{MaxLife: 400}
+	p.stepsOpt("normal", PickOptions{Class: "sorceress", Hero: hi, Gate: sorc})
+	p.stepsOpt("normal", PickOptions{Class: "sorceress", Hero: hi, Gate: sorc}) // same answer: no second line
+	p.stepsOpt("normal", PickOptions{Class: "sorceress", Hero: lo, Gate: sorc})
+	out := strings.Join(drainFarmGate(), "\n")
+	if n := strings.Count(out, "farm gate: area=74 open=true"); n != 1 {
+		t.Errorf("open=true lines: %d, want 1\n%s", n, out)
+	}
+	if !strings.Contains(out, "farm gate: area=74 open=false parts=resist=0/30") {
+		t.Errorf("no open=false line with the resist part\n%s", out)
+	}
+}
