@@ -959,6 +959,7 @@ docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uirc2
 docs/ui-rc.md  credit-runner  uiwindow
 docs/ui-test-howto.md  credit-runner  uifixture2
+docs/ui-test-howto.md  credit-runner  uifixture3
 docs/ui-test-howto.md  credit-runner  uitestkit
 docs/ui-test-howto.md  credit-runner  uitestkit3
 docs/ui-test-howto.md  credit-runner  uitestkit4
@@ -1997,7 +1998,9 @@ tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
 tools/uishots/  credit-runner  uifixture
 tools/uishots/fixtures_actions.go  credit-runner  uifixture2
+tools/uishots/fixtures_actions.go  credit-runner  uifixture3
 tools/uishots/fixtures_actions_test.go  credit-runner  uifixture2
+tools/uishots/fixtures_actions_test.go  credit-runner  uifixture3
 tools/uishots/fixtures_builds.go  credit-runner  planrespecgold
 tools/uishots/fixtures_chars.go  credit-runner  uifixture2
 tools/uishots/fixtures_glance.go  credit-runner  uifixture2
@@ -2330,7 +2333,9 @@ ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
 ui/tools/replay.py  credit-runner  uifixture2
+ui/tools/replay.py  credit-runner  uifixture3
 ui/tools/test_replay.py  credit-runner  uifixture2
+ui/tools/test_replay.py  credit-runner  uifixture3
 ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 # END GENERATED OWNERS
