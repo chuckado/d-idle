@@ -17,6 +17,7 @@ branch: agent/andfix
 lane: next
 ship: dark
 verified: U
+result: "P3 knob boss.andarielGateFromPlan (dark, 0): the Andariel wall also wants the class actgates.json row. P1 (data, on): Andariel rows drink at 60, retreat at 45 or under 60 with no potion, no crowd line above 50. P4 knob route.catacombsMinHealing (dark, 0): no entry to areas 33 to 37 below N healing potions, no relax. P2 knob town.tripMaxPerHour (dark, 0): routine potion trips capped per game hour. Offline unit tests only, not verified live."
 owns:
   - "internal/bot/andarielfloor.go"
   - "internal/bot/andplan_test.go"
@@ -29,16 +30,8 @@ owns:
   - "internal/task/gate.go"
   - "internal/task/gate_test.go"
   - "data/darklaunch/boss.andarielGateFromPlan.json"
-  - "internal/boss/run.go"
   - "internal/boss/encounter.go"
-  - "internal/boss/decisionlog_test.go"
-  - "cmd/d2bot/boss.go"
   - "internal/bot/goal.go"
-  - "internal/bot/lifelog.go"
-  - "internal/bot/questboard.go"
-  - "internal/bot/triptrigger_test.go"
-  - "docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md"
-  - "backlog/tasks/task-74455 - andlog-Andariel-retreat-and-town-trip-decision-logging-loop-diagnosis.md"
   - "internal/boss/encounters.json"
   - "internal/bot/observe.go"
   - "internal/bot/tripcap.go"
@@ -61,13 +54,13 @@ knob:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Four approved proposals of docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md, one commit each (P3, P1, P4, P2) so each can be dropped alone. Done when the tests pass and the owner decides on the dark knobs.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 P3 Andariel wall from the plan row
-- [ ] #2 P1 retreat rule rows
-- [ ] #3 P4 Catacombs kit floor
-- [ ] #4 P2 town trip cap and gold floor
+- [x] #1 P3 Andariel wall from the plan row
+- [x] #2 P1 retreat rule rows
+- [x] #3 P4 Catacombs kit floor
+- [x] #4 P2 town trip cap (the gold floor already exists in the policy, pinned by a test)
 <!-- AC:END -->
