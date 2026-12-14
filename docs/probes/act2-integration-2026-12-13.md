@@ -13,6 +13,7 @@
 | drill.act2.summoner.stepexec x3 | Paladin | 20261213-181119 | GREEN 3/3 | |
 | drill.act2.town | Paladin | 20261213-182611 | GREEN | |
 | drill.act2.waypoints.oasis | Paladin | 20261213-182621 | GREEN | |
+| drill.act2.town x4 (capture on) | Sorceress, Paladin, Sorceress, Paladin | 20261213-191929, -191941, -192006, -192016 | GREEN 4/4 | Sorceress town is covered by these; 2 stall lines in one Paladin rep (191941) |
 | drill.act2.merc.standin | Paladin | 20261213-182646 | GREEN | |
 | drill.act2.radament.stepexec x3 | Paladin | 20261213-182655 | GREEN 3/3 | regression row |
 | cain.scroll.stepexec x3 | Paladin | 20261213-183916 | GREEN 3/3 | regression row |
@@ -33,7 +34,7 @@ Paladin: 10 of 12 rows GREEN 3/3 or 1/1, two GREEN 2/3 (gate passes); no RED row
 - Board Summoner chunk: its prerequisite in data/questboard/act2.json is `arcane_sanctuary` (not the cube/staff/Radament gate), so the chunk is not gated by the Sanctuary row at all; only the farm row is.
 
 ## Lut Gholein stall capture
-- The stall line `nav stalled by monsters, yielding` appears in every Paladin run (area attribute 40 with near=1 in 88 log lines, but the area field in the log is the last tick's value and is unreliable); the town row itself (drill.act2.town, Paladin) logged 0. The grid capture (`D2BOT_GRIDCAPTURE`) was enabled only for the town rows run at the end (`$PG_DIR/grid-town`, see below).
+- The stall line `nav stalled by monsters, yielding` appears in every Paladin run (area attribute 40 with near=1 in 88 log lines, but the area field in the log is the last tick's value and is unreliable); the town row itself (drill.act2.town, Paladin) logged 0. The four town reps at the end ran with `D2BOT_GRIDCAPTURE` (files in the lab dir, not committed): 2 stall lines in one rep, 0 in three; no level-40 stall with the `near=1` signature was reproduced in town, so no level-40 nav fixture was recorded and no offline nav test written.
 - Nothing fixed (no owned code files, no clear bug).
 
 ## Needs a rerun after act2fixes lands

@@ -22,6 +22,7 @@ owns:
   - "docs/probes/act2-integration-2026-12-13.md"
 exclusive: []
 contracts: []
+result: "see probe doc; Paladin chain GREEN, Sorceress partial, sancgate not verified live"
 ---
 
 ## Description
@@ -32,7 +33,7 @@ Integration run of the Act 2 chain on merged main; CHEATED setups, mechanics onl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Results table for all rows, both classes, seed 11
-- [ ] #2 sancgate cleared-stage mapping checked (CHEATED Sorceress clvl 24+)
-- [ ] #3 Lut Gholein stall capture attempted
+- [x] #1 Results table for all rows, both classes, seed 11
+- [x] #2 sancgate cleared-stage mapping checked (CHEATED Sorceress clvl 24+)
+- [x] #3 Lut Gholein stall capture attempted
 <!-- AC:END -->
