@@ -585,6 +585,7 @@
 | uiunlocks | proposed | - | `ui/lib/panels/unlocks.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/test/live_unlocks_golden_test.dart`<br>`ui/test/goldens/macos/live_unlocks_1280.png`<br>`ui/test/goldens/macos/live_unlocks_800.png` | - |
 | uifixture3 | proposed | - | `tools/uishots/fixtures_actions.go`<br>`tools/uishots/fixtures_actions_test.go`<br>`ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | uipubclean | proposed | - | `ui/tools/mac.sh`<br>`ui/tools/verify_pubcache.py`<br>`ui/tools/test_verify_pubcache.py`<br>`docs/ui-build.md` | - |
+| rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -644,6 +645,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e316126f1 12-13 21:24 `Merge agent/rcfinal: rcfinal: final RC video check with the real game picture, H.264 vs MJPEG` (rcfinal)
 - e2f34e2e7 12-13 21:04 `Merge agent/uipubclean: uipubclean: clean locked pub cache for release builds, hash verifier, manifest` (uipubclean)
 - a8ba15ed9 12-13 20:58 `uipubclean: merge origin/main (h264prod-app pod_setup), keep clean-cache steps` (-)
 - 441f0194b 12-13 20:55 `Merge agent/h264prod-app: h264prod-app: media_kit H.264 player with MJPEG fallback, licence rows, CocoaPods in mac.sh` (h264prod-app)
@@ -653,5 +655,4 @@
 - 0c09162af 12-13 20:47 `Merge branch 'main' into uifixture3` (-)
 - 34e7127b9 12-13 20:47 `Merge branch 'main' into h264prod-go` (-)
 - 033283901 12-13 20:45 `Merge agent/uiunlocks: uiunlocks: Unlocks panel summary line under Why, above the fold` (uiunlocks)
-- 6b5cc719f 12-13 20:43 `Merge branch 'main' into uiunlocks` (-)
 <!-- statusgen:end -->
