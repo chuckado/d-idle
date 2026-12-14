@@ -182,7 +182,8 @@ func TestKitFloorTiers(t *testing.T) {
 		want                 bool
 	}{
 		{0, 13, 2, true}, {1, 13, 3, false}, {2, 13, 3, true}, {2, 13, 4, true}, {2, 13, 9, true}, {2, 13, 5, false},
-		{2, 9, 9, false}, // below farFromLevel the far rule is off
+		{2, 9, 9, false},                                                                           // below farFromLevel the far rule is off
+		{1, 14, 4, true}, {0, 16, 3, true}, {1, 14, 5, false}, {1, 17, 5, true}, {1, 13, 4, false}, // earnedpicker: a thin kit opens areas 8 levels under the hero from clvl 14
 	} {
 		if got := k.Open(c.healing, c.level, c.area, fields, ml); got != c.want {
 			t.Errorf("potions %d clvl %d area %d: open %v, want %v", c.healing, c.level, c.area, got, c.want)
