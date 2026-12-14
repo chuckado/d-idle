@@ -46,6 +46,9 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into wimpv <!--sg:agent/wimpv-->
+- Merge branch 'main' into uilinux <!--sg:agent/uilinux-->
+- uilaunch: launcher starts the Flutter folder bundle bin/didle-ui/ on linux and windows <!--sg:agent/uilaunch-->
 - Merge branch 'main' into andlog <!--sg:agent/andlog-->
 - Merge branch 'main' into uiscope <!--sg:agent/uiscope-->
 - wizfix: expand ~ in wizard game path; hand the setup page a signed-in dashboard link <!--sg:agent/wizfix-->

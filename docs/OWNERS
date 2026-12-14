@@ -362,11 +362,13 @@ cmd/didlebundle/background.go  credit-runner  uigo
 cmd/didlebundle/background_test.go  credit-runner  openwait
 cmd/didlebundle/background_test.go  credit-runner  tokenfix
 cmd/didlebundle/drift_test.go  credit-runner  uigo
+cmd/didlebundle/libcheck.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  tokenfix
 cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/main.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  uigo2
+cmd/didlebundle/main.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  wizfix
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
@@ -388,8 +390,10 @@ cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp.go  credit-runner  tokenfix
 cmd/didlebundle/uiapp.go  credit-runner  uigo
+cmd/didlebundle/uiapp.go  credit-runner  uilaunch
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
+cmd/didlebundle/uiapp_test.go  credit-runner  uilaunch
 cmd/didlebundle/webwizard.go  credit-runner  wizfix
 cmd/didlebundle/webwizard_test.go  credit-runner  wizfix
 cmd/didlebundle/wizard.go  credit-runner  wizfix
@@ -968,6 +972,7 @@ docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
 docs/research/updater-symlink-review-2026-12-13.md  credit-runner  updreview
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/video-cpu-2026-12-13.md  credit-runner  uivideocpu
+docs/research/windows-libmpv-licence-2026-12-14.md  credit-runner  wimpv
 docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/resource.md  credit-runner  potionA
 docs/respec-driver.md  credit-runner  planrespecgold
@@ -998,6 +1003,7 @@ docs/ui-build.md  credit-runner  uisec2
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
+docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-rc.md  credit-runner  decisions-apply
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uirc2

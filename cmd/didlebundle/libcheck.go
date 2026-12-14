@@ -32,6 +32,10 @@ var libHints = map[string]string{
 	"libdecor-0.so.0": "libdecor-0-0 (Debian/Ubuntu) or libdecor",
 	"libz.so.1":       "zlib1g (Debian/Ubuntu) or zlib",
 	"libbz2.so.1.0":   "libbz2-1.0 (Debian/Ubuntu) or bzip2-libs",
+	// The Flutter window (bin/didle-ui/): GTK3 and libmpv for the video (S: Flutter Linux and media_kit requirements).
+	"libgtk-3.so.0": "libgtk-3-0 (Debian/Ubuntu) or gtk3 (Fedora, Arch)",
+	"libmpv.so.2":   "libmpv2 (Debian/Ubuntu) or mpv-libs (Fedora) or mpv (Arch)",
+	"libmpv.so.1":   "libmpv1 (older Debian/Ubuntu) or mpv-libs",
 }
 
 // LibReport is the result of CheckLibs.
@@ -49,7 +53,10 @@ func (r LibReport) GlibcTooOld() bool {
 }
 
 // Message is the one paragraph a person can act on.
-func (r LibReport) Message() string {
+func (r LibReport) Message() string { return r.MessageFor("d2d") }
+
+// MessageFor is Message for another program (the bundled window).
+func (r LibReport) MessageFor(prog string) string {
 	var parts []string
 	if len(r.Missing) > 0 {
 		var m []string
@@ -59,12 +66,12 @@ func (r LibReport) Message() string {
 			}
 			m = append(m, n)
 		}
-		parts = append(parts, "d2d needs system libraries this computer lacks: "+strings.Join(m, ", ")+
+		parts = append(parts, prog+" needs system libraries this computer lacks: "+strings.Join(m, ", ")+
 			". Install them with your package manager and start again")
 	}
 	if r.GlibcTooOld() {
-		parts = append(parts, fmt.Sprintf("d2d needs glibc %s but this system has %s; use a newer distribution "+
-			"(or a release built on an older one)", strings.TrimPrefix(r.NeedGlibc, "GLIBC_"), strings.TrimPrefix(r.HaveGlibc, "GLIBC_")))
+		parts = append(parts, fmt.Sprintf("%s needs glibc %s but this system has %s; use a newer distribution "+
+			"(or a release built on an older one)", prog, strings.TrimPrefix(r.NeedGlibc, "GLIBC_"), strings.TrimPrefix(r.HaveGlibc, "GLIBC_")))
 	}
 	return strings.Join(parts, ". ")
 }
