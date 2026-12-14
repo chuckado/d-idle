@@ -575,6 +575,7 @@
 | act2fixes | proposed | - | `internal/bot/goal.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/waypoints_test.go`<br>`internal/bot/fakes_test.go`<br>`internal/bot/plan_gate.go`<br>`internal/bot/plan_gate_test.go`<br>`internal/bot/task.go`<br>`internal/bot/runner.go`<br>`internal/bot/actgate.go`<br>`internal/boss/run.go`<br>`internal/boss/anchorwalk_test.go`<br>`internal/bot/observe.go`<br>`internal/bot/actallowed_test.go`<br>`internal/bot/plan.go`<br>`data/questspec/act2.json` | - |
 | uilivevideo | proposed | - | `docs/probes/ui-live-video-2026-12-13.md`<br>`docs/ui/window-live/` | `instance:i4` |
 | fixeskey | proposed | - | `tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`docs/backlog-howto.md` | - |
+| h264proto | proposed | - | `internal/watch/h264`<br>`cmd/h264serve`<br>`experiments/h264proto`<br>`docs/research/h264-prototype-2026-12-13.md` | - |
 | labstat | proposed | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/setup_test.go`<br>`tools/provingground/scenarios/labstat.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/labstat-2026-12-13.md`<br>`docs/cheats.md` | `fork-branch:didle/labstat-ext`<br>`d2d-lab-binary` |
 | uivideocpu | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/video_panel_test.dart`<br>`docs/research/video-cpu-2026-12-13.md`<br>`docs/research/data/video-cpu/` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -636,6 +637,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 19ab46947 12-13 20:19 `Merge agent/h264proto: h264proto: fMP4/TS H.264 relay package, h264serve test server, media_kit experiment (unwired)` (h264proto)
+- 42771819c 12-13 20:18 `Merge branch 'main' into h264proto` (-)
 - 4bd0de2c3 12-13 20:00 `Merge agent/uivideocpu: uivideocpu: repaint only the picture, scaled decode at shown size, video CPU doc` (uivideocpu)
 - b7e34e7df 12-13 19:59 `Merge branch 'main' into uivideocpu` (-)
 - a0b79df42 12-13 19:48 `Merge agent/labstat: labstat: pre.resists SETUP verb, probe rows, fork lab verb doc` (labstat)
@@ -644,6 +647,4 @@
 - 03abdcd0a 12-13 19:46 `Merge origin/main into agent/uivideocpu` (-)
 - b39b5fbca 12-13 19:46 `Merge branch 'main' into labstat` (-)
 - 02b9a1d4c 12-13 19:32 `Merge branch 'main' into fixeskey` (-)
-- c57dd9c40 12-13 19:32 `Merge branch 'main' into act2fixes` (-)
-- fbae7d3b6 12-13 19:28 `Merge agent/act2-integ: act2-integ: Act 2 integration run on merged main (Paladin chain)` (act2-integ)
 <!-- statusgen:end -->
