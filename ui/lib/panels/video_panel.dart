@@ -43,7 +43,11 @@ class VideoPanel extends StatefulWidget {
 class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
   late final VideoModel _m;
   EffectsBudget? _budget;
-  ui.Image? _img;
+  // The decoded frame lives in a notifier so a new frame repaints only the picture (a RepaintBoundary around one RawImage);
+  // the panel itself rebuilds only when its state words change (_sig), not 25 times a second.
+  final _imgN = ValueNotifier<ui.Image?>(null);
+  ui.Image? get _img => _imgN.value;
+  Object? _sig;
   Uint8List? _pending, _lastSeen;
   bool _decoding = false, _inDeps = false;
   bool _fill = false, _info = true, _full = false;
@@ -100,14 +104,24 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
   void _onModel() {
     final f = _m.frame;
     if (f == null) {
-      _img?.dispose();
-      _img = null;
+      final old = _img;
+      _imgN.value = null;
+      old?.dispose();
       _pending = _lastSeen = null;
     } else if (!identical(f, _lastSeen)) {
       _lastSeen = f;
       _pending = f; // replaces a waiting frame: bounded to one in flight and one waiting
       _decodeNext();
     }
+    final sig = Object.hash(
+      _m.state,
+      _m.detail,
+      _m.stalled,
+      _m.reconnecting,
+      f == null,
+    );
+    if (sig == _sig) return; // a new frame alone changes nothing the panel draws except the picture
+    _sig = sig;
     if (mounted && !_inDeps) setState(() {});
     _tick.value++;
   }
@@ -129,10 +143,15 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
           next.dispose();
           continue;
         }
-        _img?.dispose();
-        _img = next;
-        setState(() {});
-        _tick.value++;
+        final old = _img;
+        _imgN.value = next;
+        if (old == null) {
+          setState(() {}); // the first picture shows the buttons
+          _tick.value++;
+        } else {
+          // the RawImage still holds it until the frame that paints the new one
+          WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+        }
       }
     } finally {
       _decoding = false;
@@ -146,6 +165,7 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
     _m.removeListener(_onModel);
     _m.dispose();
     _img?.dispose();
+    _imgN.dispose();
     _tick.dispose();
     super.dispose();
   }
@@ -179,10 +199,15 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
       _ when keep => Stack(
         fit: StackFit.expand,
         children: [
-          RawImage(
-            image: _img,
-            fit: _fill ? BoxFit.cover : BoxFit.contain,
-            filterQuality: FilterQuality.low,
+          RepaintBoundary(
+            child: ValueListenableBuilder<ui.Image?>(
+              valueListenable: _imgN,
+              builder: (_, img, _) => RawImage(
+                image: img,
+                fit: _fill ? BoxFit.cover : BoxFit.contain,
+                filterQuality: FilterQuality.low,
+              ),
+            ),
           ),
           if (_m.reconnecting || _m.stalled)
             Align(
