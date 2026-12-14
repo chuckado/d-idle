@@ -64,13 +64,13 @@ type deps struct {
 	Rand           io.Reader                  // nil: crypto/rand; the access token source
 	NewRunner      func(logDir string) Runner
 	Open           func(url string)
-	RunUI          func(name string, args, env []string) error // nil: exec.Command(...).Start(); starts the bundled window (uiapp.go)
-	Up             func(ctx context.Context, url string) bool  // nil: a real HTTP GET; the dashboard answers (openwait.go)
-	Tick           func() <-chan time.Time                     // dashboard token poll
-	Tables         func() (Tables, error)                      // nil: the embedded gamefiles.json; tests pass tiny sizes
-	Stdin          io.Reader                                   // nil in tests: no wizard
-	Interactive    bool                                        // Stdin is a terminal: the wizard may start by itself on a first run
-	WebSetup       bool                                        // the first-run questions are a browser page (--terminal asks in the console instead)
+	RunUI          func(name string, args, env []string, dir string) error // nil: exec.Command(...).Start() in dir ("" = inherit); starts the bundled window (uiapp.go)
+	Up             func(ctx context.Context, url string) bool              // nil: a real HTTP GET; the dashboard answers (openwait.go)
+	Tick           func() <-chan time.Time                                 // dashboard token poll
+	Tables         func() (Tables, error)                                  // nil: the embedded gamefiles.json; tests pass tiny sizes
+	Stdin          io.Reader                                               // nil in tests: no wizard
+	Interactive    bool                                                    // Stdin is a terminal: the wizard may start by itself on a first run
+	WebSetup       bool                                                    // the first-run questions are a browser page (--terminal asks in the console instead)
 	Home           string
 	GOOS           string
 	SaveDirs       []string                  // where d2d keeps hero saves outside the data folder (enginesave.EngineDirs)
