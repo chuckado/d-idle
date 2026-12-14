@@ -26,6 +26,7 @@ owns:
   - "backlog/tasks/task-7446[6-9] *"
   - "backlog/tasks/task-7447[0-6] *"
   - "backlog/tasks/task-74503 *"
+  - "backlog/tasks/task-74507 *"
 exclusive: []
 contracts: []
 ---
