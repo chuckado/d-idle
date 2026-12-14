@@ -128,7 +128,7 @@ def verify(lock_path, cache, archive_dir):
     hosted = os.path.join(cache, "hosted", "pub.dev")
     if os.path.isdir(hosted):
         for n in sorted(os.listdir(hosted)):
-            if n not in want:
+            if n not in want and n != ".cache":  # .cache is pub's own version-listing cache
                 errs.append(n + ": in cache, not in lock")
     return errs, {"lockSha256": sha(raw), "packages": resolved}
 
