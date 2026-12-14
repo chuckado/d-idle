@@ -3,6 +3,7 @@ package bot
 import (
 	"strings"
 
+	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/plandata"
@@ -36,6 +37,31 @@ func (r *Runner) fillAndariel(w *task.World, class d2.Class) {
 		w.AndarielMinLevelMerc = row.FloorMerc
 	}
 	w.AndarielRec, w.AndarielRecMerc = row.Recommended, row.RecommendedMerc
+}
+
+// fillAndarielPlan sets World.AndarielPlan under knob boss.andarielGateFromPlan: the class row of plandata actgates.json
+// (family row overridden by the class row, as the board reads it), with the no-retreat level when the staged retreat does not
+// run for this hero. quests.andarielGateLevel (default 11, the board readiness override) is NOT applied: the wall wants the row. A class with no family or no row sets Err (it names the class);
+// the wall then holds, it never takes another class's row.
+func (r *Runner) fillAndarielPlan(w *task.World, class d2.Class) {
+	if r.e.Tune.Boss.AndarielGateFromPlan == 0 {
+		return
+	}
+	w.AndarielPlan = task.AndarielPlan{On: true}
+	name := strings.ToLower(class.String())
+	fam, err := questFamily(name)
+	var g plandata.ActGate
+	if err == nil {
+		g, err = plandata.ActGateFor(plandata.GateAndariel, "normal", fam, name)
+	}
+	if err != nil {
+		w.AndarielPlan.Err = err.Error()
+		return
+	}
+	hero := boss.Hero{Class: name, Melee: MeleeTank(class), Hardcore: r.Mode().Mode == Hardcore}
+	retreat := boss.RetreatOn("andariel", hero, r.e.Tune.Boss.Retreat != 0)
+	w.AndarielPlan.Level, w.AndarielPlan.LevelMerc = g.Levels(retreat)
+	w.AndarielPlan.Potions, w.AndarielPlan.Antidotes = g.Potions, g.Antidotes
 }
 
 // andarielLow is the lowest Andariel floor of the class (the merc one), for the antidote shopping window.

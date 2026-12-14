@@ -1,6 +1,7 @@
 package task_test
 
 import (
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/task"
@@ -176,5 +177,34 @@ func TestRouteKitHoldsBelowTheBossKit(t *testing.T) {
 		if why := task.RouteKitWhy(w); why != "" {
 			t.Errorf("caster=%v: 8 healing potions held the road: %q", caster, why)
 		}
+	}
+}
+
+// The plan row raises the Andariel wall (level, potions, antidotes) above the knob floor and the flat 4 potions; an unknown
+// class holds with the error text; with the plan off nothing changes.
+func TestAndarielWallFromPlan(t *testing.T) {
+	base := task.World{Level: 12, Potions: 4, HasTP: true, ManaPotions: 4, Caster: true, Gold: 300, Antidotes: 3,
+		AndarielMinLevel: 11, AndarielHold: false}
+	g, _ := task.GateFor(task.QAndariel)
+	if why := g.NotReady(base); strings.Contains(why, "clvl") || strings.Contains(why, "healing") {
+		t.Fatalf("plan off: %q", why)
+	}
+	on := base
+	on.AndarielPlan = task.AndarielPlan{On: true, Level: 18, LevelMerc: 17, Potions: 6, Antidotes: 3}
+	if why := g.NotReady(on); !strings.Contains(why, "clvl 12 < 18") {
+		t.Errorf("level: %q", why)
+	}
+	on.Level = 18
+	if why := g.NotReady(on); !strings.Contains(why, "4 healing potions < 6") {
+		t.Errorf("potions: %q", why)
+	}
+	on.Potions, on.Antidotes = 6, 1
+	if why := g.NotReady(on); !strings.Contains(why, "1 antidotes < 3") {
+		t.Errorf("antidotes: %q", why)
+	}
+	bad := base
+	bad.AndarielPlan = task.AndarielPlan{On: true, Err: `unknown class "x"`}
+	if why := g.NotReady(bad); !strings.Contains(why, `unknown class "x"`) {
+		t.Errorf("err: %q", why)
 	}
 }

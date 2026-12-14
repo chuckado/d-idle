@@ -19,6 +19,7 @@ type BossTuning struct {
 	RestockVisit         int // 1 (default): one restock trip at the arrival portal before the pull (card stageonce); 0 = none
 	MercShare            int // 1 (default): the merc antidote share is bought and fed (card mercantidote); 0 = the hero kit only
 	PullHold             int // 1 (default): the encounter row's short hold at the stage point before the pull (pullHoldMs, card andystage); 0 pulls straight after the crowd clear
+	AndarielGateFromPlan int // 1: the Andariel wall reads the class row of plandata actgates.json (level, potions, antidotes) on top of the floor knobs; 0 = the knobs only
 	AndarielHold         int // 1: the campaign makes no unattended Andariel attempt until the throwaway fight (card m3-andariel) has won once
 
 	// Blood Raven kit gate (plan-v2 10.1; numbers from docs/sme/blood-raven-caster.md, U: judgment, not measured).
@@ -65,6 +66,8 @@ func bossKnobs() []Knob {
 			Desc: "1: with boss.behaviour on and the staging portal open, a row with restockVisit (data, internal/boss/encounters.json: Andariel) makes one town trip before the crowd when the antidote stock is under its carry count or life is under the pull line, then returns to the one fixed stand point (card stageonce; the two-visit staging of the Koolo bot). 0: no extra trip."},
 		{Key: "boss.mercShare", Label: "Boss: antidote share for the merc", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
 			Desc: "1: while a merc lives the town visits buy the row's mercAntidotes on top of carryAntidotes (data: Andariel 4 + 4) and the restock visit hands them to the merc (card mercantidote; Koolo buys 4 antidotes, 8 with a merc). 0: the hero kit only."},
+		{Key: "boss.andarielGateFromPlan", Label: "Andariel wall from the class plan row", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "[dark-launch] 1: the campaign's Andariel wall (task.BossGate) also wants the class row of internal/plandata/actgates.json: its level (merc or not, the no-retreat level when the staged retreat is off), its healing potion count and its antidotes, whichever is higher than the floor knobs and the flat 4 potions. A class without a row holds the quest with a reason that names it. 0: the floor knobs (boss.andarielMinLevel*, class row of boss_levels.go) and 4 potions only (diagnosis docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md, P3)."},
 		{Key: "boss.andarielHold", Label: "Andariel: no unattended attempt yet", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: the board-off campaign (quests.board 0) does not enter Andariel unattended (log: boss: held for andariel (unattended hold ...)) until the throwaway fight of card m3-andariel has won once; the level farms instead. With quests.board on (the default) it has no effect: the board starts her itself when the act gate holds. Attended runs (bossrun) are not affected. ADR 0011 gate 3."},
 		{Key: "boss.brCasterLevel", Label: "Blood Raven floor (Sorc/Druid/Ama)", Unit: "levels", Default: 11, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,

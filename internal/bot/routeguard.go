@@ -47,6 +47,7 @@ func (r *Runner) fillRoute(w *task.World, class d2.Class, p *d2.Player) {
 	}
 	r.fillEarly(w)
 	r.fillAndariel(w, class)
+	r.fillAndarielPlan(w, class)
 	r.noteFloors(*w)
 }
 
