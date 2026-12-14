@@ -1,10 +1,11 @@
 ---
 id: TASK-74502
 title: 'lanedec2: owner review of the lane decisions: lab lane, first revision, notes'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:31:00Z'
+updated_date: '2026-12-14T20:45:00Z'
 labels:
   - docs
   - research

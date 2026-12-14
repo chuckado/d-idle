@@ -241,15 +241,6 @@ backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-sig
 backlog/tasks/task-69118*  credit-runner  flutterweek1
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 backlog/tasks/task-74424 - h264proto-H.264-live-video-prototype.md  credit-runner  h264prod-go
-backlog/tasks/task-7446[6-9] *  credit-runner  lanedec2
-backlog/tasks/task-74477 *  credit-runner  lanedec2
-backlog/tasks/task-74478 *  credit-runner  lanedec2
-backlog/tasks/task-7447[0-6] *  credit-runner  lanedec2
-backlog/tasks/task-74480 *  credit-runner  lanedec2
-backlog/tasks/task-74481 *  credit-runner  lanedec2
-backlog/tasks/task-74503 *  credit-runner  lanedec2
-backlog/tasks/task-74504 *  credit-runner  lanedec2
-backlog/tasks/task-74505 *  credit-runner  lanedec2
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/  credit-runner  cleanupfix
@@ -943,9 +934,6 @@ docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
 docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
-docs/research/lane-drafts/  credit-runner  lanedec2
-docs/research/lanes-decisions-lines-draft-2026-12-14.md  credit-runner  lanedec2
-docs/research/lanes-proposal-2026-12-14.md  credit-runner  lanedec2
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
 docs/research/levelplan-four-classes-sme-2026-12-11.md  credit-runner  lp4sme
