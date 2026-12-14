@@ -144,6 +144,7 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/config.yml  credit-runner  verifycol
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md  credit-runner  cardclose3
@@ -768,6 +769,7 @@ docs/process/update-drill-neo.md  credit-runner  drillfix
 docs/process/update-drill-neo.md  credit-runner  evidmask
 docs/process/update-drill-neo.md  credit-runner  g5tool2
 docs/process/update-drill-neo.md  live-agent  g5tool
+docs/process/verify-sweep-2026-12-14.md  credit-runner  verifycol
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/process/worker-restart-plan-2026-12-11.md  credit-runner  workerplan
 docs/process/wrought-host-2026-12-11.md  credit-runner  wroughtdoc
@@ -853,6 +855,7 @@ docs/research/data/ui-sidebyside-quest.png  credit-runner  uipics
 docs/research/data/ui-sidebyside-vault.png  credit-runner  uipics
 docs/research/data/video-cpu/  credit-runner  uivideocpu
 docs/research/death-is-inevitable-act1-2026-12-11.md  credit-runner  deathprice
+docs/research/decisions-draft-2026-12-14.md  credit-runner  decisions-draft
 docs/research/decomp-tyrael-door-2026-12-12.md  credit-runner  tyraeldoor
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
@@ -967,6 +970,7 @@ docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  h264prod-sign
 docs/ui-build.md  credit-runner  uipubclean
 docs/ui-build.md  credit-runner  uisdk
+docs/ui-build.md  credit-runner  uisec2
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
@@ -975,6 +979,7 @@ docs/ui-rc.md  credit-runner  uirc2
 docs/ui-rc.md  credit-runner  uiwindow
 docs/ui-test-howto.md  credit-runner  uifixture2
 docs/ui-test-howto.md  credit-runner  uifixture3
+docs/ui-test-howto.md  credit-runner  uisec2
 docs/ui-test-howto.md  credit-runner  uitestkit
 docs/ui-test-howto.md  credit-runner  uitestkit3
 docs/ui-test-howto.md  credit-runner  uitestkit4
@@ -1794,10 +1799,15 @@ tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
 tools/backlog/check.py  credit-runner  fixeskey
+tools/backlog/check.py  credit-runner  verifycol
 tools/backlog/new_task.py  credit-runner  fixeskey
 tools/backlog/test_check.py  credit-runner  fixeskey
 tools/backlog/test_new_task.py  credit-runner  fixeskey
+tools/backlog/test_verify_sweep.py  credit-runner  verifycol
+tools/backlog/verify_budget.py  credit-runner  verifycol
+tools/backlog/verify_sweep.py  credit-runner  verifycol
 tools/buildstamp.sh  credit-runner  buildstamp
+tools/buildstamp.sh  credit-runner  nightly-uistamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  redfix
@@ -2415,6 +2425,7 @@ ui/tools/botsample.sh  credit-runner  uireal
 ui/tools/dartmcp-wrapper.sh  credit-runner  dartmcp
 ui/tools/mac.sh  credit-runner  h264prod-app
 ui/tools/mac.sh  credit-runner  uipubclean
+ui/tools/mac.sh  credit-runner  uisec2
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
@@ -2422,8 +2433,11 @@ ui/tools/replay.py  credit-runner  uifixture2
 ui/tools/replay.py  credit-runner  uifixture3
 ui/tools/test_replay.py  credit-runner  uifixture2
 ui/tools/test_replay.py  credit-runner  uifixture3
+ui/tools/test_testkit.py  credit-runner  uisec2
 ui/tools/test_verify_pubcache.py  credit-runner  uipubclean
+ui/tools/testkit.sh  credit-runner  uisec2
 ui/tools/testkit.sh  credit-runner  uitestkit
+ui/tools/testkit_proxy.py  credit-runner  uisec2
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 ui/tools/verify_pubcache.py  credit-runner  uipubclean
 # END GENERATED OWNERS
