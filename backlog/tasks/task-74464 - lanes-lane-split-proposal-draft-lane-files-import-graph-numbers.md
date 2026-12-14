@@ -16,7 +16,7 @@ card: "lanes"
 branch: agent/lanes
 lane: now
 verified: offline
-result: "Proposal docs/research/lanes-proposal-2026-12-14.md with plan corrections, lane classes, numbers, pilot, how to run it, sources and 12 open questions; draft manifest and lanegraph.py reproduce the numbers (0 unmatched files, 10 layering violations); draft lane files for ui, api, bot, core and the coordinator; 11 decision cards, 8 pilot cards, 4 placeholders created. Research and card batch only: no lane is live, nothing is enforced. Not verified live (no game involved); the workspace tool commands and the Linux run of the Flutter tests are unverified, listed in section 16."
+result: "Proposal docs/research/lanes-proposal-2026-12-14.md with plan corrections, lane classes, numbers, pilot, how to run it, sources and 12 questions, all answered by the owner on 2026-12-14 (recorded as decisions in section 14 and in the lanedec cards); draft manifest and lanegraph.py reproduce the numbers (0 unmatched files, 10 layering violations); draft lane files for ui, api, bot, core and the coordinator; 11 decision cards, 8 pilot cards, 4 placeholders created. Research and card batch only: no lane is live, nothing is enforced. Not verified live (no game involved); the workspace tool commands and the Linux run of the Flutter tests are unverified, listed in section 16."
 evidence: "python3 -I docs/research/lane-drafts/lanegraph.py on agent/lanes: files no rule matches: 0; layering violations among internal/ packages: 10 edges; code branches: 1499. Backlog.md timings from a throwaway clone (board export 0.8 s off, 42.7 s on). Five headless claude runs for the CLAUDE.md loading rules."
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"

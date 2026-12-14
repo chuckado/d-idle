@@ -1,7 +1,7 @@
 ---
 id: TASK-74480
 title: 'uici: a ui job in ci.yml for ui-only diffs, non-blocking; Go tests skip them'
-status: Proposed
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'

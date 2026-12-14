@@ -1,7 +1,7 @@
 ---
 id: TASK-74481
 title: 'wirepin: shape goldens for every endpoint the Flutter client reads'
-status: Proposed
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'

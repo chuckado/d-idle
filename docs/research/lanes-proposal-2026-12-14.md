@@ -1,19 +1,19 @@
 # Splitting d.idle into lanes: what the code allows, what to change in the plan, and the pilot
 
-> status: PROPOSAL for the owner (card lanes, TASK-74464, branch `agent/lanes`). Nothing here is decided. The eleven decisions are cards `lanedec-01` to `lanedec-11`; the answers go into those cards.
+> status: DECIDED by the owner 2026-12-14 (popup, relayed by the coordinator): every recommendation of section 14 accepted; `check_active_branches` stays off; the ui lane is the pilot; the api and bot split is decided after the pilot. The answers are in cards `lanedec-01` to `lanedec-11` (Done). Card lanes, TASK-74464, branch `agent/lanes`. No lane is live yet: the pilot cards of section 13 do that.
 
 Tags: **V** = read or run in this job on 2026-12-14 (the command or file is named); **S** = from a source that was read but not re-run here; **U** = not verified, with the way to settle it. Numbers come from `origin/main` at 609a844c8 and the 30 days from 2026-11-14, and are reproduced by `python3 -I docs/research/lane-drafts/lanegraph.py` (needs `go` and `git`; about a minute).
 
 ## 1. The answer in one screen
 
 - **The one real line in the code is the wire.** The Flutter client under `ui/` imports no Go, talks to the bot only over the loopback JSON and SSE API, and 95 % of its commits touch nothing else. That is the first lane and the pilot.
-- **"Backend" is not a separate program.** It is `internal/watch` (the HTTP and SSE layer, 29,762 lines), compiled into the bot binary; the api class imports play-logic packages over 25 edges. It can be a lane (`api`), but today 61 % of the branches that touch it also touch the bot. Whether it gets its own session is decided with numbers after the pilot (decision 02).
+- **"Backend" is not a separate program.** It is `internal/watch` (the HTTP and SSE layer, 29,762 lines), compiled into the bot binary; the api class imports play-logic packages over 25 edges. It can be a lane (`api`), but today 61 % of the branches that touch it also touch the bot. Whether it gets its own session is decided with numbers after the pilot (decision 02, so decided by the owner).
 - **"Bot (D2 logic and game-state reading)" is two things.** Play logic (`bot`, 107 packages) and the layer that reads and drives the game plus the shared types (`core`, 60 packages, imported by everything). Core is too big and too entangled to be "a small lane" and the coordinator cannot own code, so core becomes a protected path class with a ride-along rule (decision 03).
 - **Seven path classes, three session lanes.** `ui`, `api`, `bot` get sessions, in that order and only after each one before it is proved. `core`, `lab`, `ship`, `ops` are classes in the manifest with rules but no session of their own.
 - **A lane is path ownership plus an instruction file plus a lead session.** It is not a directory move and not a long-lived branch. With 78 merged branches a day, a lane session leads workers (one card, one branch, one worktree, as today); it does not do every card itself.
 - **The coordinator never edits code, and also never commits on main.** Nothing does except the merge queue. It works from a clean worktree at `origin/main` and sends card batches through the queue's docs-only fast path.
 - **Keep `check_active_branches` off.** Measured: 43 s per board read with it on, 0.8 s off, and it shows 42 cards from stale branches. Lanes read main and filter by the `lane-*` label.
-- **First batch of cards:** the pilot only (8 cards), 4 placeholders for the later lanes with entry criteria, 11 decision cards waiting for the owner. Section 13.
+- **First batch of cards:** the pilot only (8 cards), 4 placeholders for the later lanes with entry criteria, 11 decision cards (answered 2026-12-14). Section 13.
 
 ## 2. Plan corrections
 
@@ -161,7 +161,7 @@ Proposal (decision 09):
 3. **Go lanes keep the whole-repo job.** One module; per-lane selection would let a core change through untested. Faster selection (the reverse-dependency closure of the changed packages) is possible later and is not part of this plan.
 4. **The queue** (placeholder card laneq, ops repo): a `ui-only` class beside `docs-only`, running the ui gates instead of the Go gates; later a red verdict that holds only the lanes it concerns. Not before the ui job has been green for two weeks.
 
-**The tables mismatch.** CI runs the short tests with no game data: tests that need the extracted tables skip (V, the step name in ci.yml; `internal/gear/tables.go` reads `$D2_TABLES_DIR`, else the user cache; 43 test files skip without tables or an install). A machine with the table cache runs those tests. So "green here" and "green in CI" are different sets, in both directions: a table test can fail only where tables exist, and a test can pass only because tables are present. Every Go card in this plan therefore names the CI-like command, `D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./<pkg>`, next to the normal one. Whether the queue's worker runs with tables was not checked (U; settle with one run of `tools/ci/test.sh` on the worker host with and without `D2_TABLES_DIR=/nonexistent` and compare the skip counts). The brief ties a 2026-12-13 red main to this mismatch; the ops docs describe that day's red as a Windows-only test failure (S), so that link is U.
+**The tables mismatch.** CI runs the short tests with no game data: tests that need the extracted tables skip (V, the step name in ci.yml; `internal/gear/tables.go` reads `$D2_TABLES_DIR`, else the user cache; 43 test files skip without tables or an install). A machine with the table cache runs those tests. So "green here" and "green in CI" are different sets, in both directions: a table test can fail only where tables exist, and a test can pass only because tables are present. Every Go card in this plan therefore names the CI-like command, `D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./<pkg>`, next to the normal one. This is what turned main red on 2026-12-13 (V, `gh run view 49068369337 --log-failed`, run on main ce2668dc4 created 2026-12-13T04:47Z): job `test`, step "Tests (short, -p 2, no game data, tests that need tables skip)", `--- FAIL: TestRunD2DBootsOnFakeAndStopsCleanly` (`cmd/d2bot/d2dbackend_test.go:202`) with `gear: tables not extracted`; the other jobs of that run, `test-windows` included, were green. It is the CI short-test job, not the Windows job: the branch had passed the queue's gates on a machine where the tables exist, and a test that did not skip without them failed only in CI. (The Windows-only red the ops docs describe is another incident.) Whether the queue's worker always runs with tables was not checked directly (U; settle with one run of `tools/ci/test.sh` on the worker host with and without `D2_TABLES_DIR=/nonexistent` and compare the skip and fail counts).
 
 ## 8. Backlog.md: lane tags, the branch scan, decisions
 
@@ -179,7 +179,7 @@ The 42 extra cards with the 30-day window are cards that exist only on unmerged 
 
 Conclusion: keep it off. The view the owner wants (what is each lane doing) comes from main plus labels plus the queue; unmerged work is visible as `git branch --no-merged origin/main` and as Queued cards. If a combined board is still wanted, the cheap trial is the read-only board mirror with a 2-day window, not the shared config (decision 04).
 
-**Decisions.** Backlog.md has a decision record (`backlog decision create` writes `backlog/decisions/decision-N - title.md` with Context, Decision, Consequences; V, tried in the throwaway clone). Not used: this repo's decision register is `docs/decisions.md` with its "Current truth" block, written only by the coordinator or the owner's own session, and a second register would compete with it; `check.py` does not look at `backlog/decisions/`; and a mirror of ADRs into that folder was already parked (TASK-22). Instead each structural decision is a card `lanedec-NN`: assigned to `user`, planning lane `waiting-owner` (so it shows on the coordinator's plan screen), carrying the question, the recommendation and the evidence. When the owner answers, the coordinator writes the answer into `result:`, closes the card and files the line in `docs/decisions.md`. A fresh session finds them with `backlog task list -l lane-ops --search lanedec --plain` (V, run).
+**Decisions.** Backlog.md has a decision record (`backlog decision create` writes `backlog/decisions/decision-N - title.md` with Context, Decision, Consequences; V, tried in the throwaway clone). Not used: this repo's decision register is `docs/decisions.md` with its "Current truth" block, written only by the coordinator or the owner's own session, and a second register would compete with it; `check.py` does not look at `backlog/decisions/`; and a mirror of ADRs into that folder was already parked (TASK-22). Instead each structural decision is a card `lanedec-NN`: assigned to `user`, planning lane `waiting-owner` (so it shows on the coordinator's plan screen), carrying the question, the recommendation and the evidence (the eleven of this plan were answered on 2026-12-14 and are Done). When the owner answers, the coordinator writes the answer into `result:`, closes the card and files the line in `docs/decisions.md`. A fresh session finds them with `backlog task list -l lane-ops --search lanedec --plain` (V, run).
 
 ## 9. The coordinator, and restarting it from the repo
 
@@ -284,28 +284,30 @@ Pilot (Proposed, planning lane next):
 
 Placeholders (Proposed, planning lane later, entry criteria in each card): laneimports (74485), lane2-api (74486), lane3-bot (74487), laneq (74488).
 
-Decisions (assigned to `user`, planning lane waiting-owner): lanedec-01 to lanedec-11 (74466 to 74476).
+Decisions (assigned to `user`, Done since the owner's answers of 2026-12-14): lanedec-01 to lanedec-11 (74466 to 74476). The `docs/decisions.md` lines are the coordinator's to file.
+
+Status after the answers: lanemanifest, lanelink, uici and wirepin are To Do (their decision is made); laneui-claude, uiwirecheck, coordrunbook and uipilot stay Proposed until the cards they wait on merge.
 
 Every pilot card's acceptance criteria are checks that can fail when run (a test, an exit code, a CI run), and every description names the rollback and the green checks.
 
-## 14. OPEN QUESTIONS FOR THE OWNER
+## 14. Decisions of the owner (were: OPEN QUESTIONS FOR THE OWNER)
 
-Each is one question with a recommendation; the card holds the evidence.
+Answered on 2026-12-14 by popup, relayed by the coordinator: the recommendation of every question was accepted. Each line is now a decision; the card holds the reason and the evidence. Nothing is open.
 
-1. **Lane names and count** (lanedec-01). Are the lanes `ui`, `api`, `bot` as sessions, with `core`, `lab`, `ship`, `ops` as path classes without a session? *Recommend yes.*
-2. **Split api from bot?** (lanedec-02). Does api get its own session at stage 2, or do api and bot stay one Go lane? *Recommend: decide at the pilot's go with fresh numbers; split when 60 % of api branches stay inside api for two weeks (39 % over the last 30 days, 71 % in the three days since the Flutter client landed).*
-3. **Shared code** (lanedec-03). Is core a protected class with ride-along and single-file kernel cards, instead of a core lane session? *Recommend yes.*
-4. **checkActiveBranches** (lanedec-04). Leave it off? *Recommend yes: 43 s against 0.8 s per board read, and 42 stale cards on the board.*
-5. **The wire contract** (lanedec-05). Does the api lane own it (goldens, route table, `docs/watch-api.md`), with the ui asking through cards? *Recommend yes.*
-6. **Label or key** (lanedec-06). Are lane tags the labels `lane-ui` .. `lane-ops`, with `lane:` staying the planning lane? *Recommend yes; if you want other names, say so before the pilot cards are queued (a rename is a few lines now).*
-7. **Lane files** (lanedec-07). `lanes/<lane>/CLAUDE.md`, loaded through each worktree's `CLAUDE.local.md`, sessions started at the worktree root? *Recommend yes.*
-8. **The coordinator's place** (lanedec-08). A clean worktree at `origin/main`, card batches through the queue, handoff file in the private ops repo (the session-cap hook's path changes with it)? *Recommend yes.*
-9. **CI per lane** (lanedec-09). One workflow with lane-scoped jobs, a non-blocking ui job first, Go lanes on the whole-repo job? *Recommend yes.*
-10. **When** (lanedec-10). May the pilot's tooling cards start now, ahead of "process changes" in the 2026-12-14 order of work? *Recommend yes for the tooling cards; lanes 2 and 3 wait.*
-11. **Lane lead or lone session** (lanedec-11). Does a lane session lead workers rather than do every card itself? *Recommend lead.*
-12. **Are lab and release lanes?** No separate card: it is part of question 1. *Recommend no session for either. Lab content travels with the change it proves (commons); lab and release tooling are classes worked by ordinary cards.*
+1. **Lane names and count** (lanedec-01). DECIDED: `ui`, `api`, `bot` are session lanes; `core`, `lab`, `ship`, `ops` are path classes without a session.
+2. **Split api from bot?** (lanedec-02). DECIDED: not now. It is decided after the ui pilot with the pilot-window numbers (rule of thumb: split when 60 % of api branches stay inside api for two weeks; 39 % over the last 30 days, 10 of 14 since the Flutter client landed). Until then one Go lane.
+3. **Shared code** (lanedec-03). DECIDED: core is a protected class with ride-along and single kernel cards; no core session.
+4. **checkActiveBranches** (lanedec-04). DECIDED: stays off; the coordinator reconciles the board after merges.
+5. **The wire contract** (lanedec-05). DECIDED: the api lane owns it (goldens, route table, `docs/watch-api.md`); the ui asks through cards.
+6. **Label or key** (lanedec-06). DECIDED: labels `lane-ui` .. `lane-ops`; `lane:` stays the planning lane.
+7. **Lane files** (lanedec-07). DECIDED: `lanes/<lane>/CLAUDE.md`, loaded through each worktree's `CLAUDE.local.md`; sessions start at the worktree root.
+8. **The coordinator's place** (lanedec-08). DECIDED: a clean worktree at `origin/main`; card batches through the queue.
+9. **CI per lane** (lanedec-09). DECIDED: one workflow with lane-scoped jobs, a non-blocking ui job first, Go lanes on the whole-repo job.
+10. **When** (lanedec-10). DECIDED: the pilot's tooling cards start now; the ui lane is first; lanes 2 and 3 wait.
+11. **Lane lead or lone session** (lanedec-11). DECIDED: a lane session leads workers.
+12. **Are lab and release lanes?** DECIDED with question 1: no. Lab content travels with the change it proves (commons); lab and release tooling are classes worked by ordinary cards.
 
-Two rule changes this plan would need and that only the owner or the coordinator can make: (a) `/.claude/` is gitignored, so path-scoped rule files cannot be committed; the plan avoids them, and if they are wanted later the change is two lines in `.gitignore` (owner). (b) Moving the handoff file means editing the session-cap hook in the owner's home configuration (owner).
+Still the owner's own steps, not decisions of this plan: (a) `/.claude/` is gitignored, so path-scoped rule files cannot be committed; the plan avoids them, and if they are wanted later the change is two lines in `.gitignore`. (b) Moving the handoff file into the ops repo means editing the session-cap hook in the owner's home configuration.
 
 ## 15. Sources
 
@@ -327,6 +329,7 @@ Web (S, read 2026-12-14 by two research agents; the pages were fetched, not re-r
 - Backlog.md: the README on github.com/MrLesk/Backlog.md; issues 1324, 1325, 1024, 818, 689 (gists from a summariser, treat as paraphrase)
 - Go: go.dev/doc/modules/managing-source, go.dev/ref/mod#workspaces, go.dev/doc/go1.4#internalpackages
 - Import linters: github.com/fe3dback/go-arch-lint, github.com/OpenPeeDeeP/depguard, github.com/roblaszczak/go-cleanarch
+- GitHub Actions: run 49068369337 of this repository's ci workflow (V, read with `gh run view --log-failed`)
 - GitHub: workflow syntax (`paths`), troubleshooting required status checks, about code owners, managing a merge queue
 - Practice: trunkbaseddevelopment.com (short-lived feature branches, branch by abstraction), martinfowler.com (ConwaysLaw, ContractTest, consumerDrivenContracts), docs.pact.io
 
@@ -336,7 +339,7 @@ Web (S, read 2026-12-14 by two research agents; the pages were fetched, not re-r
 |---|---|
 | The workspace tool's layout commands | run the four commands of the private note once by hand, paste its tab list into the runbook |
 | Whether the Flutter golden tests pass on a Linux runner | the first run of the ui job (card uici) |
-| Whether the queue's worker runs tests with the game tables | one `tools/ci/test.sh` run on the worker host with and without `D2_TABLES_DIR=/nonexistent`; compare skip counts |
+| Whether the queue's worker always runs tests with the game tables (the 2026-12-13 red shows it did for that branch) | one `tools/ci/test.sh` run on the worker host with and without `D2_TABLES_DIR=/nonexistent`; compare skip and fail counts |
 | What the non-shape fixtures under `internal/watch/testdata` pin | card wirepin lists the test that reads each |
 | Interactive behaviour of the lane file (`/memory` listing) | first lane session (pilot criterion 6); headless runs already show the content loads |
 | Whether project settings under `.claude/` load when a session starts in a subdirectory | not needed: lane sessions start at the worktree root |

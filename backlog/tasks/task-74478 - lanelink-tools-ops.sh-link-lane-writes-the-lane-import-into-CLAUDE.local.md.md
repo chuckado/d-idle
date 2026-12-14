@@ -1,7 +1,7 @@
 ---
 id: TASK-74478
 title: 'lanelink: tools/ops.sh link --lane writes the lane import into CLAUDE.local.md'
-status: Proposed
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:45:00Z'
