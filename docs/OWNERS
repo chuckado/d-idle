@@ -940,6 +940,7 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity
 docs/town.md  credit-runner  mercprice
+docs/ui-build.md  credit-runner  h264prod-sign
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
@@ -1706,6 +1707,7 @@ release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  rel018main
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
+release/macos/ffmpeg.manifest  credit-runner  h264prod-sign
 release/release.json  credit-runner  rel017main
 release/release.json  credit-runner  rel018main
 tools/agentreap.sh  live-agent  maclab
@@ -1805,12 +1807,18 @@ tools/linuxsoak-launch_test.sh  credit-runner  nighttools
 tools/linuxsoak-launch_test.sh  credit-runner  portable
 tools/mac  live-agent  maclab
 tools/macapp.sh  credit-runner  buildstamp
+tools/macapp.sh  credit-runner  h264prod-sign
 tools/macapp.sh  credit-runner  uisign
 tools/macapp_test.sh  credit-runner  buildstamp
+tools/macapp_test.sh  credit-runner  h264prod-sign
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
+tools/macnotarize.sh  credit-runner  h264prod-sign
+tools/macnotarize_test.sh  credit-runner  h264prod-sign
 tools/macshims  live-agent  maclab
+tools/macsign.sh  credit-runner  h264prod-sign
 tools/macsign.sh  credit-runner  uisign
+tools/macsign_test.sh  credit-runner  h264prod-sign
 tools/macsoak-gate-evidence.sh  live-agent  macE
 tools/macsoak-gate-evidence.sh  pro-runner  g3prep
 tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
