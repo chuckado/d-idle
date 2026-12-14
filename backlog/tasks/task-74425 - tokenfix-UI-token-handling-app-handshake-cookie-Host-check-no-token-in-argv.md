@@ -18,6 +18,7 @@ lane: next
 verified: U
 result: "Fixed B1 (app handshake, loopback only), B2 (no token in argv), B3 (derived Strict cookie, Host gate), B5/B6 (launcher cleanup, atomic writes). Go tests and mac.sh check green; no live run, B4/B7/B8 not touched."
 owns:
+  - "internal/watch/gate_test.go"
   - "cmd/d2dview/main.go"
   - "cmd/didlebundle/background_test.go"
   - "cmd/didlebundle/main.go"
