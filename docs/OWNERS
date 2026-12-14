@@ -674,6 +674,8 @@ docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/probes/ui-live-video-2026-12-13.md  credit-runner  uilivevideo
 docs/probes/ui-qa-marionette-2026-12-13.md  credit-runner  uiqa
+docs/probes/ui-rc-final-2026-12-14.md  live-agent  rcfinal
+docs/probes/ui-rc-pair-2026-12-14.md  live-agent  rcpair
 docs/probes/ui-real-bot-2026-12-13.md  live-agent  uireal2
 docs/probes/ui-window-run-2026-12-13.md  credit-runner  uiwindow
 docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md  pro-runner  gatelines
@@ -953,6 +955,7 @@ docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity
 docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  h264prod-sign
+docs/ui-build.md  credit-runner  uipubclean
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
@@ -967,6 +970,8 @@ docs/ui-test-howto.md  credit-runner  uitestkit3
 docs/ui-test-howto.md  credit-runner  uitestkit4
 docs/ui-vault.md  credit-runner  uivaultart
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/ui/window-final/  live-agent  rcfinal
+docs/ui/window-final/  live-agent  rcpair
 docs/ui/window-live/  credit-runner  uilivevideo
 docs/ui/window-rc  credit-runner  uiwindow
 docs/ui/window-rc2  credit-runner  uitestkit3
@@ -2350,6 +2355,7 @@ ui/tools/  credit-runner  uirc
 ui/tools/botsample.sh  credit-runner  uireal
 ui/tools/dartmcp-wrapper.sh  credit-runner  dartmcp
 ui/tools/mac.sh  credit-runner  h264prod-app
+ui/tools/mac.sh  credit-runner  uipubclean
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
@@ -2357,6 +2363,8 @@ ui/tools/replay.py  credit-runner  uifixture2
 ui/tools/replay.py  credit-runner  uifixture3
 ui/tools/test_replay.py  credit-runner  uifixture2
 ui/tools/test_replay.py  credit-runner  uifixture3
+ui/tools/test_verify_pubcache.py  credit-runner  uipubclean
 ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
+ui/tools/verify_pubcache.py  credit-runner  uipubclean
 # END GENERATED OWNERS
