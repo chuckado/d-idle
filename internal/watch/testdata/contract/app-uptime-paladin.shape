@@ -1,0 +1,16 @@
+.deathSec:number
+.deaths:number
+.label:string
+.now:number
+.progressSec:number
+.recoverySec:number
+.schema:string
+.seq:number
+.sinceSec:number
+.stallSec:number
+.state:string
+.text:string
+.uptimePct:null
+.windowPct:null
+.windowSec:number
+:object

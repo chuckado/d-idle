@@ -19,6 +19,7 @@ card: "wirepin"
 branch: agent/wirepin
 lane: next
 verified: U
+result: "Verified offline, not live. botsample.sh samples 17 paths; before: 3 had a golden (config, hero, vault), now all 17 (new: TestContractShapesApp*, 24 app-*.shape files, both rig classes where the reply differs; the allow-list appNoGolden is empty) plus TestContractCoversEveryBotsamplePath, which reads the script and fails for a new path without a golden. Deleting json sinceSec of UptimeView failed: app-uptime-paladin: the reply lost .sinceSec:number (a required path of the contract)."
 owns:
   - "internal/watch/contract_test.go"
   - "internal/watch/testdata/contract/"
@@ -35,7 +36,7 @@ Why: the additive-only shape goldens cover 3 of the 18 endpoints the client read
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 go test ./internal/watch -run TestContractShape passes with D2_TABLES_DIR pointing at a missing directory
-- [ ] #2 Every endpoint named in ui/tools/botsample.sh has a .shape golden, or result: lists the ones the rig cannot serve and why
-- [ ] #3 Deleting one field from one reply struct makes the test fail and name the lost path (try it locally, paste the failure line into result:, do not commit it)
+- [x] #1 go test ./internal/watch -run TestContractShape passes with D2_TABLES_DIR pointing at a missing directory
+- [x] #2 Every endpoint named in ui/tools/botsample.sh has a .shape golden, or result: lists the ones the rig cannot serve and why
+- [x] #3 Deleting one field from one reply struct makes the test fail and name the lost path (try it locally, paste the failure line into result:, do not commit it)
 <!-- AC:END -->
