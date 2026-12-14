@@ -605,6 +605,7 @@
 | rel019 | proposed | - | `release/release.json`<br>`release/gates.json`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`docs/releases/0.1.9.md`<br>`docs/probes/waiver-G1-0.1.9-2026-12-14.md` | - |
 | uiscope | proposed | - | `docs/research/ui-all-platforms-scope-2026-12-14.md` | - |
 | wizfix | proposed | - | `cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/webwizard.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard_test.go`<br>`cmd/didlebundle/webwizard_test.go` | - |
+| andfix | proposed | - | `internal/bot/andarielfloor.go`<br>`internal/bot/andplan_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/task.go`<br>`internal/bot/routeguard.go`<br>`internal/env/tuning_boss.go`<br>`internal/plandata/actgates.go`<br>`internal/task/world.go`<br>`internal/task/gate.go`<br>`internal/task/gate_test.go`<br>`data/darklaunch/boss.andarielGateFromPlan.json`<br>`internal/boss/encounter.go`<br>`release/gates.json`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`internal/bot/goal.go`<br>`internal/boss/encounters.json`<br>`internal/bot/observe.go`<br>`internal/bot/tripcap.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.tripMaxPerHour.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go`<br>`internal/boss/encounter_test.go`<br>`internal/env/tuning_route.go`<br>`internal/task/route.go`<br>`data/darklaunch/route.catacombsMinHealing.json` | - |
 | uilinux | proposed | - | `docs/ui-linux-build.md` | - |
 | uilaunch | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/libcheck.go`<br>`cmd/didlebundle/main.go` | - |
 | wimpv | proposed | - | `docs/research/windows-libmpv-licence-2026-12-14.md` | - |
@@ -667,6 +668,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5143b5225 12-14 12:25 `Merge agent/andfix: Merge branch 'main' into andfix` (andfix)
+- 0061afa9e 12-14 12:23 `Merge branch 'main' into andfix` (-)
 - ea27c263a 12-14 12:22 `Merge agent/wimpv: Merge branch 'main' into wimpv` (wimpv)
 - a27f90f38 12-14 12:22 `Merge agent/uilinux: Merge branch 'main' into uilinux` (uilinux)
 - 4421f10f1 12-14 12:20 `Merge branch 'main' into wimpv` (-)
@@ -675,6 +678,4 @@
 - bd151526b 12-14 11:28 `Merge agent/andlog: Merge branch 'main' into andlog` (andlog)
 - 0ec390c5c 12-14 11:26 `Merge branch 'main' into andlog` (-)
 - c3cd70711 12-14 11:21 `Merge agent/uiscope: Merge branch 'main' into uiscope` (uiscope)
-- 1db25dd9c 12-14 11:19 `Merge branch 'main' into uiscope` (-)
-- 7570e4f2a 12-14 11:16 `Merge agent/wizfix: wizfix: expand ~ in wizard game path; hand the setup page a signed-in dashboard link` (wizfix)
 <!-- statusgen:end -->
