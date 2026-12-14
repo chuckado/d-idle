@@ -251,6 +251,7 @@ cmd/d2bot/autoallocwire.go  credit-runner  strfloor
 cmd/d2bot/autoallocwire_test.go  credit-runner  strfloor
 cmd/d2bot/automation_baal_synth_test.go  credit-runner  g7synth
 cmd/d2bot/behaviors.go  live-agent  engagefix
+cmd/d2bot/boss.go  credit-runner  andlog
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  hcwire
 cmd/d2bot/boss.go  credit-runner  stage2
@@ -814,6 +815,7 @@ docs/releases/0.1.9.md  credit-runner  rel019
 docs/research/act2-combined-review-2026-12-13.md  credit-runner  act2review
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
+docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md  credit-runner  andlog
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/bake-off-flutter-2026-12-10.md  credit-runner  bake-flutter
 docs/research/bake-off-gio-2026-12-10.md  credit-runner  bakegio
@@ -1090,6 +1092,8 @@ internal/boss/act5.go  credit-runner  w-act5
 internal/boss/anchorwalk_test.go  credit-runner  act2fixes
 internal/boss/boss_test.go  credit-runner  earnedreflex
 internal/boss/cure_test.go  credit-runner  townbuycure
+internal/boss/decisionlog_test.go  credit-runner  andlog
+internal/boss/encounter.go  credit-runner  andlog
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  hcwire
 internal/boss/encounter.go  credit-runner  smithbudget
@@ -1103,6 +1107,7 @@ internal/boss/hcwire_test.go  credit-runner  hcwire
 internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  act2fixes
+internal/boss/run.go  credit-runner  andlog
 internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  earnedreflex
 internal/boss/run.go  credit-runner  townbuycure
@@ -1161,6 +1166,7 @@ internal/bot/goal.go  credit-runner  act2fixes
 internal/bot/goal.go  credit-runner  act2rerun
 internal/bot/goal.go  credit-runner  act2sancgate
 internal/bot/goal.go  credit-runner  act2sorccube
+internal/bot/goal.go  credit-runner  andlog
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  earnedtrips
 internal/bot/goal.go  credit-runner  farmgates
@@ -1179,6 +1185,7 @@ internal/bot/leveling.go  credit-runner  farmgates
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/leveling.go  credit-runner  land019claim
 internal/bot/leveling.go  credit-runner  w-rogue
+internal/bot/lifelog.go  credit-runner  andlog
 internal/bot/loop.go  credit-runner  beltrefill
 internal/bot/loop.go  credit-runner  hcwire
 internal/bot/loop.go  credit-runner  navbot
@@ -1232,6 +1239,7 @@ internal/bot/playcapsynth_test.go  live-agent  wpark
 internal/bot/playeraction.go  credit-runner  earned-rogue2
 internal/bot/povertyfarm.go  credit-runner  leanloop
 internal/bot/questboard.go  credit-runner  act34auto
+internal/bot/questboard.go  credit-runner  andlog
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard.go  credit-runner  smithbudget
@@ -1287,6 +1295,7 @@ internal/bot/task.go  live-agent  w-brcount
 internal/bot/task_test.go  credit-runner  campaignflake
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
+internal/bot/triptrigger_test.go  credit-runner  andlog
 internal/bot/waypoints.go  credit-runner  act2fixes
 internal/bot/waypoints.go  credit-runner  probes
 internal/bot/waypoints_test.go  credit-runner  act2fixes

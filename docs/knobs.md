@@ -299,7 +299,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | bot.tickMs | 100 | 100..1000 | ms | 1000 | 6 | How often the bot re-plans between actions. Slower means more idle gaps. |
 | bot.watchMs | 50 | 50..300 | ms | 300 | 5 | How often events, hazards and death are checked while an action runs. Above 300 the bot dies on Hell packs. |
 | bot.reactionMs | 0 | 0..300 | ms | 300 | 1 | Extra delay before reacting to low life or a chicken condition. |
-| bot.resupplyPotions | 2 | 2..4 | potions | 4 | 4 | Healing potions left in the belt that trigger a town trip. Higher means more trips. |
+| bot.resupplyPotions | 2 | 2..4 | potions | 4 | 5 | Healing potions left in the belt that trigger a town trip. Higher means more trips. |
 | bot.invFullPct | 85 | 40..85 | % | 40 | 2 | Share of occupied inventory cells that triggers a town trip. Lower means more trips. |
 | bot.levelMargin | 0 | 0..8 | levels | 8 | 10 | Levels above a step's enter level the planner requires. Higher is safer but slower. |
 | bot.leaveSlack | 0 | 0..6 | levels | 6 | 8 | Levels past a step's leave level before moving to the next area. Higher wastes time in easy areas. |
