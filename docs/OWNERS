@@ -1414,6 +1414,7 @@ internal/env/tuning_respec.go  credit-runner  planrespecgold
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_route.go  credit-runner  gatekn2
 internal/env/tuning_route.go  credit-runner  w-mercprice
+internal/env/tuning_town.go  credit-runner  earned-potions
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/gear  credit-runner  w-barb019
@@ -1567,8 +1568,10 @@ internal/resource/gear.go  credit-runner  gatekn2
 internal/resource/gear_test.go  credit-runner  gatekn2
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
+internal/resource/manaheavy.go  credit-runner  earned-potions
 internal/resource/policy_test.go  credit-runner  beltrefill
 internal/resource/policy_test.go  credit-runner  potionA
+internal/resource/poverty.go  credit-runner  earned-potions
 internal/resource/town.go  credit-runner  beltrefill
 internal/resource/town.go  credit-runner  potionA
 internal/resource/tuning.go  credit-runner  beltrefill
@@ -1636,6 +1639,8 @@ internal/town/choice.go  credit-runner  act2fix3
 internal/town/choice_test.go  credit-runner  act2fix3
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4
+internal/town/earnedpotions_test.go  credit-runner  earned-potions
+internal/town/manarestock_test.go  credit-runner  earned-potions
 internal/town/merc.go  credit-runner  w-mercprice
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/npc.go  credit-runner  townnpcpreset
@@ -1646,6 +1651,7 @@ internal/town/packbuffer_test.go  credit-runner  beltrefill
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/town/seed_test.go  credit-runner  townnpcpreset
+internal/town/shop.go  credit-runner  earned-potions
 internal/town/shop.go  live-agent  barbsmelevers
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill

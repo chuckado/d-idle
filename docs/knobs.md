@@ -190,6 +190,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | town.beltBuyLevel | 10 | 0..40 | clvl | 0 | 4 | From this level on a town visit buys the cheapest belt with more potion slots than the worn one (after the potion kit, never below the gold reserve plus a minimal kit). 0 = never. docs/sme/potion-policy.md. |
 | town.sellJunk | 1 | 0..1 | bool | 0 | 2 | 1 sells items the pickit rates as sell; 0 keeps them. |
 | town.rebuyGearTier | 1 | 0..3 | tier | 0 | 1 | After a death: 0 potions only, 1 weapon and body armor, 2 also helm/boots/gloves/belt, 3 also shield. |
+| town.potionSpendPct | 70 | 0..100 | % | 0 | 1 | Share of a visit's starting gold potions beyond the kit floor may use (the rest stays for the portal scroll and the repair); 0 = off. |
 | town.rebuyPotionPct | 40 | 0..100 | % | 0 | 1 | Share of the rebuy budget potions may use before gear. |
 | town.rebuyItemMaxPct | 60 | 10..100 | % | 10 | 1 | One rebuy item may cost at most this share of the budget. |
 | town.npcStopDist | 4 | 2..10 | subtiles | 10 | 1 | Distance from an NPC at which the walk ends and the click starts. |
