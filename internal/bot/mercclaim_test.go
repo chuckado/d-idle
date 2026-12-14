@@ -10,9 +10,9 @@ import (
 	"d2lod-bot/internal/task"
 )
 
-// Card mercplayer: with merc.auto 0 the free Rogue is the player's order. No claim by itself, one claim after the order, the
-// order is spent by it; merc.auto 1 claims as before. Both a caster and a melee hero.
-func TestRogueClaimIsThePlayersOrderWhenMercAutoIsOff(t *testing.T) {
+// Owner 2026-12-14: the free Rogue is a quest reward, so merc.auto 0 does not hold it back. The claim runs by itself once,
+// the player's order stays harmless (and is spent), and a known merc ends it (no double hire). Sorceress and Paladin.
+func TestRogueClaimRunsEvenWhenMercAutoIsOff(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		t.Run(class.String(), func(t *testing.T) {
 			MercClaimOrder.Store(false)
@@ -31,31 +31,20 @@ func TestRogueClaimIsThePlayersOrderWhenMercAutoIsOff(t *testing.T) {
 			g.r.ob.lastSnap = s
 			g.r.obMu.Unlock()
 
-			if g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 0 {
-				t.Fatalf("claimed by itself with merc.auto 0 (%d)", calls)
-			}
 			if !g.r.MercClaimOffer() {
-				t.Fatal("no offer: Blood Raven is dead, no merc was seen")
-			}
-			if !g.r.OrderMercClaim() || g.r.MercClaimOffer() {
-				t.Fatal("the order was not taken, or the row stays after it")
+				t.Fatal("no offer row: Blood Raven is dead, no merc was seen")
 			}
 			if !g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 1 {
-				t.Fatalf("the order did not claim (%d)", calls)
-			}
-			if MercClaimOrder.Load() {
-				t.Error("the order is not spent after the claim")
+				t.Fatalf("no automatic claim with merc.auto 0 (%d)", calls)
 			}
 			g.clock.Sleep(claimBackoff * 2)
-			if g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 1 {
-				t.Fatalf("claimed again without a new order (%d)", calls)
+			g.r.merc.known = true // the Rogue is employed now: no second claim, no order left open
+			MercClaimOrder.Store(true)
+			if g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 1 || MercClaimOrder.Load() {
+				t.Fatalf("claimed again with a merc known (%d)", calls)
 			}
-			// the unlock: merc.auto 1 is the old behaviour
-			if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.auto": 1}); err != nil {
-				t.Fatal(err)
-			}
-			if !g.r.rogueClaimStep(t.Context(), s, control{}) || calls != 2 {
-				t.Fatalf("merc.auto 1 did not claim (%d)", calls)
+			if g.r.OrderMercClaim() || g.r.MercClaimOffer() {
+				t.Fatal("offer or order after the claim")
 			}
 		})
 	}
@@ -205,21 +194,19 @@ func TestLegacyHireChoreFollowsAutoHire(t *testing.T) {
 	}
 }
 
-// The manual wait is named in the log (rate-limited), and an open order dies when a merc is known first.
-func TestRogueClaimManualWaitIsLoggedAndKnownMercClearsTheOrder(t *testing.T) {
+// An unreadable quest word is still named as the gate with merc.auto 0, and a known merc clears an open order.
+func TestRogueClaimGateIsNamedAndKnownMercClearsTheOrder(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		t.Run(class.String(), func(t *testing.T) {
 			MercClaimOrder.Store(false)
 			t.Cleanup(func() { MercClaimOrder.Store(false) })
-			q := &fakeQuests{}
-			q.set(task.QBurial, task.QuestState{Stage: task.StageCleared, Ev: task.EvMemory})
 			g := newRig(t)
 			buf := &logBuf{}
 			g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
 			if err := ApplyOverrides(g.r.e.Tune, map[string]float64{"merc.auto": 0}); err != nil {
 				t.Fatal(err)
 			}
-			g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true, ClaimMerc: func(context.Context) error { return nil }}
+			g.r.d.Task = &TaskDeps{Quests: &fakeQuests{}, QuestsLive: false, ClaimMerc: func(context.Context) error { return nil }}
 			g.w.set(func(w *world) { w.class, w.diff, w.area, w.level = class, 0, 1, 12 })
 			s, _ := g.w.snapshot()
 			g.r.obMu.Lock()
@@ -228,8 +215,8 @@ func TestRogueClaimManualWaitIsLoggedAndKnownMercClearsTheOrder(t *testing.T) {
 			for i := 0; i < 3; i++ {
 				g.r.rogueClaimStep(t.Context(), s, control{})
 			}
-			if n := strings.Count(buf.b.String(), "free rogue claim blocked"); n != 1 || !strings.Contains(buf.b.String(), "player") {
-				t.Fatalf("want one named wait line, got %d: %s", n, buf.b.String())
+			if n := strings.Count(buf.b.String(), "free rogue claim blocked"); n != 1 || !strings.Contains(buf.b.String(), "unreadable") {
+				t.Fatalf("want one named gate line, got %d: %s", n, buf.b.String())
 			}
 			MercClaimOrder.Store(true)
 			g.r.merc.known = true

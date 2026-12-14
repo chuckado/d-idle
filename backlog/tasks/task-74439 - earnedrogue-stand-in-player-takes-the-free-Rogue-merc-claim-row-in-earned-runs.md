@@ -21,9 +21,16 @@ owns:
   - "cmd/d2scenario/tap.go"
   - "cmd/d2scenario/tap_test.go"
   - "tools/macsoak.sh"
+  - "internal/bot/leveling.go"
+  - "internal/bot/mercclaim_test.go"
+  - "internal/task/claim.go"
+  - "internal/task/mercmanual_test.go"
+  - "internal/env/tuning_merc.go"
+  - "docs/merc-wire.md"
+  - "docs/automation-unlocks.md"
 exclusive: []
 contracts: []
-result: "Root cause: with merc.auto 0 (app preset, ADR 0036 amended 2026-12-10) the free Rogue is the player Take-her verb and no stand-in tapped it, so earned runs had no merc. The scenario tapper and the macsoak stand-in now tap the merc:claim row. Offline only, not verified live (U)."
+result: "Owner 2026-12-14: an untended hero claims the free Blood Raven Rogue by itself. rogueClaimStep and task.ClaimNeeded no longer gate on merc.auto 0 (merc.enabled, the quest word, the known-merc check and MercClaimOrder stay; paid hire and revive stay player-managed). The merc:claim row and /api/merc/claim stay. The scenario tapper and the macsoak stand-in also tap the row. AMENDS ADR 0036 item 1 / the 2026-12-10 merc.auto decision (ADR text is the owners to edit). Offline only (Sorceress and Paladin tests), not verified live."
 ---
 
 ## Description
