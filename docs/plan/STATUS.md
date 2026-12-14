@@ -609,6 +609,7 @@
 | uilinux | proposed | - | `docs/ui-linux-build.md` | - |
 | uilaunch | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/libcheck.go`<br>`cmd/didlebundle/main.go` | - |
 | wimpv | proposed | - | `docs/research/windows-libmpv-licence-2026-12-14.md` | - |
+| uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -668,6 +669,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a4004fe8c 12-14 14:28 `Merge agent/uidepsfix: uidepsfix: DEPENDENCIES.md stale lines, owner decisions, hangul absent from app` (uidepsfix)
 - 5143b5225 12-14 12:25 `Merge agent/andfix: Merge branch 'main' into andfix` (andfix)
 - 0061afa9e 12-14 12:23 `Merge branch 'main' into andfix` (-)
 - ea27c263a 12-14 12:22 `Merge agent/wimpv: Merge branch 'main' into wimpv` (wimpv)
@@ -677,5 +679,4 @@
 - 5d8ff80a4 12-14 12:18 `Merge agent/uilaunch: uilaunch: launcher starts the Flutter folder bundle bin/didle-ui/ on linux and windows` (uilaunch)
 - bd151526b 12-14 11:28 `Merge agent/andlog: Merge branch 'main' into andlog` (andlog)
 - 0ec390c5c 12-14 11:26 `Merge branch 'main' into andlog` (-)
-- c3cd70711 12-14 11:21 `Merge agent/uiscope: Merge branch 'main' into uiscope` (uiscope)
 <!-- statusgen:end -->
