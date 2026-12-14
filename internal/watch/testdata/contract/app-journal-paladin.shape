@@ -1,0 +1,6 @@
+.lines:array
+.now:number
+.schema:string
+.seq:number
+.total:number
+:object

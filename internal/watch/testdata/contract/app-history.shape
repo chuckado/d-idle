@@ -1,0 +1,15 @@
+.legend:array
+.legend[]:string
+.samples:array
+.samples[].a:number
+.samples[].ago:number
+.samples[].ar:number
+.samples[].l:number
+.samples[].lv:number
+.samples[].m:number
+.samples[].w:string
+.samples[].xp:number
+.samples[]:object
+.schema:string
+.ts:number
+:object

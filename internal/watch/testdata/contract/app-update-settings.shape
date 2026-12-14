@@ -1,0 +1,3 @@
+.available:bool
+.check_on_start:bool
+:object

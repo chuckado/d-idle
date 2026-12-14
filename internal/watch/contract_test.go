@@ -11,6 +11,10 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/selfupdate"
+	"d2lod-bot/internal/senses"
 )
 
 // Shape goldens of the routes a native client reads (card apigolden, A2 of docs/research/flutter-client-api-gaps-2026-12-10.md).
@@ -172,5 +176,162 @@ func TestOldConfigFixtureStillParses(t *testing.T) {
 	}
 	if v.Schema != "watch.config/1" || v.FadeSec != 8 || v.Contract != "" || v.ContractMin != "" {
 		t.Errorf("old fixture parsed as %+v", v)
+	}
+}
+
+// The rest of the endpoints the Flutter client samples (ui/tools/botsample.sh, card wirepin). Each is served the way its own
+// tests serve it; the ones the base rig cannot serve use that test's rig. Goldens are named app-<route>.
+func checkApp(t *testing.T, name string, body []byte) {
+	t.Helper()
+	checkShape(t, "app-"+name, body)
+}
+
+func TestContractShapesAppFunRig(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		r := newFunRig(t, class, 5)
+		for _, p := range []struct{ name, path string }{
+			{"glance", "/api/glance"}, {"uptime", "/api/uptime"}, {"journal", "/api/journal?limit=80"},
+			{"codex", "/api/codex"}, {"commands", "/api/commands"}, {"log-now", "/api/log?tab=now"},
+		} {
+			resp, b := r.do("GET", r.view, p.path, funToken, "")
+			if resp.StatusCode != 200 {
+				t.Fatalf("%s %s: %d %s", class, p.path, resp.StatusCode, b)
+			}
+			checkApp(t, p.name+"-"+strings.ToLower(class), b)
+		}
+	}
+}
+
+func TestContractShapesAppPause(t *testing.T) {
+	r := newFunRigWith(t, "Paladin", 5, func(r *funRig, _ *FunConfig) {
+		r.pause = NewPauseAPI()
+		r.pause.Bind(&realPause{})
+	})
+	resp, b := r.do("GET", r.view, "/api/pause", funToken, "")
+	if resp.StatusCode != 200 {
+		t.Fatalf("/api/pause: %d %s", resp.StatusCode, b)
+	}
+	checkApp(t, "pause", b)
+}
+
+func TestContractShapesAppAlerts(t *testing.T) {
+	r, eng := alertsRig(t, "Paladin", nil)
+	_ = eng
+	resp, b := r.do("GET", r.view, AlertsRoute, funToken, "")
+	if resp.StatusCode != 200 {
+		t.Fatalf("/api/alerts: %d %s", resp.StatusCode, b)
+	}
+	checkApp(t, "alerts", b)
+}
+
+func TestContractShapesAppQuests(t *testing.T) {
+	for _, class := range []string{"sorceress", "paladin"} {
+		r := newQuestRig(t, class, 12)
+		checkApp(t, "quests-"+class, []byte(r.get()))
+	}
+}
+
+func TestContractShapesAppPoints(t *testing.T) {
+	for _, c := range []struct {
+		class d2.Class
+		name  string
+	}{{d2.Sorceress, "sorceress"}, {d2.Paladin, "paladin"}} {
+		r := newPointsRig(t, c.class)
+		code, body := r.get()
+		if code != 200 {
+			t.Fatalf("/api/hero/points %s: %d %s", c.name, code, body)
+		}
+		checkApp(t, "points-"+c.name, []byte(body))
+	}
+}
+
+func TestContractShapesAppCharacters(t *testing.T) {
+	a, _ := charRig(t, false)
+	w := httptest.NewRecorder()
+	a.Handler().ServeHTTP(w, httptest.NewRequest("GET", CharactersRoute, nil))
+	if w.Code != 200 {
+		t.Fatalf("/api/characters: %d %s", w.Code, w.Body)
+	}
+	checkApp(t, "characters", w.Body.Bytes())
+}
+
+func TestContractShapesAppLoadout(t *testing.T) {
+	for _, class := range []string{"sorceress", "paladin"} {
+		api := NewLoadoutAPI()
+		view, _ := loadoutMuxes(api, AnswerOptions{Token: "tok", Origins: []string{"http://view"}})
+		api.Bind(&fakeLoadoutDesk{class: class})
+		w := httptest.NewRecorder()
+		view.ServeHTTP(w, httptest.NewRequest("GET", "/api/loadout", nil))
+		if w.Code != 200 {
+			t.Fatalf("/api/loadout %s: %d %s", class, w.Code, w.Body)
+		}
+		checkApp(t, "loadout-"+class, w.Body.Bytes())
+	}
+}
+
+func TestContractShapesAppHistory(t *testing.T) {
+	now := time.Date(2026, 1, 1, 0, 1, 0, 0, time.UTC)
+	src := histSrc{SensesSource: sensesFixture(t), now: now, s: []senses.Sample{
+		{At: now.Add(-10 * time.Second), Life: 100, Mana: 80, Area: 1, Act: senses.ActWalk, Why: "walk", Level: 5, XP: 900},
+		{At: now.Add(-2 * time.Second), Life: 62, Mana: 40, Area: 1, Act: senses.ActCombat, Why: "fight", Level: 5, XP: 960}}}
+	w := httptest.NewRecorder()
+	(&Senses{Src: src, Lock: FixedTier(1)}).Handler().ServeHTTP(w, httptest.NewRequest("GET", "/api/history", nil))
+	if w.Code != 200 {
+		t.Fatalf("/api/history: %d %s", w.Code, w.Body)
+	}
+	checkApp(t, "history", w.Body.Bytes())
+}
+
+func TestContractShapesAppUpdate(t *testing.T) {
+	u := &fakeUpdater{status: selfupdate.Status{State: "idle", Running: "0.3.0", Available: &selfupdate.Available{Version: "0.4.0", Notes: "n"}}}
+	view, _ := serveUpdate(t, "tok", u)
+	for _, p := range []string{"status", "settings"} {
+		code, body := req(t, "GET", view+"/api/update/"+p, "tok", "", nil)
+		if code != 200 {
+			t.Fatalf("/api/update/%s: %d %s", p, code, body)
+		}
+		checkApp(t, "update-"+p, []byte(body))
+	}
+}
+
+// Wirepin ratchet: every path botsample.sh samples must have a shape golden (or be in appNoGolden with the reason). The list
+// is read from the script, so a path the app starts reading shows up here as a missing golden instead of passing unseen.
+var appGolden = map[string]string{
+	"config": "config-paladin", "hero": "hero-paladin", "vault": "vault-tabs-on", "glance": "app-glance-paladin",
+	"uptime": "app-uptime-paladin", "quests": "app-quests-paladin", "alerts": "app-alerts", "journal": "app-journal-paladin",
+	"characters": "app-characters", "codex": "app-codex-paladin", "commands": "app-commands-paladin", "history": "app-history",
+	"loadout": "app-loadout-paladin", "pause": "app-pause", "update/status": "app-update-status",
+	"update/settings": "app-update-settings", "hero/points": "app-points-paladin", "log?tab=now": "app-log-now-paladin",
+}
+
+var appNoGolden = map[string]string{}
+
+func TestContractCoversEveryBotsamplePath(t *testing.T) {
+	b, err := os.ReadFile(filepath.Join("..", "..", "ui", "tools", "botsample.sh"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var paths []string
+	for _, l := range strings.Split(string(b), "\n") {
+		if rest, ok := strings.CutPrefix(l, "paths=\""); ok {
+			paths = strings.Fields(strings.TrimSuffix(rest, "\""))
+		}
+	}
+	if len(paths) < 17 {
+		t.Fatalf("botsample.sh paths= line not found or shrank: %v", paths)
+	}
+	for _, p := range paths {
+		if why, ok := appNoGolden[p]; ok {
+			t.Logf("%s: no golden: %s", p, why)
+			continue
+		}
+		name, ok := appGolden[p]
+		if !ok {
+			t.Errorf("%s: botsample.sh samples it but no shape golden is registered (add it to appGolden, or to appNoGolden with the reason)", p)
+			continue
+		}
+		if _, err := os.Stat(filepath.Join("testdata", "contract", name+".shape")); err != nil {
+			t.Errorf("%s: golden %s.shape is missing", p, name)
+		}
 	}
 }
