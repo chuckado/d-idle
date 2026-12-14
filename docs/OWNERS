@@ -825,6 +825,7 @@ docs/research/data/flutter-tripwire/glow_summary.json  credit-runner  tripprobe
 docs/research/data/flutter-tripwire/scale.json  credit-runner  tripprobe
 docs/research/data/flutter-tripwire/win_1000x640_2x.png  credit-runner  tripprobe
 docs/research/data/flutter-tripwire/win_1280x800_2x.png  credit-runner  tripprobe
+docs/research/data/h264-app  credit-runner  h264prod-app
 docs/research/data/mf-act-hop-expect48.txt  credit-runner  meshfix
 docs/research/data/pn-act-hop-expect.txt  credit-runner  prnext
 docs/research/data/pn2-gidpack-d2d-after.txt  credit-runner  prnext2
@@ -882,6 +883,7 @@ docs/research/gate-conflicts-owner-2026-12-12.md  credit-runner  gateown2
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidfix
 docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
+docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
@@ -2029,6 +2031,7 @@ tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
+ui/DEPENDENCIES.md  credit-runner  h264prod-app
 ui/DEPENDENCIES.md  credit-runner  uideps
 ui/DEPENDENCIES.md  credit-runner  uifixes
 ui/DEPENDENCIES.md  credit-runner  uimarionette
@@ -2047,6 +2050,7 @@ ui/lib/app.dart  credit-runner  fljournal
 ui/lib/app.dart  credit-runner  flprogress
 ui/lib/app.dart  credit-runner  flsettings
 ui/lib/app.dart  credit-runner  flvideo
+ui/lib/app.dart  credit-runner  h264prod-app
 ui/lib/app.dart  credit-runner  tokenfix
 ui/lib/app.dart  credit-runner  uifixes
 ui/lib/app.dart  credit-runner  uilicense
@@ -2087,6 +2091,7 @@ ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  flgates2
 ui/lib/main.dart  credit-runner  fwvault
+ui/lib/main.dart  credit-runner  h264prod-app
 ui/lib/main.dart  credit-runner  tokenfix
 ui/lib/main.dart  credit-runner  uilicense
 ui/lib/main.dart  credit-runner  uirc
@@ -2098,6 +2103,7 @@ ui/lib/panels/alerts.dart  credit-runner  uihero
 ui/lib/panels/away.dart  credit-runner  uicontract16
 ui/lib/panels/away.dart  credit-runner  uipanels2
 ui/lib/panels/characters.dart  credit-runner  uihero
+ui/lib/panels/h264_panel.dart  credit-runner  h264prod-app
 ui/lib/panels/health_strip.dart  credit-runner  uihero
 ui/lib/panels/health_strip.dart  credit-runner  uiqafix
 ui/lib/panels/hero_panel.dart  credit-runner  uiart
@@ -2150,9 +2156,11 @@ ui/lib/panels/vault_actions.dart  credit-runner  uipolish2
 ui/lib/panels/vault_actions.dart  credit-runner  uipolish3
 ui/lib/panels/vault_actions.dart  credit-runner  uiqafix
 ui/lib/panels/video_panel.dart  credit-runner  flvideo
+ui/lib/panels/video_panel.dart  credit-runner  h264prod-app
 ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/panels/video_panel.dart  credit-runner  uivideocpu
 ui/lib/panels/video_panel.dart  credit-runner  uivideopolicy
+ui/lib/panels/video_parts.dart  credit-runner  h264prod-app
 ui/lib/panels/whyline.dart  credit-runner  uicontract16
 ui/lib/panels/whyline.dart  credit-runner  uipanels2
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
@@ -2166,6 +2174,7 @@ ui/lib/state/health_model.dart  credit-runner  uihero
 ui/lib/state/journal_model.dart  credit-runner  fljournal
 ui/lib/state/journal_model.dart  credit-runner  uihero
 ui/lib/state/live_model.dart  credit-runner  uifixes
+ui/lib/state/media_kit_backend.dart  credit-runner  h264prod-app
 ui/lib/state/panel_models.dart  credit-runner  uiact
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/pause_model.dart  credit-runner  uiact
@@ -2180,15 +2189,25 @@ ui/lib/state/video_model.dart  credit-runner  livegame
 ui/lib/state/video_model.dart  credit-runner  uiqafix
 ui/lib/state/video_model.dart  credit-runner  uivideocpu
 ui/lib/state/video_model.dart  credit-runner  uivideopolicy
+ui/lib/state/video_source.dart  credit-runner  h264prod-app
 ui/lib/state/why_model.dart  credit-runner  uicontract16
 ui/lib/state/why_model.dart  credit-runner  uipanels2
 ui/lib/theme  credit-runner  uifixes
 ui/lib/theme/tokens.dart  credit-runner  uipolish2
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
+ui/macos/Flutter/Flutter-Debug.xcconfig  credit-runner  h264prod-app
+ui/macos/Flutter/Flutter-Release.xcconfig  credit-runner  h264prod-app
+ui/macos/Flutter/GeneratedPluginRegistrant.swift  credit-runner  h264prod-app
+ui/macos/Podfile  credit-runner  h264prod-app
+ui/macos/Podfile.lock  credit-runner  h264prod-app
+ui/macos/Runner.xcodeproj/project.pbxproj  credit-runner  h264prod-app
+ui/macos/Runner.xcworkspace/contents.xcworkspacedata  credit-runner  h264prod-app
 ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
+ui/pubspec.lock  credit-runner  h264prod-app
 ui/pubspec.lock  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  fwvault
+ui/pubspec.yaml  credit-runner  h264prod-app
 ui/pubspec.yaml  credit-runner  uifixes
 ui/pubspec.yaml  credit-runner  uilicense
 ui/pubspec.yaml  credit-runner  uimarionette
@@ -2314,6 +2333,7 @@ ui/test/video_panel_test.dart  credit-runner  livegame
 ui/test/video_panel_test.dart  credit-runner  uiqafix
 ui/test/video_panel_test.dart  credit-runner  uivideocpu
 ui/test/video_panel_test.dart  credit-runner  uivideopolicy
+ui/test/video_source_test.dart  credit-runner  h264prod-app
 ui/test/video_words_test.dart  credit-runner  uipolish3
 ui/test/video_words_test.dart  credit-runner  uiqafix
 ui/test/wire_support.dart  credit-runner  flalerts
@@ -2329,6 +2349,7 @@ ui/tools/  credit-runner  uigates9
 ui/tools/  credit-runner  uirc
 ui/tools/botsample.sh  credit-runner  uireal
 ui/tools/dartmcp-wrapper.sh  credit-runner  dartmcp
+ui/tools/mac.sh  credit-runner  h264prod-app
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2

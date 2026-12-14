@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- h264prod-app: media_kit H.264 player with MJPEG fallback, licence rows, CocoaPods in mac.sh <!--sg:agent/h264prod-app-->
 - uifixture3: fixtures serve /api/automation and /api/unlocks/next by default <!--sg:agent/uifixture3-->
 - h264prod-go: contract 1.7, /stream.h264 wired, --watch-video-codec auto, ffmpeg discovery and packaging hook <!--sg:agent/h264prod-go-->
 - uiunlocks: Unlocks panel summary line under Why, above the fold <!--sg:agent/uiunlocks-->
