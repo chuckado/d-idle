@@ -618,7 +618,15 @@
 | lane2-api | proposed | - | `lanes/api/` | - |
 | lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
+| areamap | in-progress | - | `tools/areas/symref/`<br>`tools/areas/areagraph.py`<br>`tools/areas/areas.tsv`<br>`tools/areas/areas.go`<br>`tools/areas/areas_test.go`<br>`tools/areas/area.py`<br>`docs/research/areas-proposal-2026-12-14.md`<br>`backlog/tasks/` | - |
+| areavault-rules | in-progress | - | `tools/areas/rules.tsv`<br>`tools/areas/allow.tsv`<br>`tools/areas/rules_test.go` | - |
+| areavault-knobs | in-progress | - | `internal/env/tuning_vault.go`<br>`internal/env/tuning_vault_test.go`<br>`internal/env/tuning_loot.go`<br>`tools/areas/areas.tsv`<br>`docs/research/lane-drafts/lanes-draft.tsv` | - |
+| areavault-file | in-progress | - | `lanes/bot/vault/CLAUDE.md`<br>`tools/areas/areafile_test.go` | - |
+| areavault-ci | in-progress | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
+| areavault-pilot | in-progress | - | `docs/probes/area-pilot-vault-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
+| areadec-06 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
+| areadec-07 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
@@ -680,6 +688,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 79e484559 12-14 18:56 `Merge agent/areamap: areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07` (areamap)
 - 2f6bb10a8 12-14 18:31 `Merge agent/wirepin: wirepin: shape goldens for every endpoint botsample.sh reads, plus a ratchet on the script's path list` (wirepin)
 - ef7368c3c 12-14 18:02 `Merge agent/uici: uici: card partial (boxes 1-2 need a GitHub run)` (uici)
 - 6fe055043 12-14 17:29 `Merge agent/lanelink: lanelink: ops.sh link --lane writes the lane import into CLAUDE.local.md` (lanelink)
@@ -689,5 +698,4 @@
 - 0f42c01dd 12-14 15:41 `Merge agent/lanedec2: lanedec2: the card owns the three new card files` (lanedec2)
 - f9d521795 12-14 15:03 `Merge agent/lanes: lanes: owner decisions 2026-12-14 recorded (lanedec-01..11 Done), first pilot cards To Do, red-main source verified` (lanes)
 - 932a8baf0 12-14 14:54 `Merge remote-tracking branch 'origin/main' into agent/lanes` (-)
-- a4004fe8c 12-14 14:28 `Merge agent/uidepsfix: uidepsfix: DEPENDENCIES.md stale lines, owner decisions, hangul absent from app` (uidepsfix)
 <!-- statusgen:end -->

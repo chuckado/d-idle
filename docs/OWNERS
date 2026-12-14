@@ -127,6 +127,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/app-release.yml  credit-runner  relreviewer
+.github/workflows/ci.yml  credit-runner  areavault-ci
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/ci.yml  credit-runner  uici-required
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
@@ -148,6 +149,7 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/tasks/  credit-runner  areamap
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md  credit-runner  cardclose3
@@ -515,6 +517,7 @@ docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
 docs/backlog-howto.md  credit-runner  fixeskey
 docs/cheats.md  credit-runner  labstat
+docs/ci.md  credit-runner  areavault-ci
 docs/ci.md  credit-runner  uici-required
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
@@ -611,6 +614,7 @@ docs/probes/act2-town-waypoints-2026-12-13.md  credit-runner  act2town
 docs/probes/act2-tyrael-linux-2026-12-13.md  credit-runner  tyraellinux
 docs/probes/andyrecert-runbook.md  credit-runner  nightv2
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
+docs/probes/area-pilot-vault-2026-12-14.md  credit-runner  areavault-pilot
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
 docs/probes/baal-unlock-synthetic-2026-12-10.md  credit-runner  g7synth
@@ -829,6 +833,9 @@ docs/research/act2-combined-review-2026-12-13.md  credit-runner  act2review
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
+docs/research/areas-proposal-2026-12-14.md  credit-runner  areamap
+docs/research/areas-proposal-2026-12-14.md  user  areadec-06
+docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/bake-off-flutter-2026-12-10.md  credit-runner  bake-flutter
 docs/research/bake-off-gio-2026-12-10.md  credit-runner  bakegio
 docs/research/band-life-gate-prior-art-2026-12-11.md  credit-runner  lifegate
@@ -935,6 +942,7 @@ docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
 docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
+docs/research/lane-drafts/lanes-draft.tsv  credit-runner  areavault-knobs
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
 docs/research/levelplan-four-classes-sme-2026-12-11.md  credit-runner  lp4sme
@@ -1489,6 +1497,7 @@ internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  act2arrivalknob
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
+internal/env/tuning_loot.go  credit-runner  areavault-knobs
 internal/env/tuning_loot.go  credit-runner  tidy019
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  earned-rogue2
@@ -1512,6 +1521,8 @@ internal/env/tuning_route.go  credit-runner  w-mercprice
 internal/env/tuning_town.go  credit-runner  andfix
 internal/env/tuning_town.go  credit-runner  earned-potions
 internal/env/tuning_town.go  live-agent  barbsmelevers
+internal/env/tuning_vault.go  credit-runner  areavault-knobs
+internal/env/tuning_vault_test.go  credit-runner  areavault-knobs
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/gear  credit-runner  w-barb019
 internal/gear  credit-runner  w-barb019c
@@ -1861,6 +1872,7 @@ internal/watch/web/vault.json  credit-runner  w-tidy1
 lanes/  credit-runner  laneui-claude
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
+lanes/bot/vault/CLAUDE.md  credit-runner  areavault-file
 lanes/coordinator/  credit-runner  coordrunbook
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
@@ -1880,6 +1892,19 @@ release/release.json  credit-runner  rel019
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
+tools/areas/allow.tsv  credit-runner  areavault-rules
+tools/areas/area.py  credit-runner  areamap
+tools/areas/areafile_test.go  credit-runner  areavault-file
+tools/areas/areagraph.py  credit-runner  areamap
+tools/areas/areas.go  credit-runner  areamap
+tools/areas/areas.tsv  credit-runner  areamap
+tools/areas/areas.tsv  credit-runner  areavault-knobs
+tools/areas/areas_test.go  credit-runner  areamap
+tools/areas/ci.sh  credit-runner  areavault-ci
+tools/areas/ci_test.go  credit-runner  areavault-ci
+tools/areas/rules.tsv  credit-runner  areavault-rules
+tools/areas/rules_test.go  credit-runner  areavault-rules
+tools/areas/symref/  credit-runner  areamap
 tools/backlog/check.py  credit-runner  fixeskey
 tools/backlog/new_task.py  credit-runner  fixeskey
 tools/backlog/test_check.py  credit-runner  fixeskey
