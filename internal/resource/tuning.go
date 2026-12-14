@@ -42,6 +42,7 @@ type Tuning struct {
 	TripMinGold   int // below this gold a restock trip is futile
 	FutileStep    int // after a trip that could not fix a reason, gold must grow by this much first
 	TripHealPct   int // free healing in town when life % is below this and the character cannot regenerate
+	TripTownSec   int // a mana-starved caster with a fallback attack only trips when resting to the cast budget takes longer than this (a trip costs about this much farming time and a scroll); 0 = old rule
 	HealPortalPct int // heal-only trips take a portal scroll only below this life %; above it walk (near town) or rest; 0 = always portal
 
 	// AbortFight
@@ -108,6 +109,7 @@ func Knobs() []env.Knob {
 		k("tripMPMin", "Trip at mana potions", "count", "Town trip (casters) when mana potions are at or below this.", d.TripMPMin, 0, 4, true),
 		k("tripMinGold", "Restock trip min gold", "gold", "Below this gold a potion trip is futile.", d.TripMinGold, 30, 300, true),
 		k("futileStep", "Futile trip gold step", "gold", "After a trip that could not fix a need, gold must grow this much before the next.", d.FutileStep, 30, 500, true),
+		k("tripTownSec", "Starved trip beats rest above", "s", "A mana-starved caster that can still swing (melee class, free attack, or below idleBasicClvl) goes to town for mana only when resting to its cast budget would take longer than this; a trip costs about this much farming time plus a portal scroll. Earned act 1 trips card: the clvl 8 Sorceress replay spent half an hour in town on 23 starved trips. 0 = old rule (trip as soon as the rest exceeds restMaxSec).", d.TripTownSec, 0, 300, true),
 		k("tripHealPct", "Free heal trip below", "%", "Life percent below which a character that cannot regenerate goes to town for free healing.", d.TripHealPct, 25, 80, true),
 		k("healPortalPct", "Heal-only portal below", "%", "A trip that only wants the free heal (no potion needed, kit fine) takes a town portal scroll only below this life percent; above it the hero walks home when near town and otherwise rests and keeps going. Potion trips are unchanged. 0 = every heal trip portals (old rule). Potion policy A of docs/process/potion-spend-policy-proposal-2026-12-11.md; does not touch D3.", d.HealPortalPct, 0, 60, true),
 		k("mercDeadPack", "Leave with dead merc at", "count", "Hostiles at which a fight is left once the merc is dead.", d.MercDeadPack, 1, 6, false),
@@ -179,7 +181,7 @@ func FromEnv(t env.Tuning) Tuning {
 		LowManaWaitMs: r.LowManaWaitMs, WaitMaxSec: r.WaitMaxSec, BackoffMaxSteps: r.BackoffMaxSteps, IdleBasicClvl: r.IdleBasicClvl,
 		DrinkLifePct: c.DrinkLifePct, DrinkRejuvPct: c.DrinkRejuvPct, DrinkRejuvBossPct: c.DrinkRejuvBossPct, ChampionEarlyPct: c.ChampionEarlyPct, ChickenPct: c.ChickenPct, ChickenHell: c.ChickenHellPct, DrinkManaPct: c.DrinkManaPct,
 		PoorGold: r.PoorGold, ReserveGold: r.ReserveGold, PotionGoldPct: r.PotionGoldPct, HPFirst: r.HPFirst, MPFirst: r.MPFirst,
-		TripHPMin: r.TripHPMin, TripMPMin: r.TripMPMin, TripMinGold: r.TripMinGold, FutileStep: r.FutileStep, TripHealPct: r.TripHealPct, HealPortalPct: r.HealPortalPct,
+		TripHPMin: r.TripHPMin, TripMPMin: r.TripMPMin, TripMinGold: r.TripMinGold, FutileStep: r.FutileStep, TripHealPct: r.TripHealPct, HealPortalPct: r.HealPortalPct, TripTownSec: r.TripTownSec,
 		MercDeadPack: r.MercDeadPack,
 		FleeLifePct:  r.FleeLifePct, KitTPGold: r.KitTPGold, KitPotionGold: r.KitPotionGold, PovertyMargin: r.PovertyMargin, PovertyLevels: r.PovertyLevels,
 		RetreatBelt: r.RetreatBelt, RetreatCountPack: r.RetreatCountPack, ManaPaysCasts: r.ManaPaysCasts, MinFieldBeltPct: r.MinFieldBeltPct,

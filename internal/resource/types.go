@@ -164,6 +164,13 @@ func (in Input) hasMelee() bool {
 	return false
 }
 
+// hasFallbackAttack says the hero can still fight with an empty mana pool: a melee class, a free or weapon skill in the
+// list, or a clvl below IdleBasicClvl (the free basic attack of card manaidle). TownTripTrigger runs outside a fight
+// where Skills is empty, so the class and level facts carry it.
+func (in Input) hasFallbackAttack(t Tuning) bool {
+	return in.MeleeClass || in.hasMelee() || in.hasFree() || t.IdleBasicClvl > 0 && in.Level < t.IdleBasicClvl
+}
+
 func (in Input) hasFree() bool {
 	for _, s := range in.Skills {
 		if !s.Melee && s.Cost == 0 && s.Ready {

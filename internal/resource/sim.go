@@ -92,6 +92,7 @@ type Scenario struct {
 	TripSec      float64
 	Seed         uint64
 	HasMelee     bool // the policy may use the weapon skill
+	Far          bool // the hero hunts outside the walkable fields: every trip leaves by town portal and costs a scroll (KitTPGold); false = the old free walk
 	// MainAttack is the costed attack the policy casts and WeaponSkill the free weapon swing; empty keeps the
 	// Sorceress names (Fire Bolt, Staff). WithLadder takes both from a class profile's attack ladder.
 	MainAttack, WeaponSkill string
@@ -171,6 +172,8 @@ type Report struct {
 	MinMana, EndMana        int
 	LifePots, ManaPots      int
 	Trips, Chickens, Deaths int
+	Scrolls                 int     // portal scrolls burnt by trips (Scenario.Far only)
+	TripSecs                float64 // seconds spent on trips (town time, not farming)
 	Retreats                int
 	EndGold                 int
 	Seconds                 float64
@@ -212,7 +215,7 @@ func (w *world) input(hostiles, seen int) Input {
 	w.belt.Rows = w.sc.Belt
 	in := Input{
 		Life: int(w.life + 0.5), MaxLife: w.sc.MaxLife, Mana: int(w.mana), MaxMana: w.sc.MaxMana, Belt: w.belt, HasTP: w.hasTP,
-		NearTown: true, Gold: w.gold, LastTripGold: w.lastTrip, Level: w.sc.Level, Class: w.sc.Class, Area: 2,
+		NearTown: !w.sc.Far, Gold: w.gold, LastTripGold: w.lastTrip, Level: w.sc.Level, Class: w.sc.Class, Area: 2,
 		Hostiles: hostiles, PackSeen: seen, Skills: sk,
 		WeakPack: w.sc.Weak,
 	}
@@ -286,6 +289,11 @@ func (w *world) addManaPot(points float64) {
 
 func (w *world) townTrip() {
 	w.rep.Trips++
+	if w.sc.Far {
+		w.rep.Scrolls++
+		w.gold = max(0, w.gold-w.t.KitTPGold)
+	}
+	w.rep.TripSecs += w.sc.TripSec
 	w.life, w.mana = float64(w.sc.MaxLife), float64(w.sc.MaxMana)
 	b := PlanBuys(w.input(0, 0), w.t, DefaultPrices())
 	w.gold -= b.Cost

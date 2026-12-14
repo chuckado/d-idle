@@ -2157,8 +2157,12 @@ func (r *Runner) lowLifeGate(ctx context.Context, snap *d2.Snapshot, c control) 
 	if r.hostileNear(snap, r.e.Tune.Bot.ClearRadius) > 0 {
 		return false // the fighter and the safety guard handle a fight
 	}
-	if in := r.resInput(snap); in.Belt.HP+in.Belt.RV > 0 {
+	in := r.resInput(snap)
+	if in.Belt.HP+in.Belt.RV > 0 {
 		return false // a potion is the guard's business
+	}
+	if resource.FieldHealHold(in, resource.FromEnv(*r.e.Tune)) {
+		return false // a heal-only portal for life above tripHealPct burns a scroll; the potion reasons still go home
 	}
 	if l.healFails >= healFailLimit {
 		if r.noPortalLeave(ctx, p, c) {
