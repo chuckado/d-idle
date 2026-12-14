@@ -1,0 +1,184 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "rerun.act2.cube.hubs",
+   "title": "Cube chunk from the Arcane Sanctuary with the Halls of the Dead 2 waypoint untouched (wpHub, inactive hubs), stepexec",
+   "kind": "step",
+   "tier": "nightly",
+   "quest": {
+    "quest": "horadric_staff",
+    "chunk": "cube"
+   },
+   "step": {
+    "action": "interact",
+    "target": "Horadric Cube chest",
+    "nodes": [
+     "wp",
+     "to",
+     "object",
+     "home"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [
+    "quest.horadric_staff.cube"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "start": "field",
+    "area": 74,
+    "level": 24,
+    "gold": 6000,
+    "waypoints": [
+     9,
+     16
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 9,
+      "word": 1
+     },
+     {
+      "record": 4,
+      "word": 8209
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "mp1",
+     "mp1"
+    ],
+    "merc": 12,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 90
+     },
+     {
+      "stat": 2,
+      "value": 60
+     },
+     {
+      "stat": 7,
+      "value": 1536000
+     },
+     {
+      "stat": 6,
+      "value": 1536000
+     },
+     {
+      "stat": 9,
+      "value": 128000
+     },
+     {
+      "stat": 8,
+      "value": 128000
+     }
+    ],
+    "merc_level": 20,
+    "rooms_up": true
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1,
+     "quests.stepExec": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "cube"
+    ]
+   },
+   "budget": {
+    "virtual_min": 45
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     3,
+     7,
+     11
+    ]
+   },
+   "provenance": "CHEATED: start in the Arcane Sanctuary (goto verb), level 24, only the Lut Gholein and Arcane Sanctuary waypoint bits set (Halls of the Dead 2, bit 12, never touched), Act 1 quest words, potions, a worn starter kit by SETUP verbs before the run start; nothing written after the start. Mechanics only.",
+   "notes": "Card act2rerun: the act2fixes wpHub reorder (known active first, a failed hub goes on to the next candidate in the same travelTo).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^wp: used ",
+     "min": 1,
+     "why": "the hero left the Sanctuary by a waypoint (it has no exit to walk)"
+    },
+    {
+     "kind": "item_in_pack",
+     "code": "box",
+     "min": 1,
+     "why": "U items.txt: the Horadric Cube is code box"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
