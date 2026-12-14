@@ -797,7 +797,7 @@ class _VaultPanelState extends State<VaultPanel> {
       top: y.clamp(0.0, math.max(0.0, box.maxHeight - 40)),
       width: tw,
       child: IgnorePointer(
-        child: _TipCard(tip: tip, frozen: widget.frozenGlow),
+        child: VaultTipCard(tip: tip, frozen: widget.frozenGlow),
       ),
     );
   }
@@ -898,8 +898,10 @@ class _CellView extends StatelessWidget {
   }
 }
 
-class _TipCard extends StatelessWidget {
-  const _TipCard({required this.tip, this.frozen});
+/// Public only so a widget test can pump it.
+@visibleForTesting
+class VaultTipCard extends StatelessWidget {
+  const VaultTipCard({super.key, required this.tip, this.frozen});
   final VaultTip tip;
   final double? frozen;
 
@@ -917,63 +919,72 @@ class _TipCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = TokenScope.of(context);
     final col = rarityColor(t, tip.rarity);
-    return RarityGlow(
-      rarity: tip.rarity,
-      frozenAt: frozen,
-      pad: 26,
-      child: Container(
-        padding: EdgeInsets.all(t.space('x3')),
-        decoration: BoxDecoration(
-          color: t.color('inset'),
-          borderRadius: BorderRadius.circular(t.radius('md')),
-          border: Border.all(
-            color: hasGlow(tip.rarity) ? col : t.color('line'),
-          ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              tip.title,
-              style: TextStyle(
-                color: col,
-                fontSize: t.type('body'),
-                fontWeight: FontWeight.w600,
-              ),
+    // The caller gives this widget a tight 270 px width; without the shrink-wrapping Align the glow (a Stack) took that
+    // full width while the card only needed its content width, so the halo was far wider than the card.
+    return Align(
+      alignment: Alignment.topLeft,
+      widthFactor: 1,
+      heightFactor: 1,
+      child: RarityGlow(
+        key: const ValueKey('tip-glow'),
+        rarity: tip.rarity,
+        frozenAt: frozen,
+        pad: 26,
+        child: Container(
+          key: const ValueKey('tip-card'),
+          padding: EdgeInsets.all(t.space('x3')),
+          decoration: BoxDecoration(
+            color: t.color('inset'),
+            borderRadius: BorderRadius.circular(t.radius('md')),
+            border: Border.all(
+              color: hasGlow(tip.rarity) ? col : t.color('line'),
             ),
-            if (rarityName(tip.rarity) case final name?)
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
-                name,
-                key: const ValueKey('rarity-name'),
+                tip.title,
                 style: TextStyle(
-                  color: t.color('textDim'),
-                  fontSize: t.type('small'),
+                  color: col,
+                  fontSize: t.type('body'),
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-            for (final l in tip.lines)
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(
-                  l.t,
+              if (rarityName(tip.rarity) case final name?)
+                Text(
+                  name,
+                  key: const ValueKey('rarity-name'),
                   style: TextStyle(
-                    color: _line(t, l.k),
+                    color: t.color('textDim'),
                     fontSize: t.type('small'),
                   ),
                 ),
-              ),
-            if (tip.badges.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(
-                  tip.badges.join('  '),
-                  style: TextStyle(
-                    color: t.color('gold'),
-                    fontSize: t.type('small'),
+              for (final l in tip.lines)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(
+                    l.t,
+                    style: TextStyle(
+                      color: _line(t, l.k),
+                      fontSize: t.type('small'),
+                    ),
                   ),
                 ),
-              ),
-          ],
+              if (tip.badges.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    tip.badges.join('  '),
+                    style: TextStyle(
+                      color: t.color('gold'),
+                      fontSize: t.type('small'),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
