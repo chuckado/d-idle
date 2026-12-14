@@ -378,18 +378,60 @@ func failedWhy(m map[string]any) string {
 	return f[0].(map[string]any)["error"].(string)
 }
 
-// With no scenario nothing is mounted: the frozen pictures keep their routes.
+// With no scenario only the two Unlocks reads are mounted: the frozen pictures keep their routes.
 func TestActionFixtureOffByDefault(t *testing.T) {
 	if err := setScenario("", ""); err != nil {
 		t.Fatal(err)
 	}
 	next := http.NewServeMux()
+	next.HandleFunc("/api/repair", func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte(`{"next":true}`)) })
 	h, err := newActionFx(nil, next)
-	if err != nil || h != http.Handler(next) {
-		t.Fatalf("a scenario-less run wraps the viewer: %v", err)
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest("GET", "/api/repair", nil)) // only the two unlock routes are added
+	if w.Body.String() != `{"next":true}` {
+		t.Fatalf("a scenario-less run changed another route: %s", w.Body)
 	}
 	if setScenario("maybe", "") == nil || setScenario("ok", "away") == nil {
 		t.Fatal("a bad flag is accepted")
 	}
 	fxScenario = ""
+}
+
+func TestUnlocksFixtureDefault(t *testing.T) {
+	r := newFxRig(t, "", "")
+	var on, off, locked int
+	for _, a := range r.get("/api/automation")["automations"].([]any) {
+		m := a.(map[string]any)
+		switch {
+		case m["unlocked"] != true:
+			locked++
+			if m["unlockText"] == "" || m["need"].(float64) <= m["have"].(float64) {
+				t.Fatalf("locked row without condition or progress: %v", m)
+			}
+		case m["on"] == true:
+			on++
+		default:
+			off++
+		}
+	}
+	if on == 0 || off == 0 || locked == 0 {
+		t.Fatalf("want on, off and locked rows, got %d %d %d", on, off, locked)
+	}
+	if n, _ := r.get("/api/unlocks/next")["next"].(map[string]any); n == nil || n["teaser"] == "" {
+		t.Fatal("no next-unlock teaser")
+	}
+	req := httptest.NewRequest("GET", "/api/automation", nil)
+	req.Header.Set("Referer", "http://x/watch/")
+	w := httptest.NewRecorder()
+	r.h.ServeHTTP(w, req)
+	if w.Code != 404 {
+		t.Fatalf("a Referer request must stay next's, got %d", w.Code)
+	}
+	r = newFxRig(t, "ok", "")
+	if r.get("/api/unlocks/next")["next"] == nil {
+		t.Fatal("scenario ok lacks the teaser")
+	}
 }

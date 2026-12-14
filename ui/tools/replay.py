@@ -20,12 +20,22 @@ FILES = {"config": "config_real", "hero": "hero_real", "glance": "glance_real", 
 MERC_DELAY = 4.0  # seconds a revive or a claim stays queued
 REVIVE_PRICE, REVIVE_NEED, REPAIR_COST = 220, 330, 180
 CHARTER = {"Dark Wood": 20, "Black Marsh": 40}  # areas above the hero and the tally a charter costs
-AUTOMATIONS = [  # id, title, text, unlocked; ids from data/unlocks/automations.json, texts shortened
-    ("auto_quests", "Quests by themselves", "The bot starts and finishes quests when it is safe.", True),
-    ("auto_vault_tidy", "Tidy the vault", "The bot sorts the vault between runs.", True),
-    ("auto_merc", "Mercenary care", "The bot revives and re-hires the mercenary.", True),
-    ("auto_equip", "Equip upgrades", "The bot wears better gear it finds.", False)]
+AUTOMATIONS = [  # id, title, text, unlocked, unlock condition, have; ids from data/unlocks/automations.json, texts shortened
+    ("auto_quests", "Quests by themselves", "The bot starts and finishes quests when it is safe.", True, "Kill Baal on Normal.", 3),
+    ("auto_vault_tidy", "Tidy the vault", "The bot sorts the vault between runs.", True, "Kill Baal on Normal.", 3),
+    ("auto_merc", "Mercenary care", "The bot revives and re-hires the mercenary.", True, "Kill Andariel.", 3),
+    ("auto_equip", "Equip upgrades", "The bot wears better gear it finds.", False, "Kill Baal on Nightmare.", 1),
+    ("auto_gamble", "Gamble for gear", "The bot spends spare gold at the gambler.", False, "Reach level 30 with 3 heroes.", 2)]
 UNLOCKED = {a[0]: a[3] for a in AUTOMATIONS}
+DEFAULT_SWITCH = {a[0]: a[0] != "auto_vault_tidy" for a in AUTOMATIONS}  # the default (no scenario) view: one earned switch is Off
+NEXT_UNLOCK = {"schema": "watch.unlocks.next/1", "next": {"id": "vault_tab_2", "group": "vault", "tier": 2, "open": False,
+               "title": "A second vault tab", "teaser": "Clear Act II on Normal with any hero.", "price": 400, "how": "Earn it, or pay 400 tally."}}
+
+
+def automation_rows(switch):
+    return {"automations": [{"id": i, "title": t, "text": x, "unlockText": c, "unlocked": u, "on": switch[i] and u,
+                             "have": h, "need": 3, "active": u and switch[i], "scope": "hero" if u else ""}
+                            for i, t, x, u, c, h in AUTOMATIONS]}
 
 
 class Fx:
@@ -72,9 +82,7 @@ class Fx:
         return v
 
     def automation_view(self):
-        return {"automations": [{"id": i, "title": t, "text": x, "unlockText": "Kill Baal on Normal.", "unlocked": u, "on": self.switch[i] and u,
-                                 "have": 3 if u else 1, "need": 3, "active": u and self.switch[i], "scope": "hero" if u else ""}
-                                for i, t, x, u in AUTOMATIONS]}
+        return automation_rows(self.switch)
 
     def quests_view(self, base):
         return dict(base, mode=self.mode)
@@ -295,10 +303,16 @@ def make_handler(D, PORT, TOKEN, fx):
                         self.wfile.flush()
                 except OSError:
                     return
+            if fx and route == "unlocks/next":
+                return self.reply(200, NEXT_UNLOCK)
             if fx and route == "merc":
                 return self.reply(200, fx.merc_view())
             if fx and route == "automation":
                 return self.reply(200, fx.automation_view())
+            if route in ("automation", "unlocks/next"):  # the Unlocks panel, in the default mode too (a page with a Referer keeps the picture)
+                if self.headers.get("Referer"):
+                    return self.reply(404, b'{"ok":false,"code":"route"}')
+                return self.reply(200, automation_rows(DEFAULT_SWITCH) if route == "automation" else NEXT_UNLOCK)
             f = FILES.get(route)
             if not f:
                 return self.reply(404, b'{"ok":false,"code":"route"}')
