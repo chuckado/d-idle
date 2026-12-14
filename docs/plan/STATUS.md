@@ -597,7 +597,6 @@
 | earnedpicker | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`internal/bot/farmmodel_test.go` | - |
 | earnedtrips | proposed | - | `internal/resource/town.go`<br>`internal/resource/preengage.go`<br>`internal/resource/types.go`<br>`internal/resource/tuning.go`<br>`internal/resource/sim.go`<br>`internal/resource/sim_test.go`<br>`internal/resource/trips_sim_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/bot/goal.go`<br>`cmd/d2bot/resource_test.go` | - |
 | decisions-draft | proposed | - | `docs/research/decisions-draft-2026-12-14.md` | - |
-| verifycol | proposed | - | `tools/backlog/verify_sweep.py`<br>`tools/backlog/verify_budget.py`<br>`tools/backlog/test_verify_sweep.py`<br>`docs/process/verify-sweep-2026-12-14.md`<br>`tools/backlog/check.py`<br>`backlog/config.yml` | - |
 | uisec2 | proposed | - | `ui/tools/mac.sh`<br>`ui/tools/testkit.sh`<br>`ui/tools/testkit_proxy.py`<br>`ui/tools/test_testkit.py`<br>`docs/ui-test-howto.md`<br>`docs/ui-build.md` | - |
 | earned-rogue2 | proposed | - | `internal/bot/mercclaim.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/bot/rogueerrand_test.go`<br>`internal/bot/playeraction.go`<br>`internal/bot/resource.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_merc.go` | - |
 | nightly-uistamp | proposed | - | `tools/buildstamp.sh` | - |

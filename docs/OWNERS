@@ -144,7 +144,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/config.yml  credit-runner  verifycol
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md  credit-runner  cardclose3
@@ -769,7 +768,6 @@ docs/process/update-drill-neo.md  credit-runner  drillfix
 docs/process/update-drill-neo.md  credit-runner  evidmask
 docs/process/update-drill-neo.md  credit-runner  g5tool2
 docs/process/update-drill-neo.md  live-agent  g5tool
-docs/process/verify-sweep-2026-12-14.md  credit-runner  verifycol
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/process/worker-restart-plan-2026-12-11.md  credit-runner  workerplan
 docs/process/wrought-host-2026-12-11.md  credit-runner  wroughtdoc
@@ -1806,13 +1804,9 @@ tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
 tools/backlog/check.py  credit-runner  fixeskey
-tools/backlog/check.py  credit-runner  verifycol
 tools/backlog/new_task.py  credit-runner  fixeskey
 tools/backlog/test_check.py  credit-runner  fixeskey
 tools/backlog/test_new_task.py  credit-runner  fixeskey
-tools/backlog/test_verify_sweep.py  credit-runner  verifycol
-tools/backlog/verify_budget.py  credit-runner  verifycol
-tools/backlog/verify_sweep.py  credit-runner  verifycol
 tools/buildstamp.sh  credit-runner  buildstamp
 tools/buildstamp.sh  credit-runner  nightly-uistamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
