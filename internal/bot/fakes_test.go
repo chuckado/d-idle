@@ -210,9 +210,10 @@ type fakeMover struct {
 	exitDelay time.Duration
 	w         *world
 	wpErr     error
-	exitBlock bool  // ExitTo never arrives
-	exitErr   error // ExitTo fails with this (a nav timeout)
-	exitErrIn int   // exitErr applies only while the hero stands in this area (0 = everywhere)
+	wpFail    map[int]error // per-level TakeWaypoint failure
+	exitBlock bool          // ExitTo never arrives
+	exitErr   error         // ExitTo fails with this (a nav timeout)
+	exitErrIn int           // exitErr applies only while the hero stands in this area (0 = everywhere)
 	exploreFn func(ctx context.Context, done func() bool) error
 	routeFn   func(from, to int) ([]int, error) // overrides the graph search
 }
@@ -282,6 +283,9 @@ func (m *fakeMover) ExitTo(ctx context.Context, l int) error {
 }
 func (m *fakeMover) TakeWaypoint(ctx context.Context, l int) error {
 	m.w.call("wp %d", l)
+	if err := m.wpFail[l]; err != nil {
+		return err
+	}
 	if m.wpErr != nil {
 		return m.wpErr
 	}

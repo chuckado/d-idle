@@ -580,10 +580,7 @@
    "id": "summoner",
    "quest": "summoner",
    "initial": [
-    "quest_available(summoner)",
-    "quest_state(horadric_cube,cleared)",
-    "quest_state(horadric_staff,cleared)",
-    "quest_state(radament,cleared)"
+    "quest_available(summoner)"
    ],
    "areas": {
     "arcane_sanctuary": {
@@ -602,11 +599,7 @@
      "board": [
       "travel_arcane"
      ],
-     "pre": [
-      "quest_state(horadric_cube,cleared)",
-      "quest_state(horadric_staff,cleared)",
-      "quest_state(radament,cleared)"
-     ],
+     "pre": [],
      "post": [
       "in_area(arcane_sanctuary)"
      ],

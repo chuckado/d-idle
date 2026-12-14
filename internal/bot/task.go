@@ -1444,6 +1444,9 @@ func (r *Runner) unreachable(ctx context.Context, s *d2.Snapshot, target int) st
 	}
 	hops, err := r.d.Mover.Route(cur, target)
 	if err != nil || len(hops) == 0 {
+		if r.otherWay(s, cur, target) {
+			return "" // travelTo has a waypoint, hub or town-portal way (the same predicates it tries)
+		}
 		return fmt.Sprintf("no route from %s: %v", r.areaName(cur), err)
 	}
 	if err := r.routeAllowed(s, cur, target, hops); err != nil {

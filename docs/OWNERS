@@ -425,6 +425,7 @@ data/questboard/act3.json  credit-runner  act34auto
 data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
+data/questspec/act2.json  credit-runner  act2fixes
 data/questspec/act2.json  credit-runner  act2sancgate
 data/seeds/heldout.d/act2entry.json  credit-runner  act2entry
 data/seeds/heldout.d/andyrecert.json  credit-runner  nightv2
@@ -465,6 +466,8 @@ docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38b
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
+docs/backlog-howto.md  credit-runner  fixeskey
+docs/cheats.md  credit-runner  labstat
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
@@ -589,6 +592,7 @@ docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify2
 docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
+docs/probes/labstat-2026-12-13.md  credit-runner  labstat
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/m4-act2-andariel-stall-2026-12-10.md  credit-runner  andystall
@@ -1006,6 +1010,7 @@ internal/boss/act3_test.go  credit-runner  w-act3b
 internal/boss/act45.go  credit-runner  wstairs
 internal/boss/act4_test.go  credit-runner  wseals
 internal/boss/act5.go  credit-runner  w-act5
+internal/boss/anchorwalk_test.go  credit-runner  act2fixes
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  hcwire
@@ -1018,6 +1023,7 @@ internal/boss/encounters.json  credit-runner  townbuycure
 internal/boss/hcwire_test.go  credit-runner  hcwire
 internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
+internal/boss/run.go  credit-runner  act2fixes
 internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  townbuycure
 internal/boss/run.go  credit-runner  w-act3b
@@ -1036,6 +1042,8 @@ internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  bosscap
 internal/bot/  credit-runner  bosscapneeds
 internal/bot/  credit-runner  mercplayer
+internal/bot/actallowed_test.go  credit-runner  act2fixes
+internal/bot/actgate.go  credit-runner  act2fixes
 internal/bot/actgate.go  credit-runner  act34auto
 internal/bot/actgate.go  credit-runner  hcwire
 internal/bot/actgate.go  credit-runner  land019p7fix
@@ -1058,6 +1066,7 @@ internal/bot/failcause.go  credit-runner  navbot
 internal/bot/failcause_test.go  credit-runner  navbot
 internal/bot/failhazard_test.go  credit-runner  navbot
 internal/bot/failsafe_test.go  credit-runner  flakeclear
+internal/bot/fakes_test.go  credit-runner  act2fixes
 internal/bot/fakes_test.go  credit-runner  flakeclear
 internal/bot/fakes_test.go  credit-runner  tyrbot
 internal/bot/fieldstall.go  credit-runner  wiredeliv
@@ -1066,6 +1075,7 @@ internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/flail_test.go  credit-runner  roamloop
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  act2fix3
+internal/bot/goal.go  credit-runner  act2fixes
 internal/bot/goal.go  credit-runner  act2sancgate
 internal/bot/goal.go  credit-runner  act2sorccube
 internal/bot/goal.go  credit-runner  cainfix4
@@ -1099,10 +1109,12 @@ internal/bot/merchiregate_test.go  credit-runner  w-mercprice
 internal/bot/mode.go  credit-runner  hcwire
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
+internal/bot/observe.go  credit-runner  act2fixes
 internal/bot/observe.go  credit-runner  probes
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
+internal/bot/plan.go  credit-runner  act2fixes
 internal/bot/plan.go  credit-runner  act2sancgate
 internal/bot/plan.go  credit-runner  farmgates
 internal/bot/plan.go  credit-runner  nofallback
@@ -1120,7 +1132,9 @@ internal/bot/plan_farmband_test.go  credit-runner  w-barb019c
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019d
 internal/bot/plan_farmgates_runtime_test.go  credit-runner  farmgates
 internal/bot/plan_farmgates_test.go  credit-runner  farmgates
+internal/bot/plan_gate.go  credit-runner  act2fixes
 internal/bot/plan_gate.go  credit-runner  act2sancgate
+internal/bot/plan_gate_test.go  credit-runner  act2fixes
 internal/bot/plan_gate_test.go  credit-runner  act2sancgate
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playcapsynth_test.go  live-agent  wpark
@@ -1151,6 +1165,7 @@ internal/bot/roadprobe_test.go  credit-runner  probes
 internal/bot/roguclaim_test.go  credit-runner  w-rogue
 internal/bot/routeguard.go  credit-runner  beltrefill
 internal/bot/routeguard.go  credit-runner  probes
+internal/bot/runner.go  credit-runner  act2fixes
 internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  navstall
@@ -1171,12 +1186,15 @@ internal/bot/shrinestep_test.go  credit-runner  wiredeliv
 internal/bot/smithbudget_test.go  credit-runner  smithbudget
 internal/bot/stepexec.go  credit-runner  tyrbot
 internal/bot/stepexec_act2chunks_test.go  credit-runner  tyrbot
+internal/bot/task.go  credit-runner  act2fixes
 internal/bot/task.go  credit-runner  smithbudget
 internal/bot/task.go  live-agent  w-brcount
 internal/bot/task_test.go  credit-runner  campaignflake
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
+internal/bot/waypoints.go  credit-runner  act2fixes
 internal/bot/waypoints.go  credit-runner  probes
+internal/bot/waypoints_test.go  credit-runner  act2fixes
 internal/bot/waypoints_test.go  credit-runner  act2sorccube
 internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
@@ -1530,10 +1548,13 @@ internal/scenario/geartier_test.go  credit-runner  arenagates
 internal/scenario/saveedit.go  credit-runner  saveedit
 internal/scenario/saveedit_test.go  credit-runner  saveedit
 internal/scenario/scenario.go  credit-runner  arenagates
+internal/scenario/scenario.go  credit-runner  labstat
 internal/scenario/scenario.go  credit-runner  saveedit
 internal/scenario/setup.go  credit-runner  arenagates
+internal/scenario/setup.go  credit-runner  labstat
 internal/scenario/setup.go  credit-runner  saveedit
 internal/scenario/setup_test.go  credit-runner  arenagates
+internal/scenario/setup_test.go  credit-runner  labstat
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019c
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019d
@@ -1669,6 +1690,10 @@ release/release.json  credit-runner  rel018main
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
+tools/backlog/check.py  credit-runner  fixeskey
+tools/backlog/new_task.py  credit-runner  fixeskey
+tools/backlog/test_check.py  credit-runner  fixeskey
+tools/backlog/test_new_task.py  credit-runner  fixeskey
 tools/buildstamp.sh  credit-runner  buildstamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
@@ -1840,6 +1865,7 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  act2fix3
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2tests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2town
+tools/provingground/golden/setup-banked.tsv  credit-runner  labstat
 tools/provingground/golden/setup-banked.tsv  credit-runner  land019gold5
 tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
@@ -1864,6 +1890,7 @@ tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/earnedsave.json  credit-runner  act2entry
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/labstat.json  credit-runner  labstat
 tools/provingground/scenarios/levelfresh.json  credit-runner  land019gold5
 tools/provingground/scenarios/levelfresh.json  credit-runner  nightv2
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
@@ -1900,6 +1927,7 @@ tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2arriv
 tools/provingground/scenarios/tiers.json  credit-runner  act2entry
 tools/provingground/scenarios/tiers.json  credit-runner  act2tests
 tools/provingground/scenarios/tiers.json  credit-runner  act2town
+tools/provingground/scenarios/tiers.json  credit-runner  labstat
 tools/provingground/scenarios/tiers.json  credit-runner  nightv2
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb

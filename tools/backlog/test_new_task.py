@@ -32,6 +32,10 @@ class T(unittest.TestCase):
             self.assertEqual(new_task.yaml_value(v), want)
             self.assertEqual(new_task.scheme.yaml_findings("result: " + new_task.yaml_value(v)), [])
 
+    def test_render_fixes_key(self):
+        self.assertIn("fixes: main-red\n", new_task.render_keys("c", ["a"], [], [], fixes="main-red") + "\n")
+        self.assertNotIn("fixes", new_task.render_keys("c", ["a"], [], []))
+
     def test_render_ship_keys(self):
         k = new_task.render_keys("c", ["a/b"], [], [], ship="on", evidence="scenario cain: green")
         self.assertIn("ship: on", k)
