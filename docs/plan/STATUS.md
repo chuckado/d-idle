@@ -680,6 +680,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2f6bb10a8 12-14 18:31 `Merge agent/wirepin: wirepin: shape goldens for every endpoint botsample.sh reads, plus a ratchet on the script's path list` (wirepin)
 - ef7368c3c 12-14 18:02 `Merge agent/uici: uici: card partial (boxes 1-2 need a GitHub run)` (uici)
 - 6fe055043 12-14 17:29 `Merge agent/lanelink: lanelink: ops.sh link --lane writes the lane import into CLAUDE.local.md` (lanelink)
 - 7b66abaff 12-14 17:06 `Merge agent/lanesfile: Merge remote-tracking branch 'origin/main' into agent/lanesfile` (lanesfile)
@@ -689,5 +690,4 @@
 - f9d521795 12-14 15:03 `Merge agent/lanes: lanes: owner decisions 2026-12-14 recorded (lanedec-01..11 Done), first pilot cards To Do, red-main source verified` (lanes)
 - 932a8baf0 12-14 14:54 `Merge remote-tracking branch 'origin/main' into agent/lanes` (-)
 - a4004fe8c 12-14 14:28 `Merge agent/uidepsfix: uidepsfix: DEPENDENCIES.md stale lines, owner decisions, hangul absent from app` (uidepsfix)
-- 5143b5225 12-14 12:25 `Merge agent/andfix: Merge branch 'main' into andfix` (andfix)
 <!-- statusgen:end -->
