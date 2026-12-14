@@ -11,10 +11,10 @@ import 'sse.dart';
 import 'token.dart';
 
 /// The contract this client was written against (internal/watch/views.go Contract). Server majors must match and the
-/// server must still honour our minor (its contractMin <= ours). 1.3 to 1.5 are additive and the app copes with all of
+/// server must still honour our minor (its contractMin <= ours). 1.3 to 1.6 are additive and the app copes with all of
 /// them (1.3 more glance bumps, 1.4 hello resumed/gap which are optional with a seq comparison fallback, 1.5 an extra
-/// `channel` field the models ignore), so the constant is the newest contract the server ships (internal/watch/views.go).
-const clientContract = '1.5';
+/// `channel` field the models ignore, 1.6 glance verdict, return deathRecords and the return/automation/unlocks topics), so the constant is the newest contract the server ships (internal/watch/views.go).
+const clientContract = '1.6';
 
 class ContractMismatch implements Exception {
   ContractMismatch(this.server, this.serverMin);

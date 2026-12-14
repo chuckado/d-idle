@@ -68,11 +68,16 @@ class Glance {
       tone = ((j['sentence'] as Map?)?['tone']) as String? ?? '',
       word = ((j['sentence'] as Map?)?['word']) as String? ?? '',
       reason = ((j['sentence'] as Map?)?['reason']) as String? ?? '',
+      verdict = j['verdict'] as String? ?? '',
+      verdictReason = j['verdictReason'] as String? ?? '',
       needs = [
         for (final n in (j['needs'] as List? ?? const []))
           Need(n as Map<String, dynamic>),
       ];
   final Map<String, dynamic> raw;
+
+  /// Contract 1.6: going_well, check, needs_you or unknown; empty on a 1.5 server (the panel then derives it).
+  final String verdict, verdictReason;
   final int seq;
   final String tone, word, reason;
   final List<Need> needs;

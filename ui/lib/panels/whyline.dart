@@ -28,6 +28,15 @@ Verdict verdictOf(int needs, Light worst) => needs > 0 || worst == Light.bad
     ? Verdict.unknown
     : Verdict.ok;
 
+/// The 1.6 server verdict word; null for an empty or unknown-to-us value (the caller derives it instead).
+Verdict? serverVerdictOf(String s) => switch (s) {
+  'going_well' => Verdict.ok,
+  'check' => Verdict.check,
+  'needs_you' => Verdict.act,
+  'unknown' => Verdict.unknown,
+  _ => null,
+};
+
 String verdictWord(Verdict v) => switch (v) {
   Verdict.ok => 'Going well',
   Verdict.check => 'Check',
@@ -94,7 +103,8 @@ class WhyPanel extends StatelessWidget {
 
   Widget _body(BuildContext c, Tokens t) {
     final v = model.value;
-    final verdict = verdictOf(needs, worst);
+    final verdict =
+        serverVerdictOf(v?.serverVerdict ?? '') ?? verdictOf(needs, worst);
     final vcol = switch (verdict) {
       Verdict.ok => t.color('good'),
       Verdict.check => t.color('warn'),
@@ -139,6 +149,8 @@ class WhyPanel extends StatelessWidget {
               style: TextStyle(fontSize: t.type('body')),
             ),
           ),
+          if (v != null && v.verdictReason.isNotEmpty)
+            Text(v.verdictReason, style: small),
           if (v != null &&
               (v.history.length > 1 || v.refusals.isNotEmpty || v.hasExplain))
             Disclosure(label: 'Why', child: _level1(t, v, small)),
