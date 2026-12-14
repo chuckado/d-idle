@@ -41,6 +41,9 @@ owns:
   - "backlog/tasks/task-74455 - andlog-Andariel-retreat-and-town-trip-decision-logging-loop-diagnosis.md"
   - "internal/boss/encounters.json"
   - "internal/bot/observe.go"
+  - "internal/bot/tripcap.go"
+  - "internal/env/tuning_town.go"
+  - "data/darklaunch/town.tripMaxPerHour.json"
   - "internal/boss/lines_test.go"
   - "internal/boss/yield_test.go"
   - "internal/boss/encounter_test.go"
@@ -52,6 +55,7 @@ contracts: []
 knob:
   - "boss.andarielGateFromPlan"
   - "route.catacombsMinHealing"
+  - "town.tripMaxPerHour"
 ---
 
 ## Description

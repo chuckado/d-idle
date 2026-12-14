@@ -3,6 +3,7 @@ package bot
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/task"
@@ -69,6 +70,54 @@ func TestCatacombsEntryNeedsHealing(t *testing.T) {
 				if why := g.r.hopGuardWhy(s, tc.area, 5); !strings.Contains(why, "catacombs entry") {
 					t.Errorf("%v %+v: hopGuardWhy %q", class, tc, why)
 				}
+			}
+		}
+	}
+}
+
+// Knob town.tripMaxPerHour (card andfix P2): routine potion trips are capped per game hour, emergency and sell trips never are.
+func TestTripCapHoldsRoutineTripsOnly(t *testing.T) {
+	g := admitRig(t, d2.Sorceress, 12, 3, 176, 4, true)
+	r := g.r
+	t0 := time.Date(2026, 12, 14, 12, 0, 0, 0, time.UTC)
+	routine := ChorePlan{Potions: true, Reason: "[2 healing potions]"}
+	sell := ChorePlan{Potions: true, Sell: true, Reason: "[inventory 90% full]"}
+	if r.tripCapHeld(routine, false, t0) {
+		t.Fatal("cap 0 holds")
+	}
+	r.e.Tune.Town.TripMaxPerHour = 2
+	for i := 0; i < 2; i++ {
+		now := t0.Add(time.Duration(i) * 10 * time.Minute)
+		if r.tripCapHeld(routine, false, now) {
+			t.Fatalf("trip %d held under the cap", i)
+		}
+		r.noteRoutineTrip(routine, false, now)
+		r.noteRoutineTrip(sell, false, now) // never counted
+	}
+	now := t0.Add(30 * time.Minute)
+	if !r.tripCapHeld(routine, false, now) {
+		t.Error("third routine trip in the hour not held")
+	}
+	if r.tripCapHeld(routine, true, now) || r.tripCapHeld(sell, false, now) {
+		t.Error("emergency or sell trip held")
+	}
+	if r.tripCapHeld(routine, false, t0.Add(75*time.Minute)) {
+		t.Error("still held after the first trip left the hour window")
+	}
+}
+
+// The gold floor of P2 needs no new knob: the resource policy already marks a potion trip futile under resource.tripMinGold, the
+// healing-floor trigger wants resource.potionTripMinGold and the kit trip wants the price (V code, goal.go choresDue, kitgate.go).
+// This pins the first: an empty purse with a potion in hand raises no resource trip, for two builds.
+func TestEmptyPurseRaisesNoResourceTrip(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, gold := range []int{5, 500} {
+			g := admitRig(t, class, 12, 3, 176, 1, true)
+			g.w.set(func(w *world) { w.gold0 = gold })
+			g.r.poll()
+			plan, _, ok := g.r.choresDue(g.r.latest())
+			if got := ok && strings.Contains(plan.Reason, "resource:"); got != (gold == 500) {
+				t.Errorf("%v gold %d: due %v (%q)", class, gold, ok, plan.Reason)
 			}
 		}
 	}
