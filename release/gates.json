@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "config_hash": "8d39e0c57491",
+  "config_hash": "d7bdc011c09b",
   "ship_digest_blocking": false,
   "soaked_version": "0.1.9",
   "note": "Evidence paths for tools/didle-gate-check.sh (docs/process/didle-promote-rc-to-stable.md section 1). {version} is the tag's version, {soaked} is soaked_version; globs allowed. MET = at least one file matches and every match holds the marker line; PARTIAL = files exist without the marker; MISSING = no file. ship_digest (optional, 12 hex) is the shipped-closure digest `go run ./cmd/effcfg --digest --short` prints for the soaked commit (docs/process/ship-digest.md): a mismatch is a WARNING while ship_digest_blocking is false (owner decision 2026-12-10: report-only in 0.1.8, flip for 0.1.9). config_hash is the effective app config hash that `go run ./cmd/effcfg --app` must print (bump it in the same commit that changes the shipped config).",
