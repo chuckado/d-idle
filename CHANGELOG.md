@@ -46,6 +46,8 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- act2review: Fable combined Act 2 logic review <!--sg:agent/act2review-->
+- uilicense: Plex OFL text in bundle, licence registry, Licences page <!--sg:agent/uilicense-->
 - watchapi2: contract 1.6 verdict, return/automation/unlocks topics, since mode, deathRecords <!--sg:agent/watchapi2-->
 - uirc2: RC checklist re-derived (22 rows), THIRD_PARTY rows <!--sg:agent/uirc2-->
 - uitestkit4: final test dmg path and hash, window-rc3 screenshots <!--sg:agent/uitestkit4-->
