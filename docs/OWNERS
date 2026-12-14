@@ -293,6 +293,7 @@ cmd/d2bot/questwire.go  credit-runner  bosscap
 cmd/d2bot/questwire.go  credit-runner  bosscapneeds
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
+cmd/d2bot/resource_test.go  credit-runner  earnedtrips
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
 cmd/d2bot/resource_test.go  credit-runner  land019knobs
 cmd/d2bot/resource_test.go  credit-runner  stage2
@@ -902,6 +903,7 @@ docs/research/marionette-trial-2026-12-13.md  credit-runner  uimarionette
 docs/research/merc-and-sellprompt-2026-12-10.md  credit-runner  mercprice
 docs/research/merc-hire-price-correction-2026-12-11.md  credit-runner  mercprice
 docs/research/merc-player-managed-spec-2026-12-10.md  credit-runner  mercprice
+docs/research/merge-queue-reread-2026-12-14.md  credit-runner  mqreread
 docs/research/merge-queue-review-2026-12-13.md  credit-runner  mqreview
 docs/research/next-upstream-prs-2026-12-10.md  credit-runner  gidfix
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
@@ -1127,6 +1129,7 @@ internal/bot/goal.go  credit-runner  act2rerun
 internal/bot/goal.go  credit-runner  act2sancgate
 internal/bot/goal.go  credit-runner  act2sorccube
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/goal.go  credit-runner  earnedtrips
 internal/bot/goal.go  credit-runner  farmgates
 internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  navexec
@@ -1427,6 +1430,7 @@ internal/env/tuning_quests.go  credit-runner  bosscap
 internal/env/tuning_quests.go  credit-runner  bosscapneeds
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  beltrefill
+internal/env/tuning_resource.go  credit-runner  earnedtrips
 internal/env/tuning_resource.go  credit-runner  gatekn2
 internal/env/tuning_resource.go  credit-runner  potionA
 internal/env/tuning_resource.go  credit-runner  stage2
@@ -1593,12 +1597,19 @@ internal/resource/manaheavy.go  credit-runner  earned-potions
 internal/resource/policy_test.go  credit-runner  beltrefill
 internal/resource/policy_test.go  credit-runner  potionA
 internal/resource/poverty.go  credit-runner  earned-potions
+internal/resource/preengage.go  credit-runner  earnedtrips
+internal/resource/sim.go  credit-runner  earnedtrips
+internal/resource/sim_test.go  credit-runner  earnedtrips
 internal/resource/town.go  credit-runner  beltrefill
+internal/resource/town.go  credit-runner  earnedtrips
 internal/resource/town.go  credit-runner  potionA
+internal/resource/trips_sim_test.go  credit-runner  earnedtrips
 internal/resource/tuning.go  credit-runner  beltrefill
+internal/resource/tuning.go  credit-runner  earnedtrips
 internal/resource/tuning.go  credit-runner  gatekn2
 internal/resource/tuning.go  credit-runner  potionA
 internal/resource/types.go  credit-runner  beltrefill
+internal/resource/types.go  credit-runner  earnedtrips
 internal/scenario/earned.go  credit-runner  saveedit
 internal/scenario/geartier_attack.go  credit-runner  w-barb019
 internal/scenario/geartier_attack.go  credit-runner  w-barb019c
