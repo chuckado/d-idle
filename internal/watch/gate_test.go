@@ -168,7 +168,7 @@ func TestViewGateTokenKindAndNoFile(t *testing.T) {
 				t.Errorf("%s %s %q: %d", name, c.target, c.auth, w.Code)
 			}
 		}
-		if w := do(h, "GET", "/x?t=tok", "", nil); !strings.Contains(w.Header().Get("Set-Cookie"), "d2dview=tok") {
+		if w := do(h, "GET", "/x?t=tok", "", nil); !strings.Contains(w.Header().Get("Set-Cookie"), "d2dview="+SessionValue("tok")) {
 			t.Errorf("%s: token cookie not set", name)
 		}
 	}
