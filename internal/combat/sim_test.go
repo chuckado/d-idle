@@ -407,6 +407,7 @@ func TestChickenWhenNothingHelps(t *testing.T) {
 	}
 	h2 := newHarness(t)
 	h2.s.life = 24
+	h2.s.noTP = true // neither potion nor portal: the softcore reflex leaves the game too
 	h2.s.addMon(10, clsFallen, 104, 100, 500, 1, 6)
 	_, err = h2.f.Clear(context.Background(), ClearOpts{})
 	if !errors.Is(err, ErrChicken) || !h2.s.left {
