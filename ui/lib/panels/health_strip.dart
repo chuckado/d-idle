@@ -94,7 +94,9 @@ class HealthStrip extends StatelessWidget {
               ),
             ),
           ),
-        if (health.readyReason.isNotEmpty)
+        // The readiness note above already carries the area and the reason; a second line would say it twice.
+        if (health.readyReason.isNotEmpty &&
+            !health.notes.any((n) => n.label.toLowerCase() == 'readiness'))
           Padding(
             key: const ValueKey('ready-reason'),
             padding: EdgeInsets.only(top: t.space('x1')),

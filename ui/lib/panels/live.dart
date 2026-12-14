@@ -3,6 +3,8 @@
 // so the effects budget is not touched.
 import 'package:flutter/widgets.dart';
 
+import '../data/connection.dart';
+import '../data/errors.dart';
 import '../data/models.dart';
 import '../effects/glow.dart';
 import '../live/live_view_model.dart';
@@ -13,6 +15,7 @@ import 'section_bits.dart';
 import '../state/health_model.dart';
 import '../state/pause_model.dart';
 import 'health_strip.dart';
+import 'whyline.dart' show worstOf;
 import 'quest_strip.dart';
 
 String agoWord(double s) => s < 5
@@ -30,6 +33,9 @@ class LivePanel extends StatelessWidget {
     this.video,
     this.progress,
     this.pause,
+    this.whyline,
+    this.away,
+    this.unlocks,
   });
   final LiveViewModel vm;
 
@@ -42,6 +48,12 @@ class LivePanel extends StatelessWidget {
   /// The progress sparkline and hero stats (ProgressPanel); null leaves them out.
   final Widget? progress;
 
+  /// The status line under the video (WhyPanel); gets the count waiting for the player and the worst health light.
+  final Widget Function(int needs, Light worst)? whyline;
+
+  /// The welcome-back digest (AwayPanel) and the automation card (UnlocksPanel); null leaves them out.
+  final Widget? away, unlocks;
+
   @override
   Widget build(BuildContext context) =>
       ListenableBuilder(listenable: vm, builder: (c, _) => _body(c));
@@ -51,7 +63,7 @@ class LivePanel extends StatelessWidget {
     return LayoutBuilder(
       builder: (c, box) {
         // Wide windows put the picture and the feed beside the hero column; narrow ones stack everything in one
-        // column that shrinks to the window. Unbounded parents (a bare test host) get the old 520 px card.
+        // column that shrinks to the window. Unbounded parents (a bare test host) get a 520 px card; a narrow window uses its width up to 760.
         final avail = box.maxWidth.isFinite ? box.maxWidth : 520.0;
         final wide = avail >= wideFrom;
         return _card(
@@ -59,7 +71,7 @@ class LivePanel extends StatelessWidget {
           t,
           wide
               ? avail.clamp(0, 1180).toDouble()
-              : avail.clamp(0, 520).toDouble(),
+              : avail.clamp(0, 760).toDouble(),
           wide,
         );
       },
@@ -86,7 +98,7 @@ class LivePanel extends StatelessWidget {
           LiveStatus.error => _note(t, 'Update needed: ${vm.base.error}'),
           LiveStatus.disconnected when vm.base.hero == null => _note(
             t,
-            'Bot not reachable. Retrying...',
+            _offlineLine(),
           ),
           _ => LiveOverlayScope(
             info: LiveOverlayInfo.fromHero(vm.base.hero!),
@@ -95,6 +107,21 @@ class LivePanel extends StatelessWidget {
         },
       ),
     );
+  }
+
+  String _offlineLine() => offlineLine(
+    vm.base.session?.errorKind,
+    vm.base.api.base,
+    vm.base.api.hasToken,
+  );
+
+  /// The same words as the banner above (adviceFor): a wrong token must not read as "not reachable".
+  static String offlineLine(ApiErrorKind? kind, String addr, bool tokenSet) {
+    if (kind != ApiErrorKind.unauthorized) {
+      return 'Bot not reachable. Retrying...';
+    }
+    final adv = adviceFor(kind, addr: addr, tokenSet: tokenSet);
+    return '${adv.title}. ${adv.steps.first}';
   }
 
   Widget _note(Tokens t, String msg) => Semantics(
@@ -136,8 +163,12 @@ class LivePanel extends StatelessWidget {
         style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
       ),
     ];
+    final health = HealthModel.from(vm.base.glance?.raw, h.raw);
+    final worst = worstOf(health.lights.map((l) => l.light));
+    final why = whyline?.call(vm.needs.length, worst);
     final stats = <Widget>[
-      HealthStrip(health: HealthModel.from(vm.base.glance?.raw, h.raw)),
+      if (away != null) ...[away!, gap],
+      HealthStrip(health: health),
       gap,
       if (progress != null) ...[progress!, gap],
       QuestStrip(board: vm.board, error: vm.boardError),
@@ -146,6 +177,7 @@ class LivePanel extends StatelessWidget {
         SizedBox(height: t.space('x1')),
         Text(vm.actionMsg, style: dim),
       ],
+      if (unlocks != null) ...[gap, unlocks!],
     ];
     if (wide) {
       return Row(
@@ -157,6 +189,7 @@ class LivePanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (video != null) ...[video!, gap],
+                if (why != null) ...[why, gap],
                 _feed(t, dim),
               ],
             ),
@@ -178,6 +211,7 @@ class LivePanel extends StatelessWidget {
       children: [
         ...head,
         if (video != null) ...[gap, video!],
+        if (why != null) ...[gap, why],
         gap,
         ...stats,
         gap,

@@ -46,6 +46,22 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- mqreview: Fable review of the merge queue changes (findings fixed in redfix-ops) <!--sg:agent/mqreview-->
+- uilivevideo: real game picture in the release window, CPU measured <!--sg:agent/uilivevideo-->
+- agent/uifixture2 <!--sg:agent/uifixture2-->
+- uicontract16: client contract 1.6, server verdict, return peek, death post-mortem <!--sg:agent/uicontract16-->
+- act2review: Fable combined Act 2 logic review <!--sg:agent/act2review-->
+- uilicense: Plex OFL text in bundle, licence registry, Licences page <!--sg:agent/uilicense-->
+- watchapi2: contract 1.6 verdict, return/automation/unlocks topics, since mode, deathRecords <!--sg:agent/watchapi2-->
+- uirc2: RC checklist re-derived (22 rows), THIRD_PARTY rows <!--sg:agent/uirc2-->
+- uitestkit4: final test dmg path and hash, window-rc3 screenshots <!--sg:agent/uitestkit4-->
+- uipolish3: format fix, vault cell fit, hero two columns, name shrink, order dismiss <!--sg:agent/uipolish3-->
+- uitestkit3: test kit refresh, new dmg path and hash, window-rc2 screenshots <!--sg:agent/uitestkit3-->
+- uiqafix: vault mouse selection, client contract 1.5, plain-word errors, focus, wrong-token text <!--sg:agent/uiqafix-->
+- uiqa: Marionette QA findings doc <!--sg:agent/uiqa-->
+- uipolish: hero scroll, vault width tokens, nav glow, ring slots, wear set, pin/discard, quest item pick <!--sg:agent/uipolish-->
+- uipanels2: why-line, away digest and unlocks panels on Live <!--sg:agent/uipanels2-->
+- dartmcp: Dart MCP spike over restricted ssh, sandboxed wrapper, results doc <!--sg:agent/dartmcp-->
 - uimarionette: Marionette dev-only entrypoint, trial doc, licence row <!--sg:agent/uimarionette-->
 - flutterplugin: Dart and Flutter agent tooling research <!--sg:agent/flutterplugin-->
 - uitestkit: owner test kit, testkit.sh, proxy fix, how-to, dmg <!--sg:agent/uitestkit-->

@@ -29,6 +29,7 @@ func serve(addr, class string) error {
 	if err != nil {
 		return err
 	}
+	fxClass = class
 	sim.Hub.SetFrameURL("/stream")
 	pal := palFixture() // the lossless feed, offered only to pages that ask with pal=1 (see glanceFixture)
 	sim.Hub.SetPalFeed(pal)
@@ -61,7 +62,7 @@ func serve(addr, class string) error {
 	// what /api/glance shows in the band: two things need the player, like the accepted mockup
 	sim.Hub.SetGlanceSources(watch.GlanceSources{Needs: func() []watch.GlanceNeed {
 		return []watch.GlanceNeed{
-			{ID: "gear", Kind: "gear", Sev: "danger", Text: "Weapon broken", Sub: "repair is about 180 gold", Actions: []watch.GlanceVerb{{Label: "Repair now", Post: "/api/repair"}}},
+			{ID: "gear", Kind: "gear", Sev: "danger", Text: "Weapon broken", Sub: "repair is about 180 gold", Actions: []watch.GlanceVerb{{Label: "Repair now", Post: "/api/repair/request"}}},
 			{ID: "raven", Kind: "proposal", Sev: "warn", Text: "Go for Blood Raven at level 9?", Actions: []watch.GlanceVerb{{Label: "Go now", Post: "/api/orders"}}}}
 	}})
 	view := sim.Hub.ViewHandler()
@@ -197,7 +198,11 @@ func serve(addr, class string) error {
 		m.Handle("/", inner)
 	}
 	log.Printf("uishots: fixture viewer on http://%s/watch (%s, frozen)", addr, class)
-	return http.ListenAndServe(addr, withUpdateScript(mountFixturePanels(m)))
+	h, err := newActionFx(sim.Hub, withUpdateScript(mountFixturePanels(m)))
+	if err != nil {
+		return err
+	}
+	return http.ListenAndServe(addr, h)
 }
 
 func js(w http.ResponseWriter, v any) {

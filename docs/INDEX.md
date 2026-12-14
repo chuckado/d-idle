@@ -845,9 +845,9 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-design-system.md](ui-design-system.md): d.idle watch UI design system (TASK-228, uidesign) (status: accepted design (user decisions 2026-11-09 in section 13), being implemented in small PRs (section 15)....)
 - [ui-go-side.md](ui-go-side.md): d.idle window: Go side (launcher) (status: current, 2026-12-13 (card uigo). Closes RC blockers B1 and B2 of docs/ui-rc.md. Tags: V = test run, S =...)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
-- [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: draft, 2026-12-13 (card uirc). Tags: V = read or run this session (source named), S = secondary, U =...)
+- [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: re-derived 2026-12-13 (card uirc2) from origin/main b36379383; first written by card uirc. Tags: V = read...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
-- [ui-test-howto.md](ui-test-howto.md): Testing the d.idle window (owner test kit) (status: current. Build 0.1.8 (ad hoc signed, not notarized), made from main by card uitestkit. Gaps at the end.)
+- [ui-test-howto.md](ui-test-howto.md): Testing the d.idle window (owner test kit) (status: current. Build 0.1.8 from main at b36379383 (ad hoc signed, not notarized), card uitestkit4; screenshots...)
 - [ui-vault.md](ui-vault.md): Flutter vault: art and grid (card uivaultart) (status: current for ui/lib/panels/vault.dart. The reference is the web vault (internal/watch/web/vault.js,...)
 
 `ui/`
@@ -1818,6 +1818,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [trace-detectors-2026-12-05.md](probes/trace-detectors-2026-12-05.md): Trace detectors: what they find in the lab logs (2026-12-05) (status: current. Tool: `d2why -detect [-json] [-n N] FILE...` (cmd/d2why/detect.go, internal/tracedetect). Card...)
 - [tray-quit-2026-12-05.md](probes/tray-quit-2026-12-05.md): Probe: Quit d.idle, state in the icon, fast refresh, and the rocket icon (2026-12-05) (status: current. Card `trayquit`. Host: the M4 mini (macOS 27.0.1), GUI session through `open -a Terminal...)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
+- [ui-live-video-2026-12-13.md](probes/ui-live-video-2026-12-13.md): Live game video in the d.idle window (2026-12-13, card uilivevideo) (status: record of one run (card task-74422). Follows `docs/probes/ui-real-bot-2026-12-13.md` (which left the...)
+- [ui-qa-marionette-2026-12-13.md](probes/ui-qa-marionette-2026-12-13.md): UI QA with Marionette, 2026-12-13 (card uiqa) (status: probe result. Tags: V = seen in this run, S = from reading the code (suspect), U = not tested.)
 - [ui-real-bot-2026-12-13.md](probes/ui-real-bot-2026-12-13.md): d.idle app against a real running bot (2026-12-13, card uireal2) (status: record of one run. Follows `docs/research/ui-real-bot-smoke-2026-12-13.md` (a Proving Ground bot, no game...)
 - [ui-window-run-2026-12-13.md](probes/ui-window-run-2026-12-13.md): UI window run on the lab Mac mini (2026-12-13, card uiwindow) (status: record of one run. First time the Flutter app ran in a real window. Screenshots: `docs/ui/window-rc/`....)
 - [update-drill-0.1.5-to-0.1.6-2026-12-10.md](probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md): Update drill 0.1.5 to 0.1.6, Linux, real bundles (2026-12-10) (status: current. Tags: V = observed in this run, S = read from code, U = not run.)

@@ -1,7 +1,9 @@
 // Command uishots is the Go half of the watch UI screenshot suite (docs/ui-regression-plan.md section 4; the shell
 // half is tools/uishots.sh, which runs headless Chrome under a private Xvfb on the worker host).
 //
-//	uishots serve -addr 127.0.0.1:18941 [-class sorceress]   the frozen fixture viewer the pictures are taken of
+//	uishots serve -addr 127.0.0.1:18941 [-class sorceress] [-scenario ok|refuse] [-merc none|dead|alive]
+//	                                                        the frozen fixture viewer the pictures are taken of; a scenario makes
+//	                                                        the app's POST verbs stateful (docs/ui-test-howto.md, Action fixtures)
 //	uishots diff -golden DIR -got DIR [-max 0.005]          compare PNGs; fail when an image changed more than max
 //	uishots check DIR                                       check the DOM dumps (*.html) against the panel contract
 //	uishots fit DIR                                         judge the fit-*.html dumps of tools/uishots.sh --fit (fit.go)
@@ -25,7 +27,13 @@ func main() {
 		addr := fs.String("addr", "127.0.0.1:18941", "listen address (loopback)")
 		class := fs.String("class", "sorceress", "simulated build: sorceress or paladin")
 		fs.StringVar(&fogStage, "fog", "", "serve the real senses publisher over a cave instead of the fixture: start or walked (docs/mapfog.md)")
+		scenario := fs.String("scenario", os.Getenv("UISHOTS_SCENARIO"), "answer the app's POST verbs statefully: ok (they work) or refuse (the bot's refusal words); empty keeps the frozen pictures (env UISHOTS_SCENARIO)")
+		mercStart := fs.String("merc", os.Getenv("UISHOTS_MERC"), "with a scenario, the mercenary at the start: none (Claim), dead (Revive, the default) or alive")
 		fs.Parse(os.Args[2:])
+		if err := setScenario(*scenario, *mercStart); err != nil {
+			fmt.Fprintln(os.Stderr, "uishots:", err)
+			os.Exit(2)
+		}
 		if err := serve(*addr, *class); err != nil {
 			fmt.Fprintln(os.Stderr, "uishots:", err)
 			os.Exit(1)

@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:didle_ui/data/client.dart';
+import 'package:didle_ui/data/errors.dart';
+import 'package:didle_ui/live/action_api.dart';
+import 'package:didle_ui/panels/live.dart';
 import 'package:didle_ui/live/live_api.dart';
 import 'package:didle_ui/live/live_view_model.dart';
 import 'package:didle_ui/state/live_model.dart';
@@ -235,5 +238,22 @@ void main() {
       } catch (_) {}
       expect(seen.single['path'], '/api/log?tab=now&since=12');
     });
+  });
+
+  test('the offline card repeats the token advice for a wrong token', () {
+    expect(
+      LivePanel.offlineLine(ApiErrorKind.unauthorized, 'http://x', true),
+      contains('refused the access token'),
+    );
+    expect(
+      LivePanel.offlineLine(ApiErrorKind.offline, 'http://x', true),
+      'Bot not reachable. Retrying...',
+    );
+  });
+
+  test('action errors read as words, not status codes', () {
+    expect(ActionReply(404).line('Sell'), isNot(contains('404')));
+    expect(ActionReply(405).line('Sell'), contains('does not know'));
+    expect(ActionReply(500).line('Sell'), isNot(contains('500')));
   });
 }

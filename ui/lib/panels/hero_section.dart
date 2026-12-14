@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../state/live_model.dart';
 import '../state/panel_models.dart';
+import '../theme/tokens.dart';
 import 'section_bits.dart';
 
 class HeroSection extends StatelessWidget {
@@ -12,40 +13,79 @@ class HeroSection extends StatelessWidget {
     required this.loadout,
     required this.codex,
     this.live,
+    this.top,
   });
   final LoadoutModel loadout;
+
+  /// A bar above the sheet (the mercenary line). It lives inside the scroll view, so nothing is an Expanded sibling of it.
+  final Widget? top;
   final CodexModel codex;
 
   /// The Live model's hero reply (/api/hero) for the sheet card; null leaves the card out.
   final LiveModel? live;
 
+  /// From this width the sheet sits beside the loadout and codex (one scroll view either way).
+  static const _twoColumnsFrom = 900.0;
+
   @override
-  Widget build(BuildContext context) => SectionPage(
-    title: 'Hero',
-    children: [
-      if (live != null)
-        ListenableBuilder(
-          listenable: live!,
-          builder: (c, _) {
-            final h = live!.hero;
-            return h == null || !h.known
-                ? const SizedBox.shrink()
-                : HeroSheet(raw: h.raw);
-          },
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (c, box) {
+      final wide = box.maxWidth >= _twoColumnsFrom;
+      final sheet = <Widget>[
+        ?top,
+        if (live != null)
+          ListenableBuilder(
+            listenable: live!,
+            builder: (c, _) {
+              final h = live!.hero;
+              return h == null || !h.known
+                  ? const SizedBox.shrink()
+                  : HeroSheet(raw: h.raw);
+            },
+          ),
+      ];
+      final plan = <Widget>[
+        const Heading('Loadout'),
+        ModelBody<LoadoutView>(
+          model: loadout,
+          what: 'Loadout',
+          builder: (v) => _Loadout(v: v),
         ),
-      const Heading('Loadout'),
-      ModelBody<LoadoutView>(
-        model: loadout,
-        what: 'Loadout',
-        builder: (v) => _Loadout(v: v),
-      ),
-      const Heading('Codex'),
-      ModelBody<CodexView>(
-        model: codex,
-        what: 'Codex',
-        builder: (v) => _Codex(v: v),
-      ),
-    ],
+        const Heading('Codex'),
+        ModelBody<CodexView>(
+          model: codex,
+          what: 'Codex',
+          builder: (v) => _Codex(v: v),
+        ),
+      ];
+      if (!wide) {
+        return SectionPage(title: 'Hero', children: [...sheet, ...plan]);
+      }
+      return SectionPage(
+        title: 'Hero',
+        maxWidth: 1240,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: sheet,
+                ),
+              ),
+              SizedBox(width: TokenScope.of(c).space('x6')),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: plan,
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+    },
   );
 }
 

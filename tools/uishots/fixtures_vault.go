@@ -80,6 +80,9 @@ var vaultModes = map[string]vaultSet{
 	"cmp": {n: 140, capacity: 400, on: true, compare: true},
 	// the tab page (card tabui): records on Main and t1 and the rest on the shelf; all on the shelf (the migration); every record placed
 	"tabs": {n: 40, capacity: 400, on: true, tabs: true, placed: 32}, "tabs-shelf": {n: 40, capacity: 400, on: true, tabs: true},
+	// the action vault of the native app under -scenario (fixtures_actions.go): tabs with every record placed, the instant sale,
+	// the gold identify and direct Equip
+	"act":       {n: 40, capacity: 400, on: true, tabs: true, placed: 40, art: true, act: "action", keep: "ok"},
 	"tabs-full": {n: 40, capacity: 400, on: true, tabs: true, placed: 40}, "tabs-art": {n: 40, capacity: 400, on: true, tabs: true, placed: 32, art: true},
 }
 
@@ -115,9 +118,9 @@ func vaultItem(i int, now time.Time) vault.Item {
 	case 2:
 		it.Name, it.Quality, it.Identified = "Stormshield, a very long unique shield name for the long names row", 7, true
 	case 5:
-		it.Code, it.Name, it.Quality, it.Chain, it.Sockets, it.Eth = "r05", "Thul Rune", 2, []string{"rune", "misc"}, 0, false
+		it.Code, it.Name, it.Quality, it.Chain, it.Sockets, it.Eth = "r10", "Thul Rune", 2, []string{"rune", "misc"}, 0, false
 	case 6:
-		it.Code, it.Name, it.Quality, it.Chain, it.Sockets, it.Eth = "r16", "Mal Rune", 2, []string{"rune", "misc"}, 0, false
+		it.Code, it.Name, it.Quality, it.Chain, it.Sockets, it.Eth = "r23", "Mal Rune", 2, []string{"rune", "misc"}, 0, false
 	}
 	if q == 4 && !it.Identified {
 		it.Name = b.name // an unidentified magic item shows its base only
@@ -238,6 +241,17 @@ func newVaultFor(mode string, dir string) *watch.VaultAPI {
 	}
 	if set.compare {
 		desk.Equip = fixtureEquip{st: s}
+	}
+	if set.act == "action" {
+		desk.Act = &fxVaultActor{fixtureActor: &fixtureActor{st: s, mode: "ok"}}
+		desk.Equip = newFxEquipper(s)
+		desk.ScrollGold = 80
+		if f, ferr := bulkid.DefaultFilter(); ferr == nil {
+			desk.MassFilter = f
+			desk.Quality = func(q int) string {
+				return [...]string{"?", "low", "normal", "superior", "magic", "set", "rare", "unique", "crafted"}[q%9]
+			}
+		}
 	}
 	desk.Store = func() *vault.Store { return s }
 	api.Bind(desk)
@@ -605,6 +619,10 @@ func vaultFixtureTip(in watch.VaultTipIn) watch.VaultTip {
 	switch in.Code {
 	case "wsp", "bow", "hax":
 		t.Base = &status.ItemBase{Name: "War Sword", MinDam: 8, MaxDam: 20, ReqStr: 71, ReqDex: 45, Speed: 10, Dur: 50}
+	case "r10", "r23": // runes: the base card of a rune, not the helmet default (it showed Cap stats on a Mal Rune)
+		t.Base = &status.ItemBase{Name: map[string]string{"r10": "Thul Rune", "r23": "Mal Rune"}[in.Code]}
+		t.Kind, t.Props = "rune", []string{"Can be inserted into socketed items"}
+		return t
 	case "jew", "rin", "amu":
 		t.Base = &status.ItemBase{Name: "Jewel"}
 		t.Kind = "jewel"

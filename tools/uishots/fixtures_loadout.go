@@ -312,6 +312,9 @@ func loadoutModeOf(r *http.Request) string {
 	}
 	if _, ok := fxLoadouts()[mode]; !ok {
 		mode = "paladin"
+		if r.Referer() == "" && fxClass == "sorceress" { // the native app: the loadout of the served hero, not the page default
+			mode = "sorceress"
+		}
 	}
 	return mode
 }

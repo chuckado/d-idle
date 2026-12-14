@@ -31,6 +31,9 @@ class OrdersPanel extends StatefulWidget {
 }
 
 class _OrdersPanelState extends State<OrdersPanel> {
+  /// Ended orders the player hid. Local to this window: the bot has no route to delete a finished row.
+  final _dismissed = <String>{};
+
   OrdersDesk? get _desk {
     final m = widget.model;
     return widget.desk ?? (m is CommandsReadModel ? m.desk : null);
@@ -57,10 +60,19 @@ class _OrdersPanelState extends State<OrdersPanel> {
               if (v.paused)
                 const Note('Paused. The bot is not working through orders.'),
               if (v.safety.isNotEmpty) Note(v.safety),
-              if (v.rows.isEmpty)
+              if (v.rows.every((r) => _dismissed.contains(r.id)))
                 const Note('No orders. The bot follows its own plan.')
               else
-                for (final r in v.rows) _Row(r: r, desk: desk),
+                for (final r in v.rows)
+                  if (!_dismissed.contains(r.id))
+                    _Row(
+                      key: ValueKey('order-${r.id}'),
+                      r: r,
+                      desk: desk,
+                      onDismiss: r.state == 'failed' || r.state == 'cancelled'
+                          ? () => setState(() => _dismissed.add(r.id))
+                          : null,
+                    ),
               for (final b in v.blocked) Note(b),
               if (v.plan.isNotEmpty) Note('Then: ${v.plan}'),
             ],
@@ -73,9 +85,12 @@ class _OrdersPanelState extends State<OrdersPanel> {
 }
 
 class _Row extends StatefulWidget {
-  const _Row({required this.r, required this.desk});
+  const _Row({super.key, required this.r, required this.desk, this.onDismiss});
   final CommandRow r;
   final OrdersDesk? desk;
+
+  /// Set for an ended order (failed or cancelled): hides the row in this window.
+  final VoidCallback? onDismiss;
   @override
   State<_Row> createState() => _RowState();
 }
@@ -136,6 +151,15 @@ class _RowState extends State<_Row> {
                       danger: true,
                       semanticLabel: 'Cancel the order ${r.text}',
                     ),
+            ),
+          ),
+        if (widget.onDismiss != null)
+          Padding(
+            padding: EdgeInsets.only(top: t.space('x2')),
+            child: PanelButton(
+              'Dismiss',
+              widget.onDismiss,
+              semanticLabel: 'Dismiss the ended order ${r.text}',
             ),
           ),
       ],

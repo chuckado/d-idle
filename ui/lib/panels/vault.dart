@@ -35,6 +35,8 @@ class VaultItem {
       baseName = ((j['base'] as Map?)?['name']) as String? ?? '',
       props = [for (final p in (j['props'] as List?) ?? const []) '$p'],
       sockets = (j['sockets'] as num?)?.toInt() ?? 0,
+      kind = j['kind'] as String? ?? '',
+      pin = j['pin'] as bool? ?? false,
       sellPrice = (j['sellPrice'] as num?)?.toInt() ?? 0,
       at = j['at'] is Map && (j['at'] as Map)['slot'] == null
           ? VaultAt(
@@ -49,7 +51,10 @@ class VaultItem {
                   1,
             )
           : null;
-  final String id, code, name, quality, baseName, art, tint;
+  final String id, code, name, quality, baseName, art, tint, kind;
+
+  /// Pinned records stay out of the automatic trim (V internal/watch/vaultapi.go VaultItem.Pin).
+  final bool pin;
   final int ilvl, sockets, sellPrice;
 
   /// Grid position and footprint (server: loot.vaultTabs on); null on the shelf, a currency slot, or with tabs off.
@@ -60,6 +65,9 @@ class VaultItem {
 
   /// Key for `/watch/art/KEY.png`, empty without an icon name.
   String get artKey => art_.artKey(art, tint);
+
+  /// A ring goes on the left or the right hand; the player picks (U: `kind` is "ring" or the code "rin" for rings).
+  bool get isRing => kind == 'ring' || code == 'rin';
   String get glyph => (name.isEmpty ? code : name).characters.first;
 }
 
@@ -343,9 +351,12 @@ class _VaultPanelState extends State<VaultPanel> {
   final _focus = FocusNode(debugLabel: 'vault grid');
   late final _scroll = widget.scroll ?? ScrollController();
   final _cursor = ValueNotifier<int?>(null);
+  final _wear = WearSet();
   int _cols = 1;
   double _cs = _gridCell; // cell size of the tab grid at the current width
   int? _tipIndex;
+  int? _hovered;
+  bool _focusTaken = false;
   bool _initDone = false;
   VaultTip? _tip;
   Timer? _timer;
@@ -361,16 +372,39 @@ class _VaultPanelState extends State<VaultPanel> {
     super.dispose();
   }
 
-  /// Moves the cursor (pointer or keyboard); the tooltip follows 400 ms later and goes away at once on a move.
+  /// Moves the selection (keyboard or click). It stays until another item is picked or it is cleared; the verb bar acts on it.
   void _setCursor(int? i) {
     if (_cursor.value == i) return;
     _cursor.value = i;
+    _showTipFor(i);
+  }
+
+  bool _cellDown = false;
+
+  /// A press on an item selects it (the cell runs first, the grid after); a press on empty ground clears the selection.
+  void _gridDown(PointerDownEvent _) {
+    _focus.requestFocus();
+    if (!_cellDown) _setCursor(null);
+    _cellDown = false;
+  }
+
+  void _select(int? i) {
+    _cellDown = true;
+    _setCursor(i);
+  }
+
+  /// Pointer hover only previews the tooltip; it never changes the selection.
+  void _hover(int? i) => _showTipFor(i ?? _cursor.value);
+
+  /// The tooltip follows 400 ms later and goes away at once on a move.
+  void _showTipFor(int? i) {
     _timer?.cancel();
+    _hovered = i;
     if (_tipIndex != null) setState(() => _tipIndex = _tip = null);
     if (i == null || i >= m.items.length) return;
     _timer = Timer(_tipDelay, () async {
       final t = await m.tip(m.items[i]);
-      if (mounted && _cursor.value == i) {
+      if (mounted && _hovered == i) {
         setState(() {
           _tipIndex = i;
           _tip = t;
@@ -499,6 +533,7 @@ class _VaultPanelState extends State<VaultPanel> {
                   builder: (c, i, _) => VaultActionBar(
                     key: ValueKey('vault-actions-${i ?? -1}'),
                     api: m.actions!,
+                    wear: _wear,
                     item: i != null && i < m.items.length ? m.items[i] : null,
                     onChanged: () => m.load().catchError((_) {}),
                   ),
@@ -548,7 +583,9 @@ class _VaultPanelState extends State<VaultPanel> {
       const Spacer(),
       if (m.state == VaultState.ok)
         Text(
-          '${m.total} items',
+          m.tabs.length > 1
+              ? '${m.total} items in this tab'
+              : '${m.total} items',
           style: TextStyle(
             color: t.color('textDim'),
             fontSize: t.type('small'),
@@ -587,8 +624,19 @@ class _VaultPanelState extends State<VaultPanel> {
       color: t.color('bad'),
       retry: true,
     ),
-    VaultState.ok => m.gridMode ? _tabGrid(t) : _grid(t),
+    VaultState.ok => _grabFocus(m.gridMode ? _tabGrid(t) : _grid(t)),
   };
+
+  /// Opening the section from the sidebar leaves the key focus there; take it once the grid is on screen so the arrows work at once.
+  Widget _grabFocus(Widget grid) {
+    if (!_focusTaken) {
+      _focusTaken = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _focus.requestFocus();
+      });
+    }
+    return grid;
+  }
 
   Widget _grid(Tokens t) {
     return LayoutBuilder(
@@ -607,7 +655,7 @@ class _VaultPanelState extends State<VaultPanel> {
           onKeyEvent: _key,
           child: Listener(
             onPointerHover: (_) => budgetPoke(c),
-            onPointerDown: (_) => _focus.requestFocus(),
+            onPointerDown: _gridDown,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -634,7 +682,8 @@ class _VaultPanelState extends State<VaultPanel> {
                           art: m.art,
                           focused: _focus.hasFocus,
                           frozen: widget.frozenGlow,
-                          onHover: _setCursor,
+                          onHover: _hover,
+                          onSelect: _select,
                         ),
                       ),
                     ),
@@ -654,7 +703,13 @@ class _VaultPanelState extends State<VaultPanel> {
     final tab = m.openTab!;
     return LayoutBuilder(
       builder: (c, box) {
-        _cs = (box.maxWidth / math.max(1, tab.cols)).clamp(24.0, 48.0);
+        // Square cells that use the width; the range is a token (the game's own cells are square, so the aspect stays).
+        // Fit the width and, when the height is bounded, the height too, so a typical tab shows whole; a taller tab scrolls.
+        var fit = box.maxWidth / math.max(1, tab.cols);
+        if (box.maxHeight.isFinite) {
+          fit = math.min(fit, box.maxHeight / math.max(1, tab.rows));
+        }
+        _cs = fit.clamp(t.size('vaultCellMin'), t.size('vaultCellMax'));
         final places = gridPlaces(m.items);
         final w = tab.cols * _cs, h = tab.rows * _cs;
         return Focus(
@@ -663,7 +718,7 @@ class _VaultPanelState extends State<VaultPanel> {
           onKeyEvent: _key,
           child: Listener(
             onPointerHover: (_) => budgetPoke(c),
-            onPointerDown: (_) => _focus.requestFocus(),
+            onPointerDown: _gridDown,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -704,7 +759,8 @@ class _VaultPanelState extends State<VaultPanel> {
                                   art: m.art,
                                   focused: _focus.hasFocus,
                                   frozen: widget.frozenGlow,
-                                  onHover: _setCursor,
+                                  onHover: _hover,
+                                  onSelect: _select,
                                 ),
                               ),
                           ],
@@ -755,6 +811,7 @@ class _CellView extends StatelessWidget {
     required this.art,
     required this.focused,
     required this.onHover,
+    required this.onSelect,
     this.frozen,
   });
   final VaultItem item;
@@ -763,6 +820,7 @@ class _CellView extends StatelessWidget {
   final ArtCache? art;
   final bool focused;
   final void Function(int?) onHover;
+  final void Function(int?) onSelect;
   final double? frozen;
 
   @override
@@ -773,58 +831,68 @@ class _CellView extends StatelessWidget {
     return MouseRegion(
       onEnter: (_) => onHover(index),
       onExit: (_) => onHover(null),
-      child: ValueListenableBuilder<int?>(
-        valueListenable: cursor,
-        builder: (c, cur, _) {
-          final on = cur == index;
-          final cell = Container(
-            decoration: BoxDecoration(
-              color: t.color('cell'),
-              borderRadius: BorderRadius.circular(t.radius('md')),
-              border: Border.all(
-                color: on && focused
-                    ? t.color('focus')
-                    : (hasGlow(r)
-                          ? col.withValues(alpha: 0.7)
-                          : t.color('line')),
-                width: on && focused ? 2 : rarityEdge(r),
+      child: Listener(
+        key: ValueKey('vault-cell-$index'),
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) => onSelect(index),
+        child: ValueListenableBuilder<int?>(
+          valueListenable: cursor,
+          builder: (c, cur, _) {
+            final on = cur == index;
+            final cell = Container(
+              decoration: BoxDecoration(
+                color: t.color('cell'),
+                borderRadius: BorderRadius.circular(t.radius('md')),
+                border: Border.all(
+                  color: on && focused
+                      ? t.color('focus')
+                      : (hasGlow(r)
+                            ? col.withValues(alpha: 0.7)
+                            : t.color('line')),
+                  width: on && focused ? 2 : rarityEdge(r),
+                ),
               ),
-            ),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.all(4),
-            child: ArtImage(
-              cache: art,
-              artKey: item.artKey,
-              fallback: NoArt(name: item.name, glyph: item.glyph, color: col),
-            ),
-          );
-          final mark = rarityMark(r);
-          final marked = mark == null
-              ? cell
-              : Stack(
-                  children: [
-                    Positioned.fill(child: cell),
-                    Positioned(
-                      top: 3,
-                      right: 5,
-                      child: Text(
-                        mark,
-                        key: ValueKey('rarity-mark-$index'),
-                        style: TextStyle(
-                          color: col,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          height: 1,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.all(4),
+              child: ArtImage(
+                cache: art,
+                artKey: item.artKey,
+                fallback: NoArt(name: item.name, glyph: item.glyph, color: col),
+              ),
+            );
+            final mark = rarityMark(r);
+            final marked = mark == null
+                ? cell
+                : Stack(
+                    children: [
+                      Positioned.fill(child: cell),
+                      Positioned(
+                        top: 3,
+                        right: 5,
+                        child: Text(
+                          mark,
+                          key: ValueKey('rarity-mark-$index'),
+                          style: TextStyle(
+                            color: col,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            height: 1,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                );
-          // Only the cell under the cursor gets the shader; every other cell is a plain border.
-          return on
-              ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: marked)
-              : marked;
-        },
+                    ],
+                  );
+            // Only the cell under the cursor gets the shader; every other cell is a plain border.
+            return on
+                ? RarityGlow(
+                    rarity: r,
+                    frozenAt: frozen,
+                    pad: 16,
+                    child: marked,
+                  )
+                : marked;
+          },
+        ),
       ),
     );
   }
@@ -1036,17 +1104,44 @@ class NoArt extends StatelessWidget {
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(2),
-          child: Text(
-            name.isEmpty ? glyph : name,
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            maxLines: compact ? 3 : 2,
-            style: TextStyle(
-              color: color,
-              fontSize: t.type('small'),
-              fontWeight: FontWeight.w600,
-              height: 1.1,
-            ),
+          // Whole words only: the font shrinks until the longest word fits the cell, so a word never breaks mid-way.
+          child: LayoutBuilder(
+            builder: (c, box) {
+              final base = t.type('small');
+              final label = name.isEmpty ? glyph : name;
+              var size = base;
+              if (box.maxWidth.isFinite) {
+                var longest = 0.0;
+                for (final w in label.split(RegExp(r'\s+'))) {
+                  final p = TextPainter(
+                    text: TextSpan(
+                      text: w,
+                      style: TextStyle(
+                        fontSize: base,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    textDirection: TextDirection.ltr,
+                  )..layout();
+                  longest = math.max(longest, p.width);
+                }
+                if (longest > box.maxWidth) {
+                  size = base * box.maxWidth / longest;
+                }
+              }
+              return Text(
+                label,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                maxLines: compact ? 3 : 2,
+                style: TextStyle(
+                  color: color,
+                  fontSize: size,
+                  fontWeight: FontWeight.w600,
+                  height: 1.1,
+                ),
+              );
+            },
           ),
         ),
       ),
@@ -1199,6 +1294,7 @@ class _PlaceView extends StatelessWidget {
     required this.art,
     required this.focused,
     required this.onHover,
+    required this.onSelect,
     this.frozen,
   });
   final VaultItem item;
@@ -1207,6 +1303,7 @@ class _PlaceView extends StatelessWidget {
   final ArtCache? art;
   final bool focused;
   final void Function(int?) onHover;
+  final void Function(int?) onSelect;
   final double? frozen;
 
   @override
@@ -1217,60 +1314,65 @@ class _PlaceView extends StatelessWidget {
     return MouseRegion(
       onEnter: (_) => onHover(index),
       onExit: (_) => onHover(null),
-      child: ValueListenableBuilder<int?>(
-        valueListenable: cursor,
-        builder: (c, cur, _) {
-          final on = cur == index;
-          final cell = Container(
-            margin: const EdgeInsets.all(1),
-            decoration: BoxDecoration(
-              color: t.color('cell'),
-              border: Border.all(
-                color: on && focused
-                    ? t.color('focus')
-                    : (hasGlow(r)
-                          ? col.withValues(alpha: 0.8)
-                          : t.color('line')),
-                width: on && focused ? 2 : rarityEdge(r),
-              ),
-            ),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(2),
-                  child: ArtImage(
-                    cache: art,
-                    artKey: item.artKey,
-                    fallback: NoArt(
-                      name: item.name,
-                      glyph: item.glyph,
-                      color: col,
-                      compact: false,
-                    ),
-                  ),
+      child: Listener(
+        key: ValueKey('vault-cell-$index'),
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) => onSelect(index),
+        child: ValueListenableBuilder<int?>(
+          valueListenable: cursor,
+          builder: (c, cur, _) {
+            final on = cur == index;
+            final cell = Container(
+              margin: const EdgeInsets.all(1),
+              decoration: BoxDecoration(
+                color: t.color('cell'),
+                border: Border.all(
+                  color: on && focused
+                      ? t.color('focus')
+                      : (hasGlow(r)
+                            ? col.withValues(alpha: 0.8)
+                            : t.color('line')),
+                  width: on && focused ? 2 : rarityEdge(r),
                 ),
-                if (count > 1)
-                  Positioned(
-                    right: 3,
-                    bottom: 2,
-                    child: Text(
-                      '$count',
-                      key: ValueKey('stack-$index'),
-                      style: TextStyle(
-                        color: t.color('text'),
-                        fontSize: t.type('small'),
-                        fontWeight: FontWeight.w700,
+              ),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: ArtImage(
+                      cache: art,
+                      artKey: item.artKey,
+                      fallback: NoArt(
+                        name: item.name,
+                        glyph: item.glyph,
+                        color: col,
+                        compact: false,
                       ),
                     ),
                   ),
-              ],
-            ),
-          );
-          return on
-              ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: cell)
-              : cell;
-        },
+                  if (count > 1)
+                    Positioned(
+                      right: 3,
+                      bottom: 2,
+                      child: Text(
+                        '$count',
+                        key: ValueKey('stack-$index'),
+                        style: TextStyle(
+                          color: t.color('text'),
+                          fontSize: t.type('small'),
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            );
+            return on
+                ? RarityGlow(rarity: r, frozenAt: frozen, pad: 16, child: cell)
+                : cell;
+          },
+        ),
       ),
     );
   }

@@ -35,7 +35,35 @@ String vaultWords(String label, ActionReply r) {
   return r.line(label);
 }
 
-enum _Armed { none, sell, identify }
+/// The pieces the player marked for "Wear set" (id to name); lives with the panel so it survives the cursor moving.
+class WearSet extends ChangeNotifier {
+  final Map<String, String> items = {};
+  bool has(String id) => items.containsKey(id);
+  void toggle(VaultItem it) {
+    if (items.remove(it.id) == null) items[it.id] = it.name;
+    notifyListeners();
+  }
+
+  void clear() {
+    items.clear();
+    notifyListeners();
+  }
+}
+
+/// Words for a Wear set reply: what was worn and, per refused piece, the bot's own reason.
+String wearWords(ActionReply r) {
+  final b = r.body;
+  final done = (b['done'] as List?)?.length ?? 0;
+  final failed = [
+    for (final f in (b['failed'] as List?) ?? const [])
+      if (f is Map) '${f['error'] ?? f['code'] ?? ''}',
+  ].where((e) => e.isNotEmpty).toList();
+  if (done == 0 && failed.isEmpty) return r.line('Wear set');
+  return 'Wear set: $done piece${done == 1 ? '' : 's'} ordered'
+      '${failed.isEmpty ? '' : '. Left in the vault: ${failed.join('; ')}'}';
+}
+
+enum _Armed { none, sell, identify, discard, wearSet }
 
 class VaultActionBar extends StatefulWidget {
   const VaultActionBar({
@@ -43,8 +71,12 @@ class VaultActionBar extends StatefulWidget {
     required this.api,
     required this.item,
     this.onChanged,
+    this.wear,
   });
   final ActionApi api;
+
+  /// The marked Wear set; null leaves the set verbs out.
+  final WearSet? wear;
 
   /// The item under the cursor; null disables the verbs.
   final VaultItem? item;
@@ -120,15 +152,58 @@ class _VaultActionBarState extends State<VaultActionBar> {
     if (r.ok) widget.onChanged?.call();
   }, 'Sell');
 
-  Future<void> _equip(VaultItem it) => _run(() async {
+  Future<void> _equip(VaultItem it, {String slot = 'auto'}) => _run(() async {
     final r = await widget.api.send('/api/vault/equip', {
       'ids': [it.id],
-      'slot': 'auto',
+      'slot': slot,
     });
     if (!mounted) return;
     setState(() => _words = vaultWords('Equip', r));
     if (r.ok) widget.onChanged?.call();
   }, 'Equip');
+
+  Future<void> _wearSet() => _run(() async {
+    final ids = widget.wear!.items.keys.toList();
+    final r = await widget.api.send('/api/vault/equip', {'ids': ids});
+    if (!mounted) return;
+    setState(() {
+      _armed = _Armed.none;
+      _words = wearWords(r);
+    });
+    if (r.ok) {
+      widget.wear!.clear();
+      widget.onChanged?.call();
+    }
+  }, 'Wear set');
+
+  Future<void> _pin(VaultItem it) => _run(() async {
+    final label = it.pin ? 'Unpin' : 'Pin';
+    final r = await widget.api.send(
+      it.pin ? '/api/vault/unpin' : '/api/vault/pin',
+      {
+        'ids': [it.id],
+      },
+    );
+    if (!mounted) return;
+    setState(() => _words = vaultWords(label, r));
+    if (r.ok) widget.onChanged?.call();
+  }, it.pin ? 'Unpin' : 'Pin');
+
+  Future<void> _discard(VaultItem it) => _run(() async {
+    final r = await widget.api.send('/api/vault/discard', {
+      'ids': [it.id],
+      'confirm': true,
+    });
+    if (!mounted) return;
+    setState(() {
+      _armed = _Armed.none;
+      _words = vaultWords('Discard', r);
+    });
+    if (r.ok) {
+      widget.wear?.items.remove(it.id);
+      widget.onChanged?.call();
+    }
+  }, 'Discard');
 
   Future<void> _identify(VaultItem it) => _run(() async {
     final r = await widget.api.send('/api/vault/revealgold', {
@@ -149,7 +224,8 @@ class _VaultActionBarState extends State<VaultActionBar> {
     final it = widget.item;
     final can = it != null && !_busy && widget.api.hasToken;
     final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
-    final armed = _armed != _Armed.none && it != null;
+    final armed =
+        _armed != _Armed.none && (it != null || _armed == _Armed.wearSet);
     return Padding(
       padding: EdgeInsets.only(top: t.space('x2')),
       child: Column(
@@ -167,11 +243,66 @@ class _VaultActionBarState extends State<VaultActionBar> {
                   key: const ValueKey('vault-sell'),
                   semanticLabel: 'Sell the selected vault item',
                 ),
+                if (it?.isRing ?? false) ...[
+                  PanelButton(
+                    'Equip left',
+                    can ? () => _equip(it, slot: 'left') : null,
+                    key: const ValueKey('vault-equip-left'),
+                    semanticLabel: 'Equip the selected ring on the left hand',
+                  ),
+                  PanelButton(
+                    'Equip right',
+                    can ? () => _equip(it, slot: 'right') : null,
+                    key: const ValueKey('vault-equip-right'),
+                    semanticLabel: 'Equip the selected ring on the right hand',
+                  ),
+                ] else
+                  PanelButton(
+                    'Equip',
+                    can ? () => _equip(it) : null,
+                    key: const ValueKey('vault-equip'),
+                    semanticLabel: 'Equip the selected vault item',
+                  ),
+                if (widget.wear != null) ...[
+                  PanelButton(
+                    it != null && widget.wear!.has(it.id)
+                        ? 'Remove from set'
+                        : 'Add to set',
+                    it == null ? null : () => widget.wear!.toggle(it),
+                    key: const ValueKey('vault-set-toggle'),
+                    semanticLabel:
+                        'Add or remove the selected item in the set to wear',
+                  ),
+                  PanelButton(
+                    'Wear set (${widget.wear!.items.length})',
+                    widget.api.hasToken &&
+                            !_busy &&
+                            widget.wear!.items.length > 1
+                        ? () => setState(() {
+                            _armed = _Armed.wearSet;
+                            _words = '';
+                          })
+                        : null,
+                    key: const ValueKey('vault-wear-set'),
+                    semanticLabel: 'Wear all the items in the set',
+                  ),
+                ],
                 PanelButton(
-                  'Equip',
-                  can ? () => _equip(it) : null,
-                  key: const ValueKey('vault-equip'),
-                  semanticLabel: 'Equip the selected vault item',
+                  it?.pin ?? false ? 'Unpin' : 'Pin',
+                  can ? () => _pin(it) : null,
+                  key: const ValueKey('vault-pin'),
+                  semanticLabel: 'Pin or unpin the selected vault item',
+                ),
+                PanelButton(
+                  'Discard',
+                  can
+                      ? () => setState(() {
+                          _armed = _Armed.discard;
+                          _words = '';
+                        })
+                      : null,
+                  key: const ValueKey('vault-discard'),
+                  semanticLabel: 'Discard the selected vault item',
                 ),
                 PanelButton(
                   'Identify (gold)',
@@ -182,9 +313,15 @@ class _VaultActionBarState extends State<VaultActionBar> {
                 ),
               ] else ...[
                 Text(
-                  _armed == _Armed.sell
-                      ? _ask
-                      : 'Identify ${it.name} with stash gold? The bot says the price.',
+                  switch (_armed) {
+                    _Armed.sell => _ask,
+                    _Armed.discard =>
+                      'Discard ${it?.name} from the vault? The bot archives the record first, but the item is gone from your list.',
+                    _Armed.wearSet =>
+                      'Wear ${widget.wear!.items.length} pieces (${widget.wear!.items.values.join(', ')})? The bot swaps them in and says what went back to the vault.',
+                    _ =>
+                      'Identify ${it?.name} with stash gold? The bot says the price.',
+                  },
                   key: const ValueKey('vault-ask'),
                   style: TextStyle(
                     color: t.color('warn'),
@@ -192,10 +329,20 @@ class _VaultActionBarState extends State<VaultActionBar> {
                   ),
                 ),
                 PanelButton(
-                  _armed == _Armed.sell ? 'Confirm sell' : 'Confirm identify',
+                  switch (_armed) {
+                    _Armed.sell => 'Confirm sell',
+                    _Armed.discard => 'Confirm discard',
+                    _Armed.wearSet => 'Confirm wear set',
+                    _ => 'Confirm identify',
+                  },
                   _busy
                       ? null
-                      : () => _armed == _Armed.sell ? _sell(it) : _identify(it),
+                      : switch (_armed) {
+                          _Armed.sell => () => _sell(it!),
+                          _Armed.discard => () => _discard(it!),
+                          _Armed.wearSet => _wearSet,
+                          _ => () => _identify(it!),
+                        },
                   key: const ValueKey('vault-confirm'),
                   danger: true,
                 ),
@@ -208,21 +355,31 @@ class _VaultActionBarState extends State<VaultActionBar> {
               if (!widget.api.hasToken)
                 Text('No access token: the verbs are off.', style: dim)
               else if (it == null)
-                Text('Pick an item with the arrow keys.', style: dim),
-            ],
-          ),
-          if (_words.isNotEmpty)
-            Semantics(
-              liveRegion: true,
-              child: Padding(
-                padding: EdgeInsets.only(top: t.space('x1')),
-                child: Text(
-                  _words,
-                  key: const ValueKey('vault-words'),
+                Text(
+                  'Click an item, or pick one with the arrow keys.',
                   style: dim,
                 ),
-              ),
-            ),
+            ],
+          ),
+          // One line is always reserved, so a result or an error does not push the grid down.
+          SizedBox(
+            height: t.type('small') * 1.5 + t.space('x1'),
+            child: _words.isEmpty
+                ? null
+                : Semantics(
+                    liveRegion: true,
+                    child: Padding(
+                      padding: EdgeInsets.only(top: t.space('x1')),
+                      child: Text(
+                        _words,
+                        key: const ValueKey('vault-words'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: dim,
+                      ),
+                    ),
+                  ),
+          ),
         ],
       ),
     );

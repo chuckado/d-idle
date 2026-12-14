@@ -3,7 +3,8 @@
 // Buttons: each chunk carries the one button the bot offers (`chunks[].action`: verb, label, disabled, why, confirm, risk); a
 // tap POSTs /api/quests/<id>/<verb> {chunk} (plus confirm:true on the second tap of a confirm verb) through the answer
 // listener, then the board is re-read: nothing is shown as done before the bot says so. The `choose` verb (an item pick with
-// a nonce) is not drawn: it stays on the web page.
+// a nonce) is the small item-pick card below the board bar (V internal/watch/questsapi.go, internal/questboard/choice.go): pick, then a
+// second confirm that sends the nonce of the list the player looked at; Decide later and Cancel pick are their own routes.
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
@@ -31,6 +32,47 @@ class QAction {
   /// Verbs the panel sends. `choose` needs the item list and its nonce, which this panel does not show.
   bool get drawn =>
       const {'start', 'handin', 'cancel', 'retry', 'try'}.contains(verb);
+}
+
+/// One item the reward can go on (V questboard.Candidate).
+class QCandidate {
+  QCandidate(Map<String, dynamic> j)
+    : item = (j['item'] as num?)?.toInt() ?? 0,
+      name = j['name'] as String? ?? '',
+      where = j['where'] as String? ?? '',
+      adds = ((j['adds'] as Map?)?['text']) as String? ?? '',
+      stats = [for (final x in (j['stats'] as List?) ?? const []) '$x'],
+      warns = [for (final x in (j['warns'] as List?) ?? const []) '$x'];
+  final int item;
+  final String name, where, adds;
+  final List<String> stats, warns;
+}
+
+/// The item choice that waits for the player (V questboard.ChoiceView, `choice` of /api/quests).
+class QChoice {
+  QChoice(Map<String, dynamic> j)
+    : quest = j['quest'] as String? ?? '',
+      title = j['questTitle'] as String? ?? '',
+      chunk = j['chunk'] as String? ?? '',
+      npc = j['npc'] as String? ?? '',
+      prompt = j['prompt'] as String? ?? '',
+      hintNote = j['hintNote'] as String? ?? '',
+      nonce = j['nonce'] as String? ?? '',
+      empty = j['empty'] as String? ?? '',
+      error = j['error'] as String? ?? '',
+      deferred = j['deferred'] as bool? ?? false,
+      stale = j['stale'] as bool? ?? false,
+      chosenPhase = ((j['chosen'] as Map?)?['phase']) as String? ?? '',
+      candidates = [
+        for (final c in (j['candidates'] as List?) ?? const [])
+          QCandidate((c as Map).cast<String, dynamic>()),
+      ];
+  final String quest, title, chunk, npc, prompt, hintNote, nonce, empty, error;
+  final bool deferred, stale;
+
+  /// queued or sent when the desk holds a pick; empty when none.
+  final String chosenPhase;
+  final List<QCandidate> candidates;
 }
 
 class QChunk {
@@ -89,6 +131,9 @@ class QuestsView {
         for (final q in (j['quests'] as List?) ?? const [])
           QItem(q as Map<String, dynamic>),
       ],
+      choice = j['choice'] is Map
+          ? QChoice((j['choice'] as Map).cast<String, dynamic>())
+          : null,
       mode = j['mode'] as String? ?? '',
       awayLines = [
         for (final e
@@ -100,6 +145,9 @@ class QuestsView {
       stepCount = (((j['strip'] as Map?)?['stepCount']) as num?)?.toInt() ?? 0,
       npc = ((j['strip'] as Map?)?['npc']) as String? ?? '';
   final bool enabled;
+
+  /// The item pick waiting for the player, if any.
+  final QChoice? choice;
 
   /// The between-chunks mode (train, idle, farm) and the lines of the "while you were away" card (V questboard.View).
   final String mode;
@@ -196,6 +244,26 @@ class QuestsModel extends ChangeNotifier {
   }, 'Mode ${mode[0].toUpperCase()}${mode.substring(1)}');
   Future<void> setAuto(QItem q, bool on) =>
       post(q.id, '/api/quests/${q.id}/auto', {'on': on}, 'Auto-start');
+
+  /// The second tap of a pick: permanent, so the nonce of the list the player saw goes with it (a changed list is refused).
+  Future<void> choose(QChoice c, int item) => post(
+    c.quest,
+    '/api/quests/${c.quest}/choose',
+    {'chunk': c.chunk, 'item': item, 'nonce': c.nonce, 'confirm': true},
+    'Pick',
+  );
+  Future<void> chooseSkip(QChoice c) => post(
+    c.quest,
+    '/api/quests/${c.quest}/choose/skip',
+    {'chunk': c.chunk},
+    'Decide later',
+  );
+  Future<void> chooseCancel(QChoice c) => post(
+    c.quest,
+    '/api/quests/${c.quest}/choose/cancel',
+    {'chunk': c.chunk},
+    'Cancel pick',
+  );
   Future<void> dismissAway() =>
       post('board', '/api/quests/away/dismiss', const {}, 'Dismiss');
 
@@ -294,6 +362,12 @@ class QuestsPanel extends StatelessWidget {
                     ),
                   ),
                 _BoardBar(model: model, v: v),
+                if (v.choice != null)
+                  _ChoiceCard(
+                    key: ValueKey('choice-${v.choice!.nonce}'),
+                    c: v.choice!,
+                    model: model,
+                  ),
                 _Head('Accepted', accepted.length),
                 if (accepted.isEmpty)
                   const _Note(
@@ -735,4 +809,175 @@ class _Btn extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       PanelButton(label, onTap, danger: danger);
+}
+
+/// The item pick: the bot's prompt and list, one Pick per item, then a confirm. Nothing is picked for the player; the hint note
+/// says so. A pick the desk already holds shows who is on it and the Cancel pick button while it has not started.
+class _ChoiceCard extends StatefulWidget {
+  const _ChoiceCard({super.key, required this.c, required this.model});
+  final QChoice c;
+  final QuestsModel model;
+  @override
+  State<_ChoiceCard> createState() => _ChoiceCardState();
+}
+
+class _ChoiceCardState extends State<_ChoiceCard> {
+  QCandidate? _armed;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    final c = widget.c;
+    final m = widget.model;
+    final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
+    final busy = m.busy != null;
+    final note = m.notes[c.quest] ?? '';
+    return Container(
+      key: const ValueKey('choice-card'),
+      margin: EdgeInsets.only(top: t.space('x3')),
+      padding: EdgeInsets.all(t.space('x3')),
+      decoration: BoxDecoration(
+        color: t.color('panel'),
+        borderRadius: BorderRadius.circular(t.radius('md')),
+        border: Border.all(color: t.color('line')),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            c.title.isEmpty ? 'Item choice' : 'Item choice: ${c.title}',
+            style: TextStyle(
+              color: t.color('text'),
+              fontSize: t.type('body'),
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          if (c.prompt.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(top: t.space('x1')),
+              child: Text(
+                c.prompt,
+                style: TextStyle(
+                  color: t.color('warn'),
+                  fontSize: t.type('small'),
+                ),
+              ),
+            ),
+          if (c.error.isNotEmpty || c.empty.isNotEmpty)
+            Text(c.error.isNotEmpty ? c.error : c.empty, style: dim),
+          if (c.chosenPhase.isNotEmpty) ...[
+            Text(
+              '${c.npc.isEmpty ? 'The bot' : c.npc} is on it.',
+              key: const ValueKey('choice-chosen'),
+              style: dim,
+            ),
+            if (c.chosenPhase == 'queued')
+              Padding(
+                padding: EdgeInsets.only(top: t.space('x1')),
+                child: PanelButton(
+                  'Cancel pick',
+                  busy ? null : () => m.chooseCancel(c),
+                  key: const ValueKey('choice-cancel'),
+                ),
+              ),
+          ] else ...[
+            for (final k in c.candidates)
+              Padding(
+                padding: EdgeInsets.only(top: t.space('x2')),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            k.name,
+                            style: TextStyle(
+                              color: t.color('text'),
+                              fontSize: t.type('body'),
+                            ),
+                          ),
+                          if (k.adds.isNotEmpty) Text(k.adds, style: dim),
+                          for (final w in k.warns)
+                            Text(
+                              w,
+                              style: TextStyle(
+                                color: t.color('warn'),
+                                fontSize: t.type('small'),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    PanelButton(
+                      'Pick',
+                      busy ? null : () => setState(() => _armed = k),
+                      key: ValueKey('choice-pick-${k.item}'),
+                      semanticLabel: 'Pick ${k.name}',
+                    ),
+                  ],
+                ),
+              ),
+            if (c.hintNote.isNotEmpty)
+              Padding(
+                padding: EdgeInsets.only(top: t.space('x2')),
+                child: Text(c.hintNote, style: dim),
+              ),
+            if (_armed != null)
+              Padding(
+                padding: EdgeInsets.only(top: t.space('x2')),
+                child: Wrap(
+                  spacing: t.space('x2'),
+                  runSpacing: t.space('x1'),
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      'Use it on ${_armed!.name}? This is permanent and happens once.',
+                      key: const ValueKey('choice-ask'),
+                      style: TextStyle(
+                        color: t.color('warn'),
+                        fontSize: t.type('small'),
+                      ),
+                    ),
+                    PanelButton(
+                      'Confirm pick',
+                      busy ? null : () => m.choose(c, _armed!.item),
+                      key: const ValueKey('choice-confirm'),
+                      danger: true,
+                    ),
+                    PanelButton(
+                      'Back',
+                      () => setState(() => _armed = null),
+                      key: const ValueKey('choice-back'),
+                    ),
+                  ],
+                ),
+              )
+            else if (!c.deferred)
+              Padding(
+                padding: EdgeInsets.only(top: t.space('x2')),
+                child: PanelButton(
+                  'Decide later',
+                  busy ? null : () => m.chooseSkip(c),
+                  key: const ValueKey('choice-skip'),
+                ),
+              ),
+          ],
+          if (note.isNotEmpty)
+            Semantics(
+              liveRegion: true,
+              child: Padding(
+                padding: EdgeInsets.only(top: t.space('x1')),
+                child: Text(
+                  note,
+                  key: const ValueKey('choice-words'),
+                  style: dim,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

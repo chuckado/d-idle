@@ -233,6 +233,8 @@ void main() {
     await t.pump();
     await t.pump(); // the error is delivered a microtask later
     expect(find.textContaining('failed'), findsOneWidget);
+    expect(find.textContaining('not reachable'), findsOneWidget);
+    expect(find.textContaining('Exception'), findsNothing);
     expect(find.byKey(const ValueKey('video-retry')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('video-retry')));
     await t.pump();
