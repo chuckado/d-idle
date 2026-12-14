@@ -19,6 +19,7 @@ verified: U
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"
   - "docs/research/lane-drafts/"
+  - "backlog/tasks/"
 exclusive: []
 contracts: []
 ---

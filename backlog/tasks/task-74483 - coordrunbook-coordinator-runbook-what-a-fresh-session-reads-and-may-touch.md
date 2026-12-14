@@ -1,0 +1,40 @@
+---
+id: TASK-74483
+title: 'coordrunbook: coordinator runbook: what a fresh session reads and may touch'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-14T19:46:00Z'
+labels:
+  - docs
+  - chore
+  - lane-ops
+milestone: m-10
+dependencies:
+  - TASK-74473
+  - TASK-74479
+priority: medium
+ordinal: 68783000
+card: "coordrunbook"
+branch: agent/coordrunbook
+lane: next
+verified: U
+owns:
+  - "docs/process/coordinator-runbook.md"
+  - "lanes/coordinator/"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: the coordinator must be restartable from the repo alone and must never edit code. Step: docs/process/coordinator-runbook.md from docs/research/lane-drafts/coordinator-runbook.md (first five commands of a session, the write list, how a card batch reaches main, how to split a two-lane job into linked cards, reconcile after merges, the end-of-session handoff) and lanes/coordinator/CLAUDE.md pointing at it. Private host values stay in the ops repo. Rollback: git revert of the merge commit; nothing else depends on it. Green checks: tools/ci/check.sh --hygiene-only; go run ./cmd/leakcheck -mode fail. Done when: the boxes below hold.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 A fresh session that reads only the runbook can print the board state with the commands it names (run them, paste the last line of each into result:)
+- [ ] #2 The runbook lists every path the coordinator may write and says who writes docs/decisions.md and docs/adr/
+- [ ] #3 It names where the handoff file lives and its five headings
+<!-- AC:END -->
