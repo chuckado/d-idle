@@ -93,6 +93,19 @@ class T(unittest.TestCase):
         self.assertEqual(c.call("POST", "/api/orders", dict(body, approve=True))[1]["code"], "insufficient")
         self.assertEqual(c.call("POST", "/api/orders", {"kind": "go", "area": "Cold Plains"})[1]["code"], "order-state")
 
+    def test_unlocks_default(self):
+        srv, _, _ = serve("")
+        c = Client(srv)
+        rows = c.call("GET", "/api/automation")[1]["automations"]
+        self.assertTrue(any(a["unlocked"] and a["on"] for a in rows) and any(a["unlocked"] and not a["on"] for a in rows))
+        locked = [a for a in rows if not a["unlocked"]]
+        self.assertEqual(len(locked), 2)
+        self.assertTrue(all(a["unlockText"] and 0 < a["have"] < a["need"] for a in locked))
+        self.assertIn("teaser", c.call("GET", "/api/unlocks/next")[1]["next"])
+        self.assertEqual(c.call("GET", "/api/automation", headers={"Referer": "http://x/watch/"})[0], 404)
+        c, _, _ = self.up("ok")
+        self.assertIn("teaser", c.call("GET", "/api/unlocks/next")[1]["next"])
+
     def test_repair_and_automation(self):
         c, _, _ = self.up("ok")
         self.assertEqual(c.call("POST", "/api/repair/request", {})[0], 200)

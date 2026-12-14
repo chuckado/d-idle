@@ -44,9 +44,9 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 952 | 231 | 47 | 8 | 362 | 0 | 304 | 24% | 2026-12-14 | 213 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 954 | 231 | 47 | 8 | 362 | 0 | 306 | 24% | 2026-12-14 | 213 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-10 Backlog and merge tooling | 39 | 28 | 2 | 0 | 5 | 0 | 4 | 72% | 2026-12-14 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-71903 redfix |
-| m-19 Watch screen and UI | 151 | 122 | 0 | 2 | 2 | 0 | 25 | 81% | 2026-12-14 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
+| m-19 Watch screen and UI | 152 | 122 | 0 | 2 | 2 | 0 | 26 | 80% | 2026-12-14 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
 | m-1 Friends build | 59 | 50 | 0 | 0 | 1 | 0 | 4 | 85% | 2026-12-13 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-8 Fork and upstream sync | 18 | 16 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-13 | 0 | TASK-74376 tyraellinux |
 | m-16 Quests and navigation | 140 | 112 | 5 | 1 | 7 | 0 | 14 | 80% | 2026-12-13 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |

@@ -51,6 +51,7 @@ type ServeOptions struct {
 	Token                string
 	Origins              string          // comma list; empty: the viewer's port on localhost
 	Video                *Video          // game video on the viewer (/stream, /shot.jpg); nil: off
+	H264                 H264            // H.264 encoder behind /stream.h264 (h264wire.go); nil: the route answers 404 in plain words
 	Access               *Access         // passcode choice (access.json); nil: token only. A passcode record replaces the token gate.
 	Senses               *Senses         // side-panel minimap (/api/senses); nil: off
 	Fun                  *Fun            // return screen, tally strip and Codex (funwire.go); nil: the plain live screen only
@@ -78,6 +79,7 @@ func (h *Hub) Serve(ctx context.Context, o ServeOptions) (Served, error) {
 		}
 	}
 	h.SetVideo(o.Video)
+	h.SetH264(o.H264)
 	h.SetPalFeed(o.PalFeed)
 	h.SetBuild(buildinfo.Current())
 	vl, err := net.Listen("tcp", o.ViewAddr)
@@ -121,6 +123,12 @@ func (h *Hub) Serve(ctx context.Context, o ServeOptions) (Served, error) {
 	if o.Video != nil {
 		for _, p := range VideoRoutes {
 			m.Handle(p, h.ViewHandler())
+		}
+	}
+	if o.Video != nil {
+		m.Handle(H264Route, h264Handler(o.H264))
+		if o.H264 != nil {
+			go func() { <-ctx.Done(); o.H264.Close() }()
 		}
 	}
 	if o.PalFeed != nil {

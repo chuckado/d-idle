@@ -579,7 +579,10 @@
 | tokenfix | proposed | - | `internal/watch/gate_test.go`<br>`cmd/d2dview/main.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/uiaddr.go`<br>`cmd/didlebundle/uiaddr_test.go`<br>`cmd/didlebundle/uiapp.go`<br>`internal/watch/http_answer.go`<br>`internal/watch/rebind.go`<br>`internal/watch/rebind_test.go`<br>`internal/watch/serve.go`<br>`internal/watch/serve_test.go`<br>`ui/lib/app.dart`<br>`ui/lib/data/client.dart`<br>`ui/lib/data/hmac.dart`<br>`ui/lib/data/token.dart`<br>`ui/lib/main.dart`<br>`ui/test/token_handshake_test.dart`<br>`docs/contracts/watch-api/vq.md` | - |
 | labstat | proposed | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/setup_test.go`<br>`tools/provingground/scenarios/labstat.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/labstat-2026-12-13.md`<br>`docs/cheats.md` | `fork-branch:didle/labstat-ext`<br>`d2d-lab-binary` |
 | uivideocpu | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/video_panel_test.dart`<br>`docs/research/video-cpu-2026-12-13.md`<br>`docs/research/data/video-cpu/` | - |
+| h264prod-go | proposed | - | `experiments/h264proto`<br>`backlog/tasks/task-74424 - h264proto-H.264-live-video-prototype.md`<br>`internal/watch/h264`<br>`cmd/h264serve`<br>`internal/watch/h264wire.go`<br>`internal/watch/h264wire_test.go`<br>`internal/watch/views.go`<br>`internal/watch/serve.go`<br>`internal/watch/testdata/contract`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/ladder_h264_test.go`<br>`cmd/d2bot/ladder_test.go`<br>`cmd/didlepack`<br>`docs/contracts/watch-api/vq.md`<br>`docs/ffmpeg-packaging.md`<br>`internal/watch/hub.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/config.json`<br>`data/ffmpeg`<br>`docs/research/h264-prototype-2026-12-13.md` | - |
 | h264prod-sign | proposed | - | `tools/macsign.sh`<br>`tools/macapp.sh`<br>`tools/macsign_test.sh`<br>`tools/macapp_test.sh`<br>`tools/macnotarize.sh`<br>`tools/macnotarize_test.sh`<br>`release/macos/ffmpeg.manifest`<br>`docs/ui-build.md` | - |
+| uiunlocks | proposed | - | `ui/lib/panels/unlocks.dart`<br>`ui/lib/panels/live.dart`<br>`ui/test/uipanels_test.dart`<br>`ui/test/live_unlocks_golden_test.dart`<br>`ui/test/goldens/macos/live_unlocks_1280.png`<br>`ui/test/goldens/macos/live_unlocks_800.png` | - |
+| uifixture3 | proposed | - | `tools/uishots/fixtures_actions.go`<br>`tools/uishots/fixtures_actions_test.go`<br>`ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -639,14 +642,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6a247b838 12-13 20:48 `Merge agent/uifixture3: uifixture3: fixtures serve /api/automation and /api/unlocks/next by default` (uifixture3)
+- cea3c6eac 12-13 20:48 `Merge agent/h264prod-go: h264prod-go: contract 1.7, /stream.h264 wired, --watch-video-codec auto, ffmpeg discovery and packaging hook` (h264prod-go)
+- 0c09162af 12-13 20:47 `Merge branch 'main' into uifixture3` (-)
+- 34e7127b9 12-13 20:47 `Merge branch 'main' into h264prod-go` (-)
+- 033283901 12-13 20:45 `Merge agent/uiunlocks: uiunlocks: Unlocks panel summary line under Why, above the fold` (uiunlocks)
+- 6b5cc719f 12-13 20:43 `Merge branch 'main' into uiunlocks` (-)
+- 58a839b13 12-13 20:43 `Merge origin/main into agent/h264prod-go (union of the tokenfix and 1.7 contract sections)` (-)
 - 102d52f0b 12-13 20:32 `Merge agent/h264prod-sign: h264prod-sign: macsign nested frameworks inside-out, hardened audit, ffmpeg hook, notarize dry run` (h264prod-sign)
 - 6df0bc86c 12-13 20:30 `Merge branch 'main' into h264prod-sign` (-)
 - ecaaa3c43 12-13 20:25 `Merge agent/tokenfix: tokenfix: handshake before sending the token, remove token files on exit, login page not argv, HMAC cookie, Host gate` (tokenfix)
-- f1967a38d 12-13 20:23 `Merge branch 'main' into tokenfix` (-)
-- 19ab46947 12-13 20:19 `Merge agent/h264proto: h264proto: fMP4/TS H.264 relay package, h264serve test server, media_kit experiment (unwired)` (h264proto)
-- 42771819c 12-13 20:18 `Merge branch 'main' into h264proto` (-)
-- eedc95899 12-13 20:17 `Merge remote-tracking branch 'origin/main' into agent/tokenfix` (-)
-- 4bd0de2c3 12-13 20:00 `Merge agent/uivideocpu: uivideocpu: repaint only the picture, scaled decode at shown size, video CPU doc` (uivideocpu)
-- b7e34e7df 12-13 19:59 `Merge branch 'main' into uivideocpu` (-)
-- f8e6802a0 12-13 19:58 `Merge branch 'main' into tokenfix` (-)
 <!-- statusgen:end -->

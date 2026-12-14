@@ -19,6 +19,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -45,6 +46,7 @@ import (
 	"d2lod-bot/internal/supply"
 	"d2lod-bot/internal/unlock"
 	"d2lod-bot/internal/watch"
+	"d2lod-bot/internal/watch/h264"
 )
 
 // The decision ladder and the player screen on the real bot (docs/t0-slice.md "How to run it"). Both are off by default:
@@ -87,6 +89,8 @@ type ladderOptions struct {
 	video        bool
 	videoFPS     int
 	videoQuality int
+	videoCodec   string // mjpeg | h264 | auto (empty: auto)
+	ffmpegPath   string // explicit ffmpeg for the H.264 encoder; empty: next to the bot, then PATH
 	videoSource  string // "x11" (private display, default) or "tap" (the d2d view tap's /frame; d2d has no display)
 	tapURL       string
 	instance     string // set by the parser: the instance whose private display is captured
@@ -152,6 +156,8 @@ func ladderFlags(fs *flag.FlagSet, l *ladderOptions) {
 	fs.StringVar(&l.videoSource, "watch-video-source", envOr("D2BOT_WATCH_VIDEO_SOURCE", videoX11), "with --watch-video: where frames come from, x11 (the instance's private display, ffmpeg or import) or tap (the d2d view tap's /frame, for --backend d2d; token from env D2DVIEW_TOKEN) (env D2BOT_WATCH_VIDEO_SOURCE; default x11)")
 	fs.StringVar(&l.tapURL, "watch-tap-url", envOr("D2BOT_WATCH_TAP_URL", "http://127.0.0.1:8893"), "with --watch-video-source tap: base URL of the d2dview tap (env D2BOT_WATCH_TAP_URL)")
 	fs.IntVar(&l.videoFPS, "watch-video-fps", envInt("D2BOT_WATCH_VIDEO_FPS", 0), "with --watch-video: frames per second of the shared capture (x11: 1 to 30, default 25 = the game's rate; tap: a cap of 1 to 30, default none: the tap's own rate)")
+	fs.StringVar(&l.videoCodec, "watch-video-codec", envOr("D2BOT_WATCH_VIDEO_CODEC", codecAuto), "with --watch-video: mjpeg (the /stream only), h264 (also /stream.h264, fails to start without ffmpeg and an H.264 encoder) or auto (h264 when ffmpeg and an encoder are found, else mjpeg) (env D2BOT_WATCH_VIDEO_CODEC; default auto)")
+	fs.StringVar(&l.ffmpegPath, "watch-ffmpeg", envOr("D2BOT_FFMPEG", ""), "with --watch-video-codec h264 or auto: the ffmpeg to run (env D2BOT_FFMPEG; default: bin/ffmpeg next to the bot, then PATH)")
 	fs.IntVar(&l.videoQuality, "watch-video-quality", envInt("D2BOT_WATCH_VIDEO_QUALITY", 5), "with --watch-video: JPEG quality as ffmpeg -q:v, 2 (best, big) to 31 (small)")
 }
 
@@ -200,6 +206,9 @@ func (l ladderOptions) validate(sim bool) error {
 			return errors.New("--watch-video-quality must be 2 to 31")
 		}
 		if _, err := l.newVideo(); err != nil { // refuse at start, not when the first viewer comes
+			return err
+		}
+		if _, err := l.newH264(); err != nil {
 			return err
 		}
 	}
@@ -423,6 +432,16 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 	}
 	rig.Video = vid
 	so := watch.ServeOptions{ViewAddr: l.viewAddr, AnswerAddr: l.answerAddr, Token: watchTok, Origins: l.origins, Video: vid, Fun: rig.Fun, Notices: saveNotices}
+	if vid != nil {
+		h, err := l.newH264()
+		if err != nil {
+			ladder.Install(nil)
+			return nil, err
+		}
+		if h != nil { // a typed nil must not reach the interface
+			so.H264 = h
+		}
+	}
 	if os.Getenv("D2BOT_PPROF_HTTP") == "1" {
 		dir := stateDir
 		if dir == "" {
@@ -754,19 +773,12 @@ func logLadder(log *slog.Logger, l ladderOptions, rig *ladderRig, dir string) {
 	log.Info("ladder on", args...)
 }
 
-// newVideo builds the game video for -watch-video: the capture of the instance's own private display (100+N, the rule of
-// launch.XvfbDisplay), never the desktop. nil when the flag is off.
-func (l ladderOptions) newVideo() (*watch.Video, error) {
-	if !l.video {
-		return nil, nil
-	}
+// newCapture builds the JPEG frame source of -watch-video: the d2dview tap, or the capture of the instance's own private
+// display (100+N, the rule of launch.XvfbDisplay), never the desktop.
+func (l ladderOptions) newCapture() (watch.CaptureFunc, error) {
 	switch l.videoSource {
 	case videoTap:
-		capture, err := watch.TapCapture(watch.TapOptions{URL: l.tapURL, Token: os.Getenv("D2DVIEW_TOKEN"), FPS: l.videoFPS, Quality: l.videoQuality})
-		if err != nil {
-			return nil, err
-		}
-		return watch.NewVideo(watch.VideoOptions{Capture: capture})
+		return watch.TapCapture(watch.TapOptions{URL: l.tapURL, Token: os.Getenv("D2DVIEW_TOKEN"), FPS: l.videoFPS, Quality: l.videoQuality})
 	case videoX11, "":
 	default:
 		return nil, fmt.Errorf("--watch-video-source must be %s or %s, not %q", videoX11, videoTap, l.videoSource)
@@ -779,11 +791,65 @@ func (l ladderOptions) newVideo() (*watch.Video, error) {
 	if !launch.ValidID(l.instance) || in.Num() <= 0 {
 		return nil, fmt.Errorf("--watch-video: instance %q has no private display (only i1..i9; i0 runs on the desktop)", l.instance)
 	}
-	capture, err := watch.ExecCapture(watch.CaptureOptions{Display: launch.XvfbDisplay{Num: 100 + in.Num()}.Name(), FPS: fps, Quality: l.videoQuality, AllowPoll: os.Getenv("D2BOT_WATCH_VIDEO_ALLOW_POLL") == "1"})
+	return watch.ExecCapture(watch.CaptureOptions{Display: launch.XvfbDisplay{Num: 100 + in.Num()}.Name(), FPS: fps, Quality: l.videoQuality, AllowPoll: os.Getenv("D2BOT_WATCH_VIDEO_ALLOW_POLL") == "1"})
+}
+
+// newVideo builds the MJPEG game video for -watch-video. nil when the flag is off.
+func (l ladderOptions) newVideo() (*watch.Video, error) {
+	if !l.video {
+		return nil, nil
+	}
+	capture, err := l.newCapture()
 	if err != nil {
 		return nil, err
 	}
 	return watch.NewVideo(watch.VideoOptions{Capture: capture})
+}
+
+// Codec names of --watch-video-codec.
+const (
+	codecAuto  = "auto"
+	codecMJPEG = "mjpeg"
+	codecH264  = "h264"
+)
+
+// newH264 builds the H.264 relay of contract 1.7 beside the MJPEG video. nil, nil when the video is off, the codec is mjpeg,
+// or (auto only) ffmpeg or an H.264 encoder is missing: the viewer then has MJPEG alone and /api/config says so. With h264
+// forced the same shortfall is an error at start. Nothing runs until the first viewer (the relay starts ffmpeg lazily).
+func (l ladderOptions) newH264() (*h264.Relay, error) {
+	switch l.videoCodec {
+	case "", codecAuto, codecH264, codecMJPEG:
+	default:
+		return nil, fmt.Errorf("--watch-video-codec must be %s, %s or %s, not %q", codecMJPEG, codecH264, codecAuto, l.videoCodec)
+	}
+	if !l.video || l.videoCodec == codecMJPEG {
+		return nil, nil
+	}
+	forced := l.videoCodec == codecH264
+	exeDir := ""
+	if exe, err := os.Executable(); err == nil {
+		exeDir = filepath.Dir(exe)
+	}
+	bin, err := h264.FindFFmpeg(l.ffmpegPath, exeDir)
+	if err == nil {
+		var enc h264.Encoder
+		if enc, err = h264.ChooseEncoder(bin, runtime.GOOS, "", nil, nil); err == nil {
+			var capture watch.CaptureFunc
+			if capture, err = l.newCapture(); err != nil {
+				return nil, err
+			}
+			fps := l.videoFPS
+			if fps == 0 {
+				fps = watch.DefaultVideoFPS
+			}
+			return h264.New(h264.Config{Options: h264.Options{FromFrames: true, FPS: fps, Encoder: enc}, Frames: h264.FrameSource(capture), Binary: bin, WaitKey: true})
+		}
+	}
+	if forced {
+		return nil, fmt.Errorf("--watch-video-codec h264: %v", err)
+	}
+	slog.Info("watch video: H.264 off, serving MJPEG only", "why", err.Error())
+	return nil, nil
 }
 
 // palFeed relays the tap's lossless picture feed (docs/video-feed.md) unless D2_PALETTE_FEED=0

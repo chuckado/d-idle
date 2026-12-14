@@ -47,3 +47,29 @@ exposed (a home path must not leave the machine); see `docs/watch.md` ("Update s
   SameSite=Strict. A cookie that holds the raw token is still accepted (V `TestTokenGateCookieIsDerived`).
 - A listener bound to a loopback address with a fixed port refuses a request whose Host is not that port on a loopback
   name (403, DNS rebinding; V `TestHostGate`). A listener on another address is unchanged.
+
+## Contract 1.7: H.264 stream (additive)
+
+Contract version `1.6` -> `1.7`. MJPEG `/stream` and `/shot.jpg` are unchanged and stay the fallback.
+
+- Route: `GET /stream.h264` on the viewer listener, mounted only when the bot serves H.264 (`--watch-video-codec`
+  h264 or auto with an encoder found). Behind the same gate as every viewer route; a native client sends
+  `Authorization: Bearer <token>` (a `?token=` query is refused with `400`, never read). GET only.
+- Query: `fps` (ignored: the stream runs at the server's rate, the game's 25; kept so a client may send it), `wait-key=1`
+  (default `1`): the reply starts with the init segment and the first frame is the NEXT keyframe (up to one second of
+  startup, no lag behind live). `wait-key=0` sends the current GOP at once (instant start; a player that never drops
+  frames stays behind live by the GOP's age). Keyframe interval 12 frames (about 0.5 s at 25 fps).
+- Reply: `200`, `Content-Type: video/mp4`, no length (chunked, flushed per fragment), `Cache-Control: no-store`.
+  Body is fragmented MP4: `ftyp`+`moov` (empty_moov), then one `moof`+`mdat` per frame (ffmpeg `frag_every_frame`,
+  `default_base_moof`), H.264 main profile, no B-frames, no audio. libmpv/media_kit plays it as a live HTTP source
+  (`cache=no`, `profile=low-latency`). The connection ends when the encoder dies or the viewer is too slow
+  (about 2.5 s behind): reconnect.
+- Errors, plain words, `text/plain`: `404 h264 video is not enabled on this bot` (route not mounted: use /stream),
+  `501 ffmpeg is not installed or has no H.264 encoder` (the binary vanished after start; at start a forced
+  `--watch-video-codec h264` without ffmpeg refuses to start, and `auto` falls back to MJPEG), `503 no game picture yet` (capture could not start or died; the relay restarts on a later request after a backoff of 1 s doubling to 30 s),
+  `429 too many viewers` (3 H.264 viewers at most: use MJPEG or retry),
+  `401` as everywhere. With `--watch-video-codec auto` and no encoder the route is simply absent (404).
+- `GET /api/config` gains `video`: `{"h264":true,"encoder":"videotoolbox|vaapi|libx264","container":"fmp4","url":"/stream.h264","fps":25,"keyint":12}`.
+  Absent when H.264 is not served; a client that does not find `video.h264 == true` uses `frameUrl` (MJPEG). `frameUrl`
+  keeps pointing at `/stream`.
+- Tests: `internal/watch/h264` (fake ffmpeg), `internal/watch/h264wire_test.go`, `cmd/d2bot` `TestWatchVideoCodecChoice`.
