@@ -1,10 +1,11 @@
 ---
 id: TASK-74455
 title: 'andlog: Andariel retreat and town-trip decision logging, loop diagnosis'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T16:09:00Z'
+updated_date: '2026-12-14T16:52:00Z'
 labels:
   - bot
   - bot-fix

@@ -605,7 +605,6 @@
 | rel019 | proposed | - | `release/release.json`<br>`release/gates.json`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`docs/releases/0.1.9.md`<br>`docs/probes/waiver-G1-0.1.9-2026-12-14.md` | - |
 | uiscope | proposed | - | `docs/research/ui-all-platforms-scope-2026-12-14.md` | - |
 | wizfix | proposed | - | `cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/webwizard.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard_test.go`<br>`cmd/didlebundle/webwizard_test.go` | - |
-| andlog | proposed | - | `internal/boss/run.go`<br>`internal/boss/encounter.go`<br>`internal/boss/decisionlog_test.go`<br>`cmd/d2bot/boss.go`<br>`internal/bot/goal.go`<br>`internal/bot/lifelog.go`<br>`internal/bot/questboard.go`<br>`internal/bot/triptrigger_test.go`<br>`docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
