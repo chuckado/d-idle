@@ -99,6 +99,15 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		add(fmt.Sprintf("raw stat %d", st.Stat), fmt.Sprintf("debug stat %d %d", st.Stat, st.Value))
 		tags["stat-write"] = true
 	}
+	if p.Resists != nil {
+		for _, w := range p.Resists.writes() {
+			if w.Value < -ResistLimit || w.Value > ResistLimit {
+				return Setup{}, fmt.Errorf("scenario %s: %s resist %d outside -%d..%d", s.ID, w.Name, w.Value, ResistLimit, ResistLimit)
+			}
+			add(fmt.Sprintf("%s resist +%d (stat %d, the item sum's lab bonus)", w.Name, w.Value, w.Stat), fmt.Sprintf("debug stat %d %d", w.Stat, w.Value))
+			tags["stat-write"] = true
+		}
+	}
 	for _, sk := range p.Skills {
 		if sk.Skill < 0 || sk.Skill > 400 || sk.Points < 1 || sk.Points > 20 {
 			return Setup{}, fmt.Errorf("scenario %s: skill %d points %d", s.ID, sk.Skill, sk.Points)

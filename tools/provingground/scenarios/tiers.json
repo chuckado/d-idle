@@ -506,6 +506,16 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "labstat.sanctuary.resist0": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "labstat.sanctuary.resist30": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loot.rare-ring-classified": {
    "tier": "T3",
    "source": "catalogue"
