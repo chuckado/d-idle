@@ -576,6 +576,7 @@
 | uilivevideo | proposed | - | `docs/probes/ui-live-video-2026-12-13.md`<br>`docs/ui/window-live/` | `instance:i4` |
 | fixeskey | proposed | - | `tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`docs/backlog-howto.md` | - |
 | h264proto | proposed | - | `internal/watch/h264`<br>`cmd/h264serve`<br>`experiments/h264proto`<br>`docs/research/h264-prototype-2026-12-13.md` | - |
+| tokenfix | proposed | - | `internal/watch/gate_test.go`<br>`cmd/d2dview/main.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/uiaddr.go`<br>`cmd/didlebundle/uiaddr_test.go`<br>`cmd/didlebundle/uiapp.go`<br>`internal/watch/http_answer.go`<br>`internal/watch/rebind.go`<br>`internal/watch/rebind_test.go`<br>`internal/watch/serve.go`<br>`internal/watch/serve_test.go`<br>`ui/lib/app.dart`<br>`ui/lib/data/client.dart`<br>`ui/lib/data/hmac.dart`<br>`ui/lib/data/token.dart`<br>`ui/lib/main.dart`<br>`ui/test/token_handshake_test.dart`<br>`docs/contracts/watch-api/vq.md` | - |
 | labstat | proposed | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/setup_test.go`<br>`tools/provingground/scenarios/labstat.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/labstat-2026-12-13.md`<br>`docs/cheats.md` | `fork-branch:didle/labstat-ext`<br>`d2d-lab-binary` |
 | uivideocpu | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/video_panel_test.dart`<br>`docs/research/video-cpu-2026-12-13.md`<br>`docs/research/data/video-cpu/` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -637,14 +638,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ecaaa3c43 12-13 20:25 `Merge agent/tokenfix: tokenfix: handshake before sending the token, remove token files on exit, login page not argv, HMAC cookie, Host gate` (tokenfix)
+- f1967a38d 12-13 20:23 `Merge branch 'main' into tokenfix` (-)
 - 19ab46947 12-13 20:19 `Merge agent/h264proto: h264proto: fMP4/TS H.264 relay package, h264serve test server, media_kit experiment (unwired)` (h264proto)
 - 42771819c 12-13 20:18 `Merge branch 'main' into h264proto` (-)
+- eedc95899 12-13 20:17 `Merge remote-tracking branch 'origin/main' into agent/tokenfix` (-)
 - 4bd0de2c3 12-13 20:00 `Merge agent/uivideocpu: uivideocpu: repaint only the picture, scaled decode at shown size, video CPU doc` (uivideocpu)
 - b7e34e7df 12-13 19:59 `Merge branch 'main' into uivideocpu` (-)
+- f8e6802a0 12-13 19:58 `Merge branch 'main' into tokenfix` (-)
 - a0b79df42 12-13 19:48 `Merge agent/labstat: labstat: pre.resists SETUP verb, probe rows, fork lab verb doc` (labstat)
 - bd32ab22c 12-13 19:47 `Merge agent/fixeskey: fixeskey: card key fixes: main-red for the queue's fix-red lane` (fixeskey)
-- c8d6fb65a 12-13 19:47 `Merge agent/act2fixes: act2fixes: wpHub inactive skip, quest gate fixes, LevelTo reachability, gotoAnchor, pre-snapshot farming` (act2fixes)
-- 03abdcd0a 12-13 19:46 `Merge origin/main into agent/uivideocpu` (-)
-- b39b5fbca 12-13 19:46 `Merge branch 'main' into labstat` (-)
-- 02b9a1d4c 12-13 19:32 `Merge branch 'main' into fixeskey` (-)
 <!-- statusgen:end -->

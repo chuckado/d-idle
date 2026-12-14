@@ -128,6 +128,9 @@ func (o AnswerOptions) tokenOK(r *http.Request) bool {
 	if got == "" {
 		if c, err := r.Cookie("d2dview"); err == nil {
 			got = c.Value
+			if CookieOK(got, o.Token) {
+				got = o.Token
+			}
 		}
 	}
 	return subtle.ConstantTimeCompare([]byte(got), []byte(o.Token)) == 1

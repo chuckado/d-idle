@@ -61,7 +61,7 @@ func TestTokenGateStripsTokenFromAddress(t *testing.T) {
 	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/watch?layout=cockpit" {
 		t.Fatalf("page load: %d to %q", w.Code, w.Header().Get("Location"))
 	}
-	if c := w.Result().Cookies(); len(c) != 1 || c[0].Value != "tok" || !c[0].HttpOnly {
+	if c := w.Result().Cookies(); len(c) != 1 || c[0].Value != SessionValue("tok") || !c[0].HttpOnly {
 		t.Fatalf("cookie after a valid token: %v", c)
 	}
 	if w = do("/watch?t=tok", "text/html", ""); w.Header().Get("Location") != "/watch" {
@@ -108,7 +108,7 @@ func TestTokenGateCookieLifetimeAndHint(t *testing.T) {
 			t.Errorf("%s: %d to %q cookies %v", target, w.Code, w.Header().Get("Location"), c)
 		}
 	}
-	if c := do("/watch", "text/html", "tok").Result().Cookies(); len(c) != 1 || c[0].MaxAge != month || c[0].Value != "tok" {
+	if c := do("/watch", "text/html", "tok").Result().Cookies(); len(c) != 1 || c[0].MaxAge != month || c[0].Value != SessionValue("tok") {
 		t.Errorf("a page load with the cookie renews it: %v", c)
 	}
 	if c := do("/api/status", "application/json", "tok").Result().Cookies(); len(c) != 0 {

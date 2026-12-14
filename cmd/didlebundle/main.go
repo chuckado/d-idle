@@ -475,6 +475,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	defer func() { stopAnnounce(); <-announced }()
 	logDir := filepath.Join(l.Data, "logs")
 	if old, err := readState(filepath.Join(l.Data, "state.json")); err == nil && old.PID != os.Getpid() && !d.alive()(old.PID) {
+		removeUIFiles(d) // the dead run left the app's token copy and address behind
 		ntf.Notify("crash", fmt.Sprint("stale-", old.PID), "d.idle stopped unexpectedly", "The last run ended without a clean stop (pid "+fmt.Sprint(old.PID)+"). d.idle is starting again; logs are in "+logDir+".")
 	}
 	_ = os.Remove(filepath.Join(l.Data, stopRequestFile)) // a request from before this start is not for us

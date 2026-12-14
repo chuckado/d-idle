@@ -52,9 +52,23 @@ func (d deps) openAppWhenUp(ctx context.Context, base, tokenFile, url string, pa
 		return ok
 	}
 	if d.Open != nil {
-		d.Open(url)
+		d.Open(d.browserTarget(url))
 	}
 	return ok
+}
+
+// browserTarget is what goes on the command line of the browser opener. A login URL carries the token, and an argv is
+// readable by other accounts, so it becomes a local page that forwards to the URL; if that cannot be written, the bare
+// address without the token (the 401 page then says how to log in).
+func (d deps) browserTarget(url string) string {
+	i := strings.Index(url, "?t=")
+	if i < 0 {
+		return url
+	}
+	if p, err := browserLoginPath(d, url); err == nil {
+		return p
+	}
+	return url[:i]
 }
 
 // waitFor polls read until it returns a non-blank value, ctx ends, or openWaitMax passes on the launcher clock.
