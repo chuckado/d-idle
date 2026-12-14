@@ -167,11 +167,11 @@ func TestWebSetupSaveWritesSameSettingsAsTerminal(t *testing.T) {
 	if code, _ := r.do(t, "POST", "/api/save", body("Zapp", "sorceress", ""), nil); code != http.StatusConflict {
 		t.Errorf("second save %d", code)
 	}
-	r.ws.Ready("http://127.0.0.1:1/")
+	r.ws.Ready("http://127.0.0.1:1", nil)
 	_, b := r.do(t, "GET", "/api/state", "", nil)
 	var st setupState
 	json.Unmarshal(b, &st)
-	if !st.Done || st.Ready != "http://127.0.0.1:1/" {
+	if !st.Done || st.Ready != "http://127.0.0.1:1" {
 		t.Errorf("state after save %+v", st)
 	}
 }
@@ -267,5 +267,53 @@ func TestWebSetupPageNamesNoEngineWords(t *testing.T) {
 		if strings.Contains(strings.ToLower(string(webWizardHTML)), w) {
 			t.Errorf("the page says %q", w)
 		}
+	}
+}
+
+func TestWebSetupCheckExpandsHome(t *testing.T) {
+	home := t.TempDir()
+	for _, rel := range []string{"Games/Diablo II", "Games/x/Program Files (x86)/Diablo II"} {
+		writeGame(t, filepath.Join(home, filepath.FromSlash(rel)), "patch-114d")
+	}
+	r := newWeb(t, Settings{})
+	r.ws.w.Home = home
+	for _, typed := range []string{"~/Games/Diablo II", "~/Games/x/Program Files (x86)/Diablo II"} {
+		_, b := r.do(t, "POST", "/api/check", `{"dir":`+quote(typed)+`}`, nil)
+		var v gameView
+		json.Unmarshal(b, &v)
+		want := filepath.Join(home, filepath.FromSlash(typed[2:]))
+		if !v.OK || v.Dir != want {
+			t.Errorf("%s: %+v, want dir %s", typed, v, want)
+		}
+	}
+	_, b := r.do(t, "POST", "/api/check", `{"dir":"~/nowhere"}`, nil)
+	var v gameView
+	json.Unmarshal(b, &v)
+	if !strings.Contains(v.Message, "~/nowhere is not a folder") {
+		t.Errorf("error must name what was typed: %q", v.Message)
+	}
+}
+
+func TestWebSetupReadyLinkCarriesTokenNeverLogged(t *testing.T) {
+	r := newWeb(t, Settings{})
+	var tok atomic.Value
+	tok.Store("")
+	r.ws.Ready("http://127.0.0.1:9", func() string { return tok.Load().(string) })
+	state := func() setupState {
+		_, b := r.do(t, "GET", "/api/state", "", nil)
+		var st setupState
+		json.Unmarshal(b, &st)
+		return st
+	}
+	if got := state().Ready; got != "" {
+		t.Errorf("no token yet, but ready = %q", got)
+	}
+	const secret = "s3cr3t-token-value-0123456789abcdef"
+	tok.Store(secret + "\n")
+	if got, want := state().Ready, "http://127.0.0.1:9/watch?t="+secret; got != want {
+		t.Errorf("ready %q, want %q", got, want)
+	}
+	if strings.Contains(r.ws.w.Out.(interface{ String() string }).String(), secret) {
+		t.Error("token reached the wizard output")
 	}
 }
