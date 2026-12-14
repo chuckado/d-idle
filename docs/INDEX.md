@@ -1357,6 +1357,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
 - [act2-earned-m4-2026-12-10.md](probes/act2-earned-m4-2026-12-10.md): Earned Paladin Act 2 on the M4: launcher and how to read it (2026-12-10) (status: current (card act2m4). Reading guide for the first EARNED Act 2 runs; the row design is in...)
 - [act2-entry-2026-12-12.md](probes/act2-entry-2026-12-12.md): Act 2 entry saves (card act2entry, 2026-12-12)
+- [act2-integration-2026-12-13.md](probes/act2-integration-2026-12-13.md): Act 2 integration run on merged main (2026-12-13, card act2integ) (status: finding. Every run is a CHEATED setup (SETUP verbs, mechanics only), Unverified, `writes after start: 0`...)
 - [act2-offline-2026-12-09.md](probes/act2-offline-2026-12-09.md): Act 2 offline checks O1-O7 (2026-12-09) (status: probe result (card act2offline). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2. No...)
 - [act2-offline-results-2026-12-10.md](probes/act2-offline-results-2026-12-10.md): Act 2 offline validation, results (2026-12-10) (status: probe result (card act2off). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2; earlier...)
 - [act2-sorccube-2026-12-13.md](probes/act2-sorccube-2026-12-13.md): Act 2 Sorceress cube route (card act2sorccube, 2026-12-13) (status: current. Engine d2d tyraeldoor-line20261209-29e0d578 (Linux build), CHEATED setup (mechanics only),...)
