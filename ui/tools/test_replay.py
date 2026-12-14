@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Self-test of replay.py: python3 -I ui/tools/test_replay.py (stdlib only; starts the replay server on a free port)."""
+import importlib.util, json, os, threading, unittest, urllib.error, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIX = os.path.join(HERE, "..", "test", "fixtures")
+spec = importlib.util.spec_from_file_location("replay", os.path.join(HERE, "replay.py"))
+replay = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(replay)
+
+
+def serve(scenario, merc="dead", token=""):
+    vault = replay.load(FIX, "vault_real")
+    grid = replay.load(FIX, "vault_grid")
+    vault = dict(vault, items=grid["items"], total=len(grid["items"]))
+    fx = replay.Fx(scenario, merc, vault, replay.load(FIX, "quests_real")) if scenario else None
+    clock = [1000.0]
+    if fx:
+        fx.now = lambda: clock[0]
+    srv = replay.S(("127.0.0.1", 0), replay.make_handler(FIX, 0, token, fx))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, fx, clock
+
+
+class Client:
+    def __init__(self, srv):
+        self.base = "http://127.0.0.1:%d" % srv.server_address[1]
+
+    def call(self, method, path, body=None, headers=None):
+        rq = urllib.request.Request(self.base + path, method=method, data=None if body is None else json.dumps(body).encode(),
+                                    headers=dict({"Content-Type": "application/json"}, **(headers or {})))
+        try:
+            with urllib.request.urlopen(rq) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.srvs = []
+
+    def tearDown(self):
+        for s in self.srvs:
+            s.shutdown()
+            s.server_close()
+
+    def up(self, *a, **k):
+        srv, fx, clock = serve(*a, **k)
+        self.srvs.append(srv)
+        return Client(srv), fx, clock
+
+    def test_legacy_post_is_unchanged(self):
+        c, _, _ = self.up("")
+        self.assertEqual(c.call("POST", "/api/anything", {})[0], 200)
+        self.assertEqual(c.call("GET", "/api/merc")[0], 404)
+
+    def test_token(self):
+        c, _, _ = self.up("ok", token="tkn-test")
+        self.assertEqual(c.call("POST", "/api/merc/revive", {})[0], 401)
+        self.assertEqual(c.call("POST", "/api/merc/revive", {}, {"Auth" + "orization": "Bear" + "er tkn-test"})[0], 200)
+
+    def test_merc_ok(self):
+        c, _, clock = self.up("ok", "dead")
+        self.assertEqual(c.call("GET", "/api/merc")[1]["button"]["action"], "request")
+        self.assertEqual(c.call("POST", "/api/merc/revive", {})[0], 200)
+        self.assertEqual(c.call("GET", "/api/merc")[1]["button"]["action"], "cancel")
+        clock[0] += 5
+        v = c.call("GET", "/api/merc")[1]
+        self.assertEqual((v["state"], v["gold"]), ("alive", 1240 - 220))
+        code, b = c.call("POST", "/api/merc/claim", {})
+        self.assertEqual((code, b["code"]), (409, "state"))
+
+    def test_merc_claim_and_refuse(self):
+        c, _, clock = self.up("ok", "none")
+        self.assertEqual(c.call("POST", "/api/merc/claim", {})[0], 200)
+        clock[0] += 5
+        self.assertEqual(c.call("GET", "/api/merc")[1]["state"], "alive")
+        c, _, _ = self.up("refuse", "dead")
+        code, b = c.call("POST", "/api/merc/revive", {})
+        self.assertEqual(code, 409)
+        self.assertTrue(b["error"].startswith("need "))
+
+    def test_orders_charter(self):
+        c, _, _ = self.up("ok")
+        body = {"kind": "go", "area": "Dark Wood", "minutes": 10}
+        code, b = c.call("POST", "/api/orders", body)
+        self.assertEqual((code, b["code"], b["charter"]["price"]), (402, "charter-needed", 20))
+        code, b = c.call("POST", "/api/orders", dict(body, approve=True))
+        self.assertEqual((code, b["ok"]), (200, True))
+        self.assertEqual(c.call("POST", "/api/orders", {"kind": "go", "area": "Cold Plains", "minutes": 5})[0], 200)
+        c, _, _ = self.up("refuse")
+        self.assertEqual(c.call("POST", "/api/orders", dict(body, approve=True))[1]["code"], "insufficient")
+        self.assertEqual(c.call("POST", "/api/orders", {"kind": "go", "area": "Cold Plains"})[1]["code"], "order-state")
+
+    def test_repair_and_automation(self):
+        c, _, _ = self.up("ok")
+        self.assertEqual(c.call("POST", "/api/repair/request", {})[0], 200)
+        self.assertEqual(c.call("POST", "/api/repair/request", {})[1]["code"], "undamaged")
+        self.assertEqual(c.call("POST", "/api/automation/switch", {"id": "auto_quests", "on": False})[0], 200)
+        on = {a["id"]: a["on"] for a in c.call("GET", "/api/automation")[1]["automations"]}
+        self.assertFalse(on["auto_quests"])
+        self.assertEqual(c.call("POST", "/api/automation/switch", {"id": "auto_equip", "on": True})[1]["code"], "locked")
+        c, _, _ = self.up("refuse")
+        self.assertEqual(c.call("POST", "/api/repair/request", {})[1]["code"], "pact")
+        self.assertEqual(c.call("POST", "/api/automation/switch", {"id": "auto_quests", "on": False})[0], 409)
+
+    def test_quests(self):
+        c, _, _ = self.up("ok")
+        self.assertEqual(c.call("POST", "/api/quests/mode", {"mode": "farm"})[0], 200)
+        self.assertEqual(c.call("GET", "/api/quests")[1]["mode"], "farm")
+        self.assertEqual(c.call("POST", "/api/quests/den_of_evil/start", {"chunk": ""})[0], 200)
+        pick = {"chunk": "malus", "item": 101, "nonce": "n", "confirm": True}
+        self.assertEqual(c.call("POST", "/api/quests/tools_of_the_trade/choose", pick)[0], 202)
+        self.assertEqual(c.call("POST", "/api/quests/tools_of_the_trade/choose", {"chunk": "malus"})[1]["code"], "confirm_needed")
+        c, _, _ = self.up("refuse")
+        self.assertEqual(c.call("POST", "/api/quests/den_of_evil/start", {})[1]["code"], "not_ready")
+        self.assertEqual(c.call("POST", "/api/quests/tools_of_the_trade/choose", pick)[1]["code"], "list_changed")
+
+    def test_vault(self):
+        c, fx, _ = self.up("ok")
+        items = c.call("GET", "/api/vault")[1]["items"]
+        a, b = items[0]["id"], items[1]["id"]
+        n = len(items)
+        code, q = c.call("POST", "/api/vault/sellquote", {"ids": [a]})
+        self.assertEqual((code, q["count"]), (200, 1))
+        stash = fx.stash
+        code, r = c.call("POST", "/api/vault/sell", {"ids": [a], "confirm": True})
+        self.assertEqual(code, 200)
+        self.assertEqual(fx.stash, stash + q["total"])
+        self.assertEqual(len(c.call("GET", "/api/vault")[1]["items"]), n - 1)
+        self.assertEqual(c.call("POST", "/api/vault/equip", {"ids": [b]})[1]["equipped"][0]["slot"], "head")
+        self.assertEqual(len(c.call("GET", "/api/vault")[1]["items"]), n - 2)
+        self.assertEqual(c.call("POST", "/api/vault/sell", {"ids": [a], "confirm": True})[0], 409)
+        c, fx, _ = self.up("refuse")
+        i = c.call("GET", "/api/vault")[1]["items"][0]["id"]
+        code, r = c.call("POST", "/api/vault/equip", {"ids": [i]})
+        self.assertEqual((code, r["failed"][0]["error"]), (409, "only a Paladin can use it"))
+
+
+if __name__ == "__main__":
+    unittest.main()

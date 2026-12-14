@@ -53,7 +53,7 @@ func questsFixture(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	class := "Paladin"
-	if q.Get("class") == "sorceress" {
+	if q.Get("class") == "sorceress" || q.Get("class") == "" && r.Referer() == "" && fxClass == "sorceress" {
 		class = "Sorceress"
 	}
 	k := variant + "/" + class
