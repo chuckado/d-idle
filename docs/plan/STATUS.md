@@ -587,6 +587,7 @@
 | uipubclean | proposed | - | `ui/tools/mac.sh`<br>`ui/tools/verify_pubcache.py`<br>`ui/tools/test_verify_pubcache.py`<br>`docs/ui-build.md` | - |
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
+| projreview | proposed | - | `docs/research/project-review-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -646,6 +647,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 36d2ac774 12-13 22:21 `Merge agent/projreview: projreview: Fable whole-project review, owner decisions recorded` (projreview)
 - 0c00ffe46 12-13 21:56 `Merge agent/rcpair: rcpair: focused and unfocused H.264 vs MJPEG pair with the real picture` (rcpair)
 - e316126f1 12-13 21:24 `Merge agent/rcfinal: rcfinal: final RC video check with the real game picture, H.264 vs MJPEG` (rcfinal)
 - e2f34e2e7 12-13 21:04 `Merge agent/uipubclean: uipubclean: clean locked pub cache for release builds, hash verifier, manifest` (uipubclean)
@@ -655,5 +657,4 @@
 - 6a247b838 12-13 20:48 `Merge agent/uifixture3: uifixture3: fixtures serve /api/automation and /api/unlocks/next by default` (uifixture3)
 - cea3c6eac 12-13 20:48 `Merge agent/h264prod-go: h264prod-go: contract 1.7, /stream.h264 wired, --watch-video-codec auto, ffmpeg discovery and packaging hook` (h264prod-go)
 - 0c09162af 12-13 20:47 `Merge branch 'main' into uifixture3` (-)
-- 34e7127b9 12-13 20:47 `Merge branch 'main' into h264prod-go` (-)
 <!-- statusgen:end -->
