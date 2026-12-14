@@ -110,6 +110,26 @@ jobs:
         if: steps.scope.outputs.code == 'true'
         run: tools/ci/scripts.sh
 
+  # Area tests (docs/research/areas-proposal-2026-12-14.md, card areavault-ci). For each closed area of tools/areas/rules.tsv
+  # that the diff touches: the area's own vet and short tests, no game tables, one package at a time. NON-BLOCKING while
+  # the pilot runs: continue-on-error, no job needs it and notify-failure does not watch it. The `test` job stays the gate.
+  area-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.3"
+      - name: Closed areas the diff touches (tools/areas/ci.sh)
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: tools/areas/ci.sh
+
   release:
     needs: [checks, test]
     if: startsWith(github.ref, 'refs/tags/v')

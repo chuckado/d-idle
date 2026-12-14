@@ -11,13 +11,17 @@ labels:
   - lane-ops
 milestone: m-10
 dependencies:
-  - TASK-74489
+  - TASK-74492
 priority: medium
 ordinal: 68793000
 card: "areavault-ci"
 branch: agent/areavault-ci
 lane: next
 verified: U
+result: "Code done offline; the job has not run on GitHub yet (box 4 open, not verified). Job area-tests in .github/workflows/ci.yml: continue-on-error, no job needs it, notify-failure does not watch it; it runs tools/areas/ci.sh, which for each closed area the diff touches runs python3 -I tools/areas/area.py test (go vet, short tests without game tables, -p 1, then ./tools/areas). Run here: BASE=HEAD prints 'the diff ... does not touch it' and exits 0; no base runs bot/vault (12 s) and exits 0; GO=/bin/false makes area.py test exit 1. TestAreaJobIsInCIAndNonBlocking passes and fails when continue-on-error is removed (mutation run). The workflow file parses as YAML with jobs checks, crossbuild, test-windows, test, area-tests, release, notify-failure. One row added to docs/ci.md."
+evidence: "go test ./tools/areas ok; mutation M7 'job area-tests is not continue-on-error'; tools/areas/ci.sh rc 0 both ways; area.py test with GO=/bin/false rc 1"
+partial: true
+partial_reason: "box 4 needs the first run of the job on GitHub after the merge; the coordinator records the run id and closes the card"
 owns:
   - ".github/workflows/ci.yml"
   - "tools/areas/ci.sh"
@@ -35,8 +39,8 @@ Why: the lanes plan scopes CI by lane and keeps the Go lanes on the whole-repo j
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 TestAreaJobIsInCIAndNonBlocking passes: ci.yml has job area-tests with continue-on-error, it runs tools/areas/ci.sh, no job needs it
-- [ ] #2 BASE=$(git rev-parse HEAD) tools/areas/ci.sh prints that the diff does not touch bot/vault and exits 0; with BASE unset it runs the area and exits 0
-- [ ] #3 GO=/bin/false python3 -I tools/areas/area.py test bot/vault exits 1 (a failing test run is reported)
+- [x] #1 TestAreaJobIsInCIAndNonBlocking passes: ci.yml has job area-tests with continue-on-error, it runs tools/areas/ci.sh, no job needs it
+- [x] #2 BASE=$(git rev-parse HEAD) tools/areas/ci.sh prints that the diff does not touch bot/vault and exits 0; with BASE unset it runs the area and exits 0
+- [x] #3 GO=/bin/false python3 -I tools/areas/area.py test bot/vault exits 1 (a failing test run is reported)
 - [ ] #4 First run of the job on GitHub recorded in result: (run id, duration, verdict)
 <!-- AC:END -->
