@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"strings"
 	"time"
+
+	"d2lod-bot/internal/nav"
 )
 
 // Opts tunes one run. Zero values take the defaults below.
@@ -599,31 +601,27 @@ const (
 	anchorProgress    = 30
 )
 
-// gotoAnchor walks to p, re-issuing the walk while each failed attempt still made progress (act2summoner, run
-// 20261213-144314: the Paladin walk in area 74 ran into the 2 minute cap and the run gave up on the Summoner).
+// gotoAnchor walks to p, re-issuing the walk while each failed attempt still moved the hero (act2summoner, run
+// 20261213-144314: the Paladin walk in area 74 ran into the 2 minute cap and the run gave up on the Summoner). The
+// retry stops when the hero left the level (a pocket escape to town ends in nav.ErrLevelChanged: p means nothing there),
+// on an error that no walk fixes (dead, aborted, not in game) and when the walk did not move the hero at all. Moved
+// counts in any direction: a pad hop or a way round an arm of the maze can end farther from p in a straight line
+// (review 2026-12-13 M5); anchorWalkRetries bounds it.
 func (r *runner) gotoAnchor(ctx context.Context, p Pt) error {
+	v0, _ := r.w.View(ctx)
 	err := r.a.GoTo(ctx, p)
 	for i := 0; err != nil && i < anchorWalkRetries && ctx.Err() == nil && !r.overdue(); i++ {
-		before, ok := r.distTo(ctx, p)
-		if !ok {
+		if errors.Is(err, nav.ErrLevelChanged) || errors.Is(err, nav.ErrDead) || errors.Is(err, nav.ErrAborted) || errors.Is(err, nav.ErrNotInGame) {
 			break
 		}
-		if err = r.a.GoTo(ctx, p); err == nil {
+		v, verr := r.w.View(ctx)
+		if verr != nil || v.Dead || v.Area != v0.Area || v.Pos.Dist(v0.Pos) < anchorProgress {
 			break
 		}
-		if after, ok := r.distTo(ctx, p); !ok || before-after < anchorProgress {
-			break
-		}
+		v0 = v
+		err = r.a.GoTo(ctx, p)
 	}
 	return err
-}
-
-func (r *runner) distTo(ctx context.Context, p Pt) (int, bool) {
-	v, err := r.w.View(ctx)
-	if err != nil {
-		return 0, false
-	}
-	return v.Pos.Dist(p), true
 }
 
 // locate finds the boss: look, walk to the preset stand point, look, walk to the hint, look, explore, look.
