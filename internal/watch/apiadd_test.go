@@ -39,8 +39,8 @@ func TestConfigCarriesContract(t *testing.T) {
 	for _, class := range []string{"sorceress", "paladin"} {
 		r := newRig(t, class)
 		b := r.get("/api/config", nil).Body.Bytes()
-		if got := jsonPath(t, b, "contract"); got != "1.6" {
-			t.Errorf("%s: contract %v, want 1.6", class, got)
+		if got := jsonPath(t, b, "contract"); got != "1.7" {
+			t.Errorf("%s: contract %v, want 1.7", class, got)
 		}
 		if got := jsonPath(t, b, "contractMin"); got != "1.0" {
 			t.Errorf("%s: contractMin %v", class, got)

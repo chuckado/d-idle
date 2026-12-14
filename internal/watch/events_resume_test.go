@@ -168,7 +168,7 @@ func TestEventsOldContractClientStillParses(t *testing.T) {
 			}
 		}
 	}
-	if Contract != "1.6" || ContractMin != "1.0" {
+	if Contract != "1.7" || ContractMin != "1.0" {
 		t.Errorf("contract %s/%s", Contract, ContractMin)
 	}
 }
