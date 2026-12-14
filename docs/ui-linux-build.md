@@ -1,6 +1,6 @@
 # Building the Flutter UI on Linux x86_64
 
-> status: prepared, nothing built (card uilinux, TASK-74457). Plan: [ui-all-platforms-scope-2026-12-14](research/ui-all-platforms-scope-2026-12-14.md) card 2. Tags: V = checked this session, U = unverified. Owner decisions 2026-12-14: system libmpv + GTK3 first, bundle folder `bin/didle-ui/`, non-blocking CI at first, Linux x86_64 only.
+> status: built and run once under Xvfb on the worker host (card uilinux2, TASK-74460); prepared by card uilinux, TASK-74457. Plan: [ui-all-platforms-scope-2026-12-14](research/ui-all-platforms-scope-2026-12-14.md) card 2. Tags: V = checked this session, U = unverified. Owner decisions 2026-12-14: system libmpv + GTK3 first, bundle folder `bin/didle-ui/`, non-blocking CI at first, Linux x86_64 only.
 
 ## Where the Flutter SDK is (V, 2026-12-14)
 `ui/.flutter-version` pins 3.50.3. No Flutter or Dart SDK exists on the small dev box or on the worker host (`ls -d ~/flutter* ~/.local/flutter* ~/sdk* ~/.puro ~/development` and `which flutter dart`, both machines: nothing; `~/.flutter` on the small dev box is a 98-byte tool-settings file). The only SDK is the lab Mac's (`docs/ui-build.md`). So `ui/linux/` was NOT generated and `pubspec.yaml`/`pubspec.lock` were NOT changed (a pubspec dependency without a matching lock breaks `flutter pub get --enforce-lockfile` in the Mac `check`).
@@ -37,8 +37,17 @@ Feed it the fixture viewer (`go run ./tools/uishots serve` behind `ui/tools/sspr
 ## CPU gate under Xvfb
 The Mac gates (idle CPU at most 10 percent, RSS at most 250 MB) are not enforced on Linux under Xvfb: it has software GL (llvmpipe) and no vsync, so frame cost is not the cost on a real GPU. Numbers measured there are INFO only. They become HARD only after one run on a real GPU machine (scope card 13). A Linux `measure` (read `/proc/<pid>/stat` and `status`) does not exist yet.
 
+## Result of the first build (card uilinux2, 2026-12-14, V = done on the worker host)
+- SDK: `~/flutter-3.50.3` (V). `flutter create --platforms=linux --project-name didle_ui --org com.didle .` added only `ui/linux/` (V); it also wrote `.idea`, `.metadata`, `README.md`, `didle_ui.iml`, `test/widget_test.dart` (deleted) and downgraded `vector_math` in the lock (reverted; the later `pub get` leaves it alone). `media_kit_libs_linux: 1.2.1` was accepted with media_kit 1.2.6; `pubspec.lock` gains only that package; `flutter pub get --enforce-lockfile` passes (V). The Mac `check` was not re-run (U).
+- `nice -n 19 flutter build linux --release`: 42 s wall at load about 21 on 16 cores, bundle 24 MB (`build/linux/x64/release/bundle/`: `didle_ui`, `lib/`, `data/`) (V).
+- Run under `tools/guirun.sh` against `uishots serve` behind `ssproxy.py` (V): all nine sections render (Live, Vault, Quests, Alerts, Journal, Hero, Characters, Orders, Settings; clicks on the sidebar work). libmpv.so.2 is mapped into the process, so the player initialises; the fixture has no H.264 stream, so real playback is U (the Live panel shows the stream-ended state).
+- Impeller (OpenGLES) runs under llvmpipe. Under Xvfb the app used about 400 to 550 MB RSS and several cores of software GL: INFO only, not a gate.
+- Finding 1, crash: `volume_controller` (a media_kit_video dependency) throws `std::runtime_error` from its plugin constructor when ALSA has no usable `default` mixer (scrubbed guirun environment, no sound server), so the whole app aborts at start. Test workaround: `ALSA_CONFIG_PATH` pointing at a file with `ctl.!default { type hw  card 1 }` (read-only mixer controls, no audio output). A headless or audio-less user would hit the same abort: needs a decision (drop or replace the plugin, or catch in a Linux runner patch). U: whether a normal desktop with a sound server is fine (expected yes).
+- Finding 2: with no window manager the keyboard letter shortcuts (L V Q ...) do nothing because the window never gets focus; mouse clicks work. Window default is 1280x720.
+- Not done: Mac `check` re-run, Linux `flutter test`/`analyze`, CI job, window title and application id edits (Step 3.4), install layout.
+
 ## UNVERIFIED
-- Everything above has not been run: no SDK, no `flutter create`, no build, no test, no window.
+- Steps 1 to 5 ran once (see the result above); the rest of this list is still open.
 - Flutter 3.50.3 on Linux: GTK/Xvfb start, GL under llvmpipe, text input (IME), HiDPI.
 - `media_kit_libs_linux` version and its resolution against media_kit 1.2.6; libmpv version spread across distros; H.264 playback (needs the bot to serve H.264, scope card 12).
 - Engine libs against the glibc 2.41 baseline of the bot bundle; exec bit and no-link handling of the update extractor for `bin/didle-ui/`.
