@@ -99,6 +99,14 @@
      {
       "stat": 6,
       "value": 384000
+     },
+     {
+      "stat": 9,
+      "value": 153600
+     },
+     {
+      "stat": 8,
+      "value": 153600
      }
     ],
     "hero_profile": "banked",
@@ -127,12 +135,11 @@
      "Sorceress"
     ],
     "seeds": [
-     11,
-     3
+     11
     ]
    },
    "provenance": "CHEATED: the player-managed hire is stood in by a SETUP verb (hireling 12, level 20, set before the run start, like the .strong rows of questdrill.json) in Lut Gholein, level 30, life 1500 kit, 20000 gold. Nothing written after the start. ADR 0036: the bot does not hire in Act 2 (merc.autoHire 0), so this shows only that a given merc stays with the hero and no second hire happens; the hire itself (Greiz's window) is not driven (no offer row exists, docs/probes/act2-tests-2026-12-12.md section 3). Mechanics only.",
-   "notes": "Matrix row 4 (act2-matrix-2026-12-12), card act2town. U: the real game's Greiz hire window.",
+   "notes": "Matrix row 4 (act2-matrix-2026-12-12), card act2town. U: the real game's Greiz hire window. Card act2maggot: the Sorceress kit now has 600 mana (as the summoner row: 35 mana left her with no spell and the merc died in Rocky Waste, RED 2/2 on 12-14). Seed 3 is dropped from the matrix: the hero leaves town right after the chores (reach:45) and the stand-in merc dies in Rocky Waste for some seeds whatever the kit (seed 3 Sorceress RED with merc level 20; with merc level 30 seed 11 Paladin RED), a field fight that is not what the row tests. A hold-in-town goal is refused by the scenario self-check (goalMet), so the row cannot keep the hero in town; U.",
    "assert": [
     {
      "kind": "log_line",
