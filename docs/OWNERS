@@ -466,6 +466,7 @@ docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38b
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
+docs/backlog-howto.md  credit-runner  fixeskey
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
@@ -1684,6 +1685,10 @@ release/release.json  credit-runner  rel018main
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
+tools/backlog/check.py  credit-runner  fixeskey
+tools/backlog/new_task.py  credit-runner  fixeskey
+tools/backlog/test_check.py  credit-runner  fixeskey
+tools/backlog/test_new_task.py  credit-runner  fixeskey
 tools/buildstamp.sh  credit-runner  buildstamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
