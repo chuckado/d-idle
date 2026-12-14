@@ -607,6 +607,7 @@
 | wizfix | proposed | - | `cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/webwizard.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard_test.go`<br>`cmd/didlebundle/webwizard_test.go` | - |
 | uilinux | proposed | - | `docs/ui-linux-build.md` | - |
 | uilaunch | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/libcheck.go`<br>`cmd/didlebundle/main.go` | - |
+| wimpv | proposed | - | `docs/research/windows-libmpv-licence-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -666,7 +667,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ea27c263a 12-14 12:22 `Merge agent/wimpv: Merge branch 'main' into wimpv` (wimpv)
 - a27f90f38 12-14 12:22 `Merge agent/uilinux: Merge branch 'main' into uilinux` (uilinux)
+- 4421f10f1 12-14 12:20 `Merge branch 'main' into wimpv` (-)
 - 802410843 12-14 12:20 `Merge branch 'main' into uilinux` (-)
 - 5d8ff80a4 12-14 12:18 `Merge agent/uilaunch: uilaunch: launcher starts the Flutter folder bundle bin/didle-ui/ on linux and windows` (uilaunch)
 - bd151526b 12-14 11:28 `Merge agent/andlog: Merge branch 'main' into andlog` (andlog)
@@ -674,6 +677,4 @@
 - c3cd70711 12-14 11:21 `Merge agent/uiscope: Merge branch 'main' into uiscope` (uiscope)
 - 1db25dd9c 12-14 11:19 `Merge branch 'main' into uiscope` (-)
 - 7570e4f2a 12-14 11:16 `Merge agent/wizfix: wizfix: expand ~ in wizard game path; hand the setup page a signed-in dashboard link` (wizfix)
-- 2ee2aa84c 12-14 09:39 `Merge agent/rel019: Merge branch 'main' into rel019` (rel019)
-- cb1e8c73e 12-14 09:38 `Merge branch 'main' into rel019` (-)
 <!-- statusgen:end -->
