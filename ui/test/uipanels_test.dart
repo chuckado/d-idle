@@ -284,12 +284,18 @@ void main() {
       );
       final m = ScopedLoader<UnlocksView>(() async => v)..seed(v);
       await host(tester, UnlocksPanel(model: m));
+      // collapsed: one summary line, the list is a click away
+      expect(find.text('Next unlock: Alerts, have 1 of 3'), findsOneWidget);
+      expect(find.textContaining('Auto potions'), findsNothing);
+      await tester.tap(find.text('Show all'));
+      await tester.pump();
+      expect(find.text('Hide list'), findsOneWidget);
       expect(find.textContaining('Auto potions: On'), findsOneWidget);
       expect(find.textContaining('Auto vendor: Locked'), findsOneWidget);
       expect(find.textContaining('Finish Act 1 once (1 of 3)'), findsOneWidget);
       expect(find.byKey(const ValueKey('unlock-bar-b')), findsOneWidget);
       expect(find.byKey(const ValueKey('unlock-bar-a')), findsNothing);
-      expect(find.textContaining('Next unlock: Alerts'), findsOneWidget);
+      expect(find.textContaining('Earned by a first death'), findsOneWidget);
       expect(UnlocksView(null, null).isEmpty, isTrue);
     },
   );

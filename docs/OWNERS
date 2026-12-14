@@ -2093,6 +2093,7 @@ ui/lib/panels/live.dart  credit-runner  uilive
 ui/lib/panels/live.dart  credit-runner  uipanels2
 ui/lib/panels/live.dart  credit-runner  uipolish3
 ui/lib/panels/live.dart  credit-runner  uiqafix
+ui/lib/panels/live.dart  credit-runner  uiunlocks
 ui/lib/panels/orders.dart  credit-runner  uiact
 ui/lib/panels/orders.dart  credit-runner  uipolish3
 ui/lib/panels/progress_panel.dart  credit-runner  flprogress
@@ -2113,6 +2114,7 @@ ui/lib/panels/shell.dart  credit-runner  fljournal
 ui/lib/panels/shell.dart  credit-runner  uipolish2
 ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/unlocks.dart  credit-runner  uipanels2
+ui/lib/panels/unlocks.dart  credit-runner  uiunlocks
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uiart
 ui/lib/panels/vault.dart  credit-runner  uifixes
@@ -2208,6 +2210,8 @@ ui/test/goldens/macos/live_error.png  credit-runner  uilive
 ui/test/goldens/macos/live_loading.png  credit-runner  uilive
 ui/test/goldens/macos/live_noquests.png  credit-runner  uilive
 ui/test/goldens/macos/live_noquests.png  credit-runner  uiqafix
+ui/test/goldens/macos/live_unlocks_1280.png  credit-runner  uiunlocks
+ui/test/goldens/macos/live_unlocks_800.png  credit-runner  uiunlocks
 ui/test/goldens/macos/progress_panel.png  credit-runner  flprogress
 ui/test/goldens/macos/shell_*.png  credit-runner  flalerts
 ui/test/goldens/macos/shell_*.png  credit-runner  fljournal
@@ -2245,6 +2249,7 @@ ui/test/live_support.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uiports
 ui/test/live_test.dart  credit-runner  uiqafix
+ui/test/live_unlocks_golden_test.dart  credit-runner  uiunlocks
 ui/test/live_view_test.dart  credit-runner  livegame
 ui/test/live_view_test.dart  credit-runner  uivideopolicy
 ui/test/orders_actions_test.dart  credit-runner  uiact
@@ -2273,6 +2278,7 @@ ui/test/token_handshake_test.dart  credit-runner  tokenfix
 ui/test/tripwire_test.dart  credit-runner  uitrip
 ui/test/uipanels_test.dart  credit-runner  uicontract16
 ui/test/uipanels_test.dart  credit-runner  uipanels2
+ui/test/uipanels_test.dart  credit-runner  uiunlocks
 ui/test/uipolish3_test.dart  credit-runner  uipolish3
 ui/test/vault_actions_test.dart  credit-runner  uipolish2
 ui/test/vault_golden_test.dart  credit-runner  fwvault

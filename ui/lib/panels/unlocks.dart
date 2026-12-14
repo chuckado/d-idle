@@ -8,28 +8,69 @@ import '../state/unlocks_model.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
 
-class UnlocksPanel extends StatelessWidget {
+/// One summary line (the next unlock and its progress) with the full list one PanelButton click away. Collapsed on open.
+class UnlocksPanel extends StatefulWidget {
   const UnlocksPanel({super.key, required this.model});
   final ScopedLoader<UnlocksView> model;
 
   @override
+  State<UnlocksPanel> createState() => _UnlocksPanelState();
+}
+
+class _UnlocksPanelState extends State<UnlocksPanel> {
+  bool _open = false;
+
+  /// "Next unlock: Alerts, have 1 of 3" (progress only when a locked row carries a count).
+  static String summary(UnlocksView v) {
+    AutoRow? row;
+    for (final r in v.rows) {
+      if (!r.unlocked && r.need > 0) {
+        if (v.next != null && r.title == v.next!.title) {
+          row = r;
+          break;
+        }
+        row ??= r;
+      }
+    }
+    final title = v.next?.title ?? row?.title;
+    if (title == null || title.isEmpty) {
+      final on = v.rows.where((r) => r.unlocked && r.active).length;
+      return 'No locked automation left, $on on';
+    }
+    return 'Next unlock: $title${row == null ? '' : ', have ${row.have} of ${row.need}'}';
+  }
+
+  @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: model,
+    listenable: widget.model,
     builder: (c, _) {
-      final v = model.value;
+      final v = widget.model.value;
       if (v == null || v.isEmpty) return const SizedBox.shrink();
       final t = TokenScope.of(c);
       return CardBox(
         label: 'Automation',
         children: [
-          const Heading('Automation'),
-          for (final r in v.rows) _row(t, r),
-          if (v.next != null)
-            Line(
-              'Next unlock: ${v.next!.title}${v.next!.teaser.isEmpty ? '' : '. ${v.next!.teaser}'}${v.next!.price > 0 ? ' (costs ${v.next!.price})' : ''}',
-              dim: true,
-              small: true,
-            ),
+          Row(
+            children: [
+              Expanded(child: Line(summary(v), small: true)),
+              SizedBox(width: t.space('x2')),
+              PanelButton(
+                _open ? 'Hide list' : 'Show all',
+                () => setState(() => _open = !_open),
+                semanticLabel: _open ? 'Hide the automation list' : 'Show every automation and whether it is on, off or locked',
+              ),
+            ],
+          ),
+          if (_open) ...[
+            SizedBox(height: t.space('x2')),
+            for (final r in v.rows) _row(t, r),
+            if (v.next != null && v.next!.teaser.isNotEmpty)
+              Line(
+                '${v.next!.teaser}${v.next!.price > 0 ? ' (costs ${v.next!.price})' : ''}',
+                dim: true,
+                small: true,
+              ),
+          ],
         ],
       );
     },
