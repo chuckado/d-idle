@@ -1020,6 +1020,7 @@ experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
 experiments/uifair  credit-runner  uifair
 internal/admit/admit.go  credit-runner  land019lean
+internal/admit/admit_test.go  credit-runner  earnedpicker
 internal/agency  credit-runner  w-barb019c
 internal/agency/  credit-runner  capbotrule
 internal/agency/buildrules_test.go  credit-runner  capdata3
@@ -1109,6 +1110,7 @@ internal/bot/failsafe_test.go  credit-runner  flakeclear
 internal/bot/fakes_test.go  credit-runner  act2fixes
 internal/bot/fakes_test.go  credit-runner  flakeclear
 internal/bot/fakes_test.go  credit-runner  tyrbot
+internal/bot/farmmodel_test.go  credit-runner  earnedpicker
 internal/bot/fieldstall.go  credit-runner  wiredeliv
 internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
@@ -1505,6 +1507,7 @@ internal/plandata/actgates.json  credit-runner  w-barb019d
 internal/plandata/actgates_test.go  credit-runner  w-barb019
 internal/plandata/actgates_test.go  credit-runner  w-barb019c
 internal/plandata/actgates_test.go  credit-runner  w-barb019d
+internal/plandata/admission.json  credit-runner  earnedpicker
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019c
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019d
