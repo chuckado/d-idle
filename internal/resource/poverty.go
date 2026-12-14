@@ -165,6 +165,17 @@ func ManaBuy(need int, t Tuning) ManaBuyRule {
 	return ManaBuyRule{}
 }
 
+// ManaBuyFor is ManaBuy for a hero of a build at a character level: a build of little mana use whose mana skills are not
+// open yet (ManaSkillsOpen) buys no mana potion at all, so a clvl 16 Paladin keeps its gold for healing and the portal
+// scroll (Andariel stall 2026-12-10: gold 22 to 26 at the end, mana potions bought for a Paladin).
+func ManaBuyFor(need int, build string, level int, t Tuning) ManaBuyRule {
+	r := ManaBuy(need, t)
+	if need < 2 && !ManaSkillsOpen(build, level) {
+		r.Allow = false
+	}
+	return r
+}
+
 // ForPlan adapts the rule to the player's own belt plan. A mana column the player chose (a non-default spec) is filled
 // for any class, as PlanBuys does, but healing still comes first and the kit stays affordable: the healing floor is
 // capped at what the plan's healing columns hold (healingCap; 0 for an all-mana belt, which asks for none), and the

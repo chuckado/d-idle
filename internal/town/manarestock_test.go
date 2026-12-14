@@ -54,7 +54,7 @@ func TestCasterPoorBuysNoManaAndLogs(t *testing.T) {
 // A second build: the Barbarian has no mana column, so the visit is the old healing fill and logs nothing about mana.
 func TestMeleeBuildUnchangedByManaRestock(t *testing.T) {
 	rep, log := restockVisit(t, d2.Barbarian, 300, 6)
-	if boughtLike(rep, "Mana") != 0 || boughtLike(rep, "Healing") < 3 {
+	if boughtLike(rep, "Mana") != 0 || boughtLike(rep, "Healing") < 2 { // 3 before the potion spend cap (town.potionSpendPct 70) kept 30 percent of 300 gold
 		t.Fatalf("barbarian bought %v", rep.Bought)
 	}
 	if strings.Contains(log, "mana") && strings.Contains(log, "restocked") || strings.Contains(log, "caster:") {
