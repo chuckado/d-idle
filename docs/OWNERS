@@ -374,6 +374,7 @@ cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
 cmd/didlepack/  credit-runner  uisign
 cmd/didlepack/ui.go  credit-runner  updharden
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
+cmd/h264serve  credit-runner  h264proto
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
@@ -863,6 +864,7 @@ docs/research/gate-conflicts-owner-2026-12-12.md  credit-runner  gateown2
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidfix
 docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
+docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
 docs/research/levelplan-four-classes-sme-2026-12-11.md  credit-runner  lp4sme
@@ -980,6 +982,7 @@ docs/watch.md  credit-runner  apislice1
 docs/watch.md  credit-runner  apisse
 experiments/flutter-mac/**  live-agent  macrerun
 experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
+experiments/h264proto  credit-runner  h264proto
 experiments/macrerun/**  live-agent  macrerun
 experiments/raylib-mac/**  credit-runner  raylibmac
 experiments/slint-mac/**  live-agent  macrerun
@@ -1635,6 +1638,7 @@ internal/watch/glance.go  credit-runner  watchapi2
 internal/watch/glance.go  live-agent  wpark
 internal/watch/glance_test.go  credit-runner  uigo
 internal/watch/glance_test.go  live-agent  wpark
+internal/watch/h264  credit-runner  h264proto
 internal/watch/http_view.go  credit-runner  apiresume
 internal/watch/http_view.go  credit-runner  apisse
 internal/watch/http_view_test.go  credit-runner  apisse
