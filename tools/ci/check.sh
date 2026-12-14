@@ -55,6 +55,10 @@ python3 -I tools/darklaunch/test_check.py >/dev/null 2>&1 || bad "tools/darklaun
 python3 -I tools/ci/docs_hygiene.py || fail=1
 python3 -I tools/ci/test_docs_hygiene.py >/dev/null 2>&1 || bad "tools/ci/test_docs_hygiene.py"
 
+# --- lane manifest (tools/lanes/lanes.tsv): every tracked or changed file has one lane (FAIL); two code lanes in a branch and a card label that differs from its owns: lane (WARN) ---
+python3 -I tools/lanes/check.py || fail=1
+python3 -I tools/lanes/test_check.py >/dev/null 2>&1 || bad "tools/lanes/test_check.py"
+
 # --- contracts: headers, requirements, knob citations (docs/process/contracts-after-openspec.md 3.8) ---
 python3 -I tools/contracts/check.py || fail=1
 python3 -I tools/contracts/test_check.py >/dev/null 2>&1 || bad "tools/contracts/test_check.py"

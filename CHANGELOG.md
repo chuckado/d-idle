@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- lanemanifest: enforced lane manifest, check.py with tests, wired into check.sh <!--sg:agent/lanemanifest-->
 - lanedec2: the card owns the three new card files <!--sg:agent/lanedec2-->
 - lanes: owner decisions 2026-12-14 recorded (lanedec-01..11 Done), first pilot cards To Do, red-main source verified <!--sg:agent/lanes-->
 - uidepsfix: DEPENDENCIES.md stale lines, owner decisions, hangul absent from app <!--sg:agent/uidepsfix-->
