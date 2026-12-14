@@ -229,6 +229,8 @@ evid.threat-dodge	Paladin	30	145	29	-	-	0	88cb1fe7f639
 evid.threat-dodge	Sorceress	30	145	29	-	-	0	6d873683a36d
 flail.areachanges	Paladin	17	80	16	-	-	0	25c24e0c2212
 flail.areachanges	Sorceress	17	80	16	-	-	0	525cf5e312c0
+gate.sanctuary.resist0	Sorceress	26	125	25	-	-	0	2f7adb6568c1
+gate.sanctuary.resist30	Sorceress	26	125	25	-	-	0	669452ac347c
 heal.town	Paladin	10	45	9	-	-	0	85d1629a4003
 heal.town	Sorceress	10	45	9	-	-	0	fa0739df57b9
 input.cast-point-lands	Paladin	18	85	17	-	-	0	ab398261e56d

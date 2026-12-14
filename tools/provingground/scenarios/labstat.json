@@ -1,0 +1,230 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "gate.sanctuary.resist30",
+   "title": "Sanctuary farm row gate, Sorceress clvl 26, cube and staff held, Radament done, Duriel untouched: resists 30/30/30",
+   "kind": "behaviour",
+   "tier": "nightly",
+   "covers": [
+    "hook.farm"
+   ],
+   "touches": [
+    "internal/bot/plan_gate.go",
+    "internal/plandata/"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 40,
+    "rooms_up": true,
+    "level": 26,
+    "gold": 6000,
+    "waypoints": [
+     1
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 9,
+      "word": 1
+     },
+     {
+      "record": 4,
+      "word": 8209
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     },
+     {
+      "code": "box",
+      "where": "pack"
+     },
+     {
+      "code": "hst",
+      "where": "pack"
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "mp1",
+     "mp1"
+    ],
+    "skills": [
+     {
+      "skill": 54,
+      "points": 1
+     }
+    ],
+    "resists": {
+     "fire": 30,
+     "cold": 30,
+     "lightning": 30
+    }
+   },
+   "trigger": {
+    "goals": "reach:28",
+    "knobs": {
+     "town.plan": 5,
+     "town.bankFirst": 0,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 4
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "provenance": "CHEATED SETUP (card labstat, mechanics only, never evidence about balance or what a played hero reaches): Act 2 start in Lut Gholein by the goto verb, level 26, gold, the Act 1 and Radament quest words, a Horadric Cube and an assembled Horadric Staff in the pack, one Teleport point (`debug points 54 1`, skills.txt) and, in the resist-30 row, +30 fire, cold and lightning resist through the fork's `debug stat 39 41 43` (pre.resists). All before the run start; nothing written after the start.",
+   "notes": "Card labstat. Needs the fork binary with the resist extension (tag tyraeldoor-labstat); PG_D2D_BIN pinned to it. The pair differs only in pre.resists. U: the picker may choose another row than the Sanctuary even when the gate is met; the assert is on the farm picker line naming area 74.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "the hero stands in the Act 2 town"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^farm picker .*\\bchose=74\\b",
+     "min": 1,
+     "why": "the Sanctuary row is offered and picked: the gate holds with resists 30"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "gate.sanctuary.resist0",
+   "title": "Sanctuary farm row gate, Sorceress clvl 26, cube and staff held, Radament done, Duriel untouched: resists 0",
+   "kind": "behaviour",
+   "tier": "nightly",
+   "covers": [
+    "hook.farm"
+   ],
+   "touches": [
+    "internal/bot/plan_gate.go",
+    "internal/plandata/"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 40,
+    "rooms_up": true,
+    "level": 26,
+    "gold": 6000,
+    "waypoints": [
+     1
+    ],
+    "quests": [
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 9,
+      "word": 1
+     },
+     {
+      "record": 4,
+      "word": 8209
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     },
+     {
+      "code": "box",
+      "where": "pack"
+     },
+     {
+      "code": "hst",
+      "where": "pack"
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "mp1",
+     "mp1"
+    ],
+    "skills": [
+     {
+      "skill": 54,
+      "points": 1
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "reach:28",
+    "knobs": {
+     "town.plan": 5,
+     "town.bankFirst": 0,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 4
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "provenance": "CHEATED SETUP (card labstat, mechanics only, never evidence about balance or what a played hero reaches): Act 2 start in Lut Gholein by the goto verb, level 26, gold, the Act 1 and Radament quest words, a Horadric Cube and an assembled Horadric Staff in the pack, one Teleport point (`debug points 54 1`, skills.txt) and, in the resist-30 row, +30 fire, cold and lightning resist through the fork's `debug stat 39 41 43` (pre.resists). All before the run start; nothing written after the start.",
+   "notes": "Card labstat. Needs the fork binary with the resist extension (tag tyraeldoor-labstat); PG_D2D_BIN pinned to it. The pair differs only in pre.resists. U: the picker may choose another row than the Sanctuary even when the gate is met; the assert is on the farm picker line naming area 74.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Lut Gholein",
+     "min": 1,
+     "why": "the hero stands in the Act 2 town"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^farm picker .*\\bchose=74\\b",
+     "max": 0,
+     "why": "resists 0: the gate (min_resist 30) keeps the Sanctuary row out"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
