@@ -1,10 +1,11 @@
 ---
 id: TASK-74465
-title: "lanetags: code lane labels in the closed scheme"
-status: Proposed
+title: 'lanetags: code lane labels in the closed scheme'
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:38:00Z'
+updated_date: '2026-12-14T20:11:00Z'
 labels:
   - ops
   - chore

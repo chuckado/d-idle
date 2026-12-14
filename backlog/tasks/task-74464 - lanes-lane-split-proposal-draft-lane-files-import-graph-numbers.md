@@ -1,10 +1,11 @@
 ---
 id: TASK-74464
 title: 'lanes: lane split proposal, draft lane files, import-graph numbers'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:38:00Z'
+updated_date: '2026-12-14T20:11:00Z'
 labels:
   - docs
   - research
