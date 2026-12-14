@@ -953,6 +953,7 @@ docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity
 docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  h264prod-sign
+docs/ui-build.md  credit-runner  uipubclean
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
@@ -2350,6 +2351,7 @@ ui/tools/  credit-runner  uirc
 ui/tools/botsample.sh  credit-runner  uireal
 ui/tools/dartmcp-wrapper.sh  credit-runner  dartmcp
 ui/tools/mac.sh  credit-runner  h264prod-app
+ui/tools/mac.sh  credit-runner  uipubclean
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
@@ -2357,6 +2359,8 @@ ui/tools/replay.py  credit-runner  uifixture2
 ui/tools/replay.py  credit-runner  uifixture3
 ui/tools/test_replay.py  credit-runner  uifixture2
 ui/tools/test_replay.py  credit-runner  uifixture3
+ui/tools/test_verify_pubcache.py  credit-runner  uipubclean
 ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
+ui/tools/verify_pubcache.py  credit-runner  uipubclean
 # END GENERATED OWNERS
