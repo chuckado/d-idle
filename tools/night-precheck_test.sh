@@ -43,7 +43,7 @@ echo "next: no night state (x): nothing guessed"
 F
 printf '#!/bin/sh\necho "mergeq 1 1 1 1 alive"\n[ -z "$F_AGENT" ] || echo "andyrecert 2 2 1 1 alive"\n' > "$T/agents"
 printf '#!/bin/sh\ncase "$*" in *%%H%%M*) echo "${F_HM:-2305}" ;; *-d\\ tomorrow*) echo 2026-12-12 ;; *) echo 2026-12-11 ;; esac\n' > "$T/date"
-printf '#!/bin/sh\necho "{ \\"hash\\": \\"${F_CFG:-8d39e0c57491}\\" }"\n' > "$T/effcfg"
+printf '#!/bin/sh\necho "{ \\"hash\\": \\"${F_CFG:-d7bdc011c09b}\\" }"\n' > "$T/effcfg"
 chmod +x "$T/night.sh" "$T/morning.sh" "$T/agents" "$T/date" "$T/effcfg"
 run() { # env assignments in the caller
 	env PC_HOST=w PATH=$T/bin:$PATH PC_REPO=$T/r PC_WT=$T/wt PC_NIGHT=$T/night.sh PC_MORNING=$T/morning.sh PC_EFFCFG=$T/effcfg PC_DATE=$T/date PC_AGENTS=$T/agents \

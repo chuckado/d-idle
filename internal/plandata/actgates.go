@@ -149,6 +149,11 @@ func (g ActGate) WithLevel(n int) ActGate {
 	return g
 }
 
+// Levels returns the levels the gate wants without and with a living merc, with the staged retreat on or off.
+func (g ActGate) Levels(retreat bool) (noMerc, merc int) {
+	return g.levelFor(false, retreat), g.levelFor(true, retreat)
+}
+
 // LevelFor is the level the gate wants with or without a living merc, with the retreat on.
 func (g ActGate) LevelFor(mercAlive bool) int { return g.levelFor(mercAlive, true) }
 

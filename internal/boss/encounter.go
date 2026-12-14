@@ -52,6 +52,9 @@ type Encounter struct {
 	ChickenPct int `json:"chickenPct"`
 	// DrinkPct, when above 0, replaces the script's healing drink line (life percent) for this row; the knob boss.drinkPct wins over it.
 	DrinkPct int `json:"drinkPct,omitempty"`
+	// NoPotionRetreatPct, above 0, is the life percent under which the hero retreats while it holds no healing potion (it cannot drink,
+	// so the portal trip restocks; card andfix P1). It never lowers the line: the row's line and the crowd line still apply.
+	NoPotionRetreatPct int `json:"noPotionRetreatPct,omitempty"`
 	// OwnExitBudget, above 0, is how many runs of this boss the hero may end itself (town portal, chicken, town trip) before the
 	// quest board parks the chunk. 0 = no budget (Blood Raven has her own, knob brAttempts). A row may be a disabled stub:
 	// the budget is read without the tactic being on.
@@ -122,6 +125,9 @@ func (e *Encounter) retreatLine(v View) int {
 	line := e.RetreatPct
 	if e.CrowdN > 0 && e.CrowdRetreatPct > line && e.crowdAround(v) >= e.CrowdN {
 		line = e.CrowdRetreatPct
+	}
+	if e.NoPotionRetreatPct > line && v.Potions == 0 {
+		line = e.NoPotionRetreatPct
 	}
 	return line
 }
@@ -231,6 +237,9 @@ func (e Encounter) Validate() error {
 		if r <= 0 || i > 0 && r <= e.HoldRings[i-1] {
 			return fmt.Errorf("encounter %s: holdRings must be positive and rising", e.Boss)
 		}
+	}
+	if e.NoPotionRetreatPct < 0 || e.NoPotionRetreatPct > 100 {
+		return fmt.Errorf("encounter %s: noPotionRetreatPct %d out of range", e.Boss, e.NoPotionRetreatPct)
 	}
 	if e.CrowdRetreatPct < 0 || e.CrowdRetreatPct > 100 || e.CrowdN < 0 || e.MaxTopUps < 0 || e.ClearSliceMs < 0 {
 		return fmt.Errorf("encounter %s: crowd fields out of range", e.Boss)

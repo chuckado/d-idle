@@ -171,7 +171,8 @@ func (r *Runner) choresStep(ctx context.Context, snap *d2.Snapshot, c control) b
 				gap = townShopGap
 			}
 		}
-		if now.Sub(r.getLastTrip()) >= gap {
+		if now.Sub(r.getLastTrip()) >= gap && !r.tripCapHeld(plan, emergency, now) {
+			r.noteRoutineTrip(plan, emergency, now)
 			l.trip = &trip{plan: plan, returnTo: fieldArea(p), emergency: emergency}
 			r.noteRebuyTrip(plan, p.Gold)
 			prevTrip := r.getLastTrip()
@@ -2113,7 +2114,8 @@ func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
 	if emergency {
 		gap /= 4
 	}
-	return r.e.Clock.Now().Sub(r.getLastTrip()) >= gap, emergency
+	now := r.e.Clock.Now()
+	return now.Sub(r.getLastTrip()) >= gap && !r.tripCapHeld(plan, emergency, now), emergency
 }
 
 // ---- low life gate -------------------------------------------------------------------------------
