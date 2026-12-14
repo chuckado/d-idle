@@ -9,6 +9,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # H.264 live video (card h264prod-app): libmpv + FFmpeg through media_kit, VideoToolbox decode. Exact pins on purpose.
+  # Licences and the native libs: DEPENDENCIES.md section 2c. Only lib/state/media_kit_backend.dart and lib/main.dart import them.
+  media_kit: 1.2.6
+  media_kit_video: 1.3.1
+  # macOS libmpv/FFmpeg frameworks, the "video" flavour; LGPL builds (libmpv -Dgpl=false, FFmpeg without --enable-gpl).
+  media_kit_libs_macos_video: 1.1.4
 
 dev_dependencies:
   flutter_test:
