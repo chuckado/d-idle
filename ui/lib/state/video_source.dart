@@ -128,6 +128,7 @@ class H264Policy {
     this.stallAfter = const Duration(seconds: 4),
     this.healthyAfter = const Duration(seconds: 20),
     this.maxFails = 3,
+    this.stopGrace = const Duration(milliseconds: 500),
     this.backoff = const [
       Duration(seconds: 1),
       Duration(seconds: 2),
@@ -147,6 +148,11 @@ class H264Policy {
 
   /// Failures after a first picture before the panel gives up on H.264 for this visit.
   final int maxFails;
+
+  /// A hidden or minimized window stops the player only after this long: the lifecycle flaps (hidden then resumed within
+  /// 0.1 s) while the window opens, and each flap would otherwise open and cancel a stream on the server (V: two GETs 0.1 s
+  /// apart at launch on the lab Mac).
+  final Duration stopGrace;
 
   /// Reconnect delays by failure count (the last one repeats).
   final List<Duration> backoff;
@@ -180,7 +186,7 @@ class H264Model extends ChangeNotifier {
 
   H264Backend? _b;
   final _subs = <StreamSubscription<Object?>>[];
-  Timer? _openT, _stallT, _retryT, _healthyT;
+  Timer? _openT, _stallT, _retryT, _healthyT, _stopT;
   bool _visible = false, _shown = false, _disposed = false, _gaveUp = false;
   bool _everLive = false;
   int _fails = 0;
@@ -205,13 +211,21 @@ class H264Model extends ChangeNotifier {
   void _sync() {
     if (_disposed) return;
     if (!wanted) {
-      _stop();
-      reconnecting = false;
-      state = VideoState.stopped;
-      notifyListeners();
+      if (_b == null && _retryT == null) return _halt();
+      _stopT ??= Timer(policy.stopGrace, _halt);
       return;
     }
+    _stopT?.cancel();
+    _stopT = null;
     if (_b == null && _retryT == null) _start();
+  }
+
+  void _halt() {
+    _stopT = null;
+    _stop();
+    reconnecting = false;
+    state = VideoState.stopped;
+    notifyListeners();
   }
 
   void _start() {
@@ -290,7 +304,8 @@ class H264Model extends ChangeNotifier {
     _stallT?.cancel();
     _retryT?.cancel();
     _healthyT?.cancel();
-    _openT = _stallT = _retryT = _healthyT = null;
+    _stopT?.cancel();
+    _openT = _stallT = _retryT = _healthyT = _stopT = null;
     for (final s in _subs) {
       s.cancel();
     }

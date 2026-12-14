@@ -31,6 +31,9 @@ Map<String, String> mpvOptions({required bool macos}) => {
   'aid': 'no',
   // a dead server must not hang the open for mpv's default minute
   'network-timeout': '4',
+  // ffmpeg's HTTP layer otherwise probes with `Range: bytes=0-` and reopens, so the server sees two viewers per open (V: lab Mac,
+  // 2 GETs 0.1 s apart without this option); a live stream cannot seek anyway
+  'stream-lavf-o': 'seekable=0',
 };
 
 class MediaKitBackend implements H264Backend {

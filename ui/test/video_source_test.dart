@@ -242,6 +242,17 @@ void main() {
         await t.pump();
         final first = r.cur;
         r.m.update(shown: false);
+        await t.pump(const Duration(milliseconds: 400));
+        expect(
+          first.disposed,
+          isFalse,
+          reason: 'a flap inside the grace stops nothing',
+        );
+        r.m.update(shown: true);
+        await t.pump(const Duration(seconds: 1));
+        expect(r.made.length, 1);
+        r.m.update(shown: false);
+        await t.pump(const Duration(milliseconds: 600));
         expect(first.disposed, isTrue);
         expect(r.m.state, VideoState.stopped);
         expect(r.m.backend, isNull);
