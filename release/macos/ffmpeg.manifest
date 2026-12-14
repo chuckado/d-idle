@@ -1,0 +1,14 @@
+# The ffmpeg binary d.idle ships as bin/ffmpeg (H.264 encoder of the bot, VideoToolbox on the Mac). The release process builds
+# or fetches it, checks it against this pin and passes it to tools/macapp.sh --ffmpeg FILE. Never commit the binary.
+#
+# licence rule: LGPL build only. Configure line must NOT contain --enable-gpl or --enable-nonfree (macapp.sh refuses such a
+# file). That excludes libx264 and libx265 (GPL): the encoder on the Mac is h264_videotoolbox (OS hardware encoder), which
+# needs no GPL code. A GPL ffmpeg would make the shipped bundle a combined GPL work (source offer for the whole bundle).
+# LGPL duties that remain: ship the LGPL text and a source pointer for this exact build (licenses/ in the bundle), and keep
+# ffmpeg a separate executable (it is: the bot starts it as a process), so no relinking question arises.
+# H.264 patent licensing is separate from copyright licensing: ask counsel before a public release (docs/research/legal-note.md).
+url=https://REPLACE.example/ffmpeg-macos-arm64-lgpl.zip
+sha256=REPLACE_WITH_SHA256_OF_THE_EXTRACTED_FFMPEG_BINARY
+license=lgpl
+arch=arm64
+version=REPLACE

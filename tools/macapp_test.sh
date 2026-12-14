@@ -37,4 +37,8 @@ a=$("$here/macapp.sh" --dry-run --adhoc-test --launcher "$t/launcher" --menubar 
 case $a in *"--options runtime"*) fail "adhoc used the hardened runtime" ;; esac
 # the app is not in the games category (card trayquit: a games category made macOS treat the menu bar helper as a game)
 grep -q "public.app-category.utilities" release/macos/Info.plist.in && ! grep -q 'app-category.games' release/macos/Info.plist.in || { echo "macapp_test: Info.plist.in category must be utilities"; exit 1; }
+# --ffmpeg: copied to bin/ffmpeg in the bundle copy before the stamp; a placeholder pin is refused outside --adhoc-test
+f="$t/ffmpeg"; printf 'x' > "$f"
+o=$(MACSIGN_IDENTITY="$id" "$here/macapp.sh" --dry-run --launcher "$t/launcher" --menubar "$t/menubar" --ffmpeg "$f" "$b") || fail "ffmpeg dry-run"
+case $o in *"cp $f "*"/bundle/bin/ffmpeg"*"chmod 755 "*"/bundle/bin/ffmpeg"*) ;; *) fail "ffmpeg not placed: $o" ;; esac
 echo "macapp_test: ok"
