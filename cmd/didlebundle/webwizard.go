@@ -33,8 +33,9 @@ type WebSetup struct {
 
 	mu    sync.Mutex
 	cur   Settings
-	done  bool   // a hero was saved; the form is closed
-	ready string // dashboard address, set once the launcher has planned the start
+	done  bool          // a hero was saved; the form is closed
+	ready string        // dashboard base address, set once the launcher has planned the start
+	token func() string // the dashboard access token (empty until d2bot wrote it); only /api/state hands it to the page
 	out   chan Settings
 }
 
@@ -68,9 +69,12 @@ func (s *WebSetup) Wait(ctx context.Context) (Settings, error) {
 }
 
 // Ready tells the page where the dashboard is, so the same tab can move on to it.
-func (s *WebSetup) Ready(dashboard string) {
+// token reads the access token (nil: none). The page is sent to the signed-in link only once the token is known, so the
+// dashboard never greets the player with "needs its token again". The token travels only in the state reply to the
+// loopback page (Host and Origin guarded) and is never logged.
+func (s *WebSetup) Ready(dashboard string, token func() string) {
 	s.mu.Lock()
-	s.ready = dashboard
+	s.ready, s.token = dashboard, token
 	s.mu.Unlock()
 }
 
@@ -157,8 +161,15 @@ type setupState struct {
 
 func (s *WebSetup) state(rw http.ResponseWriter, _ *http.Request) {
 	s.mu.Lock()
-	cur, done, ready := s.cur, s.done, s.ready
+	cur, done, ready, tok := s.cur, s.done, s.ready, s.token
 	s.mu.Unlock()
+	if ready != "" && tok != nil {
+		if t := strings.TrimSpace(tok()); t != "" {
+			ready = DashboardURL(ready, t)
+		} else {
+			ready = "" // not signed in yet: the page keeps polling
+		}
+	}
 	st := setupState{Classes: s.w.Classes, Default: s.w.DefaultCls, Game: cur.Game, Name: cur.Name,
 		Access: firstNonEmpty(cur.Access, AccessLoopback), Done: done, Ready: ready, Found: []gameView{}}
 	st.Class = s.w.DefaultCls
@@ -191,10 +202,11 @@ func readJSON(rw http.ResponseWriter, r *http.Request, v any) bool {
 
 // resolveGame checks what the player typed or picked. A zip is unpacked only when unpack is true (on save, not on check).
 func (s *WebSetup) resolveGame(in string, unpack bool) (gameView, error) {
-	dir := strings.Trim(strings.TrimSpace(in), `"'`)
-	if dir == "" {
+	typed := strings.Trim(strings.TrimSpace(in), `"'`)
+	if typed == "" {
 		return gameView{}, errors.New("Choose a game folder from the list, or type its path.")
 	}
+	dir := s.w.expandHome(typed)
 	if !s.w.IsDir(dir) && s.w.IsFile(dir) && strings.EqualFold(filepath.Ext(dir), ".zip") {
 		if !unpack {
 			return gameView{Dir: dir, OK: true, Zip: true, Summary: "A zip file; it will be unpacked into this program's data folder (the zip itself is not changed)."}, nil
@@ -206,7 +218,7 @@ func (s *WebSetup) resolveGame(in string, unpack bool) (gameView, error) {
 		dir = into
 	}
 	if !s.w.IsDir(dir) {
-		return gameView{}, fmt.Errorf("%s is not a folder or a .zip file on this computer.", dir)
+		return gameView{}, fmt.Errorf("%s is not a folder or a .zip file on this computer.", typed)
 	}
 	abs, err := filepath.Abs(dir)
 	if err != nil {
