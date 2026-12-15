@@ -1880,7 +1880,6 @@ internal/watch/web/vault.json  credit-runner  w-tidy1
 lanes/  credit-runner  laneui-claude
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
-lanes/bot/vault/CLAUDE.md  credit-runner  areavault-file
 lanes/coordinator/  credit-runner  coordrunbook
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
@@ -1902,7 +1901,6 @@ release/ui-pins.json  credit-runner  ui110-pins
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
-tools/areas/areafile_test.go  credit-runner  areavault-file
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
 tools/backlog/check.py  credit-runner  fixeskey
@@ -1915,7 +1913,6 @@ tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  redfix
 tools/ci/check.sh  credit-runner  rowmetrics
-tools/ci/check.sh  credit-runner  uiwirecheck
 tools/ci/docs_hygiene.py  credit-runner  utcdate
 tools/ci/ownscheck.py  credit-runner  utcdate
 tools/ci/test_windows_check.py  credit-runner  redfix
@@ -2589,11 +2586,9 @@ ui/tools/test_replay.py  credit-runner  uifixture2
 ui/tools/test_replay.py  credit-runner  uifixture3
 ui/tools/test_testkit.py  credit-runner  uisec2
 ui/tools/test_verify_pubcache.py  credit-runner  uipubclean
-ui/tools/test_wirecheck.py  credit-runner  uiwirecheck
 ui/tools/testkit.sh  credit-runner  uisec2
 ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uisec2
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 ui/tools/verify_pubcache.py  credit-runner  uipubclean
-ui/tools/wirecheck.py  credit-runner  uiwirecheck
 # END GENERATED OWNERS
