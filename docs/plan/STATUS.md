@@ -707,6 +707,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f64392c5b 12-14 23:56 `Merge agent/tables5: Merge branch 'main' into tables5` (tables5)
+- 6f4dcad82 12-14 23:55 `Merge branch 'main' into tables5` (-)
 - 8e58d3d85 12-14 23:54 `Merge agent/board-20261214e: Merge branch 'main' into board-20261214e` (board-20261214e)
 - d0b355f38 12-14 23:53 `Merge agent/capbot-close: Merge branch 'main' into capbot-close` (capbot-close)
 - ad6284179 12-14 23:52 `Merge branch 'main' into board-20261214e` (-)
@@ -715,6 +717,4 @@
 - 5ae93ba3f 12-14 23:42 `Merge agent/board-20261214d: board: boardd card carries the batch` (board-20261214d)
 - ff23230f1 12-14 23:33 `Merge agent/uiworkflow: Merge branch 'main' into uiworkflow` (uiworkflow)
 - 5ff5511c2 12-14 23:32 `Merge branch 'main' into uiworkflow` (-)
-- 7942fc02d 12-14 23:32 `Merge agent/cicheck: cicheck: run areas manifest check in hygiene, ops-link-test in scripts.sh` (cicheck)
-- 3d5c86609 12-14 23:15 `Merge agent/closec: Merge branch 'main' into closec` (closec)
 <!-- statusgen:end -->
