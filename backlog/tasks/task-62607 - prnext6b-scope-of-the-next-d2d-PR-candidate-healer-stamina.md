@@ -1,10 +1,11 @@
 ---
 id: TASK-62607
 title: 'prnext6b: scope of the next d2d PR candidate (healer stamina)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:19:00Z'
+updated_date: '2026-12-15T21:01:00Z'
 labels:
   - docs
   - research

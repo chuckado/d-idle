@@ -229,7 +229,6 @@
 | potionpol | in-progress | - | `docs/process/potion-spend-policy-proposal-2026-12-11.md` | - |
 | potionq | queued | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
 | stall6111 | queued | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
-| prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
 | rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
 | prnext7 | queued | - | `docs/research/prnext7-vendor-refresh-scope-2026-12-11.md` | - |
 | portable | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/agentrun.sh`<br>`tools/agentrun_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh` | - |
