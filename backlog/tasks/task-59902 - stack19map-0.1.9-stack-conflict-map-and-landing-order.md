@@ -1,10 +1,11 @@
 ---
 id: TASK-59902
 title: 'stack19map: 0.1.9 stack conflict map and landing order'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:11:00Z'
+updated_date: '2026-12-15T20:59:00Z'
 labels:
   - docs
   - research
