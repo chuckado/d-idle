@@ -23,6 +23,10 @@ on:
         description: "Build and verify only: no signing with the real key, no release"
         type: boolean
         default: true
+      ref:
+        description: "DRY RUN ONLY: build this branch name or 40-hex commit instead of the tag (empty = the tag, as before). The tag input stays the version label and must match release/release.json on that ref."
+        required: false
+        default: ""
       mac:
         description: "Also build, sign into the manifest and draft the macOS arm64 bundle (default: only when the variable DIDLE_MAC_ENABLED is true)"
         type: boolean
@@ -39,11 +43,54 @@ env:
   GO_VERSION: "1.27.3"
 
 jobs:
+  # Which commit the build jobs check out. The tag today; a branch or a 40-hex commit ONLY on a manual dry run with the input `ref`.
+  # One place validates it. A non-empty `ref` on a real run (dry_run false) fails here, a push event has no inputs, and the jobs
+  # that sign or publish (`mac-sign`, `sign`, `draft`) never use this ref: `sign` and `draft` are also skipped when `custom` is true.
+  ref:
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      ref: ${{ steps.pick.outputs.ref }}
+      custom: ${{ steps.pick.outputs.custom }}
+    steps:
+      - name: Pick the ref to build
+        id: pick
+        env:
+          RAW_TAG: ${{ inputs.tag || github.ref_name }}
+          EVENT: ${{ github.event_name }}
+          DRY: ${{ inputs.dry_run }}
+          RAW_REF: ${{ inputs.ref }}
+        run: |
+          set -eu
+          printf '%s' "$RAW_TAG" | grep -Eq '^didle-v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "tag must look like didle-vX.Y.Z" >&2; exit 1; }
+          ref="refs/tags/$RAW_TAG"
+          custom=false
+          if [ -n "$RAW_REF" ]; then
+            [ "$EVENT" = workflow_dispatch ] && [ "$DRY" = true ] || { echo "the ref input is honoured only on a manual dry run (dry_run true); refusing" >&2; exit 1; }
+            if printf '%s' "$RAW_REF" | grep -Eq '^[0-9a-f]{40}$'; then
+              ref="$RAW_REF"
+            else
+              printf '%s' "$RAW_REF" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]{0,199}$' || { echo "ref must be a branch name (letters, digits, . _ / -) or a 40-hex commit" >&2; exit 1; }
+              case "$RAW_REF" in
+                *..*|*//*|*/|*.|*.lock|*/.*) echo "ref is not a valid branch name" >&2; exit 1 ;;
+              esac
+              ref="refs/heads/$RAW_REF"
+            fi
+            custom=true
+            echo "DRY RUN: building $ref (version label $RAW_TAG)" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "custom=$custom" >> "$GITHUB_OUTPUT"
+
   # The macOS arm64 bundle. Runs on a macOS runner because codesign, the Mach-O check and the `didle --version` smoke need
   # one; the Go programs are built here natively (CGO off, same flags as `build`; a cross build on Linux would work too,
   # but the runner is up anyway and the binaries are then signed where they are built). Nothing here is signed with a
   # real key and nothing is published: the archive goes to the `build` job, which adds it to the manifest.
   mac:
+    needs: ref
     if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac) }}
     runs-on: macos-15
     timeout-minutes: 30
@@ -63,7 +110,7 @@ jobs:
 
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
-          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          ref: ${{ needs.ref.outputs.ref }}
           persist-credentials: false
 
       - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5  # v5.5.0
@@ -273,9 +320,9 @@ jobs:
           retention-days: 14
 
   build:
-    needs: [mac, mac-sign]
+    needs: [ref, mac, mac-sign]
     # `mac` is skipped when macOS is off: that must not skip the build. A failed mac job (when it ran) stops the release.
-    if: ${{ !cancelled() && vars.DIDLE_RELEASE_ENABLED == 'true' && needs.mac.result != 'failure' && needs['mac-sign'].result != 'failure' }}
+    if: ${{ !cancelled() && needs.ref.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && needs.mac.result != 'failure' && needs['mac-sign'].result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -305,7 +352,7 @@ jobs:
 
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
-          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          ref: ${{ needs.ref.outputs.ref }}
           persist-credentials: false
 
       - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5  # v5.5.0
@@ -599,8 +646,8 @@ jobs:
           retention-days: 14
 
   sign:
-    needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    needs: [ref, build]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.ref.outputs.custom != 'true' && vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: ubuntu-latest
     # No required reviewer is set on this environment today (V); the key is an environment secret, never a repository secret.
     environment: app-release
@@ -653,8 +700,8 @@ jobs:
           retention-days: 14
 
   draft:
-    needs: [build, sign]
-    if: ${{ !cancelled() && needs.build.result == 'success' && needs.sign.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    needs: [ref, build, sign]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.sign.result == 'success' && needs.ref.outputs.custom != 'true' && vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -706,6 +753,7 @@ jobs:
   # (didlepack --ui-dir) is a later card. Not run in CI yet (U). No third-party action: the Flutter SDK is a plain git clone
   # at the tag of ui/.flutter-version, its commit checked against release/ui-pins.json by tools/ui-ci-check.sh.
   ui-linux:
+    needs: ref
     if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && vars.DIDLE_UI_LINUX == 'true' }}
     continue-on-error: true
     runs-on: ubuntu-24.04
@@ -725,7 +773,7 @@ jobs:
             ca-certificates git curl unzip xz-utils python3 clang cmake ninja-build pkg-config libgtk-3-dev libmpv-dev
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
-          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.ref.outputs.ref }}
           persist-credentials: false
       - name: Flutter SDK at the pinned tag
         run: |
@@ -763,6 +811,7 @@ jobs:
           if-no-files-found: error
 
   ui-mac:
+    needs: ref
     if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && vars.DIDLE_UI_MAC == 'true' }}
     continue-on-error: true
     runs-on: macos-15
@@ -772,7 +821,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
-          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.ref.outputs.ref }}
           persist-credentials: false
       - name: Flutter SDK at the pinned tag
         run: |
@@ -816,6 +865,7 @@ jobs:
   # (docs/research/mac-ffmpeg-ci-step-2026-12-14.md). LGPL only, h264_videotoolbox, no external library. Unsigned here:
   # mac-sign signs bin/ffmpeg with the rest of the folder once a later card passes it to `mac`. Needs no secrets.
   ffmpeg-mac:
+    needs: ref
     if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && vars.DIDLE_UI_MAC == 'true' }}
     continue-on-error: true
     runs-on: macos-15
@@ -825,7 +875,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
-          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          ref: ${{ needs.ref.outputs.ref }}
           persist-credentials: false
       - name: Check the pin file
         run: bash tools/ffmpeg-pin-check.sh
