@@ -215,7 +215,6 @@ backlog/tasks/task-52602 - briefv2-owner-brief-v2-for-the-0.1.7-cut.md  credit-r
 backlog/tasks/task-52603 - cut019plan-0.1.9-stack-plan-merge-rehearsal-and-evidence-plan.md  credit-runner  docdrift2
 backlog/tasks/task-53100 - runfabort-Mac-soak-run-F-abort-diagnosis-and-run-G-plan.md  credit-runner  docdrift2
 backlog/tasks/task-54002 - capdata2-reorder-the-remaining-plan-tables-to-the-game.exe-skill-cap-0.1.9-hash-changing-held.md  credit-runner  capdata3
-backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md  credit-runner  cleanupfix
 backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md  credit-runner  uisdk
 backlog/tasks/task-69108*  credit-runner  flutterweek1
 backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md  credit-runner  uisdk
@@ -239,7 +238,6 @@ backlog/tasks/task-69118*  credit-runner  flutterweek1
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 backlog/tasks/task-74424 - h264proto-H.264-live-video-prototype.md  credit-runner  h264prod-go
 cmd/buildlint/  credit-runner  buildlint
-cmd/d2bot/  credit-runner  cleanupfix
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4

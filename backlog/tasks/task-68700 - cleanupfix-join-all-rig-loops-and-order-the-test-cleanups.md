@@ -1,10 +1,13 @@
 ---
 id: TASK-68700
-title: 'cleanupfix: ladderRig.Wait joins every loop; funwire, hallwire, proposewire and currency rig clean up in order'
-status: Proposed
+title: >-
+  cleanupfix: ladderRig.Wait joins every loop; funwire, hallwire, proposewire
+  and currency rig clean up in order
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:30:00Z'
+updated_date: '2026-12-15T21:10:00Z'
 labels:
   - bot
   - chore
