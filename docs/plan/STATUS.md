@@ -408,7 +408,6 @@
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
 | 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | tripprobe | proposed | - | `docs/research/flutter-tripwire-probes-2026-12-11.md`<br>`docs/research/data/flutter-tripwire/glow_summary.json`<br>`docs/research/data/flutter-tripwire/scale.json`<br>`docs/research/data/flutter-tripwire/win_1000x640_2x.png`<br>`docs/research/data/flutter-tripwire/win_1280x800_2x.png`<br>`ui/lib/probe/probe_app.dart`<br>`ui/lib/probe/probe_main.dart`<br>`ui/test/probe_text_test.dart`<br>`ui/test/probe_scale_test.dart`<br>`ui/tools/probe_run.py` | - |
-| g5tool2 | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | flakefix2 | proposed | - | `internal/viewport/stream.go`<br>`internal/viewport/viewport_test.go` | - |
 | redfix | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/windows-skip.txt`<br>`tools/ci/test_windows_check.py`<br>`tools/darklaunch/expiring.py`<br>`tools/darklaunch/test_expiring.py`<br>`tools/darklaunch/report.py`<br>`tools/ci/check.sh`<br>`tools/preflight-local.sh` | - |

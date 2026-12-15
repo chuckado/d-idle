@@ -782,7 +782,6 @@ docs/process/timing-audit-2026-12-11.md  credit-runner  timingaudit
 docs/process/update-drill-neo-install-steps-2026-12-10.md  credit-runner  drillsteps
 docs/process/update-drill-neo.md  credit-runner  drillfix
 docs/process/update-drill-neo.md  credit-runner  evidmask
-docs/process/update-drill-neo.md  credit-runner  g5tool2
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/process/worker-restart-plan-2026-12-11.md  credit-runner  workerplan
@@ -2191,10 +2190,8 @@ tools/uishots/main.go  credit-runner  uifixture2
 tools/uishots/plancheck.py  credit-runner  planrespecgold
 tools/uishots/serve.go  credit-runner  uifixture2
 tools/updatedrill-evidence.sh  credit-runner  evidmask
-tools/updatedrill-evidence.sh  credit-runner  g5tool2
 tools/updatedrill-evidence.sh  live-agent  g5tool
 tools/updatedrill-evidence_test.sh  credit-runner  evidmask
-tools/updatedrill-evidence_test.sh  credit-runner  g5tool2
 tools/updatedrill-evidence_test.sh  live-agent  g5tool
 tools/winsoak-win.ps1  credit-runner  winsmoke
 tools/winsoak.sh  credit-runner  winsmoke
