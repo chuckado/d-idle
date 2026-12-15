@@ -1808,10 +1808,8 @@ tools/morning.sh  credit-runner  nightharden
 tools/morning.sh  credit-runner  portable
 tools/morning.sh  credit-runner  portable2
 tools/morning.sh  credit-runner  rowmetrics
-tools/morning.sh  credit-runner  stallfreeze
 tools/morning_test.sh  credit-runner  nightharden
 tools/morning_test.sh  credit-runner  portable
-tools/morning_test.sh  credit-runner  stallfreeze
 tools/night-precheck.sh  credit-runner  andfix
 tools/night-precheck.sh  credit-runner  hashpinops
 tools/night-precheck.sh  credit-runner  nightfix
@@ -1845,7 +1843,6 @@ tools/provingground/andyrecert.sh  credit-runner  longrows
 tools/provingground/andyrecert.sh  credit-runner  nightharden
 tools/provingground/andyrecert.sh  credit-runner  paladintools
 tools/provingground/andyrecert.sh  credit-runner  portable
-tools/provingground/andyrecert.sh  credit-runner  stallfreeze
 tools/provingground/andyrecert.sh  credit-runner  tapseeds
 tools/provingground/andyrecert.sh  credit-runner  tapswitch
 tools/provingground/andyrecert.sh  credit-runner  w-barb019d
@@ -1944,9 +1941,7 @@ tools/provingground/scenarios/tiers.json  live-agent  engagefix
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/tiers.json  live-agent  slgear
 tools/provingground/stallwatch.sh  credit-runner  portable
-tools/provingground/stallwatch.sh  credit-runner  stallfreeze
 tools/provingground/stallwatch_test.sh  credit-runner  portable
-tools/provingground/stallwatch_test.sh  credit-runner  stallfreeze
 tools/provingground/testdata/rowmetrics  credit-runner  rowmetrics
 tools/soakvclock.sh  credit-runner  soakfreeze
 tools/soakvclock_test.sh  credit-runner  soakfreeze

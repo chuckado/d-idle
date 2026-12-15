@@ -1,10 +1,11 @@
 ---
 id: TASK-62604
 title: 'stallfreeze: fail a drain row whose virtual clock is frozen 10 minutes'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:03:00Z'
+updated_date: '2026-12-15T21:01:00Z'
 labels:
   - ops
   - chore
