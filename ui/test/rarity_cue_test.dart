@@ -89,7 +89,8 @@ void main() {
     }
     await t.pump(const Duration(milliseconds: 450));
     await t.pump();
-    expect(find.byKey(const ValueKey('rarity-name')), findsOneWidget);
-    expect(find.text('Rare'), findsOneWidget);
+    // Two copies since card vaultdetail: the detail pane (at once) and the tooltip (after 400 ms).
+    expect(find.byKey(const ValueKey('rarity-name')), findsNWidgets(2));
+    expect(find.text('Rare'), findsNWidgets(2));
   });
 }

@@ -12,6 +12,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fixtures.dart';
+import 'golden_guard.dart';
 
 Widget _app(VaultModel m, EffectsBudget b, {double? frozen}) => TokenScope(
   tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
@@ -50,7 +51,7 @@ void main() {
 
   Future<void> golden(WidgetTester t, String name) => expectLater(
     find.byType(VaultPanel),
-    matchesGoldenFile('goldens/${Platform.operatingSystem}/vault_$name.png'),
+    osGolden('goldens/${Platform.operatingSystem}/vault_$name.png'),
   );
 
   testWidgets('loading state', (t) async {
@@ -98,14 +99,15 @@ void main() {
       await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     }
     await t.pump(const Duration(milliseconds: 300));
+    // The detail pane (card vaultdetail) shows the card at once; the tooltip is the second copy after 400 ms.
     expect(
       find.textContaining('Item level'),
-      findsNothing,
-      reason: 'under 400 ms',
+      findsOneWidget,
+      reason: 'under 400 ms: the pane only',
     );
     await t.pump(const Duration(milliseconds: 150));
     await t.pump();
-    expect(find.textContaining('Item level'), findsOneWidget);
+    expect(find.textContaining('Item level'), findsNWidgets(2));
     await golden(t, 'tooltip_rare');
     await t.sendKeyEvent(LogicalKeyboardKey.escape);
     await t.pump();
