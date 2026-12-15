@@ -40,3 +40,9 @@ flutter:
           weight: 700
   shaders:
     - assets/shaders/glow.frag
+
+# Transitive of media_kit_video. Vendored 3.7.1 with a Linux fix: the stock plugin aborts the app at start
+# when ALSA has no mixer (third_party/volume_controller/PATCHED.md, docs/ui-linux-build.md).
+dependency_overrides:
+  volume_controller:
+    path: third_party/volume_controller
