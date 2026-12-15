@@ -1,10 +1,11 @@
 ---
 id: TASK-74437
 title: 'projreview: whole-project review, direction after the RC and how we work'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:04:00Z'
+updated_date: '2026-12-15T22:32:00Z'
 labels:
   - docs
   - research
