@@ -23,6 +23,7 @@ owns:
   - "tools/lab-mac-runner-remove.sh"
   - "tools/lab-mac-runner-remove_test.sh"
   - "docs/process/lab-mac-runner.md"
+  - "tools/ci/scripts.sh"
 exclusive: []
 contracts: []
 ---
