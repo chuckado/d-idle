@@ -169,7 +169,6 @@
 | decomp61c | in-progress | - | `docs/research/decomp61c-fire-hit-fix-2026-12-10.md`<br>`docs/upstream/drafts/sandraider-fire-hit.md`<br>`tools/emu/d61c_*`<br>`docs/research/data/decomp61c-*` | `fork-branch:didle/sandraider-firehit` |
 | decomp63 | in-progress | - | `docs/research/decomp63-radament-2026-12-10.md`<br>`docs/research/data/decomp63-search-run.txt`<br>`docs/research/data/decomp63-quest-hook-run.txt`<br>`docs/research/data/decomp63-death-run.txt`<br>`docs/research/data/decomp63-spawn-run.txt`<br>`tools/emu/d63_search.py`<br>`tools/emu/d63_quest_hook.py`<br>`tools/emu/d63_death.py`<br>`tools/emu/d63_spawn.py`<br>`tools/emu/d63_run.sh` | - |
 | shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md`<br>`docs/process/ship-digest.md` | - |
-| radfix | proposed | - | `internal/boss/act2.go`<br>`internal/quest/act2.go`<br>`internal/quest/state.go` | - |
 | durfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md` | - |
 | decomp65 | in-progress | - | `docs/research/decomp65-act2-staff-chain-2026-12-10.md`<br>`tools/emu/d65_*`<br>`docs/research/data/decomp65-*` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
@@ -292,7 +291,6 @@
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | waivers2 | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md`<br>`backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md` | - |
 | prnext5 | proposed | - | `docs/research/prnext5-imbue-2026-12-11.md`<br>`docs/upstream/drafts/imbue-*`<br>`tools/emu/pn5_*` | - |
-| radfix2 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-verification-addendum-2026-12-11.md` | - |
 | sockpath | proposed | - | `cmd/didlebundle`<br>`deploy/d2d-container` | - |
 | radverify2 | proposed | - | `docs/probes/radament-search-reverification-2026-12-11.md` | - |
 | nightcmds | proposed | - | `docs/process/night-2026-12-11-commands.md` | - |

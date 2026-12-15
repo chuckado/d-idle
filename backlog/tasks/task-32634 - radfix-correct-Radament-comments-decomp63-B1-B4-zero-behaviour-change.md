@@ -1,10 +1,11 @@
 ---
 id: TASK-32634
 title: 'radfix: correct Radament comments (decomp63 B1-B4), zero behaviour change'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:34:00Z'
+updated_date: '2026-12-15T20:44:00Z'
 labels:
   - bot
   - chore

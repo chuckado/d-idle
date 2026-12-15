@@ -679,7 +679,6 @@ docs/probes/quest-drill-matrix-2026-11-23.md  credit-runner  docdrift
 docs/probes/radament-search-rebase-addendum-2026-12-11.md  credit-runner  radfix3
 docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radverify2
 docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
-docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/recert-stall-diagnosis-2026-12-11.md  credit-runner  stall2
 docs/probes/recert-time-budget-2026-12-11.md  credit-runner  timebudget
@@ -1040,7 +1039,6 @@ docs/upstream/drafts/imbue-staff-mods.md  credit-runner  imbuetext2
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
-docs/upstream/drafts/radament-search.md  credit-runner  radfix2
 docs/upstream/drafts/radament-search.md  credit-runner  radfix3
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
@@ -1079,7 +1077,6 @@ internal/attempt/attempt_test.go  live-agent  w-brcount
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/boss/act2.go  credit-runner  durfix
-internal/boss/act2.go  credit-runner  radfix
 internal/boss/act2.go  credit-runner  summfix
 internal/boss/act2.go  pro-runner  durielhp
 internal/boss/act2_test.go  pro-runner  durielhp
@@ -1655,11 +1652,9 @@ internal/points/tables_test.go  credit-runner  capdata
 internal/points/tables_test.go  credit-runner  capdata2
 internal/points/tables_test.go  credit-runner  capdata3
 internal/power/  credit-runner  dlv-cleanup
-internal/quest/act2.go  credit-runner  radfix
 internal/quest/act3.go  credit-runner  act3portal
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/quest/hops.go  credit-runner  act3portal
-internal/quest/state.go  credit-runner  radfix
 internal/questboard  credit-runner  deathrules
 internal/questboard/  credit-runner  bosscap
 internal/questboard/  credit-runner  bosscapneeds
