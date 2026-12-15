@@ -641,7 +641,6 @@
 | lanelinktest | proposed | - | `tools/ci/scripts.sh` | - |
 | verifysweep2 | proposed | - | `backlog/tasks/` | - |
 | nightprep | proposed | - | `tools/night.sh`<br>`tools/night_test.sh` | - |
-| boardf | proposed | - | `backlog/tasks/` | - |
 | wirelines | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py` | - |
 | necrodefault | proposed | - | `internal/plandata/` | - |
 | necrocaps2 | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/` | - |

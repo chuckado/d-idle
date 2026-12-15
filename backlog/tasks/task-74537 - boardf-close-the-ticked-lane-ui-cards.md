@@ -1,11 +1,11 @@
 ---
 id: TASK-74537
 title: 'boardf: close the ticked lane-ui cards'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:59:00Z'
-updated_date: '2026-12-15T04:59:00Z'
+updated_date: '2026-12-15T05:54:00Z'
 labels:
   - docs
   - chore
