@@ -1,10 +1,13 @@
 ---
 id: TASK-74491
-title: 'areavault-knobs: vault knob list moves to internal/env/tuning_vault.go (no value changes)'
-status: In Progress
+title: >-
+  areavault-knobs: vault knob list moves to internal/env/tuning_vault.go (no
+  value changes)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:23:00Z'
+updated_date: '2026-12-15T01:16:00Z'
 labels:
   - bot
   - chore
