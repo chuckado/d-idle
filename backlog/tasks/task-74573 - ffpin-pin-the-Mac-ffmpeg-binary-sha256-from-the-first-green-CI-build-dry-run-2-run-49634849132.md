@@ -19,6 +19,7 @@ lane: now
 verified: U
 owns:
   - "release/macos/ffmpeg.manifest"
+  - "tools/ffmpeg-pin-check_test.sh"
 exclusive: []
 contracts: []
 ---
