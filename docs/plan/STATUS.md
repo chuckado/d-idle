@@ -293,7 +293,6 @@
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
-| ui110-launcher | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/openwait.go`<br>`docs/standalone-quickstart.md` | - |
 | ui110e | proposed | - | `release/macos/ffmpeg.manifest`<br>`tools/ffmpeg-pin-check.sh`<br>`tools/ffmpeg-pin-check_test.sh`<br>`docs/research/mac-ffmpeg-ci-step-2026-12-14.md` | - |
 | lanemsg | proposed | - | `lanes/MESSAGING.md` | - |
 | wirepin2 | proposed | - | `internal/watch/testdata/contract/`<br>`internal/watch/contract_test.go` | - |

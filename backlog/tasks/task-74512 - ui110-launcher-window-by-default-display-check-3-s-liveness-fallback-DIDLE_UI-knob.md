@@ -1,10 +1,13 @@
 ---
 id: TASK-74512
-title: 'ui110-launcher: window by default, display check, 3 s liveness fallback, DIDLE_UI knob'
-status: Proposed
+title: >-
+  ui110-launcher: window by default, display check, 3 s liveness fallback,
+  DIDLE_UI knob
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:25:00Z'
+updated_date: '2026-12-15T22:38:00Z'
 labels:
   - bot
   - feature

@@ -237,12 +237,10 @@ cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/background.go  credit-runner  openwait
 cmd/didlebundle/background_test.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  openwait
-cmd/didlebundle/main.go  credit-runner  ui110-launcher
 cmd/didlebundle/main.go  credit-runner  uigo2
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
-cmd/didlebundle/openwait.go  credit-runner  ui110-launcher
 cmd/didlebundle/openwait_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  openwait
 cmd/didlebundle/plan.go  live-agent  nophone
@@ -251,8 +249,6 @@ cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/didlebundle/uiaddr.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
-cmd/didlebundle/uiapp.go  credit-runner  ui110-launcher
-cmd/didlebundle/uiapp_test.go  credit-runner  ui110-launcher
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
 cmd/didlepack/  credit-runner  ui110packlinux
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
@@ -567,7 +563,6 @@ docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-macos.md  credit-runner  macdeploy
-docs/standalone-quickstart.md  credit-runner  ui110-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
