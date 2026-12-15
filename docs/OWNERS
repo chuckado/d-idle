@@ -251,16 +251,13 @@ cmd/d2bot/  credit-runner  cleanupfix
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
-cmd/d2bot/adapters.go  credit-runner  hcwire
 cmd/d2bot/autoallocwire.go  credit-runner  strfloor
 cmd/d2bot/autoallocwire_test.go  credit-runner  strfloor
 cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
-cmd/d2bot/boss.go  credit-runner  hcwire
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/boss.go  credit-runner  stageportalfix
 cmd/d2bot/boss.go  live-agent  w-brcount
-cmd/d2bot/bossstage.go  credit-runner  hcwire
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stageportalfix
 cmd/d2bot/bossstage_test.go  credit-runner  stageportalfix
@@ -274,7 +271,6 @@ cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
 cmd/d2bot/d2dbackend_test.go  credit-runner  timingwave2
 cmd/d2bot/d2dwire.go  credit-runner  stageportalfix
 cmd/d2bot/etherwire_test.go  credit-runner  timingwave2
-cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/ladder.go  credit-runner  h264prod-go
 cmd/d2bot/ladder.go  credit-runner  orderflake
 cmd/d2bot/ladder.go  credit-runner  orderproof
@@ -579,7 +575,6 @@ docs/merc-revive.md  credit-runner  mercplayer
 docs/merc-wire.md  credit-runner  earnedrogue
 docs/merc-wire.md  credit-runner  mercplayer
 docs/merc.md  credit-runner  w-mercprice
-docs/modevars.md  credit-runner  hcwire
 docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/  credit-runner  capdata
 docs/plan/data/  credit-runner  capdata2
@@ -1115,7 +1110,6 @@ internal/boss/boss_test.go  credit-runner  earnedreflex
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andfix
 internal/boss/encounter.go  credit-runner  andystage
-internal/boss/encounter.go  credit-runner  hcwire
 internal/boss/encounter.go  credit-runner  smithbudget
 internal/boss/encounter.go  credit-runner  stageportalfix
 internal/boss/encounter.go  credit-runner  townbuycure
@@ -1125,7 +1119,6 @@ internal/boss/encounters.json  credit-runner  andystage
 internal/boss/encounters.json  credit-runner  smithbudget
 internal/boss/encounters.json  credit-runner  townbuycure
 internal/boss/fake_test.go  credit-runner  earnedreflex
-internal/boss/hcwire_test.go  credit-runner  hcwire
 internal/boss/lines_test.go  credit-runner  andfix
 internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
@@ -1143,7 +1136,6 @@ internal/boss/sim_test.go  credit-runner  wseals
 internal/boss/stagecasts_test.go  credit-runner  stageportalfix
 internal/boss/summit.go  credit-runner  wstairs
 internal/boss/summit_test.go  credit-runner  wstairs
-internal/boss/types.go  credit-runner  hcwire
 internal/boss/types.go  credit-runner  stageportalfix
 internal/boss/waves.go  credit-runner  w-act5
 internal/boss/waves_test.go  credit-runner  w-act5
@@ -1159,7 +1151,6 @@ internal/bot/actallowed_test.go  credit-runner  act2summoner
 internal/bot/actgate.go  credit-runner  act2fixes
 internal/bot/actgate.go  credit-runner  act34auto
 internal/bot/actgate.go  credit-runner  andfix
-internal/bot/actgate.go  credit-runner  hcwire
 internal/bot/actgate.go  credit-runner  land019p7fix
 internal/bot/actgate.go  credit-runner  w-barb019d
 internal/bot/actgate_notables_test.go  credit-runner  land019p7fix
@@ -1174,7 +1165,6 @@ internal/bot/campsim_objects_test.go  credit-runner  w-act3
 internal/bot/campsim_objects_test.go  credit-runner  w-act3b
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/death.go  credit-runner  gatekn2
-internal/bot/death.go  credit-runner  hcwire
 internal/bot/denshuttle_test.go  credit-runner  gatekn2
 internal/bot/engaged.go  live-agent  engagefix
 internal/bot/engaged_test.go  live-agent  engagefix
@@ -1217,7 +1207,6 @@ internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/leveling.go  credit-runner  land019claim
 internal/bot/leveling.go  credit-runner  w-rogue
 internal/bot/loop.go  credit-runner  beltrefill
-internal/bot/loop.go  credit-runner  hcwire
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  probes
 internal/bot/loop.go  credit-runner  roamloop
@@ -1231,7 +1220,6 @@ internal/bot/mercclaim_test.go  credit-runner  earned-rogue2
 internal/bot/mercclaim_test.go  credit-runner  earnedrogue
 internal/bot/mercclaim_test.go  credit-runner  land019claim
 internal/bot/merchiregate_test.go  credit-runner  w-mercprice
-internal/bot/mode.go  credit-runner  hcwire
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
 internal/bot/observe.go  credit-runner  act2fixes
@@ -1392,7 +1380,6 @@ internal/combat/fight.go  credit-runner  wiredeliv
 internal/combat/fight.go  live-agent  engagefix
 internal/combat/fight.go  live-agent  palskills
 internal/combat/fighter.go  credit-runner  earnedreflex
-internal/combat/fighter.go  credit-runner  hcwire
 internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
 internal/combat/fighter.go  live-agent  engagefix
@@ -1408,7 +1395,6 @@ internal/combat/gearcheck_test.go  credit-runner  w-dualwield
 internal/combat/hammerspot.go  live-agent  palskills
 internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
-internal/combat/hcwire_test.go  credit-runner  hcwire
 internal/combat/mark.go  live-agent  barbsmelevers
 internal/combat/mercfield.go  credit-runner  mercfeedfix
 internal/combat/mercfield.go  credit-runner  stage2
