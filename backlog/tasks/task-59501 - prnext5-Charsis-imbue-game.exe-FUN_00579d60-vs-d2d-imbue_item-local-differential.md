@@ -1,10 +1,13 @@
 ---
 id: TASK-59501
-title: 'prnext5: Charsi''s imbue, game.exe FUN_00579d60 vs d2d imbue_item (local differential)'
-status: Proposed
+title: >-
+  prnext5: Charsi's imbue, game.exe FUN_00579d60 vs d2d imbue_item (local
+  differential)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:33:00Z'
+updated_date: '2026-12-15T20:58:00Z'
 labels:
   - d2d
   - research

@@ -217,7 +217,6 @@
 | resistpen | proposed | - | `internal/d2dsrc/resistbasis_test.go`<br>`internal/bot/resistbasis_test.go`<br>`internal/d2dsrc/player.go`<br>`internal/d2/player.go`<br>`internal/leveler/resistgate.go`<br>`internal/bot/readinessfacts.go` | - |
 | aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
-| prnext5 | proposed | - | `docs/research/prnext5-imbue-2026-12-11.md`<br>`docs/upstream/drafts/imbue-*`<br>`tools/emu/pn5_*` | - |
 | radverify2 | proposed | - | `docs/probes/radament-search-reverification-2026-12-11.md` | - |
 | nighttools | proposed | - | `tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
