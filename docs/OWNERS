@@ -1909,16 +1909,12 @@ tools/buildstamp.sh  credit-runner  buildstamp
 tools/buildstamp.sh  credit-runner  nightly-uistamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
-tools/ci/actionlint.sh  credit-runner  actionlint
-tools/ci/check.sh  credit-runner  actionlint
 tools/ci/check.sh  credit-runner  areascheck
 tools/ci/check.sh  credit-runner  redfix
 tools/ci/check.sh  credit-runner  rowmetrics
 tools/ci/docs_hygiene.py  credit-runner  utcdate
 tools/ci/ownscheck.py  credit-runner  utcdate
-tools/ci/scripts.sh  credit-runner  actionlint
 tools/ci/scripts.sh  credit-runner  lanelinktest
-tools/ci/test_actionlint.sh  credit-runner  actionlint
 tools/ci/test_areascheck.sh  credit-runner  areascheck
 tools/ci/test_windows_check.py  credit-runner  redfix
 tools/ci/ui-gates.sh  credit-runner  uigates
