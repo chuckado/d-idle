@@ -1,10 +1,11 @@
 ---
 id: TASK-74382
 title: 'uiact: UI actions, first RC is more than read-only'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:58:00Z'
+updated_date: '2026-12-15T21:25:00Z'
 labels:
   - watch
   - feature
