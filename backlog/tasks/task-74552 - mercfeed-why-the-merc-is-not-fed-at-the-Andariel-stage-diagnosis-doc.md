@@ -20,6 +20,7 @@ verified: U
 controls: TODO
 owns:
   - "docs/probes/andariel-merc-feed-2026-12.md"
+result: "diagnosis doc written from code and the recert bot logs; offline, nothing run live; claims tagged V or U"
 exclusive: []
 contracts: []
 ---
@@ -32,6 +33,6 @@ Why: the recert doc: 'merc not fed (no antidote or no verb)' on 12 notes of 6102
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/probes/andariel-merc-feed-2026-12.md names the code path that logs 'merc not fed', which verb is missing and why, with log lines as evidence, each claim VERIFIED or UNVERIFIED
-- [ ] #2 the doc lists the exact files and tests a fix card must own
+- [x] #1 docs/probes/andariel-merc-feed-2026-12.md names the code path that logs 'merc not fed', which verb is missing and why, with log lines as evidence, each claim VERIFIED or UNVERIFIED
+- [x] #2 the doc lists the exact files and tests a fix card must own
 <!-- AC:END -->

@@ -20,6 +20,7 @@ verified: U
 controls: TODO
 owns:
   - "docs/probes/andariel-stage-portal-2026-12.md"
+result: "diagnosis doc written from code and the recert bot logs; offline, nothing run live; claims tagged V or U"
 exclusive: []
 contracts: []
 ---
@@ -32,6 +33,6 @@ Why: docs/probes/earned-andariel-recert-2026-12-15.md: 12 of 43 stage trips (610
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/probes/andariel-stage-portal-2026-12.md names the code path that raises 'no town portal available' at the stage, why the portal is missing (tome empty, scroll count, cast failure), with log lines as evidence, each claim VERIFIED or UNVERIFIED
-- [ ] #2 the doc lists the exact files and tests a fix card must own
+- [x] #1 docs/probes/andariel-stage-portal-2026-12.md names the code path that raises 'no town portal available' at the stage, why the portal is missing (tome empty, scroll count, cast failure), with log lines as evidence, each claim VERIFIED or UNVERIFIED
+- [x] #2 the doc lists the exact files and tests a fix card must own
 <!-- AC:END -->
