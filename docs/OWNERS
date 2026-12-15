@@ -721,9 +721,7 @@ docs/probes/waiver-G1-0.1.7-2026-12-11.md  credit-runner  rel017main
 docs/probes/waiver-G1-0.1.8-2026-12-12.md  credit-runner  rel018main
 docs/probes/waiver-G1-0.1.9-2026-12-14.md  credit-runner  rel019
 docs/probes/waiver-G2-0.1.7-2026-12-11.md  credit-runner  rel017main
-docs/probes/windows-smoke-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
-docs/probes/windows-soak-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/cleanup-order-audit-2026-12-11.md  credit-runner  cleanupaudit
@@ -2223,9 +2221,7 @@ tools/updatedrill-evidence.sh  live-agent  g5tool
 tools/updatedrill-evidence_test.sh  credit-runner  evidmask
 tools/updatedrill-evidence_test.sh  credit-runner  g5tool2
 tools/updatedrill-evidence_test.sh  live-agent  g5tool
-tools/winsoak-win.ps1  credit-runner  winpsfix
 tools/winsoak-win.ps1  credit-runner  winsmoke
-tools/winsoak.sh  credit-runner  winpsfix
 tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uifeed
