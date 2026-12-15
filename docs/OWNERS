@@ -1494,8 +1494,6 @@ internal/town/stagescroll_test.go  credit-runner  stageportalfix
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
-internal/viewport/stream.go  credit-runner  flakefix2
-internal/viewport/viewport_test.go  credit-runner  flakefix2
 internal/viewport/viewport_test.go  credit-runner  timingwave2
 internal/watch/apiadd_test.go  credit-runner  apifields
 internal/watch/apiadd_test.go  credit-runner  h264prod-go
