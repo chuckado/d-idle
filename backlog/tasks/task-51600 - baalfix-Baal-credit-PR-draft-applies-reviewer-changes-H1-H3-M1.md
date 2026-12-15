@@ -1,10 +1,11 @@
 ---
 id: TASK-51600
 title: 'baalfix: Baal credit PR, apply reviewer changes H1 to H3 and M1'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T23:59:00Z'
+updated_date: '2026-12-15T20:48:00Z'
 labels:
   - docs
   - upstream-pr

@@ -211,7 +211,6 @@
 | tapskip | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | bosscap | proposed | - | `internal/questboard/`<br>`internal/bot/`<br>`internal/merc/`<br>`internal/env/tuning_quests.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/questwire.go`<br>`docs/questboard.md`<br>`docs/knobs.md` | - |
 | slintmac | proposed | - | `experiments/slint-mac/**`<br>`docs/research/ui-mac-window-slint-2026-12-10.md`<br>`docs/research/data/ui-mac-slint/**` | - |
-| baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | gidverify | proposed | - | `docs/probes/gidbinn-pr-verification-2026-12-10.md` | - |
 | prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
 | uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
