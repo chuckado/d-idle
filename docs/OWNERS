@@ -608,7 +608,6 @@ docs/standalone-quickstart.md  credit-runner  ui110-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
-docs/ui-build.md  credit-runner  uisec2
 docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
@@ -616,7 +615,6 @@ docs/ui-linux-build.md  credit-runner  uilinux2
 docs/ui-rc.md  credit-runner  decisions-apply
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uiwindow
-docs/ui-test-howto.md  credit-runner  uisec2
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/ui/window-final/  live-agent  rcfinal
 docs/ui/window-final/  live-agent  rcpair
@@ -1357,14 +1355,10 @@ ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  uiwindow
 ui/tools/  credit-runner  uigates
 ui/tools/  credit-runner  uirc
-ui/tools/mac.sh  credit-runner  uisec2
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
-ui/tools/test_testkit.py  credit-runner  uisec2
 ui/tools/test_wirecheck.py  credit-runner  wirelines
-ui/tools/testkit.sh  credit-runner  uisec2
-ui/tools/testkit_proxy.py  credit-runner  uisec2
 ui/tools/wirecheck.py  credit-runner  wirelines
 ui/tools/wirecheck_known.txt  credit-runner  uiwirecheck-empty
 # END GENERATED OWNERS
