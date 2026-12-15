@@ -1,10 +1,13 @@
 ---
 id: TASK-53500
-title: 'slintpack: Slint decision pack (proposed ADR, layout, CI, licence, week-one cards, risks)'
-status: Proposed
+title: >-
+  slintpack: Slint decision pack (proposed ADR, layout, CI, licence, week-one
+  cards, risks)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:00:00Z'
+updated_date: '2026-12-15T20:50:00Z'
 labels:
   - docs
   - research
