@@ -1,10 +1,11 @@
 ---
 id: TASK-43301
 title: 'w-act5: Baal walk, portal retry and wave block set for Act 5'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:51:00Z'
+updated_date: '2026-12-15T20:52:00Z'
 labels:
   - bot
   - bot-fix
