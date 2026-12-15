@@ -149,7 +149,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks/  credit-runner  areamap
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md  credit-runner  cardclose3
@@ -833,7 +832,6 @@ docs/research/act2-combined-review-2026-12-13.md  credit-runner  act2review
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
-docs/research/areas-proposal-2026-12-14.md  credit-runner  areamap
 docs/research/areas-proposal-2026-12-14.md  user  areadec-06
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/bake-off-flutter-2026-12-10.md  credit-runner  bake-flutter
@@ -1893,18 +1891,12 @@ tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
 tools/areas/allow.tsv  credit-runner  areavault-rules
-tools/areas/area.py  credit-runner  areamap
 tools/areas/areafile_test.go  credit-runner  areavault-file
-tools/areas/areagraph.py  credit-runner  areamap
-tools/areas/areas.go  credit-runner  areamap
-tools/areas/areas.tsv  credit-runner  areamap
 tools/areas/areas.tsv  credit-runner  areavault-knobs
-tools/areas/areas_test.go  credit-runner  areamap
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
 tools/areas/rules.tsv  credit-runner  areavault-rules
 tools/areas/rules_test.go  credit-runner  areavault-rules
-tools/areas/symref/  credit-runner  areamap
 tools/backlog/check.py  credit-runner  fixeskey
 tools/backlog/new_task.py  credit-runner  fixeskey
 tools/backlog/test_check.py  credit-runner  fixeskey
