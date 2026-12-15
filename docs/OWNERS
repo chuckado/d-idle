@@ -139,6 +139,7 @@ AGENTS.md  credit-runner  agentsadr38
 AGENTS.md  credit-runner  agentsmd-lanes
 AGENTS.md  credit-runner  decisions-apply
 AGENTS.md  credit-runner  sessioncap1
+AGENTS.md  credit-runner  sessioncap2
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
@@ -1901,6 +1902,7 @@ lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
 lanes/coordinator/  credit-runner  coordrunbook
 lanes/coordinator/CLAUDE.md  credit-runner  sessioncap1
+lanes/coordinator/CLAUDE.md  credit-runner  sessioncap2
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
 release/features.json  credit-runner  decisions-apply
