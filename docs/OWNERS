@@ -2462,7 +2462,9 @@ ui/test/fixtures/vault.json  credit-runner  fwvault
 ui/test/fixtures/vault_grid.json  credit-runner  fwvault
 ui/test/fixtures/vault_item_tipview.json  credit-runner  fwvault
 ui/test/fixtures/vault_tabs.json  credit-runner  uivaultart
+ui/test/golden_guard.dart  credit-runner  goldenslinux
 ui/test/goldens/  credit-runner  flactions
+ui/test/goldens/linux  credit-runner  goldenslinux
 ui/test/goldens/linux/vault_  credit-runner  fwvault
 ui/test/goldens/macos  credit-runner  flhealth
 ui/test/goldens/macos  credit-runner  flvideo

@@ -644,6 +644,7 @@
 | uiwirecheck-empty | proposed | - | `ui/tools/wirecheck_known.txt` | - |
 | uitest23 | proposed | - | `docs/ui-linux-build.md`<br>`ui/test` | - |
 | uivaultclose | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/a11y_test.dart` | - |
+| goldenslinux | proposed | - | `ui/test/goldens/linux`<br>`ui/test/golden_guard.dart` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -702,6 +703,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d2a75190f 12-14 22:31 `Merge agent/goldenslinux: Merge branch 'main' into goldenslinux` (goldenslinux)
+- 67af6d2f2 12-14 22:30 `Merge branch 'main' into goldenslinux` (-)
 - f8fe4941f 12-14 22:15 `Merge agent/lanecoord: Merge branch 'main' into lanecoord` (lanecoord)
 - 20543e7a6 12-14 22:14 `Merge branch 'main' into lanecoord` (-)
 - c2ea5ca5b 12-14 22:10 `Merge agent/uivaultclose: Merge branch 'main' into uivaultclose` (uivaultclose)
@@ -710,6 +713,4 @@
 - 6cbce73b6 12-14 22:08 `Merge branch 'main' into uivaultclose` (-)
 - 910883d84 12-14 22:08 `Merge branch 'main' into uitest23` (-)
 - 0d48fc3e1 12-14 22:08 `Merge branch 'main' into uiwirecheck` (-)
-- b822dbb3d 12-14 22:07 `Merge agent/uiwirecheck-empty: Merge branch 'main' into uiwirecheck-empty` (uiwirecheck-empty)
-- 002e7c2cb 12-14 22:06 `Merge agent/wirepin2: Merge branch 'main' into wirepin2` (wirepin2)
 <!-- statusgen:end -->
