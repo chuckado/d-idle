@@ -1,10 +1,13 @@
 ---
 id: TASK-74573
-title: 'ffpin: pin the Mac ffmpeg binary sha256 from the first green CI build (dry run 2, run 49634849132)'
-status: Proposed
+title: >-
+  ffpin: pin the Mac ffmpeg binary sha256 from the first green CI build (dry run
+  2, run 49634849132)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T20:29:00Z'
+updated_date: '2026-12-15T22:00:00Z'
 labels:
   - ops
   - chore
