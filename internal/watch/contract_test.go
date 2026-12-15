@@ -14,6 +14,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/loadout"
 	"d2lod-bot/internal/selfupdate"
 	"d2lod-bot/internal/senses"
 )
@@ -148,10 +149,14 @@ func richGlance(t *testing.T, class string) []byte {
 			return []GlanceNeed{{ID: "quest:offer:den_of_evil/clear_den", Kind: "quest_offer", Sev: "info", Text: "Den of Evil is ready: Start", Sub: "safe",
 				Actions: []GlanceVerb{{Label: "Start", Post: "/api/quests/den_of_evil/start", Body: json.RawMessage(`{"chunk":"clear_den"}`)}}}}
 		},
-		Merc:     func() (GlanceLight, bool) { return GlanceLight{Light: "warn", Word: "None", Detail: "No mercenary is hired"}, true },
-		Supplies: func() (GlanceLight, bool) { return GlanceLight{Light: "bad", Word: "No potions", Detail: "healing 0 of 3"}, true },
-		Intake:   func() (float64, int, bool) { return 95.2, 5, true },
-		QuestOn:  func() bool { return true },
+		Merc: func() (GlanceLight, bool) {
+			return GlanceLight{Light: "warn", Word: "None", Detail: "No mercenary is hired"}, true
+		},
+		Supplies: func() (GlanceLight, bool) {
+			return GlanceLight{Light: "bad", Word: "No potions", Detail: "healing 0 of 3"}, true
+		},
+		Intake:  func() (float64, int, bool) { return 95.2, 5, true },
+		QuestOn: func() bool { return true },
 	})
 	hero, gold := glanceClass[class], 1000
 	h.SetGoldSource(func() (int, int, bool) { return gold, 0, true })
@@ -345,17 +350,59 @@ func TestContractShapesAppCharacters(t *testing.T) {
 	checkShapeUnion(t, "app-characters", bodies...)
 }
 
+// richLoadoutDesk answers what the bot's desk answers once the hero is in a game: the slots the hero plays with their sealed
+// words, the tray with a skill the loadout cannot use, the presets, the lanes, and the merc and gear lines. The skill names per
+// class are data of this fixture; their lane, label and tactic come from the real capability table.
+type richLoadoutDesk struct{ class string }
+
+func (d richLoadoutDesk) View() (LoadoutView, error) {
+	caps, err := loadout.DefaultCaps()
+	if err != nil {
+		return LoadoutView{}, err
+	}
+	names := map[string][]string{"paladin": {"Zeal", "Attack", "Holy Fire", "Might"}, "sorceress": {"Blizzard", "Attack", "Frozen Armor", "Static Field"}}[d.class]
+	v := LoadoutView{Schema: LoadoutSchema, Hero: "Wire", Class: d.class, Level: 17, Follow: loadout.FollowExample, Origin: "example", Editable: true,
+		Survival: "Your hero drinks, steps back, leaves the game and escapes on its own rules, whatever the loadout says.",
+		Sealed:   map[string]string{"groups": "only against a group", "resting": "only while the hero rests and its life is low", "hurt": "in a fight, when life is low and the belt runs short"},
+		Lanes:    []LoadoutLaneLabel{{ID: "cast", Label: "Casts", Hint: "the first that has something to do is cast"}, {ID: "aura", Label: "Aura", Hint: "the first that applies is on"}},
+		Presets:  []LoadoutPreset{{Follow: "example", Label: "Example"}, {Follow: "auto", Label: "Auto: the hero's own guess"}}}
+	for i, n := range names {
+		u, _ := caps.Use(n)
+		row := LoadoutRow{Skill: n, Lane: u.Lane, Label: u.Label, When: u.Tactic, State: "usable"}
+		switch i {
+		case 2:
+			row.State = "not-learned"
+		case 3:
+			row.Sealed = []string{"resting", "hurt"}
+		}
+		v.Slots = append(v.Slots, row)
+		v.Tray = append(v.Tray, LoadoutSkill{Skill: n, Points: i + 1, State: "usable", Lane: u.Lane, Label: u.Label, When: u.Tactic})
+	}
+	v.Tray = append(v.Tray, LoadoutSkill{Skill: "Charge", Points: 1, State: "unsupported"})
+	alive := true
+	v.Merc = &LoadoutMerc{Type: "Desert Mercenary", Level: 17, Alive: &alive}
+	v.Gear = &LoadoutGear{Weapon: "Gnarled Staff", Armor: "Quilted Armor", Tier: "2"}
+	return v, nil
+}
+
+func (richLoadoutDesk) Put(string, []byte) (LoadoutView, error) { return LoadoutView{}, ErrLoadoutNotReady }
+func (richLoadoutDesk) Undo(string) (LoadoutView, error)        { return LoadoutView{}, ErrLoadoutNotReady }
+
 func TestContractShapesAppLoadout(t *testing.T) {
 	for _, class := range []string{"sorceress", "paladin"} {
-		api := NewLoadoutAPI()
-		view, _ := loadoutMuxes(api, AnswerOptions{Token: "tok", Origins: []string{"http://view"}})
-		api.Bind(&fakeLoadoutDesk{class: class})
-		w := httptest.NewRecorder()
-		view.ServeHTTP(w, httptest.NewRequest("GET", "/api/loadout", nil))
-		if w.Code != 200 {
-			t.Fatalf("/api/loadout %s: %d %s", class, w.Code, w.Body)
+		var bodies [][]byte
+		for _, desk := range []LoadoutDesk{&fakeLoadoutDesk{class: class}, richLoadoutDesk{class}} {
+			api := NewLoadoutAPI()
+			view, _ := loadoutMuxes(api, AnswerOptions{Token: "tok", Origins: []string{"http://view"}})
+			api.Bind(desk)
+			w := httptest.NewRecorder()
+			view.ServeHTTP(w, httptest.NewRequest("GET", "/api/loadout", nil))
+			if w.Code != 200 {
+				t.Fatalf("/api/loadout %s: %d %s", class, w.Code, w.Body)
+			}
+			bodies = append(bodies, w.Body.Bytes())
 		}
-		checkApp(t, "loadout-"+class, w.Body.Bytes())
+		checkShapeUnion(t, "app-loadout-"+class, bodies...)
 	}
 }
 
