@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/selfupdate"
 	"d2lod-bot/internal/senses"
 )
@@ -63,7 +64,24 @@ func jsonShape(t *testing.T, body []byte) []string {
 
 func checkShape(t *testing.T, name string, body []byte) {
 	t.Helper()
-	got := jsonShape(t, body)
+	checkShapeUnion(t, name, body)
+}
+
+// checkShapeUnion pins the union of several replies: the idle rig answers the floor, a rig loaded the way a live bot is
+// (wirepin2) answers the optional fields, and the recorded client fixtures are richer than the idle one alone.
+func checkShapeUnion(t *testing.T, name string, bodies ...[]byte) {
+	t.Helper()
+	seen := map[string]bool{}
+	var got []string
+	for _, b := range bodies {
+		for _, s := range jsonShape(t, b) {
+			if !seen[s] {
+				seen[s] = true
+				got = append(got, s)
+			}
+		}
+	}
+	sort.Strings(got)
 	file := filepath.Join("testdata", "contract", name+".shape")
 	if os.Getenv("UPDATE_CONTRACT") == "1" {
 		if err := os.WriteFile(file, []byte(strings.Join(got, "\n")+"\n"), 0o644); err != nil {
@@ -94,8 +112,26 @@ func TestContractShapesConfigAndHero(t *testing.T) {
 		if w.Code != 200 {
 			t.Fatalf("%s: /api/hero %d", class, w.Code)
 		}
-		checkShape(t, "hero-"+class, w.Body.Bytes())
+		checkShapeUnion(t, "hero-"+class, w.Body.Bytes(), richHero(t, class))
 	}
+}
+
+// richHero is /api/hero of a rig fed the way the live bot feeds it: difficulty, wallet chip, plan, stats with attributes,
+// defense and damage, and a reason code.
+func richHero(t *testing.T, class string) []byte {
+	t.Helper()
+	r := newRig(t, class)
+	h := r.sim.Hub
+	table := map[string]string{"paladin": "paladin-normal30-v2", "sorceress": "sorceress_normal30"}[class]
+	h.SetHero(HeroInfo{Class: strings.ToUpper(class[:1]) + class[1:], Level: 17, Name: "Wire", Difficulty: "normal", Area: "Cathedral", Activity: "Walking to Cathedral"})
+	h.SetEtherSource(func() string { return "Ether 205" })
+	h.SetPlanSource(func() string { return table })
+	def := 10
+	h.SetHeroStatsSource(func() (HeroStats, bool) {
+		return HeroStats{Attrs: &HeroAttrs{Str: 52, Dex: 21, Vit: 77, Energy: 15}, Defense: &def, Damage: &HeroDamage{Min: 2, Max: 7}}, true
+	})
+	h.Whyline().Observe(goals.Why{Code: "walk", Params: map[string]string{"area": "Cathedral", "level": "17"}}, "", "g1", "")
+	return r.get("/api/hero", nil).Body.Bytes()
 }
 
 func TestContractShapeEventsTranscript(t *testing.T) {
