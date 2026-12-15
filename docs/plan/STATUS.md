@@ -233,7 +233,6 @@
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | morningafter | proposed | - | `docs/process/morning-after-2026-12-12.md` | - |
 | mercalive | proposed | - | `docs/probes/merc-alive-wiring-2026-12-11.md` | - |
-| xpreconcile | proposed | - | `docs/sme/xp-reconcile-2026-12-11.md` | - |
 | campaignflake | in-progress | - | `internal/bot/task_test.go` | - |
 | roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
 | timingaudit | proposed | - | `docs/process/timing-audit-2026-12-11.md` | - |
