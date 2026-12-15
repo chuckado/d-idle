@@ -280,7 +280,6 @@
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | act2maggot | proposed | - | `internal/nav/exit.go`<br>`internal/nav/transition.go`<br>`internal/nav/pocketexit_test.go`<br>`internal/nav/testdata/maggot63.grid.gz`<br>`tools/provingground/scenarios/act2merc.json`<br>`tools/provingground/golden`<br>`docs/probes/act2-maggot-2026-12-14.md` | - |
-| mqreread | proposed | - | `docs/research/merge-queue-reread-2026-12-14.md` | - |
 | earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
 | decisions-draft | proposed | - | `docs/research/decisions-draft-2026-12-14.md` | - |
 | uisec2 | proposed | - | `ui/tools/mac.sh`<br>`ui/tools/testkit.sh`<br>`ui/tools/testkit_proxy.py`<br>`ui/tools/test_testkit.py`<br>`docs/ui-test-howto.md`<br>`docs/ui-build.md` | - |
