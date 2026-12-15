@@ -863,7 +863,6 @@ docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/phone-home-audit-2026-12-10.md  live-agent  phonehome
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
-docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  councilfix
 docs/research/prnext4-radament-search-2026-12-11.md  credit-runner  prnext4
 docs/research/prnext5-imbue-2026-12-11.md  credit-runner  prnext5
 docs/research/prnext6-scope-2026-12-11.md  credit-runner  prnext6b
@@ -936,7 +935,6 @@ docs/ui/window-live/  credit-runner  uilivevideo
 docs/ui/window-rc  credit-runner  uiwindow
 docs/ui/window-rc2  credit-runner  uitestkit3
 docs/ui/window-rc3  credit-runner  uitestkit4
-docs/upstream/drafts/council-rounds.md  credit-runner  councilfix
 docs/upstream/drafts/council-rounds.md  credit-runner  councilfix6
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/el-slot-numbers.md  credit-runner  decompnext3
@@ -1784,8 +1782,6 @@ tools/didle-gate-check_test.sh  credit-runner  relfix
 tools/didle-gate-check_test.sh  credit-runner  shipdigest
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/didle-release-meta_test.sh  credit-runner  relmetafix
-tools/emu/cf_council.py  credit-runner  councilfix
-tools/emu/cf_run.sh  credit-runner  councilfix
 tools/emu/d57_*  credit-runner  decomp57
 tools/emu/d58_*  credit-runner  decomp58
 tools/emu/d58b_*  credit-runner  decomp58b
