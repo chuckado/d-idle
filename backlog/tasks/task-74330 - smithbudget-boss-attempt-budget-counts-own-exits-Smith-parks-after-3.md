@@ -1,10 +1,11 @@
 ---
 id: TASK-74330
 title: 'smithbudget: boss attempt budget counts own exits, Smith parks after 3'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T17:06:00Z'
+updated_date: '2026-12-15T21:20:00Z'
 labels:
   - bot
   - bot-fix

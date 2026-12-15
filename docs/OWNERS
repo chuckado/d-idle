@@ -806,13 +806,11 @@ internal/boss/boss_test.go  credit-runner  earnedreflex
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andfix
 internal/boss/encounter.go  credit-runner  andystage
-internal/boss/encounter.go  credit-runner  smithbudget
 internal/boss/encounter.go  credit-runner  stageportalfix
 internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounter_test.go  credit-runner  andfix
 internal/boss/encounters.json  credit-runner  andfix
 internal/boss/encounters.json  credit-runner  andystage
-internal/boss/encounters.json  credit-runner  smithbudget
 internal/boss/encounters.json  credit-runner  townbuycure
 internal/boss/fake_test.go  credit-runner  earnedreflex
 internal/boss/lines_test.go  credit-runner  andfix
@@ -929,7 +927,6 @@ internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playeraction.go  credit-runner  earned-rogue2
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
-internal/bot/questboard.go  credit-runner  smithbudget
 internal/bot/questboard_goal_test.go  credit-runner  act2fix3
 internal/bot/readinessfacts.go  credit-runner  resistpen
 internal/bot/resistbasis_test.go  credit-runner  resistpen
@@ -960,7 +957,6 @@ internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  earned-rogue2
 internal/bot/runner.go  credit-runner  navstall
 internal/bot/runner.go  credit-runner  probes
-internal/bot/runner.go  credit-runner  smithbudget
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/runner.go  credit-runner  wiredeliv
 internal/bot/runner.go  live-agent  engagefix
@@ -972,12 +968,10 @@ internal/bot/shrinerules.json  credit-runner  shrinewell
 internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
-internal/bot/smithbudget_test.go  credit-runner  smithbudget
 internal/bot/stepexec.go  credit-runner  tyrbot
 internal/bot/stepexec_act2chunks_test.go  credit-runner  tyrbot
 internal/bot/task.go  credit-runner  act2fixes
 internal/bot/task.go  credit-runner  andfix
-internal/bot/task.go  credit-runner  smithbudget
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/tripcap.go  credit-runner  andfix
@@ -1326,9 +1320,7 @@ internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/def.go  credit-runner  tyrbot
 internal/questboard/exec.go  credit-runner  navstall
-internal/questboard/exec.go  credit-runner  smithbudget
 internal/questboard/exec_sm.go  credit-runner  navstall
-internal/questboard/exec_test.go  credit-runner  smithbudget
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall

@@ -262,7 +262,6 @@
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | pinwire | proposed | - | `internal/combat/fight.go`<br>`internal/combat/pinfight_test.go` | - |
 | flhealth | proposed | - | `ui/lib/panels/health_strip.dart`<br>`ui/lib/state/health_model.dart`<br>`ui/test/health_strip_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/data/models.dart`<br>`ui/test/goldens/macos` | - |
-| smithbudget | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/bot/task.go`<br>`internal/bot/questboard.go`<br>`internal/bot/runner.go`<br>`internal/bot/smithbudget_test.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_test.go` | - |
 | wpsteps | in-progress | - | `internal/task/act1.go`<br>`internal/task/world.go`<br>`internal/task/cloisterwp_test.go`<br>`internal/task/testdata/plans/act1.txt` | - |
 | act2entry | proposed | - | `internal/splits/splits.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/test-characters.md`<br>`docs/probes/act2-entry-2026-12-12.md`<br>`data/seeds/heldout.d/act2entry.json` | - |
 | act2nav | proposed | - | `internal/nav/act2plan_test.go` | - |
