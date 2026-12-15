@@ -17,7 +17,7 @@ dependencies:
 priority: medium
 ordinal: 68781000
 card: "wirepin"
-branch: agent/wirepin
+branch: agent/board-20261214b
 lane: next
 verified: U
 result: "Verified offline, not live. botsample.sh samples 17 paths; before: 3 had a golden (config, hero, vault), now all 17 (new: TestContractShapesApp*, 24 app-*.shape files, both rig classes where the reply differs; the allow-list appNoGolden is empty) plus TestContractCoversEveryBotsamplePath, which reads the script and fails for a new path without a golden. Deleting json sinceSec of UptimeView failed: app-uptime-paladin: the reply lost .sinceSec:number (a required path of the contract)."
