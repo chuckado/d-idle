@@ -1,10 +1,11 @@
 ---
 id: TASK-74320
 title: 'timingwave2: widen test hang bounds from the 2026-12-12 audit'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T16:05:00Z'
+updated_date: '2026-12-15T21:18:00Z'
 labels:
   - bot
   - chore

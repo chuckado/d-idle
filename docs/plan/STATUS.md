@@ -261,7 +261,6 @@
 | flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | pinwire | proposed | - | `internal/combat/fight.go`<br>`internal/combat/pinfight_test.go` | - |
-| timingwave2 | proposed | - | `internal/watch/vaultapi_test.go`<br>`internal/nav/fixemptyplan_test.go`<br>`internal/viewport/viewport_test.go`<br>`cmd/d2bot/bus_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/etherwire_test.go` | - |
 | agentsadr38 | proposed | - | `AGENTS.md` | - |
 | cardclose3 | proposed | - | `backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md`<br>`backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md`<br>`backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md` | - |
 | flalerts | proposed | - | `ui/lib/panels/alerts.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/alerts_test.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |

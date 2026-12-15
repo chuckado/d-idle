@@ -238,15 +238,12 @@ cmd/d2bot/boss.go  credit-runner  stageportalfix
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stageportalfix
 cmd/d2bot/bossstage_test.go  credit-runner  stageportalfix
-cmd/d2bot/bus_test.go  credit-runner  timingwave2
 cmd/d2bot/charwire.go  credit-runner  vault404
 cmd/d2bot/charwire_gameexe_test.go  credit-runner  vault404
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
-cmd/d2bot/d2dbackend_test.go  credit-runner  timingwave2
 cmd/d2bot/d2dwire.go  credit-runner  stageportalfix
-cmd/d2bot/etherwire_test.go  credit-runner  timingwave2
 cmd/d2bot/ladder.go  credit-runner  h264prod-go
 cmd/d2bot/ladder.go  credit-runner  orderproof
 cmd/d2bot/ladder.go  credit-runner  uigo
@@ -282,7 +279,6 @@ cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  planrespecgold
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
 cmd/d2bot/startrun_test.go  credit-runner  cleanupmed
-cmd/d2bot/startrun_test.go  credit-runner  timingwave2
 cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/task.go  credit-runner  act2sailgate
@@ -1268,7 +1264,6 @@ internal/nav/exit.go  credit-runner  act2maggot
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/farside_test.go  credit-runner  navbot
-internal/nav/fixemptyplan_test.go  credit-runner  timingwave2
 internal/nav/gatedoor.go  credit-runner  navsweep
 internal/nav/gatedoor.go  live-agent  monkgatenav
 internal/nav/monkgate_test.go  live-agent  monkgatenav
@@ -1463,7 +1458,6 @@ internal/town/stagescroll_test.go  credit-runner  stageportalfix
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
-internal/viewport/viewport_test.go  credit-runner  timingwave2
 internal/watch/apiadd_test.go  credit-runner  h264prod-go
 internal/watch/apiadd_test.go  credit-runner  watchapi2
 internal/watch/capture.go  credit-runner  uigo
@@ -1505,7 +1499,6 @@ internal/watch/testdata/contract/  credit-runner  wirepin3
 internal/watch/testdata/glance/*  credit-runner  uigo
 internal/watch/update.go  credit-runner  uigo
 internal/watch/update_test.go  credit-runner  uigo
-internal/watch/vaultapi_test.go  credit-runner  timingwave2
 internal/watch/video_test.go  credit-runner  uigo
 internal/watch/views.go  credit-runner  h264prod-go
 internal/watch/views.go  credit-runner  watchapi2
