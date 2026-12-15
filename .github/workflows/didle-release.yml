@@ -770,7 +770,7 @@ jobs:
           set -eu
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            ca-certificates git curl unzip xz-utils python3 clang cmake ninja-build pkg-config libgtk-3-dev libmpv-dev
+            ca-certificates git curl unzip xz-utils python3 build-essential clang cmake ninja-build pkg-config libgtk-3-dev libmpv-dev
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
           ref: ${{ needs.ref.outputs.ref }}
