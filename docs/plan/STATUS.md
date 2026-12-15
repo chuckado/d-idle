@@ -657,6 +657,7 @@
 | sessioncap2 | in-progress | - | `AGENTS.md`<br>`lanes/coordinator/CLAUDE.md` | - |
 | necrotag | proposed | - | `internal/plandata/build-necromancer_summoner_normal30.json`<br>`docs/plan/data/build-necromancer_summoner_normal30.json` | - |
 | hangulcheck | proposed | - | `tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
+| uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -714,6 +715,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8a071c973 12-15 10:18 `Merge agent/uinotice: Merge branch 'main' into uinotice` (uinotice)
+- 91b76165f 12-15 10:17 `Merge branch 'main' into uinotice` (-)
 - 241093a0b 12-15 10:16 `Merge agent/hangulcheck: Merge branch 'main' into hangulcheck` (hangulcheck)
 - 42a1d7b85 12-15 10:14 `Merge branch 'main' into hangulcheck` (-)
 - 09a16e4cd 12-15 10:10 `Merge agent/necrocaps2: Merge branch 'main' into necrocaps2` (necrocaps2)
@@ -722,6 +725,4 @@
 - 81fbeaaa8 12-15 09:55 `Merge agent/necrotag: Merge branch 'main' into necrotag` (necrotag)
 - 2e682a0f8 12-15 09:54 `Merge branch 'main' into necrotag` (-)
 - c4577fe51 12-15 09:53 `Merge agent/sessioncap2: sessioncap2: leave the status to the merge step` (sessioncap2)
-- 0291468cd 12-15 09:40 `Merge agent/stagediag: mercfeed: merc feed diagnosis doc; tick both cards` (stagediag)
-- c67695007 12-15 09:17 `Merge agent/uiwirecheck-empty: uiwirecheck-empty: wirecheck_known.txt has no entries` (uiwirecheck-empty)
 <!-- statusgen:end -->
