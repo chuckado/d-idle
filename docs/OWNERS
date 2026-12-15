@@ -1758,11 +1758,8 @@ tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  lanesfix
-tools/lib/portable.sh  credit-runner  portable2
-tools/lib/portable_test.sh  credit-runner  portable2
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
-tools/linuxsoak-launch.sh  credit-runner  portable2
 tools/mac  live-agent  maclab
 tools/macapp.sh  credit-runner  h264prod-sign
 tools/macapp.sh  credit-runner  uisign
@@ -1786,7 +1783,6 @@ tools/macsoak_test.sh  credit-runner  soakmerc
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/morning.sh  credit-runner  nightfix
 tools/morning.sh  credit-runner  nightharden
-tools/morning.sh  credit-runner  portable2
 tools/morning.sh  credit-runner  rowmetrics
 tools/morning_test.sh  credit-runner  nightharden
 tools/night-precheck.sh  credit-runner  andfix
@@ -1808,7 +1804,6 @@ tools/night.sh  credit-runner  nightharden
 tools/night.sh  credit-runner  nightprep
 tools/night.sh  credit-runner  nightproof
 tools/night.sh  credit-runner  paladintools
-tools/night.sh  credit-runner  portable2
 tools/night_test.sh  credit-runner  hashpinops
 tools/night_test.sh  credit-runner  nightharden
 tools/night_test.sh  credit-runner  nightprep
