@@ -1026,6 +1026,7 @@ docs/ui-build.md  credit-runner  uisec2
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
+docs/ui-linux-build.md  credit-runner  ui110a
 docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-linux-build.md  credit-runner  uilinux2
@@ -2397,6 +2398,8 @@ ui/lib/state/why_model.dart  credit-runner  uipanels2
 ui/lib/theme  credit-runner  uifixes
 ui/lib/theme/tokens.dart  credit-runner  uipolish2
 ui/linux  credit-runner  uilinux2
+ui/linux/CMakeLists.txt  credit-runner  ui110a
+ui/linux/runner/my_application.cc  credit-runner  ui110a
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
 ui/macos/Flutter/Flutter-Debug.xcconfig  credit-runner  h264prod-app
