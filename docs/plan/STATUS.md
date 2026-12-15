@@ -725,6 +725,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ceb16aac3 12-15 15:15 `Merge agent/changelogprune: Merge branch 'main' into changelogprune` (changelogprune)
+- 6c1f61f7b 12-15 15:14 `Merge branch 'main' into changelogprune` (-)
 - a0bce7818 12-15 14:55 `Merge agent/archivefix: Merge branch 'main' into archivefix` (archivefix)
 - 9c70de9df 12-15 14:53 `Merge branch 'main' into archivefix` (-)
 - 6008e36fd 12-15 14:46 `Merge agent/cardstateev: Merge branch 'main' into cardstateev` (cardstateev)
@@ -733,6 +735,4 @@
 - 4f79d135f 12-15 14:43 `Merge branch 'main' into closepass` (-)
 - 96c6902b7 12-15 14:37 `Merge agent/dryrunfix: Merge branch 'main' into dryrunfix` (dryrunfix)
 - 7f04b3633 12-15 14:36 `Merge branch 'main' into dryrunfix` (-)
-- b6ff0161a 12-15 14:34 `Merge agent/backlogprune: Merge branch 'main' into backlogprune` (backlogprune)
-- 2e2b571a5 12-15 14:33 `Merge branch 'main' into backlogprune` (-)
 <!-- statusgen:end -->
