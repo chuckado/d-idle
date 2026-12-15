@@ -40,6 +40,8 @@ OWN_END = "# END GENERATED OWNERS"
 # 900 KB trigger leaves headroom under the 1 MB limit; 14 days keeps about 690 KB on today's board (about 8 days of growth).
 PRUNE_BYTES = 900000
 PRUNE_DAYS = 14
+# one archive file stays under 256 KB (tools/ci/gamecode_guard.sh); a month splits into parts at this size
+ARCHIVE_CAP = 200000
 ARCHIVE_GLOB = os.path.join("archive", "BACKLOG-merged-*.md")
 MERGED_RE = re.compile(r"merged (\d{4}-\d{2}-\d{2})")
 OPEN_STATUS = ("proposed", "in progress", "in-progress")
@@ -190,6 +192,39 @@ def add_lines(path, kind, new, branch):
     return True
 
 
+def _parts(base):
+    """Existing files of one archive month, in order: BACKLOG-merged-YYYY-MM.md, then -02.md, -03.md ..."""
+    stem = base[:-3]
+    found = [base] if os.path.exists(base) else []
+    found += sorted(glob.glob(stem + "-[0-9][0-9].md"))
+    return found
+
+
+def _fill_parts(base, new_lines, cap):
+    """Append NEW_LINES (skipping lines already in any part) to the last part of the month, opening the next part when the cap
+    would be exceeded; full parts are never rewritten. Returns {path: new full text} of the parts that change."""
+    stem = base[:-3]
+    order = _parts(base)
+    texts = {p: open(p, encoding="utf-8").read() for p in order}
+    have = set(l for t in texts.values() for l in t.split("\n"))
+    out, last = {}, (order[-1] if order else None)
+    if last is None:
+        last = base
+        texts[last] = "# BACKLOG lines merged in %s\n\n> status: moved here from docs/BACKLOG.md by tools/sharedgen/sharedgen.py (backlogprune); generated, do not edit.\n\n" % os.path.basename(base)[len("BACKLOG-merged-"):-3]
+        out[last] = texts[last]
+    for l in new_lines:
+        if l in have:
+            continue
+        have.add(l)
+        if len(texts[last].encode("utf-8")) + len(l.encode("utf-8")) + 1 > cap and texts[last].count("\n") > 4:
+            n = 2 if last == base else int(last[len(stem) + 1:-3]) + 1
+            last = "%s-%02d.md" % (stem, n)
+            texts[last] = "# BACKLOG lines merged in %s (part %d)\n\n> status: continuation of %s; generated, do not edit.\n\n" % (os.path.basename(base)[len("BACKLOG-merged-"):-3], n, os.path.basename(base))
+        texts[last] += l + "\n"
+        out[last] = texts[last]
+    return out
+
+
 def _tmp_write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".sgtmp"
@@ -198,7 +233,7 @@ def _tmp_write(path, text):
     return tmp
 
 
-def prune_backlog(root, today, threshold=PRUNE_BYTES, days=PRUNE_DAYS, dry=False):
+def prune_backlog(root, today, threshold=PRUNE_BYTES, days=PRUNE_DAYS, dry=False, archive_cap=ARCHIVE_CAP):
     """Move sg lines of docs/BACKLOG.md merged before TODAY-DAYS to docs/archive/BACKLOG-merged-YYYY-MM.md (month of the merge
     date) when the file is over THRESHOLD bytes. Returns {archive path: [moved lines]}. Never raises: on any error nothing is
     changed and one line is printed. Archives are written (temp, then replace) before BACKLOG, so a crash in between leaves
@@ -220,13 +255,8 @@ def prune_backlog(root, today, threshold=PRUNE_BYTES, days=PRUNE_DAYS, dry=False
         if dry or not moved:
             return moved
         for ap, ls in sorted(moved.items()):
-            old = open(ap, encoding="utf-8").read() if os.path.exists(ap) else (
-                "# BACKLOG lines merged in %s\n\n> status: moved here from docs/BACKLOG.md by tools/sharedgen/sharedgen.py "
-                "(backlogprune); generated, do not edit.\n\n" % os.path.basename(ap)[len("BACKLOG-merged-"):-3])
-            have = set(old.split("\n"))
-            add = [l for l in ls if l not in have]
-            if add:
-                tmps.append((_tmp_write(ap, old + "".join(l + "\n" for l in add)), ap))
+            for tp, text in _fill_parts(ap, ls, archive_cap).items():
+                tmps.append((_tmp_write(tp, text), tp))
         tmps.append((_tmp_write(path, "\n".join(keep)), path))  # BACKLOG last
         for t, dst in tmps:
             os.replace(t, dst)

@@ -164,6 +164,36 @@ class T(unittest.TestCase):
         self.assertIn("moved 0 lines", r2.stdout)
         self.assertEqual(snap, {k: self.read(k) for k in snap})
 
+    def test_prune_splits_a_month_into_capped_parts(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sg", os.path.join(self.d, "tools/sharedgen/sharedgen.py"))
+        sg = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sg)
+        ls = ["- n%d: %s (merged 2026-11-%02d) <!--sg:agent/n%d-->" % (i, "x" * 200, 1 + i % 28, i) for i in range(60)]
+        write(self.d, "docs/BACKLOG.md", "# B\n\n## 2. Open\n" + "\n".join(ls) + "\n\n## 3. Needs the user\n")
+        mv = sg.prune_backlog(self.d, "2026-12-15", threshold=10, days=14, archive_cap=3000)
+        self.assertEqual(sum(map(len, mv.values())), 60)
+        ad = os.path.join(self.d, "docs/archive")
+        names = sorted(os.listdir(ad))
+        self.assertGreater(len(names), 3)
+        self.assertIn("BACKLOG-merged-2026-11.md", names)
+        self.assertIn("BACKLOG-merged-2026-11-02.md", names)
+        for n in names:
+            self.assertLessEqual(os.path.getsize(os.path.join(ad, n)), 3000, n)
+        snap = {n: self.read("docs/archive/" + n) for n in names}
+        write(self.d, "docs/BACKLOG.md", "# B\n\n## 2. Open\n" + "\n".join(ls) + "\n")  # crash replay: lines back in BACKLOG
+        sg.prune_backlog(self.d, "2026-12-15", threshold=10, days=14, archive_cap=3000)
+        self.assertEqual(snap, {n: self.read("docs/archive/" + n) for n in sorted(os.listdir(ad))})
+        # a new old line appends to the last part, full parts untouched
+        write(self.d, "docs/BACKLOG.md", "# B\n- z: y (merged 2026-11-30) <!--sg:agent/z-->\n")
+        sg.prune_backlog(self.d, "2026-12-15", threshold=10, days=14, archive_cap=3000)
+        after = {n: self.read("docs/archive/" + n) for n in sorted(os.listdir(ad))}
+        last = sorted(n for n in snap if n != "BACKLOG-merged-2026-11.md")[-1]
+        self.assertEqual([n for n in snap if snap[n] != after[n]], [last])  # only the last part grew
+        self.assertTrue(any("sg:agent/z-->" in t for t in after.values()))
+        # add_lines still sees markers in parts
+        self.assertTrue(any("sg:agent/n59-->" in t for t in after.values()))
+
     def test_prune_below_threshold_and_dry_run_touch_nothing(self):
         self.seed_backlog()
         before = self.read("docs/BACKLOG.md")

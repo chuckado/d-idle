@@ -26,7 +26,7 @@ owns:
   - "tools/ci/check.sh"
 exclusive: []
 contracts: []
-result: "merged, rehearsed on copies of today's BACKLOG.md (1049936 to 692820 bytes, 1161 lines to docs/archive/BACKLOG-merged-2026-11.md, 2438 of 2438 markers findable, second run no-op); board.py validate on the pruned copy 0 errors (all 5 backlog: names still present), tools/backlog/check.py 0 findings; not verified on a real merge. Threshold 900000 bytes, 14 days; 1 MB exemption kept."
+result: "merged, rehearsed on copies and on a real prune in the worktree (reverted), not verified on a real merge. BACKLOG.md 1049936 to 692820 bytes, 1161 lines moved into 2 archive parts capped at 200000 bytes (BACKLOG-merged-2026-11.md 199904, BACKLOG-merged-2026-11-02.md 157484), 2438 of 2438 markers findable, second run no-op; tools/ci/check.sh --hygiene-only ok and leakcheck 0 hits on the pruned tree; board.py validate 0 errors (all 5 backlog: names still present), tools/backlog/check.py 0 findings. Threshold 900000 bytes, 14 days; 1 MB exemption kept."
 ---
 
 ## Description
