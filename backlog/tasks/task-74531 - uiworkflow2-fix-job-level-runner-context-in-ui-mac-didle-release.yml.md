@@ -1,10 +1,11 @@
 ---
 id: TASK-74531
 title: 'uiworkflow2: fix job-level runner context in ui-mac (didle-release.yml)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:44:00Z'
+updated_date: '2026-12-15T05:53:00Z'
 labels:
   - ops
   - bug
