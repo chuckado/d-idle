@@ -1,10 +1,11 @@
 ---
 id: TASK-74576
 title: 'uidocbuild: ui-linux-build.md lists build-essential'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T21:59:00Z'
+updated_date: '2026-12-15T22:17:00Z'
 labels:
   - docs
   - chore
