@@ -176,7 +176,6 @@
 | decomp66 | in-progress | - | `docs/research/decomp66-arcane-summoner-2026-12-10.md`<br>`tools/emu/d66_*`<br>`docs/research/data/decomp66-*` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
-| padfix | proposed | - | `internal/nav/pads.go`<br>`internal/nav/pads_test.go` | - |
 | decomp68 | in-progress | - | `docs/research/decomp68-act3-2026-12-10.md`<br>`tools/emu/d68_*`<br>`docs/research/data/decomp68-*` | - |
 | decomp67 | in-progress | - | `docs/research/decomp67-act-hop-2026-12-10.md`<br>`tools/emu/hp_*` | - |
 | decomp69 | in-progress | - | `docs/research/decomp69-act4-2026-12-10.md`<br>`tools/emu/d69_*`<br>`docs/research/data/decomp69-*` | - |

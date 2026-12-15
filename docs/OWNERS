@@ -1577,8 +1577,6 @@ internal/nav/nav.go  credit-runner  act2summoner
 internal/nav/nav.go  credit-runner  navbot
 internal/nav/navdump.go  credit-runner  navsweep
 internal/nav/nearwho_test.go  credit-runner  act2duriel
-internal/nav/pads.go  credit-runner  padfix
-internal/nav/pads_test.go  credit-runner  padfix
 internal/nav/pocketexit_test.go  credit-runner  act2maggot
 internal/nav/roam.go  credit-runner  tyrbot
 internal/nav/roam_test.go  credit-runner  tyrbot
