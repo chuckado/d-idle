@@ -1,10 +1,11 @@
 ---
 id: TASK-68501
 title: 'imbueoracle: imbue oracle rerun on d2-decomp'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:01:00Z'
+updated_date: '2026-12-15T21:10:00Z'
 labels:
   - docs
   - oracle
