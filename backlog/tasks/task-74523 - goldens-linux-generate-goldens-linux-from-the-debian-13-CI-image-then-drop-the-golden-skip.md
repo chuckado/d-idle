@@ -22,6 +22,8 @@ owns:
   - "ui/test/golden_guard.dart"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: owner applies the protected workflow
 result: "Verified in a debian:13 container on the worker host (Flutter 3.50.3 SDK copy, apt: clang cmake ninja-build pkg-config libgtk-3-dev libmpv-dev; flutter pub get --enforce-lockfile; no desktop): 21 goldens generated into ui/test/goldens/linux, committed; golden_guard.dart skip removed; GOLDEN_STRICT=1 flutter test passed twice from the committed tree (419 pass, 1 skipped, 0 fail both times), so the goldens are stable. Box 3 left open: owner adds the env line GOLDEN_STRICT=1 to the ui-linux job (protected workflow). Not verified: CI itself."
 ---
 
