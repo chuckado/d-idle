@@ -1,10 +1,11 @@
 ---
 id: TASK-59915
 title: 'imbueverify2: independent check of the prnext5 imbue staff-mod fix'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:07:00Z'
+updated_date: '2026-12-15T21:00:00Z'
 labels:
   - d2d
   - research
