@@ -59,6 +59,10 @@ python3 -I tools/darklaunch/test_check.py >/dev/null 2>&1 || bad "tools/darklaun
 # --- workflow lint (tools/ci/actionlint.sh): WARN only until clean on all workflows and CI has the binary; ACTIONLINT_STRICT=1 fails ---
 bash tools/ci/actionlint.sh || fail=1
 
+# --- runner labels: only job ui-mac of didle-release.yml may name labmac / self-hosted (public repo, fork PRs) ---
+python3 -I tools/ci/runner_labels.py || fail=1
+python3 -I tools/ci/test_runner_labels.py >/dev/null 2>&1 || bad "tools/ci/test_runner_labels.py"
+
 # --- docs hygiene (docs/process/docs-hygiene.md): dead links and anchors, banner targets, stale generated blocks FAIL; overdue dark-launch rows and orphan docs WARN ---
 python3 -I tools/ci/docs_hygiene.py || fail=1
 python3 -I tools/ci/test_docs_hygiene.py >/dev/null 2>&1 || bad "tools/ci/test_docs_hygiene.py"

@@ -382,7 +382,7 @@
 | backlogsize | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
 | dryrunref | proposed | - | `docs/research/dryrun-ref-workflow-patch-2026-12-15.md` | - |
 | dryrunfix | proposed | - | `docs/research/dryrun-1-findings-2026-12-15.md` | - |
-| ffpin | proposed | - | `release/macos/ffmpeg.manifest`<br>`tools/ffmpeg-pin-check_test.sh` | - |
+| uidocbuild | proposed | - | `docs/ui-linux-build.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -440,14 +440,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cc066bcf7 12-15 17:07 `Merge agent/uidocbuild: Merge branch 'main' into uidocbuild` (uidocbuild)
+- 40e5aac70 12-15 17:06 `Merge branch 'main' into uidocbuild` (-)
+- f9feba865 12-15 16:54 `Merge agent/runnerlabels: Merge branch 'main' into runnerlabels` (runnerlabels)
+- d3d6f137d 12-15 16:53 `Merge branch 'main' into runnerlabels` (-)
 - b18cb457e 12-15 16:46 `Merge agent/ffpin: Merge branch 'main' into ffpin` (ffpin)
 - ec03b3ba0 12-15 16:44 `Merge branch 'main' into ffpin` (-)
 - ceb16aac3 12-15 15:15 `Merge agent/changelogprune: Merge branch 'main' into changelogprune` (changelogprune)
 - 6c1f61f7b 12-15 15:14 `Merge branch 'main' into changelogprune` (-)
 - a0bce7818 12-15 14:55 `Merge agent/archivefix: Merge branch 'main' into archivefix` (archivefix)
 - 9c70de9df 12-15 14:53 `Merge branch 'main' into archivefix` (-)
-- 6008e36fd 12-15 14:46 `Merge agent/cardstateev: Merge branch 'main' into cardstateev` (cardstateev)
-- b1b3904df 12-15 14:45 `Merge branch 'main' into cardstateev` (-)
-- 19d5cdb7c 12-15 14:45 `Merge agent/closepass: Merge branch 'main' into closepass` (closepass)
-- 4f79d135f 12-15 14:43 `Merge branch 'main' into closepass` (-)
 <!-- statusgen:end -->
