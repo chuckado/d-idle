@@ -1,10 +1,11 @@
 ---
 id: TASK-74364
 title: 'updharden: harden the updater symlink rule (review fixes M1 M2 L2 L3)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T05:06:00Z'
+updated_date: '2026-12-15T21:24:00Z'
 labels:
   - bot
   - bug

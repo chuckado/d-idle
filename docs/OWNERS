@@ -130,7 +130,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/ci.yml  credit-runner  uici-required
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
-.github/workflows/didle-mac-bundle.yml  credit-runner  updharden
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 AGENTS.md  credit-runner  agentsmd-lanes
@@ -251,7 +250,6 @@ cmd/d2scenario/tap_test.go  credit-runner  act2fix3
 cmd/d2scenario/tap_test.go  credit-runner  earnedrogue
 cmd/d2scenario/tapmerc.go  credit-runner  earnedrogue
 cmd/didleapp/install.go  credit-runner  uiextract
-cmd/didleapp/install.go  credit-runner  updharden
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/background.go  credit-runner  openwait
@@ -301,7 +299,6 @@ cmd/didlebundle/wizard.go  credit-runner  wizfix
 cmd/didlebundle/wizard_test.go  credit-runner  wizfix
 cmd/didlepack  credit-runner  h264prod-go
 cmd/didlepack/  credit-runner  ui110packlinux
-cmd/didlepack/ui.go  credit-runner  updharden
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
 cmd/effcfg/  credit-runner  shipdigest
 cmd/h264serve  credit-runner  h264prod-go
@@ -1011,7 +1008,6 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
 internal/didleupdate/  credit-runner  uiextract
-internal/didleupdate/  credit-runner  updharden
 internal/didleupdate/adapter.go  credit-runner  uigo
 internal/didleupdate/adapter_test.go  credit-runner  uigo
 internal/didleupdate/darwin_apfs_links_test.go  credit-runner  extractmac
