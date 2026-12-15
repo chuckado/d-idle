@@ -1004,7 +1004,6 @@ internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/testdata/contract/  credit-runner  wirepin2
 internal/watch/testdata/contract/  credit-runner  wirepin3
 internal/watch/web/points.js  credit-runner  planrespecgold
-lanes/MESSAGING.md  credit-runner  lanemsg
 lanes/MESSAGING.md  credit-runner  msgrule
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot

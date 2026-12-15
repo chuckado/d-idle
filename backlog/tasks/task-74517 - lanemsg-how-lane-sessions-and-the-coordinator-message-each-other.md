@@ -1,10 +1,11 @@
 ---
 id: TASK-74517
 title: 'lanemsg: how lane sessions and the coordinator message each other'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:40:00Z'
+updated_date: '2026-12-15T22:38:00Z'
 labels:
   - docs
   - chore
