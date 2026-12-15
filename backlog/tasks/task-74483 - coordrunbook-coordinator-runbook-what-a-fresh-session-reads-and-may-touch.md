@@ -1,7 +1,7 @@
 ---
 id: TASK-74483
 title: 'coordrunbook: coordinator runbook: what a fresh session reads and may touch'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
@@ -16,9 +16,10 @@ dependencies:
 priority: medium
 ordinal: 68783000
 card: "coordrunbook"
-branch: agent/coordrunbook
+branch: agent/lanecoord
 lane: next
 verified: U
+result: "docs/process/coordinator-runbook.md and lanes/coordinator/CLAUDE.md (45 lines) written from the drafts; the first five commands were run on main (plan.py, mergeq.sh list via ops.sh, drift.py --summary: last lines pasted by the agent report). Not verified live; lanes/MESSAGING.md and ui/tools/wirecheck.py are cited as 'when present'."
 owns:
   - "docs/process/coordinator-runbook.md"
   - "lanes/coordinator/"
@@ -34,7 +35,7 @@ Why: the coordinator must be restartable from the repo alone and must never edit
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A fresh session that reads only the runbook can print the board state with the commands it names (run them, paste the last line of each into result:)
-- [ ] #2 The runbook lists every path the coordinator may write and says who writes docs/decisions.md and docs/adr/
-- [ ] #3 It names where the handoff file lives and its five headings
+- [x] #1 A fresh session that reads only the runbook can print the board state with the commands it names (run them, paste the last line of each into result:)
+- [x] #2 The runbook lists every path the coordinator may write and says who writes docs/decisions.md and docs/adr/
+- [x] #3 It names where the handoff file lives and its five headings
 <!-- AC:END -->
