@@ -1,10 +1,11 @@
 ---
 id: TASK-71918
 title: 'uiquests: read-only Quests section in the Flutter app'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:54:00Z'
+updated_date: '2026-12-15T21:16:00Z'
 labels:
   - bot
   - feature
