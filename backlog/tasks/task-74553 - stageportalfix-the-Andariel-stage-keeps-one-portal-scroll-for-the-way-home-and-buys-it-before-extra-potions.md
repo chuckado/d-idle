@@ -14,7 +14,7 @@ priority: high
 ordinal: 68827000
 card: "stageportalfix"
 no_milestone: "fix from docs/probes/andariel-stage-portal-2026-12.md"
-branch: agent/stagefix
+branch: agent/stagefix2
 lane: next
 verified: U
 owns:

@@ -14,7 +14,7 @@ priority: medium
 ordinal: 68828000
 card: "mercfeedfix"
 no_milestone: "fix from docs/probes/andariel-merc-feed-2026-12.md"
-branch: agent/stagefix
+branch: agent/stagefix2
 lane: next
 verified: U
 owns:
