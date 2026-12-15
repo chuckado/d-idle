@@ -238,7 +238,6 @@
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
 | tripprobe | proposed | - | `docs/research/flutter-tripwire-probes-2026-12-11.md`<br>`docs/research/data/flutter-tripwire/glow_summary.json`<br>`docs/research/data/flutter-tripwire/scale.json`<br>`docs/research/data/flutter-tripwire/win_1000x640_2x.png`<br>`docs/research/data/flutter-tripwire/win_1280x800_2x.png`<br>`ui/lib/probe/probe_app.dart`<br>`ui/lib/probe/probe_main.dart`<br>`ui/test/probe_text_test.dart`<br>`ui/test/probe_scale_test.dart`<br>`ui/tools/probe_run.py` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
-| deathrules | proposed | - | `internal/bot`<br>`internal/env`<br>`internal/questboard`<br>`data/questboard/act1.json`<br>`data/darklaunch`<br>`docs/knobs.md` | - |
 | potionA | proposed | - | `internal/resource/town.go`<br>`internal/resource/tuning.go`<br>`internal/resource/policy_test.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md`<br>`docs/resource.md` | - |
 | uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
@@ -259,8 +258,6 @@
 | uiqueryfix | proposed | - | `ui/lib/data/client.dart`<br>`ui/test/api_client_test.dart` | - |
 | flactions | proposed | - | `ui/lib/live/action_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/test/actions_test.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/test/quests_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/goldens/` | - |
 | act2tests | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`tools/provingground/scenarios/act2town.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/stepgrounds/steps.json`<br>`cmd/d2bot/mercact2hire_test.go`<br>`internal/bot/mercact2hire_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/act2-tests-2026-12-12.md` | - |
-| land019lean | proposed | - | `internal/admit/admit.go` | - |
-| land019gold5 | proposed | - | `tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/levelfresh.json` | - |
 | land019knobs | proposed | - | `cmd/d2bot/resource_test.go` | - |
 | land019zero | proposed | - | `internal/plandata/farmband_zerofloor_test.go` | - |
 | tidy019 | proposed | - | `data/darklaunch/loot.rulesEngineLate.json`<br>`internal/env/tuning_loot.go`<br>`internal/loot/rulesengine_test.go` | - |

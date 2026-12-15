@@ -1,10 +1,11 @@
 ---
 id: TASK-74352
 title: 'land019lean: admit.IsLean ends at clvl 13 like bot.leanHero'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T01:00:00Z'
+updated_date: '2026-12-15T21:23:00Z'
 labels:
   - bot
   - bug

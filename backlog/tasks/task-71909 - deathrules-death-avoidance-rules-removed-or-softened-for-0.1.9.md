@@ -1,10 +1,11 @@
 ---
 id: TASK-71909
 title: 'deathrules: death-avoidance rules removed or softened for 0.1.9'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:15:00Z'
+updated_date: '2026-12-15T21:23:00Z'
 labels:
   - bot
   - bot-fix
