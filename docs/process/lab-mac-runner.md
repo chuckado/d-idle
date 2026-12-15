@@ -1,18 +1,18 @@
 # Lab Mac self-hosted runner for the `ui-mac` job: design and threat model (card runnerdoc, 2026-12-15)
 
-> status: design, not built. Owner order 2026-12-15. Nobody has touched the lab Mac for this card. Deliverable 1 of 4; the others are the label check `tools/ci/runner_labels.py` (TASK-74574), the setup and remove scripts, and the YAML patch doc (TASK-74577).
+> status: design decided (owner, 2026-12-15, all defaults); scripts built and tested offline (card runnerscripts, TASK-74579), NOT run on the lab Mac. Deliverable 1 of 4; the others are the label check `tools/ci/runner_labels.py` (TASK-74574), the setup and remove scripts (section 6), and the YAML patch doc (TASK-74577).
 
 Tags. V: read by the author on 2026-12-15 in the cited page or file. U: not verified. Every statement about the lab Mac itself is U unless it cites a repo file: nobody has looked at the machine for this card. Sources are the links `[Sn]` (list at the end). Names: "the lab Mac" is the machine, `RUNNER_HOST` its ssh alias (a parameter, never written down), `ghrunner` the new runner user, "the lab account" the existing macOS account that the lab tooling (`tools/labmac.sh`, labrun) uses, "the head box" the machine the coordinator runs on.
 
-## Decisions for the owner
+## Decisions for the owner: DECIDED (owner, 2026-12-15, all defaults)
 
-The coordinator relays these as one popup. Each has the default this doc assumes.
+The owner chose the default of all five on 2026-12-15. The text below is kept as the reasoning; the fallbacks still apply if a U item fails on the Mac.
 
-1. **Armed on demand, or always on?** Default: on demand. The runner exists only between "arm" and the end of one job (or a 3 h TTL). Between releases nothing is registered, so no workflow, fork PR or stolen token can reach the lab Mac. Cost: someone runs one arm command before a tag push or dispatch. A job that finds no runner waits in the queue up to 24 h, then is cancelled (V, [S9]); `ui-mac` is `continue-on-error`, so the release is not blocked (V, workflow line 816).
-2. **Who mints the one-job runner config?** It needs a token with admin access to the repo (V, [S6]). Default: the coordinator, through the owner's existing `gh` login on the head box, never on the lab Mac. If that login lacks admin scope (U), the owner runs the arm command personally.
-3. **Block the runner user from the LAN?** Default: yes, a pf rule that drops traffic from the `ghrunner` uid to private address ranges, except the DNS resolver. Whether pf `user` matching works on the lab Mac's macOS is U; if the verification step fails, the fallback is to accept the risk and record it, not to move the Mac to another VLAN (that would break the lab).
-4. **Tighten the lab account's home to mode 0700?** Default: yes. New macOS users are in group `staff`; if the lab account's home is group-readable (U), `ghrunner` can read the lab's code, game data and anything not in a 0700 subfolder.
-5. **LaunchDaemon or LaunchAgent?** Default: a root-owned LaunchDaemon that runs the job as `ghrunner` without a login session. The build is ad-hoc signed (`CODE_SIGN_IDENTITY = "-"` in `ui/macos/Runner.xcodeproj`, V), so it should need no keychain or GUI session (U until the first dry run). Fallback if `flutter build macos` fails headless: GitHub's own LaunchAgent (`svc.sh`) with auto-login of `ghrunner`, which costs a logged-in session on the console.
+1. **Armed on demand, or always on?** DECIDED: on demand. The runner exists only between "arm" and the end of one job (or a 3 h TTL). Between releases nothing is registered, so no workflow, fork PR or stolen token can reach the lab Mac. Cost: someone runs one arm command before a tag push or dispatch. A job that finds no runner waits in the queue up to 24 h, then is cancelled (V, [S9]); `ui-mac` is `continue-on-error`, so the release is not blocked (V, workflow line 816).
+2. **Who mints the one-job runner config?** It needs a token with admin access to the repo (V, [S6]). DECIDED: the coordinator, through the owner's existing `gh` login on the head box, never on the lab Mac. If that login lacks admin scope (U), the owner runs the arm command personally.
+3. **Block the runner user from the LAN?** DECIDED: yes, a pf rule that drops traffic from the `ghrunner` uid to private address ranges, except the DNS resolver. Whether pf `user` matching works on the lab Mac's macOS is U; if the verification step fails, the fallback is to accept the risk and record it, not to move the Mac to another VLAN (that would break the lab).
+4. **Tighten the lab account's home to mode 0700?** DECIDED: yes (`install --tighten-lab-home LAB_USER`). New macOS users are in group `staff`; if the lab account's home is group-readable (U), `ghrunner` can read the lab's code, game data and anything not in a 0700 subfolder.
+5. **LaunchDaemon or LaunchAgent?** DECIDED: a root-owned LaunchDaemon that runs the job as `ghrunner` without a login session. The build is ad-hoc signed (`CODE_SIGN_IDENTITY = "-"` in `ui/macos/Runner.xcodeproj`, V), so it should need no keychain or GUI session (U until the first dry run). Fallback if `flutter build macos` fails headless: GitHub's own LaunchAgent (`svc.sh`) with auto-login of `ghrunner`, which costs a logged-in session on the console.
 
 ## 1. Why only `ui-mac`
 
@@ -81,51 +81,53 @@ If code runs as `ghrunner` (all of this is the design's target state; none of it
 
 ### 3.3 Dedicated standard user `ghrunner`
 
-- Created by the owner with `sysadminctl -addUser ghrunner` as a standard user (no `-admin`), no password login wanted (U exact flags; the setup card checks `sysadminctl` help on the lab Mac).
+- Created by the owner with `sysadminctl -addUser ghrunner` as a standard user (no `-admin`), no password login wanted (U exact flags; read `sysadminctl` help on the lab Mac). The setup script does not create it: `install` checks that it exists, has a uid other than 0, is not in `admin`, and that `dscl` gives its home as the Users folder entry `ghrunner`, and stops otherwise.
 - No ssh keys, no `authorized_keys` (nobody logs in as `ghrunner`), no keychain items, no Apple ID, not in `admin`, no sudoers entry, not in the `com.apple.access_ssh` group.
 - Home wiped and recreated from an empty skeleton by root before and after every job. This also drops the pub cache, CocoaPods cache and Xcode DerivedData, so every run downloads them again: slower, but no cache to poison.
-- Other users' homes: the setup script reports their modes; tightening the lab account's home to 0700 is owner decision 4.
+- Other users' homes: `install` reports the mode of every home in the Users folder and flags the ones others can read or search; `--tighten-lab-home LAB_USER` sets the lab account's home to 0700 (decision 4).
 
 ### 3.4 launchd: root LaunchDaemon that runs the job as `ghrunner`
 
 - GitHub's `svc.sh` on macOS installs a LaunchAgent in the user's own `Library/LaunchAgents` folder and refuses to run with sudo (V, [S12]). A LaunchAgent lives in that user's session and the user can rewrite it, so a job could edit its own service.
 - Recommended: one LaunchDaemon in `/Library/LaunchDaemons`, root-owned, whose root-owned wrapper (`/usr/local/libexec/ghrunner/`, mode 0755, not writable by `ghrunner`) does one cycle per arm:
-  1. Wait for an arm file in a spool directory owned by the lab account, mode 0700 (`ghrunner` cannot read it). The daemon watches it (`WatchPaths`).
-  2. Read the JIT config from the file, delete the file.
+  1. Wait for an arm file in a spool directory owned by the lab account, mode 0700 (`ghrunner` cannot read it). The daemon watches it (`WatchPaths`). The file has two lines: the runner name and the JIT config.
+  2. Refuse a symlink, a non-regular file, a file not owned by the lab account or over 64 KiB. Read the name and the JIT config, delete the file.
   3. Kill any `ghrunner` process, wipe and recreate `ghrunner`'s home, unpack the pinned runner tarball after checking its SHA-256.
-  4. Start `run.sh` as `ghrunner` with the JIT config in the environment variable `ACTIONS_RUNNER_INPUT_JITCONFIG`, not on the command line. The runner reads `ACTIONS_RUNNER_INPUT_<arg>` variables and removes them from its environment (V, [S10]; exact casing of the name U). The config then never appears in `ps`, on disk after step 2, or in a log.
-  5. When `run.sh` exits or the TTL (3 h) ends: kill every `ghrunner` process, wipe the home, append one line (time, runner name, exit code, no token) to a root-owned log.
+  4. Start `run.sh` as `ghrunner` with the JIT config in the environment variable `ACTIONS_RUNNER_INPUT_JITCONFIG`, not on the command line. The wrapper pipes the config on stdin to its own `runjob` step (run through `sudo -H -u ghrunner`), which exports the variable and `exec`s `run.sh`; no `sudo` environment policy is involved. The runner reads `ACTIONS_RUNNER_INPUT_<arg>` variables and removes them from its environment (V, [S10]; exact casing of the name U). The config then never appears in `ps`, on disk after step 2, or in a log.
+  5. When `run.sh` exits, the TTL (3 h) ends or the stop file appears: kill every `ghrunner` process, wipe the home, append one line (time, runner name, exit code or `ttl`/`stopped`, pf state, no token) to a root-owned log.
+- The per-job wipe is part of the installed design and is not interactive (no `--yes`): it goes through the same guarded function as every other delete (section 6).
 - Cleanup is done by root after the job, not by the runner's job hooks (`ACTIONS_RUNNER_HOOK_JOB_COMPLETED`): hooks run as the runner's own account (V, [S13]), so a hostile job could disable them.
 - Headless risk: `flutter build macos` and `pod install` with no login session are U (decision 5).
 
 ### 3.5 LAN egress
 
 - macOS's application firewall filters inbound only (U). Egress per user needs pf. Recommended: a pf anchor loaded by the LaunchDaemon that blocks `user ghrunner` to the RFC 1918 private ranges, link-local and the IPv6 private ranges, except the DNS resolver. Feasibility U (decision 3).
+- Built: anchor file `/etc/pf.anchors/labmac.ghrunner`, loaded into `com.apple/labmac.ghrunner` (U: relies on the `anchor "com.apple/*"` line of the stock `pf.conf`) at install and again at the start of every cycle, so a reboot does not drop it. Rules are TCP and UDP only (pf matches `user` on sockets); ICMP to the LAN is not blocked (U, residual). Loopback is not blocked (U, residual). The DNS exception is the first `nameserver` of `scutil --dns`, or `--dns IP`. If loading fails or the loaded rules show no `user` rule, `install` prints a REPORT line and goes on, and the wrapper logs `pf=failed` and runs the job (decision 3 fallback: risk accepted, record it).
 - Outbound HTTPS to the internet stays open; the runner needs port 443 to `github.com`, `api.github.com`, `*.actions.githubusercontent.com` and others (V, [S14]), plus pub.dev, the CocoaPods CDN and the Flutter repo.
 
 ### 3.6 Tool pins and updates
 
-- **Runner.** Pinned version and SHA-256 in `tools/lab-mac-runner-setup.sh`; GitHub's release notes list a SHA-256 per package (V, [S15]: latest on 2026-12-15 is v2.339.0, `actions-runner-osx-arm64-2.339.0.tar.gz`). The runner updates itself by default when a job is assigned; with updates disabled it must be updated within 63 days or it gets no jobs (V, [S14]). Whether a JIT runner can disable updates is U. Either way the wrapper unpacks the pinned tarball each arm, so a self-update never persists. Bump the pin at least monthly (a card, the coordinator queues it).
+- **Runner.** Pinned version and SHA-256 in `tools/lab-mac-runner-setup.sh`; GitHub's release notes list a SHA-256 per package (V, [S15]: latest on 2026-12-15 is v2.339.0, `actions-runner-osx-arm64-2.339.0.tar.gz`). Pinned: v2.339.0, SHA-256 `663c02b9a236af59c56083952e19e0e8a92db6118f6dd6bb57f65bb40085d1a0` (V, read 2026-12-15 from the release notes of tag v2.339.0, published 2026-12-10, reached through [S15]). `install` downloads it and stops before changing anything on a mismatch; the wrapper checks the hash again before every unpack. The runner updates itself by default when a job is assigned; with updates disabled it must be updated within 63 days or it gets no jobs (V, [S14]). Whether a JIT runner can disable updates is U. Either way the wrapper unpacks the pinned tarball each arm, so a self-update never persists. Bump the pin at least monthly (a card, the coordinator queues it).
 - **Xcode 27.1.** Installed and kept by the owner (U current state). No automatic updates. License and first-launch steps done once by the owner as admin (U whether done).
 - **Flutter.** Cloned per job at the tag of `ui/.flutter-version` (3.50.3) and checked against `release/ui-pins.json` (V, workflow and `tools/ui-ci-check.sh`). Nothing to keep on the Mac.
-- **CocoaPods.** The job's fallback `brew install cocoapods` (V, line 835) must not run on the lab Mac: `ghrunner` cannot write the Homebrew prefix (U) and should not install software. The setup script installs a pinned CocoaPods into a root-owned, read-only prefix and the wrapper puts it on `PATH`. The YAML patch replaces the fallback with a hard failure on `labmac`. Which version: the lab needed 1.11.3 with pinned gems (V, `docs/ui-build.md` line 65); the setup card decides.
+- **CocoaPods.** The job's fallback `brew install cocoapods` (V, line 835) must not run on the lab Mac: `ghrunner` cannot write the Homebrew prefix (U) and should not install software. The setup script installs a pinned CocoaPods into a root-owned, read-only prefix and the wrapper puts it on `PATH`. The YAML patch replaces the fallback with a hard failure on `labmac`. Which version: the lab needed 1.11.3 with pinned gems (V, `docs/ui-build.md` line 65); the setup card decides. Pinned: CocoaPods 1.11.3 with ffi 1.15.5, nap 1.1.1, zeitwerk 2.6.18, i18n 1.14.8 (V as the lab's working set, `experiments/h264proto/tools/mac.sh` line 4), installed with `gem install --install-dir` into `/usr/local/libexec/ghrunner-pods`, root-owned, not writable by others. Pinned by version only: gem checks no hash (U, same residual as section 2). U whether the system Ruby is still 2.6 and whether `ffi` builds there.
 - **Ruby, git, python3.** From macOS or the owner's existing install (U).
 
 ### 3.7 Concurrency
 
-- One JIT config means one job. The wrapper keeps a lock: a second arm while one is live is refused.
-- The runner shares CPU with the lab's soak and Proving Ground jobs. Rule for the coordinator: arm only when `tools/labmac.sh status` shows no measured run, or accept that the measured run is marked disturbed. Disk: a run needs several GB (Flutter SDK, DerivedData, Pods); the Mac had 9.8 GiB free on 2026-12-11 (U today; from `docs/process/coordinator-handoff-2026-12-11.md`, not rechecked). The arm step refuses below a floor (20 GB proposed, U whether enough).
+- One JIT config means one job. The wrapper keeps a lock: a second arm while one is live is refused. Built: `arm` asks the Mac first and refuses before minting when a spool file or the wrapper lock exists; the write itself is an atomic hard link, and if it still loses a race the minted runner is deleted through the API.
+- The runner shares CPU with the lab's soak and Proving Ground jobs. Rule for the coordinator: arm only when `tools/labmac.sh status` shows no measured run, or accept that the measured run is marked disturbed. Disk: a run needs several GB (Flutter SDK, DerivedData, Pods); the Mac had 9.8 GiB free on 2026-12-11 (U today; from `docs/process/coordinator-handoff-2026-12-11.md`, not rechecked). The arm step refuses below a floor (20 GB proposed, U whether enough; the constant `MIN_FREE_GB` in the script).
 
 ### 3.8 Offline switch and removal
 
-- **Stop now, from the head box (coordinator, no root):** `tools/lab-mac-runner-remove.sh --disarm RUNNER_HOST` deletes a pending arm file, drops a stop file the wrapper reacts to (kill, wipe), and deletes any `labmac` runner through the API. Expected: `gh api repos/{owner}/{repo}/actions/runners` lists no `labmac` runner.
+- **Stop now, from the head box (coordinator, no root):** `tools/lab-mac-runner-remove.sh --disarm RUNNER_HOST --yes` deletes a pending arm file, drops a stop file the wrapper reacts to (kill, wipe), and deletes any `labmac` runner through the API. Expected: `gh api repos/{owner}/{repo}/actions/runners` lists no `labmac` runner. Without `--yes` it prints what it would do and exits 3; with nothing armed it exits 0 and changes nothing.
 - **Stop now, from GitHub (owner or coordinator):** set the repository variable `DIDLE_UI_MAC` to anything but `true`; `ui-mac` is then skipped (V, workflow line 815). This also skips `ffmpeg-mac` (V, line 869).
-- **Remove for good (owner, root, on the lab Mac):** `sudo bash tools/lab-mac-runner-remove.sh --purge` boots out and deletes the LaunchDaemon, the wrapper, the pf anchor, the pinned tools and the spool, then `sysadminctl -deleteUser ghrunner`. The YAML goes back to `macos-15` through a PR.
+- **Remove for good (owner, root, on the lab Mac):** `sudo bash tools/lab-mac-runner-remove.sh --purge` prints the plan; `sudo bash tools/lab-mac-runner-remove.sh --purge --yes [--keep-log]` boots out and deletes the LaunchDaemon, the wrapper, the pf anchor, the pinned tools and the spool, then wipes `ghrunner`'s home through the guard and runs `sysadminctl -deleteUser ghrunner` (U whether it also deletes the home by default; the wipe makes it moot). The YAML goes back to `macos-15` through a PR.
 
 ### 3.9 Token handling
 
 - The admin-scoped token that mints JIT configs stays on the head box in the owner's `gh` login (decision 2). It is never sent to the lab Mac.
-- The JIT config travels over ssh on stdin into the 0700 spool (`umask 077`), never as an argument, never echoed. The scripts run with `set +x` around it. The config is single use: once the runner has taken a job, or the 1-day cleanup has run, it is worthless (V, [S1], [S11]).
+- The JIT config travels over ssh on stdin into the 0700 spool (`umask 077`), never as an argument, never echoed. The scripts run with `set +x` around it. On the head box it lives only in a shell variable between `gh api` and the `printf | ssh` pipe (builtin `printf`, no here-string, so no temp file). The config is single use: once the runner has taken a job, or the 1-day cleanup has run, it is worthless (V, [S1], [S11]).
 - No registration token, PAT or GitHub App key is stored on the lab Mac.
 
 ## 4. Out of scope
@@ -139,18 +141,18 @@ If code runs as `ghrunner` (all of this is the design's target state; none of it
 
 ## 5. Steps, in order
 
-Deliverables of the next cards (planned names): `tools/lab-mac-runner-setup.sh` (modes `install`, root, run by the owner; `arm`, run by the coordinator from the head box), `tools/lab-mac-runner-remove.sh` (`--disarm`, `--purge`), `tools/lab-mac-runner-setup_test.sh` (offline shell test with a fake `ssh` and fake `gh`), `docs/process/lab-mac-runner-yaml-patch.md` (TASK-74577: the exact YAML text for the owner).
+Deliverables: `tools/lab-mac-runner-setup.sh` (modes `install`, root, run by the owner; `arm`, run by the coordinator from the head box), `tools/lab-mac-runner-remove.sh` (`--disarm`, `--purge`), `tools/lab-mac-runner-setup_test.sh` and `tools/lab-mac-runner-remove_test.sh` (offline shell tests with fake `ssh`, `gh`, `sudo` and system tools; built, section 6), `docs/process/lab-mac-runner-yaml-patch.md` (TASK-74577: the exact YAML text for the owner).
 
 **Owner only**
-1. Answer the five decisions at the top.
+1. Answer the five decisions at the top. Done: all defaults, 2026-12-15.
 2. On the lab Mac, as admin: `sudo sysadminctl -addUser ghrunner` as a standard user (exact flags from the setup card). Expected: `id ghrunner` shows no `admin` group.
 3. Confirm Xcode 27.1 is selected and its license accepted (`xcode-select -p`, `xcodebuild -version`). Expected: version 27.1.
-4. Run the root part: `sudo bash tools/lab-mac-runner-setup.sh install` (after the coordinator has copied the script and you have read it). Expected: one line per item ok: daemon loaded, wrapper root-owned, pf anchor loaded, CocoaPods pinned, home modes reported.
+4. Run the root part, first without `--yes`: `sudo bash tools/lab-mac-runner-setup.sh install --lab-user LAB_USER --tighten-lab-home LAB_USER` (after the coordinator has copied the scripts and you have read them). Expected: the full plan (files with their text, every command) and exit 3, nothing changed. Then the same line with `--yes`. Expected: one line per item ok: runner sha256 verified, daemon loaded, wrapper root-owned, pf anchor loaded (or a REPORT line, decision 3 fallback), CocoaPods pinned, home modes reported.
 5. Apply the YAML patch from `docs/process/lab-mac-runner-yaml-patch.md` through a PR (only `ui-mac`: `runs-on`, the CocoaPods line). Expected: `python3 -I tools/ci/runner_labels.py` prints `ok`.
 6. GitHub side: confirm fork PR approval is "all external contributors" and the default workflow token is read-only (both set by the coordinator; one look). Expected: Settings > Actions shows both.
 
 **Coordinator**
-7. Copy the scripts to the lab Mac's lab account (no root) for step 4.
+7. Copy `tools/lab-mac-runner-setup.sh` and `tools/lab-mac-runner-remove.sh` side by side to the lab Mac's lab account (no root) for step 4; `--purge` needs both.
 8. Before each release run: `tools/lab-mac-runner-setup.sh arm RUNNER_HOST`. Expected: one runner named `labmac-<time>` online in the repo's runner list, labels including `labmac`.
 9. First run: dispatch `didle-release` with `dry_run: true` and `DIDLE_UI_MAC=true` set by the owner (dispatch stays with the coordinator and owner).
 
@@ -160,7 +162,25 @@ Deliverables of the next cards (planned names): `tools/lab-mac-runner-setup.sh` 
 12. On the lab Mac, `ps -U ghrunner` is empty and `ghrunner`'s home is the empty skeleton.
 13. As `ghrunner` (a test step in the dry run branch, never merged): `ls` of the lab account's home fails with "Permission denied"; a TCP connect to a private LAN address times out (if decision 3); `sudo -n true` fails.
 14. The wrapper log has one line for the run and no token text (`grep -c` of the JIT prefix is 0).
-15. `tools/lab-mac-runner-remove.sh --disarm RUNNER_HOST` with nothing armed exits 0 and changes nothing.
+15. `tools/lab-mac-runner-remove.sh --disarm RUNNER_HOST` with nothing armed exits 0 and changes nothing (no `--yes` needed). With something armed it prints the plan and needs `--yes`.
+
+## 6. The scripts (card runnerscripts)
+
+Built and tested offline on 2026-12-15. Nothing here has run on the lab Mac: every macOS step is U until step 4 of section 5.
+
+| Command | Where, who | Destructive | Without `--yes` | `--dry-run` |
+|---|---|---|---|---|
+| `setup.sh install --lab-user U [--tighten-lab-home U] [--dns IP]` | lab Mac, root, owner | yes | plan, exit 3 | print, exit 0 |
+| `setup.sh arm RUNNER_HOST` | head box, coordinator | no (writes the spool) | runs | print, exit 0 |
+| `remove.sh --disarm RUNNER_HOST` | head box, coordinator | yes (API deletes) | plan, exit 3; nothing armed: exit 0 | print, exit 0 |
+| `remove.sh --purge [--keep-log]` | lab Mac, root, owner | yes | plan, exit 3 | print, exit 0 |
+| `setup.sh wrapper`, `setup.sh runjob` | launchd only | per-job wipe, by design | not interactive | none |
+
+- The host comes only from the argument or `RUNNER_HOST`, and must look like an ssh alias (letters, digits, `.`, `_`, `-`; not starting with `-`). The scripts hold no hostname, address or home path.
+- **The wipe guard.** Every `rm -rf` goes through `guarded_rm_rf` in `tools/lab-mac-runner-setup.sh` (`remove.sh` sources it). Kind `home` deletes only the path that is exactly the Users folder plus `ghrunner`: it refuses an empty, relative or `/` path, a path with `.`, `..` or `//`, a symlink, any symlink in the parent chain (the resolved parent must equal the given one), system folders, the Users folder itself, `Shared`, another user's home, a user other than `ghrunner`, a user with uid 0 or in `admin`, and a home owned by another uid. Kind `managed` deletes only the three root-owned dirs the script creates. A refusal returns 1 and deletes nothing; `--purge` checks the guard before it changes anything.
+- **Test mode.** `LMR_TEST_ROOT` prefixes every path and enables overrides (`GHRUNNER_USER`, the runner sha256 and URL, TTL, poll, disk floor). It is refused for root, and `GHRUNNER_USER` other than `ghrunner` is refused outside test mode.
+- **Tests.** `bash tools/lab-mac-runner-setup_test.sh` and `bash tools/lab-mac-runner-remove_test.sh` (both in `tools/ci/scripts.sh`) run a full install, arm, wrapper cycle, TTL, stop, disarm and purge under a temp root with fake `ssh`, `gh`, `sudo`, `id`, `dscl`, `scutil`, `curl`, `launchctl`, `pfctl`, `gem`, `chown`, `ps` and `sysadminctl`. They assert: the JIT config is in no argv, log or file after the cycle; dry runs change nothing and call nothing; no `--yes` changes nothing; a second arm is refused before minting; disarm with nothing armed is a no-op; ssh goes only to `RUNNER_HOST`; a sha256 mismatch installs nothing; every guard refusal above leaves its sentinel files; only one `rm -rf` exists. `shellcheck -x` runs when installed.
+- U items that only the Mac can settle: `sudo -H -u` and `ps -U` behaviour, `/bin/kill -9 -1` as the runner user, `stat -f`, `dscl` output format, pf `user` rules and the `com.apple/*` anchor, `launchctl bootstrap` of the plist, `gem install` of the pins on the system Ruby, the casing of `ACTIONS_RUNNER_INPUT_JITCONFIG`, and whether the API accepts `self-hosted` in the JIT labels (the script retries without it).
 
 ## Sources
 

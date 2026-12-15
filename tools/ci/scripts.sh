@@ -15,6 +15,8 @@ bash tools/didle-release-meta_test.sh || { echo "FAIL: didle-release-meta_test.s
 bash tools/ci/test_actionlint.sh || { echo "FAIL: test_actionlint.sh"; fail=1; }
 bash tools/ci/test_checksize.sh || { echo "FAIL: test_checksize.sh"; fail=1; }
 bash tools/ops-link-test.sh || { echo "FAIL: ops-link-test.sh"; fail=1; }
+bash tools/lab-mac-runner-setup_test.sh || { echo "FAIL: lab-mac-runner-setup_test.sh"; fail=1; }
+bash tools/lab-mac-runner-remove_test.sh || { echo "FAIL: lab-mac-runner-remove_test.sh"; fail=1; }
 # fake-mode HTTP test: host load is irrelevant, and d2fleet admission would refuse the slot on a busy host
 D2FLEET_MAX_LOAD_FACTOR=-1 bash tools/container-checklist.sh || { echo "FAIL: container-checklist.sh"; fail=1; }
 bash packaging/release.sh --dry-run ci || { echo "FAIL: release.sh --dry-run"; fail=1; }
