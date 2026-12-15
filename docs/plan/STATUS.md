@@ -641,6 +641,7 @@
 | lanemsg | proposed | - | `lanes/MESSAGING.md` | - |
 | uibuilddoc | proposed | - | `docs/ui-build.md` | - |
 | wirepin2 | proposed | - | `internal/watch/testdata/contract/`<br>`internal/watch/contract_test.go` | - |
+| uiwirecheck-empty | proposed | - | `ui/tools/wirecheck_known.txt` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -699,14 +700,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b822dbb3d 12-14 22:07 `Merge agent/uiwirecheck-empty: Merge branch 'main' into uiwirecheck-empty` (uiwirecheck-empty)
 - 002e7c2cb 12-14 22:06 `Merge agent/wirepin2: Merge branch 'main' into wirepin2` (wirepin2)
 - ba2042d32 12-14 22:06 `Merge agent/uibuilddoc: uibuilddoc: ui-build.md describes the ffmpeg manifest as a source pin` (uibuilddoc)
 - 78ba72525 12-14 22:06 `Merge agent/lanemsg: Merge branch 'main' into lanemsg` (lanemsg)
+- 4af7c1de7 12-14 22:03 `Merge branch 'main' into uiwirecheck-empty` (-)
 - 429fc6fd4 12-14 22:03 `Merge branch 'main' into wirepin2` (-)
 - d0cf4b81f 12-14 22:03 `Merge branch 'main' into lanemsg` (-)
 - 0801bdd5b 12-14 21:42 `Merge agent/ui110e: Merge branch 'main' into ui110e` (ui110e)
 - 07f090d95 12-14 21:42 `Merge agent/ui110a: Merge branch 'main' into ui110a` (ui110a)
 - 2663b2b98 12-14 21:42 `Merge agent/ui110b: Merge branch 'main' into ui110b` (ui110b)
-- b0ac59967 12-14 21:39 `Merge branch 'main' into ui110e` (-)
-- 57182c04d 12-14 21:39 `Merge branch 'main' into ui110a` (-)
 <!-- statusgen:end -->

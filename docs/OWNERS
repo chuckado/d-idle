@@ -2595,4 +2595,5 @@ ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uisec2
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 ui/tools/verify_pubcache.py  credit-runner  uipubclean
+ui/tools/wirecheck_known.txt  credit-runner  uiwirecheck-empty
 # END GENERATED OWNERS
