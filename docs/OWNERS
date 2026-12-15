@@ -1032,6 +1032,7 @@ docs/ui-linux-build.md  credit-runner  ui110a
 docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-linux-build.md  credit-runner  uilinux2
+docs/ui-linux-build.md  credit-runner  uitest23
 docs/ui-rc.md  credit-runner  decisions-apply
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uirc2
@@ -2428,6 +2429,7 @@ ui/pubspec.yaml  credit-runner  uilinux2
 ui/pubspec.yaml  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uifixes
+ui/test  credit-runner  uitest23
 ui/test/  credit-runner  uireal
 ui/test/a11y_test.dart  credit-runner  uifocus
 ui/test/actions_test.dart  credit-runner  flactions

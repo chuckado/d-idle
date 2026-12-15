@@ -642,6 +642,7 @@
 | uibuilddoc | proposed | - | `docs/ui-build.md` | - |
 | wirepin2 | proposed | - | `internal/watch/testdata/contract/`<br>`internal/watch/contract_test.go` | - |
 | uiwirecheck-empty | proposed | - | `ui/tools/wirecheck_known.txt` | - |
+| uitest23 | proposed | - | `docs/ui-linux-build.md`<br>`ui/test` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -700,7 +701,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 29a4c38e9 12-14 22:10 `Merge agent/uitest23: Merge branch 'main' into uitest23` (uitest23)
 - 336fc2d32 12-14 22:10 `Merge agent/uiwirecheck: Merge branch 'main' into uiwirecheck` (uiwirecheck)
+- 910883d84 12-14 22:08 `Merge branch 'main' into uitest23` (-)
 - 0d48fc3e1 12-14 22:08 `Merge branch 'main' into uiwirecheck` (-)
 - b822dbb3d 12-14 22:07 `Merge agent/uiwirecheck-empty: Merge branch 'main' into uiwirecheck-empty` (uiwirecheck-empty)
 - 002e7c2cb 12-14 22:06 `Merge agent/wirepin2: Merge branch 'main' into wirepin2` (wirepin2)
@@ -708,6 +711,4 @@
 - 78ba72525 12-14 22:06 `Merge agent/lanemsg: Merge branch 'main' into lanemsg` (lanemsg)
 - 4af7c1de7 12-14 22:03 `Merge branch 'main' into uiwirecheck-empty` (-)
 - 429fc6fd4 12-14 22:03 `Merge branch 'main' into wirepin2` (-)
-- d0cf4b81f 12-14 22:03 `Merge branch 'main' into lanemsg` (-)
-- 0801bdd5b 12-14 21:42 `Merge agent/ui110e: Merge branch 'main' into ui110e` (ui110e)
 <!-- statusgen:end -->
