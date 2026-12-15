@@ -1098,7 +1098,6 @@ internal/bot/stepexec_act2chunks_test.go  credit-runner  tyrbot
 internal/bot/task.go  credit-runner  act2fixes
 internal/bot/task.go  credit-runner  andfix
 internal/bot/task.go  credit-runner  smithbudget
-internal/bot/task_test.go  credit-runner  campaignflake
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/tripcap.go  credit-runner  andfix
