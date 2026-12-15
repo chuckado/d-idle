@@ -54,7 +54,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-19 Watch screen and UI | 163 | 137 | 0 | 0 | 10 | 0 | 16 | 84% | 2026-12-15 | 9 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-74347 flactions |
 | m-15 Town and economy | 70 | 52 | 0 | 0 | 5 | 0 | 9 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 142 | 114 | 5 | 0 | 12 | 0 | 10 | 80% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
-| m-21 Bot core and arbiter | 169 | 139 | 2 | 0 | 15 | 0 | 10 | 82% | 2026-12-14 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
+| m-21 Bot core and arbiter | 169 | 139 | 2 | 0 | 16 | 0 | 9 | 82% | 2026-12-14 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
 | m-26 Skill proof | 54 | 28 | 0 | 1 | 2 | 0 | 23 | 52% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 52 | 0 | 0 | 2 | 0 | 1 | 88% | 2026-12-13 | 14 | TASK-120 ghcrpublish |
 | m-8 Fork and upstream sync | 18 | 16 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-13 | 0 | TASK-74376 tyraellinux |
