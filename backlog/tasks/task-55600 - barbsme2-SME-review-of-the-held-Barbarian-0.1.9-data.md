@@ -1,11 +1,11 @@
 ---
 id: TASK-55600
 title: 'barbsme2: veteran SME review of the held Barbarian 0.1.9 data'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T20:00:00Z'
-updated_date: '2026-12-10T20:00:00Z'
+updated_date: '2026-12-15T20:52:00Z'
 labels:
   - docs
   - research
