@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'wire_support.dart';
+import 'golden_guard.dart';
 
 Future<void> shell(WidgetTester tester, Size size, {bool? collapsed}) async {
   tester.view.physicalSize = size;
@@ -38,37 +39,28 @@ void main() {
     await shell(tester, const Size(1280, 800), collapsed: false);
     await expectLater(
       find.byType(DidleApp),
-      matchesGoldenFile(g('shell_expanded_1280')),
+      osGolden(g('shell_expanded_1280')),
     );
   });
   testWidgets('collapsed 1280x800', (tester) async {
     await shell(tester, const Size(1280, 800), collapsed: true);
     await expectLater(
       find.byType(DidleApp),
-      matchesGoldenFile(g('shell_collapsed_1280')),
+      osGolden(g('shell_collapsed_1280')),
     );
   });
   testWidgets('narrow 1000x640 follows the width (collapsed)', (tester) async {
     await shell(tester, const Size(1000, 640));
-    await expectLater(
-      find.byType(DidleApp),
-      matchesGoldenFile(g('shell_narrow_1000')),
-    );
+    await expectLater(find.byType(DidleApp), osGolden(g('shell_narrow_1000')));
   });
   testWidgets('wide 1600x900 (expanded)', (tester) async {
     await shell(tester, const Size(1600, 900));
-    await expectLater(
-      find.byType(DidleApp),
-      matchesGoldenFile(g('shell_wide_1600')),
-    );
+    await expectLater(find.byType(DidleApp), osGolden(g('shell_wide_1600')));
   });
   testWidgets('focus ring on the second item', (tester) async {
     await shell(tester, const Size(1280, 800), collapsed: false);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump(const Duration(milliseconds: 300));
-    await expectLater(
-      find.byType(DidleApp),
-      matchesGoldenFile(g('shell_focus_ring')),
-    );
+    await expectLater(find.byType(DidleApp), osGolden(g('shell_focus_ring')));
   });
 }

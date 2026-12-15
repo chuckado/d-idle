@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'live_support.dart';
 import 'wire_support.dart';
+import 'golden_guard.dart';
 
 Services services() {
   final w = FakeWire();
@@ -100,7 +101,7 @@ void main() {
         expect(tester.getBottomLeft(line).dy, lessThan(s.$2));
         await expectLater(
           find.byType(DidleApp),
-          matchesGoldenFile(g('live_unlocks_${s.$1.toInt()}')),
+          osGolden(g('live_unlocks_${s.$1.toInt()}')),
         );
       },
     );
