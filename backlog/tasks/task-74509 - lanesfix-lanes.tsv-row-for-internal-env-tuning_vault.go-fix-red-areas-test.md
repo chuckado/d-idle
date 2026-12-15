@@ -1,10 +1,11 @@
 ---
 id: TASK-74509
 title: 'lanesfix: lanes.tsv row for internal/env/tuning_vault.go (fix red areas test)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T01:40:00Z'
+updated_date: '2026-12-15T22:36:00Z'
 labels:
   - ops
   - bug

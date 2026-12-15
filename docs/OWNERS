@@ -1085,7 +1085,6 @@ tools/ffmpeg-pin-check_test.sh  credit-runner  ui110e
 tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/lanes/lanes.tsv  credit-runner  lanesfix
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/mac  live-agent  maclab
