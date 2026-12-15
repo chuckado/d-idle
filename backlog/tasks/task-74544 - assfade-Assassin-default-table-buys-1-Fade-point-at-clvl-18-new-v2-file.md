@@ -17,9 +17,7 @@ card: "assfade"
 branch: agent/tablesplan
 lane: next
 verified: U
-partial: true
-partial_reason: "the files the work needs are outside owns (see result); the coordinator widens owns or splits a wiring card"
-result: "partial, not merged, not verified live: plandata part done (assassin_fireblast_normal30-v2 (Fade at clvl 18) file, selector self-registration, catalog entry, plandata tests green); the freshBuild entry and the files other packages need for any new table (leveler/build.go, gear/gear.go buildNames, buildlint allowlist, combat tablerotations golden, buildfile share_test, reach known_flags) are outside owns and wait for a widened card"
+result: "merged, not verified live: assassin_fireblast_normal30-v2 (1 Fade point at clvl 18 instead of a Wake of Fire point) is the fresh Assassin table via freshBuild (card tablewire); old table stays; data in internal/plandata; plandata tests and TestBuildTablesConsistent pass"
 owns:
   - "internal/plandata/"
 exclusive: []
@@ -34,6 +32,6 @@ Why: research T5, one-row change with a clear legal check. Proposed to the owner
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 an assassin_fireblast_normal30-v2 build file adds 1 Fade point at clvl 18 or later (Quickness is already bought), with its goal file and golden rows, wired through freshBuild
-- [ ] #2 internal/plandata tests and TestBuildTablesConsistent pass
+- [x] #1 an assassin_fireblast_normal30-v2 build file adds 1 Fade point at clvl 18 or later (Quickness is already bought), with its goal file and golden rows, wired through freshBuild
+- [x] #2 internal/plandata tests and TestBuildTablesConsistent pass
 <!-- AC:END -->

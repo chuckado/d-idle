@@ -14,8 +14,6 @@ import (
 // known gap owned by a later card; the test fails when an entry stops being a gap, so the list can only shrink.
 var knownTableGaps = map[string][]string{
 	"amazon":    {"Jab", "Valkyrie"},
-	"assassin":  {"Fade"},
-	"druid":     {"Cyclone Armor"},
 	"paladin":   {"Holy Shield"},
 	"sorceress": {"Charged Bolt", "Chilling Armor", "Shiver Armor"},
 }

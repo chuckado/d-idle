@@ -28,8 +28,8 @@ func TestSelectionUnchangedForAllClasses(t *testing.T) {
 		{"paladin", "paladin-normal30", "paladin_hammerdin_endgame90", PaladinV2, "paladin-normal30"},
 		{"necromancer", "necromancer_summoner_normal30", "necromancer_summoner_endgame90", "necromancer_summoner_normal30", "necromancer_summoner_normal30"},
 		{"amazon", "amazon_bow_normal30", "amazon_multishot_endgame90", "amazon_bow_normal30", "amazon_bow_normal30"},
-		{"druid", "druid_fire_normal30", "druid_tornado_endgame90", "druid_fire_normal30", "druid_fire_normal30"},
-		{"assassin", "assassin_fireblast_normal30", "assassin_sentry_endgame90", "assassin_fireblast_normal30", "assassin_fireblast_normal30"},
+		{"druid", "druid_fire_normal30", "druid_tornado_endgame90", DruidFireV2, DruidFireV2},
+		{"assassin", "assassin_fireblast_normal30", "assassin_sentry_endgame90", AssassinFireblastV2, AssassinFireblastV2},
 		{"barbarian", "barbarian_melee_normal30", "barbarian_warcry_endgame90", "barbarian_melee_normal30", "barbarian_melee_normal30"},
 	}
 	for _, c := range cases {
