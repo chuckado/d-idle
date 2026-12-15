@@ -151,7 +151,6 @@
 | gatelines | in-progress | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md`<br>`docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md`<br>`docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md`<br>`docs/probes/update-drill-standin-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
-| gateglobs | proposed | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
 | notes017c | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
 | decomp59 | in-progress | - | `docs/research/decomp59-duriel-smite-stun-2026-12-10.md`<br>`tools/emu/d59_*`<br>`docs/research/data/decomp59-*` | - |

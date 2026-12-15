@@ -758,7 +758,6 @@ docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018b
 docs/process/dark-launch.md  credit-runner  darkext
 docs/process/day-report-2026-12-11.md  credit-runner  dayreport
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
-docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
 docs/process/drain-on-mac-feasibility-2026-12-11.md  credit-runner  macdrain
 docs/process/g1-evidence-options-2026-12-11.md  credit-runner  65900
 docs/process/handoff-2026-12-12.md  credit-runner  69500
@@ -1924,7 +1923,6 @@ lanes/ops/CLAUDE.md  credit-runner  laneopsdoc
 release/features.json  credit-runner  decisions-apply
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  andfix
-release/gates.json  credit-runner  gateglobs
 release/gates.json  credit-runner  hashpinship
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  rel018main
@@ -1973,7 +1971,6 @@ tools/darklaunch/test_check.py  credit-runner  reportutc
 tools/darklaunch/test_check.py  credit-runner  utcdate
 tools/darklaunch/test_expiring.py  credit-runner  redfix
 tools/didle-gate-check.sh  pro-runner  gatelaunch
-tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  relfix
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/didle-release-meta_test.sh  credit-runner  relmetafix
