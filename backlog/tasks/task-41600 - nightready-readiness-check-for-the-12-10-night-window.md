@@ -1,10 +1,11 @@
 ---
 id: TASK-41600
 title: 'nightready: readiness check for the 2026-12-10 night window (read-only)'
-status: Proposed
+status: Verify
 assignee:
   - user
 created_date: '2026-12-10T21:20:00Z'
+updated_date: '2026-12-15T20:46:00Z'
 labels:
   - ops
   - chore
