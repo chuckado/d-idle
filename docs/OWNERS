@@ -652,7 +652,6 @@ docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
-docs/process/recert-plan-0.1.9-2026-12-12.md  credit-runner  recert19
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/ship-digest.md  credit-runner  shipdigest
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
