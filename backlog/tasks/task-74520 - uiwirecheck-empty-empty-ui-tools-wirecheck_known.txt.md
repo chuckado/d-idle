@@ -35,6 +35,6 @@ Why: once wirepin2 has pinned the 239 gap paths in the shape goldens, the ratche
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ui/tools/wirecheck_known.txt has no entries (header comment kept)
-- [ ] #2 python3 -I ui/tools/wirecheck.py exits 0 with no stale WARN, and python3 -I ui/tools/test_wirecheck.py passes
+- [x] #1 ui/tools/wirecheck_known.txt has no entries (header comment kept)
+- [x] #2 python3 -I ui/tools/wirecheck.py exits 0 with no stale WARN, and python3 -I ui/tools/test_wirecheck.py passes
 <!-- AC:END -->
