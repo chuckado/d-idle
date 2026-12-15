@@ -820,7 +820,6 @@ docs/research/data/flutter-tripwire/scale.json  credit-runner  tripprobe
 docs/research/data/flutter-tripwire/win_1000x640_2x.png  credit-runner  tripprobe
 docs/research/data/flutter-tripwire/win_1280x800_2x.png  credit-runner  tripprobe
 docs/research/data/h264-app  credit-runner  h264prod-app
-docs/research/data/prnext3-*.txt  credit-runner  prnext3
 docs/research/data/video-cpu/  credit-runner  uivideocpu
 docs/research/data/video-spike  credit-runner  vspike
 docs/research/death-is-inevitable-act1-2026-12-11.md  credit-runner  deathprice
@@ -874,7 +873,6 @@ docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/phone-home-audit-2026-12-10.md  live-agent  phonehome
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  councilfix
-docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  prnext3
 docs/research/prnext4-radament-search-2026-12-11.md  credit-runner  prnext4
 docs/research/prnext5-imbue-2026-12-11.md  credit-runner  prnext5
 docs/research/prnext6-scope-2026-12-11.md  credit-runner  prnext6b
@@ -949,7 +947,6 @@ docs/ui/window-rc2  credit-runner  uitestkit3
 docs/ui/window-rc3  credit-runner  uitestkit4
 docs/upstream/drafts/council-rounds.md  credit-runner  councilfix
 docs/upstream/drafts/council-rounds.md  credit-runner  councilfix6
-docs/upstream/drafts/council-rounds.md  credit-runner  prnext3
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/el-slot-numbers.md  credit-runner  decompnext3
 docs/upstream/drafts/imbue-*  credit-runner  prnext5
@@ -1812,7 +1809,6 @@ tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/didle-release-meta_test.sh  credit-runner  relmetafix
 tools/emu/cf_council.py  credit-runner  councilfix
 tools/emu/cf_run.sh  credit-runner  councilfix
-tools/emu/council_rounds.expect  credit-runner  prnext3
 tools/emu/d57_*  credit-runner  decomp57
 tools/emu/d58_*  credit-runner  decomp58
 tools/emu/d58b_*  credit-runner  decomp58b
@@ -1842,7 +1838,6 @@ tools/emu/dn3_drain.py  credit-runner  decompnext3
 tools/emu/dp2_restock.expect  credit-runner  decompnext2
 tools/emu/dp2_restock.py  credit-runner  decompnext2
 tools/emu/hp_*  credit-runner  decomp67
-tools/emu/pn3_*  credit-runner  prnext3
 tools/emu/pn5_*  credit-runner  prnext5
 tools/emu/pn6_heal.py  credit-runner  decompnext
 tools/emu/pn6_inc.py  credit-runner  decompnext
