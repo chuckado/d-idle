@@ -1,10 +1,11 @@
 ---
 id: TASK-43400
 title: 'sealcheck: does agent/w-seals match the game Diablo release rule'
-status: Proposed
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-10T22:30:00Z'
+updated_date: '2026-12-15T20:46:00Z'
 labels:
   - docs
   - research

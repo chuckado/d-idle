@@ -1,10 +1,11 @@
 ---
 id: TASK-62617
 title: 'ownercheck2: owner checklist quotes the current drill paste block'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:13:00Z'
+updated_date: '2026-12-15T21:03:00Z'
 labels:
   - docs
   - chore

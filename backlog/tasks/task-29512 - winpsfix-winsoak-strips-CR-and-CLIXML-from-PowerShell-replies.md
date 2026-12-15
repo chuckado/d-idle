@@ -1,10 +1,11 @@
 ---
 id: TASK-29512
 title: 'winpsfix: winsoak strips CR and CLIXML from PowerShell replies'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T15:46:00Z'
+updated_date: '2026-12-15T20:44:00Z'
 labels:
   - ops
   - bug

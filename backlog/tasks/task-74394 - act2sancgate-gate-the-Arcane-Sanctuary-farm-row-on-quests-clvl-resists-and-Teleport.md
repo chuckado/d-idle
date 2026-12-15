@@ -1,10 +1,13 @@
 ---
 id: TASK-74394
-title: 'act2sancgate: gate the Arcane Sanctuary farm row on quests, clvl, resists and Teleport'
-status: Proposed
+title: >-
+  act2sancgate: gate the Arcane Sanctuary farm row on quests, clvl, resists and
+  Teleport
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T20:27:00Z'
+updated_date: '2026-12-15T21:26:00Z'
 labels:
   - bot
   - bot-fix

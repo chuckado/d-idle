@@ -1,10 +1,13 @@
 ---
 id: TASK-59500
-title: 'waivers2: update the 0.1.7 waiver page with the owner decisions and the real G3 evidence'
-status: Proposed
+title: >-
+  waivers2: update the 0.1.7 waiver page with the owner decisions and the real
+  G3 evidence
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:30:00Z'
+updated_date: '2026-12-15T20:57:00Z'
 labels:
   - docs
   - readonly

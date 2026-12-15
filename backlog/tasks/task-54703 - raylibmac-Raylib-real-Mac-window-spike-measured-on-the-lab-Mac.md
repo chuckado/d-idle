@@ -1,10 +1,11 @@
 ---
 id: TASK-54703
 title: 'raylibmac: Raylib real Mac window spike (measured on the lab Mac)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T04:23:00Z'
+updated_date: '2026-12-15T20:51:00Z'
 labels:
   - docs
   - research

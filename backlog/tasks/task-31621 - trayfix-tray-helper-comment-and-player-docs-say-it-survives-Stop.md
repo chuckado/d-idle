@@ -1,10 +1,11 @@
 ---
 id: TASK-31621
 title: 'trayfix: tray helper comment and player docs say it survives Stop'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:00:00Z'
+updated_date: '2026-12-15T20:44:00Z'
 labels:
   - docs
   - chore

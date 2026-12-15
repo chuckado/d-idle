@@ -1,10 +1,13 @@
 ---
 id: TASK-29801
-title: 'hcwire: read boss encounter rows and class safety blocks through the hardcore mode overlay'
-status: Proposed
+title: >-
+  hcwire: read boss encounter rows and class safety blocks through the hardcore
+  mode overlay
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T16:10:00Z'
+updated_date: '2026-12-15T20:43:00Z'
 labels:
   - bot
   - feature

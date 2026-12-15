@@ -1,10 +1,11 @@
 ---
 id: TASK-74383
 title: 'uigo: the launcher starts the d.idle window with the watch address and token'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:00:00Z'
+updated_date: '2026-12-15T21:25:00Z'
 labels:
   - bot
   - feature

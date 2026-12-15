@@ -1,10 +1,11 @@
 ---
 id: TASK-30511
 title: 'act2m4: first earned Paladin Act 2 runs on the M4 (launcher, reading guide)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T16:19:00Z'
+updated_date: '2026-12-15T20:43:00Z'
 labels:
   - ops
   - chore

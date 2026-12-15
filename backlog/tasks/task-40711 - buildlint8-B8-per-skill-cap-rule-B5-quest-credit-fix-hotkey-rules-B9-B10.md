@@ -1,10 +1,11 @@
 ---
 id: TASK-40711
 title: 'buildlint8: B8 per-skill cap rule, B5 quest-credit fix, hotkey rules B9 B10'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:27:00Z'
+updated_date: '2026-12-15T20:46:00Z'
 labels:
   - bot
   - bot-fix

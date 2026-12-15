@@ -1,10 +1,11 @@
 ---
 id: TASK-61803
 title: 'flakes: harden d2dview pacing and sni registration tests'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:24:00Z'
+updated_date: '2026-12-15T21:00:00Z'
 labels:
   - bot
   - bug

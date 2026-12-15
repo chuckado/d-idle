@@ -1,10 +1,11 @@
 ---
 id: TASK-74341
 title: 'flvideo: Video panel in the Live view'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T22:08:00Z'
+updated_date: '2026-12-15T21:21:00Z'
 labels:
   - watch
   - feature

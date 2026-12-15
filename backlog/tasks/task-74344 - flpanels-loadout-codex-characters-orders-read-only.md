@@ -1,10 +1,11 @@
 ---
 id: TASK-74344
 title: 'flpanels: loadout, codex, characters, orders (read-only)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T00:10:00Z'
+updated_date: '2026-12-15T21:21:00Z'
 labels:
   - watch
   - feature
@@ -38,7 +39,6 @@ owns:
   - "ui/test/goldens/macos/shell_*.png"
 exclusive: []
 contracts: []
-updated_date: '2026-12-14 20:11'
 ---
 
 ## Description

@@ -1,10 +1,11 @@
 ---
 id: TASK-71912
 title: 'evidmask: updatedrill evidence emits HOME not masked user dir'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:35:00Z'
+updated_date: '2026-12-15T21:15:00Z'
 labels:
   - ops
   - bug

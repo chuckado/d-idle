@@ -1,10 +1,11 @@
 ---
 id: TASK-71900
 title: 'g5tool2: G5 data rule counts the active hero rewrite'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:31:00Z'
+updated_date: '2026-12-15T20:47:00Z'
 labels:
   - ops
   - chore

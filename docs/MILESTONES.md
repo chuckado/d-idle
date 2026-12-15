@@ -47,24 +47,24 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1007 | 352 | 49 | 2 | 249 | 0 | 355 | 35% | 2026-12-15 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 1007 | 422 | 23 | 1 | 375 | 0 | 186 | 42% | 2026-12-15 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-6 Combat loadout | 64 | 35 | 2 | 0 | 4 | 0 | 23 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
-| m-10 Backlog and merge tooling | 101 | 64 | 4 | 1 | 9 | 0 | 23 | 63% | 2026-12-15 | 25 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
-| m-14 Proving Ground and lab | 139 | 121 | 5 | 0 | 6 | 0 | 5 | 87% | 2026-12-15 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
-| m-19 Watch screen and UI | 162 | 123 | 0 | 0 | 2 | 0 | 37 | 76% | 2026-12-15 | 9 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-54703 raylibmac |
-| m-15 Town and economy | 70 | 52 | 0 | 0 | 2 | 0 | 12 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-16 Quests and navigation | 142 | 114 | 5 | 0 | 5 | 0 | 17 | 80% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
-| m-21 Bot core and arbiter | 169 | 138 | 2 | 0 | 12 | 0 | 14 | 82% | 2026-12-14 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
+| m-10 Backlog and merge tooling | 101 | 65 | 4 | 1 | 10 | 0 | 21 | 64% | 2026-12-15 | 25 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
+| m-14 Proving Ground and lab | 139 | 121 | 5 | 0 | 8 | 0 | 3 | 87% | 2026-12-15 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
+| m-19 Watch screen and UI | 162 | 131 | 0 | 0 | 7 | 0 | 24 | 81% | 2026-12-15 | 9 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-74347 flactions |
+| m-15 Town and economy | 70 | 52 | 0 | 0 | 4 | 0 | 10 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-16 Quests and navigation | 142 | 114 | 5 | 0 | 12 | 0 | 10 | 80% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
+| m-21 Bot core and arbiter | 169 | 139 | 2 | 0 | 15 | 0 | 10 | 82% | 2026-12-14 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
 | m-26 Skill proof | 54 | 28 | 0 | 1 | 2 | 0 | 23 | 52% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
-| m-1 Friends build | 59 | 50 | 0 | 0 | 1 | 0 | 4 | 85% | 2026-12-13 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
+| m-1 Friends build | 59 | 52 | 0 | 0 | 2 | 0 | 1 | 88% | 2026-12-13 | 14 | TASK-120 ghcrpublish |
 | m-8 Fork and upstream sync | 18 | 16 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-13 | 0 | TASK-74376 tyraellinux |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
-| m-18 Upstream PRs (decomp) | 159 | 115 | 24 | 0 | 0 | 0 | 20 | 72% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
-| m-23 Lab ops and tooling | 67 | 27 | 3 | 1 | 2 | 0 | 34 | 40% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
-| m-24 Research and reviews | 94 | 71 | 3 | 3 | 2 | 0 | 14 | 76% | 2026-12-12 | 5 | TASK-50100 brokehero, TASK-32631 cfgscope, TASK-45800 g5tool |
-| m-25 Fidelity gates | 32 | 21 | 0 | 0 | 1 | 0 | 3 | 66% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57, TASK-53103 rung |
+| m-18 Upstream PRs (decomp) | 159 | 120 | 21 | 0 | 13 | 0 | 5 | 75% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
+| m-23 Lab ops and tooling | 67 | 39 | 2 | 0 | 17 | 0 | 9 | 58% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |
+| m-24 Research and reviews | 94 | 77 | 2 | 0 | 13 | 0 | 1 | 82% | 2026-12-12 | 5 | TASK-50100 brokehero, TASK-45800 g5tool, TASK-1512 didlestatus |
+| m-25 Fidelity gates | 32 | 22 | 0 | 0 | 1 | 0 | 2 | 69% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
-| m-5 Vault tabs | 43 | 35 | 2 | 0 | 5 | 0 | 1 | 81% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-52600 w-act3b, TASK-1333 fam-vaulttabs |
+| m-5 Vault tabs | 43 | 35 | 1 | 0 | 6 | 0 | 1 | 81% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-1333 fam-vaulttabs |
 | m-17 Combat (legacy) | 89 | 78 | 0 | 0 | 0 | 0 | 10 | 88% | 2026-12-10 | 23 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 60 | 58 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-12-09 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-22 Agency, ladder and epics | 47 | 27 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-09 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |

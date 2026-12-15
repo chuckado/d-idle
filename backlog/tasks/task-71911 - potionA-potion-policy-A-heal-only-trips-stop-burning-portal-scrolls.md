@@ -1,10 +1,11 @@
 ---
 id: TASK-71911
 title: 'potionA: potion policy A, heal-only trips stop burning portal scrolls'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:28:00Z'
+updated_date: '2026-12-15T21:23:00Z'
 labels:
   - bot
   - feature

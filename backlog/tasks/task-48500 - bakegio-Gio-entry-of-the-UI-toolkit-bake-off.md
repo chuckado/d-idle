@@ -1,10 +1,11 @@
 ---
 id: TASK-48500
 title: 'bakegio: Gio entry of the UI toolkit bake-off'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T00:50:00Z'
+updated_date: '2026-12-15T20:48:00Z'
 labels:
   - docs
   - research

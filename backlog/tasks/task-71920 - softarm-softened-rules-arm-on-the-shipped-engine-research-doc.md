@@ -1,10 +1,11 @@
 ---
 id: TASK-71920
 title: 'softarm: softened-rules arm on the shipped engine (research doc)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:58:00Z'
+updated_date: '2026-12-15T21:16:00Z'
 labels:
   - docs
   - research

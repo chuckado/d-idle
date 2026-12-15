@@ -1,10 +1,11 @@
 ---
 id: TASK-62614
 title: 'portable2: sha256 and loadavg helpers for macOS'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:04:00Z'
+updated_date: '2026-12-15T21:02:00Z'
 labels:
   - ops
   - chore

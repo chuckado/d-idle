@@ -1,10 +1,11 @@
 ---
 id: TASK-53600
 title: 'bosscapneeds: needs-you row when the bot gives up on an optional quest'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T01:42:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - bot
   - bot-fix

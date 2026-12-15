@@ -1,10 +1,11 @@
 ---
 id: TASK-57602
 title: '57900: correct the lp4 cap counts (quest points obey the cap)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T07:49:00Z'
+updated_date: '2026-12-15T20:54:00Z'
 labels:
   - docs
   - chore

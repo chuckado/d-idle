@@ -1,10 +1,11 @@
 ---
 id: TASK-74402
 title: 'uimarionette: Marionette MCP install and trial for the Flutter app'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T22:15:00Z'
+updated_date: '2026-12-15T21:27:00Z'
 labels:
   - docs
   - research

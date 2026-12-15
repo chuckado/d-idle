@@ -1,10 +1,11 @@
 ---
 id: TASK-65203
 title: 'xpreconcile: reconcile xphour and pitdata XP/h, Tamoe/Pit 2 band verdict'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:52:00Z'
+updated_date: '2026-12-15T21:04:00Z'
 labels:
   - docs
   - research

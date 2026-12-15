@@ -1,10 +1,11 @@
 ---
 id: TASK-74399
 title: 'uivideopolicy: game video keeps playing when the window is unfocused'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T21:59:00Z'
+updated_date: '2026-12-15T21:26:00Z'
 labels:
   - watch
   - feature

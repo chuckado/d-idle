@@ -1,10 +1,11 @@
 ---
 id: TASK-62609
 title: 'prnext7: vendor stock refresh flags scope'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:32:00Z'
+updated_date: '2026-12-15T21:05:00Z'
 labels:
   - docs
   - research
@@ -22,7 +23,6 @@ owns:
 exclusive: []
 contracts: []
 result: "Scope written: setter 0x5bbce7 is in the Act 3 Council drop handler (record 0x10), likely not the NPC record (I); trace plan A-D. Read-only, not verified live, nothing run."
-updated_date: '2026-12-12 16:21'
 ---
 
 ## Description

@@ -1,10 +1,11 @@
 ---
 id: TASK-52201
 title: 'nofallback: unknown class never walks another class''s plan rows'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T02:34:00Z'
+updated_date: '2026-12-15T20:55:00Z'
 labels:
   - bot
   - bot-fix

@@ -1,10 +1,11 @@
 ---
 id: TASK-43401
 title: 'wstairs: Summit stairs 547 are a two-click object gated by the Ancients credit'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T22:01:00Z'
+updated_date: '2026-12-15T20:53:00Z'
 labels:
   - bot
   - bot-fix

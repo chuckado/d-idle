@@ -1,10 +1,11 @@
 ---
 id: TASK-49801
 title: 'buildstamp: BUILD stamp hashes every file and symlink'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T01:17:00Z'
+updated_date: '2026-12-15T20:50:00Z'
 labels:
   - ops
   - chore

@@ -1,11 +1,11 @@
 ---
 id: TASK-1894
 title: 'arrivalcrowd: back-to-field portal into the pack that chased the hero'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
-updated_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-15T21:17:00Z'
 labels:
   - bot
   - research

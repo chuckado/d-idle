@@ -1,10 +1,11 @@
 ---
 id: TASK-28171
 title: 'g7synth: synthetic Baal-unlock detection test (gate G7)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T15:15:00Z'
+updated_date: '2026-12-15T20:42:00Z'
 labels:
   - bot
   - chore

@@ -1,10 +1,11 @@
 ---
 id: TASK-74309
 title: 'adr38b: refresh ADR 0038 tripwire table'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:16:00Z'
+updated_date: '2026-12-15T21:17:00Z'
 labels:
   - docs
   - chore

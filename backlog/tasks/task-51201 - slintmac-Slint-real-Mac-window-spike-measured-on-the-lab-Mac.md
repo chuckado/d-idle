@@ -1,10 +1,11 @@
 ---
 id: TASK-51201
 title: 'slintmac: Slint real Mac window spike (measured on the lab Mac)'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T01:49:00Z'
+updated_date: '2026-12-15T20:49:00Z'
 labels:
   - docs
   - research

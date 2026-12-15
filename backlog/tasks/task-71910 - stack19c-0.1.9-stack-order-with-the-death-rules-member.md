@@ -1,10 +1,11 @@
 ---
 id: TASK-71910
 title: 'stack19c: 0.1.9 stack order with the death-rules member'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:17:00Z'
+updated_date: '2026-12-15T21:15:00Z'
 labels:
   - docs
   - research

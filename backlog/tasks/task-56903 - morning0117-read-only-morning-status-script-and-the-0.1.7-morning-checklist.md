@@ -1,10 +1,11 @@
 ---
 id: TASK-56903
 title: 'morning0117: read-only morning status script and the 0.1.7 morning checklist'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T07:08:00Z'
+updated_date: '2026-12-15T20:53:00Z'
 labels:
   - ops
   - chore

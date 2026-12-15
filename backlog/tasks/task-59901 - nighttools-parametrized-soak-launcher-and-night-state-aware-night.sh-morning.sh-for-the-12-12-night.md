@@ -1,10 +1,13 @@
 ---
 id: TASK-59901
-title: 'nighttools: parametrized soak launcher and night-state aware night.sh/morning.sh for the 12-12 night'
-status: Proposed
+title: >-
+  nighttools: parametrized soak launcher and night-state aware
+  night.sh/morning.sh for the 12-12 night
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:10:00Z'
+updated_date: '2026-12-15T20:59:00Z'
 labels:
   - ops
   - chore

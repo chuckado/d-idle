@@ -1,10 +1,11 @@
 ---
 id: TASK-64604
 title: 'gatesdesign: farm gates extension design note'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:37:00Z'
+updated_date: '2026-12-15T21:04:00Z'
 labels:
   - docs
   - research

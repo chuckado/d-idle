@@ -1,10 +1,11 @@
 ---
 id: TASK-62608
 title: 'rehearse: dry-run rehearsal of the 2026-12-12 night'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:21:00Z'
+updated_date: '2026-12-15T21:01:00Z'
 labels:
   - ops
   - readonly

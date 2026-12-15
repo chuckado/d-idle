@@ -1,11 +1,11 @@
 ---
 id: TASK-58100
 title: 'councilfix: apply the reviewer changes to the Council rounds PR candidate'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T09:00:00Z'
-updated_date: '2026-12-11T09:00:00Z'
+updated_date: '2026-12-15T20:56:00Z'
 labels:
   - docs
   - readonly

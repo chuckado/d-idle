@@ -1,10 +1,13 @@
 ---
 id: TASK-65224
-title: 'tapswitch: D2SCEN_TAPSKIP switch for the stand-in tapper, ANDY_TAPSKIP in andyrecert'
-status: Proposed
+title: >-
+  tapswitch: D2SCEN_TAPSKIP switch for the stand-in tapper, ANDY_TAPSKIP in
+  andyrecert
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:23:00Z'
+updated_date: '2026-12-15T21:07:00Z'
 labels:
   - bot
   - bot-fix

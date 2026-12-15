@@ -1,10 +1,13 @@
 ---
 id: TASK-69128
-title: 'decompnext2: vendor stock restock rule FUN_00537230 (game.exe 1.14d) against d2d leave_town'
-status: Proposed
+title: >-
+  decompnext2: vendor stock restock rule FUN_00537230 (game.exe 1.14d) against
+  d2d leave_town
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T01:51:00Z'
+updated_date: '2026-12-15T21:12:00Z'
 labels:
   - docs
   - oracle

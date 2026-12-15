@@ -1,10 +1,11 @@
 ---
 id: TASK-59909
 title: 'xphour: XP per hour by area, Normal Act 1-2 caster'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:44:00Z'
+updated_date: '2026-12-15T20:59:00Z'
 labels:
   - docs
   - research

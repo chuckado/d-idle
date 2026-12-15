@@ -1,10 +1,11 @@
 ---
 id: TASK-69103
 title: 'nightfix: detach the night starts, three timers, morning arm and out'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:55:00Z'
+updated_date: '2026-12-15T21:10:00Z'
 labels:
   - ops
   - chore

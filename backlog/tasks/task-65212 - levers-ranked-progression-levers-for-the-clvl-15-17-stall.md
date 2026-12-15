@@ -1,10 +1,11 @@
 ---
 id: TASK-65212
 title: 'levers: ranked progression levers for the clvl 15-17 stall'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T19:34:00Z'
+updated_date: '2026-12-15T21:05:00Z'
 labels:
   - docs
   - research

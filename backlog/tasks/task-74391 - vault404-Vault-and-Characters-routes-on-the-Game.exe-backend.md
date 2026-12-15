@@ -1,10 +1,11 @@
 ---
 id: TASK-74391
 title: 'vault404: Vault and Characters routes on the Game.exe backend'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:46:00Z'
+updated_date: '2026-12-15T21:25:00Z'
 labels:
   - bot
   - bug

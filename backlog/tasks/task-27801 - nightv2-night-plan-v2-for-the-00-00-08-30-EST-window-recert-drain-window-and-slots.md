@@ -1,10 +1,13 @@
 ---
 id: TASK-27801
-title: 'nightv2: night plan v2 for the 00:00-08:30 EST window, recert drain window and slots'
-status: Proposed
+title: >-
+  nightv2: night plan v2 for the 00:00-08:30 EST window, recert drain window and
+  slots
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T14:46:00Z'
+updated_date: '2026-12-15T20:42:00Z'
 labels:
   - ops
   - chore

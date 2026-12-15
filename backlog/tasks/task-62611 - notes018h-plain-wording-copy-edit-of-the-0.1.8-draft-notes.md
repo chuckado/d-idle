@@ -1,10 +1,11 @@
 ---
 id: TASK-62611
 title: 'notes018h: plain-wording copy edit of the 0.1.8 draft notes'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:46:00Z'
+updated_date: '2026-12-15T21:01:00Z'
 labels:
   - docs
   - chore

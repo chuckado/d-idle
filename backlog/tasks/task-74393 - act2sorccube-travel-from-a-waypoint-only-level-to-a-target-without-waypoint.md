@@ -1,10 +1,11 @@
 ---
 id: TASK-74393
 title: 'act2sorccube: travel from a waypoint-only level to a target without waypoint'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T20:10:00Z'
+updated_date: '2026-12-15T21:25:00Z'
 labels:
   - bot
   - bug

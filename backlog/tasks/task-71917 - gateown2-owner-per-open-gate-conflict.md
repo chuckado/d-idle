@@ -1,10 +1,11 @@
 ---
 id: TASK-71917
 title: 'gateown2: owner per open gate conflict'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:53:00Z'
+updated_date: '2026-12-15T20:41:00Z'
 labels:
   - docs
   - research

@@ -1,10 +1,13 @@
 ---
 id: TASK-69101
-title: 'imbuefollow: CodeRabbit follow-up on upstream PR 1055 (D2_BUILD, e.view, body check)'
-status: Proposed
+title: >-
+  imbuefollow: CodeRabbit follow-up on upstream PR 1055 (D2_BUILD, e.view, body
+  check)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:54:00Z'
+updated_date: '2026-12-15T21:10:00Z'
 labels:
   - docs
   - upstream-pr

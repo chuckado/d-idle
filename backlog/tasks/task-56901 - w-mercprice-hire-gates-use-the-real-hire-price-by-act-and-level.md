@@ -1,10 +1,11 @@
 ---
 id: TASK-56901
 title: 'w-mercprice: hire gates use the real hire price by act and level'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T07:02:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - bot
   - bot-fix

@@ -1,10 +1,11 @@
 ---
 id: TASK-74356
 title: 'tidy019: loot.rulesEngineLate defaults to 1 (tidy stage on)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T01:01:00Z'
+updated_date: '2026-12-15T21:24:00Z'
 labels:
   - bot
   - feature

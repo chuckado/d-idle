@@ -1,10 +1,11 @@
 ---
 id: TASK-74325
 title: 'flalerts: read-only Alerts section'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T16:33:00Z'
+updated_date: '2026-12-15T21:19:00Z'
 labels:
   - watch
   - feature

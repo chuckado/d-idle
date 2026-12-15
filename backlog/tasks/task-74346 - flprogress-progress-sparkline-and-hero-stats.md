@@ -1,10 +1,11 @@
 ---
 id: TASK-74346
 title: 'flprogress: progress sparkline and hero stats'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T00:11:00Z'
+updated_date: '2026-12-15T21:21:00Z'
 labels:
   - watch
   - feature

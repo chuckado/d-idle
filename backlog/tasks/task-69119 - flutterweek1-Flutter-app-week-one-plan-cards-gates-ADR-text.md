@@ -1,10 +1,11 @@
 ---
 id: TASK-69119
 title: 'flutterweek1: Flutter app week-one plan, cards, gates, ADR text'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:22:00Z'
+updated_date: '2026-12-15T21:12:00Z'
 labels:
   - docs
   - research
@@ -32,7 +33,6 @@ owns:
 exclusive: []
 contracts: []
 result: "Week-one plan doc plus ten real Backlog.md cards (69108 to 69118 except 69115): layout, order, API additions, gates, proposed ADR text, tripwires, five owner questions. Docs and task files only; nothing built or run, not verified live."
-updated_date: '2026-12-13 17:44'
 ---
 
 ## Description

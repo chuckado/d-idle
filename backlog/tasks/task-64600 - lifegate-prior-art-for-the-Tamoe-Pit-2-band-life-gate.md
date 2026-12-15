@@ -1,10 +1,11 @@
 ---
 id: TASK-64600
 title: 'lifegate: prior art for the Tamoe Highland + Pit 2 band life gate'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:00:00Z'
+updated_date: '2026-12-15T21:03:00Z'
 labels:
   - docs
   - research

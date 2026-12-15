@@ -1,10 +1,11 @@
 ---
 id: TASK-58700
 title: 'w-brcount: Blood Raven attempts ended by the hero''s own safety exit count'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-11T15:00:00Z'
+updated_date: '2026-12-15T20:58:00Z'
 labels:
   - bot-fix
   - bot

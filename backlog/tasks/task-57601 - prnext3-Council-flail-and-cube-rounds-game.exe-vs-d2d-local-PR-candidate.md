@@ -1,10 +1,11 @@
 ---
 id: TASK-57601
 title: 'prnext3: Council flail and cube rounds, game.exe vs d2d (local PR candidate)'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T07:40:00Z'
+updated_date: '2026-12-15T20:54:00Z'
 labels:
   - d2d
   - upstream-pr

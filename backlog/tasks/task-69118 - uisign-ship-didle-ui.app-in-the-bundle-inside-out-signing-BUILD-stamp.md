@@ -1,10 +1,11 @@
 ---
 id: TASK-69118
 title: 'uisign: ship didle-ui.app in the bundle, inside-out signing, BUILD stamp'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:22:00Z'
+updated_date: '2026-12-15T21:13:00Z'
 labels:
   - ops
   - feature

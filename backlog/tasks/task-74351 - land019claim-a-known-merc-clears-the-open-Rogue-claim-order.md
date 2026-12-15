@@ -1,10 +1,11 @@
 ---
 id: TASK-74351
 title: 'land019claim: a known merc clears the open Rogue claim order'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T00:59:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - bot
   - bug

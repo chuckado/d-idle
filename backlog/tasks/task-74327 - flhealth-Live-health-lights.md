@@ -1,10 +1,11 @@
 ---
 id: TASK-74327
 title: 'flhealth: Live health lights'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T16:39:00Z'
+updated_date: '2026-12-15T21:20:00Z'
 labels:
   - watch
   - feature
@@ -27,7 +28,6 @@ owns:
   - "ui/test/goldens/macos"
 exclusive: []
 contracts: []
-updated_date: '2026-12-14 20:11'
 ---
 
 ## Description

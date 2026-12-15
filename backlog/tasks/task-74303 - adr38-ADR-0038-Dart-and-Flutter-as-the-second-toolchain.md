@@ -1,10 +1,11 @@
 ---
 id: TASK-74303
 title: 'adr38: ADR 0038 Dart and Flutter as the second toolchain'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:54:00Z'
+updated_date: '2026-12-15T21:16:00Z'
 labels:
   - docs
   - chore

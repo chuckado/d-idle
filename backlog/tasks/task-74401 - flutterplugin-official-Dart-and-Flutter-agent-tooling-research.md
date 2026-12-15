@@ -1,10 +1,11 @@
 ---
 id: TASK-74401
 title: 'flutterplugin: official Dart and Flutter agent tooling research'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T22:12:00Z'
+updated_date: '2026-12-15T21:27:00Z'
 labels:
   - docs
   - research

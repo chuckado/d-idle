@@ -1,10 +1,11 @@
 ---
 id: TASK-67607
 title: 'sheetone: night sheet single drain with ANDY_TAPSKIP_SEEDS'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:46:00Z'
+updated_date: '2026-12-15T21:09:00Z'
 labels:
   - docs
   - chore

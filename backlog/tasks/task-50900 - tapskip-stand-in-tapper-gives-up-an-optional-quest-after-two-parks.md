@@ -1,10 +1,11 @@
 ---
 id: TASK-50900
 title: 'tapskip: stand-in tapper gives up an optional quest after two parks'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T01:36:00Z'
+updated_date: '2026-12-15T20:49:00Z'
 labels:
   - bot
   - bot-fix

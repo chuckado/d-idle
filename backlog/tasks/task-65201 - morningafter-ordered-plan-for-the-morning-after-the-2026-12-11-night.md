@@ -1,10 +1,11 @@
 ---
 id: TASK-65201
 title: 'morningafter: ordered plan for the morning after the 2026-12-11 night'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:47:00Z'
+updated_date: '2026-12-15T21:04:00Z'
 labels:
   - docs
   - research

@@ -1,10 +1,11 @@
 ---
 id: TASK-62618
 title: 'oraclenight: night rerun plan for the imbue and Council oracles'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:13:00Z'
+updated_date: '2026-12-15T21:03:00Z'
 labels:
   - docs
   - oracle

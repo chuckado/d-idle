@@ -1,10 +1,11 @@
 ---
 id: TASK-69117
 title: 'apisse: SSE topics on change and engine state field'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:22:00Z'
+updated_date: '2026-12-15T21:11:00Z'
 labels:
   - watch
   - feature

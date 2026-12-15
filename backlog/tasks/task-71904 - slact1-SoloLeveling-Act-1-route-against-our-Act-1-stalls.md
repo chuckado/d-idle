@@ -1,10 +1,11 @@
 ---
 id: TASK-71904
 title: 'slact1: SoloLeveling Act 1 route against our Act 1 stalls'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:42:00Z'
+updated_date: '2026-12-15T21:13:00Z'
 labels:
   - docs
   - research

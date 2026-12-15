@@ -1,10 +1,11 @@
 ---
 id: TASK-74403
 title: 'dartmcp: Dart MCP server spike on the lab Mac'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T22:32:00Z'
+updated_date: '2026-12-15T21:27:00Z'
 labels:
   - docs
   - research

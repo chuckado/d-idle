@@ -1,10 +1,11 @@
 ---
 id: TASK-65213
 title: 'rowmetrics: per-hero recert row metrics script'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T20:40:00Z'
+updated_date: '2026-12-15T21:06:00Z'
 labels:
   - ops
   - chore

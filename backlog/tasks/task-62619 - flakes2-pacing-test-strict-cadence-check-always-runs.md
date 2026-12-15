@@ -1,10 +1,11 @@
 ---
 id: TASK-62619
 title: 'flakes2: pacing test strict cadence check always runs'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:15:00Z'
+updated_date: '2026-12-15T21:03:00Z'
 labels:
   - bot
   - bug

@@ -1,10 +1,13 @@
 ---
 id: TASK-74312
-title: 'flsettings: read-only Flutter Settings section (update status, Check now, config summary)'
-status: Proposed
+title: >-
+  flsettings: read-only Flutter Settings section (update status, Check now,
+  config summary)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:22:00Z'
+updated_date: '2026-12-15T21:18:00Z'
 labels:
   - watch
   - feature
@@ -26,7 +29,6 @@ owns:
   - "ui/test/wire_test.dart"
 exclusive: []
 contracts: []
-updated_date: '2026-12-13 17:44'
 ---
 
 ## Description

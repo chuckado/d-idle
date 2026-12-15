@@ -1,10 +1,11 @@
 ---
 id: TASK-69133
 title: 'apiresume: SSE Last-Event-ID resume, contract 1.4'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T02:36:00Z'
+updated_date: '2026-12-15T21:13:00Z'
 labels:
   - watch
   - feature

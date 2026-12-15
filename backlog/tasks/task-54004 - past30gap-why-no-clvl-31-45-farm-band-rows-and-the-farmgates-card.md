@@ -1,10 +1,11 @@
 ---
 id: TASK-54004
 title: 'past30gap: why no clvl 31-45 farm band rows, and the farmgates card'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:51:00Z'
+updated_date: '2026-12-15T20:51:00Z'
 labels:
   - docs
   - research

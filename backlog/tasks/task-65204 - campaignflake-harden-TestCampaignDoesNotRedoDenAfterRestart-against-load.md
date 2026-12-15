@@ -1,10 +1,11 @@
 ---
 id: TASK-65204
 title: 'campaignflake: harden TestCampaignDoesNotRedoDenAfterRestart against load'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:56:00Z'
+updated_date: '2026-12-15T21:04:00Z'
 labels:
   - bot
   - bug

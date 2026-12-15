@@ -1,10 +1,11 @@
 ---
 id: TASK-54700
 title: 'w-lastchar: resume the last played hero on the packaged app'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T04:10:00Z'
+updated_date: '2026-12-15T20:55:00Z'
 labels:
   - container
   - bug

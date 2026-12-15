@@ -1,11 +1,11 @@
 ---
 id: TASK-27800
 title: 'winsoft: Windows 8 h soak is not a stable gate, the smoke is'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T15:30:00Z'
-updated_date: '2026-12-10T15:30:00Z'
+updated_date: '2026-12-15T20:42:00Z'
 labels:
   - docs
   - chore

@@ -1,11 +1,13 @@
 ---
 id: TASK-2250
-title: 'priorartround2: reading round 2 (SoloPlay issues, Koolo routes, Phrozen Keep, codex checks, Reddit rerun)'
-status: To Do
+title: >-
+  priorartround2: reading round 2 (SoloPlay issues, Koolo routes, Phrozen Keep,
+  codex checks, Reddit rerun)
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-05T20:00:00Z'
-updated_date: '2026-12-05T20:00:00Z'
+updated_date: '2026-12-15T20:38:00Z'
 labels:
   - docs
   - research

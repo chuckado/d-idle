@@ -1,10 +1,11 @@
 ---
 id: TASK-54702
 title: 'fcodesign: Flutter macOS .app codesign cause and ad-hoc resign recipe'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T04:05:00Z'
+updated_date: '2026-12-15T20:51:00Z'
 labels:
   - docs
   - research

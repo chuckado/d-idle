@@ -1,10 +1,13 @@
 ---
 id: TASK-36101
-title: 'padfix: Arcane Sanctuary pad hop handles all four pad classes, twin and jump from the pad'
-status: Proposed
+title: >-
+  padfix: Arcane Sanctuary pad hop handles all four pad classes, twin and jump
+  from the pad
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T18:43:00Z'
+updated_date: '2026-12-15T20:45:00Z'
 labels:
   - bot
   - bot-fix

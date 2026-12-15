@@ -1,10 +1,11 @@
 ---
 id: TASK-74201
 title: 'handoff3: morning hand-off page for 2026-12-12'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:02:00Z'
+updated_date: '2026-12-15T21:15:00Z'
 labels:
   - docs
   - readonly

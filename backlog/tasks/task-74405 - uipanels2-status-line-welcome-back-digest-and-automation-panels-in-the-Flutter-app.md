@@ -1,10 +1,13 @@
 ---
 id: TASK-74405
-title: 'uipanels2: status line, welcome-back digest and automation panels in the Flutter app'
-status: Proposed
+title: >-
+  uipanels2: status line, welcome-back digest and automation panels in the
+  Flutter app
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T22:42:00Z'
+updated_date: '2026-12-15T21:27:00Z'
 labels:
   - watch
   - feature

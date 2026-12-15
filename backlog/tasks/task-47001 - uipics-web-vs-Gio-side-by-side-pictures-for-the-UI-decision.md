@@ -1,10 +1,11 @@
 ---
 id: TASK-47001
 title: 'uipics: web vs Gio side-by-side pictures for the UI decision'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T23:56:00Z'
+updated_date: '2026-12-15T20:47:00Z'
 labels:
   - docs
   - research

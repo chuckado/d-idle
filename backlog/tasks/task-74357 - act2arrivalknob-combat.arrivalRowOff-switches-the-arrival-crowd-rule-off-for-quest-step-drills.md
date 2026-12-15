@@ -1,10 +1,13 @@
 ---
 id: TASK-74357
-title: 'act2arrivalknob: combat.arrivalRowOff switches the arrival crowd rule off for quest-step drills'
-status: Proposed
+title: >-
+  act2arrivalknob: combat.arrivalRowOff switches the arrival crowd rule off for
+  quest-step drills
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T01:03:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - bot
   - bot-fix

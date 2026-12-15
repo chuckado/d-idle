@@ -1,10 +1,11 @@
 ---
 id: TASK-43302
 title: 'wseals: a seal boss is mandatory (ErrSealBossAlive, retry rounds)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:55:00Z'
+updated_date: '2026-12-15T20:52:00Z'
 labels:
   - bot
   - bot-fix

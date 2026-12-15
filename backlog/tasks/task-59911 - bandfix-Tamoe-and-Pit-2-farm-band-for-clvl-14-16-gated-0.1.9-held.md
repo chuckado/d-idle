@@ -1,10 +1,11 @@
 ---
 id: TASK-59911
 title: 'bandfix: Tamoe and Pit 2 farm band for clvl 14-16 (gated, 0.1.9 held)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:00:00Z'
+updated_date: '2026-12-15T21:23:00Z'
 labels:
   - bot
   - bot-fix

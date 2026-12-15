@@ -1,11 +1,11 @@
 ---
 id: TASK-67603
 title: 'decisionbrief: owner decision brief for the morning of 2026-12-12'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:15:00Z'
-updated_date: '2026-12-11T22:16:00Z'
+updated_date: '2026-12-15T21:09:00Z'
 labels:
   - docs
   - research

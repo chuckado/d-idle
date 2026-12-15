@@ -1,10 +1,11 @@
 ---
 id: TASK-22710
 title: 'setupupd: Updates step in the first-run Setup wizard'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T19:00:00Z'
+updated_date: '2026-12-15T20:39:00Z'
 labels:
   - watch
   - feature

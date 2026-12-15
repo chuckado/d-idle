@@ -1,10 +1,11 @@
 ---
 id: TASK-59903
 title: 'stall2: recert stall diagnosis 12-11'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:16:00Z'
+updated_date: '2026-12-15T21:11:00Z'
 labels:
   - docs
   - research

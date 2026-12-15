@@ -1,10 +1,11 @@
 ---
 id: TASK-44901
 title: 'w-tidy1: Vault Tidy is a single press'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T22:42:00Z'
+updated_date: '2026-12-15T20:53:00Z'
 labels:
   - watch
   - feature

@@ -1,10 +1,11 @@
 ---
 id: TASK-61806
 title: 'potionpol: potion spend policy proposal for the owner'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:33:00Z'
+updated_date: '2026-12-15T21:08:00Z'
 labels:
   - docs
   - research

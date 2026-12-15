@@ -1,10 +1,11 @@
 ---
 id: TASK-71903
 title: 'redfix: Windows vet gate and dated-gate early warning'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:42:00Z'
+updated_date: '2026-12-15T21:14:00Z'
 labels:
   - ops
   - chore

@@ -1,10 +1,11 @@
 ---
 id: TASK-67600
 title: 'nightfinal: one-page final command sheet for the 2026-12-12 night'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:55:00Z'
+updated_date: '2026-12-15T21:08:00Z'
 labels:
   - docs
   - research

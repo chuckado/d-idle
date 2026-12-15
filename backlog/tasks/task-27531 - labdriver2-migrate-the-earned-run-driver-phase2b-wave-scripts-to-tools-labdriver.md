@@ -1,10 +1,13 @@
 ---
 id: TASK-27531
-title: 'labdriver2: migrate the earned-run driver (phase2b, wave scripts) to tools/labdriver'
-status: Proposed
+title: >-
+  labdriver2: migrate the earned-run driver (phase2b, wave scripts) to
+  tools/labdriver
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T14:22:00Z'
+updated_date: '2026-12-15T20:41:00Z'
 labels:
   - ops
   - feature

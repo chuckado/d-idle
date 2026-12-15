@@ -1,10 +1,13 @@
 ---
 id: TASK-69132
-title: 'redprevent: red-main prevention proposal (windows preflight, dated-gate warning, break-glass)'
-status: Proposed
+title: >-
+  redprevent: red-main prevention proposal (windows preflight, dated-gate
+  warning, break-glass)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T02:33:00Z'
+updated_date: '2026-12-15T21:13:00Z'
 labels:
   - docs
   - research

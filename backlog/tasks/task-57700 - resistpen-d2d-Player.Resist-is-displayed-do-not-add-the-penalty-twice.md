@@ -1,10 +1,13 @@
 ---
 id: TASK-57700
-title: 'resistpen: d2d Player.Resist is the displayed value, do not add the difficulty penalty twice'
-status: Proposed
+title: >-
+  resistpen: d2d Player.Resist is the displayed value, do not add the difficulty
+  penalty twice
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T06:00:00Z'
+updated_date: '2026-12-15T21:23:00Z'
 labels:
   - bot
   - bug

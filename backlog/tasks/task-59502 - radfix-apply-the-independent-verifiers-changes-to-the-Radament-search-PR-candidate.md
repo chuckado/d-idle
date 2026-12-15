@@ -1,10 +1,13 @@
 ---
 id: TASK-59502
-title: 'radfix2: apply the independent verifier''s changes to the Radament search PR candidate'
-status: Proposed
+title: >-
+  radfix2: apply the independent verifier's changes to the Radament search PR
+  candidate
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:36:00Z'
+updated_date: '2026-12-15T20:44:00Z'
 labels:
   - docs
   - upstream-pr

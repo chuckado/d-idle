@@ -1,10 +1,11 @@
 ---
 id: TASK-54705
 title: 'drillsteps: owner steps to install 0.1.5 on the Neo for the update drill'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T04:31:00Z'
+updated_date: '2026-12-15T20:51:00Z'
 labels:
   - docs
   - research

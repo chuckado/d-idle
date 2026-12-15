@@ -1,10 +1,13 @@
 ---
 id: TASK-74331
-title: 'wpsteps: activate the Outer Cloister, Jail 1 and Inner Cloister waypoints in the Tools chunk'
-status: In Progress
+title: >-
+  wpsteps: activate the Outer Cloister, Jail 1 and Inner Cloister waypoints in
+  the Tools chunk
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T18:18:00Z'
+updated_date: '2026-12-15T21:20:00Z'
 labels:
   - bot
   - feature

@@ -1,10 +1,11 @@
 ---
 id: TASK-51605
 title: 'gidfix: correct decomp78 after the Gidbinn PR verification failed'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T02:15:00Z'
+updated_date: '2026-12-15T20:49:00Z'
 labels:
   - docs
   - research

@@ -1,10 +1,11 @@
 ---
 id: TASK-67606
 title: 'wroughtdoc: where the oracle and decomp work can run off the worker host'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:45:00Z'
+updated_date: '2026-12-15T21:09:00Z'
 labels:
   - ops
   - research

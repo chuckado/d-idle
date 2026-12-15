@@ -1,10 +1,11 @@
 ---
 id: TASK-71902
-title: "flakefix2: TestPersistentHoldsSlotAndClosesWhenIdle idle clock hook"
-status: Proposed
+title: 'flakefix2: TestPersistentHoldsSlotAndClosesWhenIdle idle clock hook'
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:36:00Z'
+updated_date: '2026-12-15T21:14:00Z'
 labels:
   - bot
   - bug

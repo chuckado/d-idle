@@ -1,10 +1,11 @@
 ---
 id: TASK-38102
 title: 'classaudit-assassin: class audit of the Assassin (docs only)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T19:02:00Z'
+updated_date: '2026-12-15T20:45:00Z'
 labels:
   - docs
   - research

@@ -1,10 +1,11 @@
 ---
 id: TASK-74400
 title: 'uitestkit: owner UI test kit (dmg, replay data, how-to)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T22:02:00Z'
+updated_date: '2026-12-15T21:27:00Z'
 labels:
   - docs
   - chore

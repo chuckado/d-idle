@@ -1,10 +1,13 @@
 ---
 id: TASK-65222
-title: 'barracksdata: Monastery road monsters Normal data dump and Barracks chicken facts'
-status: Proposed
+title: >-
+  barracksdata: Monastery road monsters Normal data dump and Barracks chicken
+  facts
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:14:00Z'
+updated_date: '2026-12-15T21:07:00Z'
 labels:
   - docs
   - research

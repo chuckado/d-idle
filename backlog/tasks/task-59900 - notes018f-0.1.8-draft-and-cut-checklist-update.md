@@ -1,10 +1,11 @@
 ---
 id: TASK-59900
 title: 'notes018f: 0.1.8 draft and cut checklist update'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T07:08:00Z'
+updated_date: '2026-12-15T20:58:00Z'
 labels:
   - docs
   - chore

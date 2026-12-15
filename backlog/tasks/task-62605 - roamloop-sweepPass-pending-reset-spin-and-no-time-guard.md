@@ -1,10 +1,11 @@
 ---
 id: TASK-62605
 title: 'roamloop: sweepPass pending-reset spin and no-time guard'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:06:00Z'
+updated_date: '2026-12-15T21:01:00Z'
 labels:
   - bot
   - bot-fix

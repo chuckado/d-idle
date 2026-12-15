@@ -1,10 +1,13 @@
 ---
 id: TASK-57400
-title: 'lp4: level plan for Amazon, Assassin, Necromancer, Druid (families, gates, tests, cards)'
-status: Proposed
+title: >-
+  lp4: level plan for Amazon, Assassin, Necromancer, Druid (families, gates,
+  tests, cards)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T12:00:00Z'
+updated_date: '2026-12-15T20:54:00Z'
 labels:
   - docs
   - research

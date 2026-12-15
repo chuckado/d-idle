@@ -1,11 +1,11 @@
 ---
 id: TASK-62601
 title: 'notes018g: 0.1.8 draft notes refresh (stale PENDING MERGE, lean-hero line)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:47:00Z'
-updated_date: '2026-12-11T16:47:00Z'
+updated_date: '2026-12-15T21:01:00Z'
 labels:
   - docs
   - chore

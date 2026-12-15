@@ -1,11 +1,13 @@
 ---
 id: TASK-58210
-title: 'councilverify2: re-verification of the Council rounds PR candidate (r2, fork branch council-rounds-pr2)'
-status: In Progress
+title: >-
+  councilverify2: re-verification of the Council rounds PR candidate (r2, fork
+  branch council-rounds-pr2)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T12:00:00Z'
-updated_date: '2026-12-11T12:00:00Z'
+updated_date: '2026-12-15T20:56:00Z'
 labels:
   - docs
   - readonly

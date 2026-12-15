@@ -1,10 +1,11 @@
 ---
 id: TASK-71913
 title: 'reportutc: darklaunch report uses the UTC date like check.py'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:42:00Z'
+updated_date: '2026-12-15T21:15:00Z'
 labels:
   - ops
   - chore

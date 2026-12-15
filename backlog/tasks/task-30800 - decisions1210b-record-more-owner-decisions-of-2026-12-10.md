@@ -1,11 +1,11 @@
 ---
 id: TASK-30800
 title: 'decisions1210b: record more owner decisions of 2026-12-10'
-status: In Progress
+status: Done
 assignee:
   - user
 created_date: '2026-12-10T16:00:00Z'
-updated_date: '2026-12-10T16:00:00Z'
+updated_date: '2026-12-15T20:44:00Z'
 labels:
   - docs
   - chore

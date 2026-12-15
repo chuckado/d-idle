@@ -1,10 +1,11 @@
 ---
 id: TASK-65206
 title: 'timingaudit: wall-clock test audit 2026-12-11'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T19:05:00Z'
+updated_date: '2026-12-15T21:05:00Z'
 labels:
   - docs
   - research

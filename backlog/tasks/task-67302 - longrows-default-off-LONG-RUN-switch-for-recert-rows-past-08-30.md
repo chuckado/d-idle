@@ -1,10 +1,11 @@
 ---
 id: TASK-67302
 title: 'longrows: default-off LONG-RUN switch for recert rows past 08:30'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:42:00Z'
+updated_date: '2026-12-15T21:08:00Z'
 labels:
   - ops
   - chore

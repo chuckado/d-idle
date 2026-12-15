@@ -1,10 +1,11 @@
 ---
 id: TASK-69126
 title: 'cut017docs4: point the 0.1.7 cut docs at release/0.1.7-prep4'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T01:31:00Z'
+updated_date: '2026-12-15T21:12:00Z'
 labels:
   - docs
   - chore

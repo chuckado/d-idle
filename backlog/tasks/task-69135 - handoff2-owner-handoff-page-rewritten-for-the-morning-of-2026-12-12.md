@@ -1,10 +1,11 @@
 ---
 id: TASK-69135
 title: 'handoffam: owner handoff page rewritten for the morning of 2026-12-12'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:11:00Z'
+updated_date: '2026-12-15T20:55:00Z'
 labels:
   - docs
   - research

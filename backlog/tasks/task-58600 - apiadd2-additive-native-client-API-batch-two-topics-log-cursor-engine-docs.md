@@ -1,10 +1,13 @@
 ---
 id: TASK-58600
-title: 'apiadd2: additive native-client API batch two (vault/quests/alerts topics, log cursor, engine block, choice words, API docs)'
-status: In Progress
+title: >-
+  apiadd2: additive native-client API batch two (vault/quests/alerts topics, log
+  cursor, engine block, choice words, API docs)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T13:00:00Z'
+updated_date: '2026-12-15T20:57:00Z'
 labels:
   - bot
   - feature

@@ -1,11 +1,11 @@
 ---
 id: TASK-58000
 title: 'councilverify: independent verification of the Council rounds PR candidate'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T08:00:00Z'
-updated_date: '2026-12-11T08:00:00Z'
+updated_date: '2026-12-15T20:55:00Z'
 labels:
   - docs
   - readonly

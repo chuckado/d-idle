@@ -1,10 +1,13 @@
 ---
 id: TASK-69130
-title: 'decompnext3: El2 and El3 take El1''s numbers in game.exe, not in d2d (monster El rows)'
-status: Proposed
+title: >-
+  decompnext3: El2 and El3 take El1's numbers in game.exe, not in d2d (monster
+  El rows)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T02:24:00Z'
+updated_date: '2026-12-15T21:12:00Z'
 labels:
   - d2d
   - research

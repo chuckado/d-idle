@@ -1,18 +1,19 @@
 ---
 id: TASK-59503
 title: 'sockpath: short run dir for long temp paths, report names, tray test'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:42:00Z'
+updated_date: '2026-12-15T20:58:00Z'
 labels:
   - container
   - bug
 milestone: m-23
 dependencies: []
-result: "Product fix (RunDir falls back to a short /tmp dir when the socket path would exceed the limit) plus test fixes; verified offline on the worker host under a long TMPDIR, not live."
 priority: medium
 ordinal: 58401000
+result: "Product fix (RunDir falls back to a short /tmp dir when the socket path would exceed the limit) plus test fixes; verified offline on the worker host under a long TMPDIR, not live."
 card: "sockpath"
 branch: agent/sockpath
 lane: next

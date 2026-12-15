@@ -1,10 +1,13 @@
 ---
 id: TASK-45700
-title: 'wpark: a parked hero runs no queued vault errands and the park hint keeps Tap Start'
-status: In Progress
+title: >-
+  wpark: a parked hero runs no queued vault errands and the park hint keeps Tap
+  Start
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:30:00Z'
+updated_date: '2026-12-15T20:53:00Z'
 labels:
   - bot
   - bot-fix

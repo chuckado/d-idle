@@ -1,10 +1,13 @@
 ---
 id: TASK-56400
-title: 'gidgfix: Gidbinn guardian PR, apply the reviewer changes (per-seed test, draft, trace numbers)'
-status: In Progress
+title: >-
+  gidgfix: Gidbinn guardian PR, apply the reviewer changes (per-seed test,
+  draft, trace numbers)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T06:00:00Z'
+updated_date: '2026-12-15T20:53:00Z'
 labels:
   - d2d
   - upstream-pr

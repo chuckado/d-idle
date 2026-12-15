@@ -1,10 +1,13 @@
 ---
 id: TASK-30512
-title: 'act34auto: Act 3 to 4 hop starts by itself after the first Mephisto kill, not while farming'
-status: Proposed
+title: >-
+  act34auto: Act 3 to 4 hop starts by itself after the first Mephisto kill, not
+  while farming
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T16:20:00Z'
+updated_date: '2026-12-15T20:43:00Z'
 labels:
   - bot
   - feature

@@ -1,11 +1,11 @@
 ---
 id: TASK-71915
 title: 'recert19: recert plan for the 0.1.9 stack'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:44:00Z'
-updated_date: '2026-12-12T04:46:00Z'
+updated_date: '2026-12-15T21:15:00Z'
 labels:
   - docs
   - research

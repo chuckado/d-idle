@@ -1,10 +1,13 @@
 ---
 id: TASK-74361
-title: 'updreview: security review of the darwin symlink path in the d.idle update extractor'
-status: In Progress
+title: >-
+  updreview: security review of the darwin symlink path in the d.idle update
+  extractor
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T04:59:00Z'
+updated_date: '2026-12-15T21:23:00Z'
 labels:
   - docs
   - readonly
