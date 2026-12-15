@@ -853,15 +853,10 @@ docs/research/data/pn2-gidpack-d2d-after.txt  credit-runner  prnext2
 docs/research/data/pn2-gidpack-d2d-before.txt  credit-runner  prnext2
 docs/research/data/pn2-gidpack-game.txt  credit-runner  prnext2
 docs/research/data/prnext3-*.txt  credit-runner  prnext3
-docs/research/data/ui-engines-vault-header.png  credit-runner  uipics
 docs/research/data/ui-fair  credit-runner  uifair
-docs/research/data/ui-gio-mockup.go.txt  credit-runner  uipics
 docs/research/data/ui-mac-raylib/**  credit-runner  raylibmac
 docs/research/data/ui-mac-rerun/**  live-agent  macrerun
 docs/research/data/ui-mac-slint/**  live-agent  slintmac
-docs/research/data/ui-sidebyside-live.png  credit-runner  uipics
-docs/research/data/ui-sidebyside-quest.png  credit-runner  uipics
-docs/research/data/ui-sidebyside-vault.png  credit-runner  uipics
 docs/research/data/video-cpu/  credit-runner  uivideocpu
 docs/research/data/video-spike  credit-runner  vspike
 docs/research/death-is-inevitable-act1-2026-12-11.md  credit-runner  deathprice
@@ -954,7 +949,6 @@ docs/research/ui-mac-window-rerun-2026-12-10.md  live-agent  macrerun
 docs/research/ui-mac-window-slint-2026-12-10.md  live-agent  slintmac
 docs/research/ui-principles-audit-2026-12-13.md  credit-runner  uiprinc
 docs/research/ui-real-bot-smoke-2026-12-13.md  credit-runner  uireal
-docs/research/ui-side-by-side-2026-12-10.md  credit-runner  uipics
 docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
 docs/research/updater-symlink-review-2026-12-13.md  credit-runner  updreview
 docs/research/upstream-next.md  credit-runner  upstream-next
