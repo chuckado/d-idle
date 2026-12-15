@@ -1926,6 +1926,7 @@ release/features.json  credit-runner  decisions-apply
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  andfix
 release/gates.json  credit-runner  gateglobs
+release/gates.json  credit-runner  hashpinship
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  rel018main
 release/gates.json  credit-runner  rel019
@@ -2083,15 +2084,18 @@ tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
 tools/morning_test.sh  credit-runner  stallfreeze
 tools/night-precheck.sh  credit-runner  andfix
+tools/night-precheck.sh  credit-runner  hashpinops
 tools/night-precheck.sh  credit-runner  nightfix
 tools/night-precheck.sh  credit-runner  precheck
 tools/night-precheck.sh  credit-runner  quietpub
 tools/night-precheck.sh  credit-runner  rel019
 tools/night-precheck_test.sh  credit-runner  andfix
+tools/night-precheck_test.sh  credit-runner  hashpinops
 tools/night-precheck_test.sh  credit-runner  nightfix
 tools/night-precheck_test.sh  credit-runner  precheck
 tools/night-precheck_test.sh  credit-runner  quietpub
 tools/night-precheck_test.sh  credit-runner  rel019
+tools/night.sh  credit-runner  hashpinops
 tools/night.sh  credit-runner  longrows
 tools/night.sh  credit-runner  nightfix
 tools/night.sh  credit-runner  nightharden
@@ -2102,6 +2106,7 @@ tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  paladintools
 tools/night.sh  credit-runner  portable
 tools/night.sh  credit-runner  portable2
+tools/night_test.sh  credit-runner  hashpinops
 tools/night_test.sh  credit-runner  nightharden
 tools/night_test.sh  credit-runner  nightprep
 tools/night_test.sh  credit-runner  nightproof

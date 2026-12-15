@@ -660,6 +660,8 @@
 | necrotag | proposed | - | `internal/plandata/build-necromancer_summoner_normal30.json`<br>`docs/plan/data/build-necromancer_summoner_normal30.json` | - |
 | hangulcheck | proposed | - | `tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
+| hashpinship | proposed | - | `release/gates.json` | - |
+| hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -717,6 +719,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bbe0fbed4 12-15 10:44 `Merge agent/hashpin: hashpinops: mark the card partial until the drain cases can run` (hashpin)
 - 78012ef9b 12-15 10:19 `Merge agent/stagefix2: Merge branch 'main' into stagefix2` (stagefix2)
 - f4e29a32d 12-15 10:18 `Merge branch 'main' into stagefix2` (-)
 - 8a071c973 12-15 10:18 `Merge agent/uinotice: Merge branch 'main' into uinotice` (uinotice)
@@ -726,5 +729,4 @@
 - 09a16e4cd 12-15 10:10 `Merge agent/necrocaps2: Merge branch 'main' into necrocaps2` (necrocaps2)
 - 806fd4530 12-15 10:00 `Merge branch 'main' into stagefix2` (-)
 - 37b6d9960 12-15 10:00 `Merge branch 'main' into hangulcheck` (-)
-- 4ffa85105 12-15 10:00 `Merge branch 'main' into necrocaps2` (-)
 <!-- statusgen:end -->
