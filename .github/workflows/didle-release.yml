@@ -224,8 +224,10 @@ jobs:
   # DIDLE_MAC_SIGN=true (not set) on top of the mac job, and the environment `app-release` (no required reviewer today, V). The secrets
   # are named here only; their values are the owner's one-time setup. The keychain lives in RUNNER_TEMP and is deleted after.
   mac-sign:
-    needs: mac
-    if: ${{ needs.mac.result == 'success' && vars.DIDLE_MAC_SIGN == 'true' }}
+    needs: [ref, mac]
+    # Never on a dry run: it signs with the Developer ID secrets of the environment, and a dry run may build a branch, not the tag
+    # this job checks out below.
+    if: ${{ needs.mac.result == 'success' && vars.DIDLE_MAC_SIGN == 'true' && needs.ref.outputs.custom != 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: macos-15
     environment: app-release
     timeout-minutes: 45
