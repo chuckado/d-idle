@@ -280,7 +280,6 @@
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | act2maggot | proposed | - | `internal/nav/exit.go`<br>`internal/nav/transition.go`<br>`internal/nav/pocketexit_test.go`<br>`internal/nav/testdata/maggot63.grid.gz`<br>`tools/provingground/scenarios/act2merc.json`<br>`tools/provingground/golden`<br>`docs/probes/act2-maggot-2026-12-14.md` | - |
-| earnedrogue | proposed | - | `cmd/d2scenario/tapmerc.go`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`tools/macsoak.sh`<br>`internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/task/claim.go`<br>`internal/task/mercmanual_test.go`<br>`internal/env/tuning_merc.go`<br>`docs/merc-wire.md`<br>`docs/automation-unlocks.md` | - |
 | mqreread | proposed | - | `docs/research/merge-queue-reread-2026-12-14.md` | - |
 | earnedtrips | proposed | - | `internal/resource/town.go`<br>`internal/resource/preengage.go`<br>`internal/resource/types.go`<br>`internal/resource/tuning.go`<br>`internal/resource/sim.go`<br>`internal/resource/sim_test.go`<br>`internal/resource/trips_sim_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/bot/goal.go`<br>`cmd/d2bot/resource_test.go` | - |
 | earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
