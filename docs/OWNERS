@@ -2054,6 +2054,7 @@ tools/night-precheck_test.sh  credit-runner  rel019
 tools/night.sh  credit-runner  longrows
 tools/night.sh  credit-runner  nightfix
 tools/night.sh  credit-runner  nightharden
+tools/night.sh  credit-runner  nightprep
 tools/night.sh  credit-runner  nightproof
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
@@ -2061,6 +2062,7 @@ tools/night.sh  credit-runner  paladintools
 tools/night.sh  credit-runner  portable
 tools/night.sh  credit-runner  portable2
 tools/night_test.sh  credit-runner  nightharden
+tools/night_test.sh  credit-runner  nightprep
 tools/night_test.sh  credit-runner  nightproof
 tools/night_test.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nighttools
