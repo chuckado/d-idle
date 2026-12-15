@@ -249,7 +249,6 @@ cmd/didlebundle/plan.go  live-agent  nophone
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/didlebundle/uiaddr.go  credit-runner  uigo2
-cmd/didlebundle/uiaddr_test.go  credit-runner  neologin
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp.go  credit-runner  ui110-launcher
@@ -1010,8 +1009,6 @@ internal/watch/mercapi.go  credit-runner  mercplayer
 internal/watch/playcapsynth_test.go  credit-runner  parksynth
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
-internal/watch/rebind_test.go  credit-runner  neologin
-internal/watch/serve.go  credit-runner  neologin
 internal/watch/testdata/contract/  credit-runner  wirepin2
 internal/watch/testdata/contract/  credit-runner  wirepin3
 internal/watch/web/points.js  credit-runner  planrespecgold
