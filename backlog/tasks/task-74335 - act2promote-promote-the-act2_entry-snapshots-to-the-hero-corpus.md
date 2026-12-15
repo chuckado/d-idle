@@ -1,10 +1,11 @@
 ---
 id: TASK-74335
 title: 'act2promote: promote the act2_entry snapshots to the hero corpus'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T19:21:00Z'
+updated_date: '2026-12-15T21:20:00Z'
 labels:
   - docs
   - chore
