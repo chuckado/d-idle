@@ -173,7 +173,6 @@ backlog/tasks/task-26600 - cardtriage-triage-of-the-proposed-backlog-cards.md  c
 backlog/tasks/task-26750 - promote-didle-rc-to-stable-checklist.md  credit-runner  docdrift
 backlog/tasks/task-27361 - soakh4-h4-clvl-floor-of-the-stand-in-soak-is-record-only-plus-the-run-E-launcher.md  credit-runner  docdrift
 backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md  pro-runner  gatelaunch
-backlog/tasks/task-27520 - andyrecert-G1-recertification-of-Andariel-kills-on-the-shipped-engine-20-control-rows.md  credit-runner  nightv2
 backlog/tasks/task-27610 - neocheck-0.1.6-Neo-install-and-check-list.md  credit-runner  docdrift2
 backlog/tasks/task-27700 - sandboxroll-plan-to-roll-the-sandbox-containers-to-didle-line-20261209.md  credit-runner  docdrift2
 backlog/tasks/task-27720 - hcscope-hardcore-variables-scope.md  credit-runner  docdrift2
@@ -477,7 +476,6 @@ data/questboard/resume.json  credit-runner  navsweep
 data/questspec/act2.json  credit-runner  act2fixes
 data/questspec/act2.json  credit-runner  act2sancgate
 data/seeds/heldout.d/act2entry.json  credit-runner  act2entry
-data/seeds/heldout.d/andyrecert.json  credit-runner  nightv2
 data/seeds/heldout.d/andyrecert.json  credit-runner  w-barb019d
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
 data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
@@ -625,7 +623,6 @@ docs/probes/act2-town-waypoints-2026-12-13.md  credit-runner  act2town
 docs/probes/act2-tyrael-linux-2026-12-13.md  credit-runner  tyraellinux
 docs/probes/andariel-merc-feed-2026-12.md  credit-runner  mercfeed
 docs/probes/andariel-stage-portal-2026-12.md  credit-runner  stageportal
-docs/probes/andyrecert-runbook.md  credit-runner  nightv2
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
@@ -687,16 +684,12 @@ docs/probes/necromancer-arena-2026-12.md  credit-runner  necroarena
 docs/probes/necromancer-compare-2026-12-05.md  credit-runner  necroarena
 docs/probes/night-detach-proof-2026-12-11.md  credit-runner  nightproof
 docs/probes/night-plan-2026-12-10.md  credit-runner  nightplan
-docs/probes/night-plan-2026-12-10.md  credit-runner  nightv2
-docs/probes/night-plan-v2-2026-12-10.md  credit-runner  nightv2
 docs/probes/night-readiness-2026-12-10.md  user  nightready
 docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/probes/palskills-2026-12.md  live-agent  palskills
 docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
-docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
-docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
 docs/probes/quest-drill-matrix-2026-11-23.md  credit-runner  docdrift
 docs/probes/radament-search-rebase-addendum-2026-12-11.md  credit-runner  radfix3
 docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radverify2
@@ -714,7 +707,6 @@ docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slgear-earned-2026-12-07.md  live-agent  slgearres
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
 docs/probes/soak-h6-blood-raven-2026-12-11.md  credit-runner  h6diag
-docs/probes/standin-soak-tonight-2026-12-10.md  credit-runner  nightv2
 docs/probes/standin-soaks-h6-stall-2026-12-11.md  credit-runner  h6stall
 docs/probes/tapskip-xp-sign-2026-12-11.md  credit-runner  tapsign
 docs/probes/test-characters.md  credit-runner  act2entry
@@ -2126,11 +2118,9 @@ tools/night_test.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  paladintools
 tools/night_test.sh  credit-runner  portable
 tools/preflight-local.sh  credit-runner  redfix
-tools/provingground/andyrecert.py  credit-runner  nightv2
 tools/provingground/andyrecert.py  credit-runner  w-barb019d
 tools/provingground/andyrecert.sh  credit-runner  longrows
 tools/provingground/andyrecert.sh  credit-runner  nightharden
-tools/provingground/andyrecert.sh  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  paladintools
 tools/provingground/andyrecert.sh  credit-runner  portable
 tools/provingground/andyrecert.sh  credit-runner  stallfreeze
@@ -2141,10 +2131,8 @@ tools/provingground/andyrecert_drain_test.sh  credit-runner  longrows
 tools/provingground/andyrecert_drain_test.sh  credit-runner  nightharden
 tools/provingground/andyrecert_drain_test.sh  credit-runner  paladintools
 tools/provingground/andyrecert_drain_test.sh  credit-runner  tapseeds
-tools/provingground/andyrecert_test.py  credit-runner  nightv2
 tools/provingground/andyrecert_test.py  credit-runner  w-barb019d
 tools/provingground/bossarena.sh  credit-runner  arenagates
-tools/provingground/bossarena.sh  credit-runner  nightv2
 tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden  credit-runner  act2maggot
 tools/provingground/golden/  credit-runner  mercplayer
@@ -2160,7 +2148,6 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  act2tests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2town
 tools/provingground/golden/setup-banked.tsv  credit-runner  labstat
 tools/provingground/golden/setup-banked.tsv  credit-runner  land019gold5
-tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  credit-runner  w-barb019d
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
@@ -2190,7 +2177,6 @@ tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/labstat.json  credit-runner  act2rerun
 tools/provingground/scenarios/labstat.json  credit-runner  labstat
 tools/provingground/scenarios/levelfresh.json  credit-runner  land019gold5
-tools/provingground/scenarios/levelfresh.json  credit-runner  nightv2
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
 tools/provingground/scenarios/levelfresh.json  credit-runner  w-barb019d
 tools/provingground/scenarios/levelfresh.json  live-agent  slgear
@@ -2229,7 +2215,6 @@ tools/provingground/scenarios/tiers.json  credit-runner  act2rerun
 tools/provingground/scenarios/tiers.json  credit-runner  act2tests
 tools/provingground/scenarios/tiers.json  credit-runner  act2town
 tools/provingground/scenarios/tiers.json  credit-runner  labstat
-tools/provingground/scenarios/tiers.json  credit-runner  nightv2
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  w-barb019d
