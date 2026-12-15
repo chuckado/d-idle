@@ -1,10 +1,11 @@
 ---
 id: TASK-74406
-title: "uipolish2: Hero scroll, vault width and verbs, nav edge, quest item pick"
-status: Proposed
+title: 'uipolish2: Hero scroll, vault width and verbs, nav edge, quest item pick'
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T22:44:00Z'
+updated_date: '2026-12-15T21:27:00Z'
 labels:
   - watch
   - feature
