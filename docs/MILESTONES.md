@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 981 | 348 | 48 | 5 | 246 | 0 | 334 | 35% | 2026-12-15 | 214 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
-| m-10 Backlog and merge tooling | 93 | 54 | 5 | 1 | 8 | 0 | 25 | 58% | 2026-12-15 | 39 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
+| m-10 Backlog and merge tooling | 94 | 54 | 5 | 1 | 8 | 0 | 26 | 57% | 2026-12-15 | 40 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
 | m-19 Watch screen and UI | 161 | 122 | 0 | 2 | 2 | 0 | 35 | 76% | 2026-12-15 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
 | m-15 Town and economy | 70 | 52 | 0 | 0 | 2 | 0 | 12 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 142 | 114 | 5 | 1 | 5 | 0 | 16 | 80% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
