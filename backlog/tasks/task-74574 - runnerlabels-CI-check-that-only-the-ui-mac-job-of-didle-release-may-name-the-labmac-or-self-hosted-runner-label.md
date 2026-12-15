@@ -3,11 +3,11 @@ id: TASK-74574
 title: >-
   runnerlabels: CI check that only the ui-mac job of didle-release may name the
   labmac or self-hosted runner label
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T21:36:00Z'
-updated_date: '2026-12-15T21:39:00Z'
+updated_date: '2026-12-15T22:13:00Z'
 labels:
   - ops
   - chore
