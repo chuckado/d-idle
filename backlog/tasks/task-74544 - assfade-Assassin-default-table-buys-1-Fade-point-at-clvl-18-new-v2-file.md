@@ -14,9 +14,10 @@ dependencies: []
 priority: medium
 ordinal: 68819000
 card: "assfade"
-branch: agent/assfade
+branch: agent/tablesplan
 lane: next
 verified: U
+result: "merged, not verified live: assassin_fireblast_normal30-v2 (1 Fade point at clvl 18 instead of a Wake of Fire point) is the fresh Assassin table via freshBuild (card tablewire); old table stays; data in internal/plandata; plandata tests and TestBuildTablesConsistent pass"
 owns:
   - "internal/plandata/"
 exclusive: []
@@ -31,6 +32,6 @@ Why: research T5, one-row change with a clear legal check. Proposed to the owner
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 an assassin_fireblast_normal30-v2 build file adds 1 Fade point at clvl 18 or later (Quickness is already bought), with its goal file and golden rows, wired through freshBuild
-- [ ] #2 internal/plandata tests and TestBuildTablesConsistent pass
+- [x] #1 an assassin_fireblast_normal30-v2 build file adds 1 Fade point at clvl 18 or later (Quickness is already bought), with its goal file and golden rows, wired through freshBuild
+- [x] #2 internal/plandata tests and TestBuildTablesConsistent pass
 <!-- AC:END -->

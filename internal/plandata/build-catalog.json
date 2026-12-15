@@ -1108,6 +1108,7 @@
    "class": "assassin",
    "tables": [
     "assassin_fireblast_normal30",
+    "assassin_fireblast_normal30-v2",
     "assassin_sentry_endgame90"
    ],
    "identity": "Trap layer with Wake of Fire and sentries.",
@@ -1161,12 +1162,17 @@
     }
    },
    "thresholdsRef": "thresholds",
-   "defaultVariant": "assassin_fireblast_normal30",
+   "defaultVariant": "assassin_fireblast_normal30-v2",
    "variants": [
     {
      "table": "assassin_fireblast_normal30",
+     "label": "Leveling to level 30, earlier version",
+     "why": "The first plan we wrote for levels one to thirty."
+    },
+    {
+     "table": "assassin_fireblast_normal30-v2",
      "label": "Leveling to level 30",
-     "why": "The plan for the first thirty levels."
+     "why": "The plan for the first thirty levels, the one new heroes follow."
     },
     {
      "table": "assassin_sentry_endgame90",
@@ -1324,6 +1330,7 @@
    "class": "druid",
    "tables": [
     "druid_fire_normal30",
+    "druid_fire_normal30-v2",
     "druid_fire_guide"
    ],
    "identity": "Fissure, Firestorm and Molten Boulder.",
@@ -1377,12 +1384,17 @@
     }
    },
    "thresholdsRef": "thresholds",
-   "defaultVariant": "druid_fire_normal30",
+   "defaultVariant": "druid_fire_normal30-v2",
    "variants": [
     {
      "table": "druid_fire_normal30",
+     "label": "Leveling to level 30, earlier version",
+     "why": "The first plan we wrote for levels one to thirty."
+    },
+    {
+     "table": "druid_fire_normal30-v2",
      "label": "Leveling to level 30",
-     "why": "The plan for the first thirty levels."
+     "why": "The plan for the first thirty levels, the one new heroes follow."
     },
     {
      "table": "druid_fire_guide",

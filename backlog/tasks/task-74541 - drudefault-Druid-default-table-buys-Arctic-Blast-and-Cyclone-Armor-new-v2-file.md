@@ -14,9 +14,10 @@ dependencies: []
 priority: medium
 ordinal: 68816000
 card: "drudefault"
-branch: agent/drudefault
+branch: agent/tablesplan
 lane: next
 verified: U
+result: "merged, not verified live: druid_fire_normal30-v2 (Arctic Blast clvl 17, Cyclone Armor clvl 18, Fissure 17 points) is the fresh Druid table via freshBuild (card tablewire); old table stays; data in internal/plandata; plandata tests and TestBuildTablesConsistent pass"
 owns:
   - "internal/plandata/"
   - "internal/combat/classdata/profiles.json"
@@ -32,6 +33,6 @@ Why: owner popup 2026-12-14: buy Cyclone Armor (not delete the row) and use -v2 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a druid_fire_normal30-v2 build file buys Arctic Blast and Cyclone Armor from rows 17 and 18 of druid_fire_guide (two Fissure points move), wired through freshBuild like the Sorceress and Paladin; the old table stays
-- [ ] #2 the tablecover test and internal/plandata skillpoints tests pass; TestBuildTablesConsistent passes
+- [x] #1 a druid_fire_normal30-v2 build file buys Arctic Blast and Cyclone Armor from rows 17 and 18 of druid_fire_guide (two Fissure points move), wired through freshBuild like the Sorceress and Paladin; the old table stays
+- [x] #2 the tablecover test and internal/plandata skillpoints tests pass; TestBuildTablesConsistent passes
 <!-- AC:END -->

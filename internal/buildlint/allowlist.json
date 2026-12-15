@@ -29,6 +29,13 @@
    "card": "TASK-40711"
   },
   {
+   "build": "assassin_fireblast_normal30-v2",
+   "rule": "B10",
+   "key": "Fire Trauma",
+   "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
+   "card": "TASK-40711"
+  },
+  {
    "build": "assassin_sentry_endgame90",
    "rule": "B10",
    "key": "Quickness",
@@ -121,6 +128,13 @@
   },
   {
    "build": "druid_fire_normal30",
+   "rule": "B10",
+   "key": "Firestorm",
+   "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
+   "card": "TASK-40711"
+  },
+  {
+   "build": "druid_fire_normal30-v2",
    "rule": "B10",
    "key": "Firestorm",
    "reason": "hotkey or main attack used before its skill first point (from_clvl data older than the rows)",
