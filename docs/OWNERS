@@ -1889,6 +1889,7 @@ release/macos/ffmpeg.manifest  credit-runner  h264prod-sign
 release/release.json  credit-runner  rel017main
 release/release.json  credit-runner  rel018main
 release/release.json  credit-runner  rel019
+release/ui-pins.json  credit-runner  ui110-pins
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
@@ -2174,6 +2175,8 @@ tools/soakvclock_test.sh  credit-runner  soakfreeze
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
+tools/ui-ci-check.sh  credit-runner  ui110-pins
+tools/ui-ci-check_test.sh  credit-runner  ui110-pins
 tools/uishots/  credit-runner  uifixture
 tools/uishots/fixtures_actions.go  credit-runner  uifixture2
 tools/uishots/fixtures_actions.go  credit-runner  uifixture3
