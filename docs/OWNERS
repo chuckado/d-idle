@@ -1533,7 +1533,6 @@ internal/task/testdata/plans/act1.txt  credit-runner  wpsteps
 internal/task/world.go  credit-runner  andfix
 internal/task/world.go  credit-runner  w-mercprice
 internal/task/world.go  credit-runner  wpsteps
-internal/town  credit-runner  akaraheal
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/choice.go  credit-runner  act2fix3
 internal/town/choice_test.go  credit-runner  act2fix3

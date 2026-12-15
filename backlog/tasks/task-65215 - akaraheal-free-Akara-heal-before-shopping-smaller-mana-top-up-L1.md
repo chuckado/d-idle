@@ -1,10 +1,11 @@
 ---
 id: TASK-65215
 title: 'akaraheal: free Akara heal before shopping, smaller mana top-up (L1)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T20:46:00Z'
+updated_date: '2026-12-15T21:06:00Z'
 labels:
   - bot
   - bot-fix
