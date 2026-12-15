@@ -650,6 +650,7 @@
 | assfade | proposed | - | `internal/plandata/` | - |
 | wirepin3 | proposed | - | `internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/` | - |
 | sessioncap1 | proposed | - | `AGENTS.md`<br>`lanes/coordinator/CLAUDE.md` | - |
+| tablewire | proposed | - | `internal/leveler/build.go`<br>`internal/gear/gear.go`<br>`internal/buildlint/allowlist.json`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/buildfile/share_test.go`<br>`internal/reach/known_flags.txt`<br>`internal/leveler/palzeal_test.go`<br>`internal/combat/barbshouts_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -707,6 +708,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7cbf5bff2 12-15 08:32 `Merge agent/tablesplan: tablesplan: assassin v2 hotkeys follow the profile layout (hotkeydrift ratchet 0)` (tablesplan)
+- 7c00a3377 12-15 08:18 `Merge branch 'main' into tablesplan` (-)
 - b12e890ff 12-15 08:14 `Merge agent/sessioncap: Merge branch 'main' into sessioncap` (sessioncap)
 - 5d42d9b79 12-15 08:12 `Merge branch 'main' into sessioncap` (-)
 - e40019dd1 12-15 08:07 `Merge agent/wirepin3: wirepin3: card result` (wirepin3)
@@ -715,6 +718,4 @@
 - e9130a8a3 12-15 00:36 `Merge branch 'main' into wirelines` (-)
 - fdf110ff4 12-15 00:25 `Merge agent/board-20261215c: Merge branch 'main' into board-20261215c` (board-20261215c)
 - 5d5f69aee 12-15 00:23 `Merge branch 'main' into board-20261215c` (-)
-- 35451383d 12-15 00:13 `Merge agent/wirepin2work: Merge branch 'main' into wirepin2work` (wirepin2work)
-- f40998941 12-15 00:11 `Merge branch 'main' into wirepin2work` (-)
 <!-- statusgen:end -->
