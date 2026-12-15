@@ -231,7 +231,6 @@
 | stall6111 | queued | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
 | prnext7 | queued | - | `docs/research/prnext7-vendor-refresh-scope-2026-12-11.md` | - |
 | portable | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/agentrun.sh`<br>`tools/agentrun_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh` | - |
-| notes018h | proposed | - | `docs/releases/0.1.8-draft.md` | - |
 | 63900 | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | drillfix | proposed | - | `docs/process/update-drill-neo.md` | - |
 | portable2 | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/night.sh`<br>`tools/morning.sh`<br>`tools/linuxsoak-launch.sh` | - |
