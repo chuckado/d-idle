@@ -668,6 +668,7 @@
 | backlogsize | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
 | dryrunref | proposed | - | `docs/research/dryrun-ref-workflow-patch-2026-12-15.md` | - |
 | dryrunfix | proposed | - | `docs/research/dryrun-1-findings-2026-12-15.md` | - |
+| closepass | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -725,6 +726,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 19d5cdb7c 12-15 14:45 `Merge agent/closepass: Merge branch 'main' into closepass` (closepass)
+- 4f79d135f 12-15 14:43 `Merge branch 'main' into closepass` (-)
 - 96c6902b7 12-15 14:37 `Merge agent/dryrunfix: Merge branch 'main' into dryrunfix` (dryrunfix)
 - 7f04b3633 12-15 14:36 `Merge branch 'main' into dryrunfix` (-)
 - b6ff0161a 12-15 14:34 `Merge agent/backlogprune: Merge branch 'main' into backlogprune` (backlogprune)
@@ -733,6 +736,4 @@
 - 43f581989 12-15 14:14 `Merge branch 'main' into agentsmd-lanes` (-)
 - 0ea7a8052 12-15 14:10 `Merge agent/dryrunref: Merge branch 'main' into dryrunref` (dryrunref)
 - 1a7c22705 12-15 14:08 `Merge branch 'main' into dryrunref` (-)
-- c33713e1e 12-15 14:06 `Merge agent/wirechecksize: ci: run test_checksize.sh from scripts.sh (TASK-74565)` (wirechecksize)
-- d45846a93 12-15 13:55 `Merge agent/packlinux: Merge branch 'main' into packlinux` (packlinux)
 <!-- statusgen:end -->
