@@ -1,10 +1,11 @@
 ---
 id: TASK-65207
 title: 'g1options: G1 evidence options for 0.1.8'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T19:06:00Z'
+updated_date: '2026-12-15T21:05:00Z'
 labels:
   - docs
   - research
