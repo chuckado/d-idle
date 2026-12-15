@@ -1,11 +1,11 @@
 ---
 id: TASK-52900
 title: 'meshverify: independent verification of the Meshif boat landing PR candidate'
-status: Proposed
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-11T02:50:00Z'
-updated_date: '2026-12-11T03:20:00Z'
+updated_date: '2026-12-15T20:50:00Z'
 labels:
   - docs
   - readonly

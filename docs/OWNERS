@@ -651,7 +651,6 @@ docs/probes/main-after-group1-2026-12-11.md  credit-runner  aftg1
 docs/probes/main-after-group1-final-2026-12-11.md  credit-runner  aftg1b
 docs/probes/main-race-mini-2026-12-11.md  credit-runner  racemini
 docs/probes/merc-alive-wiring-2026-12-11.md  credit-runner  mercalive
-docs/probes/meshif-pr-verification-2026-12-10.md  pro-runner  meshverify
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
@@ -1920,7 +1919,6 @@ tools/emu/dp2_restock.expect  credit-runner  decompnext2
 tools/emu/dp2_restock.py  credit-runner  decompnext2
 tools/emu/hp_*  credit-runner  decomp67
 tools/emu/mf_act_hop_landing.py  credit-runner  meshfix
-tools/emu/mv_actarm.py  pro-runner  meshverify
 tools/emu/pn2_expect.py  credit-runner  prnext2
 tools/emu/pn2_gidpack.py  credit-runner  prnext2
 tools/emu/pn3_*  credit-runner  prnext3
