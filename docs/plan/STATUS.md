@@ -229,7 +229,6 @@
 | potionq | queued | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
 | stall6111 | queued | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
 | prnext7 | queued | - | `docs/research/prnext7-vendor-refresh-scope-2026-12-11.md` | - |
-| drillfix | proposed | - | `docs/process/update-drill-neo.md` | - |
 | imbuefix2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
 | stack19map2 | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11b.md` | - |
 | ownercheck2 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |

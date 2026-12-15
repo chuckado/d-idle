@@ -722,7 +722,6 @@ docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/stack-0.1.9-conflict-map-2026-12-11b.md  credit-runner  stack19map2
 docs/process/stack-0.1.9-order-2026-12-12.md  credit-runner  stack19c
 docs/process/timing-audit-2026-12-11.md  credit-runner  timingaudit
-docs/process/update-drill-neo.md  credit-runner  drillfix
 docs/process/update-drill-neo.md  credit-runner  evidmask
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke

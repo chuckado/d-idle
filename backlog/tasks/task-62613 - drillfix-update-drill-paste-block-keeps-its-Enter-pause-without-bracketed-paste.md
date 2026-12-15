@@ -1,10 +1,13 @@
 ---
 id: TASK-62613
-title: 'drillfix: update-drill paste block keeps its Enter pause without bracketed paste'
-status: Proposed
+title: >-
+  drillfix: update-drill paste block keeps its Enter pause without bracketed
+  paste
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:58:00Z'
+updated_date: '2026-12-15T21:02:00Z'
 labels:
   - docs
   - chore
