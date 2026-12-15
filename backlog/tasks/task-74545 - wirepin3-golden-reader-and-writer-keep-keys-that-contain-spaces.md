@@ -22,6 +22,7 @@ owns:
   - "internal/watch/testdata/contract/"
 exclusive: []
 contracts: []
+result: "golden reader splits on newline only (writer already wrote one path per line); the loadout rich fixture gains the real sealed key not immune, so both app-loadout goldens pin .sealed.not immune:string. go test -short ./internal/watch, vet and GOOS=windows vet pass. Not verified live (offline test only)."
 ---
 
 ## Description
