@@ -137,6 +137,17 @@ void main() {
     expect(find.byKey(const ValueKey('check-now')), findsOneWidget);
   });
 
+  testWidgets('about block shows the not-affiliated notice', (tester) async {
+    await pumpPanel(tester, FakeSettingsApi());
+    await tester.pump();
+    await tester.pump();
+    expect(
+      text('not affiliated with or endorsed by Blizzard Entertainment'),
+      findsOneWidget,
+    );
+    expect(text('trademark'), findsOneWidget);
+  });
+
   testWidgets('empty: no updater hides the Updates section', (tester) async {
     final api = FakeSettingsApi()..stat = null;
     await pumpPanel(tester, api);
@@ -185,7 +196,7 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(text('0.1.7: fixes'), findsOneWidget);
-    expect(text('offline'), findsOneWidget);
+    expect(find.text('offline'), findsOneWidget);
     expect(text('Check on start'), findsNothing);
   });
 

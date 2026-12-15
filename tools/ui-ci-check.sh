@@ -14,10 +14,21 @@
 # failing pub get, 2 usage or missing/unreadable input file.
 # Env (tests): UI_DIR (default ui), UI_PINS (default release/ui-pins.json),
 # UI_CI_NO_PUB=1 skips the SDK steps.
+# Optional bundle licence check: `--bundle DIR` (or env UI_BUNDLE) names a built
+# app or bundle; it fails when a file named *hangul* exists under it or when
+# flutter_assets/NOTICES.Z holds CC BY-SA text (owner decision
+# 2026-12-14: characters' hangul.txt is non-shipped test data). Absent: skipped.
 set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 ui=${UI_DIR:-$root/ui}
 pins=${UI_PINS:-$root/release/ui-pins.json}
+bundle=${UI_BUNDLE:-}
+while [ $# -gt 0 ]; do
+	case $1 in
+	--bundle) [ $# -ge 2 ] || { echo "ui-ci-check: --bundle needs a directory" >&2; exit 2; }; bundle=$2; shift 2 ;;
+	*) echo "ui-ci-check: unknown argument $1" >&2; exit 2 ;;
+	esac
+done
 
 for f in "$pins" "$ui/.flutter-version" "$ui/pubspec.lock"; do
 	[ -r "$f" ] || { echo "ui-ci-check: cannot read $f" >&2; exit 2; }
@@ -52,6 +63,20 @@ else
 	rev=$(flutter --version --machine 2>/dev/null | python3 -I -c 'import json,sys; print(json.load(sys.stdin).get("frameworkRevision",""))')
 	[ "$rev" = "$want_sha" ] || fail "flutter SDK revision is ${rev:-unknown}, pin is $want_sha"
 	if (cd "$ui" && flutter pub get --enforce-lockfile >/dev/null 2>&1); then pub=ok; else pub=failed; fail "flutter pub get --enforce-lockfile failed"; fi
+fi
+
+if [ -z "$bundle" ]; then
+	echo "ui-ci-check: no --bundle (or UI_BUNDLE): skipping bundle licence check"
+elif [ ! -d "$bundle" ]; then
+	echo "ui-ci-check: bundle $bundle is not a directory" >&2; exit 2
+else
+	hits=$(find "$bundle" -iname '*hangul*' 2>/dev/null)
+	[ -z "$hits" ] || fail "bundle holds a file named hangul (CC BY-SA test data): $(echo "$hits" | head -n 3 | tr '\n' ' ')"
+	while IFS= read -r n; do
+		if gzip -dc "$n" 2>/dev/null | grep -qi -e 'Attribution-ShareAlike' -e 'CC BY-SA'; then
+			fail "$n contains CC BY-SA text"
+		fi
+	done < <(find "$bundle" -path '*flutter_assets/NOTICES.Z' 2>/dev/null)
 fi
 
 if [ $bad -eq 0 ]; then echo "ui-ci-check: OK flutter=$want_ver lock=${have_lock:0:12} pub=$pub"; exit 0; fi

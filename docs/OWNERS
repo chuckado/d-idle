@@ -2211,7 +2211,9 @@ tools/soakvclock_test.sh  credit-runner  soakfreeze
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
+tools/ui-ci-check.sh  credit-runner  hangulcheck
 tools/ui-ci-check.sh  credit-runner  ui110-pins
+tools/ui-ci-check_test.sh  credit-runner  hangulcheck
 tools/ui-ci-check_test.sh  credit-runner  ui110-pins
 tools/uishots/  credit-runner  uifixture
 tools/uishots/fixtures_actions.go  credit-runner  uifixture2
@@ -2363,6 +2365,7 @@ ui/lib/panels/section_bits.dart  credit-runner  uipolish3
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  flsettings
 ui/lib/panels/settings.dart  credit-runner  uiact
+ui/lib/panels/settings.dart  credit-runner  uinotice
 ui/lib/panels/shell.dart  credit-runner  flalerts
 ui/lib/panels/shell.dart  credit-runner  flgates2
 ui/lib/panels/shell.dart  credit-runner  fljournal
@@ -2557,6 +2560,7 @@ ui/test/rc_test.dart  credit-runner  uirc
 ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  flsettings
 ui/test/settings_test.dart  credit-runner  uiact
+ui/test/settings_test.dart  credit-runner  uinotice
 ui/test/shell_golden_test.dart  credit-runner  uishell
 ui/test/shell_test.dart  credit-runner  flalerts
 ui/test/shell_test.dart  credit-runner  fljournal
