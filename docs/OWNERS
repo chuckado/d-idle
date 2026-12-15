@@ -1587,9 +1587,7 @@ tools/ci/test_checksize.sh  credit-runner  backlogsize
 tools/ci/ui-gates.sh  credit-runner  uigates
 tools/d2dslot.sh  live-agent  maclab
 tools/darklaunch/check.py  credit-runner  darkext
-tools/darklaunch/report.py  credit-runner  reportutc
 tools/darklaunch/test_check.py  credit-runner  darkext
-tools/darklaunch/test_check.py  credit-runner  reportutc
 tools/didle-gate-check.sh  credit-runner  shipdigest
 tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  relfix
