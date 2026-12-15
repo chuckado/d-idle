@@ -1,10 +1,13 @@
 ---
 id: TASK-74500
-title: 'areadec-06: is the area import rule blocking from its first day, or a warning during the pilot'
-status: Proposed
+title: >-
+  areadec-06: is the area import rule blocking from its first day, or a warning
+  during the pilot
+status: Done
 assignee:
   - user
 created_date: '2026-12-14T20:24:00Z'
+updated_date: '2026-12-15T04:34:00Z'
 labels:
   - docs
   - research
@@ -14,10 +17,12 @@ dependencies: []
 priority: high
 ordinal: 68800000
 card: "areadec-06"
-branch: agent/areadec-06
-lane: waiting-owner
-lane_note: "owner decision: area import rule blocking or warning during the pilot"
+branch: agent/board-20261214d
+lane: next
+lane_note: "decided 2026-12-14 (owner popup): blocking now"
 verified: U
+result: "Owner popup 2026-12-14: the area import rule for bot/vault is BLOCKING from its first day (recommended option). No decisions.md entry needed: the rule and its failure text land with card areavault-rules; the proposal section 6 holds the reasoning."
+evidence: "owner popup answer, coordinator session 2026-12-14"
 owns:
   - "docs/research/areas-proposal-2026-12-14.md"
 exclusive: []
@@ -32,6 +37,6 @@ Why: OPEN, waits for the owner. Question: card areavault-rules adds a Go test th
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The owner's answer is written in result: with its date and source (chat or popup)
-- [ ] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
+- [x] #1 The owner's answer is written in result: with its date and source (chat or popup)
+- [x] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
 <!-- AC:END -->

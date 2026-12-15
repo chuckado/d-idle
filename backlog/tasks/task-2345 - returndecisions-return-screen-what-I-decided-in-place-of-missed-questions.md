@@ -16,8 +16,8 @@ priority: medium
 ordinal: 744345
 card: "returndecisions"
 no_milestone: "player questions review 2026-12-05, pending the owner's decision"
-lane: waiting-owner
-lane_note: "proposal: waits for the owner decision on dropping the player questions (docs/design/player-questions-review-2026-12-05.md, section 8)"
+lane: next
+lane_note: "unblocked: the owner decided in ADR 0034 (2026-12-05), docs/decisions.md line 10"
 verified: U
 owns:
   - "internal/watch/returnscreen.go"
