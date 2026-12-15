@@ -1,10 +1,11 @@
 ---
 id: TASK-74431
 title: 'uiunlocks: Live Automation panel as one summary line under Why'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T01:36:00Z'
+updated_date: '2026-12-15T22:31:00Z'
 labels:
   - bot
   - feature

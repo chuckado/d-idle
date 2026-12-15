@@ -1360,11 +1360,9 @@ ui/lib/main.dart  credit-runner  uiwindow
 ui/lib/panels/h264_panel.dart  credit-runner  h264prod-app
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
-ui/lib/panels/live.dart  credit-runner  uiunlocks
 ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uinotice
-ui/lib/panels/unlocks.dart  credit-runner  uiunlocks
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  vaultdetail
 ui/lib/panels/vault.dart  credit-runner  vaultglow
@@ -1407,8 +1405,6 @@ ui/test/golden_guard.dart  credit-runner  goldenslinux
 ui/test/goldens/  credit-runner  flactions
 ui/test/goldens/linux  credit-runner  goldenslinux
 ui/test/goldens/linux/vault_  credit-runner  fwvault
-ui/test/goldens/macos/live_unlocks_1280.png  credit-runner  uiunlocks
-ui/test/goldens/macos/live_unlocks_800.png  credit-runner  uiunlocks
 ui/test/goldens/macos/vault_  credit-runner  fwvault
 ui/test/goldens/macos/vault_empty.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_error.png  credit-runner  fwvault
@@ -1416,7 +1412,6 @@ ui/test/goldens/macos/vault_grid.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_loading.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
 ui/test/live_fps_test.dart  credit-runner  livegame
-ui/test/live_unlocks_golden_test.dart  credit-runner  uiunlocks
 ui/test/live_view_test.dart  credit-runner  livegame
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
@@ -1426,7 +1421,6 @@ ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  uinotice
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/tripwire_test.dart  credit-runner  uitrip
-ui/test/uipanels_test.dart  credit-runner  uiunlocks
 ui/test/vault_detail_pane_test.dart  credit-runner  vaultdetail
 ui/test/vault_golden_test.dart  credit-runner  fwvault
 ui/test/vault_tip_glow_test.dart  credit-runner  vaultglow
