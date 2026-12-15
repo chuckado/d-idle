@@ -3,11 +3,11 @@ id: TASK-74567
 title: >-
   backlogprune: sharedgen moves old merged lines of docs/BACKLOG.md to a monthly
   archive
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:13:00Z'
-updated_date: '2026-12-15T19:16:00Z'
+updated_date: '2026-12-15T19:47:00Z'
 labels:
   - ops
   - chore

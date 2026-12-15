@@ -1,7 +1,7 @@
 ---
 id: TASK-71914
 title: 'uiwire2: wire the Flutter app (shell, Live, Vault, one session, budget)'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:43:00Z'
@@ -45,7 +45,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Verified on the lab Mac mini against the fake-data viewer (no live game): mac.sh check green (analyze clean, 108 tests); gates.sh fake data: unfocused CPU 0.30 percent of one core, focused idle 0.27, RSS peak 142.9 MB (gates 10 and 250), foreground active 0.27 percent, 142.8 MB (not gated). Shell goldens regenerated (macOS). Screenshot of the wired window kept by the coordinator run, not committed. Not verified: a real bot, token auth against the real API, Quests and Settings are placeholders."
-updated_date: '2026-12-13 22:35'
+updated_date: '2026-12-15 19:47'
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-74389
 title: 'act2duriel: Act 2 Duriel rows 14/15 rerun on the Tyrael-door engine (Linux)'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:42:00Z'
@@ -28,7 +28,7 @@ owns:
   - "internal/bot/waypoints_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-13 22:35'
+updated_date: '2026-12-15 19:47'
 ---
 
 ## Description
