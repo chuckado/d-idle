@@ -1,10 +1,11 @@
 ---
 id: TASK-74482
 title: 'uiwirecheck: the client''s recorded replies must fit the server''s shape goldens'
-status: Queued
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
+updated_date: '2026-12-15T22:38:00Z'
 labels:
   - watch
   - chore
@@ -26,7 +27,6 @@ owns:
   - "ui/tools/wirecheck_known.txt"
 exclusive: []
 contracts: []
-updated_date: '2026-12-15 02:48'
 result: "wirecheck.py + test + check.sh hygiene hook; verified offline, not live. The goldens are a floor (idle-rig shapes) and the live fixtures are richer: 239 fixture paths are not pinned yet and are ratcheted in ui/tools/wirecheck_known.txt (new gaps fail, none edited in goldens or fixtures)."
 ---
 
