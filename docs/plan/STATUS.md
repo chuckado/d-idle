@@ -274,7 +274,6 @@
 | uiwindow | proposed | - | `docs/probes/ui-window-run-2026-12-13.md`<br>`docs/ui/window-rc`<br>`ui/tools`<br>`ui/lib/app.dart`<br>`ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`docs/ui-rc.md`<br>`ui/macos/Runner/MainFlutterWindow.swift` | - |
 | act2integ | proposed | - | `docs/probes/act2-integration-2026-12-13.md` | - |
 | uiqa | proposed | - | `docs/probes/ui-qa-marionette-2026-12-13.md` | - |
-| uirc2 | proposed | - | `docs/ui-rc.md`<br>`THIRD_PARTY.md`<br>`ui/DEPENDENCIES.md` | - |
 | uifixture2 | in-progress | - | `tools/uishots/main.go`<br>`tools/uishots/serve.go`<br>`tools/uishots/fixtures_actions.go`<br>`tools/uishots/fixtures_actions_test.go`<br>`tools/uishots/fixtures_vault.go`<br>`tools/uishots/fixtures_vaulttabs.go`<br>`tools/uishots/fixtures_glance.go`<br>`tools/uishots/fixtures_chars.go`<br>`tools/uishots/fixtures_loadout.go`<br>`tools/uishots/fixtures_quests.go`<br>`ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | uilicense | proposed | - | `ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/licenses.dart`<br>`ui/test/licenses_test.dart` | - |
 | watchapi2 | proposed | - | `internal/watch/watchapi2.go`<br>`internal/watch/watchapi2_test.go`<br>`internal/watch/glance.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/hub.go`<br>`internal/watch/funwire.go`<br>`internal/watch/serve.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/testdata/**`<br>`docs/contracts/watch-api/vq.md` | - |

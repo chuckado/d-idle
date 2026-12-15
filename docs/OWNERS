@@ -140,7 +140,6 @@ CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
 THIRD_PARTY.md  credit-runner  decisions-apply
-THIRD_PARTY.md  credit-runner  uirc2
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -657,7 +656,6 @@ docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-linux-build.md  credit-runner  uilinux2
 docs/ui-rc.md  credit-runner  decisions-apply
 docs/ui-rc.md  credit-runner  uirc
-docs/ui-rc.md  credit-runner  uirc2
 docs/ui-rc.md  credit-runner  uiwindow
 docs/ui-test-howto.md  credit-runner  uifixture2
 docs/ui-test-howto.md  credit-runner  uifixture3
@@ -1435,7 +1433,6 @@ ui/  credit-runner  uislice
 ui/DEPENDENCIES.md  credit-runner  h264prod-app
 ui/DEPENDENCIES.md  credit-runner  uialsa
 ui/DEPENDENCIES.md  credit-runner  uidepsfix
-ui/DEPENDENCIES.md  credit-runner  uirc2
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
 ui/lib/app.dart  credit-runner  flactions
