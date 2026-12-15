@@ -220,7 +220,6 @@
 | capdata3 | proposed | - | `internal/buildfile/`<br>`internal/plandata/`<br>`internal/buildlint/lint.go`<br>`internal/agency/buildrules_test.go`<br>`docs/plan/data/`<br>`internal/buildlint/allowlist.json`<br>`data/build-cap-ratchet.json`<br>`internal/agency/testdata/agreement.json`<br>`internal/leveler/`<br>`internal/points/tables_test.go`<br>`internal/combat/testdata/`<br>`backlog/tasks/task-41301 - capdata-legal-per-skill-cap-for-hammerdin-x3-and-sorceress_normal30_atk-0.1.8-do-not-queue.md`<br>`backlog/tasks/task-54002 - capdata2-reorder-the-remaining-plan-tables-to-the-game.exe-skill-cap-0.1.9-hash-changing-held.md` | - |
 | w-lastchar | proposed | - | `deploy/d2d-container/**`<br>`cmd/didlebundle/**` | - |
 | farmgates | proposed | - | `internal/plandata/farmband.go`<br>`internal/plandata/farmband_gates_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan.go`<br>`internal/bot/goal.go`<br>`internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/plan_farmgates_test.go`<br>`internal/bot/plan_farmgates_runtime_test.go` | - |
-| fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
 | raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
 | readme016 | proposed | - | `README.md` | - |
 | drillsteps | proposed | - | `docs/process/update-drill-neo-install-steps-2026-12-10.md` | - |

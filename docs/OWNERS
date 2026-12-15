@@ -876,7 +876,6 @@ docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-agent-tooling-2026-12-13.md  credit-runner  flutterplugin
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  flutterweek1
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
-docs/research/flutter-codesign-recipe-2026-12-10.md  credit-runner  fcodesign
 docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
 docs/research/flutter-windows-linux-plan-2026-12-12.md  credit-runner  uiwinlin
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
@@ -1002,7 +1001,6 @@ docs/watch.md  credit-runner  apiresume
 docs/watch.md  credit-runner  apislice1
 docs/watch.md  credit-runner  apisse
 docs/watch.md  credit-runner  decisions-apply
-experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/h264proto  credit-runner  h264prod-go
 experiments/h264proto  credit-runner  h264proto
 experiments/raylib-mac/**  credit-runner  raylibmac
