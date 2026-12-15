@@ -1,10 +1,11 @@
 ---
 id: TASK-59506
 title: 'nightcmds: night 2026-12-11 command sheet'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:53:00Z'
+updated_date: '2026-12-15T20:58:00Z'
 labels:
   - docs
   - chore
