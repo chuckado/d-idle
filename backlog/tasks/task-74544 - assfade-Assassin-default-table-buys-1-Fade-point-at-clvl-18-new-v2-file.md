@@ -1,10 +1,11 @@
 ---
 id: TASK-74544
 title: 'assfade: Assassin default table buys 1 Fade point at clvl 18 (new -v2 file)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:14:00Z'
+updated_date: '2026-12-15T22:39:00Z'
 labels:
   - bot
   - chore

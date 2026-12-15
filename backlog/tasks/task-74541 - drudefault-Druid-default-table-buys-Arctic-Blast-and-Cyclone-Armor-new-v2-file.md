@@ -1,10 +1,13 @@
 ---
 id: TASK-74541
-title: 'drudefault: Druid default table buys Arctic Blast and Cyclone Armor (new -v2 file)'
-status: Proposed
+title: >-
+  drudefault: Druid default table buys Arctic Blast and Cyclone Armor (new -v2
+  file)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:13:00Z'
+updated_date: '2026-12-15T22:39:00Z'
 labels:
   - bot
   - chore

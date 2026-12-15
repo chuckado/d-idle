@@ -692,10 +692,8 @@ internal/bot/waypoints.go  credit-runner  probes
 internal/bot/waypoints_test.go  credit-runner  act2duriel
 internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
-internal/buildfile/share_test.go  credit-runner  tablewire
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/buildlint/  credit-runner  buildlint
-internal/buildlint/allowlist.json  credit-runner  tablewire
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/  credit-runner  necrocaps2
@@ -703,14 +701,12 @@ internal/combat/act2threat_test.go  pro-runner  act2threat
 internal/combat/aura.go  live-agent  palskills
 internal/combat/auraconds_test.go  live-agent  palskills
 internal/combat/barbshouts_test.go  credit-runner  amazondead
-internal/combat/barbshouts_test.go  credit-runner  tablewire
 internal/combat/blockedswings_test.go  credit-runner  navstall
 internal/combat/classdata.go  live-agent  barbsmelevers
 internal/combat/classdata.go  live-agent  engagefix
 internal/combat/classdata.go  live-agent  palskills
 internal/combat/classdata/profiles.json  credit-runner  amazondead
 internal/combat/classdata/profiles.json  credit-runner  barbdead
-internal/combat/classdata/profiles.json  credit-runner  drudefault
 internal/combat/classdata/profiles.json  credit-runner  necrocaps2
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  w-barb019d
@@ -762,7 +758,6 @@ internal/combat/skillrows.go  live-agent  palskills
 internal/combat/skillrows_test.go  live-agent  palskills
 internal/combat/slot_test.go  live-agent  barbsmelevers
 internal/combat/target.go  live-agent  engagefix
-internal/combat/testdata/tablerotations.golden.txt  credit-runner  tablewire
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  w-barb019d
 internal/combat/threat.go  pro-runner  act2threat
 internal/combat/upkeep.go  live-agent  palskills
@@ -838,7 +833,6 @@ internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/gear/dualwield_test.go  credit-runner  w-barb019d
 internal/gear/fixture_test.go  credit-runner  w-barb019d
-internal/gear/gear.go  credit-runner  tablewire
 internal/gear/gear.go  credit-runner  w-barb019d
 internal/gear/gear_test.go  credit-runner  w-barb019d
 internal/gear/lock_other.go  credit-runner  tablesrace
@@ -850,14 +844,12 @@ internal/gear/tables_race_test.go  credit-runner  tablesrace
 internal/input/evasive.go  credit-runner  wiredeliv
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
-internal/leveler/build.go  credit-runner  tablewire
 internal/leveler/early_test.go  credit-runner  sorcstatic
 internal/leveler/equip.go  live-agent  slgear
 internal/leveler/gearscore.go  live-agent  slgear
 internal/leveler/gearscore_test.go  live-agent  slgear
 internal/leveler/leveler.go  credit-runner  strfloor
 internal/leveler/palzeal_test.go  credit-runner  sorcstatic
-internal/leveler/palzeal_test.go  credit-runner  tablewire
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/leveler/score.go  live-agent  slgear
@@ -891,9 +883,7 @@ internal/nav/teleport.go  credit-runner  wiredeliv
 internal/nav/walk.go  credit-runner  act2duriel
 internal/nav/walk.go  credit-runner  wiredeliv
 internal/plandata/  credit-runner  amazonbow
-internal/plandata/  credit-runner  assfade
 internal/plandata/  credit-runner  barbdead
-internal/plandata/  credit-runner  drudefault
 internal/plandata/  credit-runner  necrodefault
 internal/plandata/actgates.go  credit-runner  w-barb019d
 internal/plandata/actgates.json  credit-runner  w-barb019d
@@ -929,7 +919,6 @@ internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
 internal/questboard/state.go  credit-runner  tyrbot
 internal/questboard/state_test.go  credit-runner  tyrbot
-internal/reach/known_flags.txt  credit-runner  tablewire
 internal/resource  credit-runner  stage2
 internal/resource/gear.go  credit-runner  gatekn2
 internal/resource/gear_test.go  credit-runner  gatekn2
