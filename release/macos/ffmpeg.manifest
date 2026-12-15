@@ -1,14 +1,37 @@
-# The ffmpeg binary d.idle ships as bin/ffmpeg (H.264 encoder of the bot, VideoToolbox on the Mac). The release process builds
-# or fetches it, checks it against this pin and passes it to tools/macapp.sh --ffmpeg FILE. Never commit the binary.
+# The ffmpeg d.idle ships as bin/ffmpeg (H.264 encoder of the bot: h264_videotoolbox on the Mac). Owner decision 2026-12-14: it is
+# built ONLY in CI (job ui-mac/mac, macos-15) from the pinned SOURCE below; nothing is built on the lab Mac mini. The CI step builds,
+# verifies against the expect_* keys, signs, and passes the file to didlepack --ffmpeg and tools/macapp.sh --ffmpeg FILE.
+# Key=value, one per line, no quoting; tools/ffmpeg-pin-check.sh validates the fields, tools/macapp.sh reads sha256= (and ignores the rest).
+# Plan: docs/research/mac-ffmpeg-ci-step-2026-12-14.md. Options and evidence: docs/research/mac-ffmpeg-pin-options-2026-12-14.md.
 #
-# licence rule: LGPL build only. Configure line must NOT contain --enable-gpl or --enable-nonfree (macapp.sh refuses such a
-# file). That excludes libx264 and libx265 (GPL): the encoder on the Mac is h264_videotoolbox (OS hardware encoder), which
-# needs no GPL code. A GPL ffmpeg would make the shipped bundle a combined GPL work (source offer for the whole bundle).
-# LGPL duties that remain: ship the LGPL text and a source pointer for this exact build (licenses/ in the bundle), and keep
-# ffmpeg a separate executable (it is: the bot starts it as a process), so no relinking question arises.
-# H.264 patent licensing is separate from copyright licensing: ask counsel before a public release (docs/research/legal-note.md).
-url=https://REPLACE.example/ffmpeg-macos-arm64-lgpl.zip
-sha256=REPLACE_WITH_SHA256_OF_THE_EXTRACTED_FFMPEG_BINARY
+# licence rule: LGPL build only. The configure line must NOT contain --enable-gpl, --enable-nonfree or --enable-version3 (macapp.sh
+# also refuses a binary whose -version shows --enable-gpl or --enable-nonfree). H.264 patent licensing is separate from copyright
+# (docs/research/legal-note.md): owner decision.
+
+# --- source pin (V: tarball hash computed 2026-12-14 from a fresh download; ffmpeg.org publishes no .sha256 file)
+version=9.1
+source_url=https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+source_sha256=1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+source_bytes=12557532
+patches=none
+
+# --- the exact configure line (U until the first CI dry run configures and builds it). One line; the CI step prefixes ./configure --prefix=...
+configure=--cc=clang --arch=arm64 --disable-gpl --disable-nonfree --disable-autodetect --disable-debug --disable-doc --disable-ffplay --disable-ffprobe --disable-network --disable-everything --enable-videotoolbox --enable-encoder=h264_videotoolbox --enable-decoder=mjpeg --enable-parser=mjpeg --enable-demuxer=image2pipe --enable-protocol=pipe --enable-muxer=mp4 --enable-muxer=mpegts --enable-filter=fps,scale,format,null
+
+# --- licence and source offer (the owner's legal reading is still open)
 license=lgpl
+license_spdx=LGPL-2.1-or-later
 arch=arm64
-version=REPLACE
+source_offer=Source of this ffmpeg: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz (sha256 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433), unmodified, built with the configure line in release/macos/ffmpeg.manifest of the d.idle source.
+
+# --- checks the CI job runs on the BUILT binary (V once the first dry run passes; all U today)
+# every name must appear in `ffmpeg -hide_banner -encoders`, and every substring in `ffmpeg -buildconf` must be absent:
+expect_encoders=h264_videotoolbox
+expect_buildconf_absent=--enable-gpl --enable-nonfree --enable-version3 --enable-libx264 --enable-libx265
+# `otool -L` may list only these prefixes:
+expect_link_prefixes=/usr/lib/ /System/Library/Frameworks/
+
+# --- filled after the FIRST CI dry run, then committed (a later build must reproduce it or the pin is bumped on purpose).
+# macapp.sh refuses the placeholder outside --adhoc-test. This is the sha256 of the extracted, UNSIGNED ffmpeg binary; the CI step
+# compares before signing (codesign changes the bytes).
+sha256=REPLACE_WITH_SHA256_OF_THE_BUILT_UNSIGNED_FFMPEG_AFTER_THE_FIRST_DRY_RUN
