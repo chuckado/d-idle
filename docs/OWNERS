@@ -133,7 +133,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 AGENTS.md  credit-runner  agentsmd-lanes
-AGENTS.md  credit-runner  sessioncap2
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
@@ -986,7 +985,6 @@ internal/watch/web/points.js  credit-runner  planrespecgold
 lanes/MESSAGING.md  credit-runner  msgrule
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
-lanes/coordinator/CLAUDE.md  credit-runner  sessioncap2
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
 lanes/ops/CLAUDE.md  credit-runner  laneopsdoc
