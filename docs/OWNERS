@@ -700,13 +700,10 @@ internal/combat/  credit-runner  necrocaps2
 internal/combat/act2threat_test.go  pro-runner  act2threat
 internal/combat/aura.go  live-agent  palskills
 internal/combat/auraconds_test.go  live-agent  palskills
-internal/combat/barbshouts_test.go  credit-runner  amazondead
 internal/combat/blockedswings_test.go  credit-runner  navstall
 internal/combat/classdata.go  live-agent  barbsmelevers
 internal/combat/classdata.go  live-agent  engagefix
 internal/combat/classdata.go  live-agent  palskills
-internal/combat/classdata/profiles.json  credit-runner  amazondead
-internal/combat/classdata/profiles.json  credit-runner  barbdead
 internal/combat/classdata/profiles.json  credit-runner  necrocaps2
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  w-barb019d
@@ -740,7 +737,6 @@ internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/mercfield_test.go  credit-runner  andystage
 internal/combat/mercfield_test.go  credit-runner  mercfeedfix
 internal/combat/mercfield_test.go  pro-runner  act2threat
-internal/combat/move_test.go  credit-runner  barbdead
 internal/combat/necro.go  live-agent  palskills
 internal/combat/palprobe_test.go  live-agent  engagefix
 internal/combat/position.go  credit-runner  andystage
@@ -883,7 +879,6 @@ internal/nav/teleport.go  credit-runner  wiredeliv
 internal/nav/walk.go  credit-runner  act2duriel
 internal/nav/walk.go  credit-runner  wiredeliv
 internal/plandata/  credit-runner  amazonbow
-internal/plandata/  credit-runner  barbdead
 internal/plandata/  credit-runner  necrodefault
 internal/plandata/actgates.go  credit-runner  w-barb019d
 internal/plandata/actgates.json  credit-runner  w-barb019d

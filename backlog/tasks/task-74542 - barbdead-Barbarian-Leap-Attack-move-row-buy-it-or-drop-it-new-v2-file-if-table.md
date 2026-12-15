@@ -1,10 +1,13 @@
 ---
 id: TASK-74542
-title: 'barbdead: Barbarian Leap Attack move row: buy it or drop it (new -v2 file if table)'
-status: Proposed
+title: >-
+  barbdead: Barbarian Leap Attack move row: buy it or drop it (new -v2 file if
+  table)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:13:00Z'
+updated_date: '2026-12-15T22:40:00Z'
 labels:
   - bot
   - chore

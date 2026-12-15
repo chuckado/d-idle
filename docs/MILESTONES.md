@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1012 | 437 | 21 | 1 | 397 | 0 | 156 | 43% | 2026-12-15 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
-| m-6 Combat loadout | 64 | 35 | 2 | 0 | 6 | 0 | 21 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
+| m-6 Combat loadout | 64 | 35 | 2 | 0 | 8 | 0 | 19 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-10 Backlog and merge tooling | 101 | 69 | 3 | 0 | 16 | 0 | 13 | 68% | 2026-12-15 | 25 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74493 areavault-ci |
 | m-14 Proving Ground and lab | 139 | 121 | 5 | 0 | 9 | 0 | 2 | 87% | 2026-12-15 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-19 Watch screen and UI | 163 | 140 | 0 | 0 | 14 | 0 | 9 | 86% | 2026-12-15 | 9 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-74347 flactions |
