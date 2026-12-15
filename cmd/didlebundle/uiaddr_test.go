@@ -79,3 +79,26 @@ func writeTok(t *testing.T) string {
 	}
 	return p
 }
+
+// Tray item, right-click item and `open` all end in openAppWhenUp -> browserTarget: whatever the platform, the opener's
+// argv has the token only in the 0600 login file (neologin).
+func TestBrowserTargetTokenOnlyInFileAllPlatforms(t *testing.T) {
+	for _, goos := range []string{"linux", "darwin", "windows"} {
+		home := t.TempDir()
+		d := deps{GOOS: goos, Getenv: func(k string) string {
+			if k == "APPDATA" {
+				return filepath.Join(home, "AppData")
+			}
+			return ""
+		}, Home: home}
+		url := DashboardURL("http://127.0.0.1:9", "SECRET-TOK")
+		got := d.browserTarget(url)
+		if strings.Contains(got, "SECRET-TOK") || got == url {
+			t.Errorf("%s: argv %q carries the token", goos, got)
+			continue
+		}
+		if b, err := os.ReadFile(got); err != nil || !strings.Contains(string(b), "url=http://127.0.0.1:9/watch?t=SECRET-TOK") {
+			t.Errorf("%s: login file %q %v", goos, b, err)
+		}
+	}
+}

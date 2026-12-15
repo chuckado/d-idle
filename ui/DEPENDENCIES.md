@@ -73,7 +73,7 @@ The release bundle does not contain it (V: release build on the lab Mac, no `mar
 | http_parser | 4.1.3 | pub.dev | transitive of http | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2014, the Dart project authors.) | none |
 | image | 4.13.1 | pub.dev | transitive of media_kit | MIT (Copyright (c) 2013-2022 Brendan Duncan.) | none |
 | media_kit | 1.2.6 | pub.dev | DIRECT: player (libmpv binding) | MIT (Copyright (c) 2021 & onwards Hitesh Kumar Saini) | dart:ffi |
-| media_kit_libs_macos_video | 1.1.4 | pub.dev | DIRECT: ships libmpv and FFmpeg frameworks (macOS) | MIT (Copyright (c) 2021 & onwards Hitesh Kumar Saini) | native macOS code (CocoaPods plugin) |
+| media_kit_libs_macos_video | 1.1.4 | pub.dev | DIRECT: ships libmpv and FFmpeg frameworks (macOS) | MIT (Copyright (c) 2021 & onwards Hitesh Kumar Saini) | native macOS code (CocoaPods plugin); vendored in `ui/third_party/volume_controller` with a Linux-only no-throw patch (card uialsa) |
 | media_kit_video | 1.3.1 | pub.dev | DIRECT: Video widget, texture | MIT (Copyright (c) 2021 & onwards Hitesh Kumar Saini) | native macOS code (CocoaPods plugin) |
 | package_info_plus | 10.2.2 | pub.dev | transitive of media_kit_video | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2017 The Chromium Authors. All rights reserved.) | native macOS code (CocoaPods plugin) |
 | package_info_plus_platform_interface | 4.1.0 | pub.dev | transitive | BSD-3-Clause (S: three-condition text, not diffed against SPDX) (Copyright 2017 The Chromium Authors. All rights reserved.) | none |

@@ -613,7 +613,7 @@
 | vaultglow | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_tip_glow_test.dart` | - |
 | vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
-| laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md` | - |
+| laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md`<br>`tools/lanes/lanes.tsv` | - |
 | uiwirecheck | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
 | coordrunbook | proposed | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
 | uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
@@ -630,7 +630,9 @@
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
+| uialsa | proposed | - | `ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`ui/third_party/volume_controller`<br>`ui/DEPENDENCIES.md`<br>`docs/ui-linux-build.md` | - |
 | lanesfix | proposed | - | `tools/lanes/lanes.tsv` | - |
+| neologin | proposed | - | `internal/watch/serve.go`<br>`internal/watch/rebind_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -689,14 +691,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7ac4e5c95 12-14 21:23 `Merge agent/neologin: Merge branch 'main' into neologin` (neologin)
+- 4d6a78bd2 12-14 21:22 `Merge branch 'main' into neologin` (-)
+- e056f2569 12-14 21:18 `Merge agent/uialsa: Merge branch 'main' into uialsa` (uialsa)
+- c5a1dfd55 12-14 21:16 `Merge branch 'main' into uialsa` (-)
+- 2b32ce8e8 12-14 21:16 `Merge agent/laneui: laneui-claude: lanes/ui/CLAUDE.md, lanes/README.md, size check, ui/CLAUDE.md import` (laneui)
 - 471fecc24 12-14 20:59 `Merge agent/uilinux2: Merge branch 'main' into uilinux2` (uilinux2)
 - 9fd8db86d 12-14 20:58 `Merge branch 'main' into uilinux2` (-)
 - 93b2140eb 12-14 20:48 `Merge agent/lanesfix: lanesfix: fill card result` (lanesfix)
 - 6a05bee30 12-14 20:07 `Merge branch 'main' into uilinux2` (-)
 - 6f5f2e3a3 12-14 20:07 `Merge agent/vaultglow: Merge branch 'main' into vaultglow` (vaultglow)
-- 0844833b7 12-14 20:01 `Merge branch 'main' into uilinux2` (-)
-- 85d5e0276 12-14 20:01 `Merge branch 'main' into vaultglow` (-)
-- 9e69f27b8 12-14 19:56 `Merge agent/areavault-knobs: areavault-knobs: the 15 vault knob registrations move to internal/env/tuning_vault.go (order, keys and values unchanged; effcfg hashes and knob dump identical)` (areavault-knobs)
-- bf2421518 12-14 19:26 `Merge agent/areavault-rules: areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today)` (areavault-rules)
-- 79e484559 12-14 18:56 `Merge agent/areamap: areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07` (areamap)
 <!-- statusgen:end -->
