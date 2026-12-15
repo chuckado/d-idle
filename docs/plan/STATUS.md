@@ -643,6 +643,7 @@
 | verifysweep2 | proposed | - | `backlog/tasks/` | - |
 | boardd | proposed | - | `backlog/tasks/` | - |
 | uiworkflow2 | proposed | - | `.github/workflows/didle-release.yml` | - |
+| actionlint | proposed | - | `tools/ci/check.sh`<br>`tools/ci/actionlint.sh`<br>`tools/ci/test_actionlint.sh`<br>`tools/ci/scripts.sh` | - |
 | boardf | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -701,6 +702,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d14d88601 12-15 00:07 `Merge agent/actionlint: Merge branch 'main' into actionlint` (actionlint)
+- af42f5d06 12-15 00:05 `Merge branch 'main' into actionlint` (-)
 - a6ae1f0ea 12-15 00:05 `Merge agent/board-20261215b: Merge branch 'main' into board-20261215b` (board-20261215b)
 - 1b554df4c 12-15 00:03 `Merge branch 'main' into board-20261215b` (-)
 - 7b51eb5bc 12-14 23:59 `Merge agent/areavault-ci: Merge branch 'main' into areavault-ci` (areavault-ci)
@@ -709,6 +712,4 @@
 - f64392c5b 12-14 23:56 `Merge agent/tables5: Merge branch 'main' into tables5` (tables5)
 - 10c7ddbe0 12-14 23:55 `Merge branch 'main' into areavault-pilot` (-)
 - 6f4dcad82 12-14 23:55 `Merge branch 'main' into tables5` (-)
-- 8e58d3d85 12-14 23:54 `Merge agent/board-20261214e: Merge branch 'main' into board-20261214e` (board-20261214e)
-- d0b355f38 12-14 23:53 `Merge agent/capbot-close: Merge branch 'main' into capbot-close` (capbot-close)
 <!-- statusgen:end -->
