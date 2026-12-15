@@ -1242,7 +1242,5 @@ ui/tools/  credit-runner  uirc
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
-ui/tools/test_wirecheck.py  credit-runner  wirelines
-ui/tools/wirecheck.py  credit-runner  wirelines
 ui/tools/wirecheck_known.txt  credit-runner  uiwirecheck-empty
 # END GENERATED OWNERS
