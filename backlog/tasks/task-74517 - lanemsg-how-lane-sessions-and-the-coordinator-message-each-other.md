@@ -31,5 +31,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lanes/MESSAGING.md exists, 40 lines or fewer, consistent with lanes/ui/CLAUDE.md
+- [x] #1 lanes/MESSAGING.md exists, 40 lines or fewer, consistent with lanes/ui/CLAUDE.md
 <!-- AC:END -->
