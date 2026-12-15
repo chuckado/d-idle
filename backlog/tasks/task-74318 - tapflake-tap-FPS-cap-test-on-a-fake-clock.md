@@ -1,10 +1,11 @@
 ---
 id: TASK-74318
 title: 'tapflake: tap FPS-cap test on a fake clock'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T15:23:00Z'
+updated_date: '2026-12-15T21:17:00Z'
 labels:
   - watch
   - bug

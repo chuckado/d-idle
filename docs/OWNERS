@@ -1497,8 +1497,6 @@ internal/watch/serve.go  credit-runner  neologin
 internal/watch/serve.go  credit-runner  tokenfix
 internal/watch/serve.go  credit-runner  watchapi2
 internal/watch/serve_test.go  credit-runner  tokenfix
-internal/watch/tapcapture.go  credit-runner  tapflake
-internal/watch/tapcapture_test.go  credit-runner  tapflake
 internal/watch/testdata/**  credit-runner  watchapi2
 internal/watch/testdata/config.json  credit-runner  h264prod-go
 internal/watch/testdata/contract  credit-runner  h264prod-go

@@ -262,7 +262,6 @@
 | flsettings | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_test.dart` | - |
 | nightharden | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
-| tapflake | proposed | - | `internal/watch/tapcapture.go`<br>`internal/watch/tapcapture_test.go` | - |
 | pinwire | proposed | - | `internal/combat/fight.go`<br>`internal/combat/pinfight_test.go` | - |
 | timingwave2 | proposed | - | `internal/watch/vaultapi_test.go`<br>`internal/nav/fixemptyplan_test.go`<br>`internal/viewport/viewport_test.go`<br>`cmd/d2bot/bus_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/etherwire_test.go` | - |
 | agentsadr38 | proposed | - | `AGENTS.md` | - |
