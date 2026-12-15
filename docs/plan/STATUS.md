@@ -439,6 +439,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a5eb32eb5 12-15 17:21 `Merge agent/runneryaml: Merge branch 'main' into runneryaml` (runneryaml)
+- b34b66ef8 12-15 17:20 `Merge branch 'main' into runneryaml` (-)
 - c0495bf72 12-15 17:14 `Merge agent/runnerdoc: Merge branch 'main' into runnerdoc` (runnerdoc)
 - b2a9c849f 12-15 17:12 `Merge branch 'main' into runnerdoc` (-)
 - cc066bcf7 12-15 17:07 `Merge agent/uidocbuild: Merge branch 'main' into uidocbuild` (uidocbuild)
@@ -447,6 +449,4 @@
 - d3d6f137d 12-15 16:53 `Merge branch 'main' into runnerlabels` (-)
 - b18cb457e 12-15 16:46 `Merge agent/ffpin: Merge branch 'main' into ffpin` (ffpin)
 - ec03b3ba0 12-15 16:44 `Merge branch 'main' into ffpin` (-)
-- ceb16aac3 12-15 15:15 `Merge agent/changelogprune: Merge branch 'main' into changelogprune` (changelogprune)
-- 6c1f61f7b 12-15 15:14 `Merge branch 'main' into changelogprune` (-)
 <!-- statusgen:end -->
