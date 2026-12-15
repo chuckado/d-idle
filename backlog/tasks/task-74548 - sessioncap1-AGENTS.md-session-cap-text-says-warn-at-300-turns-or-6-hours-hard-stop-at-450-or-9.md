@@ -19,6 +19,7 @@ lane: next
 verified: U
 owns:
   - "AGENTS.md"
+  - "lanes/coordinator/CLAUDE.md"
 exclusive: []
 contracts: []
 ---
@@ -26,10 +27,10 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: owner 2026-12-15 changed the session-cap hook to warn at 300 turns or 6 hours and refuse launches only at 450 turns or 9 hours (hook ~/.claude/hooks/session-cap.py). AGENTS.md line 'Coordinator sessions stop at 300 turns...' must say so. Done when the box holds.
+Why: owner 2026-12-15 changed the session-cap hook to warn at 300 turns or 6 hours and refuse launches only at 450 turns or 9 hours (hook ~/.claude/hooks/session-cap.py). AGENTS.md line 'Coordinator sessions stop at 300 turns...' must say so. Done when the boxes hold. The same text is in lanes/coordinator/CLAUDE.md line 45 ('Cap: 300 turns or 6 hours').
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 AGENTS.md session line says: warn at 300 turns or 6 hours, hard stop (launch refused) at 450 turns or 9 hours; handoff stays the last act
+- [ ] #1 AGENTS.md session line and lanes/coordinator/CLAUDE.md line 45 say: warn at 300 turns or 6 hours, hard stop (launch refused) at 450 turns or 9 hours; handoff stays the last act
 <!-- AC:END -->
