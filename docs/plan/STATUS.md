@@ -648,7 +648,6 @@
 | verifysweep2 | proposed | - | `backlog/tasks/` | - |
 | boardd | proposed | - | `backlog/tasks/` | - |
 | uiworkflow2 | proposed | - | `.github/workflows/didle-release.yml` | - |
-| boarde | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -706,6 +705,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7b51eb5bc 12-14 23:59 `Merge agent/areavault-ci: Merge branch 'main' into areavault-ci` (areavault-ci)
+- 6345de454 12-14 23:58 `Merge branch 'main' into areavault-ci` (-)
 - 566dbc717 12-14 23:56 `Merge agent/areavault-pilot: Merge branch 'main' into areavault-pilot` (areavault-pilot)
 - f64392c5b 12-14 23:56 `Merge agent/tables5: Merge branch 'main' into tables5` (tables5)
 - 10c7ddbe0 12-14 23:55 `Merge branch 'main' into areavault-pilot` (-)
@@ -714,6 +715,4 @@
 - d0b355f38 12-14 23:53 `Merge agent/capbot-close: Merge branch 'main' into capbot-close` (capbot-close)
 - ad6284179 12-14 23:52 `Merge branch 'main' into board-20261214e` (-)
 - dd09e236a 12-14 23:52 `Merge branch 'main' into capbot-close` (-)
-- 3d174e8be 12-14 23:52 `Merge agent/uiworkflow2: uiworkflow2: card` (uiworkflow2)
-- 5ae93ba3f 12-14 23:42 `Merge agent/board-20261214d: board: boardd card carries the batch` (board-20261214d)
 <!-- statusgen:end -->
