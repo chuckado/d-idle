@@ -292,7 +292,6 @@
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
 | wirepin2 | proposed | - | `internal/watch/testdata/contract/`<br>`internal/watch/contract_test.go` | - |
-| uiwirecheck-empty | proposed | - | `ui/tools/wirecheck_known.txt` | - |
 | goldenslinux | proposed | - | `ui/test/goldens/linux`<br>`ui/test/golden_guard.dart` | - |
 | necrodefault | proposed | - | `internal/plandata/` | - |
 | necrocaps2 | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/` | - |
