@@ -1,10 +1,13 @@
 ---
 id: TASK-74419
-title: 'uicontract16: UI adopts watch contract 1.6 (verdict, return peek, death post-mortem)'
-status: Proposed
+title: >-
+  uicontract16: UI adopts watch contract 1.6 (verdict, return peek, death
+  post-mortem)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:48:00Z'
+updated_date: '2026-12-15T22:30:00Z'
 labels:
   - watch
   - feature

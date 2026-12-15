@@ -1429,11 +1429,9 @@ ui/lib/app.dart  credit-runner  uiwindow
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
 ui/lib/data/client.dart  credit-runner  tokenfix
-ui/lib/data/client.dart  credit-runner  uicontract16
 ui/lib/data/client.dart  credit-runner  uiqueryfix
 ui/lib/data/connection.dart  credit-runner  uirc
 ui/lib/data/hmac.dart  credit-runner  tokenfix
-ui/lib/data/models.dart  credit-runner  uicontract16
 ui/lib/data/token.dart  credit-runner  tokenfix
 ui/lib/data/token.dart  credit-runner  uirc
 ui/lib/effects/glow.dart  credit-runner  fwvault
@@ -1446,7 +1444,6 @@ ui/lib/main.dart  credit-runner  h264prod-app
 ui/lib/main.dart  credit-runner  tokenfix
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
-ui/lib/panels/away.dart  credit-runner  uicontract16
 ui/lib/panels/h264_panel.dart  credit-runner  h264prod-app
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
@@ -1462,19 +1459,14 @@ ui/lib/panels/video_panel.dart  credit-runner  h264prod-app
 ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/panels/video_panel.dart  credit-runner  uivideocpu
 ui/lib/panels/video_parts.dart  credit-runner  h264prod-app
-ui/lib/panels/whyline.dart  credit-runner  uicontract16
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/shot.dart  credit-runner  uiwindow
-ui/lib/state/away_model.dart  credit-runner  uicontract16
 ui/lib/state/media_kit_backend.dart  credit-runner  h264prod-app
 ui/lib/state/pause_model.dart  credit-runner  flactions
-ui/lib/state/scoped_loader.dart  credit-runner  uicontract16
-ui/lib/state/unlocks_model.dart  credit-runner  uicontract16
 ui/lib/state/video_model.dart  credit-runner  livegame
 ui/lib/state/video_model.dart  credit-runner  uivideocpu
 ui/lib/state/video_source.dart  credit-runner  h264prod-app
-ui/lib/state/why_model.dart  credit-runner  uicontract16
 ui/linux  credit-runner  uilinux2
 ui/macos/  credit-runner  uirc
 ui/macos/Flutter/Flutter-Debug.xcconfig  credit-runner  h264prod-app
@@ -1495,9 +1487,7 @@ ui/pubspec.yaml  credit-runner  uilinux2
 ui/pubspec.yaml  credit-runner  uirc
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
-ui/test/api_client_test.dart  credit-runner  uicontract16
 ui/test/api_client_test.dart  credit-runner  uiqueryfix
-ui/test/client_test.dart  credit-runner  uicontract16
 ui/test/fixtures/  credit-runner  uiclient
 ui/test/fixtures/vault.json  credit-runner  fwvault
 ui/test/fixtures/vault_grid.json  credit-runner  fwvault
@@ -1526,7 +1516,6 @@ ui/test/settings_test.dart  credit-runner  uinotice
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/token_handshake_test.dart  credit-runner  tokenfix
 ui/test/tripwire_test.dart  credit-runner  uitrip
-ui/test/uipanels_test.dart  credit-runner  uicontract16
 ui/test/uipanels_test.dart  credit-runner  uiunlocks
 ui/test/vault_detail_pane_test.dart  credit-runner  vaultdetail
 ui/test/vault_golden_test.dart  credit-runner  fwvault
