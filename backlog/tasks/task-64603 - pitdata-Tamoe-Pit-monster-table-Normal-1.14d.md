@@ -1,10 +1,11 @@
 ---
 id: TASK-64603
 title: 'pitdata: Tamoe/Pit monster table Normal 1.14d'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:31:00Z'
+updated_date: '2026-12-15T21:04:00Z'
 labels:
   - docs
   - research
