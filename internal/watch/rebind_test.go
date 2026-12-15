@@ -5,6 +5,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestHostGate(t *testing.T) {
@@ -43,7 +44,7 @@ func TestTokenGateCookieIsDerived(t *testing.T) {
 	if len(cs) != 1 || cs[0].Value == tok || cs[0].Value != SessionValue(tok) {
 		t.Fatalf("cookie %+v", cs)
 	}
-	if !cs[0].HttpOnly || cs[0].SameSite != http.SameSiteStrictMode {
+	if !cs[0].HttpOnly || cs[0].SameSite != http.SameSiteLaxMode {
 		t.Errorf("cookie flags %+v", cs[0])
 	}
 	r = httptest.NewRequest("GET", "/api/x", nil)
@@ -83,5 +84,33 @@ func TestHelloGate(t *testing.T) {
 	}
 	if HelloProof("tok", "abcdefgh12") == HelloProof("tok2", "abcdefgh12") {
 		t.Error("proof ignores the token")
+	}
+}
+
+// A login that arrives through a cross-site hop (the file:// page of `d.idle open`, the tray item) must end with a
+// cookie the redirected request may send: SameSite=Lax, 30 days, HttpOnly, and the redirect drops the token.
+func TestTokenGateLoginFromCrossSiteHop(t *testing.T) {
+	const tok = "long-test-value-0123456789"
+	g := tokenGate(tok, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(200) }))
+	r := httptest.NewRequest("GET", "/watch?t="+tok, nil)
+	r.Header.Set("Accept", "text/html")
+	r.Header.Set("Sec-Fetch-Site", "cross-site")
+	r.Header.Set("Origin", "null")
+	w := httptest.NewRecorder()
+	g.ServeHTTP(w, r)
+	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/watch" {
+		t.Fatalf("login: %d %q", w.Code, w.Header().Get("Location"))
+	}
+	c := w.Result().Cookies()[0]
+	if c.SameSite != http.SameSiteLaxMode || !c.HttpOnly || c.MaxAge != int(tokenCookieAge/time.Second) {
+		t.Errorf("cookie %+v", c)
+	}
+	// no token, no cookie: still the sign-in page
+	r = httptest.NewRequest("GET", "/watch", nil)
+	r.Header.Set("Accept", "text/html")
+	w = httptest.NewRecorder()
+	g.ServeHTTP(w, r)
+	if w.Code != 401 || !strings.Contains(w.Body.String(), "needs its token") {
+		t.Errorf("no credentials: %d", w.Code)
 	}
 }

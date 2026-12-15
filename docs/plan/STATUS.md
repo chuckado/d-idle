@@ -632,6 +632,9 @@
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
 | uialsa | proposed | - | `ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`ui/third_party/volume_controller`<br>`ui/DEPENDENCIES.md`<br>`docs/ui-linux-build.md` | - |
 | lanesfix | proposed | - | `tools/lanes/lanes.tsv` | - |
+| neologin | proposed | - | `internal/watch/serve.go`<br>`internal/watch/rebind_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
+| ui110plan | proposed | - | `docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md` | - |
+| ui110-pins | proposed | - | `release/ui-pins.json`<br>`tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -690,14 +693,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 69e59ba13 12-14 21:34 `Merge agent/ui110c: Merge branch 'main' into ui110c` (ui110c)
+- e650afe3c 12-14 21:32 `Merge branch 'main' into ui110c` (-)
+- fcd4d304d 12-14 21:32 `Merge agent/areavault-file: areavault-file: the area file lanes/bot/vault/CLAUDE.md and a test that keeps it short and true` (areavault-file)
+- 851045021 12-14 21:30 `Merge agent/ui110plan: Merge branch 'main' into ui110plan` (ui110plan)
+- f44d12ec8 12-14 21:29 `Merge branch 'main' into ui110plan` (-)
+- 7ac4e5c95 12-14 21:23 `Merge agent/neologin: Merge branch 'main' into neologin` (neologin)
+- 4d6a78bd2 12-14 21:22 `Merge branch 'main' into neologin` (-)
 - e056f2569 12-14 21:18 `Merge agent/uialsa: Merge branch 'main' into uialsa` (uialsa)
 - c5a1dfd55 12-14 21:16 `Merge branch 'main' into uialsa` (-)
 - 2b32ce8e8 12-14 21:16 `Merge agent/laneui: laneui-claude: lanes/ui/CLAUDE.md, lanes/README.md, size check, ui/CLAUDE.md import` (laneui)
-- 471fecc24 12-14 20:59 `Merge agent/uilinux2: Merge branch 'main' into uilinux2` (uilinux2)
-- 9fd8db86d 12-14 20:58 `Merge branch 'main' into uilinux2` (-)
-- 93b2140eb 12-14 20:48 `Merge agent/lanesfix: lanesfix: fill card result` (lanesfix)
-- 6a05bee30 12-14 20:07 `Merge branch 'main' into uilinux2` (-)
-- 6f5f2e3a3 12-14 20:07 `Merge agent/vaultglow: Merge branch 'main' into vaultglow` (vaultglow)
-- 0844833b7 12-14 20:01 `Merge branch 'main' into uilinux2` (-)
-- 85d5e0276 12-14 20:01 `Merge branch 'main' into vaultglow` (-)
 <!-- statusgen:end -->
