@@ -3,11 +3,11 @@ id: TASK-74571
 title: >-
   archivefix: sharedgen stages its archive files, and the 1,162 lines lost in
   348abf434 are restored
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:43:00Z'
-updated_date: '2026-12-15T19:44:00Z'
+updated_date: '2026-12-15T20:12:00Z'
 labels:
   - ops
   - bug
