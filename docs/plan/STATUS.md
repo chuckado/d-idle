@@ -713,6 +713,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 09a16e4cd 12-15 10:10 `Merge agent/necrocaps2: Merge branch 'main' into necrocaps2` (necrocaps2)
+- 4ffa85105 12-15 10:00 `Merge branch 'main' into necrocaps2` (-)
 - 81fbeaaa8 12-15 09:55 `Merge agent/necrotag: Merge branch 'main' into necrotag` (necrotag)
 - 2e682a0f8 12-15 09:54 `Merge branch 'main' into necrotag` (-)
 - c4577fe51 12-15 09:53 `Merge agent/sessioncap2: sessioncap2: leave the status to the merge step` (sessioncap2)
@@ -721,6 +723,4 @@
 - ff6beffee 12-15 08:54 `Merge agent/deadrows: Merge branch 'main' into deadrows` (deadrows)
 - 61c18a80f 12-15 08:53 `Merge branch 'main' into deadrows` (-)
 - 7a84eb770 12-15 08:49 `Merge agent/andyrecert-doc: andyrecert2: earned Paladin Andariel check 2026-12-15 results doc (0 of 2 judged)` (andyrecert-doc)
-- 7cbf5bff2 12-15 08:32 `Merge agent/tablesplan: tablesplan: assassin v2 hotkeys follow the profile layout (hotkeydrift ratchet 0)` (tablesplan)
-- 7c00a3377 12-15 08:18 `Merge branch 'main' into tablesplan` (-)
 <!-- statusgen:end -->
