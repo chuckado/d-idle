@@ -656,7 +656,6 @@ docs/process/recert-plan-0.1.9-2026-12-12.md  credit-runner  recert19
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/ship-digest.md  credit-runner  shipdigest
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
-docs/process/stack-0.1.9-order-2026-12-12.md  credit-runner  stack19c
 docs/process/update-drill-neo.md  credit-runner  evidmask
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke

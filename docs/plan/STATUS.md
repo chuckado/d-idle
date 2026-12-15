@@ -248,7 +248,6 @@
 | tripprobe | proposed | - | `docs/research/flutter-tripwire-probes-2026-12-11.md`<br>`docs/research/data/flutter-tripwire/glow_summary.json`<br>`docs/research/data/flutter-tripwire/scale.json`<br>`docs/research/data/flutter-tripwire/win_1000x640_2x.png`<br>`docs/research/data/flutter-tripwire/win_1280x800_2x.png`<br>`ui/lib/probe/probe_app.dart`<br>`ui/lib/probe/probe_main.dart`<br>`ui/test/probe_text_test.dart`<br>`ui/test/probe_scale_test.dart`<br>`ui/tools/probe_run.py` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | deathrules | proposed | - | `internal/bot`<br>`internal/env`<br>`internal/questboard`<br>`data/questboard/act1.json`<br>`data/darklaunch`<br>`docs/knobs.md` | - |
-| stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
 | potionA | proposed | - | `internal/resource/town.go`<br>`internal/resource/tuning.go`<br>`internal/resource/policy_test.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md`<br>`docs/resource.md` | - |
 | evidmask | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | reportutc | proposed | - | `tools/darklaunch/report.py`<br>`tools/darklaunch/test_check.py` | - |
