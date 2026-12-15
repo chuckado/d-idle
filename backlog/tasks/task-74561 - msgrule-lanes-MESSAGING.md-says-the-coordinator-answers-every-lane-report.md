@@ -1,10 +1,11 @@
 ---
 id: TASK-74561
 title: 'msgrule: lanes/MESSAGING.md says the coordinator answers every lane report'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T15:44:00Z'
+updated_date: '2026-12-15T22:41:00Z'
 labels:
   - docs
   - chore
