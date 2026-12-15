@@ -231,7 +231,6 @@
 | prnext7 | queued | - | `docs/research/prnext7-vendor-refresh-scope-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
-| imbuetext2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
 | pitdata | proposed | - | `docs/sme/pit-tamoe-monsters-normal-2026-12-11.md` | - |
 | gatesdesign | proposed | - | `docs/research/farm-gates-extension-design-2026-12-11.md` | - |
 | morningafter | proposed | - | `docs/process/morning-after-2026-12-12.md` | - |
