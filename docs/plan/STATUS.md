@@ -724,6 +724,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b6ff0161a 12-15 14:34 `Merge agent/backlogprune: Merge branch 'main' into backlogprune` (backlogprune)
+- 2e2b571a5 12-15 14:33 `Merge branch 'main' into backlogprune` (-)
 - d4aec5c38 12-15 14:16 `Merge agent/agentsmd-lanes: Merge branch 'main' into agentsmd-lanes` (agentsmd-lanes)
 - 43f581989 12-15 14:14 `Merge branch 'main' into agentsmd-lanes` (-)
 - 0ea7a8052 12-15 14:10 `Merge agent/dryrunref: Merge branch 'main' into dryrunref` (dryrunref)
@@ -732,6 +734,4 @@
 - d45846a93 12-15 13:55 `Merge agent/packlinux: Merge branch 'main' into packlinux` (packlinux)
 - f36ca53a0 12-15 13:54 `Merge branch 'main' into packlinux` (-)
 - 2a2c834da 12-15 13:47 `Merge agent/backlogsize: backlogsize: exempt generated docs/BACKLOG.md from the 1 MB rule` (backlogsize)
-- 0f7aedd2e 12-15 13:39 `Merge branch 'main' into packlinux` (-)
-- 1039dc1e9 12-15 13:26 `Merge agent/laneopsdoc: laneopsdoc: lanes/ops/CLAUDE.md, the lane file for the ops lane lead` (laneopsdoc)
 <!-- statusgen:end -->
