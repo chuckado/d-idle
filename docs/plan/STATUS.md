@@ -709,6 +709,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c67695007 12-15 09:17 `Merge agent/uiwirecheck-empty: uiwirecheck-empty: wirecheck_known.txt has no entries` (uiwirecheck-empty)
 - ff6beffee 12-15 08:54 `Merge agent/deadrows: Merge branch 'main' into deadrows` (deadrows)
 - 61c18a80f 12-15 08:53 `Merge branch 'main' into deadrows` (-)
 - 7a84eb770 12-15 08:49 `Merge agent/andyrecert-doc: andyrecert2: earned Paladin Andariel check 2026-12-15 results doc (0 of 2 judged)` (andyrecert-doc)
@@ -718,5 +719,4 @@
 - 5d42d9b79 12-15 08:12 `Merge branch 'main' into sessioncap` (-)
 - e40019dd1 12-15 08:07 `Merge agent/wirepin3: wirepin3: card result` (wirepin3)
 - 57d380a52 12-15 00:46 `Merge agent/board-20261215d: board: owner has no objection to amazondead and assfade` (board-20261215d)
-- 7afc2e50d 12-15 00:37 `Merge agent/wirelines: Merge branch 'main' into wirelines` (wirelines)
 <!-- statusgen:end -->
