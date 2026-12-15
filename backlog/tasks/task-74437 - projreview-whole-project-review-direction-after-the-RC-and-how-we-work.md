@@ -16,6 +16,7 @@ no_milestone: "owner-requested review, not part of an initiative"
 branch: agent/projreview
 lane: next
 verified: U
+evidence: "merged via queue #3243 (commit 36d2ac7, 2026-12-14); not verified live"
 owns:
   - "docs/research/project-review-2026-12-14.md"
 exclusive: []

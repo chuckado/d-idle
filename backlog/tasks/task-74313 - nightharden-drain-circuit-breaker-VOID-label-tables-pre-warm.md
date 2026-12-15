@@ -16,6 +16,7 @@ no_milestone: "night tooling, hash-neutral"
 branch: agent/nightharden
 lane: next
 verified: U
+evidence: "merged via queue #3094 (commit ed25cf5, 2026-12-12); not verified live"
 result: "Shell tests only (andyrecert_drain_test, morning_test, night_test), no drain or game started. Breaker: ANDY_BREAKER_N=3 fast failures within ANDY_BREAKER_MIN=10 min open BREAKER, VOID rows leave the seed reusable; morning prints VOID in words; night drain --go pre-warms tables (ANDY_PREWARM=0 skips). Hash-neutral (S: shell only). Not verified live."
 owns:
   - "tools/provingground/andyrecert.sh"

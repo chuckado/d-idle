@@ -16,6 +16,7 @@ no_milestone: "one-off docs synthesis for the owner"
 branch: agent/levers
 lane: next
 verified: U
+evidence: "merged via queue #2970 (commit 95a60aa, 2026-12-11); not verified live"
 owns:
   - "docs/process/progression-levers-2026-12-11.md"
 exclusive: []

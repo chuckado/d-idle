@@ -16,6 +16,7 @@ card: "fixeskey"
 branch: agent/fixeskey
 lane: next
 verified: U
+evidence: "merged via queue #3228 (commit bd32ab2, 2026-12-14); not verified live"
 owns:
   - "tools/backlog/check.py"
   - "tools/backlog/new_task.py"

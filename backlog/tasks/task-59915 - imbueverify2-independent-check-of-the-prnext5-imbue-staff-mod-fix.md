@@ -16,6 +16,7 @@ card: "imbueverify2"
 branch: agent/imbueverify2
 lane: next
 verified: U
+evidence: "merged via queue #2931 (commit e91375f, 2026-12-11); not verified live"
 result: "PASS WITH CHANGES (docs/probes/imbue-verification-2026-12-11.md): fix arithmetic matches game.exe (V read); rebuilt parent 240 of 300 game lines differ, fix 0 (V run); both mutants pass test_drops (test does not pin the fix), commit 1 fails ctest alone, pr_guard 3 FAIL, commit bodies over 3 lines; 10 changes. Fresh oracle rerun not run (owner game on the worker host); not verified live."
 owns:
   - "docs/probes/imbue-verification-2026-12-11.md"

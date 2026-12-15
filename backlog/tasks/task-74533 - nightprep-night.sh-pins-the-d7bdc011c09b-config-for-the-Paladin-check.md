@@ -17,6 +17,7 @@ card: "nightprep"
 branch: agent/nightprep
 lane: next
 verified: U
+evidence: "merged via queue #3321 (commit d554d8e, 2026-12-15); not verified live"
 result: "NIGHT_CFG default now d7bdc011c09b (matches release/gates.json and effcfg at origin/main); night_test.sh green; dry runs only, not verified live"
 owns:
   - "tools/night.sh"

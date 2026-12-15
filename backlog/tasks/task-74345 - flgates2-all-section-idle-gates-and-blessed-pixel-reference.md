@@ -16,6 +16,7 @@ card: "flgates2"
 branch: agent/uigates2
 lane: next
 verified: U
+evidence: "merged via queue #3149 (commit 49ec6fb, 2026-12-13); verified live"
 owns:
   - "ui/tools"
   - "ui/lib/main.dart"

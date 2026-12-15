@@ -16,6 +16,7 @@ no_milestone: "docs-only release prerequisite for the Flutter UI"
 branch: agent/uideps
 lane: next
 verified: U
+evidence: "merged via queue #3163 (commit 0ee9855, 2026-12-13); not verified live"
 owns:
   - "ui/DEPENDENCIES.md"
   - "THIRD_PARTY.md"

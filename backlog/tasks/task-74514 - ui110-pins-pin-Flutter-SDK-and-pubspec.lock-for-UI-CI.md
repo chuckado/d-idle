@@ -16,6 +16,7 @@ no_milestone: "part of the 0.1.10 UI packaging plan"
 branch: agent/ui110c
 lane: next
 verified: U
+evidence: "merged via queue #3288 (commit 69e59ba, 2026-12-15); not verified live"
 result: "pins + check script + test done; run offline, pub get step not exercised (no SDK here)"
 owns:
   - "release/ui-pins.json"

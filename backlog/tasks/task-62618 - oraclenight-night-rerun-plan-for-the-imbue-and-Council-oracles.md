@@ -16,6 +16,7 @@ no_milestone: "docs-only plan"
 branch: agent/oraclenight
 lane: next
 verified: U
+evidence: "merged via queue #2952 (commit 95bb14d, 2026-12-11); not verified live"
 owns:
   - "docs/process/oracle-rerun-night-2026-12-11.md"
 exclusive: []

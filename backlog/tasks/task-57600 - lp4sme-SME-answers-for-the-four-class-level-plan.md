@@ -16,6 +16,7 @@ no_milestone: "docs only, answers section 12 of the lp4 level plan"
 branch: agent/lp4sme
 lane: later
 verified: U
+evidence: "merged via queue #2886 (commit e019f6c, 2026-12-11); not verified live"
 owns:
   - "docs/research/levelplan-four-classes-sme-2026-12-11.md"
 exclusive: []

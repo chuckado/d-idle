@@ -17,6 +17,7 @@ no_milestone: "owner priority 2026-12-05, closes the unread prior art rows"
 branch: agent/priorartround2
 lane: next
 verified: U
+evidence: "merged via queue #2237 (commit 9a91d7b, 2026-12-05); not verified live"
 owns:
   - "docs/research/priorart/reading-round2-2026-12-05.md"
   - "docs/research/priorart/REGISTER.md"

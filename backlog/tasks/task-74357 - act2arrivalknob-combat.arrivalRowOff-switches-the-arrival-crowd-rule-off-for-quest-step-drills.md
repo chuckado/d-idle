@@ -16,6 +16,7 @@ no_milestone: "drill knob"
 branch: agent/act2fix2
 lane: next
 verified: U
+evidence: "merged via queue #3153 (commit 9c10f43, 2026-12-13); not verified live"
 owns:
   - "internal/env/tuning_combat.go"
   - "internal/combat/arrival.go"

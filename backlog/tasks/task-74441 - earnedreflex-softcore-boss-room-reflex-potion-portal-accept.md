@@ -16,6 +16,7 @@ card: "earnedreflex"
 branch: agent/earned-reflex
 lane: next
 verified: U
+evidence: "merged via queue #3246 (commit fc02b85, 2026-12-14); not verified live"
 owns:
   - "internal/combat/safety.go"
   - "internal/combat/fighter.go"

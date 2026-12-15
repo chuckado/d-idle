@@ -16,6 +16,7 @@ card: "labdriver2"
 branch: agent/labdriver2
 lane: next
 verified: U
+evidence: "merged via queue #2656 (commit fde9398, 2026-12-10); not verified live"
 result: "gap table, TTL-by-host classification, refused-start backoff, queue reload, ledger, cwd/env/m4_pre, migrate ttl_kills/giveup in tools/labdriver (42 fake-host tests pass) and docs/process/labdriver-migration.md (switch at a batch boundary, rollback); not run on a live host, no live queue touched"
 owns:
   - "tools/labdriver"

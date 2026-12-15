@@ -16,6 +16,7 @@ card: "bossnotes57"
 branch: agent/andyfix
 lane: next
 verified: U
+evidence: "merged via queue #2658 (commit 1851e83, 2026-12-10); not verified live"
 result: "Corrected the wrong she-runs-at-8 note text (encounters.json) and flagged Kite cadence, RaisedAdds and PreAntidoteBelow as UNVERIFIED/WRONG BASIS (decomp57 B2 B3 B4) with comments only; no decision value changed, effcfg hash bfaf8094fdc6 before and after, boss tests pass. Not run live."
 owns:
   - "internal/boss/act1.go"

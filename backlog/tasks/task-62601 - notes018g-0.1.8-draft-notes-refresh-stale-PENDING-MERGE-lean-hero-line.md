@@ -18,6 +18,7 @@ no_milestone: "docs-only notes refresh, no initiative"
 branch: agent/notes018g
 lane: next
 verified: U
+evidence: "merged via queue #2936 (commit 44bcf6d, 2026-12-11); not verified live"
 owns:
   - "docs/releases/0.1.8-draft.md"
   - "docs/process/cut-0.1.8-plan-2026-12-10.md"

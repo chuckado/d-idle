@@ -16,6 +16,7 @@ no_milestone: "single ADR filing"
 branch: agent/adr38
 lane: next
 verified: U
+evidence: "merged via queue #3077 (commit f989b86, 2026-12-12); not verified live"
 owns:
   - "docs/adr/0038-flutter-second-toolchain.md"
   - "docs/decisions.md"

@@ -16,6 +16,7 @@ no_milestone: "ui tooling follow-up of the 2026-12-13 Marionette QA"
 branch: agent/uifixture2
 lane: next
 verified: U
+evidence: "merged via queue #3223 (commit bc1212c, 2026-12-14); not verified live"
 result: "Offline only, not verified live or in the app: uishots serve -scenario ok|refuse and replay.py --scenario answer the merc, order charter, repair, automation, quest and vault verbs statefully; go test -p 1 ./tools/uishots and python3 -I ui/tools/test_replay.py pass."
 owns:
   - "tools/uishots/main.go"

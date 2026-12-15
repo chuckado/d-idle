@@ -17,6 +17,7 @@ no_milestone: "0.1.10 dry run (plan card 7); owner applies the protected YAML"
 branch: agent/dryrunref
 lane: now
 verified: U
+evidence: "merged via queue #3346 (commit 0ea7a80, 2026-12-15); not verified live"
 result: "docs only, no workflow edited: docs/research/dryrun-ref-workflow-patch-2026-12-15.md has the diff (new ref job, input ref honoured only on a manual dry run, sign and draft cannot use it), owner steps, risks, rollback. Patch checked with git apply --check, PyYAML parse and the ref step run under bash; actionlint not installed; never run in CI (U)."
 owns:
   - "docs/research/dryrun-ref-workflow-patch-2026-12-15.md"

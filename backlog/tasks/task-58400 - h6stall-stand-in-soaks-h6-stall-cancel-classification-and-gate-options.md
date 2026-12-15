@@ -16,6 +16,7 @@ no_milestone: "soak evidence diagnosis"
 branch: agent/h6stall
 lane: next
 verified: U
+evidence: "merged via queue #2904 (commit 63edcb0, 2026-12-11); not verified live"
 owns:
   - "docs/probes/standin-soaks-h6-stall-2026-12-11.md"
 exclusive: []

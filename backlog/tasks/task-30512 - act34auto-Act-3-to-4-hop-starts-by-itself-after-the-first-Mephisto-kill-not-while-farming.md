@@ -16,6 +16,7 @@ no_milestone: "owner exception 2026-12-10, held for the 0.1.8 set"
 branch: agent/act34auto
 lane: next
 verified: U
+evidence: "merged via queue #2692 (commit 329ccf1, 2026-12-10); not verified live"
 result: "autoStart firstKill added (def.go loader, auto.go candidate, desk rows); act3_done uses it; AutoInput.Farming set from runs goals, loot farm and gold farm. V unit tests Paladin and Sorceress (questboard); not verified live (U: portal only in the kill game). effcfg hash unchanged bfaf8094fdc6 (data/questboard is not in it, V effcfg --app --check). Held for 0.1.8."
 owns:
   - "data/questboard/act3.json"

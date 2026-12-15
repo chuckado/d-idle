@@ -16,6 +16,7 @@ no_milestone: "UI follow-up of the adopted design principles"
 branch: agent/uipanels2
 lane: next
 verified: U
+evidence: "merged via queue #3211 (commit fdaf9a8, 2026-12-13); not verified live"
 result: "Three read-only Live panels (status line with two-level Why, welcome-back digest, automation card) wired to existing routes; flutter analyze, format and test green on the lab Mac; not verified against a live bot or by screenshot"
 owns:
   - "ui/lib/panels/whyline.dart"

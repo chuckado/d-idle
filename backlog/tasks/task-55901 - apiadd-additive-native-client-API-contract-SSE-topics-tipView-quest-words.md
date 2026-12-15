@@ -16,6 +16,7 @@ no_milestone: "follows apigaps (TASK-55700)"
 branch: agent/w-apiadd
 lane: next
 verified: U
+evidence: "merged via queue #2899 (commit 45b0225, 2026-12-11); not verified live"
 result: "Additive only: contract 1.1 in /api/config, SSE change topics, tipView on /api/vault/item, words on /api/quests. Not verified live."
 owns:
   - "internal/watch"

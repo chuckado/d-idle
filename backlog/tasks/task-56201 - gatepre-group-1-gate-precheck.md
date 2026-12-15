@@ -16,6 +16,7 @@ card: "gatepre"
 branch: agent/gatepre
 lane: next
 verified: U
+evidence: "merged via queue #2872 (commit 0408070, 2026-12-11); not verified live"
 owns:
   - "docs/probes/gate-precheck-group1-2026-12-11.md"
 result: "17 of 18 stack branches pass the 5 drift-prone packages; w-apiadd conflicts on 12 quests goldens (not verified live, offline run)"

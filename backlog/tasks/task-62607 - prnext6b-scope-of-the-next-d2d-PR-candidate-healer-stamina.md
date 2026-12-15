@@ -16,6 +16,7 @@ card: "prnext6b"
 branch: agent/prnext6b
 lane: next
 verified: U
+evidence: "merged via queue #2940 (commit 97a4ce3, 2026-12-11); not verified live"
 result: "scope doc written; healer talk refills stamina in game.exe (V read), d2d heal does not; oracle designed, not run; low progression value"
 owns:
   - "docs/research/prnext6-scope-2026-12-11.md"

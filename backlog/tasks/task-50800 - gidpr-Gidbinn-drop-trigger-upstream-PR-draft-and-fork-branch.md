@@ -16,6 +16,7 @@ no_milestone: "single upstream PR draft"
 branch: agent/gidpr
 lane: next
 verified: U
+evidence: "merged via queue #2823 (commit 1eb7351, 2026-12-11); verified live"
 owns:
   - "docs/upstream/drafts/gidbinn-drop-trigger.md"
   - "docs/research/gidpr-gidbinn-verdict-2026-12-10.md"

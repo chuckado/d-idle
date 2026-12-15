@@ -17,6 +17,7 @@ branch: agent/andfix
 lane: next
 ship: dark
 verified: U
+evidence: "merged via queue #3263 (commit 5143b52, 2026-12-14); not verified live"
 result: "P3 knob boss.andarielGateFromPlan (dark, 0): the Andariel wall also wants the class actgates.json row. P1 (data, on): Andariel rows drink at 60, retreat at 45 or under 60 with no potion, no crowd line above 50. P4 knob route.catacombsMinHealing (dark, 0): no entry to areas 33 to 37 below N healing potions, no relax. P2 knob town.tripMaxPerHour (dark, 0): routine potion trips capped per game hour. Offline unit tests only, not verified live. Release pin bump (owner decision 2026-12-14): config hash 8d39e0c57491 -> d7bdc011c09b in release/gates.json, tools/night-precheck.sh, tools/night-precheck_test.sh."
 owns:
   - "internal/bot/andarielfloor.go"

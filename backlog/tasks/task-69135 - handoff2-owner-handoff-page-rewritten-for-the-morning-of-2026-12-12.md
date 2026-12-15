@@ -16,6 +16,7 @@ no_milestone: "owner handoff page, not a milestone item"
 branch: agent/handoff2
 lane: next
 verified: U
+evidence: "merged via queue #3052 (commit 63a2be5, 2026-12-12); not verified live"
 result: "docs/process/handoff-2026-12-12.md rewritten (docs only, not live) from the coordinator log to 22:30 EST; unknowns stated on the page."
 owns:
   - "docs/process/handoff-2026-12-12.md"

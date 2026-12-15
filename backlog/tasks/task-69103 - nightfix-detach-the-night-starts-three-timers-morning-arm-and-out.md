@@ -16,6 +16,7 @@ card: "nightfix"
 branch: agent/nightfix
 lane: next
 verified: U
+evidence: "merged via queue #3008 (commit 4d25610, 2026-12-12); not verified live"
 result: "night.sh soak and drain --go start detached (setsid+nohup, log in ~/.cache/tick, sleep smoke test: child survived parent shell, listed by agentreap, reaped); new night.sh stop; precheck default timers include d2-gate-measure; morning.sh prints arm tapskip per seed; sheet and morning-after fixed (--out, ANDY_CLASS, 00:05 check, gaming response, 6112 confound, 0.1.6 bundle stand-in). Offline, no live night, not verified live"
 owns:
   - "tools/night.sh"

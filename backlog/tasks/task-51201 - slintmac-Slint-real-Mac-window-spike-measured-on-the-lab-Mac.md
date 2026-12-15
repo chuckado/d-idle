@@ -16,6 +16,7 @@ no_milestone: "one-day spike, owner decision 2026-12-10: real-Mac-window test of
 branch: agent/slintmac
 lane: next
 verified: U
+evidence: "merged via queue #2833 (commit 72f1cce, 2026-12-11); not verified live"
 owns:
   - "experiments/slint-mac/**"
   - "docs/research/ui-mac-window-slint-2026-12-10.md"

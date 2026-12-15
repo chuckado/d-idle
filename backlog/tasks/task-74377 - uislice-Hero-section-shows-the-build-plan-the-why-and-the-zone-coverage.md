@@ -1,7 +1,7 @@
 ---
 id: TASK-74377
 title: 'uislice: Hero section shows the build plan, the why and the zone coverage'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:51:00Z'
@@ -17,11 +17,12 @@ result: "Connection banner gives per-error advice with Retry, Session keeps erro
 branch: agent/uislice-1
 lane: next
 verified: U
+evidence: "merged via queue #3186 (commit 3e63bea, 2026-12-13); not verified live"
 owns:
   - "ui/"
 exclusive: []
 contracts: []
-updated_date: '2026-12-13 22:35'
+updated_date: '2026-12-15 19:47'
 ---
 
 ## Description

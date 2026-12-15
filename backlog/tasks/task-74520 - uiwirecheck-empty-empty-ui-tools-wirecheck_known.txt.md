@@ -18,6 +18,7 @@ card: "uiwirecheck-empty"
 branch: agent/uiwirecheck-empty
 lane: next
 verified: U
+evidence: "merged via queue #3331 (commit c676950, 2026-12-15); not verified live"
 partial: true
 partial_reason: "card created ahead of the work; not started"
 result: "not started: card created ahead of the work"

@@ -16,6 +16,7 @@ card: "uivideopolicy"
 branch: agent/uivideopolicy
 lane: next
 verified: U
+evidence: "merged via queue #3206 (commit 933ea19, 2026-12-13); not verified live"
 result: "Video keeps playing unfocused (inactive); hidden/paused/detached or panel off screen stops; idle gate off by default (idleAfter null), fps cap unchanged. mac.sh check green (345 tests). Not verified in a live window."
 owns:
   - "ui/lib/state/video_model.dart"

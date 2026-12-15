@@ -16,6 +16,7 @@ card: "uitestkit"
 branch: agent/uitestkit
 lane: next
 verified: U
+evidence: "merged via queue #3207 (commit 1bed2a3, 2026-12-13); verified live"
 owns:
   - "docs/ui-test-howto.md"
   - "ui/tools/testkit.sh"

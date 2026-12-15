@@ -16,6 +16,7 @@ no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
 branch: agent/land019-p7
 lane: next
 verified: U
+evidence: "merged via queue #3161 (commit 0f60479, 2026-12-13); not verified live"
 owns:
   - "internal/plandata/farmband_zerofloor_test.go"
 exclusive: []

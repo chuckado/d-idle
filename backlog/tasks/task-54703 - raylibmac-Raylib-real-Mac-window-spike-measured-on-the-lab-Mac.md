@@ -16,6 +16,7 @@ card: "raylibmac"
 branch: agent/raylibmac
 lane: next
 verified: U
+evidence: "merged via queue #2856 (commit d38a2db, 2026-12-11); not verified live"
 owns:
   - "experiments/raylib-mac/**"
   - "docs/research/ui-mac-window-raylib-2026-12-10.md"

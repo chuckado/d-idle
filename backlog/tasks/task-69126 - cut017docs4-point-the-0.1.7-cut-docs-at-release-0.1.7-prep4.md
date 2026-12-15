@@ -16,6 +16,7 @@ no_milestone: "release docs fix"
 branch: agent/cut017docs
 lane: next
 verified: U
+evidence: "merged via queue #3032 (commit 5468d35, 2026-12-12); not verified live"
 owns:
   - "docs/process/cut-0.1.7-owner-checklist-2026-12-11.md"
   - "docs/process/cut-0.1.7-final-steps-2026-12-11.md"

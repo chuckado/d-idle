@@ -16,6 +16,7 @@ card: "videonq"
 branch: agent/videonq
 lane: next
 verified: U
+evidence: "merged via queue #2987 (commit 40b1f52, 2026-12-11); not verified live"
 result: "SlowViewer test keeps the driven source and re-adds viewer cap 1 / len<=1 and missed >= in-sent-2. The worker host: 0 of 30 fail idle, 0 of 30 under 40 busy loops; mutants cap 100000 and half-counted misses fail. Offline, not live."
 owns:
   - "internal/watch/videofps_test.go"

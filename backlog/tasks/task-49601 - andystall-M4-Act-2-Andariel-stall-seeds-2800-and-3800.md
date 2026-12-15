@@ -18,6 +18,7 @@ no_milestone: "one-off evidence doc"
 branch: agent/andystall
 lane: next
 verified: U
+evidence: "merged via queue #2815 (commit 37ef171, 2026-12-11); not verified live"
 owns:
   - "docs/probes/m4-act2-andariel-stall-2026-12-10.md"
 exclusive: []

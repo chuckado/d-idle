@@ -16,6 +16,7 @@ card: "prnext5"
 branch: agent/prnext5
 lane: next
 verified: U
+evidence: "merged via queue #2919 (commit f1b596d, 2026-12-11); not verified live"
 result: "Charsi imbue: game.exe sets creation-record bit 0x20 in FUN_00579d60 and FUN_005c1260 then adds the item level as percent add to the class skill count and level rolls; d2d used add 0. Differential (game.exe FUN_00579d60 from its entry under the emulator vs compiled d2d imbue_item): 816 of 1050 class-base imbues differ before, 0 after; 960 mixed-base imbues, 11,862 eligibility cases and upstream igo/drop oracles equal. Local fork branch didle/imbue-diff (tip 35c6cbe61) on the private remote only; independent verifier not run; not verified live."
 owns:
   - "docs/research/prnext5-imbue-2026-12-11.md"

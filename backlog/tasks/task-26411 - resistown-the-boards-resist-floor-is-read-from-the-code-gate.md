@@ -16,6 +16,7 @@ card: "resistown"
 branch: agent/resistown
 lane: next
 verified: U
+evidence: "merged via queue #2633 (commit 09ae84c, 2026-12-10); not verified live"
 result: "kit_resist now asks leveler.ResistGate (20 Nightmare / 25 Hell after the difficulty penalty, same raw-resist assumption) instead of readiness.json kit.minResist 10/30 (removed); owners.json row 1 closed. Board wording change: the reason reads \"have a weak resist (fire resist 15 after the Nightmare penalty, need 20)\"; the threshold moves from lowest-read 10/30 to read-minus-penalty >= 20/25, so Nightmare flags below 60 read, Hell below 125 read; Normal never flags (was below 0). Tested with Sorceress and Paladin heroes. Not verified live."
 owns:
   - "internal/questboard"

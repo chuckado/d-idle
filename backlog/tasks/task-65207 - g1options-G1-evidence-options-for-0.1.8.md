@@ -17,6 +17,7 @@ branch: agent/g1options
 lane: next
 result: "docs only, not live: options A to E for G1 with labels, validity, time, cost, recommendation"
 verified: U
+evidence: "merged via queue #2966 (commit 4f64cad, 2026-12-11); not verified live"
 owns:
   - "docs/process/g1-evidence-options-2026-12-11.md"
 exclusive: []

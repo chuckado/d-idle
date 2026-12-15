@@ -16,6 +16,7 @@ card: "sheetone"
 branch: agent/sheetone
 lane: next
 verified: U
+evidence: "merged via queue #3000 (commit 0386a49, 2026-12-11); not verified live"
 result: "Night sheet and dry-run note use the single drain ANDY_TAPSKIP_SEEDS=6112:0 ANDY_SLOTS=3 (checked against merged andyrecert.sh, bash -n ok); two-drain plan kept as fallback; not run live."
 owns:
   - "docs/process/night-final-sheet-2026-12-11.md"

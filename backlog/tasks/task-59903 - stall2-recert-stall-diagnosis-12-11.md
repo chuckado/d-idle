@@ -17,6 +17,7 @@ no_milestone: "diagnosis doc"
 branch: agent/stall2
 lane: next
 verified: U
+evidence: "merged via queue #3014 (commit b1f4ff3, 2026-12-12); not verified live"
 owns:
   - "docs/probes/recert-stall-diagnosis-2026-12-11.md"
 exclusive: []

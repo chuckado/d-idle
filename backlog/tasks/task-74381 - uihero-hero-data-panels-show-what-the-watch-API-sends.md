@@ -17,6 +17,7 @@ no_milestone: "UI release candidate sprint, no milestone"
 branch: agent/uihero
 lane: next
 verified: U
+evidence: "merged via queue #3177 (commit a365846, 2026-12-13); not verified live"
 owns:
   - "ui/lib/panels/hero_section.dart"
   - "ui/lib/panels/health_strip.dart"

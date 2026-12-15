@@ -17,6 +17,7 @@ no_milestone: "fix from docs/probes/andariel-merc-feed-2026-12.md"
 branch: agent/stagefix2
 lane: next
 verified: U
+evidence: "merged via queue #3339 (commit 78012ef, 2026-12-15); not verified live"
 owns:
   - "internal/combat/mercfield.go"
   - "internal/combat/mercfield_test.go"

@@ -16,6 +16,7 @@ no_milestone: "research doc"
 branch: agent/chickenarm
 lane: next
 verified: U
+evidence: "merged via queue #3078 (commit 5a0e625, 2026-12-12); not verified live"
 owns:
   - "docs/research/chicken-arm-experiment-2026-12-12.md"
 exclusive: []

@@ -17,6 +17,7 @@ no_milestone: "overnight ops sheet"
 branch: agent/nightcmds
 lane: next
 verified: U
+evidence: "merged via queue #2918 (commit c4f3cbf, 2026-12-11); not verified live"
 owns:
   - "docs/process/night-2026-12-11-commands.md"
 exclusive: []

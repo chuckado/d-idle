@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one"
 branch: agent/flutterweek1
 lane: next
 verified: U
+evidence: "merged via queue #3034 (commit 44ff5f4, 2026-12-12); not verified live"
 owns:
   - "docs/research/flutter-app-week-one-plan-2026-12-11.md"
   - "backlog/tasks/task-69108*"

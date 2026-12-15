@@ -16,6 +16,7 @@ card: "earnedtrips"
 branch: agent/earned-trips
 lane: next
 verified: U
+evidence: "merged via queue #3249 (commit 9c9f801, 2026-12-14); not verified live"
 owns:
   - "internal/resource/town.go"
   - "internal/resource/preengage.go"

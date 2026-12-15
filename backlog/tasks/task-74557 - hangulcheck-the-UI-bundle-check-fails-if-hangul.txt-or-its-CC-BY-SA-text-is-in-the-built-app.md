@@ -17,6 +17,7 @@ no_milestone: "licence follow-up, owner 2026-12-14"
 branch: agent/hangulcheck
 lane: next
 verified: U
+evidence: "merged via queue #3336 (commit 241093a, 2026-12-15); not verified live"
 owns:
   - "tools/ui-ci-check.sh"
   - "tools/ui-ci-check_test.sh"

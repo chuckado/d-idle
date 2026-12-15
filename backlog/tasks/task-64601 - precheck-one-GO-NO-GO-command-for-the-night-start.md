@@ -16,6 +16,7 @@ card: "precheck"
 branch: agent/precheck
 lane: next
 verified: U
+evidence: "merged via queue #2954 (commit 4314611, 2026-12-11); not verified live"
 owns:
   - "tools/night-precheck.sh"
   - "tools/night-precheck_test.sh"

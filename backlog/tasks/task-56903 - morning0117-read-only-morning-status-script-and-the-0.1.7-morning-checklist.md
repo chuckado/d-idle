@@ -17,6 +17,7 @@ branch: agent/morning
 result: "tools/morning.sh (read-only status screen) with fakes test tools/morning_test.sh, and the ordered morning checklist; not verified against the finished night (U), status screen run live read-only at 02:05 EST."
 lane: next
 verified: U
+evidence: "merged via queue #2880 (commit 365571c, 2026-12-11); not verified live"
 owns:
   - "tools/morning.sh"
   - "tools/morning_test.sh"

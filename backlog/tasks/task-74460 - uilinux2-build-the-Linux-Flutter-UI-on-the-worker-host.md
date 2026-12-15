@@ -16,6 +16,7 @@ card: "uilinux2"
 branch: agent/uilinux2
 lane: next
 verified: U
+evidence: "merged via queue #3280 (commit 471fecc, 2026-12-15); not verified live"
 owns:
   - "ui/linux"
   - "ui/pubspec.yaml"

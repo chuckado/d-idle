@@ -16,6 +16,7 @@ no_milestone: "docs-only correction, no milestone"
 branch: agent/lp4fix
 lane: next
 verified: U
+evidence: "merged via queue #2889 (commit 0323856, 2026-12-11); not verified live"
 result: "lp4 doc CORRECTION banner and counts rewritten to buildlint B8 on main 51b6b249f (not live; docs only). No code or data changed."
 owns:
   - "docs/research/levelplan-four-classes-2026-12-11.md"

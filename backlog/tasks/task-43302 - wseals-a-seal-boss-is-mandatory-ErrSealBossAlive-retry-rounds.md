@@ -16,6 +16,7 @@ no_milestone: "0.1.8 Group 1 card W-ACT4SEALS"
 branch: agent/w-seals
 lane: next
 verified: U
+evidence: "merged via queue #2871 (commit d90eae0, 2026-12-11); not verified live"
 owns:
   - "internal/boss/seals.go"
   - "internal/boss/seals_alive_test.go"

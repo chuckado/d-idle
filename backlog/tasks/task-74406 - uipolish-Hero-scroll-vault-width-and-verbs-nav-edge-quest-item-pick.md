@@ -16,6 +16,7 @@ no_milestone: "UI polish follow-up"
 branch: agent/uipolish
 lane: next
 verified: U
+evidence: "merged via queue #3212 (commit 761d429, 2026-12-13); not verified live"
 owns:
   - "ui/lib/panels/hero_section.dart"
   - "ui/lib/panels/vault.dart"

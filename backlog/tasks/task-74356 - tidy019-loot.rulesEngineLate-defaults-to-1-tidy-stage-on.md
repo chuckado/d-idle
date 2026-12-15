@@ -16,6 +16,7 @@ no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
 branch: agent/land019-p8
 lane: next
 verified: U
+evidence: "merged via queue #3169 (commit 13526c7, 2026-12-13); not verified live"
 owns:
   - "data/darklaunch/loot.rulesEngineLate.json"
   - "internal/env/tuning_loot.go"

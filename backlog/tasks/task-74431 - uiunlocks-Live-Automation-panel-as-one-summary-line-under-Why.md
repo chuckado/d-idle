@@ -17,6 +17,7 @@ branch: agent/uiunlocks
 lane: next
 result: "Automation panel is one summary line under Why (narrow layout: Why and the line sit above the video); list behind a Show all button. mac.sh check green, real-window shot at 800x592 read, line visible. The fixture viewer does not serve GET /api/automation on main, so the shot used a throwaway stand-in proxy."
 verified: U
+evidence: "merged via queue #3236 (commit 0332839, 2026-12-14); not verified live"
 owns:
   - "ui/lib/panels/unlocks.dart"
   - "ui/lib/panels/live.dart"

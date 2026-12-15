@@ -16,6 +16,7 @@ card: "imbuefollow"
 branch: agent/imbuefollow
 lane: next
 verified: U
+evidence: "merged via queue #3009 (commit 542d3f0, 2026-12-12); not verified live"
 result: "Follow-up commit 7b9663d3c on a private fork branch, equivalence V run on d2-decomp; NOT pushed: pr_guard 1 FAIL (process-launch line). PR body wording fixed. No live game."
 owns:
   - "docs/probes/imbue-follow-up-2026-12-11.md"

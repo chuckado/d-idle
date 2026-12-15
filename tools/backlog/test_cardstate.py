@@ -105,6 +105,40 @@ class T(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertIn("WARN cardstate: TASK-1: no milestone", out.getvalue())
 
+    OK = "evidence: go test ./x passed\nverified: offline\n"
+
+    def closing(self, extra, **kw):
+        return cardstate.run(self.repo(card(1, extra=extra, **kw)), "agent/x")[0]
+
+    def test_closing_missing_evidence(self):
+        got = self.closing("created_date: '2026-12-15T10:00:00Z'\nverified: offline\n")
+        self.assertEqual(len(got), 1)
+        self.assertIn("empty evidence:", got[0])
+
+    def test_closing_bad_verified(self):
+        got = self.closing("created_date: '2026-12-15T10:00:00Z'\nevidence: ran it\nverified: yes\n")
+        self.assertEqual(len(got), 1)
+        self.assertIn("needs verified: live|offline|U", got[0])
+
+    def test_closing_empty_controls(self):
+        got = self.closing("created_date: '2026-12-15T10:00:00Z'\n" + self.OK + "labels:\n  - probe\n")
+        self.assertEqual(len(got), 1)
+        self.assertIn("empty controls:", got[0])
+        self.assertEqual(self.closing("created_date: '2026-12-15T10:00:00Z'\n" + self.OK + "controls: checklist done\nlabels:\n  - probe\n"), [])
+
+    def test_closing_grandfathered_and_valid(self):
+        self.assertEqual(self.closing("created_date: '2026-11-01T10:00:00Z'\n"), [])
+        self.assertEqual(self.closing("created_date: '2026-12-15T10:00:00Z'\n" + self.OK), [])
+
+    def test_closing_not_checked_while_boxes_open_and_strict(self):
+        self.assertEqual(self.closing("created_date: '2026-12-15T10:00:00Z'\n", boxes=("[ ] a",))[0][:7], "TASK-1 ")
+        d = self.repo(card(1, extra="created_date: '2026-12-15T10:00:00Z'\n"))
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"CARDSTATE_STRICT": "1"}), contextlib.redirect_stdout(out):
+            rc = cardstate.main(["--repo", d, "--branch", "agent/x"])
+        self.assertEqual(rc, 1)
+        self.assertIn("FAIL cardstate: TASK-1 c1: at auto-done (Done) has an empty evidence:", out.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

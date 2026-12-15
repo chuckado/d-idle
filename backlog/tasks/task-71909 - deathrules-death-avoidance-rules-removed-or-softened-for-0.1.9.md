@@ -16,6 +16,7 @@ no_milestone: "HELD 0.1.9 branch, never queued"
 branch: agent/land019-p5
 lane: next
 verified: offline
+evidence: "merged via queue #3158 (commit fe79d32, 2026-12-13); not verified live"
 owns:
   - "internal/bot"
   - "internal/env"

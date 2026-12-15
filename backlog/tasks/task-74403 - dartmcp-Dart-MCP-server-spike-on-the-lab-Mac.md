@@ -16,6 +16,7 @@ card: "dartmcp"
 branch: agent/dartmcp
 lane: next
 verified: U
+evidence: "merged via queue #3210 (commit 46e4816, 2026-12-13); verified live"
 owns:
   - "ui/tools/dartmcp-wrapper.sh"
   - "docs/research/dart-mcp-spike-2026-12-13.md"

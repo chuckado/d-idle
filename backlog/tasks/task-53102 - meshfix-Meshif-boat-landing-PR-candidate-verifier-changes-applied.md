@@ -17,6 +17,7 @@ branch: agent/meshfix
 lane: next
 result: "Meshif boat PR candidate r2: oracle runs the real act-change arm, 48 rows; d2d before 16 of 48, after 0 of 48 (V run); fork commits 57163836d and 183fa8313 re-authored under the owner noreply identity, private remote only; test fails loudly with D2_REQUIRE_DATA=1; draft updated; re-verify pending, not verified live"
 verified: U
+evidence: "merged via queue #2844 (commit 16045ba, 2026-12-11); not verified live"
 owns:
   - "docs/research/pn-meshif-boat-landing-2026-12-10.md"
   - "docs/upstream/drafts/meshif-boat-landing.md"

@@ -16,6 +16,7 @@ no_milestone: "owner request in chat 2026-12-12"
 branch: agent/wpsteps
 lane: next
 verified: U
+evidence: "merged via queue #3127 (commit 468e378, 2026-12-12); not verified live"
 owns:
   - "internal/task/act1.go"
   - "internal/task/world.go"

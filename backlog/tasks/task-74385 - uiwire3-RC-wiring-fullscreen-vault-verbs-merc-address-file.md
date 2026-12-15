@@ -1,7 +1,7 @@
 ---
 id: TASK-74385
 title: 'uiwire3: RC wiring (fullscreen, vault verbs, merc, address file)'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:15:00Z'
@@ -16,6 +16,7 @@ card: "uiwire3"
 branch: agent/uiwire
 lane: next
 verified: U
+evidence: "merged via queue #3191 (commit 62cbf67, 2026-12-13); not verified live"
 owns:
   - "ui/lib/app.dart"
   - "ui/lib/panels/shell.dart"
@@ -39,7 +40,7 @@ owns:
 exclusive: []
 result: "Shell is the home route under a Navigator (video Fullscreen button now shows); Vault Sell (sellquote, then confirm with ack), Equip and Identify (gold, confirm) on the cursor item; mercenary Claim, Revive (confirm) and Cancel in the Hero section and HeroPanel; ui-addr file fallback re-read per request. flutter analyze clean and 323 tests pass on the lab Mac after merging origin/main. NOT verified against a live bot."
 contracts: []
-updated_date: '2026-12-13 22:35'
+updated_date: '2026-12-15 19:47'
 ---
 
 ## Description

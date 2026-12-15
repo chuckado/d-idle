@@ -16,6 +16,7 @@ card: "ownercheck2"
 branch: agent/ownercheck2
 lane: next
 verified: U
+evidence: "merged via queue #2951 (commit f4d2d4e, 2026-12-11); not verified live"
 owns:
   - "docs/process/cut-0.1.7-owner-checklist-2026-12-11.md"
 exclusive: []

@@ -16,6 +16,7 @@ card: "paladintools"
 branch: agent/paladintools
 lane: next
 verified: U
+evidence: "merged via queue #2973 (commit b3ed772, 2026-12-11); not verified live"
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"

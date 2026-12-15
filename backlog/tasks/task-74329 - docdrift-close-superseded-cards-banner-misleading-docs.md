@@ -16,6 +16,7 @@ no_milestone: "docs hygiene, owner popup 2026-12-12"
 branch: agent/docdrift
 lane: next
 verified: U
+evidence: "merged via queue #3122 (commit 746c702, 2026-12-12); not verified live"
 owns:
   - "docs/epics/epic-act1.md"
   - "docs/probes/quest-drill-matrix-2026-11-23.md"

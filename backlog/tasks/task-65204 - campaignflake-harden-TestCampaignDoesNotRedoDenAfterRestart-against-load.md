@@ -16,6 +16,7 @@ no_milestone: "test-only flake fix"
 branch: agent/campaignflake
 lane: next
 verified: U
+evidence: "merged via queue #2960 (commit 7b3d2ce, 2026-12-11); not verified live"
 owns:
   - "internal/bot/task_test.go"
 exclusive: []

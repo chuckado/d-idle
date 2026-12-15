@@ -17,6 +17,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI, parallel to rele
 branch: agent/uifinal
 lane: next
 verified: U
+evidence: "merged via queue #3167 (commit 4dca27c, 2026-12-13); not verified live"
 owns:
   - "ui/lib/"
   - "ui/test/"

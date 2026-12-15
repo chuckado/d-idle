@@ -16,6 +16,7 @@ card: "timingaudit"
 branch: agent/timingaudit
 lane: next
 verified: U
+evidence: "merged via queue #2965 (commit 44dc666, 2026-12-11); not verified live"
 result: "docs only; read-only grep audit of 2000 test files, top 20 ranked, not run live"
 owns:
   - "docs/process/timing-audit-2026-12-11.md"

@@ -16,6 +16,7 @@ no_milestone: "release bookkeeping"
 branch: agent/rel017main
 lane: next
 verified: U
+evidence: "merged via queue #3081 (commit d33ff4f, 2026-12-12); not verified live"
 owns:
   - "release/release.json"
   - "release/gates.json"

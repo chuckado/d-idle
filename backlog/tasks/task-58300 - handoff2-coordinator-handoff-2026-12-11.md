@@ -17,6 +17,7 @@ branch: agent/handoff2
 result: "docs/process/coordinator-handoff-2026-12-11.md written from the running log, mergeq and git; docs only; not verified live (tips read 04:05 EST)."
 lane: next
 verified: U
+evidence: "merged via queue #3052 (commit 63a2be5, 2026-12-12); not verified live"
 owns:
   - "docs/process/coordinator-handoff-2026-12-11.md"
 exclusive: []

@@ -15,6 +15,7 @@ branch: agent/sealcheck
 lane: next
 no_milestone: "0.1.8 Group 1 rule check of W-ACT4SEALS"
 verified: U
+evidence: "merged via queue #2763 (commit ce1ec9d, 2026-12-10); not verified live"
 owns:
   - "docs/research/wseals-rule-check-2026-12-10.md"
 exclusive: []

@@ -3,11 +3,11 @@ id: TASK-74567
 title: >-
   backlogprune: sharedgen moves old merged lines of docs/BACKLOG.md to a monthly
   archive
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:13:00Z'
-updated_date: '2026-12-15T19:16:00Z'
+updated_date: '2026-12-15T19:47:00Z'
 labels:
   - ops
   - chore
@@ -20,6 +20,7 @@ no_milestone: "ops lane chore, board size"
 branch: agent/backlogprune
 lane: next
 verified: U
+evidence: "merged via queue #3348 (commit b6ff016, 2026-12-15); not verified live"
 owns:
   - "tools/sharedgen/sharedgen.py"
   - "tools/sharedgen/test_sharedgen.py"

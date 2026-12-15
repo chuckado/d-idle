@@ -16,6 +16,7 @@ no_milestone: "release prep"
 branch: agent/rel019
 lane: next
 verified: U
+evidence: "merged via queue #3259 (commit 2ee2aa8, 2026-12-14); not verified live"
 owns:
   - "release/release.json"
   - "release/gates.json"

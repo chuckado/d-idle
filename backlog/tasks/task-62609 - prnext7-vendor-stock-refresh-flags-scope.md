@@ -16,6 +16,7 @@ card: "prnext7"
 branch: agent/prnext7
 lane: next
 verified: U
+evidence: "merged via queue #2971 (commit 26d7d09, 2026-12-11); not verified live"
 owns:
   - "docs/research/prnext7-vendor-refresh-scope-2026-12-11.md"
 exclusive: []

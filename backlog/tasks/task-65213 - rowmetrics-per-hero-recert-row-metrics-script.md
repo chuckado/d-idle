@@ -17,6 +17,7 @@ no_milestone: "tooling"
 branch: agent/rowmetrics
 lane: next
 verified: U
+evidence: "merged via queue #2974 (commit 784ed30, 2026-12-11); not verified live"
 owns:
   - "tools/provingground/rowmetrics.py"
   - "tools/provingground/rowmetrics_test.sh"

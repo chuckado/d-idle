@@ -8,6 +8,9 @@ share one branch (docs/backlog-howto.md, "One branch, many cards"). For each car
   - a filled `result:` line, and
   - every acceptance box ticked, or `partial: true` with a `partial_reason:` line. An unticked box that only asks for a live
     check does not count when at least one box is ticked (the auto-done live-check rule; those boxes move to docs/live-checks.md).
+A card whose boxes are all ticked is also held to the closing rule of check.py (closing_findings, controls_findings) as it will be
+AFTER the merge closes it: non-empty `evidence:`, `verified: live|offline|U`, and `controls:` for probe/drill/model-check/d2d-measure/gate
+cards; one line per problem, same date grandfathering (judged on created_date, since the merge touches updated_date).
 A branch with no card carrying its `branch:` is a problem too: auto-done cannot match it reliably.
 A UI card (label ui or web, or owns under internal/watch/web/) with no `wireframe:` URL and not `wireframe: n/a` is a WARN (never a failure).
 A card without a `milestone:` (and no `no_milestone:` reason) is always a WARN, never a failure (milestone_warnings).
@@ -21,10 +24,11 @@ import os
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import parse  # noqa: E402
+from check import parse, closing_findings, controls_findings  # noqa: E402
 
 # Copy of LIVE_BOX in the ops repo's tools/auto_done.py; keep the two in step.
 LIVE_BOX = re.compile(r"\b(verified live|verified on the live|live check|live drill|live run|live sandbox|live read|live lockstep|live proof|"
@@ -65,7 +69,17 @@ def problems(path, fm):
         open_ = [(k, t) for k, t in open_ if not LIVE_BOX.search(t)]
     for k, t in open_:
         out.append("%s: box #%d unticked (tick it, or set partial: true with partial_reason:): %s" % (tag, k, t[:80]))
+    if not open_:
+        out.extend(closing_problems(tag, fm))
     return out
+
+
+def closing_problems(tag, fm):
+    """What check.py would reject once auto-done sets the card Done (evidence, verified, controls); result: has its own line above."""
+    after = dict(fm, status="Done", updated_date=date.today().isoformat())
+    labels = set(fm.get("_lists", {}).get("labels", []))
+    found = closing_findings(tag, "at auto-done", after) + controls_findings(tag, "at auto-done", after, labels)
+    return [f for f in found if " empty result:" not in f]
 
 
 def milestone_warnings(repo, branch):

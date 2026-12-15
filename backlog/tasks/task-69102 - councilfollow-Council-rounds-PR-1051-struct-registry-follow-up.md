@@ -16,6 +16,7 @@ card: "councilfollow"
 branch: agent/councilfollow
 lane: next
 verified: U
+evidence: "merged via queue #3016 (commit 9011c60, 2026-12-12); not verified live"
 owns:
   - "docs/probes/council-follow-up-2026-12-11.md"
 exclusive: []

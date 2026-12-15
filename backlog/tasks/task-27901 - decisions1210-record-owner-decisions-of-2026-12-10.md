@@ -17,6 +17,7 @@ no_milestone: "release candidate"
 branch: agent/decisions1210
 lane: next
 verified: U
+evidence: "merged via queue #2667 (commit c283dca, 2026-12-10); not verified live"
 allow-adr: true
 owns:
   - "docs/decisions.md"

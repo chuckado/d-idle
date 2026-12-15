@@ -16,6 +16,7 @@ no_milestone: "docs-only owner proposal"
 branch: agent/potionpol
 lane: next
 verified: U
+evidence: "merged via queue #2989 (commit b5618c2, 2026-12-11); not verified live"
 owns:
   - "docs/process/potion-spend-policy-proposal-2026-12-11.md"
 exclusive: []

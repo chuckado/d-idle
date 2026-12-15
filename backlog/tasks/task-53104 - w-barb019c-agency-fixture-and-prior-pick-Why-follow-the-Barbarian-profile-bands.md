@@ -16,6 +16,7 @@ no_milestone: "0.1.9 stack piece 1 of the ordered landing (owner go 2026-12-12)"
 branch: agent/land019-p1
 lane: next
 verified: U
+evidence: "merged via queue #3150 (commit 4e07481, 2026-12-13); not verified live"
 owns:
   - "internal/agency"
   - "internal/plandata/farmband.json"

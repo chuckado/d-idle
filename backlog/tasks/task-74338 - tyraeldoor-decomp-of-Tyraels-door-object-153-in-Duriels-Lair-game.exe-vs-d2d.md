@@ -16,6 +16,7 @@ no_milestone: "docs-only decomposition"
 branch: agent/tyraeldoor2
 lane: next
 verified: U
+evidence: "merged via queue #3159 (commit 6c81050, 2026-12-13); not verified live"
 owns:
   - "docs/research/decomp-tyrael-door-2026-12-12.md"
 exclusive: []

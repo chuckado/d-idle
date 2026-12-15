@@ -17,6 +17,7 @@ card: "drudefault"
 branch: agent/tablesplan
 lane: next
 verified: U
+evidence: "merged via queue #3328 (commit 7cbf5bf, 2026-12-15); not verified live"
 result: "merged, not verified live: druid_fire_normal30-v2 (Arctic Blast clvl 17, Cyclone Armor clvl 18, Fissure 17 points) is the fresh Druid table via freshBuild (card tablewire); old table stays; data in internal/plandata; plandata tests and TestBuildTablesConsistent pass"
 owns:
   - "internal/plandata/"

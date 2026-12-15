@@ -16,6 +16,7 @@ card: "tapseeds"
 branch: agent/tapseeds
 lane: next
 verified: U
+evidence: "merged via queue #2996 (commit b032017, 2026-12-11); not verified live"
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"

@@ -16,6 +16,7 @@ no_milestone: "toolkit-independent server card C1 of the native client inventory
 branch: agent/w-routetable
 lane: next
 verified: U
+evidence: "merged via queue #2890 (commit e7bc3db, 2026-12-11); not verified live"
 owns:
   - "internal/watch/routetable_test.go"
   - "internal/watch/testdata/routes.tsv"

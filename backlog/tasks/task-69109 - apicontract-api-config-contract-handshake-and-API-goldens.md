@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, paralle
 branch: agent/apicontract
 lane: next
 verified: U
+evidence: "merged via queue #3020 (commit 780f1a1, 2026-12-12); not verified live"
 owns:
   - "internal/watch/views.go"
   - "internal/watch/views_test.go"

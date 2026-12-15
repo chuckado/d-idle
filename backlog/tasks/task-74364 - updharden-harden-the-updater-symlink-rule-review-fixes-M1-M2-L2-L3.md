@@ -16,6 +16,7 @@ card: "updharden"
 branch: agent/updharden
 lane: next
 verified: U
+evidence: "merged via queue #3165 (commit 2dea1e9, 2026-12-13); not verified live"
 owns:
   - "internal/didleupdate/"
   - "cmd/didleapp/install.go"

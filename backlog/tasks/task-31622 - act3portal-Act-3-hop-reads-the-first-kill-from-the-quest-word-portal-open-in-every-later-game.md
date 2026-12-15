@@ -16,6 +16,7 @@ no_milestone: "ad hoc fix"
 branch: agent/act3portal
 lane: next
 verified: U
+evidence: "merged via queue #2728 (commit 47f86e5, 2026-12-10); not verified live"
 owns:
   - "internal/task/act3.go"
   - "internal/task/act3_test.go"

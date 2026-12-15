@@ -16,6 +16,7 @@ no_milestone: "fix on the held 0.1.9 Barbarian stack"
 branch: agent/land019-p7
 lane: next
 verified: U
+evidence: "merged via queue #3161 (commit 0f60479, 2026-12-13); not verified live"
 owns:
   - "data/gearTiers/barbarian.json"
   - "data/seeds/heldout.d/andyrecert.json"

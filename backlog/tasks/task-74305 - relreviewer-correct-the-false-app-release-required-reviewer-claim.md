@@ -16,6 +16,7 @@ no_milestone: "docs correction"
 branch: agent/relreviewer
 lane: next
 verified: U
+evidence: "merged via queue #3079 (commit 6f32c67, 2026-12-12); not verified live"
 owns:
   - ".github/workflows/didle-release.yml"
   - ".github/workflows/app-release.yml"

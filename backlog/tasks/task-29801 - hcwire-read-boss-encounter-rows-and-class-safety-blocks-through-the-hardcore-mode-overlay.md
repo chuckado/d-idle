@@ -16,6 +16,7 @@ no_milestone: "owner scope 2026-12-10 hardcore chain"
 branch: agent/hcwire
 lane: next
 verified: U
+evidence: "merged via queue #2689 (commit aa0b5e4, 2026-12-10); not verified live"
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/types.go"

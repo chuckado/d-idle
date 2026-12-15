@@ -17,6 +17,7 @@ no_milestone: "spike result doc"
 branch: agent/fcodesign
 lane: next
 verified: U
+evidence: "merged via queue #2853 (commit c0c062d, 2026-12-11); not verified live"
 owns:
   - "docs/research/flutter-codesign-recipe-2026-12-10.md"
   - "experiments/flutter-mac/resign-adhoc.sh"
