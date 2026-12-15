@@ -215,7 +215,6 @@ backlog/tasks/task-52602 - briefv2-owner-brief-v2-for-the-0.1.7-cut.md  credit-r
 backlog/tasks/task-52603 - cut019plan-0.1.9-stack-plan-merge-rehearsal-and-evidence-plan.md  credit-runner  docdrift2
 backlog/tasks/task-53100 - runfabort-Mac-soak-run-F-abort-diagnosis-and-run-G-plan.md  credit-runner  docdrift2
 backlog/tasks/task-54002 - capdata2-reorder-the-remaining-plan-tables-to-the-game.exe-skill-cap-0.1.9-hash-changing-held.md  credit-runner  capdata3
-backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md  credit-runner  flakes2
 backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md  credit-runner  cleanupfix
 backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md  credit-runner  uisdk
 backlog/tasks/task-69108*  credit-runner  flutterweek1
@@ -312,7 +311,6 @@ cmd/d2dview/fps_test.go  credit-runner  uigo
 cmd/d2dview/frames.go  credit-runner  uigo
 cmd/d2dview/main.go  credit-runner  tokenfix
 cmd/d2dview/pacing_test.go  credit-runner  cleanupmed
-cmd/d2dview/pacing_test.go  credit-runner  flakes2
 cmd/d2dview/pacing_test.go  credit-runner  uigo
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
@@ -1264,7 +1262,6 @@ internal/d2dworld/world.go  credit-runner  navbot
 internal/d2dworld/world.go  credit-runner  navsweep
 internal/d2map/static.go  credit-runner  navbot
 internal/d2map/tracker.go  credit-runner  navbot
-internal/dbusmini/sni/sni_test.go  credit-runner  flakes2
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
