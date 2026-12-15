@@ -1,11 +1,13 @@
 ---
 id: TASK-58900
-title: 'radverify: independent verification of the Radament search PR candidate (prnext4)'
-status: In Progress
+title: >-
+  radverify: independent verification of the Radament search PR candidate
+  (prnext4)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:00:00Z'
-updated_date: '2026-12-11T14:00:00Z'
+updated_date: '2026-12-15T20:57:00Z'
 labels:
   - docs
   - readonly
