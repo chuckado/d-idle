@@ -699,7 +699,6 @@ docs/process/owner-decision-brief-2026-12-12.md  credit-runner  decisionbrief
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/potion-spend-policy-proposal-2026-12-11.md  credit-runner  potionpol
 docs/process/proving-ground.md  credit-runner  saveedit
-docs/process/quiet-worker-gaming-mode.md  credit-runner  quietpub
 docs/process/recert-plan-0.1.9-2026-12-12.md  credit-runner  recert19
 docs/process/red-main-prevention-2026-12-11.md  credit-runner  redprevent
 docs/process/route-sweeps.md  credit-runner  sweepnight
@@ -1722,8 +1721,6 @@ tools/emu/pn6_heal.py  credit-runner  decompnext
 tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/ffmpeg-pin-check.sh  credit-runner  ui110e
 tools/ffmpeg-pin-check_test.sh  credit-runner  ui110e
-tools/gaming-mode  credit-runner  quietpub
-tools/gaming-mode_test.sh  credit-runner  quietpub
 tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
@@ -1757,12 +1754,10 @@ tools/morning_test.sh  credit-runner  nightharden
 tools/night-precheck.sh  credit-runner  andfix
 tools/night-precheck.sh  credit-runner  hashpinops
 tools/night-precheck.sh  credit-runner  nightfix
-tools/night-precheck.sh  credit-runner  quietpub
 tools/night-precheck.sh  credit-runner  rel019
 tools/night-precheck_test.sh  credit-runner  andfix
 tools/night-precheck_test.sh  credit-runner  hashpinops
 tools/night-precheck_test.sh  credit-runner  nightfix
-tools/night-precheck_test.sh  credit-runner  quietpub
 tools/night-precheck_test.sh  credit-runner  rel019
 tools/night.sh  credit-runner  hashpinops
 tools/night.sh  credit-runner  longrows

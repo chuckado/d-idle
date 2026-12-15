@@ -1,10 +1,11 @@
 ---
 id: TASK-65219
 title: 'quietpub: gaming-mode flag for the non-essential timers'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:12:00Z'
+updated_date: '2026-12-15T21:07:00Z'
 labels:
   - ops
   - chore
