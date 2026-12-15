@@ -1915,6 +1915,7 @@ internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/vault.js  credit-runner  w-tidy1
 internal/watch/web/vault.json  credit-runner  w-tidy1
 lanes/MESSAGING.md  credit-runner  lanemsg
+lanes/MESSAGING.md  credit-runner  msgrule
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
 lanes/coordinator/  credit-runner  coordrunbook
