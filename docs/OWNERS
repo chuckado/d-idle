@@ -1513,7 +1513,6 @@ ui/lib/panels/vault_actions.dart  credit-runner  uiqafix
 ui/lib/panels/video_panel.dart  credit-runner  h264prod-app
 ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/panels/video_panel.dart  credit-runner  uivideocpu
-ui/lib/panels/video_panel.dart  credit-runner  uivideopolicy
 ui/lib/panels/video_parts.dart  credit-runner  h264prod-app
 ui/lib/panels/whyline.dart  credit-runner  uicontract16
 ui/lib/panels/whyline.dart  credit-runner  uipanels2
@@ -1531,7 +1530,6 @@ ui/lib/state/unlocks_model.dart  credit-runner  uipanels2
 ui/lib/state/video_model.dart  credit-runner  livegame
 ui/lib/state/video_model.dart  credit-runner  uiqafix
 ui/lib/state/video_model.dart  credit-runner  uivideocpu
-ui/lib/state/video_model.dart  credit-runner  uivideopolicy
 ui/lib/state/video_source.dart  credit-runner  h264prod-app
 ui/lib/state/why_model.dart  credit-runner  uicontract16
 ui/lib/state/why_model.dart  credit-runner  uipanels2
@@ -1596,11 +1594,9 @@ ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
 ui/test/hero_scroll_test.dart  credit-runner  uipolish2
 ui/test/licenses_test.dart  credit-runner  uilicense
 ui/test/live_fps_test.dart  credit-runner  livegame
-ui/test/live_fps_test.dart  credit-runner  uivideopolicy
 ui/test/live_test.dart  credit-runner  uiqafix
 ui/test/live_unlocks_golden_test.dart  credit-runner  uiunlocks
 ui/test/live_view_test.dart  credit-runner  livegame
-ui/test/live_view_test.dart  credit-runner  uivideopolicy
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
 ui/test/quests_choice_test.dart  credit-runner  uipolish2
@@ -1623,7 +1619,6 @@ ui/test/vault_tip_glow_test.dart  credit-runner  vaultglow
 ui/test/video_panel_test.dart  credit-runner  livegame
 ui/test/video_panel_test.dart  credit-runner  uiqafix
 ui/test/video_panel_test.dart  credit-runner  uivideocpu
-ui/test/video_panel_test.dart  credit-runner  uivideopolicy
 ui/test/video_source_test.dart  credit-runner  h264prod-app
 ui/test/video_words_test.dart  credit-runner  uipolish3
 ui/test/video_words_test.dart  credit-runner  uiqafix
