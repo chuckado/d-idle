@@ -1,10 +1,11 @@
 ---
 id: TASK-65202
 title: 'mercalive: audit task.MercAlive wiring'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:50:00Z'
+updated_date: '2026-12-15T21:05:00Z'
 labels:
   - docs
   - research
