@@ -1,7 +1,7 @@
 ---
 id: TASK-1659
 title: 'tables5: default tables for the five classes without a v2 table'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:58:00Z'
@@ -21,7 +21,7 @@ verified: U
 owns:
   - "docs/research/default-tables-five-classes-2026-12.md"
 exclusive: []
-result: "Research doc; nothing built or run. Owner decision (popup, 2026-12-14): fix the five defaults now from the existing guide tables. Per class table, gap list and proposed cards in docs/research/default-tables-five-classes-2026-12.md; Barbarian already merged (TASK-1654), Necromancer stays summoner, others need one-row or profile cleanups."
+result: "Research doc; nothing built or run. Owner decision (popup, 2026-12-14): fix the five defaults now from the existing guide tables. Per class table, gap list and proposed cards in docs/research/default-tables-five-classes-2026-12.md; Barbarian already merged (TASK-1654), Necromancer stays summoner, others need one-row or profile cleanups. Owner popups 2026-12-14: Necromancer keeps the summoner default (caster table opt-in); Druid buys Cyclone Armor; new -v2 files with freshBuild entries; Barbarian second weapon HELD under the Freeze. Cards: necrodefault, necrocaps, drudefault, barbdead, amazondead, assfade (T3 has no card)."
 contracts: []
 ---
 
