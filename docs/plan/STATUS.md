@@ -206,7 +206,6 @@
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
-| capbotrule | proposed | - | `internal/points/`<br>`internal/skilltree/`<br>`internal/agency/`<br>`internal/leveler/autoalloc.go`<br>`docs/points.md` | - |
 | act4plan | in-progress | - | `docs/research/act4-fix-plan-2026-12-10.md` | - |
 | capdata | proposed | - | `internal/plandata/`<br>`internal/buildfile/`<br>`internal/buildlint/allowlist.json`<br>`internal/agency/testdata/agreement.json`<br>`internal/leveler/`<br>`internal/points/tables_test.go`<br>`internal/combat/testdata/`<br>`data/build-cap-ratchet.json`<br>`docs/plan/data/` | - |
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
@@ -613,7 +612,6 @@
 | vaultglow | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_tip_glow_test.dart` | - |
 | vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
-| laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md`<br>`tools/lanes/lanes.tsv` | - |
 | uiwirecheck | queued | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh`<br>`ui/tools/wirecheck_known.txt` | - |
 | coordrunbook | in-progress | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
 | uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
@@ -621,7 +619,7 @@
 | lane2-api | proposed | - | `lanes/api/` | - |
 | lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
-| areavault-ci | in-progress | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
+| areavault-ci | queued | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
 | areavault-pilot | in-progress | - | `docs/probes/area-pilot-vault-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | areadec-07 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
@@ -633,23 +631,19 @@
 | neologin | proposed | - | `internal/watch/serve.go`<br>`internal/watch/rebind_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | ui110plan | proposed | - | `docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md` | - |
 | ui110-launcher | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/openwait.go`<br>`docs/standalone-quickstart.md` | - |
-| ui110a | proposed | - | `ui/linux/CMakeLists.txt`<br>`ui/linux/runner/my_application.cc`<br>`docs/ui-linux-build.md` | - |
 | ui110-pins | proposed | - | `release/ui-pins.json`<br>`tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
 | ui110d | in-progress | - | `docs/research/mac-ffmpeg-pin-options-2026-12-14.md` | - |
 | ui110e | proposed | - | `release/macos/ffmpeg.manifest`<br>`tools/ffmpeg-pin-check.sh`<br>`tools/ffmpeg-pin-check_test.sh`<br>`docs/research/mac-ffmpeg-ci-step-2026-12-14.md` | - |
 | lanemsg | proposed | - | `lanes/MESSAGING.md` | - |
-| uibuilddoc | proposed | - | `docs/ui-build.md` | - |
 | wirepin2 | proposed | - | `internal/watch/testdata/contract/`<br>`internal/watch/contract_test.go` | - |
 | uiwirecheck-empty | proposed | - | `ui/tools/wirecheck_known.txt` | - |
-| uitest23 | proposed | - | `docs/ui-linux-build.md`<br>`ui/test` | - |
-| uivaultclose | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/a11y_test.dart` | - |
 | goldenslinux | proposed | - | `ui/test/goldens/linux`<br>`ui/test/golden_guard.dart` | - |
 | areascheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_areascheck.sh` | - |
 | lanelinktest | proposed | - | `tools/ci/scripts.sh` | - |
 | verifysweep2 | proposed | - | `backlog/tasks/` | - |
-| uiworkflow | proposed | - | `.github/workflows/didle-release.yml` | - |
 | boardd | proposed | - | `backlog/tasks/` | - |
 | uiworkflow2 | proposed | - | `.github/workflows/didle-release.yml` | - |
+| boardf | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -684,7 +678,6 @@
 | fid-lowvalue | deferred | - | `docs/probes/fid/fid-lowvalue.md` | - |
 | ckptlive | proposed | - | `docs/probes/checkpoint-live-drill.md` | - |
 | flipwave2 | proposed | - | `docs/probes/flipwave2.md` | - |
-| classorder1 | proposed | - | `docs/probes/classorder1.md` | - |
 
 ### Gates
 - contract [act1-campaign](../contracts/act1-campaign.md): 9 requirements
@@ -708,14 +701,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 3d174e8be 12-14 23:52 `Merge agent/uiworkflow2: uiworkflow2: card` (uiworkflow2)
-- 5ae93ba3f 12-14 23:42 `Merge agent/board-20261214d: board: boardd card carries the batch` (board-20261214d)
-- ff23230f1 12-14 23:33 `Merge agent/uiworkflow: Merge branch 'main' into uiworkflow` (uiworkflow)
-- 5ff5511c2 12-14 23:32 `Merge branch 'main' into uiworkflow` (-)
-- 7942fc02d 12-14 23:32 `Merge agent/cicheck: cicheck: run areas manifest check in hygiene, ops-link-test in scripts.sh` (cicheck)
-- 3d5c86609 12-14 23:15 `Merge agent/closec: Merge branch 'main' into closec` (closec)
-- e3ee772b8 12-14 23:14 `Merge branch 'main' into closec` (-)
-- a34e7b19b 12-14 23:09 `Merge agent/goldenslinux: goldens-linux: mark box 3 partial` (goldenslinux)
-- 17bc1db52 12-14 23:04 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
-- ce0f2c474 12-14 23:03 `Merge branch 'main' into verifysweep` (-)
+- a6ae1f0ea 12-15 00:05 `Merge agent/board-20261215b: Merge branch 'main' into board-20261215b` (board-20261215b)
+- 1b554df4c 12-15 00:03 `Merge branch 'main' into board-20261215b` (-)
+- 7b51eb5bc 12-14 23:59 `Merge agent/areavault-ci: Merge branch 'main' into areavault-ci` (areavault-ci)
+- 6345de454 12-14 23:58 `Merge branch 'main' into areavault-ci` (-)
+- 566dbc717 12-14 23:56 `Merge agent/areavault-pilot: Merge branch 'main' into areavault-pilot` (areavault-pilot)
+- f64392c5b 12-14 23:56 `Merge agent/tables5: Merge branch 'main' into tables5` (tables5)
+- 10c7ddbe0 12-14 23:55 `Merge branch 'main' into areavault-pilot` (-)
+- 6f4dcad82 12-14 23:55 `Merge branch 'main' into tables5` (-)
+- 8e58d3d85 12-14 23:54 `Merge agent/board-20261214e: Merge branch 'main' into board-20261214e` (board-20261214e)
+- d0b355f38 12-14 23:53 `Merge agent/capbot-close: Merge branch 'main' into capbot-close` (capbot-close)
 <!-- statusgen:end -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-74479
 title: 'laneui-claude: the ui lane file lanes/ui/CLAUDE.md, loaded and checked for size'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
@@ -25,6 +25,7 @@ owns:
   - "tools/lanes/lanes.tsv"
 exclusive: []
 contracts: []
+evidence: "merge of agent/laneui on origin/main (2b32ce8e8); checks as stated in result"
 result: "lanes/ui/CLAUDE.md (40 lines, points at tools/lanes/lanes.tsv), lanes/README.md, lanes/check-size.sh (run by hand, not wired into check.sh), ui/CLAUDE.md (one import line) and a lanes/ commons line in the manifest. Loading verified headless with claude -p in a worktree linked by ops.sh link --lane ui: CLAUDE.local.md holds @lanes/ui/CLAUDE.md and the answer was: the line comes from lanes/ui/CLAUDE.md, imported through CLAUDE.local.md; a session reading ui/lib/app.dart reported both ui/CLAUDE.md and the lane file in context. The interactive /memory listing was not run (U); pilot criterion 6 stays with the first lane session. ui/tools/wirecheck.py does not exist yet, the file says when present."
 ---
 

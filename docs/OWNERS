@@ -127,14 +127,12 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/app-release.yml  credit-runner  relreviewer
-.github/workflows/ci.yml  credit-runner  areavault-ci
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/ci.yml  credit-runner  uici-required
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
 .github/workflows/didle-mac-bundle.yml  credit-runner  updharden
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  credit-runner  relreviewer
-.github/workflows/didle-release.yml  credit-runner  uiworkflow
 .github/workflows/didle-release.yml  credit-runner  uiworkflow2
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 AGENTS.md  credit-runner  agentsadr38
@@ -152,6 +150,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/  credit-runner  boardd
+backlog/tasks/  credit-runner  boardf
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/  credit-runner  verifysweep2
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -525,7 +524,6 @@ docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
 docs/backlog-howto.md  credit-runner  fixeskey
 docs/cheats.md  credit-runner  labstat
-docs/ci.md  credit-runner  areavault-ci
 docs/ci.md  credit-runner  uici-required
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
@@ -586,7 +584,6 @@ docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/  credit-runner  capdata
 docs/plan/data/  credit-runner  capdata2
 docs/plan/data/  credit-runner  capdata3
-docs/points.md  credit-runner  capbotrule
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
@@ -630,7 +627,6 @@ docs/probes/barbarian-levers-2026-12-06.md  live-agent  barbsmelevers
 docs/probes/belt-refill-2026-12-05.md  credit-runner  beltrefill
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
-docs/probes/classorder1.md  user  classorder1
 docs/probes/council-follow-up-2026-12-11.md  credit-runner  councilfollow
 docs/probes/council-rounds-final-verification-2026-12-11.md  credit-runner  councilverify3
 docs/probes/council-rounds-reverification-2026-12-11.md  credit-runner  councilverify2
@@ -1024,18 +1020,15 @@ docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity
 docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  h264prod-sign
-docs/ui-build.md  credit-runner  uibuilddoc
 docs/ui-build.md  credit-runner  uipubclean
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisec2
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
-docs/ui-linux-build.md  credit-runner  ui110a
 docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-linux-build.md  credit-runner  uilinux2
-docs/ui-linux-build.md  credit-runner  uitest23
 docs/ui-rc.md  credit-runner  decisions-apply
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uirc2
@@ -1100,7 +1093,6 @@ experiments/uifair  credit-runner  uifair
 internal/admit/admit.go  credit-runner  land019lean
 internal/admit/admit_test.go  credit-runner  earnedpicker
 internal/agency  credit-runner  w-barb019c
-internal/agency/  credit-runner  capbotrule
 internal/agency/buildrules_test.go  credit-runner  capdata3
 internal/agency/derive.go  credit-runner  w-barb019d
 internal/agency/testdata/agreement.json  credit-runner  capdata
@@ -1552,7 +1544,6 @@ internal/input/evasive.go  credit-runner  wiredeliv
 internal/leveler/  credit-runner  capdata
 internal/leveler/  credit-runner  capdata2
 internal/leveler/  credit-runner  capdata3
-internal/leveler/autoalloc.go  credit-runner  capbotrule
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
 internal/leveler/early_test.go  credit-runner  sorcstatic
@@ -1646,7 +1637,6 @@ internal/plandata/hireprice.json  credit-runner  w-mercprice
 internal/plandata/hireprice_test.go  credit-runner  w-mercprice
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/plandata/progression-normal.json  credit-runner  act2sancgate
-internal/points/  credit-runner  capbotrule
 internal/points/autoalloc.go  credit-runner  deskpanic
 internal/points/autoalloc.go  credit-runner  planrespecgold
 internal/points/desk.go  credit-runner  deskpanic
@@ -1735,7 +1725,6 @@ internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019c
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019d
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-dualwield
 internal/selfupdate/engine.go  credit-runner  apifields
-internal/skilltree/  credit-runner  capbotrule
 internal/splits/splits.json  credit-runner  act2entry
 internal/splits/splits.json  credit-runner  sweepnight
 internal/sweep/classify.go  credit-runner  sweepnight
@@ -1884,7 +1873,6 @@ internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/vault.js  credit-runner  w-tidy1
 internal/watch/web/vault.json  credit-runner  w-tidy1
-lanes/  credit-runner  laneui-claude
 lanes/MESSAGING.md  credit-runner  lanemsg
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
@@ -1909,8 +1897,6 @@ release/ui-pins.json  credit-runner  ui110-pins
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
-tools/areas/ci.sh  credit-runner  areavault-ci
-tools/areas/ci_test.go  credit-runner  areavault-ci
 tools/backlog/check.py  credit-runner  fixeskey
 tools/backlog/new_task.py  credit-runner  fixeskey
 tools/backlog/test_check.py  credit-runner  fixeskey
@@ -1999,7 +1985,6 @@ tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  lanesfix
-tools/lanes/lanes.tsv  credit-runner  laneui-claude
 tools/lib/portable.sh  credit-runner  portable
 tools/lib/portable.sh  credit-runner  portable2
 tools/lib/portable_test.sh  credit-runner  portable
@@ -2229,7 +2214,6 @@ tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
-ui/CLAUDE.md  credit-runner  laneui-claude
 ui/DEPENDENCIES.md  credit-runner  h264prod-app
 ui/DEPENDENCIES.md  credit-runner  uialsa
 ui/DEPENDENCIES.md  credit-runner  uideps
@@ -2362,7 +2346,6 @@ ui/lib/panels/vault.dart  credit-runner  uipolish2
 ui/lib/panels/vault.dart  credit-runner  uipolish3
 ui/lib/panels/vault.dart  credit-runner  uiqafix
 ui/lib/panels/vault.dart  credit-runner  uivaultart
-ui/lib/panels/vault.dart  credit-runner  uivaultclose
 ui/lib/panels/vault.dart  credit-runner  vaultdetail
 ui/lib/panels/vault.dart  credit-runner  vaultglow
 ui/lib/panels/vault_actions.dart  credit-runner  uipolish2
@@ -2411,8 +2394,6 @@ ui/lib/state/why_model.dart  credit-runner  uipanels2
 ui/lib/theme  credit-runner  uifixes
 ui/lib/theme/tokens.dart  credit-runner  uipolish2
 ui/linux  credit-runner  uilinux2
-ui/linux/CMakeLists.txt  credit-runner  ui110a
-ui/linux/runner/my_application.cc  credit-runner  ui110a
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
 ui/macos/Flutter/Flutter-Debug.xcconfig  credit-runner  h264prod-app
@@ -2436,10 +2417,8 @@ ui/pubspec.yaml  credit-runner  uilinux2
 ui/pubspec.yaml  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uifixes
-ui/test  credit-runner  uitest23
 ui/test/  credit-runner  uireal
 ui/test/a11y_test.dart  credit-runner  uifocus
-ui/test/a11y_test.dart  credit-runner  uivaultclose
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/actions_test.dart  credit-runner  uiact
 ui/test/alerts_test.dart  credit-runner  flalerts
