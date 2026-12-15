@@ -1845,7 +1845,6 @@ ui/lib/app.dart  credit-runner  uilicense
 ui/lib/app.dart  credit-runner  uipanels2
 ui/lib/app.dart  credit-runner  uipolish2
 ui/lib/app.dart  credit-runner  uiquests
-ui/lib/app.dart  credit-runner  uishell
 ui/lib/app.dart  credit-runner  uiwindow
 ui/lib/art  credit-runner  uiart
 ui/lib/art/art_cache.dart  credit-runner  uivaultart
@@ -1862,7 +1861,6 @@ ui/lib/data/models.dart  credit-runner  uicontract16
 ui/lib/data/token.dart  credit-runner  tokenfix
 ui/lib/data/token.dart  credit-runner  uiports
 ui/lib/data/token.dart  credit-runner  uirc
-ui/lib/effects/budget.dart  credit-runner  uishell
 ui/lib/effects/glow.dart  credit-runner  fwvault
 ui/lib/live/action_api.dart  credit-runner  flactions
 ui/lib/live/action_api.dart  credit-runner  uiact
@@ -1939,7 +1937,6 @@ ui/lib/panels/shell.dart  credit-runner  flgates2
 ui/lib/panels/shell.dart  credit-runner  fljournal
 ui/lib/panels/shell.dart  credit-runner  flpanels
 ui/lib/panels/shell.dart  credit-runner  uipolish2
-ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/unlocks.dart  credit-runner  uipanels2
 ui/lib/panels/unlocks.dart  credit-runner  uiunlocks
 ui/lib/panels/vault.dart  credit-runner  fwvault
@@ -1998,7 +1995,6 @@ ui/lib/theme  credit-runner  uifixes
 ui/lib/theme/tokens.dart  credit-runner  uipolish2
 ui/linux  credit-runner  uilinux2
 ui/macos/  credit-runner  uirc
-ui/macos/  credit-runner  uishell
 ui/macos/Flutter/Flutter-Debug.xcconfig  credit-runner  h264prod-app
 ui/macos/Flutter/Flutter-Release.xcconfig  credit-runner  h264prod-app
 ui/macos/Flutter/GeneratedPluginRegistrant.swift  credit-runner  h264prod-app
@@ -2034,7 +2030,6 @@ ui/test/art_test.dart  credit-runner  uiart
 ui/test/art_test.dart  credit-runner  uivaultart
 ui/test/client_test.dart  credit-runner  uicontract16
 ui/test/client_test.dart  credit-runner  uiqafix
-ui/test/effects_budget_test.dart  credit-runner  uishell
 ui/test/fixtures/  credit-runner  uiclient
 ui/test/fixtures/*_real.json  credit-runner  flpanels
 ui/test/fixtures/characters.json  credit-runner  flpanels
@@ -2076,18 +2071,13 @@ ui/test/goldens/macos/shell_*.png  credit-runner  fljournal
 ui/test/goldens/macos/shell_*.png  credit-runner  flpanels
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uipolish2
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uiqafix
-ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uishell
 ui/test/goldens/macos/shell_expanded_1280.png  credit-runner  uipolish2
 ui/test/goldens/macos/shell_expanded_1280.png  credit-runner  uiqafix
-ui/test/goldens/macos/shell_expanded_1280.png  credit-runner  uishell
 ui/test/goldens/macos/shell_focus_ring.png  credit-runner  uipolish2
-ui/test/goldens/macos/shell_focus_ring.png  credit-runner  uishell
 ui/test/goldens/macos/shell_narrow_1000.png  credit-runner  uipolish2
 ui/test/goldens/macos/shell_narrow_1000.png  credit-runner  uiqafix
-ui/test/goldens/macos/shell_narrow_1000.png  credit-runner  uishell
 ui/test/goldens/macos/shell_wide_1600.png  credit-runner  uipolish2
 ui/test/goldens/macos/shell_wide_1600.png  credit-runner  uiqafix
-ui/test/goldens/macos/shell_wide_1600.png  credit-runner  uishell
 ui/test/goldens/macos/vault_  credit-runner  fwvault
 ui/test/goldens/macos/vault_empty.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_error.png  credit-runner  fwvault
@@ -2097,7 +2087,6 @@ ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
 ui/test/health_strip_test.dart  credit-runner  flhealth
 ui/test/health_strip_test.dart  credit-runner  uihero
 ui/test/hero_data_test.dart  credit-runner  uihero
-ui/test/hero_panel_golden_test.dart  credit-runner  uishell
 ui/test/hero_scroll_test.dart  credit-runner  uipolish2
 ui/test/initial_section_test.dart  credit-runner  flgates2
 ui/test/journal_test.dart  credit-runner  fljournal
@@ -2129,13 +2118,11 @@ ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  flsettings
 ui/test/settings_test.dart  credit-runner  uiact
 ui/test/settings_test.dart  credit-runner  uinotice
-ui/test/shell_golden_test.dart  credit-runner  uishell
 ui/test/shell_test.dart  credit-runner  flalerts
 ui/test/shell_test.dart  credit-runner  fljournal
 ui/test/shell_test.dart  credit-runner  flpanels
 ui/test/shell_test.dart  credit-runner  flsettings
 ui/test/shell_test.dart  credit-runner  uiquests
-ui/test/shell_test.dart  credit-runner  uishell
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/token_handshake_test.dart  credit-runner  tokenfix
 ui/test/tripwire_test.dart  credit-runner  uitrip
