@@ -639,6 +639,7 @@
 | ui110d | in-progress | - | `docs/research/mac-ffmpeg-pin-options-2026-12-14.md` | - |
 | ui110e | proposed | - | `release/macos/ffmpeg.manifest`<br>`tools/ffmpeg-pin-check.sh`<br>`tools/ffmpeg-pin-check_test.sh`<br>`docs/research/mac-ffmpeg-ci-step-2026-12-14.md` | - |
 | lanemsg | proposed | - | `lanes/MESSAGING.md` | - |
+| uibuilddoc | proposed | - | `docs/ui-build.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -697,6 +698,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ba2042d32 12-14 22:06 `Merge agent/uibuilddoc: uibuilddoc: ui-build.md describes the ffmpeg manifest as a source pin` (uibuilddoc)
 - 78ba72525 12-14 22:06 `Merge agent/lanemsg: Merge branch 'main' into lanemsg` (lanemsg)
 - d0cf4b81f 12-14 22:03 `Merge branch 'main' into lanemsg` (-)
 - 0801bdd5b 12-14 21:42 `Merge agent/ui110e: Merge branch 'main' into ui110e` (ui110e)
@@ -706,5 +708,4 @@
 - 57182c04d 12-14 21:39 `Merge branch 'main' into ui110a` (-)
 - 39811cb6d 12-14 21:39 `Merge branch 'main' into ui110b` (-)
 - 752ed01da 12-14 21:39 `Merge agent/ui110d: Merge branch 'main' into ui110d` (ui110d)
-- 60807f351 12-14 21:37 `Merge branch 'main' into ui110d` (-)
 <!-- statusgen:end -->

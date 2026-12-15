@@ -47,7 +47,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 976 | 231 | 48 | 5 | 363 | 0 | 329 | 24% | 2026-12-15 | 213 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 977 | 231 | 48 | 5 | 363 | 0 | 330 | 24% | 2026-12-15 | 213 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-10 Backlog and merge tooling | 87 | 46 | 4 | 1 | 13 | 0 | 23 | 53% | 2026-12-15 | 40 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
 | m-19 Watch screen and UI | 161 | 122 | 0 | 2 | 2 | 0 | 35 | 76% | 2026-12-15 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
 | m-15 Town and economy | 70 | 51 | 0 | 0 | 3 | 0 | 12 | 73% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
