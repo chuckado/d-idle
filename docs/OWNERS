@@ -694,7 +694,6 @@ internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/buildlint/  credit-runner  buildlint
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
-internal/combat/  credit-runner  necrocaps2
 internal/combat/act2threat_test.go  pro-runner  act2threat
 internal/combat/aura.go  live-agent  palskills
 internal/combat/auraconds_test.go  live-agent  palskills
@@ -702,7 +701,6 @@ internal/combat/blockedswings_test.go  credit-runner  navstall
 internal/combat/classdata.go  live-agent  barbsmelevers
 internal/combat/classdata.go  live-agent  engagefix
 internal/combat/classdata.go  live-agent  palskills
-internal/combat/classdata/profiles.json  credit-runner  necrocaps2
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  w-barb019d
 internal/combat/classdata/profiles.json  live-agent  barbsmelevers

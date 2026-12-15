@@ -294,7 +294,6 @@
 | wirepin2 | proposed | - | `internal/watch/testdata/contract/`<br>`internal/watch/contract_test.go` | - |
 | goldenslinux | proposed | - | `ui/test/goldens/linux`<br>`ui/test/golden_guard.dart` | - |
 | necrodefault | proposed | - | `internal/plandata/` | - |
-| necrocaps2 | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/` | - |
 | andyrecert2 | proposed | - | `docs/probes/earned-andariel-recert-2026-12-15.md` | - |
 | stageportal | proposed | - | `docs/probes/andariel-stage-portal-2026-12.md` | - |
 | mercfeed | proposed | - | `docs/probes/andariel-merc-feed-2026-12.md` | - |
