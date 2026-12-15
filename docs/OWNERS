@@ -737,7 +737,6 @@ docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-agent-tooling-2026-12-13.md  credit-runner  flutterplugin
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
-docs/research/flutter-windows-linux-plan-2026-12-12.md  credit-runner  uiwinlin
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go

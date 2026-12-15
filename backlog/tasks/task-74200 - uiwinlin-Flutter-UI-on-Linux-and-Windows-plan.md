@@ -1,10 +1,11 @@
 ---
 id: TASK-74200
 title: 'uiwinlin: Flutter UI on Linux and Windows plan'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:01:00Z'
+updated_date: '2026-12-15T21:15:00Z'
 labels:
   - docs
   - research
