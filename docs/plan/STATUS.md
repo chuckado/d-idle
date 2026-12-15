@@ -707,6 +707,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a34e7b19b 12-14 23:09 `Merge agent/goldenslinux: goldens-linux: mark box 3 partial` (goldenslinux)
 - 17bc1db52 12-14 23:04 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
 - ce0f2c474 12-14 23:03 `Merge branch 'main' into verifysweep` (-)
 - dcb138ae8 12-14 23:03 `Merge agent/board-20261214c: Merge branch 'main' into board-20261214c` (board-20261214c)
@@ -716,5 +717,4 @@
 - f36ac3e08 12-14 22:32 `Merge branch 'main' into boardfix` (-)
 - d2a75190f 12-14 22:31 `Merge agent/goldenslinux: Merge branch 'main' into goldenslinux` (goldenslinux)
 - 67af6d2f2 12-14 22:30 `Merge branch 'main' into goldenslinux` (-)
-- f8fe4941f 12-14 22:15 `Merge agent/lanecoord: Merge branch 'main' into lanecoord` (lanecoord)
 <!-- statusgen:end -->
