@@ -347,7 +347,6 @@ cmd/d2scenario/tap_test.go  credit-runner  act2fix3
 cmd/d2scenario/tap_test.go  credit-runner  earnedrogue
 cmd/d2scenario/tap_test.go  credit-runner  tapswitch
 cmd/d2scenario/tapmerc.go  credit-runner  earnedrogue
-cmd/didleapp/install.go  credit-runner  buildstamp
 cmd/didleapp/install.go  credit-runner  uiextract
 cmd/didleapp/install.go  credit-runner  updharden
 cmd/didlebundle  credit-runner  sockpath
@@ -1853,9 +1852,7 @@ tools/backlog/check.py  credit-runner  fixeskey
 tools/backlog/new_task.py  credit-runner  fixeskey
 tools/backlog/test_check.py  credit-runner  fixeskey
 tools/backlog/test_new_task.py  credit-runner  fixeskey
-tools/buildstamp.sh  credit-runner  buildstamp
 tools/buildstamp.sh  credit-runner  nightly-uistamp
-tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  areascheck
 tools/ci/check.sh  credit-runner  backlogsize
@@ -1948,10 +1945,8 @@ tools/linuxsoak-launch.sh  credit-runner  portable2
 tools/linuxsoak-launch_test.sh  credit-runner  nighttools
 tools/linuxsoak-launch_test.sh  credit-runner  portable
 tools/mac  live-agent  maclab
-tools/macapp.sh  credit-runner  buildstamp
 tools/macapp.sh  credit-runner  h264prod-sign
 tools/macapp.sh  credit-runner  uisign
-tools/macapp_test.sh  credit-runner  buildstamp
 tools/macapp_test.sh  credit-runner  h264prod-sign
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
