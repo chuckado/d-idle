@@ -705,6 +705,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 343e7458e 12-14 22:53 `Merge agent/board-20261214b: board: card branch key for the close batch` (board-20261214b)
 - a7c5271c5 12-14 22:33 `Merge agent/boardfix: Merge branch 'main' into boardfix` (boardfix)
 - f36ac3e08 12-14 22:32 `Merge branch 'main' into boardfix` (-)
 - d2a75190f 12-14 22:31 `Merge agent/goldenslinux: Merge branch 'main' into goldenslinux` (goldenslinux)
@@ -714,5 +715,4 @@
 - c2ea5ca5b 12-14 22:10 `Merge agent/uivaultclose: Merge branch 'main' into uivaultclose` (uivaultclose)
 - 29a4c38e9 12-14 22:10 `Merge agent/uitest23: Merge branch 'main' into uitest23` (uitest23)
 - 336fc2d32 12-14 22:10 `Merge agent/uiwirecheck: Merge branch 'main' into uiwirecheck` (uiwirecheck)
-- 6cbce73b6 12-14 22:08 `Merge branch 'main' into uivaultclose` (-)
 <!-- statusgen:end -->
