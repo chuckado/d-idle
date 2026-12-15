@@ -706,6 +706,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7942fc02d 12-14 23:32 `Merge agent/cicheck: cicheck: run areas manifest check in hygiene, ops-link-test in scripts.sh` (cicheck)
 - 3d5c86609 12-14 23:15 `Merge agent/closec: Merge branch 'main' into closec` (closec)
 - e3ee772b8 12-14 23:14 `Merge branch 'main' into closec` (-)
 - a34e7b19b 12-14 23:09 `Merge agent/goldenslinux: goldens-linux: mark box 3 partial` (goldenslinux)
@@ -715,5 +716,4 @@
 - 8345b2f3c 12-14 23:02 `Merge branch 'main' into board-20261214c` (-)
 - 343e7458e 12-14 22:53 `Merge agent/board-20261214b: board: card branch key for the close batch` (board-20261214b)
 - a7c5271c5 12-14 22:33 `Merge agent/boardfix: Merge branch 'main' into boardfix` (boardfix)
-- f36ac3e08 12-14 22:32 `Merge branch 'main' into boardfix` (-)
 <!-- statusgen:end -->
