@@ -22,6 +22,8 @@ owns:
   - "tools/ffmpeg-pin-check_test.sh"
 exclusive: []
 contracts: []
+result: "Pin set to 27fe5328a51d5826a6c946b9005154f1b989d3a6da0b21dd0c0c010eecc8e246 from ONE CI run (didle-release dry run 2, GitHub run 49634849132). Reproducibility across runs not yet checked. Not verified in a notarized app. The pin test uses a placeholder fixture for the refusal case plus one pass case on the real manifest. Offline checks pass (verified offline, not live)."
+evidence: "offline: bash tools/ffmpeg-pin-check.sh and bash tools/ffmpeg-pin-check_test.sh pass on the committed manifest; the hash is the one CI run 49634849132 printed; no live or notarized check"
 ---
 
 ## Description
@@ -32,6 +34,6 @@ Why: the ffmpeg-mac job of the didle-release dry run 2 (GitHub run 49634849132, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 release/macos/ffmpeg.manifest sha256= is 27fe5328a51d5826a6c946b9005154f1b989d3a6da0b21dd0c0c010eecc8e246 (the hash printed by that run), with a comment line citing the run id and date; no other key changes; bash tools/ffmpeg-pin-check.sh and bash tools/ffmpeg-pin-check_test.sh pass
-- [ ] #2 result says the pin is from ONE CI run (reproducibility across runs not yet checked) and not verified in a notarized app
+- [x] #1 release/macos/ffmpeg.manifest sha256= is 27fe5328a51d5826a6c946b9005154f1b989d3a6da0b21dd0c0c010eecc8e246 (the hash printed by that run), with a comment line citing the run id and date; no other key changes; bash tools/ffmpeg-pin-check.sh and bash tools/ffmpeg-pin-check_test.sh pass
+- [x] #2 result says the pin is from ONE CI run (reproducibility across runs not yet checked) and not verified in a notarized app
 <!-- AC:END -->

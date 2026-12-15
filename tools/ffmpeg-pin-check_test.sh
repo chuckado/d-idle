@@ -10,7 +10,10 @@ bad() { "$@" >"$tmp/o" 2>&1 && { echo "FAIL (want error): $*"; fail=1; }; }
 mut() { sed "$1" "$m" > "$tmp/m"; }
 
 ok bash $s
-bad bash $s --require-binary-pin
+# the placeholder must be refused at release time; use a temp copy so this case does not depend on the real pin
+sed "s/^sha256=.*/sha256=REPLACE_WITH_SHA256_OF_THE_BUILT_UNSIGNED_FFMPEG_AFTER_THE_FIRST_DRY_RUN/" "$m" > "$tmp/ph"
+bad bash $s --require-binary-pin "$tmp/ph"
+ok bash $s --require-binary-pin $m
 mut "s/^sha256=.*/sha256=$(printf 'a%.0s' $(seq 64))/"; ok bash $s --require-binary-pin "$tmp/m"
 mut 's/^sha256=.*/sha256=abc/'; bad bash $s "$tmp/m"
 mut 's/^source_sha256=.*/source_sha256=1a4d/'; bad bash $s "$tmp/m"
