@@ -11,6 +11,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'live_support.dart';
+import 'golden_guard.dart';
 
 void main() {
   Future<void> shot(
@@ -30,7 +31,7 @@ void main() {
     );
     await expectLater(
       find.byType(LiveApp),
-      matchesGoldenFile('goldens/${Platform.operatingSystem}/live_$name.png'),
+      osGolden('goldens/${Platform.operatingSystem}/live_$name.png'),
     );
   }
 

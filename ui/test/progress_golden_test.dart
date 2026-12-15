@@ -13,6 +13,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fixtures.dart';
+import 'golden_guard.dart';
 
 void main() {
   testWidgets('progress panel golden', (tester) async {
@@ -59,9 +60,7 @@ void main() {
     );
     await expectLater(
       find.byType(WidgetsApp),
-      matchesGoldenFile(
-        'goldens/${Platform.operatingSystem}/progress_panel.png',
-      ),
+      osGolden('goldens/${Platform.operatingSystem}/progress_panel.png'),
     );
   });
 }
