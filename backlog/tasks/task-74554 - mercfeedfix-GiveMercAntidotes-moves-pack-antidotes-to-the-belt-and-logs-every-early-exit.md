@@ -24,7 +24,7 @@ owns:
   - "internal/d2dcombat/rig_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live (the feed verb and the belt put have never run live). GiveMercAntidotes puts a pack antidote into a free belt box when the input offers BeltPut(id uint32, box int), then feeds; every early exit logs. NEEDS WIRING (patch in the report): the d2d fighter input (d2dinput.Controller) has no BeltPut, so on d2d the log says input has no belt put until it is added. Build-specific: nothing; tests run Sorceress and Paladin."
+result: "merged, NOT verified live: the belt put and the feed verb have never run in a real game. GiveMercAntidotes puts a pack antidote into a free belt box (BeltPut, wired on the d2dcombat Input), then feeds; every early exit logs. Build-specific: nothing; tests run Sorceress and Paladin."
 ---
 
 ## Description
