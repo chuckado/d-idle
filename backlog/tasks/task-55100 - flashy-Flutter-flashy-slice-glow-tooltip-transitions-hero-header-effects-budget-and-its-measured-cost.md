@@ -1,7 +1,7 @@
 ---
 id: TASK-55100
 title: 'flashy: Flutter flashy slice (glow tooltip, transitions, hero header, effects budget) and its measured cost'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T04:34:00Z'

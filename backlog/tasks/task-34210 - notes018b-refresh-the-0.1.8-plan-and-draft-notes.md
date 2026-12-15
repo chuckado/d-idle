@@ -1,7 +1,7 @@
 ---
 id: TASK-34210
 title: 'notes018b: refresh the 0.1.8 plan and draft notes with everything since #2701'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:00:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-22101
 title: 'forkrule: rebase and switch are a standing rule, time-based fork cadence'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T19:00:00Z'

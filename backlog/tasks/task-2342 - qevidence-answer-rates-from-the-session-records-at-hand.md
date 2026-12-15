@@ -1,7 +1,7 @@
 ---
 id: TASK-2342
 title: 'qevidence: answer rates from the session records at hand'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'

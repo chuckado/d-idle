@@ -3,7 +3,7 @@ id: TASK-1532
 title: >-
   fablerev1: adversarial security review of the standalone self-update, orphan
   sweep and token handling
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:19:00Z'
@@ -23,6 +23,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Review doc written: 20 ranked findings (9 important). Top: the published rc release is rejected by every client (channel/tag mismatch, V against the public feed), the real archive layout is refused by the extractor (V), rc cannot move to rc2 or stable (V), a reused pid in a stale state.json blocks background starts (V). Reproduced with throwaway tests (go test -p 1 -run TestZZReview ./internal/didleupdate/ ./cmd/didlebundle/, deleted afterwards). No product code changed. Not verified live (no game, no Windows run)."
+evidence: "docs/reviews/ on origin/main"
+verified: U
 ---
 
 ## Description

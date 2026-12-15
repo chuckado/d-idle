@@ -1,7 +1,7 @@
 ---
 id: TASK-50400
 title: 'mercsell: merc hire route and the vault sell prompt (research)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:30:00Z'

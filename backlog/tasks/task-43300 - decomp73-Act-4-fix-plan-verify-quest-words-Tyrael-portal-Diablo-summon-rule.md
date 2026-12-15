@@ -1,7 +1,7 @@
 ---
 id: TASK-43300
 title: 'decomp73: verify the Act 4 fix plan under the emulator (quest words 26/27, Tyrael portal, Diablo summon rule)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T21:00:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-2950
 title: 'fidissues: upstream tracking issue drafts, one per act (DRAFT HOLD, nothing posted)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T16:40:00Z'

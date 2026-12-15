@@ -1,7 +1,7 @@
 ---
 id: TASK-47300
 title: 'uitk: UI toolkit landscape, is Gio the best way forward'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:55:00Z'

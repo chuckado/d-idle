@@ -1,7 +1,7 @@
 ---
 id: TASK-24310
 title: 'dlreview: dark-launch ledger review proposal 2026-12-08'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T12:00:00Z'

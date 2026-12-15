@@ -1,7 +1,7 @@
 ---
 id: TASK-2000
 title: 'priorartaudit: audit of prior art we found and what we read; register, reading queue, sweep process'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T12:00:00Z'

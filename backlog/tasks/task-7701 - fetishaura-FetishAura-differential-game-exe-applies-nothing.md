@@ -1,7 +1,7 @@
 ---
 id: TASK-7701
 title: 'fetishaura: FetishAura differential (game.exe applies nothing, d2d equal)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T15:00:00Z'

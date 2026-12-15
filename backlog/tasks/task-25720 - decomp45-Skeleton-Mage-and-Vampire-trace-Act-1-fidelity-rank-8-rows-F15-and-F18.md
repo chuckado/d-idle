@@ -1,7 +1,7 @@
 ---
 id: TASK-25720
 title: 'decomp45: Skeleton Mage and Vampire trace (Act 1 fidelity rank 8, rows F15 and F18)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-09T05:08:00Z'
@@ -27,6 +27,7 @@ owns:
   - "tools/emu/sv45_build.sh"
 exclusive: []
 contracts: []
+evidence: "docs/research/decomp45-skmage-vampire-trace.md on origin/main"
 ---
 
 ## Description

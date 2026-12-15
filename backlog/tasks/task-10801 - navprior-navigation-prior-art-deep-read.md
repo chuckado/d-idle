@@ -1,7 +1,7 @@
 ---
 id: TASK-10801
 title: 'navprior: navigation prior-art deep read (Kolbot, SoloPlay, Koolo, d2mapapi)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T20:30:00Z'

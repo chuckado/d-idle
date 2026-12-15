@@ -1,7 +1,7 @@
 ---
 id: TASK-20400
 title: 'gatesb: gate register B (bosses, areas, level plan, difficulty, kits, holds)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T12:00:00Z'

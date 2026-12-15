@@ -1,7 +1,7 @@
 ---
 id: TASK-12200
 title: 'uiaudit: UI audit of the player UI, ranked fixes and wireframe build order'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T21:40:00Z'

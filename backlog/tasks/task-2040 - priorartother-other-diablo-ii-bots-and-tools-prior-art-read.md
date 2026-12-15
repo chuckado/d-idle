@@ -1,7 +1,7 @@
 ---
 id: TASK-2040
 title: 'priorartother: other Diablo II bots and tools, prior art read'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'

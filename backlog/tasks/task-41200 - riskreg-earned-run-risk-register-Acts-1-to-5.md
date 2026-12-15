@@ -1,7 +1,7 @@
 ---
 id: TASK-41200
 title: 'riskreg: earned-run risk register, Acts 1 to 5'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T20:00:00Z'

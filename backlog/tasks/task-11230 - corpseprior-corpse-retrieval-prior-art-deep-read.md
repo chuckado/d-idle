@@ -1,7 +1,7 @@
 ---
 id: TASK-11230
 title: 'corpseprior: corpse retrieval prior-art deep read (Kolbot, SoloPlay, SoloLeveling, Koolo)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T20:30:00Z'

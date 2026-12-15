@@ -1,7 +1,7 @@
 ---
 id: TASK-43800
 title: 'decomp77: the Act 3 quest chain before Travincal and Mephisto (Khalim relics, Cube, Lam Esen, Gidbinn, Golden Bird) under the emulator'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T22:00:00Z'

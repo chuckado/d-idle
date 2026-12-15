@@ -1,7 +1,7 @@
 ---
 id: TASK-44300
 title: 'g1status: 0.1.8 Group 1 status table after decomp72/75/76 and the held integration check'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:00:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-46500
 title: 'nativeuiplan: feasibility plan for a Go-native GPU-drawn UI'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:30:00Z'

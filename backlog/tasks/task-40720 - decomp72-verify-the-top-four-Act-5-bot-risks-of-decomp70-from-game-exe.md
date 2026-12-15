@@ -1,7 +1,7 @@
 ---
 id: TASK-40720
 title: 'decomp72: verify the top four Act 5 bot risks of decomp70 from game.exe, game.exe vs d2d vs bot'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T20:00:00Z'

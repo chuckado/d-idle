@@ -1,7 +1,7 @@
 ---
 id: TASK-19906
 title: 'meleefloor: is 180 max life at clvl 7 the right melee floor of the underground_passage road'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T17:00:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/research/admission-melee-floor-2026-12-08.md"
 exclusive: []
 contracts: []
+evidence: "docs/research/admission-melee-floor-2026-12-08.md on origin/main"
 ---
 
 ## Description

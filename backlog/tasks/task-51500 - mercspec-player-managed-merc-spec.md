@@ -1,7 +1,7 @@
 ---
 id: TASK-51500
 title: 'mercspec: player-managed merc spec and card set'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:30:00Z'

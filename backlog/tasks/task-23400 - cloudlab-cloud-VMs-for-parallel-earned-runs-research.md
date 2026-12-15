@@ -1,7 +1,7 @@
 ---
 id: TASK-23400
 title: 'cloudlab: price cloud VMs for a night of parallel earned runs'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T12:00:00Z'

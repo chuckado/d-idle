@@ -3,7 +3,7 @@ id: TASK-74489
 title: >-
   areamap: area map under the lanes (symref, areagraph, areas.tsv) and the areas
   proposal
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:22:00Z'

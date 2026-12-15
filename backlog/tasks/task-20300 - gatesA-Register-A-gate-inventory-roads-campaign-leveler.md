@@ -1,7 +1,7 @@
 ---
 id: TASK-20300
 title: 'gatesA: Register A gate inventory (roads, campaign, leveler, quest order)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T16:00:00Z'

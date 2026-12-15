@@ -1,7 +1,7 @@
 ---
 id: TASK-1519
 title: 'pr921: review of upstream modding design draft'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T19:58:00Z'
@@ -22,6 +22,7 @@ exclusive: []
 contracts: []
 result: "Draft review of upstream PR 921 (modding design) written to docs/upstream/pr921-modding-review-DRAFT.md with evidence appendix; docs only, not posted, not verified live."
 evidence: "docs/upstream/pr921-modding-review-DRAFT.md evidence appendix (static reading of the PR text and repo docs; no live drill)"
+verified: U
 ---
 
 ## Description

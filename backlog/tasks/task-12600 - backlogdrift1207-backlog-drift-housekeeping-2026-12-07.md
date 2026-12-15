@@ -1,7 +1,7 @@
 ---
 id: TASK-12600
 title: 'backlogdrift1207: backlog drift housekeeping, 28 open tasks closed, report'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T21:45:00Z'

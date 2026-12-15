@@ -1,7 +1,7 @@
 ---
 id: TASK-48600
 title: 'decomp80: Barbarian dual wield, the weapon gate of Frenzy, Double Swing, Double Throw'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T19:00:00Z'

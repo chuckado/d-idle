@@ -1,7 +1,7 @@
 ---
 id: TASK-12300
 title: 'cruftA: fix dead doc links from the 2026-12-07 cruft audit'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T17:00:00Z'

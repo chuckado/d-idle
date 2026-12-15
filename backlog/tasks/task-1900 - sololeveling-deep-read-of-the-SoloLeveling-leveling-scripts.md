@@ -1,7 +1,7 @@
 ---
 id: TASK-1900
 title: 'sololeveling: deep read of the SoloLeveling leveling scripts'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T19:00:00Z'

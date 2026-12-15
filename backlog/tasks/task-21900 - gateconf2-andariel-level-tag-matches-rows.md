@@ -1,7 +1,7 @@
 ---
 id: TASK-21900
 title: 'gateconf2: actgates tags.level text matches the Andariel rows (conflict 4)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T18:00:00Z'

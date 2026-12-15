@@ -1,7 +1,7 @@
 ---
 id: TASK-25600
 title: 'macsoakfinal: record of the final 0.1.5 Mac 8 h soak (M4)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T22:30:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 result: "Mac 8 h soak gate MET for 0.1.5: 48 of 48 samples running, kills 142 to 2844 (about 350 per hour), clvl 3 to 10, 1 death, d2d RSS max 870 MiB, bot RSS 119 to 188 MiB flattening, log rotated, clean stop. Recomputed from the copied samples.log and progress.log; bot log not read, so the death cause and panic lines are U. Offline analysis."
 contracts: []
+evidence: "docs/probes/mac-soak-0.1.5-final-2026-12-08.md on origin/main"
 ---
 
 ## Description

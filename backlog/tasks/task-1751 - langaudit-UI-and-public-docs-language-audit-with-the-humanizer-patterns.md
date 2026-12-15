@@ -1,7 +1,7 @@
 ---
 id: TASK-1751
 title: 'langaudit: UI and public-docs language audit with the humanizer patterns'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:00:00Z'
