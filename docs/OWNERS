@@ -183,8 +183,6 @@ cmd/d2bot/boss.go  credit-runner  stageportalfix
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stageportalfix
 cmd/d2bot/bossstage_test.go  credit-runner  stageportalfix
-cmd/d2bot/charwire.go  credit-runner  vault404
-cmd/d2bot/charwire_gameexe_test.go  credit-runner  vault404
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
@@ -194,7 +192,6 @@ cmd/d2bot/ladder.go  credit-runner  orderproof
 cmd/d2bot/ladder_h264_test.go  credit-runner  h264prod-go
 cmd/d2bot/ladder_test.go  credit-runner  cleanupmed
 cmd/d2bot/ladder_test.go  credit-runner  h264prod-go
-cmd/d2bot/live.go  credit-runner  vault404
 cmd/d2bot/main_test.go  credit-runner  cleanupmed
 cmd/d2bot/mercact2hire_test.go  credit-runner  act2tests
 cmd/d2bot/mercwire.go  credit-runner  bosscap
