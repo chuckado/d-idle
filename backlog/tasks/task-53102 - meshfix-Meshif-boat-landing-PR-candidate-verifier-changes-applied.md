@@ -1,10 +1,11 @@
 ---
 id: TASK-53102
 title: 'meshfix: Meshif boat landing PR candidate, verifier changes applied'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:15:00Z'
+updated_date: '2026-12-15T20:50:00Z'
 labels:
   - d2d
   - upstream-pr
