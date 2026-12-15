@@ -1867,14 +1867,10 @@ ui/lib/live/action_api.dart  credit-runner  uiact
 ui/lib/live/action_api.dart  credit-runner  uiqafix
 ui/lib/live/live_api.dart  credit-runner  flactions
 ui/lib/live/live_api.dart  credit-runner  uiact
-ui/lib/live/live_api.dart  credit-runner  uilive
 ui/lib/live/live_api.dart  credit-runner  uiports
-ui/lib/live/live_app.dart  credit-runner  uilive
-ui/lib/live/live_main.dart  credit-runner  uilive
 ui/lib/live/live_main.dart  credit-runner  uiports
 ui/lib/live/live_view_model.dart  credit-runner  flactions
 ui/lib/live/live_view_model.dart  credit-runner  uifixes
-ui/lib/live/live_view_model.dart  credit-runner  uilive
 ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  flgates2
 ui/lib/main.dart  credit-runner  fwvault
@@ -1910,7 +1906,6 @@ ui/lib/panels/live.dart  credit-runner  flprogress
 ui/lib/panels/live.dart  credit-runner  flvideo
 ui/lib/panels/live.dart  credit-runner  livegame
 ui/lib/panels/live.dart  credit-runner  uifixes
-ui/lib/panels/live.dart  credit-runner  uilive
 ui/lib/panels/live.dart  credit-runner  uipanels2
 ui/lib/panels/live.dart  credit-runner  uipolish3
 ui/lib/panels/live.dart  credit-runner  uiqafix
@@ -1921,7 +1916,6 @@ ui/lib/panels/orders.dart  credit-runner  uipolish3
 ui/lib/panels/progress_panel.dart  credit-runner  flprogress
 ui/lib/panels/progress_panel.dart  credit-runner  uihero
 ui/lib/panels/quest_strip.dart  credit-runner  uiact
-ui/lib/panels/quest_strip.dart  credit-runner  uilive
 ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/quests.dart  credit-runner  uiact
 ui/lib/panels/quests.dart  credit-runner  uipolish2
@@ -2038,9 +2032,7 @@ ui/test/fixtures/commands.json  credit-runner  flpanels
 ui/test/fixtures/history.json  credit-runner  flprogress
 ui/test/fixtures/journal.json  credit-runner  fljournal
 ui/test/fixtures/loadout.json  credit-runner  flpanels
-ui/test/fixtures/log_now.json  credit-runner  uilive
 ui/test/fixtures/points.json  credit-runner  flprogress
-ui/test/fixtures/quests_running.json  credit-runner  uilive
 ui/test/fixtures/vault.json  credit-runner  fwvault
 ui/test/fixtures/vault_grid.json  credit-runner  fwvault
 ui/test/fixtures/vault_item_tipview.json  credit-runner  fwvault
@@ -2054,14 +2046,8 @@ ui/test/goldens/macos  credit-runner  flvideo
 ui/test/goldens/macos  credit-runner  uihero
 ui/test/goldens/macos  credit-runner  uivaultart
 ui/test/goldens/macos/*.png  credit-runner  uipolish3
-ui/test/goldens/macos/live_data.png  credit-runner  uilive
 ui/test/goldens/macos/live_data.png  credit-runner  uiqafix
-ui/test/goldens/macos/live_disconnected.png  credit-runner  uilive
 ui/test/goldens/macos/live_disconnected.png  credit-runner  uiqafix
-ui/test/goldens/macos/live_empty.png  credit-runner  uilive
-ui/test/goldens/macos/live_error.png  credit-runner  uilive
-ui/test/goldens/macos/live_loading.png  credit-runner  uilive
-ui/test/goldens/macos/live_noquests.png  credit-runner  uilive
 ui/test/goldens/macos/live_noquests.png  credit-runner  uiqafix
 ui/test/goldens/macos/live_unlocks_1280.png  credit-runner  uiunlocks
 ui/test/goldens/macos/live_unlocks_800.png  credit-runner  uiunlocks
@@ -2093,9 +2079,6 @@ ui/test/journal_test.dart  credit-runner  fljournal
 ui/test/licenses_test.dart  credit-runner  uilicense
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_fps_test.dart  credit-runner  uivideopolicy
-ui/test/live_golden_test.dart  credit-runner  uilive
-ui/test/live_support.dart  credit-runner  uilive
-ui/test/live_test.dart  credit-runner  uilive
 ui/test/live_test.dart  credit-runner  uiports
 ui/test/live_test.dart  credit-runner  uiqafix
 ui/test/live_unlocks_golden_test.dart  credit-runner  uiunlocks
