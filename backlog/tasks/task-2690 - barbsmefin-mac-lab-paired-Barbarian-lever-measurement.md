@@ -16,6 +16,7 @@ no_milestone: "follows barbsme review"
 branch: agent/barbsmefin
 lane: next
 verified: live
+evidence: "merged via queue #2304 (commit 6528d93, 2026-12-06); verified live"
 result: "Mac-lab rerun of the Barbarian lever cell (clvl 22, seeds 7400 to 7411): A/A 1 0 of 6 kills, A/A 2 2 of 10 (1 death), levers + tpTomeTarget 1 of 9 (0 deaths); chickens per attempt 2.5 / 1.7 / 1.7, crowd-retreat per attempt 0.8 / 2.0 / 4.0, writes after start 0 on every judged seed. Levers are inert on the outcome at this power and the crowd rule fires as designed; the arms ran on three hosts (Windows lab, M4, M1), so noise is larger than the A/A pair alone shows. Verified live on the Mac lab, CHEATED setup, mechanics only. Probe note updated; no code change."
 owns:
   - "docs/probes/barbarian-levers-2026-12-06.md"

@@ -17,6 +17,7 @@ no_milestone: "0.1.10 UI in the downloads; plan card 7"
 branch: agent/dryrunfix
 lane: now
 verified: U
+evidence: "merged via queue #3349 (commit 96c6902, 2026-12-15); not verified live"
 result: "docs only, not changed in any workflow. ui-linux: debian:13 apt step with --no-install-recommends lacks make/gcc (CMake Unix Makefiles generator finds no make program and reports both compilers unset), reproduced in a debian:13 container; fix is build-essential on the apt line. ui-mac/ffmpeg-mac: macos-15 job never acquired a runner (hosted macOS arm64 capacity, annotation in job JSON), GitHub cancelled at 15 min; re-dispatch is likely enough. Not verified in a full flutter build."
 owns:
   - "docs/research/dryrun-1-findings-2026-12-15.md"
