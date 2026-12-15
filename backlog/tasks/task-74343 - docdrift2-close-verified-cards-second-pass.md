@@ -1,10 +1,11 @@
 ---
 id: TASK-74343
 title: 'docdrift2: close verified cards, second pass'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T00:09:00Z'
+updated_date: '2026-12-15T21:21:00Z'
 labels:
   - docs
   - chore
