@@ -1,10 +1,13 @@
 ---
 id: TASK-48300
-title: 'bake-flutter: UI bake-off, the Flutter entry (Live, Vault, Quest board pictures)'
-status: Proposed
+title: >-
+  bake-flutter: UI bake-off, the Flutter entry (Live, Vault, Quest board
+  pictures)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T00:30:00Z'
+updated_date: '2026-12-15T20:47:00Z'
 labels:
   - docs
   - research
