@@ -3,6 +3,7 @@
 .caps.delete:bool
 .caps.restore:bool
 .caps.switch:bool
+.caps.why:string
 .caps:object
 .characters:array
 .characters[].active:bool
