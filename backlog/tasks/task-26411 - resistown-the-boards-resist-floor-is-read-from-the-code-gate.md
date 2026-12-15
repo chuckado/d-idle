@@ -1,10 +1,11 @@
 ---
 id: TASK-26411
 title: 'resistown: the board''s resist floor is read from the code gate'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T13:12:00Z'
+updated_date: '2026-12-15T20:41:00Z'
 labels:
   - bot
   - bot-fix

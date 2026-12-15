@@ -142,7 +142,6 @@
 | winsmoke | proposed | - | `tools/winsoak.sh`<br>`tools/winsoak-win.ps1`<br>`tools/winsoak_test.sh`<br>`docs/process/windows-soak.md`<br>`docs/probes/windows-smoke-2026-12-09.md` | - |
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
-| resistown | proposed | - | `internal/questboard`<br>`data/questboard`<br>`data/gates`<br>`docs/questboard.md` | - |
 | barbsmefin | in-progress | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | nightplan | proposed | - | `docs/probes/night-plan-2026-12-10.md` | - |
 | gatelaunch | in-progress | - | `release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`.github/workflows/didle-release.yml`<br>`backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md` | - |

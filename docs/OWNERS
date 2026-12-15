@@ -463,13 +463,11 @@ data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
 data/darklaunch/route.catacombsMinHealing.json  credit-runner  andfix
 data/darklaunch/town.tripMaxPerHour.json  credit-runner  andfix
 data/ffmpeg  credit-runner  h264prod-go
-data/gates  credit-runner  resistown
 data/gearTiers/barbarian.json  credit-runner  w-barb019
 data/gearTiers/barbarian.json  credit-runner  w-barb019c
 data/gearTiers/barbarian.json  credit-runner  w-barb019d
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
-data/questboard  credit-runner  resistown
 data/questboard/act1.json  credit-runner  deathrules
 data/questboard/act2.json  credit-runner  tyrbot
 data/questboard/act3.json  credit-runner  act34auto
@@ -833,7 +831,6 @@ docs/questboard.md  credit-runner  bosscap
 docs/questboard.md  credit-runner  bosscapneeds
 docs/questboard.md  credit-runner  decisions-apply
 docs/questboard.md  credit-runner  mercplayer
-docs/questboard.md  credit-runner  resistown
 docs/releases/0.1.7-draft.md  credit-runner  trayfix
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
@@ -1716,7 +1713,6 @@ internal/quest/baaldone.go  credit-runner  mercplayer
 internal/quest/hops.go  credit-runner  act3portal
 internal/quest/state.go  credit-runner  radfix
 internal/questboard  credit-runner  deathrules
-internal/questboard  credit-runner  resistown
 internal/questboard/  credit-runner  bosscap
 internal/questboard/  credit-runner  bosscapneeds
 internal/questboard/  credit-runner  mercplayer
