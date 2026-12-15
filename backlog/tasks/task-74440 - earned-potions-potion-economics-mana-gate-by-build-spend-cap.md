@@ -16,6 +16,7 @@ card: "earned-potions"
 branch: agent/earned-potions
 lane: next
 verified: U
+evidence: "merged via queue #3245 (commit a2dae75, 2026-12-14); not verified live"
 result: "Mana gate by build (ManaBuyFor, belt_mana_from_clvl) and town.potionSpendPct 70 visit cap; offline sim only (town rig on real tables), not verified live. Akara stock stays Minor only in the probes (U whether real)."
 owns:
   - "internal/town/shop.go"

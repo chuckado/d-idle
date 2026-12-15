@@ -16,6 +16,7 @@ no_milestone: "act 2 follow-up"
 branch: agent/act2-sorccube
 lane: next
 verified: U
+evidence: "merged via queue #3197 (commit efe113a, 2026-12-13); not verified live"
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/waypoints_test.go"

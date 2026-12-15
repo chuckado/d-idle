@@ -17,6 +17,7 @@ no_milestone: "owner goal: all Act 2 quests"
 branch: agent/tyrbot
 lane: next
 verified: U
+evidence: "merged via queue #3162 (commit d210b88, 2026-12-13); not verified live"
 owns:
   - "data/questboard/act2.json"
   - "internal/questboard/def.go"

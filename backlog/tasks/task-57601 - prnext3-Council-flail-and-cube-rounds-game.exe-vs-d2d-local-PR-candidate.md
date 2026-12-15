@@ -16,6 +16,7 @@ no_milestone: "one-off research note"
 branch: agent/prnext3
 lane: next
 verified: U
+evidence: "merged via queue #2887 (commit 063c02d, 2026-12-11); not verified live"
 owns:
   - "docs/research/prnext3-council-rounds-2026-12-11.md"
   - "docs/upstream/drafts/council-rounds.md"

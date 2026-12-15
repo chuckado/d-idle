@@ -16,6 +16,7 @@ no_milestone: "owner cap fix for 0.1.9"
 branch: agent/land019-p2
 lane: later
 verified: U
+evidence: "merged via queue #3152 (commit 2785bcf, 2026-12-13); not verified live"
 owns:
   - "internal/plandata/"
   - "internal/buildlint/allowlist.json"

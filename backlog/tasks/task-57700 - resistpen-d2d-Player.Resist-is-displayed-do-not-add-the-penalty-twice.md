@@ -16,6 +16,7 @@ no_milestone: "bot-side basis bug, held for the owner decision"
 branch: agent/land019-p6
 lane: later
 verified: U
+evidence: "merged via queue #3160 (commit 2ca3afb, 2026-12-13); not verified live"
 result: "Fixed: d2.Player.ResistShown (set by the d2d reader, V-d2d fixture) makes leveler.RawResists undo the penalty once and ReadinessHero use ResistWithPenalty; the memory backend is unchanged. Tests red at runtime on eb4734b5d, green after. effcfg bfaf8094fdc6 unchanged. B3 (geargate/actgate/power floors vs the shown value) not touched. Not verified live."
 owns:
   - "internal/d2dsrc/resistbasis_test.go"

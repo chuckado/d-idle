@@ -16,6 +16,7 @@ no_milestone: "gate flake fix"
 branch: agent/flakefix
 lane: next
 verified: U
+evidence: "merged via queue #3059 (commit c7403ca, 2026-12-12); not verified live"
 owns:
   - "internal/viewport/stream.go"
   - "internal/viewport/viewport_test.go"

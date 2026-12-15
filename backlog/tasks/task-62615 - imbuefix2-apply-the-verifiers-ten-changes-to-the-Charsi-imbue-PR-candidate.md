@@ -16,6 +16,7 @@ card: "imbuefix2"
 branch: agent/imbuefix
 lane: next
 verified: U
+evidence: "merged via queue #2949 (commit 6820e20, 2026-12-11); not verified live"
 result: "Fork branch didle/imbue-pr2 (private remote): 18f539fa5 oracle, 62f46e63c fix plus test, on upstream 7d2e71db1. Parent 240 of 300 game lines differ, tip 0; six mutants all fail test_drops; ctest 870 of 871 at each commit (test_outdoor needs game data). Oracle rerun is a TODO for the night window; not live-verified; nothing posted."
 owns:
   - "docs/upstream/drafts/imbue-staff-mods.md"

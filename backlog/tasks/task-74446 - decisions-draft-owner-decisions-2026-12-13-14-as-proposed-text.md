@@ -16,6 +16,7 @@ no_milestone: "docs-only proposal for the owner"
 branch: agent/decisions-draft
 lane: next
 verified: U
+evidence: "merged via queue #3254 (commit 7a93daf, 2026-12-14); verified live"
 owns:
   - "docs/research/decisions-draft-2026-12-14.md"
 exclusive: []

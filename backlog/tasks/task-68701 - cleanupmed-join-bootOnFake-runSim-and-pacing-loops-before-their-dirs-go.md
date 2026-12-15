@@ -16,6 +16,7 @@ card: "cleanupmed"
 branch: agent/cleanupmed
 lane: next
 verified: U
+evidence: "merged via queue #3011 (commit c59c48c, 2026-12-12); not verified live"
 owns:
   - "cmd/d2bot/d2dbackend_test.go"
   - "cmd/d2bot/main_test.go"

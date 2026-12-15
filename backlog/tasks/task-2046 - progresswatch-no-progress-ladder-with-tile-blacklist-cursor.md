@@ -17,6 +17,7 @@ no_milestone: "prior art follow-up from priorartother; the coordinator picks the
 branch: agent/progresswatch
 lane: next
 verified: U
+evidence: "merged via queue #3112 (commit 54df8b9, 2026-12-12); not verified live"
 result: "Pure ladder state machine in internal/nav/progresswatch.go (blacklist, random step, cursor drop, restart, in-fight watch, exemptions as data), unwired so no bot behaviour change; offline tests only, not verified live."
 owns:
   - "internal/nav/progresswatch.go"

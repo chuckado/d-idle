@@ -16,6 +16,7 @@ card: "rehearse"
 branch: agent/rehearse
 lane: next
 verified: U
+evidence: "merged via queue #2941 (commit a29024c, 2026-12-11); not verified live"
 result: "Dry rehearsal only, nothing started: sheet commands check out except the Mac soak (not prepared) and roamloop/soakfreeze not yet merged. Not verified live."
 owns:
   - "docs/process/night-rehearsal-2026-12-11.md"

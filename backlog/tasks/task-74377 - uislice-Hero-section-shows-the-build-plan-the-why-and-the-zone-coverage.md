@@ -17,6 +17,7 @@ result: "Connection banner gives per-error advice with Retry, Session keeps erro
 branch: agent/uislice-1
 lane: next
 verified: U
+evidence: "merged via queue #3186 (commit 3e63bea, 2026-12-13); not verified live"
 owns:
   - "ui/"
 exclusive: []

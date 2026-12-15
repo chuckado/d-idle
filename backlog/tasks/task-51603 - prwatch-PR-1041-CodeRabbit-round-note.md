@@ -16,6 +16,7 @@ card: "prwatch"
 branch: agent/prwatch
 lane: next
 verified: U
+evidence: "merged via queue #2829 (commit 0da6f37, 2026-12-11); not verified live"
 owns:
   - "docs/upstream/drafts/baal-credit-pr1041.md"
 exclusive: []

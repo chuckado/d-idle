@@ -16,6 +16,7 @@ card: "padfix"
 branch: agent/padfix
 lane: next
 verified: U
+evidence: "merged via queue #2729 (commit 9da7e94, 2026-12-10); not verified live"
 result: "Pad hop uses classes 192, 304, 305, 306 (table in pads.go), twin = same class nearest within one room, prefers the pad whose twin is nearest the goal, jump measured from beside the pad. Offline sim tests only (Paladin, Sorceress); not verified live."
 owns:
   - "internal/nav/pads.go"

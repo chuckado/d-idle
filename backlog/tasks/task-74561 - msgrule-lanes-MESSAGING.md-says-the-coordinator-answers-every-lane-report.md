@@ -17,6 +17,7 @@ no_milestone: "owner rule 2026-12-15"
 branch: agent/msgrule
 lane: next
 verified: U
+evidence: "merged via queue #3341 (commit 6ec362b, 2026-12-15); not verified live"
 result: "Text only: lanes/MESSAGING.md now has the coordinator answer-every-report rule, the follow-up rule and the nudge line. Nothing to verify live."
 owns:
   - "lanes/MESSAGING.md"

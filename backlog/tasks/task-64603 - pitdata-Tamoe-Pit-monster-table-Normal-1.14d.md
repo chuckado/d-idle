@@ -16,6 +16,7 @@ no_milestone: "docs-only research"
 branch: agent/pitdata
 lane: next
 verified: U
+evidence: "merged via queue #2957 (commit ea719db, 2026-12-11); not verified live"
 result: "docs-only: levels and monstats V dump, XP gap table V, community S; not verified live"
 owns:
   - "docs/sme/pit-tamoe-monsters-normal-2026-12-11.md"

@@ -16,6 +16,7 @@ no_milestone: "held 0.1.9 draft"
 branch: agent/past30gap
 lane: later
 verified: U
+evidence: "merged via queue #2850 (commit 1b33905, 2026-12-11); not verified live"
 owns:
   - "docs/research/farmband-past30-gap-2026-12-10.md"
 exclusive: []

@@ -17,6 +17,7 @@ branch: agent/docdrift2
 lane: next
 result: "Closed 30 cards after a per-criterion read of each owned doc on origin/main (section or line in the Criteria check below); 2 reverted (41600 has WATCH and see-below rows, not OK or FAIL; 43400 names no three questions). Offline, docs only."
 verified: offline
+evidence: "merged via queue #3146 (commit 61f913a, 2026-12-13); not verified live"
 owns:
   - "backlog/tasks/task-25738 - setupfail-Fable-review-of-setup-caused-run-failures-register-causes-first-cards.md"
   - "backlog/tasks/task-27610 - neocheck-0.1.6-Neo-install-and-check-list.md"

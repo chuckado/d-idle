@@ -16,6 +16,7 @@ no_milestone: "rc packaging"
 branch: agent/ui110b
 lane: next
 verified: U
+evidence: "merged via queue #3290 (commit 2663b2b, 2026-12-15); not verified live"
 owns:
   - "cmd/didlebundle/uiapp.go"
   - "cmd/didlebundle/uiapp_test.go"

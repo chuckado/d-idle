@@ -16,6 +16,7 @@ no_milestone: "owner-decided gate evidence 2026-12-10"
 branch: agent/g7synth
 lane: next
 verified: U
+evidence: "merged via queue #2676 (commit f5ac567, 2026-12-10); not verified live"
 owns:
   - "cmd/d2bot/automation_baal_synth_test.go"
   - "docs/probes/baal-unlock-synthetic-2026-12-10.md"

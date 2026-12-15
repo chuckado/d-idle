@@ -18,6 +18,7 @@ branch: agent/g1val
 result: "effcfg hash bfaf8094fdc6 holds, go vet clean, go test -short -p 1 over all packages passes, hygiene-only check and gofmt clean on main 728d019e0. Offline on the worker host, not verified live"
 lane: next
 verified: U
+evidence: "merged via queue #2900 (commit dcf57d2, 2026-12-11); not verified live"
 owns:
   - "docs/probes/group1-main-validation-2026-12-11.md"
 exclusive: []

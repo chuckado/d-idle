@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, paralle
 branch: agent/apisse
 lane: next
 verified: U
+evidence: "merged via queue #3028 (commit 096f84e, 2026-12-12); not verified live"
 result: "Offline only, not live. Most of A3/A10 was already on main (apiadd2: topics hero/glance/orders/vault/quests/alerts, engine block); this card adds the missing piece, glance now fires when the pluggable needs rows change (probe), contract 1.3 (watch.md, config golden), and fixes duplicate topics in the past-the-ring gap list. Test TestNeedsChangeBumpsGlanceTopic (no sleeps). Ship digest unchanged: effcfg --app --check bfaf8094fdc6 before and after."
 owns:
   - "internal/watch/http_view.go"

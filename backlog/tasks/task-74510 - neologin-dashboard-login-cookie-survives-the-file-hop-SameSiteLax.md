@@ -16,6 +16,7 @@ card: "neologin"
 branch: agent/neologin
 lane: next
 verified: U
+evidence: "merged via queue #3285 (commit 7ac4e5c, 2026-12-15); not verified live"
 owns:
   - "internal/watch/serve.go"
   - "internal/watch/rebind_test.go"

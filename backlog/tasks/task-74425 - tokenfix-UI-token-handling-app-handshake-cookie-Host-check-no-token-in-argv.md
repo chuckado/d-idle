@@ -16,6 +16,7 @@ no_milestone: "security review follow-up"
 branch: agent/tokenfix
 lane: next
 verified: U
+evidence: "merged via queue #3230 (commit ecaaa3c, 2026-12-14); not verified live"
 result: "Fixed B1 (app handshake, loopback only), B2 (no token in argv), B3 (derived Strict cookie, Host gate), B5/B6 (launcher cleanup, atomic writes). Go tests and mac.sh check green; no live run, B4/B7/B8 not touched."
 owns:
   - "internal/watch/gate_test.go"

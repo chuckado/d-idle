@@ -16,6 +16,7 @@ card: "winpsfix"
 branch: agent/winfix
 lane: next
 verified: U
+evidence: "merged via queue #2698 (commit ca2be49, 2026-12-10); verified live"
 owns:
   - "tools/winsoak.sh"
   - "tools/winsoak-win.ps1"

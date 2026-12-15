@@ -16,6 +16,7 @@ card: "uisec2"
 branch: agent/uisec2
 lane: next
 verified: U
+evidence: "merged via queue #3252 (commit e0c92f1, 2026-12-14); not verified live"
 owns:
   - "ui/tools/mac.sh"
   - "ui/tools/testkit.sh"

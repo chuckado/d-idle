@@ -18,6 +18,7 @@ no_milestone: "completes box 2 of necrodefault"
 branch: agent/necrotag
 lane: next
 verified: U
+evidence: "merged via queue #3334 (commit 81fbeaa, 2026-12-15); not verified live"
 owns:
   - "internal/plandata/build-necromancer_summoner_normal30.json"
   - "docs/plan/data/build-necromancer_summoner_normal30.json"

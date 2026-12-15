@@ -16,6 +16,7 @@ no_milestone: "docs-only planning"
 branch: agent/morningafter
 lane: next
 verified: U
+evidence: "merged via queue #2961 (commit 5385588, 2026-12-11); not verified live"
 owns:
   - "docs/process/morning-after-2026-12-12.md"
 exclusive: []

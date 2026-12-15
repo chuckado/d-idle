@@ -17,6 +17,7 @@ branch: agent/utcdate
 lane: next
 result: "today is datetime.now(timezone.utc).date() in darklaunch check, docs_hygiene, ownscheck; --today kept; offline tests only, not verified live"
 verified: U
+evidence: "merged via queue #3058 (commit b9860e1, 2026-12-12); not verified live"
 owns:
   - "tools/darklaunch/check.py"
   - "tools/darklaunch/test_check.py"

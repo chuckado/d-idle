@@ -17,6 +17,7 @@ branch: agent/ui110d
 result: "Research doc only, not verified live: no arm64 macOS prebuilt is LGPL-only (evermeet no arm64, osxexperts and martin-riedl GPL, Homebrew GPL); recommends a pinned 9.1 self-build with an unverified minimal configure line; no binary was built or hashed."
 lane: next
 verified: U
+evidence: "merged via queue #3289 (commit 752ed01, 2026-12-15); not verified live"
 owns:
   - "docs/research/mac-ffmpeg-pin-options-2026-12-14.md"
 exclusive: []

@@ -16,6 +16,7 @@ no_milestone: "UI release candidate art track"
 branch: agent/uiart
 lane: next
 verified: U
+evidence: "merged via queue #3180 (commit 819ff79, 2026-12-13); not verified live"
 owns:
   - "ui/lib/panels/vault.dart"
   - "ui/lib/panels/hero_panel.dart"

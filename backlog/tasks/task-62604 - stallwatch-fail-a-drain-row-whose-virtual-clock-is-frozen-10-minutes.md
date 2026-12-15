@@ -16,6 +16,7 @@ no_milestone: "tooling"
 branch: agent/stallwatch
 lane: next
 verified: U
+evidence: "merged via queue #2937 (commit a1294fb, 2026-12-11); not verified live"
 owns:
   - "tools/provingground/stallwatch.sh"
   - "tools/provingground/stallwatch_test.sh"

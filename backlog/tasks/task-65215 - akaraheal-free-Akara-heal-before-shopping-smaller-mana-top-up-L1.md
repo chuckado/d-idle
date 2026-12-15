@@ -17,6 +17,7 @@ branch: agent/akaraheal
 result: "OWNER-VISIBLE bot behaviour change (L1): fewer mana potions bought on a visit whose free Akara heal refilled the mana pool (top-up cut to MPFirst, the belt keeps its floor), heal order unchanged (no extra NPC open). Runtime-red on origin/main, green on tower (internal/town), effcfg hash bfaf8094fdc6 unchanged. Not verified live. Open question: the heal chore threshold (healBelowManaPct 30) is unchanged, a higher one needs a knob decision."
 lane: next
 verified: U
+evidence: "merged via queue #2972 (commit 9ef2964, 2026-12-11); not verified live"
 owns:
   - "internal/town"
 exclusive: []

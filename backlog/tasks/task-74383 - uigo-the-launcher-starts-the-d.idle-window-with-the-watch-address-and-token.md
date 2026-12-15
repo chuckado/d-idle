@@ -16,6 +16,7 @@ no_milestone: "UI RC blockers B1 and B2 (docs/ui-rc.md)"
 branch: agent/uigo
 lane: next
 verified: U
+evidence: "merged via queue #3183 (commit e428863, 2026-12-13); not verified live"
 owns:
   - "cmd/didlebundle/uiapp.go"
   - "cmd/didlebundle/uiapp_test.go"

@@ -17,6 +17,7 @@ card: "macsoakfix2"
 branch: agent/macsoakfix
 lane: next
 verified: U
+evidence: "merged via queue #2772 (commit a968b59, 2026-12-10); not verified live"
 owns:
   - "tools/macsoak.sh"
   - "tools/macsoak_test.sh"

@@ -16,6 +16,7 @@ card: "uitestkit4"
 branch: agent/uitestkit4
 lane: next
 verified: U
+evidence: "merged via queue #3217 (commit ff692f6, 2026-12-13); not verified live"
 owns:
   - "docs/ui-test-howto.md"
   - "docs/ui/window-rc3"

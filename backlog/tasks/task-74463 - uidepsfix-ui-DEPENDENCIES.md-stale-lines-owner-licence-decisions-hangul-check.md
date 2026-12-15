@@ -16,6 +16,7 @@ no_milestone: "docs fix"
 branch: agent/uidepsfix
 lane: next
 verified: U
+evidence: "merged via queue #3267 (commit a4004fe, 2026-12-14); not verified live"
 owns:
   - "ui/DEPENDENCIES.md"
 exclusive: []

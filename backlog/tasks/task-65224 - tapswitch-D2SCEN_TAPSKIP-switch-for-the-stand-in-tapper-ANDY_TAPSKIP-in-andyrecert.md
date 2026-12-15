@@ -16,6 +16,7 @@ card: "tapswitch"
 branch: agent/tapswitch
 lane: next
 verified: U
+evidence: "merged via queue #2985 (commit c8d7589, 2026-12-11); not verified live"
 owns:
   - "cmd/d2scenario/tap.go"
   - "cmd/d2scenario/tap_test.go"

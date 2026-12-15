@@ -17,6 +17,7 @@ no_milestone: "owner rule text change"
 branch: agent/sessioncap
 lane: next
 verified: U
+evidence: "merged via queue #3327 (commit b12e890, 2026-12-15); not verified live"
 result: "AGENTS.md and lanes/coordinator/CLAUDE.md updated; text only, nothing to verify live"
 owns:
   - "AGENTS.md"

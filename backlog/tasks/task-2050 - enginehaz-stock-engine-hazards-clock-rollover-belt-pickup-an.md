@@ -17,6 +17,7 @@ no_milestone: "prior art follow-up from priorartother; the coordinator picks the
 branch: agent/enginehaz
 lane: next
 verified: U
+evidence: "merged via queue #3114 (commit cbe3d27, 2026-12-12); not verified live"
 result: "tools/enginehaz/clockcheck.sh (host uptime vs 2^31 ms, --selftest with fake values) and docs/research/enginehaz-2026-12-05.md (hazards tagged S or U for d2d and Wine). Offline; nothing run on a game, d2d and Wine questions stay U."
 owns:
   - "tools/enginehaz/clockcheck.sh"

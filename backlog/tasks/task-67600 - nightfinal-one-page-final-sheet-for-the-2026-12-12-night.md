@@ -16,6 +16,7 @@ card: "nightfinal"
 branch: agent/nightfinal
 lane: next
 verified: U
+evidence: "merged via queue #2990 (commit c537d83, 2026-12-11); not verified live"
 result: "Docs only, not verified live. Final night sheet: commands in time order, go/no-go, tapskip arms, pause answer (no tool), morning read order, stale list of the older sheet."
 owns:
   - "docs/process/night-final-sheet-2026-12-11.md"

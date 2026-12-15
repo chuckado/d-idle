@@ -18,6 +18,7 @@ branch: agent/councilverify2
 result: "PASS WITH CHANGES (text only) on r2 874a1cc0d: derived-state oracle from FUN_00543a30 reproduces all 211 expect rows; fresh d2d build: after 0, parent 353, r1 9 (noland), mutants 40/69/309/69/96/252; game drop returns 0 exactly on no spot (FUN_00555da0), same as Loot::put; Cube-landed rule not pinned by a row (M6 0). Changes: refresh mutant table, single writer of flail_dropped, wording. Offline (emulator and d2d test on the worker host), not verified live"
 lane: next
 verified: U
+evidence: "merged via queue #2903 (commit 1c74513, 2026-12-11); not verified live"
 owns:
   - "docs/probes/council-rounds-reverification-2026-12-11.md"
   - "docs/probes/data/councilverify2/"

@@ -17,6 +17,7 @@ branch: agent/act2-maggot
 lane: next
 verify: live
 verified: U
+evidence: "merged via queue #3251 (commit dff20b2, 2026-12-14); verified live"
 owns:
   - "internal/nav/exit.go"
   - "internal/nav/transition.go"

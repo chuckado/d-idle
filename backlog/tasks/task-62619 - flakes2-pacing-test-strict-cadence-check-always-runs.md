@@ -16,6 +16,7 @@ no_milestone: "test hardening follow-up"
 branch: agent/flakes2
 lane: next
 verified: U
+evidence: "merged via queue #2950 (commit 5a89107, 2026-12-11); not verified live"
 owns:
   - "cmd/d2dview/pacing_test.go"
   - "backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md"

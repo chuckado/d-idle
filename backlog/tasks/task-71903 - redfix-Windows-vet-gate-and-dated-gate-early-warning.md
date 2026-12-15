@@ -16,6 +16,7 @@ card: "redfix"
 branch: agent/redfix
 lane: next
 verified: U
+evidence: "merged via queue #3057 (commit 56e6bca, 2026-12-12); not verified live"
 result: "GOOS=windows vet and test-compile gate (tools/ci/windows-check.sh, baseline windows-skip.txt, tested) and dated-gate WARN (expiring.py, tested) wired in hygiene, preflight and report.py. Not verified live (no game involved); hash unchanged bfaf8094fdc6."
 owns:
   - "tools/ci/windows-check.sh"

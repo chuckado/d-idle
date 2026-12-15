@@ -16,6 +16,7 @@ card: "tablesrace"
 branch: agent/tablesrace
 lane: next
 verified: U
+evidence: "merged via queue #3082 (commit bbaac2a, 2026-12-12); not verified live"
 owns:
   - "internal/gear/tables.go"
   - "internal/gear/lock_unix.go"

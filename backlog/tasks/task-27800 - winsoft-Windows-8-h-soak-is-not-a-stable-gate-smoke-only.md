@@ -17,6 +17,7 @@ no_milestone: "release candidate"
 branch: agent/winsoft
 lane: next
 verified: U
+evidence: "merged via queue #2664 (commit d72e6db, 2026-12-10); not verified live"
 owns:
   - "release/gates.json"
   - "docs/process/didle-promote-rc-to-stable.md"

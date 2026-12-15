@@ -17,6 +17,7 @@ no_milestone: "read-only audit for the owner"
 branch: agent/uiaudit
 lane: next
 verified: U
+evidence: "merged via queue #3200 (commit 1cf203c, 2026-12-13); not verified live"
 owns:
   - "docs/research/ui-principles-audit-2026-12-13.md"
 exclusive: []

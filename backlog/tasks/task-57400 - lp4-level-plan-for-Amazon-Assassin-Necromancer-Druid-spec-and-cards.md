@@ -16,6 +16,7 @@ no_milestone: "HELD for 0.1.9 Group 2 (docs only; the cards it proposes change p
 branch: agent/lp4
 lane: later
 verified: U
+evidence: "merged via queue #2883 (commit 2780ddf, 2026-12-11); not verified live"
 owns:
   - "docs/research/levelplan-four-classes-2026-12-11.md"
 exclusive: []

@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native UI week one"
 branch: agent/uialerts
 lane: next
 verified: U
+evidence: "merged via queue #3118 (commit 4c3acf1, 2026-12-12); not verified live"
 result: "Read-only Alerts section (nav entry, panel, model on GET /api/alerts re-read on SSE topic alerts); 6 widget tests (stub proof: emptied list fails); mac.sh check green (164 tests); 5 shell goldens regenerated for the new nav entry. Not run against the live bot."
 owns:
   - "ui/lib/panels/alerts.dart"

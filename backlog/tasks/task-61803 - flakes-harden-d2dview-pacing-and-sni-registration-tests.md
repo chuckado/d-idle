@@ -16,6 +16,7 @@ card: "flakes"
 branch: agent/flakes
 lane: next
 verified: U
+evidence: "merged via queue #2933 (commit 7d32d31, 2026-12-11); not verified live"
 owns:
   - "cmd/d2dview/pacing_test.go"
   - "internal/dbusmini/sni/sni_test.go"

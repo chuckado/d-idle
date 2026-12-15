@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native UI week one"
 branch: agent/uisettings
 lane: next
 verified: U
+evidence: "merged via queue #3106 (commit 8c2d957, 2026-12-12); not verified live"
 result: "Read-only Settings panel (ui/lib/panels/settings.dart): connection, version, update status/settings, Check now (POST /api/update/check on click only), config summary; 11 widget tests; mac.sh check green (149 tests). Not run against the live bot. TODO needs Go: channel and data-dir fields."
 owns:
   - "ui/lib/panels/settings.dart"

@@ -16,6 +16,7 @@ no_milestone: "one-off research doc"
 branch: agent/xphour
 lane: next
 verified: U
+evidence: "merged via queue #2927 (commit 6bd9ca0, 2026-12-11); not verified live"
 result: "docs only; model from repo areaxp.csv, kill rate ESTIMATE; not verified live"
 owns:
   - "docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md"

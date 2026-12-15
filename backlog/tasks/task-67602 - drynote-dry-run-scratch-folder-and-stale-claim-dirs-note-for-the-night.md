@@ -16,6 +16,7 @@ card: "drynote"
 branch: agent/drynote
 lane: next
 verified: U
+evidence: "merged via queue #2992 (commit 05e21c5, 2026-12-11); not verified live"
 result: "Note written; claim leak reproduced (SIGPIPE on a piped dry run) and the one-line trap fix tested on a scratch copy, not applied. Not verified live."
 owns:
   - "docs/process/night-dry-runs-note-2026-12-11.md"

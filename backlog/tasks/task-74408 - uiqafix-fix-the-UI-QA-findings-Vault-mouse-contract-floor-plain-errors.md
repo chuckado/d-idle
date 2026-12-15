@@ -16,6 +16,7 @@ no_milestone: "follow-up of the UI QA probe"
 branch: agent/uiqafix
 lane: next
 verified: U
+evidence: "merged via queue #3214 (commit 6d8ae10, 2026-12-13); not verified live"
 result: "Fixed: P1 Vault mouse select (click selects, hover previews, Esc or empty ground clears); P2 contract floor 1.5, plain video errors, arrows work on open, token advice on Live; P3 readiness dupe, grid jump, plain action errors. Marionette on the lab Mac (V): arrows work right after opening Vault, a click selects, Settings has no newer-API hint; Live token text and video words by widget test only. Not done: cells mid-word, Live width at 800, Quests and Orders frames, failed-order dismiss, items count label."
 owns:
   - "ui/lib/data/client.dart"

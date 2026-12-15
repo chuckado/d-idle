@@ -16,6 +16,7 @@ card: "wizfix"
 branch: agent/wizfix
 lane: next
 verified: U
+evidence: "merged via queue #3260 (commit 7570e4f, 2026-12-14); not verified live"
 owns:
   - "cmd/didlebundle/wizard.go"
   - "cmd/didlebundle/webwizard.go"

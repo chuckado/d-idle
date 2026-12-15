@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native UI week one"
 branch: agent/uijournal
 lane: next
 verified: U
+evidence: "merged via queue #3133 (commit c46f968, 2026-12-12); not verified live"
 result: "Read-only Journal section (nav entry, panel, model on GET /api/journal lines newest first, re-read on SSE topic glance because the bot has no journal topic); 5 widget tests (stub proof: unreversed order fails); mac.sh check green (174 tests); 5 shell goldens regenerated on the Mac. Progress sparkline NOT done (it edits the Live view and its goldens). Not run against the live bot."
 owns:
   - "ui/lib/panels/journal.dart"

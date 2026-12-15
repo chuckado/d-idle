@@ -16,6 +16,7 @@ card: "nightsh"
 branch: agent/nightsh
 lane: next
 verified: U
+evidence: "merged via queue #2783 (commit 67e116f, 2026-12-10); not verified live"
 result: "tools/night.sh and tools/night_test.sh pass with fakes (load, late drain, missing macsoakfix refusals); runbook written. Not run against the real lab: U."
 owns:
   - "tools/night.sh"

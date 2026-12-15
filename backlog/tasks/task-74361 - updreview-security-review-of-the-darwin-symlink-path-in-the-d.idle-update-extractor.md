@@ -16,6 +16,7 @@ no_milestone: "one-off security review"
 branch: agent/updreview
 lane: next
 verified: U
+evidence: "merged via queue #3164 (commit 825f35d, 2026-12-13); not verified live"
 owns:
   - "docs/research/updater-symlink-review-2026-12-13.md"
 exclusive: []

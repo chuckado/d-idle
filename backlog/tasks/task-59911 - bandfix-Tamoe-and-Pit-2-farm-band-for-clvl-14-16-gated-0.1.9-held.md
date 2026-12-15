@@ -16,6 +16,7 @@ no_milestone: "0.1.9 held, never queue before the 0.1.8 cut"
 branch: agent/land019-p4
 lane: later
 verified: U
+evidence: "merged via queue #3157 (commit cb1131f, 2026-12-13); not verified live"
 result: "Band tamoe_pit2_late (Tamoe 7, Pit 2 16; clvl 14-16; minLife 126 caster / 168 martial; fallback:true) in both families: a fallback band sorts before the first step whose window holds its first level, so it applies only when Catacombs (caster) or Jail/Catacombs (martial) are excluded; new Band.Fallback field. Test red on the old ordering (4 failures with Catacombs open), green now. Caster at clvl 17 has only the Catacombs row (same as before). effcfg hash 4857ddc3029e (was bfaf8094fdc6). Needs farmgates (agent/w-farmgates2). Not verified live."
 owns:
   - "internal/plandata/farmband.json"

@@ -16,6 +16,7 @@ no_milestone: "docs-only plan for the owner"
 branch: agent/ui110plan
 lane: next
 verified: U
+evidence: "merged via queue #3287 (commit 8510450, 2026-12-15); not verified live"
 owns:
   - "docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md"
 exclusive: []

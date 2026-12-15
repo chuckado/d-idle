@@ -16,6 +16,7 @@ card: "uifixture3"
 branch: agent/uifixture3
 lane: next
 verified: U
+evidence: "merged via queue #3237 (commit 6a247b8, 2026-12-14); not verified live"
 owns:
   - "tools/uishots/fixtures_actions.go"
   - "tools/uishots/fixtures_actions_test.go"

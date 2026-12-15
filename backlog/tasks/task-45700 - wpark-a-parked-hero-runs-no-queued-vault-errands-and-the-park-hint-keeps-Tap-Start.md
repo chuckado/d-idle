@@ -16,6 +16,7 @@ no_milestone: "owner decision 2026-12-10 (park findings #2778)"
 branch: agent/w-park
 lane: next
 verified: U
+evidence: "merged via queue #2878 (commit c0af8e0, 2026-12-11); not verified live"
 controls: none
 owns:
   - "internal/bot/goal.go"

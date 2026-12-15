@@ -16,6 +16,7 @@ no_milestone: "docs-only planning note"
 branch: agent/stack19c
 lane: next
 verified: U
+evidence: "merged via queue #3063 (commit a5a51e7, 2026-12-12); not verified live"
 result: "docs only: 0.1.9 stack order, conflicts, recert plan; nothing built or run live (not verified live)"
 owns:
   - "docs/process/stack-0.1.9-order-2026-12-12.md"

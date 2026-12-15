@@ -16,6 +16,7 @@ no_milestone: "0.1.9 held, never queue before the 0.1.8 cut"
 branch: agent/land019-p7
 lane: later
 verified: U
+evidence: "merged via queue #3161 (commit 0f60479, 2026-12-13); not verified live"
 result: "Two gated Nightmare rows (clvl 38-44 nominal, 38-43 effective) for the one-class families sorceress and paladin, fail closed to the shipped rows; ApplyFarmBand keeps the shipped rows when all bands are gated. Normal rows and the Act 2/3 rows stay disabled (doc). Floors are DISPLAYED (-10 fire/cold/lightning, poison -40; gates.displayed, negatives allowed; zero minima no longer fail negative readings). Hash 13db9790fd1e (was bfaf8094fdc6). Not verified live."
 owns:
   - "internal/plandata/farmband.json"

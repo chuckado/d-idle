@@ -16,6 +16,7 @@ no_milestone: "0.1.7 cut decision page"
 branch: agent/waivers
 lane: next
 verified: U
+evidence: "merged via queue #2907 (commit 24b9f92, 2026-12-11); not verified live"
 owns:
   - "docs/process/cut-0.1.7-waivers-2026-12-11.md"
 exclusive: []

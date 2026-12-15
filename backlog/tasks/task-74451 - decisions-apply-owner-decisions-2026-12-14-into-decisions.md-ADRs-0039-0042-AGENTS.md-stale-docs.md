@@ -16,6 +16,7 @@ no_milestone: "docs-only apply of owner decisions"
 branch: agent/decisions-apply
 lane: next
 verified: U
+evidence: "merged via queue #3257 (commit 731b091, 2026-12-14); not verified live"
 result: "Docs only, not verified live. decisions.md lines, ADR 0039-0043 (proposed), amended-by notes, AGENTS.md blocks, stale fixes; open: ui/tools/gates.sh video scenario, THIRD_PARTY count, data/unlocks Baal row."
 allow-adr: true
 owns:

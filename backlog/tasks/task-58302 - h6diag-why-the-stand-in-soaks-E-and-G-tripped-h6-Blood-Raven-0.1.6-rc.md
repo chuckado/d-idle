@@ -16,6 +16,7 @@ no_milestone: "soak evidence diagnosis"
 branch: agent/h6diag
 lane: next
 verified: U
+evidence: "merged via queue #2902 (commit 1429af8, 2026-12-11); not verified live"
 owns:
   - "docs/probes/soak-h6-blood-raven-2026-12-11.md"
 exclusive: []

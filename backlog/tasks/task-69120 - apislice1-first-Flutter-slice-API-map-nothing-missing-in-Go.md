@@ -16,6 +16,7 @@ no_milestone: "small docs follow-up of apiadd"
 branch: agent/apislice1
 lane: next
 verified: U
+evidence: "merged via queue #3017 (commit 91b958b, 2026-12-12); not verified live"
 owns:
   - "docs/watch.md"
 exclusive: []

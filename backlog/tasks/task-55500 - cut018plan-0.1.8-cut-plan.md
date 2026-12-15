@@ -16,6 +16,7 @@ no_milestone: "docs-only planning card"
 branch: agent/cut018plan
 lane: next
 verified: U
+evidence: "merged via queue #2859 (commit fc41ef2, 2026-12-11); not verified live"
 owns:
   - "docs/process/cut-0.1.8-plan-2026-12-10.md"
 exclusive: []

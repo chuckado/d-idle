@@ -16,6 +16,7 @@ no_milestone: "decomp80 code half, held for 0.1.8/0.1.9"
 branch: agent/w-dualwield
 lane: next
 verified: U
+evidence: "merged via queue #2888 (commit 401e4a7, 2026-12-11); not verified live"
 owns:
   - "internal/gear"
   - "internal/combat/gearcheck.go"

@@ -16,6 +16,7 @@ no_milestone: "docs-only research, no data or code changed"
 branch: agent/stack19map
 lane: later
 verified: U
+evidence: "merged via queue #2921 (commit cac860a, 2026-12-11); not verified live"
 result: "Docs only. Conflict map of the held 0.1.9 branches (mercplayer2, mercprice, barb019c, past30b patch) with the main commit behind each, resolutions rehearsed in a scratch tree (build, vet, tests, buildlint B8 0 new), landing order and chained effcfg hashes (final e34499c23e7b). Not verified live."
 owns:
   - "docs/process/stack-0.1.9-conflict-map-2026-12-11.md"

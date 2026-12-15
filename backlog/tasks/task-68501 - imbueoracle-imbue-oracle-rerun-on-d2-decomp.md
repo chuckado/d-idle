@@ -16,6 +16,7 @@ card: "imbueoracle"
 branch: agent/imbueoracle
 lane: next
 verified: U
+evidence: "merged via queue #3003 (commit af21369, 2026-12-11); not verified live"
 result: "Game side rerun on d2-decomp: 300 lines byte-identical to pn5_imbue.expect, 48 s wall at nice 19. Emulator run, no live game; d2d diff side not rerun."
 owns:
   - "docs/probes/imbue-oracle-rerun-2026-12-11.md"

@@ -17,6 +17,7 @@ branch: agent/handoff3
 result: "Page rewritten (51 lines) from the log at 00:05 EST; night rows 6110 to 6113 found VOID (gear armor.json read error); not verified live, docs only."
 lane: next
 verified: U
+evidence: "merged via queue #3071 (commit 6419ed6, 2026-12-12); not verified live"
 owns:
   - "docs/process/handoff-2026-12-12.md"
 exclusive: []

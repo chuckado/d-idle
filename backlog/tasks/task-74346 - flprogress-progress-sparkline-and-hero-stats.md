@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native UI week one"
 branch: agent/uiprogress
 lane: next
 verified: U
+evidence: "merged via queue #3142 (commit 7853e88, 2026-12-13); not verified live"
 result: "Progress sparkline (xp over /api/history samples; falls back to xpPerHour of /api/hero) plus attributes (hero stats.attrs) and points to spend (/api/hero/points statPoints, skillPoints) in the Live view; /api/hero has no skill list so none shown. 8 widget tests plus a golden regenerated on the Mac; mac.sh check exit 0 (202 tests, format 0 changed, No issues found). M4 smoke: real replies read; /api/history was empty (senses locked) so the sparkline showed the fallback; not rendered against the live bot."
 owns:
   - "ui/lib/panels/progress_panel.dart"

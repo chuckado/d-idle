@@ -16,6 +16,7 @@ card: "vault404"
 branch: agent/vault404
 lane: next
 verified: U
+evidence: "merged via queue #3193 (commit 9efff45, 2026-12-13); not verified live"
 owns:
   - "cmd/d2bot/charwire.go"
   - "cmd/d2bot/live.go"

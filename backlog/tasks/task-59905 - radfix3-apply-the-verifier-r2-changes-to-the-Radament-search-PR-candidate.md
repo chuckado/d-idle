@@ -16,6 +16,7 @@ card: "radfix3"
 branch: agent/radfix3
 lane: next
 verified: U
+evidence: "merged via queue #2923 (commit 0294782, 2026-12-11); not verified live"
 result: "Draft r3 and addendum: verifier r2 changes applied; fork squashed to two commits on upstream fb5e7f041 (test 1561e38da, fix 676cc3570), pushed to the private remote; fresh GCC Debug rebuild: test_radament_search 48 mismatches on the test commit, 0 after the fix, other three tests ok, oracle 864 rows byte-identical. Offline, not verified live"
 owns:
   - "docs/upstream/drafts/radament-search.md"

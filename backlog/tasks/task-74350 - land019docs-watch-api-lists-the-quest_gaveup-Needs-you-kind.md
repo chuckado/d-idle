@@ -16,6 +16,7 @@ no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
 branch: agent/land019-p2
 lane: next
 verified: U
+evidence: "merged via queue #3152 (commit 2785bcf, 2026-12-13); not verified live"
 owns:
   - "docs/watch-api.md"
 exclusive: []

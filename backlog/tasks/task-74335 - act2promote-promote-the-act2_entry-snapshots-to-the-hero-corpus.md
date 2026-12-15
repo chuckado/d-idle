@@ -16,6 +16,7 @@ no_milestone: "act2entry follow-up"
 branch: agent/act2promote
 lane: next
 verified: U
+evidence: "merged via queue #3132 (commit 14fa46f, 2026-12-12); not verified live"
 result: "Corpus sets pal-earned-act2-entry (Paladin seed 3632, job 20261212-141914-2ee3c9-4d4139) and sorc-earned-act2-entry (Sorceress seed 3621, job 20261212-142027-2f46fe-3558e2) promoted with d2splits promote on the fixed runner (writes_after_start 0 read from the run ledger). Lab engine, not the real game."
 owns:
   - "docs/probes/test-characters.md"

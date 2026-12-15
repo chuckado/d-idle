@@ -16,6 +16,7 @@ no_milestone: "CI flake fix"
 branch: agent/cleanupaudit
 lane: next
 verified: U
+evidence: "merged via queue #3002 (commit 528488b, 2026-12-11); not verified live"
 owns:
   - "docs/process/cleanup-order-audit-2026-12-11.md"
 result: "Docs only: ranked table of tests and rigs whose background writers can outlive their TempDir (same shape as the orderflake bug). Static read plus a grep-level scan; no tests run, nothing reproduced."

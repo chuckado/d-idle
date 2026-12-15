@@ -16,6 +16,7 @@ no_milestone: "RC blocker, OFL compliance"
 branch: agent/uilicense
 lane: next
 verified: U
+evidence: "merged via queue #3220 (commit 48dcb36, 2026-12-13); not verified live"
 owns:
   - "ui/pubspec.yaml"
   - "ui/lib/main.dart"

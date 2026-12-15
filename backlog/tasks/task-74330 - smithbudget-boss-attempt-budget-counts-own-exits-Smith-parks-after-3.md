@@ -16,6 +16,7 @@ no_milestone: "held branch, owner decides"
 branch: agent/smithbudget
 lane: next
 verified: U
+evidence: "merged via queue #3124 (commit feb9ba4, 2026-12-12); not verified live"
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/encounters.json"

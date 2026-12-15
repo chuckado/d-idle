@@ -16,6 +16,7 @@ no_milestone: "tooling follow-up"
 branch: agent/longrows
 lane: next
 verified: U
+evidence: "merged via queue #2991 (commit c5d336b, 2026-12-11); not verified live"
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"

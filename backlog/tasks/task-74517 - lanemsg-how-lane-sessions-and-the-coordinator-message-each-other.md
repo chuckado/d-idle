@@ -17,6 +17,7 @@ card: "lanemsg"
 branch: agent/lanemsg
 lane: next
 verified: U
+evidence: "merged via queue #3294 (commit 78ba725, 2026-12-15); not verified live"
 owns:
   - "lanes/MESSAGING.md"
 exclusive: []

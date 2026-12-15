@@ -16,6 +16,7 @@ card: "w-act5"
 branch: agent/w-act5
 lane: next
 verified: U
+evidence: "merged via queue #2870 (commit daf1400, 2026-12-11); not verified live"
 owns:
   - "internal/boss/waves.go"
   - "internal/boss/act5.go"
