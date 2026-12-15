@@ -998,7 +998,6 @@ internal/bot/farmmodel_test.go  credit-runner  earnedpicker
 internal/bot/fieldstall.go  credit-runner  wiredeliv
 internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
-internal/bot/flail_test.go  credit-runner  roamloop
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  act2duriel
 internal/bot/goal.go  credit-runner  act2fix3
@@ -1012,7 +1011,6 @@ internal/bot/goal.go  credit-runner  earnedtrips
 internal/bot/goal.go  credit-runner  farmgates
 internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  navexec
-internal/bot/goal.go  credit-runner  roamloop
 internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
 internal/bot/hellrules_test.go  credit-runner  townbuycure
@@ -1025,7 +1023,6 @@ internal/bot/leveling.go  credit-runner  land019claim
 internal/bot/loop.go  credit-runner  beltrefill
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  probes
-internal/bot/loop.go  credit-runner  roamloop
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/loop.go  credit-runner  wiredeliv
@@ -1101,7 +1098,6 @@ internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  earned-rogue2
 internal/bot/runner.go  credit-runner  navstall
 internal/bot/runner.go  credit-runner  probes
-internal/bot/runner.go  credit-runner  roamloop
 internal/bot/runner.go  credit-runner  smithbudget
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/runner.go  credit-runner  wiredeliv

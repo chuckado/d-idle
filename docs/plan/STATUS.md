@@ -229,7 +229,6 @@
 | potionpol | in-progress | - | `docs/process/potion-spend-policy-proposal-2026-12-11.md` | - |
 | potionq | queued | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
 | stall6111 | queued | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
-| roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
 | soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
 | prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
 | rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
