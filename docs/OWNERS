@@ -680,7 +680,6 @@ docs/process/handoff-2026-12-12.md  credit-runner  69500
 docs/process/handoff-2026-12-12.md  credit-runner  handoff3
 docs/process/lab-lane.md  credit-runner  lanelab
 docs/process/lane-queue-plan.md  credit-runner  laneq
-docs/process/long-rows-switch-2026-12-11.md  credit-runner  longrows
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-after-2026-12-12.md  credit-runner  nightfix
 docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  drynote
@@ -1751,7 +1750,6 @@ tools/night-precheck_test.sh  credit-runner  hashpinops
 tools/night-precheck_test.sh  credit-runner  nightfix
 tools/night-precheck_test.sh  credit-runner  rel019
 tools/night.sh  credit-runner  hashpinops
-tools/night.sh  credit-runner  longrows
 tools/night.sh  credit-runner  nightfix
 tools/night.sh  credit-runner  nightharden
 tools/night.sh  credit-runner  nightprep
@@ -1762,11 +1760,9 @@ tools/night_test.sh  credit-runner  nightprep
 tools/night_test.sh  credit-runner  nightproof
 tools/preflight-local.sh  credit-runner  redfix
 tools/provingground/andyrecert.py  credit-runner  w-barb019d
-tools/provingground/andyrecert.sh  credit-runner  longrows
 tools/provingground/andyrecert.sh  credit-runner  nightharden
 tools/provingground/andyrecert.sh  credit-runner  tapseeds
 tools/provingground/andyrecert.sh  credit-runner  w-barb019d
-tools/provingground/andyrecert_drain_test.sh  credit-runner  longrows
 tools/provingground/andyrecert_drain_test.sh  credit-runner  nightharden
 tools/provingground/andyrecert_drain_test.sh  credit-runner  tapseeds
 tools/provingground/andyrecert_test.py  credit-runner  w-barb019d
