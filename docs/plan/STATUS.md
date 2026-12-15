@@ -191,7 +191,6 @@
 | w-act3 | in-progress | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
 | w-act5 | proposed | - | `internal/boss/waves.go`<br>`internal/boss/act5.go`<br>`internal/boss/waves_test.go`<br>`internal/boss/sim_test.go` | - |
 | wseals | proposed | - | `internal/boss/seals.go`<br>`internal/boss/seals_alive_test.go`<br>`internal/boss/sim_test.go`<br>`internal/boss/act4_test.go` | - |
-| sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
 | wstairs | proposed | - | `internal/boss/summit.go`<br>`internal/boss/summit_test.go`<br>`internal/boss/act45.go` | - |
 | macsoakfix2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | w-tidy1 | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_tidy.mjs`<br>`internal/watch/vaultapi_tidy.go`<br>`docs/automation-unlocks.md` | - |
