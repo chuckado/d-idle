@@ -614,14 +614,13 @@
 | vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
 | laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md`<br>`tools/lanes/lanes.tsv` | - |
-| uiwirecheck | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
+| uiwirecheck | queued | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
 | coordrunbook | proposed | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
 | uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
 | laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
 | lane2-api | proposed | - | `lanes/api/` | - |
 | lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
-| areavault-file | in-progress | - | `lanes/bot/vault/CLAUDE.md`<br>`tools/areas/areafile_test.go` | - |
 | areavault-ci | in-progress | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
 | areavault-pilot | in-progress | - | `docs/probes/area-pilot-vault-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
