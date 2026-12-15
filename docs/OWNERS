@@ -576,7 +576,6 @@ docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-linux-build.md  credit-runner  uialsa
-docs/ui-linux-build.md  credit-runner  uilinux2
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uiwindow
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
@@ -1233,14 +1232,11 @@ ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/video_model.dart  credit-runner  livegame
-ui/linux  credit-runner  uilinux2
 ui/macos/  credit-runner  uirc
 ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.lock  credit-runner  uialsa
-ui/pubspec.lock  credit-runner  uilinux2
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uialsa
-ui/pubspec.yaml  credit-runner  uilinux2
 ui/pubspec.yaml  credit-runner  uirc
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
