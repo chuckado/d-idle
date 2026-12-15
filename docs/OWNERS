@@ -321,7 +321,6 @@ cmd/d2scenario/main.go  credit-runner  sweepnight
 cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/run.go  credit-runner  saveedit
 cmd/d2scenario/run.go  credit-runner  splitpromote
-cmd/d2scenario/run.go  credit-runner  tapswitch
 cmd/d2scenario/saveedit_test.go  credit-runner  saveedit
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/splitwatch.go  credit-runner  splitpromote
@@ -330,10 +329,8 @@ cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/tap.go  credit-runner  act2fix3
 cmd/d2scenario/tap.go  credit-runner  earnedrogue
-cmd/d2scenario/tap.go  credit-runner  tapswitch
 cmd/d2scenario/tap_test.go  credit-runner  act2fix3
 cmd/d2scenario/tap_test.go  credit-runner  earnedrogue
-cmd/d2scenario/tap_test.go  credit-runner  tapswitch
 cmd/d2scenario/tapmerc.go  credit-runner  earnedrogue
 cmd/didleapp/install.go  credit-runner  uiextract
 cmd/didleapp/install.go  credit-runner  updharden
@@ -687,7 +684,6 @@ docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/long-rows-switch-2026-12-11.md  credit-runner  longrows
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-after-2026-12-12.md  credit-runner  nightfix
-docs/process/night-2026-12-11-commands.md  credit-runner  tapswitch
 docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  drynote
 docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  sheetone
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  nightfinal
@@ -1773,7 +1769,6 @@ tools/provingground/andyrecert.py  credit-runner  w-barb019d
 tools/provingground/andyrecert.sh  credit-runner  longrows
 tools/provingground/andyrecert.sh  credit-runner  nightharden
 tools/provingground/andyrecert.sh  credit-runner  tapseeds
-tools/provingground/andyrecert.sh  credit-runner  tapswitch
 tools/provingground/andyrecert.sh  credit-runner  w-barb019d
 tools/provingground/andyrecert_drain_test.sh  credit-runner  longrows
 tools/provingground/andyrecert_drain_test.sh  credit-runner  nightharden
