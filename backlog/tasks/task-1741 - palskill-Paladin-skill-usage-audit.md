@@ -1,7 +1,7 @@
 ---
 id: TASK-1741
 title: 'palskill: Paladin skill usage audit (left and right skill, auras, Zeal, build)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T19:00:00Z'

@@ -11,6 +11,7 @@ updated_date: '2026-12-04T03:19:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 728000
@@ -82,3 +83,5 @@ Go side of milestone M1 of docs/research/macos-bundle-2026-12-03.md. Offline onl
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -1,7 +1,7 @@
 ---
 id: TASK-65208
 title: '66000: gatesdesign2: correct merc wiring facts in farm gates design note'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T19:06:00Z'
@@ -15,12 +15,13 @@ card: "66000"
 no_milestone: "docs correction of a merged note, no initiative"
 branch: agent/gatesdesign2
 lane: next
-verified: V
+verified: U
 result: "docs-only correction, not run live (V: cited lines read on the probe branch and main). Records the mercUp() unknown-as-dead gap."
 owns:
   - "docs/research/farm-gates-extension-design-2026-12-11.md"
 exclusive: []
 contracts: []
+evidence: "docs/research/farm-gates-extension-design-2026-12-11.md on origin/main"
 ---
 
 ## Description

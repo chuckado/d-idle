@@ -9,6 +9,7 @@ updated_date: '2026-12-10T22:00:00Z'
 labels:
   - bot-fix
   - bot
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 4260000
@@ -50,3 +51,5 @@ W-A4WORDS and W-ACT4PORTAL of the 0.1.8 Group 1 plan. Hash unchanged (Go tables 
 - [x] #3 effcfg --app --check prints bfaf8094fdc6
 - [ ] #4 live check drill.act4.hop (CHEATED setup, mechanics only)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

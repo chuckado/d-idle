@@ -1,7 +1,7 @@
 ---
 id: TASK-11800
 title: 'hcmodevars: one system, mode-keyed variables (ADR 0035 and design note)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T21:30:00Z'

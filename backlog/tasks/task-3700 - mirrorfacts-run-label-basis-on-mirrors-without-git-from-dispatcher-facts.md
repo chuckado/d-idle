@@ -9,6 +9,7 @@ updated_date: '2026-12-06T19:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -46,3 +47,5 @@ Why: the Mac lab mirrors the tree without .git, so every ordinary run printed Un
 - [x] #2 runBasis reads it without a git root and verifies the register hash; dirty, off-main, unregistered seed, edited register and edited facts stay Unverified with a reason; two classes tested
 - [x] #3 docs/process/run-labels.md states the residual limits
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T21:56:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 734300
@@ -46,3 +47,5 @@ Why: the offline proof of the nav executor rests on 31 recorded seeds made by `n
 - [x] #3 docs/nav-corpus.md: format, where it lives, how to add seeds, how the gate works, seeds per hour, coverage per act before (31 seeds) and after the first batch if it finished
 - [x] #4 first batch of 100 new seeds started on the M4 with a TTL (job id in the result)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

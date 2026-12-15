@@ -1,7 +1,7 @@
 ---
 id: TASK-7500
 title: 'q31check: does game.exe check the NPC for the 0x31 quest message'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-07T15:00:00Z'

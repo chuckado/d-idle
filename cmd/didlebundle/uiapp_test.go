@@ -7,6 +7,7 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"time"
 )
 
 func uiDeps(t *testing.T, goos string) (deps, string, *[][]string) {
@@ -16,12 +17,12 @@ func uiDeps(t *testing.T, goos string) (deps, string, *[][]string) {
 	d := deps{
 		Exe: filepath.Join(root, "didle"), GOOS: goos, Home: home, Stderr: &bytes.Buffer{},
 		Getenv: func(k string) string {
-			return map[string]string{"XDG_CONFIG_HOME": "", "APPDATA": filepath.Join(home, "AppData")}[k]
+			return map[string]string{"XDG_CONFIG_HOME": "", "DISPLAY": ":0", "APPDATA": filepath.Join(home, "AppData")}[k]
 		},
 		Environ: []string{"A=1"},
-		RunUI: func(name string, args, env []string, dir string) error {
+		RunUI: func(name string, args, env []string, dir string) (<-chan struct{}, error) {
 			runs = append(runs, append(append([]string{name}, args...), env...))
-			return nil
+			return nil, nil
 		},
 	}
 	tok := filepath.Join(root, "data", "watch.token")
@@ -115,10 +116,10 @@ func TestOpenUIFolderBundle(t *testing.T) {
 		os.MkdirAll(filepath.Dir(p), 0o755)
 		os.WriteFile(p, []byte("x"), 0o755) // not an ELF: the library check skips it
 		var gotDir string
-		d.RunUI = func(name string, args, env []string, dir string) error {
+		d.RunUI = func(name string, args, env []string, dir string) (<-chan struct{}, error) {
 			gotDir = dir
 			*runs = append(*runs, append(append([]string{name}, args...), env...))
-			return nil
+			return nil, nil
 		}
 		if !d.openUI("http://127.0.0.1:9", tok) || (*runs)[0][0] != p {
 			t.Fatalf("%s: %v", goos, *runs)
@@ -148,7 +149,7 @@ func TestOpenUIFolderBundle(t *testing.T) {
 			t.Errorf("%s: DIDLE_NO_UI must keep the browser", goos)
 		}
 		d.Getenv = real
-		d.RunUI = func(string, []string, []string, string) error { return os.ErrPermission }
+		d.RunUI = func(string, []string, []string, string) (<-chan struct{}, error) { return nil, os.ErrPermission }
 		if d.openUI("http://127.0.0.1:9", tok) {
 			t.Errorf("%s: a start failure must fall back to the browser", goos)
 		}
@@ -161,5 +162,81 @@ func TestUILibHints(t *testing.T) {
 		if !strings.Contains(m, want) {
 			t.Errorf("message lacks %q: %s", want, m)
 		}
+	}
+}
+
+func linuxUI(t *testing.T, env map[string]string) (deps, string, *[][]string) {
+	d, tok, runs := uiDeps(t, "linux")
+	p := uiAppPathFor(filepath.Dir(d.Exe), "linux")
+	os.MkdirAll(filepath.Dir(p), 0o755)
+	os.WriteFile(p, []byte("x"), 0o755)
+	d.Getenv = func(k string) string { return env[k] }
+	return d, tok, runs
+}
+
+func TestOpenUINeedsDisplay(t *testing.T) {
+	d, tok, runs := linuxUI(t, nil)
+	if d.openUI("http://127.0.0.1:9", tok) || len(*runs) != 0 {
+		t.Fatal("no DISPLAY: the browser must be used and nothing started")
+	}
+	if !strings.Contains(d.Stderr.(*bytes.Buffer).String(), "no graphical session") {
+		t.Errorf("message: %q", d.Stderr)
+	}
+	d, tok, runs = linuxUI(t, map[string]string{"WAYLAND_DISPLAY": "wayland-0"})
+	if !d.openUI("http://127.0.0.1:9", tok) || len(*runs) != 1 {
+		t.Fatal("WAYLAND_DISPLAY alone must allow the window")
+	}
+}
+
+func TestOpenUILiveness(t *testing.T) {
+	env := map[string]string{"DISPLAY": ":0"}
+	run := func(env map[string]string, dies bool) (bool, string) {
+		d, tok, _ := linuxUI(t, env)
+		ch := make(chan struct{})
+		if dies {
+			close(ch)
+		}
+		d.RunUI = func(string, []string, []string, string) (<-chan struct{}, error) { return ch, nil }
+		fire := make(chan time.Time, 1)
+		if !dies {
+			fire <- time.Time{} // the fake clock: the 3 s are up
+		}
+		d.UIGrace = func() <-chan time.Time { return fire }
+		return d.openUI("http://127.0.0.1:9", tok), d.Stderr.(*bytes.Buffer).String()
+	}
+	if ok, msg := run(env, true); ok || !strings.Contains(msg, "closed within 3 seconds") || !strings.Contains(msg, "opening the browser") {
+		t.Errorf("early exit must fall back: %v %q", ok, msg)
+	}
+	if ok, _ := run(env, false); !ok {
+		t.Error("a window alive after the grace period is the UI")
+	}
+	env["DIDLE_UI"] = "app"
+	if ok, msg := run(env, true); !ok || !strings.Contains(msg, "no browser") {
+		t.Errorf("DIDLE_UI=app must not fall back: %v %q", ok, msg)
+	}
+}
+
+func TestUIModeKnob(t *testing.T) {
+	for _, c := range []struct{ ui, no, want string }{
+		{"", "", "auto"}, {"auto", "", "auto"}, {"bogus", "", "auto"}, {"app", "", "app"}, {"APP", "", "app"},
+		{"browser", "", "browser"}, {"app", "1", "browser"}, {"", "1", "browser"},
+	} {
+		got := uiMode(func(k string) string { return map[string]string{"DIDLE_UI": c.ui, "DIDLE_NO_UI": c.no}[k] })
+		if got != c.want {
+			t.Errorf("DIDLE_UI=%q NO_UI=%q: %s want %s", c.ui, c.no, got, c.want)
+		}
+	}
+	d, tok, runs := uiDeps(t, "windows")
+	p := uiAppPathFor(filepath.Dir(d.Exe), "windows")
+	os.MkdirAll(filepath.Dir(p), 0o755)
+	os.WriteFile(p, []byte("x"), 0o755)
+	d.Getenv = func(k string) string { return map[string]string{"DIDLE_UI": "browser"}[k] }
+	if d.openUI("http://127.0.0.1:9", tok) || len(*runs) != 0 {
+		t.Error("DIDLE_UI=browser must not start the window")
+	}
+	d.Getenv = func(k string) string { return map[string]string{"DIDLE_UI": "app"}[k] }
+	os.Remove(p)
+	if !d.openUI("http://127.0.0.1:9", tok) || !strings.Contains(d.Stderr.(*bytes.Buffer).String(), "no bin/didle-ui") {
+		t.Error("DIDLE_UI=app with no app must say so and not open the browser")
 	}
 }

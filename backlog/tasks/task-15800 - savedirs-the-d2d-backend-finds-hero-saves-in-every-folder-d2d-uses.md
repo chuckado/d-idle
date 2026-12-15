@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:40:00Z'
 labels:
   - bot
   - bug
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 735100
@@ -57,3 +58,5 @@ Why: on the owner's MacBook (d.idle 0.1.5) the Characters page said No saves yet
 - [x] #3 the Setup page does not open by itself on a failed or no_save_dir list (node stub-DOM test)
 - [ ] #4 live: on the Mac app the Characters page lists the saved hero
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

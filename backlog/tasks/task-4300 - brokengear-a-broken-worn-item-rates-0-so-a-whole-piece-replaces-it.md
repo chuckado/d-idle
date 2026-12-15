@@ -9,6 +9,7 @@ updated_date: '2026-12-06T21:00:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 739500
@@ -38,3 +39,5 @@ Why: the earned Paladin (seed 2601) fell from defence 58 to 5 between clvl 10 an
 - [x] #1 Broken worn item rated 0, broken pack item never planned (Paladin and Sorceress test)
 - [x] #2 Timeline and cause written in docs/research/earned-defence-collapse-2026-12-06.md
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

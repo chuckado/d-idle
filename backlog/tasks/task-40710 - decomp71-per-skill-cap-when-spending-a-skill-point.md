@@ -1,7 +1,7 @@
 ---
 id: TASK-40710
 title: 'decomp71: per-skill cap when spending a skill point, game.exe vs d2d vs bot'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T19:00:00Z'

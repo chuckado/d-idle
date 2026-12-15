@@ -11,6 +11,7 @@ updated_date: '2026-12-09T21:34:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 25628000
@@ -57,3 +58,5 @@ Why: ADR 0036 items 2 and 6 (the choices are the player's; the hero checks in af
 - [x] #3 Dashboard: GET /api/playcap, Resume route, Needs-you row Parked: waiting for you (launcher notifies once); DOM golden
 - [x] #4 Quest Start tap is the default (quests.autoAll off) confirmed; Grind zone order listed as follow-up
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

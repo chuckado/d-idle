@@ -1,7 +1,7 @@
 ---
 id: TASK-1850
 title: 'monfid2c: static fidelity audit of the late Act 2 monster classes (Normal) against game.exe'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'

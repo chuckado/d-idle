@@ -1,7 +1,7 @@
 ---
 id: TASK-21400
 title: 'gateconf: list where our gate sources disagree, fix the sorc-c row note'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T18:00:00Z'

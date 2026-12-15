@@ -1,14 +1,18 @@
 ---
 id: TASK-74491
-title: 'areavault-knobs: vault knob list moves to internal/env/tuning_vault.go (no value changes)'
-status: In Progress
+title: >-
+  areavault-knobs: vault knob list moves to internal/env/tuning_vault.go (no
+  value changes)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:23:00Z'
+updated_date: '2026-12-15T01:16:00Z'
 labels:
   - bot
   - chore
   - lane-bot
+  - merged-not-verified
 milestone: m-10
 dependencies:
   - TASK-74489
@@ -43,3 +47,5 @@ Why: in the 30 days to 2026-12-14, internal/env/tuning_loot.go was the file outs
 - [x] #3 go run ./tools/knobdump prints byte-identical output before and after (same knobs, same order)
 - [x] #4 go run ./cmd/d2scenario setup-golden prints setup golden ok
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

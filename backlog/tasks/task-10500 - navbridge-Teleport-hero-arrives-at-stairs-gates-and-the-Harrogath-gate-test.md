@@ -11,6 +11,7 @@ updated_date: '2026-12-07T21:01:00Z'
 labels:
   - bot
   - bot-fix
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 734300
@@ -43,3 +44,5 @@ Why: the navact25 tables showed a Teleport hero failing at stairs and both heroe
 - [x] #2 Harrogath gate decided and covered by a test
 - [ ] #3 Live smoke (coordinator)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

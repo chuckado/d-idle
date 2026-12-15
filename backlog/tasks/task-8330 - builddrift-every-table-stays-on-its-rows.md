@@ -9,6 +9,7 @@ updated_date: '2026-12-07T17:05:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 734100
@@ -64,3 +65,5 @@ Why: owner direction 2026-12-07: in game only a skill's level requirement and pr
 - [x] #3 Runtime hard invariant build-drift names the first divergence and never fires on a held point
 - [x] #4 Paladin earned logs (arm A and arm B) checked for drift
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

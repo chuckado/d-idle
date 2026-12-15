@@ -9,6 +9,7 @@ updated_date: '2026-12-06T19:45:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 739100
@@ -49,3 +50,5 @@ Why: the fresh earned Paladin left its worn set on bodies it could have fetched.
 - [x] #3 Per-spot corpse run limit bot.corpseSpotTries (Kolbot style), two-class test
 - [x] #4 Spiral/crowd gear-first run behind dark knob bot.corpseSpiralRun with darklaunch row; ban lifted only for that run
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

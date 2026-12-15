@@ -1,7 +1,7 @@
 ---
 id: TASK-18200
 title: 'sorcbslow: why Sorceress 2722 (sorc-b) was slow, the life-100 road guard'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T08:10:00Z'

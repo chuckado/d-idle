@@ -9,6 +9,7 @@ updated_date: '2026-12-04T04:14:00Z'
 labels:
   - docs
   - research
+  - unverified-live
 milestone: m-8
 dependencies: []
 priority: medium
@@ -50,3 +51,5 @@ Why: milestone M1 of docs/research/macos-bundle-2026-12-03.md needs an arm64 eng
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

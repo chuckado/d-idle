@@ -1,7 +1,7 @@
 ---
 id: TASK-1810
 title: 'vaultstatus: loot.vaultTabs graduation status and open cards'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T14:42:00Z'

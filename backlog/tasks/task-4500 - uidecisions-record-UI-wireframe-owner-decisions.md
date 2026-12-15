@@ -1,7 +1,7 @@
 ---
 id: TASK-4500
 title: 'uidecisions: record UI wireframe owner decisions 2026-12-06'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T22:00:00Z'

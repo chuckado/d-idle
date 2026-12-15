@@ -1,7 +1,7 @@
 ---
 id: TASK-43500
 title: 'campready: campaign readiness table, Act 2 clear to the Act 5 hop'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T21:00:00Z'

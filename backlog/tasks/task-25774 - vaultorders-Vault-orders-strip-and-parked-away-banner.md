@@ -9,6 +9,7 @@ updated_date: '2026-12-10T01:29:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 milestone: m-5
 dependencies: []
 priority: medium
@@ -51,3 +52,5 @@ Why: TODO. Done when: TODO.
 - [x] #3 Keeper.Run while parked traced and the banner says it truthfully
 - [x] #4 DOM goldens: parked, away, running, failed, done, cancelled; lifecycle unit tests on two classes
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

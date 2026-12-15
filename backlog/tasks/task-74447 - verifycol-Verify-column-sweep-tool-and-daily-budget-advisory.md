@@ -9,6 +9,7 @@ updated_date: '2026-12-14T05:03:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 milestone: m-10
 dependencies: []
 priority: medium
@@ -42,3 +43,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 verify_budget.py prints Verify count and 24h growth, exits 1 on growth from a code branch
 - [x] #3 Tests and the dry-run counts doc
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

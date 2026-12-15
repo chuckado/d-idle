@@ -1,7 +1,7 @@
 ---
 id: TASK-2271
 title: 'backlogcfg: turn off the backlog CLI branch scan (new cards in 6 s)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T16:40:00Z'

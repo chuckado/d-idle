@@ -9,6 +9,7 @@ updated_date: '2026-12-07T21:47:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 734200
@@ -40,3 +41,5 @@ Why: the levelgen research (TASK-11070) showed every level is built from LvlPres
 - [x] #3 CI-friendly check mode against a committed ids-only summary (data/navtemplate/failing.json) that fails on a new failure
 - [x] #4 Transition rows cross-checked: rows with no template evidence listed
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T20:10:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -38,3 +39,5 @@ Why: after a chicken by Save and Exit the town portal is gone; BackToField had n
 - [x] #1 ToArea hops via the nearest waypoint on the route for a level without waypoint, falls back to the walk
 - [x] #2 offline tests for the hop and for BackToField without a portal (Paladin and Sorceress)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

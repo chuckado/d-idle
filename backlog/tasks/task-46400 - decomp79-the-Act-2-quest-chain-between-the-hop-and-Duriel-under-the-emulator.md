@@ -1,7 +1,7 @@
 ---
 id: TASK-46400
 title: 'decomp79: the Act 2 quest chain between the hop and Duriel (chests, tombs, Canyon, Staff) under the emulator'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:00:00Z'

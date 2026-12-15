@@ -1,7 +1,7 @@
 ---
 id: TASK-47900
 title: 'ownerbrief: One-page owner brief for cutting stable 0.1.7'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T22:00:00Z'

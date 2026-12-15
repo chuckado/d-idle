@@ -10,6 +10,7 @@ component: watch
 labels:
   - watch
   - bug
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 14100000
@@ -43,3 +44,5 @@ Why: ADR 0034, fights and chores never wait. Done when: the Needs you feed carri
 - [x] #1 A broken weapon gives a feed statement and no need (Paladin and Sorceress)
 - [x] #2 A proposal gives no alert or need; the quest choice still gives its need
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

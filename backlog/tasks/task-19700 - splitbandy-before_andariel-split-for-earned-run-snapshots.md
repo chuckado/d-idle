@@ -8,6 +8,7 @@ created_date: '2026-12-08T14:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 15004200
@@ -39,3 +40,5 @@ Why: the 36 official Andariel cells read Unverified until a played clone before 
 - [x] #1 State split before_andariel in splits.json (when: Blood Raven done, Andariel not done, clvl 18 or more, act 1 town), tracker reads it, tests with two tables
 - [x] #2 docs/splits.md describes the when object
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

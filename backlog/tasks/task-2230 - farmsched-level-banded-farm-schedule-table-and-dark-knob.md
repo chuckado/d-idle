@@ -9,6 +9,7 @@ updated_date: '2026-12-05T20:30:00Z'
 labels:
   - bot
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 802230
@@ -49,3 +50,5 @@ Why: the default Sorceress spends clvl 15 to 20 in fields that pay 3 to 70 XP pe
 - [x] #3 knob leveler.farmSchedule default 1 (no dark row); classes with an active v3 plan unchanged
 - [ ] #4 Proving Ground leveling row off against on, 4 registered seeds (live check, moved to docs/live-checks.md at merge)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

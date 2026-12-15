@@ -1,7 +1,7 @@
 ---
 id: TASK-26410
 title: 'dangerdoc: one page for the danger score arms and the night run order'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T12:00:00Z'

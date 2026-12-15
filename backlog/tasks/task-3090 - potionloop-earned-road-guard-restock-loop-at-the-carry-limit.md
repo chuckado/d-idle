@@ -9,6 +9,7 @@ updated_date: '2026-12-06T20:30:00Z'
 labels:
   - bot
   - bug
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 735000
@@ -41,3 +42,5 @@ Why: earned Paladin runs sat at clvl 19-20 for 1500+ game minutes between town a
 - [x] #1 Offline tests on two classes: clamped floor forgives one potion, unclamped does not, below slack still blocks
 - [ ] #2 Live fresh-Paladin run on the Mac lab clears the guard (writes after start 0)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

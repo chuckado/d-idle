@@ -1,7 +1,7 @@
 ---
 id: TASK-7600
 title: 'act1refresh: Act 1 decomp differentials re-run on upstream main'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T15:00:00Z'

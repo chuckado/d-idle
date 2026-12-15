@@ -9,6 +9,7 @@ updated_date: '2026-12-04T19:00:00Z'
 labels:
   - docs
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000
@@ -63,3 +64,5 @@ Why: the owner approved the edits of docs/research/language-audit-2026-12-04.md.
 - [x] #1 Safe edits and the Windows status fix applied
 - [x] #2 Risky string families reworded with every test and golden updated
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -1,7 +1,7 @@
 ---
 id: TASK-22400
 title: 'hardgates: hardcoded Go gates the gate registers do not list (Den kit floor and 32 more)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T19:00:00Z'

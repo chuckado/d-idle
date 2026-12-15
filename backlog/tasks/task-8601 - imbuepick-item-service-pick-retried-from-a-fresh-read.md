@@ -9,6 +9,7 @@ updated_date: '2026-12-07T17:40:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 735000
@@ -39,3 +40,5 @@ Why: the click imbue flow gave up on the first swallowed pick. Done when: the pi
 - [x] #1 pick retried from a fresh read, proof accepts a moved or renumbered served item
 - [x] #2 fake tests: imbue on two builds, Larzuk sockets, a pick that never lands still fails
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

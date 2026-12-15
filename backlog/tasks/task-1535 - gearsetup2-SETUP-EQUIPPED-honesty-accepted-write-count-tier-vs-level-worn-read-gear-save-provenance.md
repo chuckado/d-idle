@@ -11,6 +11,7 @@ updated_date: '2026-12-03T05:12:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 708000
@@ -60,3 +61,5 @@ Why: the 2026-12-03 Fable review (docs/reviews/solid-methodology-review-2026-12-
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

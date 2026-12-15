@@ -1,7 +1,7 @@
 ---
 id: TASK-27612
 title: 'cloudrecheck: redo cloud sizing and cost for the Andariel recert and the Windows and macOS soaks'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T12:00:00Z'

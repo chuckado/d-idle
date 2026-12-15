@@ -8,6 +8,7 @@ created_date: '2026-12-08T12:00:00Z'
 labels:
   - watch
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 15002200
@@ -42,3 +43,5 @@ Why: the Fighting summary says nothing of the mercenary or the worn gear. Done w
 - [x] #2 fightcheck and fixtures cover Sorceress (full) and Paladin (gear unread)
 - [ ] #3 desk wiring to real merc and gear data (a follow-up card; live check)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

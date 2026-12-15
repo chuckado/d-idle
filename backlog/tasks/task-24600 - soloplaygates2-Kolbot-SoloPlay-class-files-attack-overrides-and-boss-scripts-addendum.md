@@ -1,7 +1,7 @@
 ---
 id: TASK-24600
 title: 'soloplaygates2: Kolbot-SoloPlay class files, attack overrides and boss scripts addendum'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T20:00:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/research/priorart-soloplay-gates-addendum-2026-12-08.md"
 exclusive: []
 contracts: []
+evidence: "docs/research/priorart-soloplay-gates-addendum-2026-12-08.md on origin/main"
 ---
 
 ## Description

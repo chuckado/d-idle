@@ -9,6 +9,7 @@ updated_date: '2026-12-11T00:45:00Z'
 labels:
   - research
   - docs
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 4840000
@@ -40,3 +41,5 @@ The owner wants a natively drawn app window and compares Flutter, Slint and Gio 
 - [x] #3 Measurements recorded: agent time, lines and files, grid render time, binary size, cold start, preview, hard parts, free parts, accessibility, Go core client sketch, licence, agent-friendliness
 - [x] #4 Small source copy and bundled font licences in the repo; leakcheck and preflight clean
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

@@ -16,7 +16,7 @@ ordinal: 68774000
 card: "lanedec-09"
 branch: agent/lanedec-09
 verified: offline
-result: "DECIDED. One workflow with jobs scoped by the lanes a diff touches; a non-blocking ui job first; Go lanes keep the whole-repo job; a ui-only queue class later in the ops repo. Reason: one Go module, and a path-filtered workflow leaves a required check pending. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. The docs/decisions.md line is the coordinator's to file (agents may not edit that file); box 2 stays open until it is filed."
+result: "DECIDED. One workflow with jobs scoped by the lanes a diff touches; a non-blocking ui job first; Go lanes keep the whole-repo job; a ui-only queue class later in the ops repo. Reason: one Go module, and a path-filtered workflow leaves a required check pending. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. Owner reviewed 2026-12-14 (one by one, relayed by the coordinator): KEPT, with a note: the non-blocking ui job gets a set point where it becomes REQUIRED. Criterion (no calendar date): 20 consecutive green runs of the ui job on main over at least 7 days, no red or cancelled run in between; then card uici-required (TASK-74504) removes continue-on-error. The 20 is the proposal's value for the owner's N. The docs/decisions.md line is drafted in docs/research/lanes-decisions-lines-draft-2026-12-14.md for the owner to check; the coordinator files it (agents may not edit that file); box 2 stays open until it is filed. FILED 2026-12-14 by card lanesfile (TASK-74506): docs/decisions.md index line, approved by the owner as written."
 evidence: "grep -l flutter .github/workflows: no file; ci.yml test job skips docs and cards by a regex that does not list ui/; GitHub docs on skipped required checks (read 2026-12-14)."
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"
@@ -33,5 +33,5 @@ Why: structural decision 09 of the lane split (answered by the owner on 2026-12-
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The owner's answer is written in result: with its date and source (chat or popup)
-- [ ] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
+- [x] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
 <!-- AC:END -->

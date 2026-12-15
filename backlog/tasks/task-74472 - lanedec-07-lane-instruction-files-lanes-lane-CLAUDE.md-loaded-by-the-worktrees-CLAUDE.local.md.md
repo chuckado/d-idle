@@ -16,7 +16,7 @@ ordinal: 68772000
 card: "lanedec-07"
 branch: agent/lanedec-07
 verified: offline
-result: "DECIDED. One committed lane file at lanes/<lane>/CLAUDE.md, imported by the lane worktree's gitignored CLAUDE.local.md; sessions start at the worktree root; ui/CLAUDE.md is one import line. Reason: a lane is many directories and CLAUDE.local.md is the one per-worktree file. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. The docs/decisions.md line is the coordinator's to file (agents may not edit that file); box 2 stays open until it is filed."
+result: "DECIDED. One committed lane file at lanes/<lane>/CLAUDE.md, imported by the lane worktree's gitignored CLAUDE.local.md; sessions start at the worktree root; ui/CLAUDE.md is one import line. Reason: a lane is many directories and CLAUDE.local.md is the one per-worktree file. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. Owner reviewed 2026-12-14 (one by one, relayed by the coordinator): KEPT: lanes/<lane>/CLAUDE.md imported through the worktree's CLAUDE.local.md. The docs/decisions.md line is drafted in docs/research/lanes-decisions-lines-draft-2026-12-14.md for the owner to check; the coordinator files it (agents may not edit that file); box 2 stays open until it is filed. FILED 2026-12-14 by card lanesfile (TASK-74506): docs/decisions.md index line, approved by the owner as written."
 evidence: "Claude Code 2.1.328, throwaway repo, headless runs: root start loads CLAUDE.md and the CLAUDE.local.md import; a subdirectory start does not load the import; nested ui/CLAUDE.md loads when a file under ui/ is read."
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"
@@ -33,5 +33,5 @@ Why: structural decision 07 of the lane split (answered by the owner on 2026-12-
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The owner's answer is written in result: with its date and source (chat or popup)
-- [ ] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
+- [x] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
 <!-- AC:END -->

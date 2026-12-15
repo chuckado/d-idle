@@ -1,14 +1,18 @@
 ---
 id: TASK-74490
-title: 'areavault-rules: import rules for the closed area bot/vault with a shrinking allow list'
-status: In Progress
+title: >-
+  areavault-rules: import rules for the closed area bot/vault with a shrinking
+  allow list
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:23:00Z'
+updated_date: '2026-12-15T00:40:00Z'
 labels:
   - ops
   - chore
   - lane-ops
+  - merged-not-verified
 milestone: m-10
 dependencies:
   - TASK-74489
@@ -41,3 +45,5 @@ Why: a chunk is only a chunk while its edges are known. Step (a test and two dat
 - [x] #3 Adding an import of d2lod-bot/internal/vaultkeep to a file of internal/combat makes it fail and name the edge (rule 2)
 - [x] #4 Deleting the import behind an allow.tsv line without deleting the line makes it fail (the list only shrinks)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

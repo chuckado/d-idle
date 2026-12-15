@@ -9,6 +9,7 @@ updated_date: '2026-12-06T18:00:00Z'
 labels:
   - docs
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -38,3 +39,5 @@ Why: owner decision 2026-12-06 on run labels needs its index line and glossary t
 - [x] #1 decisions.md has the two 2026-12-06 bullets
 - [x] #2 GLOSSARY.md defines Unverified, Verified, Earned, OFFICIAL/EXPLORATORY
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

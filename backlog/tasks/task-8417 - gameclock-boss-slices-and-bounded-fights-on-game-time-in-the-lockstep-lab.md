@@ -9,6 +9,7 @@ updated_date: '2026-12-07T17:20:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 841700
@@ -50,3 +51,5 @@ Why: the boss runner reads its retreat line between Attack slices, and the slice
 - [x] #3 Test: boss runner check cadence equal in game time at 1x and 10x, Paladin and Sorceress rows; product path identical at 1x
 - [x] #4 Audit table and pace of earlier measurements in docs/probes/wallclock-vs-gameclock-2026-12-07.md
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

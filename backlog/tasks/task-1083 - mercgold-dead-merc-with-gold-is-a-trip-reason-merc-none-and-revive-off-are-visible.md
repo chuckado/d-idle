@@ -11,6 +11,7 @@ updated_date: '2026-11-28T00:38:00Z'
 labels:
   - bot
   - bug
+  - unverified-live
 milestone: m-15
 dependencies: []
 priority: medium
@@ -42,3 +43,5 @@ Problem 2 of the sandbox postdeploy audit. Done when the above hold.
 - [x] #2 no merc and revive-off are visible in log, status and /api/explain
 - [x] #3 live checklist written; paid Act 1 hire and Blood Raven start reported as not done
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

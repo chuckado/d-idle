@@ -1,7 +1,7 @@
 ---
 id: TASK-45500
 title: 'decomp78: the Gidbinn (Blade of the Old Religion) guardian pack, drop rule and hand-in, game.exe vs d2d vs bot'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:00:00Z'

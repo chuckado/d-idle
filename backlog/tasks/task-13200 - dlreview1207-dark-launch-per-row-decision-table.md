@@ -1,7 +1,7 @@
 ---
 id: TASK-13200
 title: 'dlreview1207: dark-launch per-row decision table'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T20:00:00Z'

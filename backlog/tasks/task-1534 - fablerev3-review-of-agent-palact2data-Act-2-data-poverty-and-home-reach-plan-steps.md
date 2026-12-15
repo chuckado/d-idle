@@ -3,7 +3,7 @@ id: TASK-1534
 title: >-
   fablerev3: review of agent/palact2data (Act 2 data, poverty and home-reach
   plan steps)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:23:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Review of agent/palact2data written: 3 important findings (Acts [1,2] picks unreachable Act 2 areas from Act 1 and ends in a no-target slice from clvl 24; Act 2 kit floor and no-portal floor point a Paladin at Sewers 2; tombs slice unreachable), 6 nits. Touched-package tests of the branch green on the worker host; three probe tests run in a scratch worktree. Docs only, not verified live."
 evidence: "docs/reviews/palact2data-review-2026-12-03.md"
+verified: U
 ---
 
 ## Description

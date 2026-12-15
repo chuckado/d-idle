@@ -9,6 +9,7 @@ updated_date: '2026-12-07T17:10:00Z'
 labels:
   - bot
   - bot-fix
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 734000
@@ -52,3 +53,5 @@ Why: the earned Sorceress (seed 2710) died to the Dark Ones at Andariel in all t
 - [x] #3 Restock visit at the arrival also goes when healing potions are under pullMinPotions (two classes tested)
 - [ ] #4 Arena A/B (A/A first, 8 registered seeds, kit below T18) and a live earned re-run show the effect
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

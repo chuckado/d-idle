@@ -9,6 +9,7 @@ updated_date: '2026-12-09T16:26:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 25616000
@@ -46,3 +47,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 The Journey and strip empty state reads No quest available plus the next unlock, unchanged by mode or pause
 - [x] #3 Goldens for level, prerequisite, act and all-done cases, two classes
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

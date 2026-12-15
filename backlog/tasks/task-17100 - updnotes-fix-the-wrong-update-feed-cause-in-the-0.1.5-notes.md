@@ -9,6 +9,7 @@ updated_date: '2026-12-08T00:30:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -42,3 +43,5 @@ Why: the update-path design found the standalone app never used the retired feed
 - [x] #1 Wrong cause removed from the 0.1.5 notes, CHANGELOG, README, release.json and banners
 - [x] #2 release.json valid and go test ./release/... passes
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

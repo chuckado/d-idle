@@ -8,6 +8,7 @@ created_date: '2026-12-10T14:00:00Z'
 labels:
   - ops
   - drill
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 26101100
@@ -37,3 +38,5 @@ Run the new update drill against the real 0.1.5 and 0.1.6 draft assets on Linux 
 - [x] #1 drill run against the real 0.1.5 bundle and 0.1.6 signed assets, outcome per assertion recorded
 - [x] #2 script bugs found are fixed (rc channel, old bundle without the override)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

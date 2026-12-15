@@ -9,6 +9,7 @@ updated_date: '2026-12-07T18:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: low
 ordinal: 736000
@@ -45,3 +46,5 @@ Why: the cruft audit (ops repo docs/audits/cruft-2026-12-07.md, item 1.20 and se
 - [x] #1 docs_hygiene.py fails on dead links/anchors, banner links to nowhere and stale generated blocks, warns on overdue dark-launch rows and orphan docs
 - [x] #2 Wired into check.sh --hygiene-only, tests with fixture trees for each rule, documented in docs/process/docs-hygiene.md
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -16,7 +16,7 @@ ordinal: 68767000
 card: "lanedec-02"
 branch: agent/lanedec-02
 verified: offline
-result: "DECIDED. Not split now: whether api gets its own session is decided after the ui pilot, with the pilot-window numbers (rule of thumb: 60 % of api branches staying inside api for two weeks). Reason: api and bot is the most crossed seam today. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. The docs/decisions.md line is the coordinator's to file (agents may not edit that file); box 2 stays open until it is filed."
+result: "DECIDED. Not split now: whether api gets its own session is decided after the ui pilot, with the pilot-window numbers (rule of thumb: 60 % of api branches staying inside api for two weeks). Reason: api and bot is the most crossed seam today. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. Owner reviewed 2026-12-14 (one by one, relayed by the coordinator): KEPT: the api and bot split is decided after the pilot. The docs/decisions.md line is drafted in docs/research/lanes-decisions-lines-draft-2026-12-14.md for the owner to check; the coordinator files it (agents may not edit that file); box 2 stays open until it is filed. FILED 2026-12-14 by card lanesfile (TASK-74506): docs/decisions.md index line, approved by the owner as written."
 evidence: "lanegraph.py section 6: 121 of 311 branches that touch api stay inside it; api+bot 142 branches in 30 days; 10 of 14 since 2026-12-11."
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"
@@ -33,5 +33,5 @@ Why: structural decision 02 of the lane split (answered by the owner on 2026-12-
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The owner's answer is written in result: with its date and source (chat or popup)
-- [ ] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
+- [x] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
 <!-- AC:END -->

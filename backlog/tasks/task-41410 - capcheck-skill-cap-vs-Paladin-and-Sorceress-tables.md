@@ -1,7 +1,7 @@
 ---
 id: TASK-41410
 title: 'capcheck: Paladin and Sorceress plan tables of the 0.1.6 rc against the per-skill cap'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T19:00:00Z'

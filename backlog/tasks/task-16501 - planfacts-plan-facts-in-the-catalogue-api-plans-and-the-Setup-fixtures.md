@@ -8,6 +8,7 @@ created_date: '2026-12-08T05:07:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 15001000
@@ -46,3 +47,5 @@ Why: build pages redesign card 1 (docs/research/ui-build-pages-review-2026-12-07
 - [x] #2 /api/plans lists vetted plans first with default on the first, community orders apart; /api/hero plan carries facts
 - [x] #3 The fixture viewer serves /api/plans and the game check for Sorceress and Paladin
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

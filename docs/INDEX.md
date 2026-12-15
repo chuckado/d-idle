@@ -54,6 +54,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0041-play-time-cap-ab.md](adr/0041-play-time-cap-ab.md): 0041: Play-time cap, A/B in the tester evening
 - [0042-softcore-boss-room-reflex.md](adr/0042-softcore-boss-room-reflex.md): 0042: Softcore boss-room reflex: potion, portal, then accept the death
 - [0043-ui-cpu-gate-with-video.md](adr/0043-ui-cpu-gate-with-video.md): 0043: UI CPU gate while the live video plays
+- [0044-lanes-first-revision.md](adr/0044-lanes-first-revision.md): 0044: Lanes, first revision: work is split by path into session lanes
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -851,7 +852,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-build.md](ui-build.md): Building and measuring ui/ (the Flutter window) (status: current (card uisdk, TASK-69108, first slice). Plan: flutter-app-week-one-plan. Tags: V = run on the lab...)
 - [ui-design-system.md](ui-design-system.md): d.idle watch UI design system (TASK-228, uidesign) (status: accepted design (user decisions 2026-11-09 in section 13), being implemented in small PRs (section 15)....)
 - [ui-go-side.md](ui-go-side.md): d.idle window: Go side (launcher) (status: current, 2026-12-13 (card uigo). Closes RC blockers B1 and B2 of docs/ui-rc.md. Tags: V = test run, S =...)
-- [ui-linux-build.md](ui-linux-build.md): Building the Flutter UI on Linux x86_64 (status: prepared, nothing built (card uilinux, TASK-74457). Plan: ui-all-platforms-scope-2026-12-14 card 2. Tags:...)
+- [ui-linux-build.md](ui-linux-build.md): Building the Flutter UI on Linux x86_64 (status: built and run once under Xvfb on the worker host (card uilinux2, TASK-74460); prepared by card uilinux,...)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
 - [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: re-derived 2026-12-13 (card uirc2) from origin/main b36379383; first written by card uirc. Tags: V = read...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
@@ -1167,6 +1168,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [coordinator-efficiency.md](process/coordinator-efficiency.md): Coordinator efficiency checklist (status: current (TASK-310; source: docs/research/project-review-2026-11-10.md section 6 and...)
 - [coordinator-handoff-2026-12-10.md](process/coordinator-handoff-2026-12-10.md): Coordinator handoff, 2026-12-10 evening (d.idle autonomous coordinator) (status: written 18:30 EST 2026-12-10 for a fresh session or the watchdog copy. Distilled from the running log...)
 - [coordinator-handoff-2026-12-11.md](process/coordinator-handoff-2026-12-11.md): Coordinator handoff, 2026-12-11 (d.idle autonomous coordinator, restart at 04:00 EST) (status: written about 04:15 EST 2026-12-11 after the coordinator session restarted at 04:00 and lost its agents....)
+- [coordinator-runbook.md](process/coordinator-runbook.md): Coordinator runbook (status: current, first revision of the lane layout (ADR 0044, owner 2026-12-14). Source:...)
 - [credit.md](process/credit.md): Credit for work carried upstream (status: current (card creditkit, approved by the maintainer 2026-11-02).)
 - [cut-0.1.7-commands-2026-12-10.md](process/cut-0.1.7-commands-2026-12-10.md): 0.1.7 stable cut: owner command list (2026-12-10) (status: command list, nothing in it was run by the agent beyond the checks marked V. Plan:...)
 - [cut-0.1.7-evidence-collection-2026-12-10.md](process/cut-0.1.7-evidence-collection-2026-12-10.md): 0.1.7 cut: evidence collection checklist (2026-12-10) (status: checklist for the coordinator, 2026-12-11 morning; nothing in it was run by the author. Tags: V = read in...)

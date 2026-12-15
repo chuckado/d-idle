@@ -1,0 +1,14 @@
+.alerts:array
+.notifications.background:string
+.notifications.browser:string
+.notifications:object
+.open:bool
+.outbound.consent:string
+.outbound.enabled:bool
+.outbound:object
+.price:number
+.schema:string
+.seq:number
+.teaser:string
+.title:string
+:object

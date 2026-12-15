@@ -8,6 +8,7 @@ created_date: '2026-12-08T14:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 15004300
@@ -38,3 +39,5 @@ Why: the 36 official Andariel cells read Unverified until a played clone before 
 - [x] #1 d2splits promote with manifest, hash and results.json checks and refusals, tests for two classes
 - [x] #2 test-heroes.md 3a documents the command
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

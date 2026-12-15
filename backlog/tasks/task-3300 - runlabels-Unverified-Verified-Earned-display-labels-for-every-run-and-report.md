@@ -9,6 +9,7 @@ updated_date: '2026-12-06T22:30:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 3300000
@@ -45,3 +46,5 @@ Why: owner decision 2026-12-06 replaces the run words with Unverified, Verified 
 - [x] #3 tests: Verified kit run, Earned fresh run, Unverified cheated or unregistered, OFFICIAL axis orthogonal
 - [x] #4 definition docs updated (labels-and-claims, cheats); AGENTS.md, decisions, ADRs, GLOSSARY untouched
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

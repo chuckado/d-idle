@@ -1,7 +1,7 @@
 ---
 id: TASK-1870
 title: 'act2matrix: Act 2 fidelity matrix rows, combined chart, open items, night plan, bot cards'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T13:00:00Z'

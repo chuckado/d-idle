@@ -9,6 +9,7 @@ updated_date: '2026-12-05T13:37:00Z'
 labels:
   - ops
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 754000
@@ -50,3 +51,5 @@ Why: owner request 2026-12-05, a tray icon to start and stop d.idle on Linux (an
 - [x] #2 StatusNotifierItem and dbusmenu on a fake bus and on a private session bus
 - [x] #3 didle tray model --json, schema in docs/tray-model.md
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

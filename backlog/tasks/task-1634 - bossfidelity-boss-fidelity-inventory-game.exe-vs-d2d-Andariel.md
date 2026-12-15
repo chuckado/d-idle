@@ -1,7 +1,7 @@
 ---
 id: TASK-1634
 title: 'bossfidelity: boss fidelity inventory, game.exe vs d2d, Andariel'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:25:00Z'

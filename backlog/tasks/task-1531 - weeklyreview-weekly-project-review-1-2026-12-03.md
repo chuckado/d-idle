@@ -1,7 +1,7 @@
 ---
 id: TASK-1531
 title: 'weeklyreview: weekly project review 1 (2026-12-03)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:15:00Z'
@@ -22,6 +22,7 @@ exclusive: []
 contracts: []
 result: "docs/reviews/weekly/2026-12-03.md written: scorecard of five prior reviews, efficiency, direction, missed items, 30 weekly metrics with commands, top 5 actions, 3 user decisions, rerun appendix. Docs only, no Go, nothing build-specific. Not verified live: no game or lab run; bot facts are read from the probe docs."
 evidence: "commands in section 7 of the doc; checks: python3 -I tools/contracts/check.py, python3 -I tools/backlog/check.py, python3 tools/ci/doclinks.py (0 findings in the new file), python3 -I tools/ci/ownscheck.py, go run ./cmd/leakcheck -mode fail"
+verified: U
 ---
 
 ## Description

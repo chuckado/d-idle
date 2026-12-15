@@ -1,6 +1,6 @@
 # Splitting d.idle into lanes: what the code allows, what to change in the plan, and the pilot
 
-> status: DECIDED by the owner 2026-12-14 (popup, relayed by the coordinator): every recommendation of section 14 accepted; `check_active_branches` stays off; the ui lane is the pilot; the api and bot split is decided after the pilot. The answers are in cards `lanedec-01` to `lanedec-11` (Done). Card lanes, TASK-74464, branch `agent/lanes`. No lane is live yet: the pilot cards of section 13 do that.
+> status: DECIDED by the owner 2026-12-14, FIRST REVISION, NOT PERMANENT. The owner went through the twelve decisions one by one (relayed by the coordinator): eleven kept, some with notes, and one changed: **the lab is a lane of its own, with a lead session and no workers** (decision 12). So there are four session lanes: ui, api, bot, lab; core and release have none. The answers are in cards `lanedec-01` to `lanedec-12`; the lines for `docs/decisions.md` are drafted in [lanes-decisions-lines-draft-2026-12-14.md](lanes-decisions-lines-draft-2026-12-14.md) and not filed yet. `check_active_branches` stays off; the ui lane is the pilot; the api and bot split is decided after the pilot. Cards lanes (TASK-74464) and lanedec2 (TASK-74502). No lane is live yet: the pilot cards of section 13 do that. Sections 2 to 12 keep the analysis as it was written before the review; where the review changed the outcome the text says so.
 
 Tags: **V** = read or run in this job on 2026-12-14 (the command or file is named); **S** = from a source that was read but not re-run here; **U** = not verified, with the way to settle it. Numbers come from `origin/main` at 609a844c8 and the 30 days from 2026-11-14, and are reproduced by `python3 -I docs/research/lane-drafts/lanegraph.py` (needs `go` and `git`; about a minute).
 
@@ -9,17 +9,17 @@ Tags: **V** = read or run in this job on 2026-12-14 (the command or file is name
 - **The one real line in the code is the wire.** The Flutter client under `ui/` imports no Go, talks to the bot only over the loopback JSON and SSE API, and 95 % of its commits touch nothing else. That is the first lane and the pilot.
 - **"Backend" is not a separate program.** It is `internal/watch` (the HTTP and SSE layer, 29,762 lines), compiled into the bot binary; the api class imports play-logic packages over 25 edges. It can be a lane (`api`), but today 61 % of the branches that touch it also touch the bot. Whether it gets its own session is decided with numbers after the pilot (decision 02, so decided by the owner).
 - **"Bot (D2 logic and game-state reading)" is two things.** Play logic (`bot`, 107 packages) and the layer that reads and drives the game plus the shared types (`core`, 60 packages, imported by everything). Core is too big and too entangled to be "a small lane" and the coordinator cannot own code, so core becomes a protected path class with a ride-along rule (decision 03).
-- **Seven path classes, three session lanes.** `ui`, `api`, `bot` get sessions, in that order and only after each one before it is proved. `core`, `lab`, `ship`, `ops` are classes in the manifest with rules but no session of their own.
+- **Seven path classes, four session lanes (first revision).** `ui`, `api`, `bot` get a lead session with workers, in that order and only after each one before it is proved. `lab` gets a lead session with no workers: it checks main, keeps results outside the repo and files cards to the lane that owns the code; it never fixes (owner decision 12, changed from this proposal's recommendation). `core`, `ship` (release) and `ops` are classes in the manifest with rules but no session of their own.
 - **A lane is path ownership plus an instruction file plus a lead session.** It is not a directory move and not a long-lived branch. With 78 merged branches a day, a lane session leads workers (one card, one branch, one worktree, as today); it does not do every card itself.
 - **The coordinator never edits code, and also never commits on main.** Nothing does except the merge queue. It works from a clean worktree at `origin/main` and sends card batches through the queue's docs-only fast path.
 - **Keep `check_active_branches` off.** Measured: 43 s per board read with it on, 0.8 s off, and it shows 42 cards from stale branches. Lanes read main and filter by the `lane-*` label.
-- **First batch of cards:** the pilot only (8 cards), 4 placeholders for the later lanes with entry criteria, 11 decision cards (answered 2026-12-14). Section 13.
+- **First batch of cards:** the pilot only (8 cards), 4 placeholders for the later lanes with entry criteria, 12 decision cards (answered and reviewed 2026-12-14). Section 13.
 
 ## 2. Plan corrections
 
 Each line: the owner's point, what is true, the evidence, the change.
 
-1. **"Lanes: UI, bot (D2 logic and game-state reading), backend (services, data, the API the UI calls)."** UI survives as drawn. Backend survives as the `api` lane but is the presentation layer inside the bot binary, not a service. "Bot" splits into play logic and a shared core. Evidence: section 3 (V). Change: seven path classes, three of them session lanes; names in decision 01.
+1. **"Lanes: UI, bot (D2 logic and game-state reading), backend (services, data, the API the UI calls)."** UI survives as drawn. Backend survives as the `api` lane but is the presentation layer inside the bot binary, not a service. "Bot" splits into play logic and a shared core. Evidence: section 3 (V). Change: seven path classes; names in decision 01. After the owner's review: four of them are session lanes (ui, api, bot, and lab as a lead without workers, decision 12), as a first revision.
 2. **"Each lane gets its own folder with its own CLAUDE.md."** A lane is many directories (the bot lane is 107 packages), so a CLAUDE.md inside "the lane's folder" only works for `ui/`. Evidence (V, run on Claude Code 2.1.328 in a throwaway repo): a nested `ui/CLAUDE.md` loads when a file under `ui/` is read; a root `CLAUDE.local.md` import loads only when the session starts at the root, not from a subdirectory. Change: one folder per lane at `lanes/<lane>/CLAUDE.md`, imported by the lane worktree's gitignored `CLAUDE.local.md`; sessions start at the worktree root (decision 07).
 3. **"Its own git worktree and its own session."** One serial session per lane cannot carry the load: 2,329 branches merged in 30 days, 1,499 of them code (V, `git log --merges --first-parent`); the ui alone merged 52 branches in three days. A long-lived branch per lane is also the opposite of short-lived trunk branches (S, trunkbaseddevelopment.com). Change: the lane session is the lane's lead in a home worktree (detached at `origin/main`); each card still gets its own `agent/<card>` branch and worktree (decision 11).
 4. **"A coordinator that only manages Backlog.md and never edits code."** Holds, with a precise meaning: it writes `backlog/` (cards, milestones) and, when the owner decided and the card carries `allow-adr: true`, the decision records. It does not hand-edit `docs/BACKLOG.md`, `CHANGELOG.md`, `docs/INDEX.md`, `docs/OWNERS` or the STATUS block: the merge step generates those from the cards (V, AGENTS.md). It runs the merge queue but the queue's code is the ops lane's. Change: a write list in the coordinator file (draft in `lane-drafts/coordinator-CLAUDE.md`).
@@ -112,15 +112,25 @@ Reading: the ui is separable now. The api and bot seam is the most crossed line 
 | api | api, bot, core | a card to bot when data is not exposed; owns the wire contract | lane 2, after the pilot, if decision 02 says so |
 | bot | bot, core | a `lane-core` card for a kernel change; core files may ride along | lane 3 (or one Go lane with api) |
 | core | core | nobody below it | no standing session; a session per `lane-core` card |
-| lab | lab, api, bot, core | cards to bot for behaviour | class only |
-| ship | ship, core | cards to api or bot | class only |
+| lab | lab, api, bot, core | a bug card to the lane that owns the failing code (picked from the manifest) | a lead session, no workers (decision 12); not in the pilot. The lead edits no tracked file but cards; a change to the lab's own tooling is a `lane-lab` card worked by a worker the coordinator briefs |
+| ship (release) | ship, core | cards to api or bot | class only, a plain category (decision 12) |
 | ops | ops, core | | class only; worked by ordinary cards |
 | board | | | the coordinator |
 | commons | | | any lane, by the card's `owns:` |
 
 A job that crosses lanes becomes one card per lane, linked bottom-up with `dependencies:` (core, bot, api, ui), each leaving main green alone. The owner's example (a ui task waiting on an api hook) is exactly this: the ui card depends on the api card, and the api card's `result:` carries the JSON path and type.
 
-Paths are in the manifest, not here. Draft lane files: `lane-drafts/ui-CLAUDE.md`, `api-CLAUDE.md`, `bot-CLAUDE.md`, `core-CLAUDE.md`, `coordinator-CLAUDE.md`.
+Paths are in the manifest, not here. Draft lane files: `lane-drafts/ui-CLAUDE.md`, `api-CLAUDE.md`, `bot-CLAUDE.md`, `core-CLAUDE.md`, `lab-CLAUDE.md`, `coordinator-CLAUDE.md`.
+
+### 4.1 The lab lane (owner decision 12)
+
+- **What it is.** One lead session, no workers. It runs checks against `origin/main`, keeps every run result outside the repo, and when a check fails it files a card to the lane that owns the failing code. It never fixes, retries until green, skips or quarantines.
+- **What it may write.** Run results, outside the repo, and card files. No other tracked file. That is the whole of its edit rights, which is why the manifest's lab class (the runner, the drills, the emulator tools: 48 packages) is not "what the lab lead may edit": a card that changes that tooling carries `lane-lab` and is worked by a worker the coordinator briefs.
+- **What it runs.** Every round (a new code head on main, at most hourly): the short tests as CI runs them, without game tables, and again with them. Daily: the whole gate, the Proving Ground smoke, the wire check, the manifest check. In the lab's night window only: the heavy tiers. The cadence is this proposal's (U until the lab runs for a week; the placeholder card records what was sustainable).
+- **Where results live.** `~/.cache/d2lab/<date>/<check>-<main commit>/` on the machine that ran it (`RUN.txt`, the log, `verdict.txt`) and an index `~/.cache/d2lab/index.tsv`. Not in git; a card quotes at most 20 log lines and names the directory.
+- **A bug card** carries the check and exact command, the commit, the table mode, seed or scenario, expected and got, how often it failed, the previous commit that passed, the suspected file, and no proposed fix. The owning lane is `tools/lanes/check.py --lane-of` of the failing test's file or of the first panic frame inside the repo; when two lanes are involved it says "owner unclear" and the coordinator settles it.
+- **Why it earns a session** (evidence, V): the 2026-12-13 red main was a test that fails only without game tables, which a check of main in both modes finds; and after scenario rows and verdicts became commons, 165 of 312 branches touching the lab class stay inside it.
+- Draft: `lane-drafts/lab-CLAUDE.md`. Placeholder card lanelab (TASK-74505) with entry criteria.
 
 ## 5. The shared-code rule
 
@@ -157,9 +167,10 @@ Today (V, `.github/workflows/ci.yml`, `tools/ci/check.sh`, `tools/ci/test.sh`): 
 Proposal (decision 09):
 
 1. **One workflow, lane-scoped jobs.** The manifest answers "which lanes does this diff touch"; each job has a job-level condition on that answer. No `on.paths` filter on a workflow whose check may become required.
-2. **The ui job** (card uici): lockfile-enforced `pub get`, format, analyze, test; non-blocking at first, as the owner decided on 2026-12-14; a ui-only diff skips the heavy Go steps. Unknown until run: whether the golden tests pass on Linux fonts (U; the card says to tag them if not).
+2. **The ui job** (card uici): lockfile-enforced `pub get`, format, analyze, test; non-blocking at first, as the owner decided on 2026-12-14; a ui-only diff skips the heavy Go steps. **It becomes required at a set point** (owner note on decision 09): after 20 consecutive green runs of the job on main over at least 7 days, with no red or cancelled run in between, card uici-required (TASK-74504) removes `continue-on-error` and makes the skipped case report success so the required check never stays pending. The 20 is this proposal's value for the owner's N. Unknown until run: whether the golden tests pass on Linux fonts (U; the card says to tag them if not).
 3. **Go lanes keep the whole-repo job.** One module; per-lane selection would let a core change through untested. Faster selection (the reverse-dependency closure of the changed packages) is possible later and is not part of this plan.
-4. **The queue** (placeholder card laneq, ops repo): a `ui-only` class beside `docs-only`, running the ui gates instead of the Go gates; later a red verdict that holds only the lanes it concerns. Not before the ui job has been green for two weeks.
+4. **The lab lane is not CI.** It runs after the merge, against main, on the lab's machines, and its output is cards. It does not gate a merge and does not replace any job; it is where the two table modes are both run on purpose.
+5. **The queue** (placeholder card laneq, ops repo): a `ui-only` class beside `docs-only`, running the ui gates instead of the Go gates; later a red verdict that holds only the lanes it concerns. Not before the ui job has been green for two weeks.
 
 **The tables mismatch.** CI runs the short tests with no game data: tests that need the extracted tables skip (V, the step name in ci.yml; `internal/gear/tables.go` reads `$D2_TABLES_DIR`, else the user cache; 43 test files skip without tables or an install). A machine with the table cache runs those tests. So "green here" and "green in CI" are different sets, in both directions: a table test can fail only where tables exist, and a test can pass only because tables are present. Every Go card in this plan therefore names the CI-like command, `D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./<pkg>`, next to the normal one. This is what turned main red on 2026-12-13 (V, `gh run view 49068369337 --log-failed`, run on main ce2668dc4 created 2026-12-13T04:47Z): job `test`, step "Tests (short, -p 2, no game data, tests that need tables skip)", `--- FAIL: TestRunD2DBootsOnFakeAndStopsCleanly` (`cmd/d2bot/d2dbackend_test.go:202`) with `gear: tables not extracted`; the other jobs of that run, `test-windows` included, were green. It is the CI short-test job, not the Windows job: the branch had passed the queue's gates on a machine where the tables exist, and a test that did not skip without them failed only in CI. (The Windows-only red the ops docs describe is another incident.) Whether the queue's worker always runs with tables was not checked directly (U; settle with one run of `tools/ci/test.sh` on the worker host with and without `D2_TABLES_DIR=/nonexistent` and compare the skip and fail counts).
 
@@ -186,6 +197,8 @@ Conclusion: keep it off. The view the owner wants (what is each lane doing) come
 Job description (draft file `lane-drafts/coordinator-CLAUDE.md`): writes and splits cards, tags each with one lane, links dependencies bottom-up, keeps decision cards current, reconciles after merges (drift report, READY list), tells lane leads what unblocked. Never edits code, tests, tools, workflows, lane files or the wire contract. Keeps "the UI and backend contract current" by linking cards and reading `wirecheck`, not by editing the contract: that file has one owner, the api lane.
 
 What a fresh session reads first (five read-only commands, in the draft), and what it can rebuild from git alone: the table in `lane-drafts/coordinator-runbook.md`. Not rebuildable from the repo today: the queue's store, the handoff file, chat-only answers (correction 6).
+
+The lab lane (decision 12) is a second session that writes cards and no code. Its cards reach main the same way as the coordinator's, as a card-only branch the coordinator queues; the coordinator settles "owner unclear" cards and briefs a worker for `lane-lab` tooling cards. Its run results are outside the repo by decision, so they are not part of what a fresh coordinator rebuilds from git: it reads the cards.
 
 Session limits (S, Claude Code docs; V for this repo's hook): a long session compacts and costs more per turn; this project already caps the coordinator at 300 turns or 6 hours by a hook, with a handoff file. The hook's scope is the working directory, so lane lead sessions are capped the same way and each needs its own handoff. Auto memory is shared by all worktrees of one repository (S), so lane-specific knowledge belongs in the lane file, not in memory.
 
@@ -216,9 +229,13 @@ Rules for every card of the refactor (the owner's three):
 
 Who verifies: the coordinator writes `docs/probes/lane-pilot-ui.md` from git and the queue log (card uipilot); one independent read of the record by a reviewer agent; the owner reads it and says go or no-go. A criterion that was not measured counts as no-go.
 
-**Not touched until the pilot says go:** no api, bot or core lane session; no FAIL mode for the lane-escape check; no import ratchet; no queue change; no file moves anywhere. The manifest classifies everything from day one so the numbers of section 3.4 keep being measured.
+**The lab lane is not part of the pilot.** The pilot stays ui: the lab needs the manifest and the coordinator runbook on main first (it picks the owning lane from one and delivers cards through the other), and adding a second new kind of session would blur what the pilot proves. Its placeholder card lanelab starts after the pilot's go, or earlier on the owner's word.
 
-**After a go:** lane 2 is api or "one Go lane" by decision 02 with the pilot-window numbers; then bot with the core rule. Each has a placeholder card with entry criteria (lane2-api, lane3-bot, laneimports, laneq).
+**Not touched until the pilot says go:** no api, bot, lab or core lane session; no FAIL mode for the lane-escape check; no import ratchet; no queue change; no file moves anywhere. The manifest classifies everything from day one so the numbers of section 3.4 keep being measured.
+
+**After a go:** lane 2 is api or "one Go lane" by decision 02 with the pilot-window numbers; then bot with the core rule; the lab lead can start as soon as its entry criteria hold. Each has a placeholder card with entry criteria (lane2-api, lane3-bot, lanelab, laneimports, laneq).
+
+**Order of the tooling cards** (owner note on decision 10): one at a time, each merged before the next starts: main green first, then lanemanifest, lanelink, uici, wirepin. The cards' dependencies form that chain. lanemanifest leaves room for an areas level another agent may add: an optional third field per manifest line that the lane checks ignore (its acceptance box 5).
 
 **Timing** (decision 10): the 2026-12-14 order of work puts process changes last and ties new code branches to the Verify column. The pilot's tooling cards are docs and tooling; its ui cards are ui work that happens anyway.
 
@@ -274,38 +291,38 @@ Pilot (Proposed, planning lane next):
 | Task | Card | Lane | Waits on |
 |---|---|---|---|
 | 74477 | lanemanifest: lane manifest and a check that every changed file has one lane | ops | lanetags, lanedec-01 |
-| 74478 | lanelink: `tools/ops.sh link --lane` writes the lane import | ops | lanedec-07 |
+| 74478 | lanelink: `tools/ops.sh link --lane` writes the lane import | ops | lanedec-07, lanemanifest |
 | 74479 | laneui-claude: the ui lane file | ui | lanelink, lanemanifest |
-| 74480 | uici: a ui job in ci.yml, non-blocking; Go tests skip ui-only diffs | ops | lanedec-09 |
-| 74481 | wirepin: shape goldens for every endpoint the client reads | api | lanedec-05 |
+| 74480 | uici: a ui job in ci.yml, non-blocking; Go tests skip ui-only diffs | ops | lanedec-09, lanelink |
+| 74481 | wirepin: shape goldens for every endpoint the client reads | api | lanedec-05, uici |
 | 74482 | uiwirecheck: the client's recorded replies must fit the server's goldens | ui | wirepin |
 | 74483 | coordrunbook: coordinator runbook and role file | ops | lanedec-08, laneui-claude |
 | 74484 | uipilot: twenty ui cards through the lane, go or no-go record | ui | all of the above, lanedec-10, lanedec-11 |
 
-Placeholders (Proposed, planning lane later, entry criteria in each card): laneimports (74485), lane2-api (74486), lane3-bot (74487), laneq (74488).
+Placeholders (Proposed, planning lane later, entry criteria in each card): laneimports (74485), lane2-api (74486), lane3-bot (74487), laneq (74488), and since the owner's review uici-required (74504: the ui job becomes required after 20 consecutive green runs over 7 days) and lanelab (74505: the lab lane).
 
-Decisions (assigned to `user`, Done since the owner's answers of 2026-12-14): lanedec-01 to lanedec-11 (74466 to 74476). The `docs/decisions.md` lines are the coordinator's to file.
+Decisions (assigned to `user`, Done since the owner's answers of 2026-12-14): lanedec-01 to lanedec-11 (74466 to 74476) and lanedec-12 (74503, the lab lane). The `docs/decisions.md` lines are drafted in [lanes-decisions-lines-draft-2026-12-14.md](lanes-decisions-lines-draft-2026-12-14.md) for the owner to check, and are the coordinator's to file.
 
-Status after the answers: lanemanifest, lanelink, uici and wirepin are To Do (their decision is made); laneui-claude, uiwirecheck, coordrunbook and uipilot stay Proposed until the cards they wait on merge.
+Status after the answers: lanemanifest, lanelink, uici and wirepin are To Do and run in that order, each merged before the next starts; laneui-claude, uiwirecheck, coordrunbook and uipilot stay Proposed until the cards they wait on merge.
 
 Every pilot card's acceptance criteria are checks that can fail when run (a test, an exit code, a CI run), and every description names the rollback and the green checks.
 
 ## 14. Decisions of the owner (were: OPEN QUESTIONS FOR THE OWNER)
 
-Answered on 2026-12-14 by popup, relayed by the coordinator: the recommendation of every question was accepted. Each line is now a decision; the card holds the reason and the evidence. Nothing is open.
+First answered on 2026-12-14 by popup, then reviewed by the owner one by one the same day (relayed by the coordinator). Eleven kept, one changed. Each line is a decision of a FIRST REVISION of the lane layout, not a permanent one; the card holds the reason, the evidence and the owner's note. Nothing is open. The lines for `docs/decisions.md` are drafted in [lanes-decisions-lines-draft-2026-12-14.md](lanes-decisions-lines-draft-2026-12-14.md).
 
-1. **Lane names and count** (lanedec-01). DECIDED: `ui`, `api`, `bot` are session lanes; `core`, `lab`, `ship`, `ops` are path classes without a session.
-2. **Split api from bot?** (lanedec-02). DECIDED: not now. It is decided after the ui pilot with the pilot-window numbers (rule of thumb: split when 60 % of api branches stay inside api for two weeks; 39 % over the last 30 days, 10 of 14 since the Flutter client landed). Until then one Go lane.
-3. **Shared code** (lanedec-03). DECIDED: core is a protected class with ride-along and single kernel cards; no core session.
-4. **checkActiveBranches** (lanedec-04). DECIDED: stays off; the coordinator reconciles the board after merges.
-5. **The wire contract** (lanedec-05). DECIDED: the api lane owns it (goldens, route table, `docs/watch-api.md`); the ui asks through cards.
-6. **Label or key** (lanedec-06). DECIDED: labels `lane-ui` .. `lane-ops`; `lane:` stays the planning lane.
-7. **Lane files** (lanedec-07). DECIDED: `lanes/<lane>/CLAUDE.md`, loaded through each worktree's `CLAUDE.local.md`; sessions start at the worktree root.
-8. **The coordinator's place** (lanedec-08). DECIDED: a clean worktree at `origin/main`; card batches through the queue.
-9. **CI per lane** (lanedec-09). DECIDED: one workflow with lane-scoped jobs, a non-blocking ui job first, Go lanes on the whole-repo job.
-10. **When** (lanedec-10). DECIDED: the pilot's tooling cards start now; the ui lane is first; lanes 2 and 3 wait.
-11. **Lane lead or lone session** (lanedec-11). DECIDED: a lane session leads workers.
-12. **Are lab and release lanes?** DECIDED with question 1: no. Lab content travels with the change it proves (commons); lab and release tooling are classes worked by ordinary cards.
+1. **Lane names and count** (lanedec-01). KEPT, as a first revision, not permanent: `ui`, `api`, `bot` each with a session; core shared, no session. With decision 12 the session lanes are four: ui, api, bot, lab.
+2. **Split api from bot?** (lanedec-02). KEPT: decided after the ui pilot with the pilot-window numbers (rule of thumb: split when 60 % of api branches stay inside api for two weeks; 39 % over the last 30 days, 10 of 14 since the Flutter client landed). Until then one Go lane.
+3. **Shared code** (lanedec-03). KEPT: core is a protected class with ride-along and single kernel cards; no core session.
+4. **checkActiveBranches** (lanedec-04). KEPT: stays off; the coordinator reconciles the board after merges.
+5. **The wire contract** (lanedec-05). KEPT: the api lane owns it (goldens, route table, `docs/watch-api.md`); the ui asks through cards.
+6. **Label or key** (lanedec-06). KEPT FOR NOW: labels `lane-ui` .. `lane-ops`; `lane:` stays the planning lane. Note: we may need to shift to a lane field (a front matter key). Triggers that reopen it: a card legitimately needs two lanes and cannot be split into linked cards; `check.py` cannot express a needed rule on labels (a lane plus an area, or a rule that must read a value); the areas level adds a second axis and label names would multiply; or the Backlog CLI and board learn to filter custom keys.
+7. **Lane files** (lanedec-07). KEPT: `lanes/<lane>/CLAUDE.md`, loaded through each worktree's `CLAUDE.local.md`; sessions start at the worktree root.
+8. **The coordinator's place** (lanedec-08). KEPT: a clean worktree at `origin/main`; changes through the merge queue.
+9. **CI per lane** (lanedec-09). KEPT: one workflow with lane-scoped jobs, a non-blocking ui job first, Go lanes on the whole-repo job. Note: the ui job becomes REQUIRED after 20 consecutive green runs on main over at least 7 days (card uici-required; the 20 is this proposal's value for the owner's N).
+10. **When** (lanedec-10). KEPT: the tooling cards start now, in this order, each merged before the next starts: main green first, then lanemanifest, lanelink, uici, wirepin. Note: lanemanifest leaves room for the areas level (an optional field the lane checks ignore).
+11. **Lane lead or lone session** (lanedec-11). KEPT: a lane session leads workers (the lab lead of decision 12 has none).
+12. **Are lab and release lanes?** (lanedec-12, a card added for it: the question had none). CHANGED. This proposal recommended no session for either. The owner decided: the LAB gets its own lane with a lead session and NO workers; it runs checks against main, keeps run results outside the repo, and when it finds a bug files a card to the lane that owns that code; it never fixes anything itself. RELEASE stays a plain category with no session. Section 4.1.
 
 Still the owner's own steps, not decisions of this plan: (a) `/.claude/` is gitignored, so path-scoped rule files cannot be committed; the plan avoids them, and if they are wanted later the change is two lines in `.gitignore`. (b) Moving the handoff file into the ops repo means editing the session-cap hook in the owner's home configuration.
 

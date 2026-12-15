@@ -8,6 +8,7 @@ created_date: '2026-12-10T20:00:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 card: "whywait"
@@ -32,3 +33,5 @@ owns:
 ## Acceptance Criteria
 - [x] #1 Info need shown while the guard holds a quest; cleared when it opens
 - [x] #2 Tests with fakes; golden only gains the new file
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

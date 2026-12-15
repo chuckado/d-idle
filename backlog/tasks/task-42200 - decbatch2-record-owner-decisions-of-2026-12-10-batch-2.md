@@ -1,7 +1,7 @@
 ---
 id: TASK-42200
 title: 'decbatch2: record owner decisions of 2026-12-10 (batch 2)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'

@@ -9,6 +9,7 @@ updated_date: '2026-12-08T12:00:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 738000
@@ -39,3 +40,5 @@ Why: sorc-c reused sorc-b's spent seeds. Done when: sorc-c lists 2730 to 2737 an
 - [x] #1 Seeds 2730 to 2737 registered in earned14.json
 - [x] #2 sorc-c seed list switched, d2scenario validate green
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

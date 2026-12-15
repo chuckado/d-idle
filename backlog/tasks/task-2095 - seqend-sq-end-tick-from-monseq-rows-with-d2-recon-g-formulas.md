@@ -1,7 +1,7 @@
 ---
 id: TASK-2095
 title: 'seqend: SQ end tick from MonSeq rows with d2-recon G formulas'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'

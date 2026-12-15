@@ -1,7 +1,7 @@
 ---
 id: TASK-41400
 title: 'decomp74: run the Act 3 orb, Council death slot and Durance stairs from game.exe, game.exe vs d2d vs bot'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T22:00:00Z'

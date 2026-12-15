@@ -212,6 +212,9 @@ docs/digest/town-economy-loot.md	bot
 docs/classes/	bot
 #
 # --- lab: proving ground, drills, soaks, probes, fidelity (cmd/ defaults to lab) ---
+# Owner decision 12 (2026-12-14): the lab is also a SESSION lane, but its lead edits none of these paths: it runs checks,
+# keeps results outside the repo and files cards. A card that changes these paths carries lane-lab and is worked by a
+# worker the coordinator briefs. So this class answers "which lane owns the lab tooling", not "what the lab lead may edit".
 internal/scenario/	lab
 internal/drill/	lab
 internal/d2dsoakstat/	lab

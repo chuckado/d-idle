@@ -8,6 +8,7 @@ created_date: '2026-12-11T02:04:00Z'
 labels:
   - docs
   - probe
+  - unverified-live
 milestone: m-19
 dependencies: []
 priority: medium
@@ -38,3 +39,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 Measurements, pixel diff, bundle facts and extractor refusal recorded in the doc
 - [x] #3 Linux build confirmed under guirun with its library list
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

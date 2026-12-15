@@ -1,7 +1,7 @@
 ---
 id: TASK-49300
 title: 'macbundle: native UI inside the Mac app'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T01:00:00Z'

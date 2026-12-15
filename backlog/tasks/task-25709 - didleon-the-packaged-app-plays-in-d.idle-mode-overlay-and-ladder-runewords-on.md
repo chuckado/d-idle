@@ -11,6 +11,7 @@ updated_date: '2026-12-09T02:33:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 25606000
@@ -48,3 +49,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 ladder runewords on from the knob when the overlay is on; one route
 - [x] #3 vanilla hero still loads; docs updated
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

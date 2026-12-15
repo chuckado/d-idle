@@ -9,6 +9,7 @@ updated_date: '2026-12-07T18:30:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 951000
@@ -40,3 +41,5 @@ Why: the player, not the bot, picks the item for Charsi's imbue, Larzuk's socket
 - [x] #2 routes choose, choose/cancel, choose/skip: headless HTTP tests for stale nonce, double click, item moved or sold, skip, cancel, confirm and gate
 - [x] #3 spend verified through the reward state, Skip never consumes, one notification event per quest and chunk
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

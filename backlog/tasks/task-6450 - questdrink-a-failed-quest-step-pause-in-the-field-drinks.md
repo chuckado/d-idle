@@ -9,6 +9,7 @@ updated_date: '2026-12-07T12:00:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 735150
@@ -40,3 +41,5 @@ Why: the earned Paladin (seed 2603) sat at 43 % life under a 50 % drink line wit
 - [x] #2 The low-life wait in the field runs the safety check
 - [x] #3 Tests on Paladin and Sorceress
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

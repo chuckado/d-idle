@@ -46,6 +46,42 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into uiworkflow <!--sg:agent/uiworkflow-->
+- cicheck: run areas manifest check in hygiene, ops-link-test in scripts.sh <!--sg:agent/cicheck-->
+- Merge branch 'main' into closec <!--sg:agent/closec-->
+- Merge branch 'main' into board-20261214c <!--sg:agent/board-20261214c-->
+- board: card branch key for the close batch <!--sg:agent/board-20261214b-->
+- Merge branch 'main' into goldenslinux <!--sg:agent/goldenslinux-->
+- Merge branch 'main' into lanecoord <!--sg:agent/lanecoord-->
+- Merge branch 'main' into uivaultclose <!--sg:agent/uivaultclose-->
+- Merge branch 'main' into uitest23 <!--sg:agent/uitest23-->
+- Merge branch 'main' into uiwirecheck <!--sg:agent/uiwirecheck-->
+- Merge branch 'main' into uiwirecheck-empty <!--sg:agent/uiwirecheck-empty-->
+- Merge branch 'main' into wirepin2 <!--sg:agent/wirepin2-->
+- uibuilddoc: ui-build.md describes the ffmpeg manifest as a source pin <!--sg:agent/uibuilddoc-->
+- Merge branch 'main' into lanemsg <!--sg:agent/lanemsg-->
+- Merge branch 'main' into ui110e <!--sg:agent/ui110e-->
+- Merge branch 'main' into ui110a <!--sg:agent/ui110a-->
+- Merge branch 'main' into ui110b <!--sg:agent/ui110b-->
+- Merge branch 'main' into ui110d <!--sg:agent/ui110d-->
+- Merge branch 'main' into ui110c <!--sg:agent/ui110c-->
+- areavault-file: the area file lanes/bot/vault/CLAUDE.md and a test that keeps it short and true <!--sg:agent/areavault-file-->
+- Merge branch 'main' into ui110plan <!--sg:agent/ui110plan-->
+- Merge branch 'main' into neologin <!--sg:agent/neologin-->
+- Merge branch 'main' into uialsa <!--sg:agent/uialsa-->
+- laneui-claude: lanes/ui/CLAUDE.md, lanes/README.md, size check, ui/CLAUDE.md import <!--sg:agent/laneui-->
+- Merge branch 'main' into uilinux2 <!--sg:agent/uilinux2-->
+- lanesfix: fill card result <!--sg:agent/lanesfix-->
+- Merge branch 'main' into vaultglow <!--sg:agent/vaultglow-->
+- areavault-knobs: the 15 vault knob registrations move to internal/env/tuning_vault.go (order, keys and values unchanged; effcfg hashes and knob dump identical) <!--sg:agent/areavault-knobs-->
+- areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today) <!--sg:agent/areavault-rules-->
+- areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07 <!--sg:agent/areamap-->
+- wirepin: shape goldens for every endpoint botsample.sh reads, plus a ratchet on the script's path list <!--sg:agent/wirepin-->
+- uici: card partial (boxes 1-2 need a GitHub run) <!--sg:agent/uici-->
+- lanelink: ops.sh link --lane writes the lane import into CLAUDE.local.md <!--sg:agent/lanelink-->
+- Merge remote-tracking branch 'origin/main' into agent/lanesfile <!--sg:agent/lanesfile-->
+- lanemanifest: enforced lane manifest, check.py with tests, wired into check.sh <!--sg:agent/lanemanifest-->
+- lanedec2: the card owns the three new card files <!--sg:agent/lanedec2-->
 - lanes: owner decisions 2026-12-14 recorded (lanedec-01..11 Done), first pilot cards To Do, red-main source verified <!--sg:agent/lanes-->
 - uidepsfix: DEPENDENCIES.md stale lines, owner decisions, hangul absent from app <!--sg:agent/uidepsfix-->
 - Merge branch 'main' into andfix <!--sg:agent/andfix-->

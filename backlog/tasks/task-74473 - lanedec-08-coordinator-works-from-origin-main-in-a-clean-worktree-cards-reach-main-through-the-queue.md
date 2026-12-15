@@ -16,7 +16,7 @@ ordinal: 68773000
 card: "lanedec-08"
 branch: agent/lanedec-08
 verified: offline
-result: "DECIDED. The coordinator works in its own clean worktree at origin/main and sends card batches to main through the merge queue; it writes backlog/ and, when told, decision records; nothing else. The handoff file moves into the private ops repo (the session-cap hook's path is the owner's change). Reason: nothing commits on main except the queue. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. The docs/decisions.md line is the coordinator's to file (agents may not edit that file); box 2 stays open until it is filed."
+result: "DECIDED. The coordinator works in its own clean worktree at origin/main and sends card batches to main through the merge queue; it writes backlog/ and, when told, decision records; nothing else. The handoff file moves into the private ops repo (the session-cap hook's path is the owner's change). Reason: nothing commits on main except the queue. Owner answered 2026-12-14 (popup, relayed by the coordinator): accepted the recommendation. Owner reviewed 2026-12-14 (one by one, relayed by the coordinator): KEPT: the coordinator works in a clean worktree and its changes reach main through the merge queue. The docs/decisions.md line is drafted in docs/research/lanes-decisions-lines-draft-2026-12-14.md for the owner to check; the coordinator files it (agents may not edit that file); box 2 stays open until it is filed. FILED 2026-12-14 by card lanesfile (TASK-74506): docs/decisions.md index line, approved by the owner as written."
 evidence: "AGENTS.md (agents never push; the queue worker pushes main); the shared checkout is a detached HEAD with a stale local main (git rev-parse, 2026-12-14)."
 owns:
   - "docs/research/lanes-proposal-2026-12-14.md"
@@ -33,5 +33,5 @@ Why: structural decision 08 of the lane split (answered by the owner on 2026-12-
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The owner's answer is written in result: with its date and source (chat or popup)
-- [ ] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
+- [x] #2 The coordinator filed the one-line entry in docs/decisions.md, or result: says why no entry is needed
 <!-- AC:END -->

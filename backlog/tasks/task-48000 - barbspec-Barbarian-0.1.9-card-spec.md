@@ -1,7 +1,7 @@
 ---
 id: TASK-48000
 title: 'barbspec: one executable Barbarian 0.1.9 card spec from five research notes'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:00:00Z'

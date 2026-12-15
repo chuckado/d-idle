@@ -11,6 +11,7 @@ updated_date: '2026-12-04T22:46:00Z'
 labels:
   - bot
   - probe
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 737000
@@ -67,3 +68,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 Potion before chicken in a staged fight; corpse recovery after a boss death from the encounter row; tests fail first
 - [x] #3 8 seeds 600-607 per arm measured (before/after), result in the probe doc
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

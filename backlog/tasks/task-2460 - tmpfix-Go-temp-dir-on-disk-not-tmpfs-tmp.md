@@ -8,6 +8,7 @@ created_date: '2026-12-06T02:01:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 milestone: m-10
 dependencies: []
 priority: medium
@@ -36,3 +37,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [x] #1 Go build and test temp dir defaults to a disk GOTMPDIR in agentrun, preflight-local and gowhole-early
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

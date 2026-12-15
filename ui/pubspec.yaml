@@ -15,6 +15,8 @@ dependencies:
   media_kit_video: 1.3.1
   # macOS libmpv/FFmpeg frameworks, the "video" flavour; LGPL builds (libmpv -Dgpl=false, FFmpeg without --enable-gpl).
   media_kit_libs_macos_video: 1.1.4
+  # Linux: media_kit_libs_linux ships no libmpv; the system libmpv.so.2 is used (docs/ui-linux-build.md).
+  media_kit_libs_linux: 1.2.1
 
 dev_dependencies:
   flutter_test:
@@ -38,3 +40,9 @@ flutter:
           weight: 700
   shaders:
     - assets/shaders/glow.frag
+
+# Transitive of media_kit_video. Vendored 3.7.1 with a Linux fix: the stock plugin aborts the app at start
+# when ALSA has no mixer (third_party/volume_controller/PATCHED.md, docs/ui-linux-build.md).
+dependency_overrides:
+  volume_controller:
+    path: third_party/volume_controller

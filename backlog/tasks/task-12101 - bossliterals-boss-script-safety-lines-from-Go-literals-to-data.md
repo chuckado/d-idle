@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:30:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735300
@@ -46,3 +47,5 @@ Why: ADR 0035 and build flexibility: safety lines are data rows, not literals. D
 - [x] #2 Guard test fails on a re-introduced literal
 - [x] #3 No behaviour change, no hardcore values
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

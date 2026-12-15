@@ -9,6 +9,7 @@ updated_date: '2026-12-07T02:20:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 735120
@@ -41,3 +42,5 @@ Why: the Andariel gate checks 2 antidotes from the boss floor (clvl 10/11), the 
 - [x] #1 Gate chores buy the Andariel antidote stock below the kit level; plain chores unchanged
 - [x] #2 Tests in task and bot, Sorceress and Paladin, failing on the old code
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

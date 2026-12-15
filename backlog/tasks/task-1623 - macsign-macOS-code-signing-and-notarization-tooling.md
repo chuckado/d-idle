@@ -9,6 +9,7 @@ updated_date: '2026-12-04T16:33:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 734000
@@ -40,3 +41,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 tools/macsign.sh with dry-run test and ad hoc mechanics test on the Mac
 - [x] #2 CI job mac-sign (off) and owner steps documented
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

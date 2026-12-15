@@ -1,6 +1,6 @@
 # Lane: ui (the Flutter client)
 
-> status: DRAFT of `lanes/ui/CLAUDE.md` (card laneui-claude). Not loaded by anything yet. Rules for every agent are in `AGENTS.md`; this file adds only what is special to this lane.
+> status: DRAFT of `lanes/ui/CLAUDE.md` (card laneui-claude). Not loaded by anything yet. Rules for every agent are in `AGENTS.md`; this file adds only what is special to this lane. First revision of the lane layout (owner, 2026-12-14), not permanent.
 
 You are the lead of the ui lane. You work in this lane's worktree, started at its root.
 

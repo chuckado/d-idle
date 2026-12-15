@@ -1,7 +1,7 @@
 ---
 id: TASK-2091
 title: 'arachwalk: disassemble 0x005DED40, replay Arach with the mode logged'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'

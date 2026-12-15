@@ -9,6 +9,7 @@ updated_date: '2026-12-07T18:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -40,3 +41,5 @@ Why: the update feed was removed by the owner on 2026-12-07. Done when: docs say
 <!-- AC:BEGIN -->
 - [x] #1 feed docs bannered or archived, README and friend guide accurate
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

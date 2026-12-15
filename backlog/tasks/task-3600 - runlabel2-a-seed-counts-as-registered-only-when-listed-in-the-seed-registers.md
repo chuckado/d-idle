@@ -9,6 +9,7 @@ updated_date: '2026-12-06T18:30:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000
@@ -40,3 +41,5 @@ Why: owner decision 2026-12-06, the 'or at least 1000' clause let almost any fou
 - [x] #1 SeedRegistered counts only listed seeds (nested per-class lists included); tests for listed, unlisted four-digit, two classes, OFFICIAL axis unchanged
 - [x] #2 docs/process/run-labels.md updated; lab-host basis path checked by a fixture test
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-10T13:30:00Z'
 labels:
   - docs
   - readonly
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 27360000
@@ -36,3 +37,5 @@ Probe record of the two bound Linux soaks of the 0.1.6 rc bundle. Done when the 
 - [x] #1 the doc binds bundle sha256, commit, config hash and d2d, and judges C and D with V/U tags
 - [x] #2 the doc states what is met and not met for the Linux 8 h soak gate and recommends the next run
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

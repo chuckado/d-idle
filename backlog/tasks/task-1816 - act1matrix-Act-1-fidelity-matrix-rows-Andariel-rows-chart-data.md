@@ -1,7 +1,7 @@
 ---
 id: TASK-1816
 title: 'act1matrix: Act 1 fidelity matrix rows, Andariel rows, chart data'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T12:00:00Z'

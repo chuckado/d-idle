@@ -8,6 +8,7 @@ created_date: '2026-12-06T16:30:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 2455000
@@ -39,3 +40,5 @@ Why: officialcert needed a by-hand bundle clone and env exports. Done when: one 
 - [x] #1 labmac.sh official with guards, bundle clone, facts from real records, ledger on fetch
 - [x] #2 virtual_min 0.0 cause found and fixed with a test
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

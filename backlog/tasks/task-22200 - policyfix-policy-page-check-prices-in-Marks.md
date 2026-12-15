@@ -9,6 +9,7 @@ updated_date: '2026-12-08T19:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -36,3 +37,5 @@ Why: the Marks rename left the policy page check looking for 'N points'. Done wh
 <!-- AC:BEGIN -->
 - [x] #1 policycheck passes at 390 and 1280 px on the sorceress fixture
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

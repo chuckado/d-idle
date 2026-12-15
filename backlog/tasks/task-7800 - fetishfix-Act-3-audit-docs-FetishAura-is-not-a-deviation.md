@@ -1,7 +1,7 @@
 ---
 id: TASK-7800
 title: 'fetishfix: Act 3 audit docs, FetishAura is not a deviation'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T15:30:00Z'

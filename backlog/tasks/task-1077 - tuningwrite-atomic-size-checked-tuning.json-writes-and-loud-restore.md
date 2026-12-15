@@ -9,6 +9,7 @@ updated_date: '2026-11-27T23:47:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 milestone: m-21
 dependencies: []
 priority: medium
@@ -39,3 +40,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 load of a zero-byte file restores from .bak with one Warn naming the knob count
 - [x] #3 flip.py verify fails hard on a zero-byte or missing tuning file
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

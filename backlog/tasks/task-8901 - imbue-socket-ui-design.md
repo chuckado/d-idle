@@ -1,7 +1,7 @@
 ---
 id: TASK-8901
 title: 'imbuechoice: design the player-chosen imbue, socket and personalize item UI'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T18:00:00Z'

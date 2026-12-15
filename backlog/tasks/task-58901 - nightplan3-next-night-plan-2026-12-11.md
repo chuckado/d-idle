@@ -1,7 +1,7 @@
 ---
 id: TASK-58901
 title: 'nightplan3: next night plan 2026-12-11'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:01:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/process/next-night-plan-2026-12-11.md"
 exclusive: []
 contracts: []
+evidence: "docs/process/next-night-plan-2026-12-11.md on origin/main"
 ---
 
 ## Description

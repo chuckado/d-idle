@@ -9,6 +9,7 @@ updated_date: '2026-12-06T16:20:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 2750000
@@ -39,3 +40,5 @@ Why: rules.go treated every Finger Mage as lightning immune (act4fid finding). D
 - [x] #2 Rule gated on the target's resist with the difficulty as input
 - [x] #3 Tests with a melee and a caster class, Normal and Hell
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

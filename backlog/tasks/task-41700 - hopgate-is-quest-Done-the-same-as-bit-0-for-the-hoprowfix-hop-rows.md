@@ -1,7 +1,7 @@
 ---
 id: TASK-41700
 title: 'hopgate: is quest Done the same as bit 0 for the hoprowfix hop rows'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T16:00:00Z'

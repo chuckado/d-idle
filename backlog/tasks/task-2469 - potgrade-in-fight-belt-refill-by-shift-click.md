@@ -8,6 +8,7 @@ created_date: '2026-12-06T07:00:00Z'
 labels:
   - bot
   - drill
+  - merged-not-verified
 dependencies: []
 priority: medium
 card: "potgrade"
@@ -42,3 +43,5 @@ Why: the Barbarian clvl 22 Andariel cell chickens with the belt empty and 8 to 1
 - [x] #1 combat.fightRefillN knob, shift-click refill in the pack drink visit, tests on Amazon and Sorceress
 - [x] #2 Barbarian clvl 22 and Paladin clvl 18 cells measured, 8 seeds, A/A control, writes after start 0
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

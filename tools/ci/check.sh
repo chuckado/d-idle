@@ -55,6 +55,15 @@ python3 -I tools/darklaunch/test_check.py >/dev/null 2>&1 || bad "tools/darklaun
 python3 -I tools/ci/docs_hygiene.py || fail=1
 python3 -I tools/ci/test_docs_hygiene.py >/dev/null 2>&1 || bad "tools/ci/test_docs_hygiene.py"
 
+# --- lane manifest (tools/lanes/lanes.tsv): every tracked or changed file has one lane (FAIL); two code lanes in a branch and a card label that differs from its owns: lane (WARN) ---
+python3 -I tools/lanes/check.py || fail=1
+python3 -I tools/lanes/test_check.py >/dev/null 2>&1 || bad "tools/lanes/test_check.py"
+
+# --- areas manifest vs lane manifest (tools/areas/areas.tsv against tools/lanes/lanes.tsv; red main 2026-12 areavault-knobs): an area line may not put a path in another lane than lanes.tsv does; every bot package has an area. tools/ci/test_areascheck.sh proves a mismatch fails. ---
+if command -v go >/dev/null 2>&1; then
+  if ! out=$(go test -count=1 ./tools/areas -run 'TestManifestIsWellFormed|TestEveryBotPackageHasAnArea' 2>&1); then bad "areas manifest vs lanes.tsv (tools/areas):"$'\n'"$out"; fi
+fi
+
 # --- contracts: headers, requirements, knob citations (docs/process/contracts-after-openspec.md 3.8) ---
 python3 -I tools/contracts/check.py || fail=1
 python3 -I tools/contracts/test_check.py >/dev/null 2>&1 || bad "tools/contracts/test_check.py"
@@ -131,6 +140,10 @@ fi
 # --- dated gates that trip in the next 72 h (WARN only, never a FAIL; tools/darklaunch/expiring.py) ---
 python3 -I tools/darklaunch/expiring.py || true
 python3 -I tools/darklaunch/test_expiring.py >/dev/null 2>&1 || bad "tools/darklaunch/test_expiring.py"
+
+# --- wire check (card uiwirecheck): every path of the client's recorded replies is promised by the server's shape goldens ---
+python3 -I ui/tools/test_wirecheck.py >/dev/null 2>&1 || bad "ui/tools/test_wirecheck.py"
+if ! out=$(python3 -I ui/tools/wirecheck.py 2>&1); then bad "ui/tools/wirecheck.py:"$'\n'"$out"; fi
 
 [ "${1:-}" = "--hygiene-only" ] && { [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
 

@@ -9,6 +9,7 @@ updated_date: '2026-12-05T16:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 2270000
@@ -37,3 +38,5 @@ The pre-commit hook installed by tools/install-hooks.sh failed inside worktrees:
 - [x] #1 The four scripts find the repo root from dirname of $0
 - [x] #2 The hook run with GIT_DIR set from a worktree passes the checks
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

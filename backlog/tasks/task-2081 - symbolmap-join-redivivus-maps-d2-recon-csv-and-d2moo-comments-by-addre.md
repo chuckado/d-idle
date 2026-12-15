@@ -1,7 +1,7 @@
 ---
 id: TASK-2081
 title: 'symbolmap: join Redivivus maps, d2-recon csv and D2MOO comments by address, attribution header, no code'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'

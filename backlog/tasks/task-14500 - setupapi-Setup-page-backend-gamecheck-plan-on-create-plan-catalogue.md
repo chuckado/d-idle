@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:10:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 14500000
@@ -48,3 +49,5 @@ Why: the Setup page was built on existing endpoints and listed three backend gap
 - [x] #2 POST /api/characters plan, validated per class, recorded for the new hero
 - [x] #3 GET /api/plans?class= for any class, unknown class named
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

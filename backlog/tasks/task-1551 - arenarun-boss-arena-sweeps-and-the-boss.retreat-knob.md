@@ -10,6 +10,7 @@ labels:
   - bot
   - probe
   - dark
+  - merged-not-verified
 milestone: m-14
 dependencies: []
 priority: medium
@@ -68,3 +69,5 @@ Why: TODO. Done when: TODO.
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

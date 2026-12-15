@@ -9,6 +9,7 @@ updated_date: '2026-12-07T01:30:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 735110
@@ -40,3 +41,5 @@ Why: the belt grade swap clicked the paper-doll belt slot, lifted the worn Sash 
 - [x] #1 beltToPack puts a lifted worn belt back and reports the swap as failed
 - [x] #2 Test with the d2d belt-slot behaviour in the sim, Sorceress and Paladin, failing on the old code
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

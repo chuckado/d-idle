@@ -1,7 +1,7 @@
 ---
 id: TASK-1552
 title: 'sorcdmg: Sorceress damage plan vs Andariel (opt-in atk table)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:30:00Z'
@@ -21,6 +21,8 @@ owns:
 exclusive: []
 contracts: []
 result: "research proposal, not applied, not verified live; Fire Ball plan and opt-in table written, buildfile.CheckTable passes on a scratch copy"
+evidence: "docs/research/ on origin/main"
+verified: U
 ---
 
 ## Description

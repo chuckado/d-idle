@@ -1,7 +1,7 @@
 ---
 id: TASK-1890
 title: 'neoincident: Neo incident 2026-12-05, a surrounded Paladin that did not swing'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'

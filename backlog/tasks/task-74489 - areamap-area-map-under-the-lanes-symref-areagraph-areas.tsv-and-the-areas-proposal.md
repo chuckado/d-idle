@@ -1,10 +1,13 @@
 ---
 id: TASK-74489
-title: 'areamap: area map under the lanes (symref, areagraph, areas.tsv) and the areas proposal'
-status: In Progress
+title: >-
+  areamap: area map under the lanes (symref, areagraph, areas.tsv) and the areas
+  proposal
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:22:00Z'
+updated_date: '2026-12-15T00:13:00Z'
 labels:
   - ops
   - research

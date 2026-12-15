@@ -10,6 +10,7 @@ labels:
   - bot
   - chore
   - ladder
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 744343
@@ -38,3 +39,5 @@ Why: The policy sheet has 16 rows and about 99 million visible combinations (rev
 - [x] #2 The test prints rows, visible options and the product, so the number in the review can be recounted
 - [x] #3 No behaviour and no data change
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

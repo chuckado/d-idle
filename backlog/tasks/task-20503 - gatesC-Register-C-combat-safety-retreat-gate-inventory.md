@@ -1,7 +1,7 @@
 ---
 id: TASK-20503
 title: 'gatesC: Register C combat, safety, retreat and death gate inventory'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T16:00:00Z'

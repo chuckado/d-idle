@@ -1,7 +1,7 @@
 ---
 id: TASK-1540
 title: 'loadouts3: final fixed gear tiers rev 3 (Paladin and Sorceress, Normal)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:36:00Z'
@@ -23,6 +23,8 @@ owns:
   - "data/research/"
 exclusive: []
 contracts: []
+evidence: "docs/research/ on origin/main"
+verified: U
 ---
 
 ## Description

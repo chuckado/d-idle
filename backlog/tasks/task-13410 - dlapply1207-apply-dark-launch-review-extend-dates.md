@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:30:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735100
@@ -44,3 +45,5 @@ Why: the owner approved the review table on 2026-12-07. Done when: the EXTEND da
 - [x] #1 EXTEND dates applied for rows the check accepts
 - [x] #2 Dark count and cap accounting reported
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

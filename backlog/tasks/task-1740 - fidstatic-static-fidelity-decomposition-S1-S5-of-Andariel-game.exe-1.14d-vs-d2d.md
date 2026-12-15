@@ -9,6 +9,7 @@ updated_date: '2026-12-04T23:55:00Z'
 labels:
   - docs
   - model-check
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -41,3 +42,5 @@ Why: owner approved the static fidelity items S1 to S5 of docs/research/boss-fid
 - [x] #1 S1 to S5 compared with function addresses, tags and deviation rows
 - [x] #2 doc states which of G1 to G4 are closed
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

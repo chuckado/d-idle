@@ -9,6 +9,7 @@ updated_date: '2026-12-04T23:27:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -70,3 +71,5 @@ Owner decisions 2026-12-04 from docs/research/boss-kill-quality-and-leveler-2026
 - [x] #3 leveler picker keeps out of an open boss dungeon while its act gate is unmet (data row boss_guard, area from encounters.json); stale purpose text fixed; two-build test
 - [x] #4 tests, goldens, preflight pass
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -1,7 +1,7 @@
 ---
 id: TASK-24700
 title: 'cloudlab2: cheapest cloud rates for the earned-run queue, free capacity, break-even'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T12:00:00Z'

@@ -9,6 +9,7 @@ updated_date: '2026-12-11T01:12:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 milestone: m-23
 dependencies: []
 priority: medium
@@ -39,3 +40,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 tools/guirun.sh runs a command on its own Xvfb (>=90) with a scrubbed env
 - [x] #2 tools/guirun_test.sh passes without a display
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

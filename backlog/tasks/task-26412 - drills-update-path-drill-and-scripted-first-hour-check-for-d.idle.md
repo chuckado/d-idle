@@ -8,6 +8,7 @@ created_date: '2026-12-10T13:15:00Z'
 labels:
   - ops
   - drill
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 26101000
@@ -40,3 +41,5 @@ Why: weekly review 2026-12-09 action A-5, the update path and the first hour had
 - [x] #2 tools/firsthourcheck.sh judges a fresh bundle's first hour (starts, dashboard, levels or parks, no crash); self-test passes
 - [x] #3 docs/bundle-drills.md gives the Mac and Windows steps
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

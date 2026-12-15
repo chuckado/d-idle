@@ -1,7 +1,7 @@
 ---
 id: TASK-2687
 title: 'act3fid: Act 3 Normal monster fidelity, game.exe 1.14d vs d2d (34 families, think replay, mode rate, population)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T10:00:00Z'

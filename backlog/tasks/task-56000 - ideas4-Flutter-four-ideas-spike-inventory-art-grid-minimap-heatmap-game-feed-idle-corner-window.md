@@ -1,7 +1,7 @@
 ---
 id: TASK-56000
 title: 'ideas4: Flutter four-ideas spike (inventory art grid, minimap heatmap, game feed, idle corner window)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T05:00:00Z'

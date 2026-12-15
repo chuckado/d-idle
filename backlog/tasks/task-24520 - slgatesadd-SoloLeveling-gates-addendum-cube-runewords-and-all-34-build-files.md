@@ -1,7 +1,7 @@
 ---
 id: TASK-24520
 title: 'slgatesadd: SoloLeveling gates addendum (cube, runewords, all 34 build files)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T20:00:00Z'

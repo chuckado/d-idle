@@ -1,7 +1,7 @@
 ---
 id: TASK-8000
 title: 'chartsync: Act 1 and combined fidelity charts follow the upstream-main refresh'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T18:00:00Z'

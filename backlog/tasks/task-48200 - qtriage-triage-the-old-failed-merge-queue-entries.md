@@ -1,7 +1,7 @@
 ---
 id: TASK-48200
 title: 'qtriage: triage the old FAILED merge queue entries'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T00:40:00Z'

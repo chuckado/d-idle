@@ -9,6 +9,7 @@ updated_date: '2026-12-04T22:00:00Z'
 labels:
   - bot
   - probe
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 738000
@@ -61,3 +62,5 @@ Why: the review and the navbot measurement found that the real gap in the bot's 
 - [x] #5 nav: ExitTo ends with door_far_side when no gate is usable and the engine names the neighbour's shut door (test fails first)
 - [x] #6 Verify: Cathedral to Inner Cloister walk, before and after, 23 seeds
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

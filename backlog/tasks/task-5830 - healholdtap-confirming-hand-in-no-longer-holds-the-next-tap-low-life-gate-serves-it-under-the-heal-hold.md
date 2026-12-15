@@ -9,6 +9,7 @@ updated_date: '2026-12-07T06:45:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 5830000
@@ -40,3 +41,5 @@ Why: arm A (default Paladin) stalled 30 virtual minutes at search_for_cain/repor
 - [x] #1 HandInInFlight counts only running; tapper and tap engine tests cover confirming and the incident view
 - [x] #2 lowLifeGate serves a queued hand-in when the heal is held, tested on two classes
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

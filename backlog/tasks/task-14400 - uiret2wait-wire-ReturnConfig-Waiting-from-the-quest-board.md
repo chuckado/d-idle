@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:30:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 738000
@@ -43,3 +44,5 @@ Why: the Return page Waiting section stayed empty because funwire.go never set R
 - [x] #1 Waiting wired from the board desk; fixture test on two builds
 - [x] #2 Empty board shows the empty state
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T19:30:00Z'
 labels:
   - bot
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 951100
@@ -45,3 +46,5 @@ Why: the player picks the item for the imbue, sockets and personalize rewards in
 - [x] #2 choose is posted only after the dialog confirm, with nonce and confirm:true; Decide later posts skip; stale nonce, moved item and each typed refusal have words
 - [x] #3 radiogroup, alertdialog with focus trap and Escape, live region, 44 px targets, shell tile sheet; contract test
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

@@ -26,6 +26,15 @@ failed or were cancelled (see "Why it failed" below), reworked 2026-10-30 by CIF
 - `release` (tag `v*`, after `checks` and `test`): `packaging/release.sh $TAG`, uploads `dist/*.tar.gz` and `.sha256` as a workflow
   artifact and, if the repo secret `RELEASE_TOKEN` (write:repository) exists, creates the forge release and attaches both files.
 
+## The ui job (card uici, TASK-74480; NON-BLOCKING)
+- `changes` asks `tools/ci/ui-gates.sh --touches-ui BASE` whether the diff touches a path whose lane is `ui` in `tools/lanes/lanes.tsv` (the one path source; longest prefix wins). `ui` runs only then (job-level `if` on that output, never an `on.paths` filter: a skipped workflow leaves a required check pending). `workflow_dispatch` or an unknown base counts as touched.
+- `ui` clones the Flutter SDK at the tag in `ui/.flutter-version` (no third-party action, `actions/checkout` only) and runs `tools/ci/ui-gates.sh`: `pub get --enforce-lockfile`, `dart format --set-exit-if-changed .`, `flutter analyze`, `flutter test`. With `UI_GATES_NO_GOLDEN=1` (set in the job) the test files that use `matchesGoldenFile` are left out: Flutter goldens on Linux fonts are not verified (U). They stay a lab Mac gate (`ui/tools/mac.sh check`).
+- `ui` has `continue-on-error: true` and `release` / `notify-failure` do not need it: a red `ui` never turns main red.
+- The `test` job's scope step also skips its Go steps when only `ui/` and `experiments/` (besides docs and cards) changed.
+- Wiring test: `tools/ci/ui-gates.sh --check-workflow` (run by the `checks` job; locally `tools/ci/ui-gates.sh --check-workflow`) fails when the ui job is missing, is not `continue-on-error`, lacks the job-level `if`, uses another action, an `on.paths` filter appears, or the manifest's ui rows disagree with the scope helper.
+- PROMOTION RULE (owner note 2026-12-14): the job becomes REQUIRED after 20 consecutive green runs of `ui` on main over at least 7 days, no red or cancelled run between. Card `uici-required` (TASK-74504) then removes `continue-on-error` and makes the skipped case report success. It is not done by this card.
+- Not verified on GitHub (U). The first real run must show: on a ui-only push `changes` ui=true, `ui` runs and the Go `test` steps are skipped; on an internal/-only push `ui` is skipped; the SDK clone of the pinned tag succeeds; pub get, format, analyze and the non-golden tests pass or fail with a readable log (a failure is expected-tolerated, record it).
+
 ## Why it failed before (V)
 The `Scripts` step ran `tools/winereap_test.sh`, which sets a fake `XDG_RUNTIME_DIR` but still took the REAL legacy lock
 `/tmp/d2lod-game-i4.lock` that a running soak on the worker host holds for hours: every one of its ~40 `winereap.sh` calls waited 10 s

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T06:30:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 5700000
@@ -40,3 +41,5 @@ Why: questgatefix softened seven_tombs to softAfter summoner, but V lab 2026-11-
 - [x] #1 seven_tombs requires summoner restored as data, tests pass, goldens unchanged by it
 - [x] #2 Docs and the evidence record corrected
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

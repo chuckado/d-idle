@@ -9,6 +9,7 @@ updated_date: '2026-12-07T12:30:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 6520000
@@ -39,3 +40,5 @@ Why: job 20261207-025828-37a37b-47b8c1 (arm A, Paladin, seed 2602) parked Andari
 - [x] #1 AcceptRuns and AcceptTry unpark the executor group of the chunks they start (unparkRefs)
 - [x] #2 Test: Stop then Start of an executor-parked chunk runs a slice and does not re-park with the stale reason; contrast test without an unparker still re-parks
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
