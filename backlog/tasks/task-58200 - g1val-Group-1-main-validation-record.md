@@ -1,11 +1,11 @@
 ---
 id: TASK-58200
 title: 'g1val: Group 1 main validation record'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-11T10:00:00Z'
-updated_date: '2026-12-11T10:00:00Z'
+updated_date: '2026-12-15T20:56:00Z'
 labels:
   - docs
   - readonly
