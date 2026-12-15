@@ -1671,7 +1671,6 @@ tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  areascheck
 tools/ci/check.sh  credit-runner  backlogsize
 tools/ci/check.sh  credit-runner  redfix
-tools/ci/check.sh  credit-runner  rowmetrics
 tools/ci/docs_hygiene.py  credit-runner  utcdate
 tools/ci/ownscheck.py  credit-runner  utcdate
 tools/ci/scripts.sh  credit-runner  lanelinktest
@@ -1761,7 +1760,6 @@ tools/macsoak_test.sh  credit-runner  soakmerc
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/morning.sh  credit-runner  nightfix
 tools/morning.sh  credit-runner  nightharden
-tools/morning.sh  credit-runner  rowmetrics
 tools/morning_test.sh  credit-runner  nightharden
 tools/night-precheck.sh  credit-runner  andfix
 tools/night-precheck.sh  credit-runner  hashpinops
@@ -1822,8 +1820,6 @@ tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019c
 tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019d
 tools/provingground/golden/setup-played.tsv  live-agent  engagefix
 tools/provingground/levelfresh.sh  live-agent  slgear
-tools/provingground/rowmetrics.py  credit-runner  rowmetrics
-tools/provingground/rowmetrics_test.sh  credit-runner  rowmetrics
 tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios/act1more.json  credit-runner  act2fix3
 tools/provingground/scenarios/act2merc.json  credit-runner  act2maggot
@@ -1883,7 +1879,6 @@ tools/provingground/scenarios/tiers.json  credit-runner  w-barb019d
 tools/provingground/scenarios/tiers.json  live-agent  engagefix
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/tiers.json  live-agent  slgear
-tools/provingground/testdata/rowmetrics  credit-runner  rowmetrics
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
