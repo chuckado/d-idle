@@ -22,9 +22,11 @@ owns:
   - "ui/tools/wirecheck.py"
   - "ui/tools/test_wirecheck.py"
   - "tools/ci/check.sh"
+  - "ui/tools/wirecheck_known.txt"
 exclusive: []
 contracts: []
 updated_date: '2026-12-15 02:48'
+result: "wirecheck.py + test + check.sh hygiene hook; verified offline, not live. The goldens are a floor (idle-rig shapes) and the live fixtures are richer: 239 fixture paths are not pinned yet and are ratcheted in ui/tools/wirecheck_known.txt (new gaps fail, none edited in goldens or fixtures)."
 ---
 
 ## Description
@@ -35,7 +37,7 @@ Why: the wire contract has two halves that nothing compares: what the server pro
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 python3 -I ui/tools/wirecheck.py exits 0 on main and prints pinned and UNPINNED fixture counts
-- [ ] #2 A fixture path that the golden does not list makes it exit 1 and name fixture, path and golden (test)
-- [ ] #3 tools/ci/check.sh --hygiene-only runs it
+- [x] #1 python3 -I ui/tools/wirecheck.py exits 0 on main and prints pinned and UNPINNED fixture counts
+- [x] #2 A fixture path that the golden does not list makes it exit 1 and name fixture, path and golden (test)
+- [x] #3 tools/ci/check.sh --hygiene-only runs it
 <!-- AC:END -->

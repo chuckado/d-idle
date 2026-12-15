@@ -136,6 +136,10 @@ fi
 python3 -I tools/darklaunch/expiring.py || true
 python3 -I tools/darklaunch/test_expiring.py >/dev/null 2>&1 || bad "tools/darklaunch/test_expiring.py"
 
+# --- wire check (card uiwirecheck): every path of the client's recorded replies is promised by the server's shape goldens ---
+python3 -I ui/tools/test_wirecheck.py >/dev/null 2>&1 || bad "ui/tools/test_wirecheck.py"
+if ! out=$(python3 -I ui/tools/wirecheck.py 2>&1); then bad "ui/tools/wirecheck.py:"$'\n'"$out"; fi
+
 [ "${1:-}" = "--hygiene-only" ] && { [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
 
 # --- gofmt ---
