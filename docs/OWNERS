@@ -1226,9 +1226,7 @@ internal/nav/arcane74_test.go  credit-runner  act2summoner
 internal/nav/arcane74pads_test.go  credit-runner  act2summoner
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
-internal/nav/coverage_test.go  credit-runner  navracefast
 internal/nav/evasive_test.go  credit-runner  wiredeliv
-internal/nav/execpairs_test.go  credit-runner  navracefast
 internal/nav/exit.go  credit-runner  act2maggot
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
@@ -1251,8 +1249,6 @@ internal/nav/testdata/arcane74.grid.gz  credit-runner  act2summoner
 internal/nav/testdata/arcane74.presets.txt  credit-runner  act2summoner
 internal/nav/testdata/maggot63.grid.gz  credit-runner  act2maggot
 internal/nav/transition.go  credit-runner  act2maggot
-internal/nav/transition_acts_test.go  credit-runner  navracefast
-internal/nav/transition_test.go  credit-runner  navracefast
 internal/nav/walk.go  credit-runner  act2duriel
 internal/nav/walk.go  credit-runner  wiredeliv
 internal/plandata/  credit-runner  amazonbow

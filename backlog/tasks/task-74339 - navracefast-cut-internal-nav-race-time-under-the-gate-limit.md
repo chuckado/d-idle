@@ -1,10 +1,11 @@
 ---
 id: TASK-74339
 title: 'navracefast: cut internal/nav -race time under the gate limit'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T20:36:00Z'
+updated_date: '2026-12-15T21:21:00Z'
 labels:
   - bot
   - chore
