@@ -842,7 +842,6 @@ docs/research/data/flutter-tripwire/win_1000x640_2x.png  credit-runner  tripprob
 docs/research/data/flutter-tripwire/win_1280x800_2x.png  credit-runner  tripprobe
 docs/research/data/h264-app  credit-runner  h264prod-app
 docs/research/data/mf-act-hop-expect48.txt  credit-runner  meshfix
-docs/research/data/pn-act-hop-expect.txt  credit-runner  prnext
 docs/research/data/pn2-gidpack-d2d-after.txt  credit-runner  prnext2
 docs/research/data/pn2-gidpack-d2d-before.txt  credit-runner  prnext2
 docs/research/data/pn2-gidpack-game.txt  credit-runner  prnext2
@@ -908,7 +907,6 @@ docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/phone-home-audit-2026-12-10.md  live-agent  phonehome
 docs/research/pn-meshif-boat-landing-2026-12-10.md  credit-runner  meshfix
-docs/research/pn-meshif-boat-landing-2026-12-10.md  credit-runner  prnext
 docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  gidgfix
 docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  prnext2
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
@@ -1001,7 +999,6 @@ docs/upstream/drafts/imbue-*  credit-runner  prnext5
 docs/upstream/drafts/imbue-staff-mods.md  credit-runner  imbuefix2
 docs/upstream/drafts/imbue-staff-mods.md  credit-runner  imbuetext2
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
-docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
 docs/upstream/drafts/radament-search.md  credit-runner  radfix3
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
@@ -1932,8 +1929,6 @@ tools/emu/pn3_*  credit-runner  prnext3
 tools/emu/pn5_*  credit-runner  prnext5
 tools/emu/pn6_heal.py  credit-runner  decompnext
 tools/emu/pn6_inc.py  credit-runner  decompnext
-tools/emu/pn_meshif.py  credit-runner  prnext
-tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4
 tools/ffmpeg-pin-check.sh  credit-runner  ui110e
 tools/ffmpeg-pin-check_test.sh  credit-runner  ui110e
