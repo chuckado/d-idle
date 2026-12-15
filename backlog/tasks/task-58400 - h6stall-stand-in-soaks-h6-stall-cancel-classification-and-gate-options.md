@@ -1,10 +1,13 @@
 ---
 id: TASK-58400
-title: 'h6stall: stand-in soaks h6 stall, cancel classification and gate options (0.1.6 rc)'
-status: Proposed
+title: >-
+  h6stall: stand-in soaks h6 stall, cancel classification and gate options
+  (0.1.6 rc)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T13:40:00Z'
+updated_date: '2026-12-15T20:56:00Z'
 labels:
   - docs
   - readonly
