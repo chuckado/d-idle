@@ -706,6 +706,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e40019dd1 12-15 08:07 `Merge agent/wirepin3: wirepin3: card result` (wirepin3)
 - 57d380a52 12-15 00:46 `Merge agent/board-20261215d: board: owner has no objection to amazondead and assfade` (board-20261215d)
 - 7afc2e50d 12-15 00:37 `Merge agent/wirelines: Merge branch 'main' into wirelines` (wirelines)
 - e9130a8a3 12-15 00:36 `Merge branch 'main' into wirelines` (-)
@@ -715,5 +716,4 @@
 - f40998941 12-15 00:11 `Merge branch 'main' into wirepin2work` (-)
 - d554d8ec1 12-15 00:07 `Merge agent/nightprep: Merge branch 'main' into nightprep` (nightprep)
 - d14d88601 12-15 00:07 `Merge agent/actionlint: Merge branch 'main' into actionlint` (actionlint)
-- 31f3ee102 12-15 00:05 `Merge branch 'main' into nightprep` (-)
 <!-- statusgen:end -->

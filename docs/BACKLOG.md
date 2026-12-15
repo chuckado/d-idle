@@ -3136,6 +3136,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - boardg: tables5 answers, per-class table cards, wirepin3 (TASK-74546, merged 2026-12-15, acceptance 1 of 1): Verified offline, not live. TASK-1659 Done; cards 74539-74545 created (Proposed). <!--sg:agent/board-20261215c-->
 - wirelines: wirecheck.py reads goldens per line so keys with a space can be pinned (TASK-74538, merged 2026-12-15, acceptance 2 of 2): merged, offline only: goldens read one entry per line; 2 new tests; wirecheck counts unchanged (14 pinned, 239 known) <!--sg:agent/wirelines-->
 - boardh: record the no-objection on amazondead and assfade (TASK-74547, merged 2026-12-15, acceptance 1 of 1): Verified offline, not live. Cards 74543 and 74544 record the owner no-objection. <!--sg:agent/board-20261215d-->
+- wirepin3: golden reader and writer keep keys that contain spaces (TASK-74545, merged 2026-12-15, acceptance 2 of 2): golden reader splits on newline only (writer already wrote one path per line); the loadout rich fixture gains the real sealed key not immune, so both app-loadout goldens pin .sealed.not immune:string. ... <!--sg:agent/wirepin3-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
