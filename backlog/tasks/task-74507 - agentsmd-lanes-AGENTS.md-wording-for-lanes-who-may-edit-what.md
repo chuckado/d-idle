@@ -5,6 +5,7 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-14T21:59:00Z'
+updated_date: '2026-12-15T19:05:00Z'
 labels:
   - docs
   - chore
@@ -23,6 +24,7 @@ owns:
   - "AGENTS.md"
 exclusive: []
 contracts: []
+result: "AGENTS.md has a Lanes section (pointers to the manifest and lane files, no copied paths) and two one-line changes; merged, not verified live (docs only)."
 ---
 
 ## Description
@@ -33,7 +35,7 @@ Why: ADR 0044 (lanes, first revision) changes who may edit what (lane leads and 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 AGENTS.md has a Lanes section that names the session lanes, says the lab lead writes only cards and results outside the repo, and points at the manifest and the lane files
-- [ ] #2 The section copies no path list and no number from the manifest (it links to them)
-- [ ] #3 tools/ci/check.sh --hygiene-only passes
+- [x] #1 AGENTS.md has a Lanes section that names the session lanes, says the lab lead writes only cards and results outside the repo, and points at the manifest and the lane files
+- [x] #2 The section copies no path list and no number from the manifest (it links to them)
+- [x] #3 tools/ci/check.sh --hygiene-only passes
 <!-- AC:END -->
