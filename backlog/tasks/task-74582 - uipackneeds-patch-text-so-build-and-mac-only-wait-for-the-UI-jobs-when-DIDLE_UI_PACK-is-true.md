@@ -18,6 +18,7 @@ branch: agent/uipackneeds
 lane: now
 verified: U
 result: "docs only: option (d), no needs edge, wait step in build and mac; patch checked with git apply --check, YAML parse, bash -n and a stub run; not run on GitHub"
+evidence: "git apply --check OK on the real workflow; PyYAML parse of the patched copy OK; bash -n OK; stub-gh run: success rc0, cancelled rc1, in_progress rc1 at deadline"
 owns:
   - "docs/research/ui-pack-needs-workflow-patch-2026-12-15.md"
 exclusive: []
