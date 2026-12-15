@@ -649,6 +649,7 @@
 | verifysweep2 | proposed | - | `backlog/tasks/` | - |
 | uiworkflow | proposed | - | `.github/workflows/didle-release.yml` | - |
 | boardd | proposed | - | `backlog/tasks/` | - |
+| uiworkflow2 | proposed | - | `.github/workflows/didle-release.yml` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -707,6 +708,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3d174e8be 12-14 23:52 `Merge agent/uiworkflow2: uiworkflow2: card` (uiworkflow2)
 - 5ae93ba3f 12-14 23:42 `Merge agent/board-20261214d: board: boardd card carries the batch` (board-20261214d)
 - ff23230f1 12-14 23:33 `Merge agent/uiworkflow: Merge branch 'main' into uiworkflow` (uiworkflow)
 - 5ff5511c2 12-14 23:32 `Merge branch 'main' into uiworkflow` (-)
@@ -716,5 +718,4 @@
 - a34e7b19b 12-14 23:09 `Merge agent/goldenslinux: goldens-linux: mark box 3 partial` (goldenslinux)
 - 17bc1db52 12-14 23:04 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
 - ce0f2c474 12-14 23:03 `Merge branch 'main' into verifysweep` (-)
-- dcb138ae8 12-14 23:03 `Merge agent/board-20261214c: Merge branch 'main' into board-20261214c` (board-20261214c)
 <!-- statusgen:end -->
