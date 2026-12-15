@@ -8,6 +8,9 @@ the merge worktree right after the merge commit:
       BACKLOG and CHANGELOG get one line each (from the optional legacy backlog/merge-lines file, else from the queue item
       summary/result, the task card and the branch name); OWNERS generated block from the tasks' owns:; STATUS block
       (tools/backlog/status.py); INDEX (tools/cleanup/build_index.py). Prints one line per changed file; exit 0.
+  sharedgen.py prune [--today YYYY-MM-DD] [--threshold BYTES] [--days N] [--dry-run]
+      the pruning step of apply on its own (BACKLOG over 900000 bytes: sg lines merged over 14 days ago move to
+      docs/archive/BACKLOG-merged-YYYY-MM.md; markers stay findable, add_lines() also looks in the archives).
   sharedgen.py regen
       only the whole-file generators (OWNERS block, STATUS block, INDEX).
   sharedgen.py dry-run [--last 30] [--ref origin/main] [--full]
@@ -18,6 +21,7 @@ Idempotent: a BACKLOG/CHANGELOG line carries `<!--sg:BRANCH-->`; a branch that i
 no clock (the date comes from the merge commit), sorted rows, no randomness. Stdlib only.
 """
 import argparse
+import datetime
 import glob
 import hashlib
 import os
@@ -32,6 +36,12 @@ MARK = "<!--sg:%s-->"
 MARK_RE = re.compile(r"<!--sg:([^>]+?)-->")
 OWN_BEGIN = "# BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)"
 OWN_END = "# END GENERATED OWNERS"
+# BACKLOG pruning (card backlogprune): over PRUNE_BYTES, sg lines merged more than PRUNE_DAYS ago move to a monthly archive.
+# 900 KB trigger leaves headroom under the 1 MB limit; 14 days keeps about 690 KB on today's board (about 8 days of growth).
+PRUNE_BYTES = 900000
+PRUNE_DAYS = 14
+ARCHIVE_GLOB = os.path.join("archive", "BACKLOG-merged-*.md")
+MERGED_RE = re.compile(r"merged (\d{4}-\d{2}-\d{2})")
 OPEN_STATUS = ("proposed", "in progress", "in-progress")
 
 
@@ -162,6 +172,9 @@ def add_lines(path, kind, new, branch):
     text = open(path, encoding="utf-8").read()
     if MARK % branch in text:
         return False
+    if kind == "BACKLOG" and any(MARK % branch in open(a, encoding="utf-8").read()
+                                 for a in glob.glob(os.path.join(os.path.dirname(path), ARCHIVE_GLOB))):
+        return False  # already merged earlier and moved to a monthly archive
     marked = [(l + " " + MARK % branch) if i == len(new) - 1 else l for i, l in enumerate(new)]
     lines = text.split("\n")
     if kind == "CHANGELOG":  # newest first: top of the Unreleased section
@@ -175,6 +188,57 @@ def add_lines(path, kind, new, branch):
         insert_before(lines, r"## 3\.", marked)
     open(path, "w", encoding="utf-8").write("\n".join(lines))
     return True
+
+
+def _tmp_write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".sgtmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+    return tmp
+
+
+def prune_backlog(root, today, threshold=PRUNE_BYTES, days=PRUNE_DAYS, dry=False):
+    """Move sg lines of docs/BACKLOG.md merged before TODAY-DAYS to docs/archive/BACKLOG-merged-YYYY-MM.md (month of the merge
+    date) when the file is over THRESHOLD bytes. Returns {archive path: [moved lines]}. Never raises: on any error nothing is
+    changed and one line is printed. Archives are written (temp, then replace) before BACKLOG, so a crash in between leaves
+    duplicates that the next run skips (a line already in the archive is not appended twice)."""
+    path = os.path.join(root, "docs", "BACKLOG.md")
+    tmps = []
+    try:
+        if not os.path.exists(path) or os.path.getsize(path) <= threshold:
+            return {}
+        cut = (datetime.date.fromisoformat(today) - datetime.timedelta(days=days)).isoformat()
+        lines = open(path, encoding="utf-8").read().split("\n")
+        keep, moved = [], {}
+        for l in lines:
+            m = MERGED_RE.search(l) if MARK_RE.search(l) else None
+            if m and m.group(1) < cut:
+                moved.setdefault(os.path.join(root, "docs", "archive", "BACKLOG-merged-%s.md" % m.group(1)[:7]), []).append(l)
+            else:
+                keep.append(l)
+        if dry or not moved:
+            return moved
+        for ap, ls in sorted(moved.items()):
+            old = open(ap, encoding="utf-8").read() if os.path.exists(ap) else (
+                "# BACKLOG lines merged in %s\n\n> status: moved here from docs/BACKLOG.md by tools/sharedgen/sharedgen.py "
+                "(backlogprune); generated, do not edit.\n\n" % os.path.basename(ap)[len("BACKLOG-merged-"):-3])
+            have = set(old.split("\n"))
+            add = [l for l in ls if l not in have]
+            if add:
+                tmps.append((_tmp_write(ap, old + "".join(l + "\n" for l in add)), ap))
+        tmps.append((_tmp_write(path, "\n".join(keep)), path))  # BACKLOG last
+        for t, dst in tmps:
+            os.replace(t, dst)
+        tmps = []
+        return moved
+    except Exception as e:  # a prune bug must never block a merge
+        print("sharedgen: prune skipped (%s: %s); BACKLOG.md left as is" % (type(e).__name__, e))
+        return {}
+    finally:
+        for t, _ in tmps:
+            if os.path.exists(t):
+                os.remove(t)
 
 
 # ---- whole-file generators ----------------------------------------------------------------------------------------
@@ -276,6 +340,11 @@ def apply(root, branch, summary, result="", lines_file="", date=""):
         changed.append("docs/BACKLOG.md")
     if add_lines(os.path.join(root, "CHANGELOG.md"), "CHANGELOG", cl, branch):
         changed.append("CHANGELOG.md")
+    moved = prune_backlog(root, date)
+    if moved:
+        if "docs/BACKLOG.md" not in changed:
+            changed.append("docs/BACKLOG.md")
+        changed += [os.path.relpath(p, root) for p in sorted(moved)]
     changed += regen(root)
     return changed
 
@@ -382,6 +451,12 @@ def main(argv):
     s.add_argument("--result", default="")
     s.add_argument("--lines-file", default="")
     s.add_argument("--date", default="")
+    s = sp.add_parser("prune")
+    s.add_argument("--repo", default=".")
+    s.add_argument("--today", default="")
+    s.add_argument("--threshold", type=int, default=PRUNE_BYTES)
+    s.add_argument("--days", type=int, default=PRUNE_DAYS)
+    s.add_argument("--dry-run", action="store_true")
     s = sp.add_parser("regen")
     s.add_argument("--repo", default=".")
     s = sp.add_parser("dry-run")
@@ -393,6 +468,11 @@ def main(argv):
     a.repo = os.path.abspath(a.repo)
     if a.cmd == "dry-run":
         return cmd_dry_run(a)
+    if a.cmd == "prune":
+        mv = prune_backlog(a.repo, a.today or head_date(a.repo), a.threshold, a.days, a.dry_run)
+        print("sharedgen: prune %s %d lines into %s" % ("would move" if a.dry_run else "moved", sum(map(len, mv.values())),
+              ", ".join("%s (%d)" % (os.path.basename(k), len(v)) for k, v in sorted(mv.items())) or "no file"))
+        return 0
     ch = regen(a.repo) if a.cmd == "regen" else apply(a.repo, a.branch, a.summary, a.result, a.lines_file, a.date)
     print("sharedgen: changed " + (", ".join(ch) if ch else "nothing"))
     return 0

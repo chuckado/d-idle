@@ -49,6 +49,8 @@ class T(unittest.TestCase):
         for rel in ("tools/sharedgen/sharedgen.py", "tools/backlog/status.py", "tools/cleanup/build_index.py"):
             os.makedirs(os.path.join(r, os.path.dirname(rel)), exist_ok=True)
             shutil.copy(os.path.join(REPO, rel), os.path.join(r, rel))
+        shutil.copytree(os.path.join(REPO, "tools/backlog"), os.path.join(r, "tools/backlog"), dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("__pycache__", "*_test.py", "test_*"))  # status.py imports its siblings
         write(r, "docs/BACKLOG.md", "# Backlog\n\n## 2. Open\n- old line\n\n## 3. Needs the user\nx\n")
         write(r, "CHANGELOG.md", "# Changelog\n\n## Unreleased / known issues\n- old\n\n## 2026-11-01\n- older\n")
         write(r, "docs/OWNERS", "internal/**  main  -\n\nold/path  a  b\n")
@@ -131,6 +133,88 @@ class T(unittest.TestCase):
         self.assertIn("regen twice: byte-stable", r.stdout)
         self.assertEqual(git(self.d, "status", "--porcelain").strip(), "")  # read-only
         self.assertNotIn("sharedgen-dry", git(self.d, "worktree", "list"))
+
+    # ---- backlogprune ----
+    def seed_backlog(self):
+        ls = ["- %s: x (TASK-%d, merged %s) <!--sg:agent/%s-->" % (n, i, d, n) for i, (n, d) in enumerate(
+            [("a", "2026-10-30"), ("b", "2026-11-02"), ("c", "2026-12-05"), ("d", "2026-12-10"), ("e", "2026-12-15")])]
+        ls.insert(2, "- hand line without a marker merged 2026-10-01")
+        ls.insert(3, "- marker but no date <!--sg:agent/nodate-->")
+        write(self.d, "docs/BACKLOG.md", "# Backlog\n\n## 2. Open\n" + "\n".join(ls) + "\n\n## 3. Needs the user\nx\n")
+
+    def prune(self, *extra):
+        return self.gen("prune", "--today", "2026-12-15", "--threshold", "10", *extra)
+
+    def test_prune_moves_old_lines_by_month_and_is_idempotent(self):
+        self.seed_backlog()
+        r = self.prune()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        b = self.read("docs/BACKLOG.md")
+        for n in "ab":
+            self.assertNotIn("sg:agent/%s-->" % n, b)
+        for keep in ("agent/c-->", "agent/d-->", "agent/e-->", "agent/nodate-->", "hand line"):
+            self.assertIn(keep, b)
+        self.assertIn("## 3. Needs the user", b)
+        self.assertIn("sg:agent/a-->", self.read("docs/archive/BACKLOG-merged-2026-10.md"))
+        nov = self.read("docs/archive/BACKLOG-merged-2026-11.md")
+        self.assertIn("sg:agent/b-->", nov)
+        self.assertNotIn("sg:agent/a-->", nov)
+        snap = {k: self.read(k) for k in ("docs/BACKLOG.md", "docs/archive/BACKLOG-merged-2026-10.md", "docs/archive/BACKLOG-merged-2026-11.md")}
+        r2 = self.prune()
+        self.assertIn("moved 0 lines", r2.stdout)
+        self.assertEqual(snap, {k: self.read(k) for k in snap})
+
+    def test_prune_below_threshold_and_dry_run_touch_nothing(self):
+        self.seed_backlog()
+        before = self.read("docs/BACKLOG.md")
+        r = self.gen("prune", "--today", "2026-12-15", "--threshold", "1000000")
+        self.assertIn("moved 0 lines", r.stdout)
+        r = self.prune("--dry-run")
+        self.assertIn("would move 2 lines", r.stdout)
+        self.assertEqual(before, self.read("docs/BACKLOG.md"))
+        self.assertFalse(os.path.exists(os.path.join(self.d, "docs/archive")))
+
+    def test_prune_rerun_after_crash_between_archive_and_backlog_does_not_duplicate(self):
+        self.seed_backlog()
+        before = self.read("docs/BACKLOG.md")
+        self.prune()
+        arch = self.read("docs/archive/BACKLOG-merged-2026-10.md")
+        write(self.d, "docs/BACKLOG.md", before)  # simulate: archive replaced, BACKLOG write lost
+        self.prune()
+        self.assertEqual(arch, self.read("docs/archive/BACKLOG-merged-2026-10.md"))
+        self.assertNotIn("sg:agent/a-->", self.read("docs/BACKLOG.md"))
+
+    def test_add_lines_skips_a_marker_found_in_an_archive(self):
+        self.seed_backlog()
+        self.prune()
+        before = self.read("docs/BACKLOG.md")
+        r = self.gen("apply", "--branch", "agent/a", "--summary", "again")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(before, self.read("docs/BACKLOG.md"))
+        self.assertNotIn("again", self.read("docs/BACKLOG.md"))
+
+    def test_apply_prunes_in_the_merge_step(self):
+        self.seed_backlog()
+        r = self.gen("apply", "--branch", "agent/foo", "--summary", "s", "--date", "2026-12-15")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("sg:agent/foo-->", self.read("docs/BACKLOG.md"))
+        self.assertTrue(os.path.exists(os.path.join(self.d, "docs/archive/BACKLOG-merged-2026-10.md")) is False)  # default threshold: no prune
+
+    def test_prune_error_leaves_files_untouched(self):
+        self.seed_backlog()
+        before = self.read("docs/BACKLOG.md")
+        write(self.d, "docs/archive/BACKLOG-merged-2026-11.md", "old archive\n")
+        os.makedirs(os.path.join(self.d, "docs/archive/BACKLOG-merged-2026-10.md.sgtmp"))  # tmp path is a directory: write fails
+        r = self.prune()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("prune skipped", r.stdout)
+        self.assertEqual(before, self.read("docs/BACKLOG.md"))
+        self.assertEqual("old archive\n", self.read("docs/archive/BACKLOG-merged-2026-11.md"))
+        self.assertEqual(sorted(os.listdir(os.path.join(self.d, "docs/archive"))),
+                         ["BACKLOG-merged-2026-10.md.sgtmp", "BACKLOG-merged-2026-11.md"])  # no stray temp files
+        bad = self.gen("prune", "--today", "not-a-date", "--threshold", "10")
+        self.assertEqual(bad.returncode, 0, bad.stderr)
+        self.assertIn("prune skipped", bad.stdout)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,13 @@
 ---
 id: TASK-74567
-title: 'backlogprune: sharedgen moves old merged lines of docs/BACKLOG.md to a monthly archive'
+title: >-
+  backlogprune: sharedgen moves old merged lines of docs/BACKLOG.md to a monthly
+  archive
 status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:13:00Z'
+updated_date: '2026-12-15T19:16:00Z'
 labels:
   - ops
   - chore
@@ -23,6 +26,7 @@ owns:
   - "tools/ci/check.sh"
 exclusive: []
 contracts: []
+result: "merged, rehearsed on copies of today's BACKLOG.md (1049936 to 692820 bytes, 1161 lines to docs/archive/BACKLOG-merged-2026-11.md, 2438 of 2438 markers findable, second run no-op); board.py validate on the pruned copy 0 errors (all 5 backlog: names still present), tools/backlog/check.py 0 findings; not verified on a real merge. Threshold 900000 bytes, 14 days; 1 MB exemption kept."
 ---
 
 ## Description
@@ -33,8 +37,8 @@ Coordinator decision 2026-12-15: no hand commit of docs/BACKLOG.md; the first me
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 sharedgen prunes inside the merge step: when docs/BACKLOG.md is over a threshold it moves sg lines older than N days to docs/archive/BACKLOG-merged-YYYY-MM.md, leaves every marker findable, and a second run is a no-op
-- [ ] #2 add_lines() treats a marker in an archive file as already present; on any error the file is left untouched
-- [ ] #3 test_sharedgen.py covers prune, idempotency, the archive-marker skip and the error path; a dry run on a copy of today's real BACKLOG.md and CHANGELOG.md prints what it would move and ends under the threshold
-- [ ] #4 tools/contrib/board.py (line ~114) and tools/backlog/check.py (line ~336) were run on the pruned copy and the outcome is in the card result; the 1 MB exemption in tools/ci/check.sh is NOT removed
+- [x] #1 sharedgen prunes inside the merge step: when docs/BACKLOG.md is over a threshold it moves sg lines older than N days to docs/archive/BACKLOG-merged-YYYY-MM.md, leaves every marker findable, and a second run is a no-op
+- [x] #2 add_lines() treats a marker in an archive file as already present; on any error the file is left untouched
+- [x] #3 test_sharedgen.py covers prune, idempotency, the archive-marker skip and the error path; a dry run on a copy of today's real BACKLOG.md and CHANGELOG.md prints what it would move and ends under the threshold
+- [x] #4 tools/contrib/board.py (line ~114) and tools/backlog/check.py (line ~336) were run on the pruned copy and the outcome is in the card result; the 1 MB exemption in tools/ci/check.sh is NOT removed
 <!-- AC:END -->
