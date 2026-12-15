@@ -1,4 +1,10 @@
 .rows:array
+.rows[].ago:number
+.rows[].id:string
+.rows[].kind:string
+.rows[].seq:number
+.rows[].text:string
+.rows[]:object
 .schema:string
 .seq:number
 .tab:string

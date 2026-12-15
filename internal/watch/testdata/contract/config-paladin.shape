@@ -1,5 +1,8 @@
+.answerPort:number
+.build:string
 .contract:string
 .contractMin:string
+.currency:bool
 .fadeSec:number
 .schema:string
 :object

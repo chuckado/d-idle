@@ -107,7 +107,10 @@ func checkShapeUnion(t *testing.T, name string, bodies ...[]byte) {
 func TestContractShapesConfigAndHero(t *testing.T) {
 	for _, class := range []string{"sorceress", "paladin"} {
 		r := newRig(t, class)
-		checkShape(t, "config-"+class, r.get("/api/config", nil).Body.Bytes())
+		rich := currencyRig(t, class, testMode)
+		rich.sim.Hub.SetAnswerPort(8892)
+		rich.sim.Hub.SetBuild("0.3.0")
+		checkShapeUnion(t, "config-"+class, r.get("/api/config", nil).Body.Bytes(), rich.get("/api/config", nil).Body.Bytes())
 		w := r.get("/api/hero", nil)
 		if w.Code != 200 {
 			t.Fatalf("%s: /api/hero %d", class, w.Code)
@@ -132,6 +135,40 @@ func richHero(t *testing.T, class string) []byte {
 	})
 	h.Whyline().Observe(goals.Why{Code: "walk", Params: map[string]string{"area": "Cathedral", "level": "17"}}, "", "g1", "")
 	return r.get("/api/hero", nil).Body.Bytes()
+}
+
+// richGlance is /api/glance of the glance test rig loaded the way a live bot is: a quest offer in "needs you", the merc
+// and supplies lights with their tooltip, the observed intake, the quest board flag and four minutes of xp and gold series.
+func richGlance(t *testing.T, class string) []byte {
+	t.Helper()
+	r := glanceRig(t, class, "daily")
+	h := r.sim.Hub
+	h.SetGlanceSources(GlanceSources{
+		Needs: func() []GlanceNeed {
+			return []GlanceNeed{{ID: "quest:offer:den_of_evil/clear_den", Kind: "quest_offer", Sev: "info", Text: "Den of Evil is ready: Start", Sub: "safe",
+				Actions: []GlanceVerb{{Label: "Start", Post: "/api/quests/den_of_evil/start", Body: json.RawMessage(`{"chunk":"clear_den"}`)}}}}
+		},
+		Merc:     func() (GlanceLight, bool) { return GlanceLight{Light: "warn", Word: "None", Detail: "No mercenary is hired"}, true },
+		Supplies: func() (GlanceLight, bool) { return GlanceLight{Light: "bad", Word: "No potions", Detail: "healing 0 of 3"}, true },
+		Intake:   func() (float64, int, bool) { return 95.2, 5, true },
+		QuestOn:  func() bool { return true },
+	})
+	hero, gold := glanceClass[class], 1000
+	h.SetGoldSource(func() (int, int, bool) { return gold, 0, true })
+	for i := 0; i < 4; i++ {
+		if i > 0 {
+			r.sim.Clock.Advance(time.Minute)
+		}
+		hero.XP += 600
+		gold += 60
+		h.SetHero(hero)
+		h.Glance()
+	}
+	b, err := json.Marshal(h.Glance())
+	if err != nil {
+		t.Fatal(err)
+	}
+	return b
 }
 
 func TestContractShapeEventsTranscript(t *testing.T) {
@@ -225,15 +262,27 @@ func checkApp(t *testing.T, name string, body []byte) {
 func TestContractShapesAppFunRig(t *testing.T) {
 	for _, class := range []string{"Sorceress", "Paladin"} {
 		r := newFunRig(t, class, 5)
+		// the second rig has played one expedition (codex entries, journal lines), as a live bot has by the time the client reads it
+		rich := newFunRig(t, class, 5)
+		rich.feed(funStream()...)
+		rich.fun.OnWaypoint("Cold Plains", "r1:wp:3")
+		rich.hub.Say("The hero reached Cold Plains.")
 		for _, p := range []struct{ name, path string }{
 			{"glance", "/api/glance"}, {"uptime", "/api/uptime"}, {"journal", "/api/journal?limit=80"},
 			{"codex", "/api/codex"}, {"commands", "/api/commands"}, {"log-now", "/api/log?tab=now"},
 		} {
-			resp, b := r.do("GET", r.view, p.path, funToken, "")
-			if resp.StatusCode != 200 {
-				t.Fatalf("%s %s: %d %s", class, p.path, resp.StatusCode, b)
+			var bodies [][]byte
+			for _, rg := range []*funRig{r, rich} {
+				resp, b := rg.do("GET", rg.view, p.path, funToken, "")
+				if resp.StatusCode != 200 {
+					t.Fatalf("%s %s: %d %s", class, p.path, resp.StatusCode, b)
+				}
+				bodies = append(bodies, b)
 			}
-			checkApp(t, p.name+"-"+strings.ToLower(class), b)
+			if p.name == "glance" {
+				bodies = append(bodies, richGlance(t, strings.ToLower(class)))
+			}
+			checkShapeUnion(t, "app-"+p.name+"-"+strings.ToLower(class), bodies...)
 		}
 	}
 }
@@ -282,13 +331,18 @@ func TestContractShapesAppPoints(t *testing.T) {
 }
 
 func TestContractShapesAppCharacters(t *testing.T) {
-	a, _ := charRig(t, false)
-	w := httptest.NewRecorder()
-	a.Handler().ServeHTTP(w, httptest.NewRequest("GET", CharactersRoute, nil))
-	if w.Code != 200 {
-		t.Fatalf("/api/characters: %d %s", w.Code, w.Body)
+	var bodies [][]byte
+	// measured: Create and Switch are off and caps.why says why
+	for _, measured := range []bool{false, true} {
+		a, _ := charRig(t, measured)
+		w := httptest.NewRecorder()
+		a.Handler().ServeHTTP(w, httptest.NewRequest("GET", CharactersRoute, nil))
+		if w.Code != 200 {
+			t.Fatalf("/api/characters: %d %s", w.Code, w.Body)
+		}
+		bodies = append(bodies, w.Body.Bytes())
 	}
-	checkApp(t, "characters", w.Body.Bytes())
+	checkShapeUnion(t, "app-characters", bodies...)
 }
 
 func TestContractShapesAppLoadout(t *testing.T) {
