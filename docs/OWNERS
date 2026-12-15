@@ -646,7 +646,6 @@ docs/probes/labstat-2026-12-13.md  credit-runner  labstat
 docs/probes/lane-pilot-ui.md  live-agent  uipilot
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
-docs/probes/m4-act2-andariel-stall-2026-12-10.md  credit-runner  andystall
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md  credit-runner  rel017main
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung

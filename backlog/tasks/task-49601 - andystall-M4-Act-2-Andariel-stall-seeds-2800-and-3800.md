@@ -1,11 +1,11 @@
 ---
 id: TASK-49601
 title: 'andystall: M4 Act 2 Andariel stall, seeds 2800 and 3800'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T01:13:00Z'
-updated_date: '2026-12-11T01:13:00Z'
+updated_date: '2026-12-15T20:48:00Z'
 labels:
   - docs
   - readonly
