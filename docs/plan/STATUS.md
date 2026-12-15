@@ -280,7 +280,6 @@
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
-| wimpv | proposed | - | `docs/research/windows-libmpv-licence-2026-12-14.md` | - |
 | uilinux2 | proposed | - | `ui/linux`<br>`ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`docs/ui-linux-build.md` | - |
 | vaultglow | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_tip_glow_test.dart` | - |
 | vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
