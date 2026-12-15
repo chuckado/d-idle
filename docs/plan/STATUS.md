@@ -233,7 +233,6 @@
 | roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
 | waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
 | rowmetrics | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/testdata/rowmetrics`<br>`tools/morning.sh`<br>`tools/ci/check.sh` | - |
-| paladintools | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
 | videofpsfix | proposed | - | `internal/watch/videofps_test.go` | - |
 | ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |

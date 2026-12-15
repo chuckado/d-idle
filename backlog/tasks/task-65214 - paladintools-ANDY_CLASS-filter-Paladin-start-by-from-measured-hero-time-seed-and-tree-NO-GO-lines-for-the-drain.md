@@ -1,10 +1,13 @@
 ---
 id: TASK-65214
-title: 'paladintools: ANDY_CLASS filter, Paladin start-by from measured hero time, seed and tree NO-GO lines for the drain'
-status: Proposed
+title: >-
+  paladintools: ANDY_CLASS filter, Paladin start-by from measured hero time,
+  seed and tree NO-GO lines for the drain
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T20:45:00Z'
+updated_date: '2026-12-15T21:06:00Z'
 labels:
   - ops
   - chore
