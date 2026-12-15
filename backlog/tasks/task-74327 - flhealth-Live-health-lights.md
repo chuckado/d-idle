@@ -1,7 +1,7 @@
 ---
 id: TASK-74327
 title: 'flhealth: Live health lights'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-12T16:39:00Z'
@@ -26,7 +26,7 @@ owns:
   - "ui/test/goldens/macos"
 exclusive: []
 contracts: []
-updated_date: '2026-12-12 18:02'
+updated_date: '2026-12-14 20:11'
 ---
 
 ## Description

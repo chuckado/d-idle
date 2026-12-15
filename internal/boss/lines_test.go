@@ -89,8 +89,8 @@ func TestEncounterRowsPaladinSorceress(t *testing.T) {
 		hero Hero
 		want row
 	}{
-		{Hero{Class: "paladin", Melee: true}, row{10, 45, 65, 80, 6}},
-		{Hero{Class: "sorceress"}, row{10, 40, 65, 0, 6}},
+		{Hero{Class: "paladin", Melee: true}, row{10, 45, 45, 80, 6}},
+		{Hero{Class: "sorceress"}, row{10, 40, 45, 0, 6}},
 	} {
 		e, ok, err := pickEncounter("Andariel", tc.hero)
 		if err != nil || !ok {

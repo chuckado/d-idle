@@ -177,6 +177,20 @@ var (
 	famErr  error
 )
 
+// questFamily is the board family (melee, caster, summoner) of a lower-case class name; an unknown class is an error naming it.
+func questFamily(class string) (string, error) {
+	famOnce.Do(func() {
+		var b *questboard.Board
+		if b, famErr = questboard.Load(); famErr == nil {
+			fams = b.Families
+		}
+	})
+	if famErr != nil {
+		return "", famErr
+	}
+	return fams.Family(class)
+}
+
 // andarielKitFrom is the level the Andariel kit is shopped from (two levels below it): the class floor, or with the quest
 // board on the act gate level of the board's own start when that is higher, so the hero does not carry the boss purse and
 // shuttle to town from the first day it passes the floor.
@@ -185,17 +199,8 @@ func (r *Runner) andarielKitFrom(class d2.Class) int {
 	if !r.questBoardOn() {
 		return low
 	}
-	famOnce.Do(func() {
-		var b *questboard.Board
-		if b, famErr = questboard.Load(); famErr == nil {
-			fams = b.Families
-		}
-	})
-	if famErr != nil {
-		return low
-	}
 	name := strings.ToLower(class.String())
-	fam, err := fams.Family(name)
+	fam, err := questFamily(name)
 	if err != nil {
 		return low
 	}

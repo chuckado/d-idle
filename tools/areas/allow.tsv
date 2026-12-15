@@ -1,0 +1,10 @@
+# The edges that break a rule of rules.tsv today (2026-12-14). Shrink only.
+# Format: <importing package><TAB><imported package><TAB><why it is there, or the card that removes it>
+internal/advisor	internal/cubejobs	out: the advisor reads the cube job list type (a 132-line leaf of bot/town)
+internal/vaultkeep	internal/appetite	out: the keeper reads the appetite levels type (a 141-line leaf of bot/town)
+internal/loot	internal/vault	in: the looter records drops into the vault (internal/loot/vault*.go are bot/vault files)
+internal/loot	internal/vaultplace	in: the looter asks the placer which tab a drop goes to
+internal/loot	data/vault	in: the looter reads the embedded vault tables
+internal/town	internal/bulkid	in: the town trip runs the bulk identify plan (internal/town/bulkid.go is a bot/vault file)
+internal/town	internal/charms	in: the town trip keeps charms out of the sell plan
+internal/loadoutwords	internal/bulkid	in: only for bulkid.Thousands, a number formatter (first line to remove: give loadoutwords its own)

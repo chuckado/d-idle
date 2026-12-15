@@ -134,6 +134,21 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_dir([task(1, "a", labels=("watch", "feature", "T0", "ladder", "soak"))]), [])
         self.assertTrue(any("more than one tier" in x for x in self.run_dir([task(1, "a", labels=("bot", "feature", "T0", "T1"))])))
 
+    def test_code_lane_labels(self):
+        # a code lane label is optional, in the closed set, and at most one per card (docs/backlog-howto.md "Code lanes")
+        self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "feature", "lane-bot")), task(2, "b", labels=("watch", "feature", "lane-ui"))]), [])
+        out = self.run_dir([task(1, "a", labels=("bot", "feature", "lane-ui", "lane-api"))])
+        self.assertTrue(any("more than one code lane" in x and "lane-api lane-ui" in x for x in out), out)
+        self.assertTrue(any("unknown label 'lane-backend'" in x for x in self.run_dir([task(1, "a", labels=("bot", "feature", "lane-backend"))])))
+        # the planning `lane:` key is a different thing and still takes its own values only
+        self.assertTrue(any("has lane 'ui'" in x for x in self.run_dir([task(1, "a", extra="lane: ui\n")])))
+        self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "feature", "lane-bot"), extra="lane: next\n")]), [])
+
+    def test_config_yml_lists_the_closed_label_set(self):
+        cfg = Path(__file__).resolve().parents[2] / "backlog" / "config.yml"
+        m = check.re.search(r"^labels:\s*\[(.*)\]\s*$", cfg.read_text(), check.re.M)
+        self.assertEqual({x.strip().strip("\"'") for x in m.group(1).split(",")}, check.KNOWN)
+
     def test_d2d_area_scope(self):
         # no longer enforced (owner decision 2026-12-03): the label stays valid on any card
         self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "bug", "d2d-items"))]), [])

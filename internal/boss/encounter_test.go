@@ -417,11 +417,13 @@ func TestCrowdRaisesTheRetreatLine(t *testing.T) {
 		lifePct   int
 		wantRetre bool
 	}{
-		{"paladin", true, 8, false, 60, true},
+		{"paladin", true, 8, false, 60, false}, // card andfix P1: the crowd line is the retreat line, a drink at 60 handles the scratch
+		{"paladin", true, 8, false, 44, true},
 		{"paladin", true, 2, false, 60, false},
 		{"paladin", true, 0, true, 60, false}, // only her: the 45 line
 		{"paladin", true, 8, false, 40, true},
-		{"sorceress", false, 8, false, 60, true},  // card sorcstandoff: her row has the crowd line too
+		{"sorceress", false, 8, false, 60, false}, // card sorcstandoff: her row has the crowd line too (45 since andfix P1)
+		{"sorceress", false, 8, false, 44, true},
 		{"sorceress", false, 2, false, 60, false}, // no crowd: her own line of 40
 		{"sorceress", false, 8, false, 35, true},  // under her own line of 40
 	} {
@@ -556,6 +558,47 @@ func TestHoldRingsRunWithFewVisibleHostiles(t *testing.T) {
 		}
 		if got := has(res, "hold-ring"); got != h.want {
 			t.Errorf("%s rings %v: hold-ring %v, want %v (%v)", h.class, h.rings, got, h.want, res.Phases)
+		}
+	}
+}
+
+// Card andfix P1: every Andariel row drinks at 60 and has no crowd line above 50, so a crowd scratch at 59 to 65 percent no longer
+// spends a trip; with no healing potion the row retreats under 60 (it cannot drink). Sorceress and Paladin rows, plus the Barbarian.
+func TestRetreatRuleDrinkThenRetreat(t *testing.T) {
+	for _, h := range []struct {
+		class  string
+		melee  bool
+		potion int
+		life   int
+		retire bool
+	}{
+		{"paladin", true, 5, 59, false},
+		{"paladin", true, 5, 44, true},
+		{"paladin", true, 0, 59, true},
+		{"paladin", true, 0, 61, false},
+		{"sorceress", false, 5, 59, false},
+		{"sorceress", false, 5, 39, true},
+		{"sorceress", false, 0, 59, true},
+		{"barbarian", true, 5, 59, false},
+		{"barbarian", true, 0, 59, true},
+	} {
+		e, ok, err := pickEncounter(NameAndariel, Hero{Class: h.class, Melee: h.melee})
+		if err != nil || !ok {
+			t.Fatalf("%s: %v %v", h.class, ok, err)
+		}
+		if e.DrinkPct != 60 {
+			t.Errorf("%s: drinkPct %d, want 60", h.class, e.DrinkPct)
+		}
+		d := newDuel(250, 20, 12, h.melee)
+		d.pos = Pt{181, 342}
+		d.life = d.max * h.life / 100
+		for i := 0; i < 8; i++ { // a crowd: the old line was 65
+			d.addBoss(Mon{Class: 60, Pos: Pt{178 + i%3, 340 + i/3}, UniqueNo: -1}, AreaCatacombs4, 5)
+		}
+		v, _ := d.fake.View(context.Background())
+		v.Potions = h.potion
+		if got := v.LifePct() < (&e).retreatLine(v); got != h.retire {
+			t.Errorf("%s potions %d life %d: retreat %v, want %v (line %d)", h.class, h.potion, h.life, got, h.retire, (&e).retreatLine(v))
 		}
 	}
 }

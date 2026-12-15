@@ -25,6 +25,9 @@ func RouteGuarded(a Area) bool {
 	return a == tamoeHighland || (a >= routeFirstArea && a <= routeLastArea)
 }
 
+// CatacombsArea is the Cathedral (33) and Catacombs 1 to 4 (34-37), where the Andariel road ends.
+func CatacombsArea(a Area) bool { return a >= 33 && a <= routeLastArea }
+
 // BarracksBeyond is the Barracks (28) and every area past it on the Monastery road (Jail, Inner Cloister, Cathedral,
 // Catacombs: 29 to 37): the walk to any of them crosses the Barracks arrival.
 func BarracksBeyond(a Area) bool { return a >= Barracks && a <= routeLastArea }

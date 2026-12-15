@@ -1,0 +1,10 @@
+.asked:number
+.byKind:object
+.filled:number
+.line:string
+.missing:array
+.missing[]:string
+.recent:array
+.schema:string
+.total:number
+:object
