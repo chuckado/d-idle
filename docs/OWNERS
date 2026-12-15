@@ -135,6 +135,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  credit-runner  relreviewer
 .github/workflows/didle-release.yml  credit-runner  uiworkflow
+.github/workflows/didle-release.yml  credit-runner  uiworkflow2
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 AGENTS.md  credit-runner  agentsadr38
 AGENTS.md  credit-runner  agentsmd-lanes
@@ -151,6 +152,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/  credit-runner  boardd
+backlog/tasks/  credit-runner  boarde
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/  credit-runner  verifysweep2
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -585,7 +587,6 @@ docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/  credit-runner  capdata
 docs/plan/data/  credit-runner  capdata2
 docs/plan/data/  credit-runner  capdata3
-docs/points.md  credit-runner  capbotrule
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
@@ -629,7 +630,6 @@ docs/probes/barbarian-levers-2026-12-06.md  live-agent  barbsmelevers
 docs/probes/belt-refill-2026-12-05.md  credit-runner  beltrefill
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
-docs/probes/classorder1.md  user  classorder1
 docs/probes/council-follow-up-2026-12-11.md  credit-runner  councilfollow
 docs/probes/council-rounds-final-verification-2026-12-11.md  credit-runner  councilverify3
 docs/probes/council-rounds-reverification-2026-12-11.md  credit-runner  councilverify2
@@ -1099,7 +1099,6 @@ experiments/uifair  credit-runner  uifair
 internal/admit/admit.go  credit-runner  land019lean
 internal/admit/admit_test.go  credit-runner  earnedpicker
 internal/agency  credit-runner  w-barb019c
-internal/agency/  credit-runner  capbotrule
 internal/agency/buildrules_test.go  credit-runner  capdata3
 internal/agency/derive.go  credit-runner  w-barb019d
 internal/agency/testdata/agreement.json  credit-runner  capdata
@@ -1551,7 +1550,6 @@ internal/input/evasive.go  credit-runner  wiredeliv
 internal/leveler/  credit-runner  capdata
 internal/leveler/  credit-runner  capdata2
 internal/leveler/  credit-runner  capdata3
-internal/leveler/autoalloc.go  credit-runner  capbotrule
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
 internal/leveler/early_test.go  credit-runner  sorcstatic
@@ -1645,7 +1643,6 @@ internal/plandata/hireprice.json  credit-runner  w-mercprice
 internal/plandata/hireprice_test.go  credit-runner  w-mercprice
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/plandata/progression-normal.json  credit-runner  act2sancgate
-internal/points/  credit-runner  capbotrule
 internal/points/autoalloc.go  credit-runner  deskpanic
 internal/points/autoalloc.go  credit-runner  planrespecgold
 internal/points/desk.go  credit-runner  deskpanic
@@ -1734,7 +1731,6 @@ internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019c
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019d
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-dualwield
 internal/selfupdate/engine.go  credit-runner  apifields
-internal/skilltree/  credit-runner  capbotrule
 internal/splits/splits.json  credit-runner  act2entry
 internal/splits/splits.json  credit-runner  sweepnight
 internal/sweep/classify.go  credit-runner  sweepnight
