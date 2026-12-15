@@ -1,10 +1,11 @@
 ---
 id: TASK-74358
 title: 'act2sailgate: Seven Tombs word reads cleared at Duriel''s death (sail unlocks)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T01:55:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - bot
   - bug
