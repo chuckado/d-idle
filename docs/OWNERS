@@ -254,7 +254,6 @@ cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  hcwire
 cmd/d2bot/autoallocwire.go  credit-runner  strfloor
 cmd/d2bot/autoallocwire_test.go  credit-runner  strfloor
-cmd/d2bot/automation_baal_synth_test.go  credit-runner  g7synth
 cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  hcwire
@@ -626,7 +625,6 @@ docs/probes/andariel-stage-portal-2026-12.md  credit-runner  stageportal
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
-docs/probes/baal-unlock-synthetic-2026-12-10.md  credit-runner  g7synth
 docs/probes/barbarian-levers-2026-12-06.md  live-agent  barbsmefin
 docs/probes/barbarian-levers-2026-12-06.md  live-agent  barbsmelevers
 docs/probes/belt-refill-2026-12-05.md  credit-runner  beltrefill

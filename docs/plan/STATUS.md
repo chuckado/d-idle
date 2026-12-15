@@ -154,7 +154,6 @@
 | gateglobs | proposed | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
 | notes017c | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
-| g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
 | decomp59 | in-progress | - | `docs/research/decomp59-duriel-smite-stun-2026-12-10.md`<br>`tools/emu/d59_*`<br>`docs/research/data/decomp59-*` | - |
 | decomp58b | in-progress | - | `docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md`<br>`tools/emu/d58b_*` | `fork-branch:didle/duriel-hf-level` |
 | decomp61d | in-progress | - | `docs/research/decomp61d-fire-hit-verify2-2026-12-10.md`<br>`docs/research/data/decomp61d-*`<br>`docs/research/data/d61d_*` | - |
