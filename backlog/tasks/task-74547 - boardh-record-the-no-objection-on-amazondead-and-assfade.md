@@ -1,11 +1,11 @@
 ---
 id: TASK-74547
 title: 'boardh: record the no-objection on amazondead and assfade'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:41:00Z'
-updated_date: '2026-12-15T05:41:00Z'
+updated_date: '2026-12-15T05:54:00Z'
 labels:
   - docs
   - chore
