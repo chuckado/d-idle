@@ -1,10 +1,13 @@
 ---
 id: TASK-58402
-title: 'prnext4: Radament''s search outside Normal, game.exe vs d2d (local PR candidate)'
-status: Proposed
+title: >-
+  prnext4: Radament's search outside Normal, game.exe vs d2d (local PR
+  candidate)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T13:46:00Z'
+updated_date: '2026-12-15T20:57:00Z'
 labels:
   - d2d
   - upstream-pr

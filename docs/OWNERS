@@ -858,7 +858,6 @@ docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/phone-home-audit-2026-12-10.md  live-agent  phonehome
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
-docs/research/prnext4-radament-search-2026-12-11.md  credit-runner  prnext4
 docs/research/prnext5-imbue-2026-12-11.md  credit-runner  prnext5
 docs/research/prnext6-scope-2026-12-11.md  credit-runner  prnext6b
 docs/research/project-review-2026-12-14.md  credit-runner  projreview
@@ -936,7 +935,6 @@ docs/upstream/drafts/el-slot-numbers.md  credit-runner  decompnext3
 docs/upstream/drafts/imbue-*  credit-runner  prnext5
 docs/upstream/drafts/imbue-staff-mods.md  credit-runner  imbuefix2
 docs/upstream/drafts/imbue-staff-mods.md  credit-runner  imbuetext2
-docs/upstream/drafts/radament-search.md  credit-runner  prnext4
 docs/upstream/drafts/radament-search.md  credit-runner  radfix3
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
@@ -1807,7 +1805,6 @@ tools/emu/hp_*  credit-runner  decomp67
 tools/emu/pn5_*  credit-runner  prnext5
 tools/emu/pn6_heal.py  credit-runner  decompnext
 tools/emu/pn6_inc.py  credit-runner  decompnext
-tools/emu/rs4_*  credit-runner  prnext4
 tools/ffmpeg-pin-check.sh  credit-runner  ui110e
 tools/ffmpeg-pin-check_test.sh  credit-runner  ui110e
 tools/gaming-mode  credit-runner  quietpub
