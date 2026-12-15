@@ -981,7 +981,7 @@ jobs:
     needs: ref
     if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_UI_MAC == 'true' || (vars.DIDLE_UI_PACK == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac))) }}
     continue-on-error: true
-    runs-on: macos-15
+    runs-on: [self-hosted, macOS, ARM64, labmac]
     timeout-minutes: 45
     permissions:
       contents: read
@@ -999,7 +999,9 @@ jobs:
           if [ -n "$(git -C "$FLUTTER_ROOT" status --porcelain)" ]; then echo "SDK git checkout has local changes" >&2; exit 1; fi
           echo "$FLUTTER_ROOT/bin" >> "$GITHUB_PATH"
       - name: CocoaPods (media_kit runs pod install; docs/ui-build.md)
-        run: pod --version || brew install cocoapods
+        run: |
+          set -eu
+          pod --version || { echo "CocoaPods missing on the lab runner" >&2; exit 1; }
       - name: Pins (SDK commit, pubspec.lock hash, media_kit versions, pub get --enforce-lockfile)
         run: |
           set -eu
