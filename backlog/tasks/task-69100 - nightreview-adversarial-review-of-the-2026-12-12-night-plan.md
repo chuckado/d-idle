@@ -1,10 +1,11 @@
 ---
 id: TASK-69100
 title: 'nightreview: adversarial review of the 2026-12-12 night plan'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:46:00Z'
+updated_date: '2026-12-15T21:10:00Z'
 labels:
   - docs
   - readonly
