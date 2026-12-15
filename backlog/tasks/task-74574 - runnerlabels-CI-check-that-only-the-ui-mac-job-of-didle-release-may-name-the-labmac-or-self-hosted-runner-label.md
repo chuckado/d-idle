@@ -27,8 +27,8 @@ owns:
   - "tools/ci/check.sh"
 exclusive: []
 contracts: []
-result: "tools/ci/runner_labels.py forbids labmac/self-hosted outside job ui-mac of didle-release.yml and non-matrix.os runs-on expressions; wired into check.sh --hygiene-only and scripts.sh; verified offline, not live"
-evidence: "python3 -I tools/ci/test_runner_labels.py (11 tests OK); python3 -I tools/ci/runner_labels.py on real workflows: ok; verified: offline"
+result: "tools/ci/runner_labels.py forbids labmac/self-hosted outside job ui-mac of didle-release.yml and non-matrix.os runs-on expressions, runs-on mapping form and fromJSON/vars/secrets in strategy or runs-on outside ui-mac; wired into check.sh --hygiene-only and scripts.sh; verified offline, not live"
+evidence: "python3 -I tools/ci/test_runner_labels.py (18 tests OK, incl. runs-on mapping and fromJSON/vars/secrets matrix bypasses); python3 -I tools/ci/runner_labels.py on real workflows: ok; verified: offline"
 ---
 
 ## Description

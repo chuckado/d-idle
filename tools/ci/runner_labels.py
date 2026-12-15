@@ -8,7 +8,10 @@ Rules, after stripping YAML comments:
   1. The tokens `labmac` and `self-hosted` (case-insensitive, whole token) are
      forbidden everywhere in .github/workflows/* except inside job `ui-mac`
      of didle-release.yml.
-  2. A `runs-on` whose value is a `${{ ... }}` expression other than
+  2. Outside that job, `runs-on` may not be a mapping (group/labels), and the
+     `strategy:` and `runs-on` blocks may not use fromJSON( / vars. / secrets.
+     (a matrix filled from a repository variable could carry the label).
+  3. A `runs-on` whose value is a `${{ ... }}` expression other than
      `${{ matrix.os }}` is forbidden (the matrix itself is covered by rule 1).
 
 Usage: runner_labels.py [--root DIR]   (DIR holds .github/workflows; default repo root)
@@ -24,6 +27,9 @@ ALLOWED_JOB = "ui-mac"
 TOKEN = re.compile(r"(?<![A-Za-z0-9_-])(labmac|self-hosted)(?![A-Za-z0-9_-])", re.I)
 RUNS_ON = re.compile(r"^\s*(?:-\s*)?runs-on\s*:\s*(.*)$")
 JOB_KEY = re.compile(r"^  ([A-Za-z0-9_][A-Za-z0-9_-]*)\s*:")
+TOP_KEY = re.compile(r"^    ([A-Za-z0-9_-]+)\s*:")
+DYNAMIC = re.compile(r"fromJSON\s*\(|\bvars\.|\bsecrets\.", re.I)
+MAP_KEY = re.compile(r"^\s+(group|labels)\s*:")
 OK_EXPR = re.compile(r"^\$\{\{\s*matrix\.os\s*\}\}$")
 
 
@@ -45,24 +51,37 @@ def check_file(path, name):
     out = []
     in_jobs = False
     job = None
+    block = None
     with open(path, encoding="utf-8") as f:
         for n, raw in enumerate(f, 1):
             line = strip_comment(raw.rstrip("\n"))
             if re.match(r"^\S", line):
                 in_jobs = line.startswith("jobs:")
                 job = None
+                block = None
             elif in_jobs:
                 m = JOB_KEY.match(line)
                 if m:
                     job = m.group(1)
+                    block = None
+                else:
+                    m = TOP_KEY.match(line)
+                    if m:
+                        block = m.group(1) if m.group(1) in ("strategy", "runs-on") else None
             allowed = name == ALLOWED_FILE and job == ALLOWED_JOB
             if not allowed:
                 for m in TOKEN.finditer(line):
                     where = f"job {job}" if job else "outside any job"
                     out.append(f"{name}:{n}: forbidden runner label '{m.group(1)}' ({where}); only job {ALLOWED_JOB} of {ALLOWED_FILE} may use it")
+            if not allowed and block and DYNAMIC.search(line):
+                out.append(f"{name}:{n}: dynamic value (fromJSON/vars/secrets) in {block} of job {job}; could carry a runner label")
+            if not allowed and block == "runs-on" and MAP_KEY.match(line):
+                out.append(f"{name}:{n}: runs-on mapping form (group/labels) not allowed outside job {ALLOWED_JOB} of {ALLOWED_FILE}")
             m = RUNS_ON.match(line)
             if m:
                 val = m.group(1).strip()
+                if not allowed and val.startswith("{"):
+                    out.append(f"{name}:{n}: runs-on mapping form not allowed outside job {ALLOWED_JOB} of {ALLOWED_FILE}")
                 if "${{" in val and not OK_EXPR.match(val):
                     out.append(f"{name}:{n}: runs-on expression '{val}' not allowed (only ${{{{ matrix.os }}}})")
     return out
