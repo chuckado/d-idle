@@ -1,10 +1,13 @@
 ---
 id: TASK-49900
-title: 'w-barb019: Barbarian 0.1.9 data card (farmband family, Frenzy from 24, two-one-hander kit, Andariel gate row)'
-status: Proposed
+title: >-
+  w-barb019: Barbarian 0.1.9 data card (farmband family, Frenzy from 24,
+  two-one-hander kit, Andariel gate row)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T01:30:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - bot
   - bot-fix
@@ -41,7 +44,6 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline, not verified live; HELD for 0.1.9, STACKED on agent/w-dualwield (the last five owns paths are its files, listed only so ownscheck passes before it merges; merge w-dualwield first). Data: barbarian farmband family (16 rows, spec D1 option B: caves before stony_field, black_marsh from 9, tag U; Act 2 rows kept) and martial family without the Barbarian; table Frenzy 24-29 and Battle Orders 30, main_attack Bash 1-11 / Double Swing 12-23 / Frenzy 24-30; default profile bands Bash to 11, Double Swing from 12, Frenzy from 24; kit rows T18/T24/T30 hold two one-handers (2ax+2ax, mpi+mpi, no shield), the 4 tier_attack_allowlist entries removed; Barbarian Andariel class row 15/14 provisional. Red on the old data (each new test fails at runtime): plandata TestFarmBandBarbarianOwnFamily (barbarian family = martial), TestBarbarianMeleeSingerRoute (clvl 24: Frenzy 0 Battle Orders 1), TestActGateBarbarianOwnRow (not provisional), bot TestApplyFarmBandBarbarianOwnRows (clvl 7 Black Marsh, want Stony Field), combat TestBarbarianDefaultAttackBands (clvl 12 Bash first), scenario TestCheckTierMainAttackNamedError (T10/T18/T24/T30 cannot cast). buildlint --class barbarian: 0 new. effcfg --app hash bfaf8094fdc6 -> 3b452674f857; release/gates.json config_hash NOT bumped (it would invalidate the 0.1.8 evidence; the 0.1.9 cut bumps it). Proving Ground setup-played.tsv: 3 Barbarian clvl 30 rows re-hashed (Battle Orders point instead of Frenzy at 30), regenerated with setup-golden -write. Not done: stamina rule dropped (SME c), special-monster Bash split (Go), BA4 buy/keep of a second one-hander (Go), Barbarian G1 scenario row and seeds, earned runs. Landed as 0.1.9 piece 1 (agent/land019-p1, 2026-12-12): effcfg on current main 90935df5fe73 -> 4b7347d94d56; package tests and setup golden green on the worker host and locally, offline only."
-updated_date: '2026-12-13 22:35'
 ---
 
 ## Description
