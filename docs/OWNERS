@@ -1804,6 +1804,7 @@ internal/watch/capture.go  credit-runner  uigo
 internal/watch/charactersapi.go  credit-runner  apisse
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/contract_test.go  credit-runner  apicontract
+internal/watch/contract_test.go  credit-runner  wirepin2
 internal/watch/events_resume_test.go  credit-runner  apifields
 internal/watch/events_resume_test.go  credit-runner  apiresume
 internal/watch/events_resume_test.go  credit-runner  h264prod-go
@@ -1853,6 +1854,7 @@ internal/watch/testdata/config.json  credit-runner  apisse
 internal/watch/testdata/config.json  credit-runner  h264prod-go
 internal/watch/testdata/contract  credit-runner  h264prod-go
 internal/watch/testdata/contract/  credit-runner  apicontract
+internal/watch/testdata/contract/  credit-runner  wirepin2
 internal/watch/testdata/glance/*  credit-runner  uigo
 internal/watch/testdata/quests/  credit-runner  act34auto
 internal/watch/testdata/routes.tsv  credit-runner  routetable

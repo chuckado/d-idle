@@ -3110,6 +3110,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - ui110e: Mac ffmpeg source pin, CI step text and pin check (TASK-74516, merged 2026-12-14, acceptance 3 of 3): Manifest now a FFmpeg 9.1 source pin (tarball sha256 re-verified, configure line, LGPL, source offer, CI expectations); CI YAML text in the doc for the owner; offline pin check plus test pass. Nothing built or run; first CI dry run is the proof. ... <!--sg:agent/ui110e-->
 - lanemsg: how lane sessions and the coordinator message each other (TASK-74517, merged 2026-12-14, acceptance 1 of 1): lanes/MESSAGING.md written (34 lines), docs only, not verified live. <!--sg:agent/lanemsg-->
 - uibuilddoc: docs/ui-build.md says the ffmpeg manifest pins url; it now records a source pin (TASK-74518, merged 2026-12-14, acceptance 1 of 1): docs/ui-build.md line 59 and the owner step (1) describe the source pin; checked against release/macos/ffmpeg.manifest on agent/ui110e (not yet on main). Docs only. <!--sg:agent/uibuilddoc-->
+- wirepin2: pin the richer fixture paths in the shape goldens (TASK-74519, merged 2026-12-14, acceptance 0 of 3): not started: card created ahead of the work <!--sg:agent/wirepin2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
