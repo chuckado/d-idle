@@ -1,11 +1,13 @@
 ---
 id: TASK-2046
-title: 'progresswatch: no progress ladder with tile blacklist, cursor item step and an in fight watch'
-status: To Do
+title: >-
+  progresswatch: no progress ladder with tile blacklist, cursor item step and an
+  in fight watch
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-15T21:18:00Z'
 labels:
   - bot
   - bug
