@@ -23,6 +23,8 @@ owns:
 exclusive: []
 contracts: []
 result: "About block at the bottom of the settings view (settings.dart) with the not-affiliated notice; widget test added (settings_test.dart, 18 pass on Linux and on the lab Mac via ssh flutter test). Render verified live on the lab Mac with a temporary build that put the block first (committed placement is the bottom of the scroll, below the fold in a 800-928 px window). Existing 'offline' finder in one test narrowed to find.text."
+partial: true
+partial_reason: "box #2: the screenshot is only from a temporary build with the About block moved up; the committed layout has the notice below the fold at 800-928 px (owner of the lane kept the bottom placement). The widget test half of #2 ran via the lab Mac."
 ---
 
 ## Description
@@ -34,5 +36,5 @@ Why: owner decision 2026-12-14 (delegated): keep the names d.idle and didle-ui, 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 the settings or licences view shows a short notice: d.idle is an unofficial offline tool, not affiliated with or endorsed by Blizzard Entertainment; Diablo is a trademark of its owner; a widget test checks the text is shown
-- [x] #2 screenshot proof per lanes/ui/CLAUDE.md; flutter test for the new test only via ui/tools/mac.sh
+- [ ] #2 screenshot proof per lanes/ui/CLAUDE.md; flutter test for the new test only via ui/tools/mac.sh
 <!-- AC:END -->
