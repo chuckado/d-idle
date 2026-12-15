@@ -264,7 +264,6 @@
 | act2entry | proposed | - | `internal/splits/splits.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/test-characters.md`<br>`docs/probes/act2-entry-2026-12-12.md`<br>`data/seeds/heldout.d/act2entry.json` | - |
 | act2nav | proposed | - | `internal/nav/act2plan_test.go` | - |
 | splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
-| fljournal | in-progress | - | `ui/lib/panels/journal.dart`<br>`ui/lib/state/journal_model.dart`<br>`ui/test/journal_test.dart`<br>`ui/test/fixtures/journal.json`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
 | act2sorckit | proposed | - | `tools/provingground/scenarios/stepexec-act2.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | tyraeldoor | proposed | - | `docs/research/decomp-tyrael-door-2026-12-12.md` | - |
 | navracefast | proposed | - | `internal/nav/transition_acts_test.go`<br>`internal/nav/coverage_test.go`<br>`internal/nav/execpairs_test.go`<br>`internal/nav/transition_test.go` | - |

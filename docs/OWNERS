@@ -1718,7 +1718,6 @@ ui/assets/tokens.json  credit-runner  uipolish3
 ui/lib/  credit-runner  uireal
 ui/lib/app.dart  credit-runner  flactions
 ui/lib/app.dart  credit-runner  flgates2
-ui/lib/app.dart  credit-runner  fljournal
 ui/lib/app.dart  credit-runner  flpanels
 ui/lib/app.dart  credit-runner  flprogress
 ui/lib/app.dart  credit-runner  flvideo
@@ -1774,7 +1773,6 @@ ui/lib/panels/hero_section.dart  credit-runner  flpanels
 ui/lib/panels/hero_section.dart  credit-runner  uihero
 ui/lib/panels/hero_section.dart  credit-runner  uipolish2
 ui/lib/panels/hero_section.dart  credit-runner  uipolish3
-ui/lib/panels/journal.dart  credit-runner  fljournal
 ui/lib/panels/journal.dart  credit-runner  uihero
 ui/lib/panels/licenses.dart  credit-runner  uilicense
 ui/lib/panels/live.dart  credit-runner  flactions
@@ -1801,7 +1799,6 @@ ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uiact
 ui/lib/panels/settings.dart  credit-runner  uinotice
 ui/lib/panels/shell.dart  credit-runner  flgates2
-ui/lib/panels/shell.dart  credit-runner  fljournal
 ui/lib/panels/shell.dart  credit-runner  flpanels
 ui/lib/panels/shell.dart  credit-runner  uipolish2
 ui/lib/panels/unlocks.dart  credit-runner  uipanels2
@@ -1833,7 +1830,6 @@ ui/lib/state/alerts_model.dart  credit-runner  uihero
 ui/lib/state/away_model.dart  credit-runner  uicontract16
 ui/lib/state/away_model.dart  credit-runner  uipanels2
 ui/lib/state/health_model.dart  credit-runner  uihero
-ui/lib/state/journal_model.dart  credit-runner  fljournal
 ui/lib/state/journal_model.dart  credit-runner  uihero
 ui/lib/state/live_model.dart  credit-runner  uifixes
 ui/lib/state/media_kit_backend.dart  credit-runner  h264prod-app
@@ -1900,7 +1896,6 @@ ui/test/fixtures/characters.json  credit-runner  flpanels
 ui/test/fixtures/codex.json  credit-runner  flpanels
 ui/test/fixtures/commands.json  credit-runner  flpanels
 ui/test/fixtures/history.json  credit-runner  flprogress
-ui/test/fixtures/journal.json  credit-runner  fljournal
 ui/test/fixtures/loadout.json  credit-runner  flpanels
 ui/test/fixtures/points.json  credit-runner  flprogress
 ui/test/fixtures/vault.json  credit-runner  fwvault
@@ -1921,7 +1916,6 @@ ui/test/goldens/macos/live_noquests.png  credit-runner  uiqafix
 ui/test/goldens/macos/live_unlocks_1280.png  credit-runner  uiunlocks
 ui/test/goldens/macos/live_unlocks_800.png  credit-runner  uiunlocks
 ui/test/goldens/macos/progress_panel.png  credit-runner  flprogress
-ui/test/goldens/macos/shell_*.png  credit-runner  fljournal
 ui/test/goldens/macos/shell_*.png  credit-runner  flpanels
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uipolish2
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uiqafix
@@ -1942,7 +1936,6 @@ ui/test/health_strip_test.dart  credit-runner  uihero
 ui/test/hero_data_test.dart  credit-runner  uihero
 ui/test/hero_scroll_test.dart  credit-runner  uipolish2
 ui/test/initial_section_test.dart  credit-runner  flgates2
-ui/test/journal_test.dart  credit-runner  fljournal
 ui/test/licenses_test.dart  credit-runner  uilicense
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_fps_test.dart  credit-runner  uivideopolicy
@@ -1965,7 +1958,6 @@ ui/test/rc_test.dart  credit-runner  uirc
 ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  uiact
 ui/test/settings_test.dart  credit-runner  uinotice
-ui/test/shell_test.dart  credit-runner  fljournal
 ui/test/shell_test.dart  credit-runner  flpanels
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/token_handshake_test.dart  credit-runner  tokenfix
@@ -1989,7 +1981,6 @@ ui/test/video_panel_test.dart  credit-runner  uivideopolicy
 ui/test/video_source_test.dart  credit-runner  h264prod-app
 ui/test/video_words_test.dart  credit-runner  uipolish3
 ui/test/video_words_test.dart  credit-runner  uiqafix
-ui/test/wire_support.dart  credit-runner  fljournal
 ui/test/wire_support.dart  credit-runner  flpanels
 ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  flgates2
