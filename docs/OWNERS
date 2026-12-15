@@ -1116,7 +1116,6 @@ internal/attempt/attempt.go  live-agent  w-brcount
 internal/attempt/attempt_test.go  live-agent  w-brcount
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
-internal/boss/act1.go  credit-runner  bossnotes57
 internal/boss/act2.go  credit-runner  durfix
 internal/boss/act2.go  credit-runner  radfix
 internal/boss/act2.go  credit-runner  summfix
@@ -1142,7 +1141,6 @@ internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounter_test.go  credit-runner  andfix
 internal/boss/encounters.json  credit-runner  andfix
 internal/boss/encounters.json  credit-runner  andystage
-internal/boss/encounters.json  credit-runner  bossnotes57
 internal/boss/encounters.json  credit-runner  smithbudget
 internal/boss/encounters.json  credit-runner  townbuycure
 internal/boss/fake_test.go  credit-runner  earnedreflex

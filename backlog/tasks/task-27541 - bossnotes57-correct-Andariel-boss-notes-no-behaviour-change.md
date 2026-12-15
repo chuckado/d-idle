@@ -1,10 +1,13 @@
 ---
 id: TASK-27541
-title: 'bossnotes57: correct Andariel boss notes and flag unverified values (decomp57 B1-B4), no behaviour change'
-status: Proposed
+title: >-
+  bossnotes57: correct Andariel boss notes and flag unverified values (decomp57
+  B1-B4), no behaviour change
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T14:32:00Z'
+updated_date: '2026-12-15T20:42:00Z'
 labels:
   - bot
   - chore
