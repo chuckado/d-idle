@@ -1,10 +1,11 @@
 ---
 id: TASK-56201
 title: 'gatepre: group 1 gate precheck'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T06:13:00Z'
+updated_date: '2026-12-15T20:52:00Z'
 labels:
   - docs
   - research
