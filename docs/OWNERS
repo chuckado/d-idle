@@ -212,7 +212,6 @@ cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  earnedtrips
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
-cmd/d2bot/resource_test.go  credit-runner  land019knobs
 cmd/d2bot/resource_test.go  credit-runner  stage2
 cmd/d2bot/respecd2d.go  credit-runner  planrespecgold
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
@@ -429,7 +428,6 @@ docs/knobs.md  credit-runner  bosscap
 docs/knobs.md  credit-runner  gatekn2
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  planrespecgold
-docs/knobs.md  credit-runner  potionA
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
@@ -671,7 +669,6 @@ docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/video-cpu-2026-12-13.md  credit-runner  uivideocpu
 docs/research/video-transport-spike-2026-12-13.md  credit-runner  vspike
 docs/research/windows-libmpv-licence-2026-12-14.md  credit-runner  wimpv
-docs/resource.md  credit-runner  potionA
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
 docs/standalone-bundle.md  credit-runner  bundleuserdir
@@ -841,8 +838,6 @@ internal/bot/playeraction.go  credit-runner  earned-rogue2
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard_goal_test.go  credit-runner  act2fix3
-internal/bot/readinessfacts.go  credit-runner  resistpen
-internal/bot/resistbasis_test.go  credit-runner  resistpen
 internal/bot/resource.go  credit-runner  act2sancgate
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/resource.go  credit-runner  earned-rogue2
@@ -979,7 +974,6 @@ internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  beltrefill
 internal/d2/classtraits.json  credit-runner  beltrefill
 internal/d2/classtraits_test.go  credit-runner  beltrefill
-internal/d2/player.go  credit-runner  resistpen
 internal/d2dcombat/rig.go  credit-runner  mercfeedfix
 internal/d2dcombat/rig.go  live-agent  engagefix
 internal/d2dcombat/rig_test.go  credit-runner  mercfeedfix
@@ -996,8 +990,6 @@ internal/d2dinput/lifecycle.go  live-agent  nophone
 internal/d2dinput/userdir.go  live-agent  maclab
 internal/d2dinput/userdir_test.go  live-agent  maclab
 internal/d2dmerc/**  live-agent  w-hirereader
-internal/d2dsrc/player.go  credit-runner  resistpen
-internal/d2dsrc/resistbasis_test.go  credit-runner  resistpen
 internal/d2dworld/border.go  credit-runner  navbot
 internal/d2dworld/border.go  credit-runner  navsweep
 internal/d2dworld/doors_test.go  credit-runner  navbot
@@ -1052,7 +1044,6 @@ internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  beltrefill
 internal/env/tuning_resource.go  credit-runner  earnedtrips
 internal/env/tuning_resource.go  credit-runner  gatekn2
-internal/env/tuning_resource.go  credit-runner  potionA
 internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  planrespecgold
 internal/env/tuning_respec.go  credit-runner  respecdriver
@@ -1084,7 +1075,6 @@ internal/leveler/gearscore_test.go  live-agent  slgear
 internal/leveler/leveler.go  credit-runner  strfloor
 internal/leveler/palzeal_test.go  credit-runner  sorcstatic
 internal/leveler/palzeal_test.go  credit-runner  tablewire
-internal/leveler/resistgate.go  credit-runner  resistpen
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/leveler/score.go  live-agent  slgear
@@ -1177,19 +1167,16 @@ internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
 internal/resource/manaheavy.go  credit-runner  earned-potions
 internal/resource/policy_test.go  credit-runner  beltrefill
-internal/resource/policy_test.go  credit-runner  potionA
 internal/resource/poverty.go  credit-runner  earned-potions
 internal/resource/preengage.go  credit-runner  earnedtrips
 internal/resource/sim.go  credit-runner  earnedtrips
 internal/resource/sim_test.go  credit-runner  earnedtrips
 internal/resource/town.go  credit-runner  beltrefill
 internal/resource/town.go  credit-runner  earnedtrips
-internal/resource/town.go  credit-runner  potionA
 internal/resource/trips_sim_test.go  credit-runner  earnedtrips
 internal/resource/tuning.go  credit-runner  beltrefill
 internal/resource/tuning.go  credit-runner  earnedtrips
 internal/resource/tuning.go  credit-runner  gatekn2
-internal/resource/tuning.go  credit-runner  potionA
 internal/resource/types.go  credit-runner  beltrefill
 internal/resource/types.go  credit-runner  earnedtrips
 internal/scenario/earned.go  credit-runner  saveedit
