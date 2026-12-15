@@ -1,10 +1,11 @@
 ---
 id: TASK-62610
 title: 'portable: shell tools run on macOS (timeout, date, setsid, starttime)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:46:00Z'
+updated_date: '2026-12-15T21:02:00Z'
 labels:
   - ops
   - chore
