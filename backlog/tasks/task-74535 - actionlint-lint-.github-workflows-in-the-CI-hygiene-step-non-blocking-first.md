@@ -1,10 +1,11 @@
 ---
 id: TASK-74535
 title: 'actionlint: lint .github/workflows in the CI hygiene step (non-blocking first)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:55:00Z'
+updated_date: '2026-12-15T05:23:00Z'
 labels:
   - ops
   - chore

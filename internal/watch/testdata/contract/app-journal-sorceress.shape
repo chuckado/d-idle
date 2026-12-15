@@ -1,4 +1,12 @@
 .lines:array
+.lines[].id:string
+.lines[].key:string
+.lines[].kind:string
+.lines[].t:number
+.lines[].text:string
+.lines[].thought:number
+.lines[].why:bool
+.lines[]:object
 .now:number
 .schema:string
 .seq:number

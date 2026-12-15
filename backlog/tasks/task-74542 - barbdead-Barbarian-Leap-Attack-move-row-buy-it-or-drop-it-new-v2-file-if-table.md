@@ -1,0 +1,37 @@
+---
+id: TASK-74542
+title: 'barbdead: Barbarian Leap Attack move row: buy it or drop it (new -v2 file if table)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-15T05:13:00Z'
+labels:
+  - bot
+  - chore
+  - lane-bot
+milestone: m-6
+dependencies: []
+priority: medium
+ordinal: 68817000
+card: "barbdead"
+branch: agent/barbdead
+lane: next
+verified: U
+owns:
+  - "internal/combat/classdata/profiles.json"
+  - "internal/plandata/"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: research T3b (docs/research/default-tables-five-classes-2026-12.md). The second one-hand weapon (T3) is HELD under the Freeze (owner popup 2026-12-14) and has no card. Done when the boxes hold.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 the Barbarian profile has no move row for a skill the table never buys (buy Leap Attack in a -v2 table, or drop the row; say which and why)
+- [ ] #2 tablecover test passes
+<!-- AC:END -->
