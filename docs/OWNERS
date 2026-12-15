@@ -635,7 +635,6 @@ docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch-api.md  credit-runner  decisions-apply
 docs/watch.md  credit-runner  decisions-apply
-internal/admit/admit_test.go  credit-runner  earnedpicker
 internal/agency/derive.go  credit-runner  w-barb019d
 internal/agency/testdata/agreement.json  credit-runner  w-barb019d
 internal/apppreset/  credit-runner  mercplayer
@@ -687,7 +686,6 @@ internal/bot/failhazard_test.go  credit-runner  navbot
 internal/bot/failsafe_test.go  credit-runner  flakeclear
 internal/bot/fakes_test.go  credit-runner  flakeclear
 internal/bot/fakes_test.go  credit-runner  tyrbot
-internal/bot/farmmodel_test.go  credit-runner  earnedpicker
 internal/bot/fieldstall.go  credit-runner  wiredeliv
 internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
@@ -995,7 +993,6 @@ internal/plandata/actgates.go  credit-runner  andfix
 internal/plandata/actgates.go  credit-runner  w-barb019d
 internal/plandata/actgates.json  credit-runner  w-barb019d
 internal/plandata/actgates_test.go  credit-runner  w-barb019d
-internal/plandata/admission.json  credit-runner  earnedpicker
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019d
 internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  necrotag
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic

@@ -282,7 +282,6 @@
 | act2maggot | proposed | - | `internal/nav/exit.go`<br>`internal/nav/transition.go`<br>`internal/nav/pocketexit_test.go`<br>`internal/nav/testdata/maggot63.grid.gz`<br>`tools/provingground/scenarios/act2merc.json`<br>`tools/provingground/golden`<br>`docs/probes/act2-maggot-2026-12-14.md` | - |
 | earnedrogue | proposed | - | `cmd/d2scenario/tapmerc.go`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`tools/macsoak.sh`<br>`internal/bot/leveling.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/task/claim.go`<br>`internal/task/mercmanual_test.go`<br>`internal/env/tuning_merc.go`<br>`docs/merc-wire.md`<br>`docs/automation-unlocks.md` | - |
 | mqreread | proposed | - | `docs/research/merge-queue-reread-2026-12-14.md` | - |
-| earnedpicker | proposed | - | `internal/plandata/admission.json`<br>`internal/admit/admit_test.go`<br>`internal/bot/farmmodel_test.go` | - |
 | earnedtrips | proposed | - | `internal/resource/town.go`<br>`internal/resource/preengage.go`<br>`internal/resource/types.go`<br>`internal/resource/tuning.go`<br>`internal/resource/sim.go`<br>`internal/resource/sim_test.go`<br>`internal/resource/trips_sim_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/bot/goal.go`<br>`cmd/d2bot/resource_test.go` | - |
 | earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
 | decisions-draft | proposed | - | `docs/research/decisions-draft-2026-12-14.md` | - |
