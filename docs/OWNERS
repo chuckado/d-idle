@@ -948,6 +948,7 @@ docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
 docs/research/levelplan-four-classes-sme-2026-12-11.md  credit-runner  lp4sme
+docs/research/mac-ffmpeg-ci-step-2026-12-14.md  credit-runner  ui110e
 docs/research/mac-ffmpeg-pin-options-2026-12-14.md  credit-runner  ui110d
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/marionette-trial-2026-12-13.md  credit-runner  uimarionette
@@ -1893,6 +1894,7 @@ release/gates.json  credit-runner  rel019
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
 release/macos/ffmpeg.manifest  credit-runner  h264prod-sign
+release/macos/ffmpeg.manifest  credit-runner  ui110e
 release/release.json  credit-runner  rel017main
 release/release.json  credit-runner  rel018main
 release/release.json  credit-runner  rel019
@@ -1980,6 +1982,8 @@ tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4
+tools/ffmpeg-pin-check.sh  credit-runner  ui110e
+tools/ffmpeg-pin-check_test.sh  credit-runner  ui110e
 tools/gaming-mode  credit-runner  quietpub
 tools/gaming-mode_test.sh  credit-runner  quietpub
 tools/labdriver  credit-runner  labdriver2
