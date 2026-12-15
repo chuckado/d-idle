@@ -1,10 +1,11 @@
 ---
 id: TASK-74328
 title: 'brgate: caster Blood Raven floor 11 and mana-potion kit'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T16:41:00Z'
+updated_date: '2026-12-15T21:19:00Z'
 labels:
   - bot
   - bot-fix

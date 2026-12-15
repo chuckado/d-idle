@@ -491,7 +491,6 @@ docs/gear-score-equip.md  live-agent  slgearres
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  bosscap
 docs/knobs.md  credit-runner  bosscapneeds
-docs/knobs.md  credit-runner  brgate
 docs/knobs.md  credit-runner  deathrules
 docs/knobs.md  credit-runner  gatekn2
 docs/knobs.md  credit-runner  mercplayer
@@ -860,7 +859,6 @@ internal/bot/andarielfloor.go  credit-runner  andfix
 internal/bot/andplan_test.go  credit-runner  andfix
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
-internal/bot/broke_test.go  credit-runner  brgate
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/death.go  credit-runner  gatekn2
@@ -1172,7 +1170,6 @@ internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env  credit-runner  deathrules
 internal/env/tuning_boss.go  credit-runner  andfix
 internal/env/tuning_boss.go  credit-runner  andystage
-internal/env/tuning_boss.go  credit-runner  brgate
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stage2
@@ -1418,9 +1415,7 @@ internal/task/act5.go  credit-runner  w-mercprice
 internal/task/claim.go  credit-runner  earnedrogue
 internal/task/cloisterwp_test.go  credit-runner  wpsteps
 internal/task/gate.go  credit-runner  andfix
-internal/task/gate.go  credit-runner  brgate
 internal/task/gate_test.go  credit-runner  andfix
-internal/task/gate_test.go  credit-runner  brgate
 internal/task/hiregold_test.go  credit-runner  w-mercprice
 internal/task/mercmanual_test.go  credit-runner  earnedrogue
 internal/task/openandtake_test.go  live-agent  act2chain
