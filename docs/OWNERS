@@ -1256,11 +1256,9 @@ internal/combat/fighter.go  live-agent  palskills
 internal/combat/gearcheck.go  credit-runner  w-barb019
 internal/combat/gearcheck.go  credit-runner  w-barb019c
 internal/combat/gearcheck.go  credit-runner  w-barb019d
-internal/combat/gearcheck.go  credit-runner  w-dualwield
 internal/combat/gearcheck_test.go  credit-runner  w-barb019
 internal/combat/gearcheck_test.go  credit-runner  w-barb019c
 internal/combat/gearcheck_test.go  credit-runner  w-barb019d
-internal/combat/gearcheck_test.go  credit-runner  w-dualwield
 internal/combat/hammerspot.go  live-agent  palskills
 internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
@@ -1403,7 +1401,6 @@ internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/gear  credit-runner  w-barb019
 internal/gear  credit-runner  w-barb019c
-internal/gear  credit-runner  w-dualwield
 internal/gear/dualwield_test.go  credit-runner  w-barb019d
 internal/gear/fixture_test.go  credit-runner  w-barb019d
 internal/gear/gear.go  credit-runner  tablewire
@@ -1583,11 +1580,9 @@ internal/scenario/earned.go  credit-runner  saveedit
 internal/scenario/geartier_attack.go  credit-runner  w-barb019
 internal/scenario/geartier_attack.go  credit-runner  w-barb019c
 internal/scenario/geartier_attack.go  credit-runner  w-barb019d
-internal/scenario/geartier_attack.go  credit-runner  w-dualwield
 internal/scenario/geartier_attack_test.go  credit-runner  w-barb019
 internal/scenario/geartier_attack_test.go  credit-runner  w-barb019c
 internal/scenario/geartier_attack_test.go  credit-runner  w-barb019d
-internal/scenario/geartier_attack_test.go  credit-runner  w-dualwield
 internal/scenario/geartier_test.go  credit-runner  arenagates
 internal/scenario/saveedit.go  credit-runner  saveedit
 internal/scenario/saveedit_test.go  credit-runner  saveedit
@@ -1602,7 +1597,6 @@ internal/scenario/setup_test.go  credit-runner  labstat
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019c
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019d
-internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-dualwield
 internal/selfupdate/engine.go  credit-runner  apifields
 internal/splits/splits.json  credit-runner  act2entry
 internal/splits/splits.json  credit-runner  sweepnight
