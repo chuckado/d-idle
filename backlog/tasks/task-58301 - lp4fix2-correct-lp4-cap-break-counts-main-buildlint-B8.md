@@ -15,7 +15,7 @@ card: "lp4fix2"
 no_milestone: "docs-only correction of the lp4 research doc and its SME file; no data changed"
 branch: agent/lp4fix2
 lane: later
-verified: V
+verified: offline
 owns:
   - "docs/research/levelplan-four-classes-2026-12-11.md"
   - "docs/research/levelplan-four-classes-sme-2026-12-11.md"

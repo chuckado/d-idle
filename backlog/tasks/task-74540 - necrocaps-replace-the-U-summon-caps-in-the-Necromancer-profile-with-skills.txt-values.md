@@ -16,7 +16,7 @@ ordinal: 68815000
 card: "necrocaps2"
 branch: agent/necrocaps2
 lane: next
-verified: V
+verified: U
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/"

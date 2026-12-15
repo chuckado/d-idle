@@ -15,7 +15,7 @@ ordinal: 68719000
 card: "flakeclear"
 branch: agent/flakeclear
 lane: next
-verified: V
+verified: offline
 owns:
   - "internal/bot/failsafe_test.go"
   - "internal/bot/fakes_test.go"

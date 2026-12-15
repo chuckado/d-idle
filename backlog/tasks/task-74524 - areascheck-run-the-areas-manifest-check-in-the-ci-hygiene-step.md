@@ -16,7 +16,7 @@ ordinal: 68806000
 card: "areascheck"
 branch: agent/cicheck
 lane: next
-verified: V
+verified: offline
 result: "merged, offline only: check.sh hygiene runs go test ./tools/areas (manifest vs lanes.tsv); tools/ci/test_areascheck.sh shows a mismatching row fails it"
 evidence: "bash tools/ci/test_areascheck.sh prints ok: areascheck; the check is green on main"
 owns:

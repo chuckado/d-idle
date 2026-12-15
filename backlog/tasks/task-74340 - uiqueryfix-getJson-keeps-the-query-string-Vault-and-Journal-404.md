@@ -15,7 +15,7 @@ card: "uiqueryfix"
 no_milestone: "bug found by the live smoke 2026-12-12; Flutter UI track"
 branch: agent/uigates
 lane: next
-verified: V
+verified: live
 result: "ApiClient.getJson now splits the query from the path (Uri.replace(path:) had encoded the ? and the bot answered 404). Unit test added; mac.sh check green (175 tests). Verified live on the M4 lab engine, Paladin seed 3633: Vault shows the empty-vault note, Journal lists the bot lines (it showed a 404 and Journal unavailable before)."
 owns:
   - "ui/lib/data/client.dart"

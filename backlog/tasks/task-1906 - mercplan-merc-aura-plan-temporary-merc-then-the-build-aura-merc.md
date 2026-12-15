@@ -15,7 +15,7 @@ card: "mercplan"
 no_milestone: "follows sololeveling research"
 branch: agent/respecmerc
 lane: later
-verified: S
+verified: offline
 result: "pure AuraPlan with data table (Prayer temporary below 10000 gold in Normal, wanted aura per role at Nightmare, swap at 100000 gold, strip list); no class literal, role from class traits, unknown class errors; NOT wired: policy.go hire rules unchanged (they put Defiance first in Normal); offline only, not verified live; wiring is card 2231"
 owns:
   - "internal/merc/auraplan.go"

@@ -17,7 +17,7 @@ card: "clips"
 no_milestone: "owner side request, one-off measurement"
 branch: agent/clips
 lane: next
-verified: S
+verified: live
 result: "8 arena cells recorded with a passive screenshot tap (cmd/clipstap), clips and index in the lab clips dir; 2 of 8 have no fight (board gates held the boss). Cause: for the Paladin the damage and heal clocks are within 1.1 to 1.9 (heal 0 to 87, chicken-first blocks potions), for the default Sorceress damage (20 dps vs 1024 life). Arena kit on main loses its pack potions (clearinv after potions). Recorded live on the lab d2d (V frames), CHEATED setup, one seed, mechanics only. Re-encode of the existing frames only (tools/clips/encode2.py), no new runs. In the pictures the hero equipment looked empty, but the setup ledger shows item equip for 6 slots; no new run to prove it (U)."
 evidence: "docs/research/andariel-fight-anatomy-2026-12-04.md"
 verify: live

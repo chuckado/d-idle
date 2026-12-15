@@ -16,7 +16,7 @@ ordinal: 28412000
 card: "decomp61d"
 branch: agent/decomp61d
 lane: next
-verified: V
+verified: offline
 controls: "free: docs only; reads the private fork branch didle/sandraider-firehit, never changes or posts it"
 result: "docs/research/decomp61d-fire-hit-verify2-2026-12-10.md: VERIFIED WITH CHANGES. Own game.exe reader (rating read at FUN_0057ec10 entry by a nested FUN_00625480, to-hit forced at 0x57ecd2, the think's state call made) over Sand Raiders 1 to 10 x 3 difficulties x all patterns: 390 applied rolls, 0 violations of A1 until a hit in the swing then S1; natural block (no hook) leaves the bit clear and the rating A1; re-cast, back-to-back and two-unit runs match a per-unit flag cleared at mode start. d2d world tick through the real think, use() and monster_update (instrumented copy): 0 violations in 6 runs incl. blocks. Fix and line rebuilt, named tests pass, test_s1_strike aborts on the old rule and the one-liner; cherry-pick onto upstream main c4a656da1 clean, 16 targeted ctest pass, full ctest not run (host load). Changes before posting: clang-tidy readability-identifier-length fails on a1/s1 in test_s1_strike.cpp (PR tidy job), two stale comments and a wrong FUN name, PR open items. Offline, not verified live"
 owns:
