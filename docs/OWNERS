@@ -940,7 +940,6 @@ docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
 docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
-docs/research/lane-drafts/lanes-draft.tsv  credit-runner  areavault-knobs
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
 docs/research/levelplan-four-classes-sme-2026-12-11.md  credit-runner  lp4sme
@@ -1495,7 +1494,6 @@ internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  act2arrivalknob
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
-internal/env/tuning_loot.go  credit-runner  areavault-knobs
 internal/env/tuning_loot.go  credit-runner  tidy019
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  earned-rogue2
@@ -1519,8 +1517,6 @@ internal/env/tuning_route.go  credit-runner  w-mercprice
 internal/env/tuning_town.go  credit-runner  andfix
 internal/env/tuning_town.go  credit-runner  earned-potions
 internal/env/tuning_town.go  live-agent  barbsmelevers
-internal/env/tuning_vault.go  credit-runner  areavault-knobs
-internal/env/tuning_vault_test.go  credit-runner  areavault-knobs
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/gear  credit-runner  w-barb019
 internal/gear  credit-runner  w-barb019c
@@ -1891,7 +1887,6 @@ tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
 tools/areas/areafile_test.go  credit-runner  areavault-file
-tools/areas/areas.tsv  credit-runner  areavault-knobs
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
 tools/backlog/check.py  credit-runner  fixeskey
