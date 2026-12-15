@@ -19,6 +19,7 @@ import (
 	"d2lod-bot/internal/loadout"
 	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/points"
+	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/selfupdate"
 	"d2lod-bot/internal/senses"
 )
@@ -318,10 +319,62 @@ func TestContractShapesAppAlerts(t *testing.T) {
 	checkApp(t, "alerts", b)
 }
 
+// richQuestRig is newQuestRigLevel with the parts the bot wires into the desk: the full readiness of a chunk (reasons, old
+// floor, sentence), the mode meter, the hero's level, a ledger for what a quest pays and the hero's latest refusal. The
+// readiness answers are fixtures; the view built around them is the real desk.
+func richQuestRig(t *testing.T, class string, clvl int) *questRig {
+	t.Helper()
+	b, err := questboard.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	st, err := questboard.Open(b, t.TempDir(), "Testy")
+	if err != nil {
+		t.Fatal(err)
+	}
+	f := questboard.NewFake(b, class, clvl)
+	x := questboard.NewExec(b, st, f, f, questboard.Options{Enabled: true, Ledger: func() questboard.Ledger { return ledgerFake{} }})
+	r := &questRig{t: t, f: f, x: x, api: NewQuestsAPI(), now: time.Date(2026, 11, 17, 12, 0, 0, 0, time.UTC)}
+	r.desk = questboard.NewDesk(b, questboard.DeskConfig{
+		Exec:  func() (*questboard.Exec, *questboard.Store) { return x, st },
+		Class: func() string { return class },
+		Level: func() int { return clvl },
+		Now:   func() time.Time { r.mu.Lock(); defer r.mu.Unlock(); return r.now },
+		Explain: func(questboard.Quest, questboard.Chunk) (questboard.Readiness, bool) {
+			return questboard.Readiness{Word: questboard.ReadySafe, LegacyFloor: 1, FromLegacy: true,
+				Reasons:  []questboard.Reason{{Code: "no_merc", Text: "have no merc"}, {Code: "legacy_only", Text: "are judged by the old level guide only"}},
+				Sentence: "You have no merc and are judged by the old level guide only: safe"}, true
+		},
+		Meter: func(mode string, st questboard.Status) *questboard.Meter {
+			m := questboard.BuildMeter(mode, mode, questboard.Target{Quest: "den_of_evil", Chunk: "clear_den", Title: "Den of Evil", Word: questboard.ReadyTooHard, Floor: 1}, true, clvl, "")
+			return &m
+		},
+		Refusal: func() (questboard.RefusalFacts, bool) {
+			return questboard.RefusalFacts{Need: "no_merc", Wake: "a mercenary is hired", Seen: r.now}, true
+		},
+	})
+	r.api.Bind(r.desk)
+	o := AnswerOptions{Token: "tok", Origins: []string{"http://ok.test"}}
+	r.post, r.view = r.api.PostHandler(o), r.api.Handler()
+	return r
+}
+
 func TestContractShapesAppQuests(t *testing.T) {
 	for _, class := range []string{"sorceress", "paladin"} {
 		r := newQuestRig(t, class, 12)
-		checkApp(t, "quests-"+class, []byte(r.get()))
+		bodies := [][]byte{[]byte(r.get())}
+		// the board as a live bot serves it: the hero's level wired in (the meter), a ledger (what a quest pays), and a
+		// quest the player started and stopped (the stopped list)
+		rich := richQuestRig(t, class, 6)
+		if _, err := rich.x.AutoTick(questboard.AutoInput{Calm: true, Level: 6}); err != nil { // the board's own line on why it waits
+			t.Fatal(err)
+		}
+		bodies = append(bodies, []byte(rich.get()))
+		rich.do("/api/quests/den_of_evil/start", `{}`)
+		rich.tick(1)
+		rich.do("/api/quests/den_of_evil/cancel", `{"chunk":"clear_den","confirm":true}`)
+		bodies = append(bodies, []byte(rich.get()))
+		checkShapeUnion(t, "app-quests-"+class, bodies...)
 	}
 }
 
