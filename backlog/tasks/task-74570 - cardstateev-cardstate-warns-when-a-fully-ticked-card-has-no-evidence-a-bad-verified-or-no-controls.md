@@ -1,10 +1,13 @@
 ---
 id: TASK-74570
-title: 'cardstateev: cardstate warns when a fully ticked card has no evidence, a bad verified, or no controls'
+title: >-
+  cardstateev: cardstate warns when a fully ticked card has no evidence, a bad
+  verified, or no controls
 status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:36:00Z'
+updated_date: '2026-12-15T19:37:00Z'
 labels:
   - ops
   - chore
@@ -16,7 +19,9 @@ card: "cardstateev"
 no_milestone: "ops lane chore"
 branch: agent/cardstateev
 lane: next
-verified: U
+verified: offline
+evidence: "python3 -I tools/backlog/test_cardstate.py: Ran 14 tests OK; python3 -I tools/backlog/cardstate.py --branch agent/cardstateev printed the new WARN at auto-done lines until evidence: was filled"
+result: "merged, offline tests, not verified on a real merge"
 owns:
   - "tools/backlog/cardstate.py"
   - "tools/backlog/test_cardstate.py"
@@ -33,7 +38,7 @@ Root cause of ~600 merged-but-open cards (coordinator note 2026-12-15): auto-don
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 cardstate.py reports one line per card whose boxes are all ticked but whose evidence: is missing or empty, whose verified: is not live|offline|U, or that is a probe/drill/model-check/d2d-measure/gate card with empty controls:, using the same rule and the same date grandfathering as tools/backlog/check.py closing_findings and controls_findings (imported or shared, not copied)
-- [ ] #2 The new lines are WARN by default and FAIL under CARDSTATE_STRICT, like the result: line; unit tests cover each of the three findings and a grandfathered card
-- [ ] #3 AGENTS.md says to tick the acceptance criteria and fill result: AND evidence: at the end; new_task.py is NOT changed (no default evidence value)
+- [x] #1 cardstate.py reports one line per card whose boxes are all ticked but whose evidence: is missing or empty, whose verified: is not live|offline|U, or that is a probe/drill/model-check/d2d-measure/gate card with empty controls:, using the same rule and the same date grandfathering as tools/backlog/check.py closing_findings and controls_findings (imported or shared, not copied)
+- [x] #2 The new lines are WARN by default and FAIL under CARDSTATE_STRICT, like the result: line; unit tests cover each of the three findings and a grandfathered card
+- [x] #3 AGENTS.md says to tick the acceptance criteria and fill result: AND evidence: at the end; new_task.py is NOT changed (no default evidence value)
 <!-- AC:END -->
