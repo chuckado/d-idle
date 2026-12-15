@@ -1,10 +1,11 @@
 ---
 id: TASK-58800
 title: 'waivers: 0.1.7 stable waiver decision page and release-note text'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:30:00Z'
+updated_date: '2026-12-15T20:57:00Z'
 labels:
   - docs
   - readonly
