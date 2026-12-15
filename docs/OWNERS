@@ -216,25 +216,15 @@ backlog/tasks/task-52603 - cut019plan-0.1.9-stack-plan-merge-rehearsal-and-evide
 backlog/tasks/task-53100 - runfabort-Mac-soak-run-F-abort-diagnosis-and-run-G-plan.md  credit-runner  docdrift2
 backlog/tasks/task-54002 - capdata2-reorder-the-remaining-plan-tables-to-the-game.exe-skill-cap-0.1.9-hash-changing-held.md  credit-runner  capdata3
 backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md  credit-runner  uisdk
-backlog/tasks/task-69108*  credit-runner  flutterweek1
 backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md  credit-runner  uisdk
-backlog/tasks/task-69109*  credit-runner  flutterweek1
 backlog/tasks/task-69110 - uiextract-update-extractor-admits-safe-in-bundle-symlinks-darwin.md  credit-runner  uisdk
-backlog/tasks/task-69110*  credit-runner  flutterweek1
 backlog/tasks/task-69111 - uiclient-Dart-JSON-and-SSE-client-with-token-handling.md  credit-runner  uisdk
-backlog/tasks/task-69111*  credit-runner  flutterweek1
 backlog/tasks/task-69112 - uishell-window-shell-sidebar-and-effects-budget.md  credit-runner  uisdk
-backlog/tasks/task-69112*  credit-runner  flutterweek1
 backlog/tasks/task-69113 - uigates-UI-gate-scripts-idle-CPU-RSS-analyzer-pixel-diff.md  credit-runner  uisdk
-backlog/tasks/task-69113*  credit-runner  flutterweek1
 backlog/tasks/task-69114 - uilive-Live-view-with-quest-strip.md  credit-runner  uisdk
-backlog/tasks/task-69114*  credit-runner  flutterweek1
 backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md  credit-runner  uisdk
-backlog/tasks/task-69116*  credit-runner  flutterweek1
 backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md  credit-runner  uisdk
-backlog/tasks/task-69117*  credit-runner  flutterweek1
 backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md  credit-runner  uisdk
-backlog/tasks/task-69118*  credit-runner  flutterweek1
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 backlog/tasks/task-74424 - h264proto-H.264-live-video-prototype.md  credit-runner  h264prod-go
 cmd/buildlint/  credit-runner  buildlint
@@ -757,7 +747,6 @@ docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-agent-tooling-2026-12-13.md  credit-runner  flutterplugin
-docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  flutterweek1
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
 docs/research/flutter-windows-linux-plan-2026-12-12.md  credit-runner  uiwinlin
