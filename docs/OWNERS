@@ -847,7 +847,6 @@ docs/research/data/pn2-gidpack-d2d-after.txt  credit-runner  prnext2
 docs/research/data/pn2-gidpack-d2d-before.txt  credit-runner  prnext2
 docs/research/data/pn2-gidpack-game.txt  credit-runner  prnext2
 docs/research/data/prnext3-*.txt  credit-runner  prnext3
-docs/research/data/ui-fair  credit-runner  uifair
 docs/research/data/ui-mac-raylib/**  credit-runner  raylibmac
 docs/research/data/ui-mac-rerun/**  live-agent  macrerun
 docs/research/data/ui-mac-slint/**  live-agent  slintmac
@@ -930,7 +929,6 @@ docs/research/softened-arm-experiment-2026-12-12.md  credit-runner  softarm
 docs/research/sololeveling-act1-vs-ours-2026-12-11.md  credit-runner  slact1
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/ui-all-platforms-scope-2026-12-14.md  credit-runner  uiscope
-docs/research/ui-fair-pixel-compare-2026-12-10.md  credit-runner  uifair
 docs/research/ui-gates-2026-12-13.md  credit-runner  uigates9
 docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md  credit-runner  ui110plan
 docs/research/ui-mac-window-raylib-2026-12-10.md  credit-runner  raylibmac
@@ -1029,7 +1027,6 @@ experiments/macrerun/**  live-agent  macrerun
 experiments/raylib-mac/**  credit-runner  raylibmac
 experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
-experiments/uifair  credit-runner  uifair
 internal/admit/admit.go  credit-runner  land019lean
 internal/admit/admit_test.go  credit-runner  earnedpicker
 internal/agency  credit-runner  w-barb019c

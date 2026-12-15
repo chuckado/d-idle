@@ -1,10 +1,11 @@
 ---
 id: TASK-51604
 title: 'uifair: fair Slint vs Flutter Mac/Linux pixel comparison'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T02:15:00Z'
+updated_date: '2026-12-15T20:49:00Z'
 labels:
   - docs
   - research
