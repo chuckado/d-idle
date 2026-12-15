@@ -248,7 +248,6 @@
 | soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
-| pinwire | proposed | - | `internal/combat/fight.go`<br>`internal/combat/pinfight_test.go` | - |
 | act2entry | proposed | - | `internal/splits/splits.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/test-characters.md`<br>`docs/probes/act2-entry-2026-12-12.md`<br>`data/seeds/heldout.d/act2entry.json` | - |
 | act2nav | proposed | - | `internal/nav/act2plan_test.go` | - |
 | splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
