@@ -1379,7 +1379,6 @@ internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
 internal/task/  credit-runner  mercplayer
-internal/task/act1.go  credit-runner  wpsteps
 internal/task/act2.go  credit-runner  act2duriel
 internal/task/act2.go  credit-runner  w-mercprice
 internal/task/act2.go  live-agent  act2chain
@@ -1389,17 +1388,14 @@ internal/task/act3.go  credit-runner  w-mercprice
 internal/task/act3_test.go  credit-runner  w-act3
 internal/task/act5.go  credit-runner  w-mercprice
 internal/task/claim.go  credit-runner  earnedrogue
-internal/task/cloisterwp_test.go  credit-runner  wpsteps
 internal/task/gate.go  credit-runner  andfix
 internal/task/gate_test.go  credit-runner  andfix
 internal/task/hiregold_test.go  credit-runner  w-mercprice
 internal/task/mercmanual_test.go  credit-runner  earnedrogue
 internal/task/openandtake_test.go  live-agent  act2chain
 internal/task/route.go  credit-runner  andfix
-internal/task/testdata/plans/act1.txt  credit-runner  wpsteps
 internal/task/world.go  credit-runner  andfix
 internal/task/world.go  credit-runner  w-mercprice
-internal/task/world.go  credit-runner  wpsteps
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/choice.go  credit-runner  act2fix3
 internal/town/choice_test.go  credit-runner  act2fix3
