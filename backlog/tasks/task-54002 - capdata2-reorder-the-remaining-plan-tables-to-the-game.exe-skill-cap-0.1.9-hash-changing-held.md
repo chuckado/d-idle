@@ -1,10 +1,13 @@
 ---
 id: TASK-54002
-title: 'capdata2: reorder the remaining plan tables to the game.exe skill cap (0.1.9, hash-changing, held)'
-status: Proposed
+title: >-
+  capdata2: reorder the remaining plan tables to the game.exe skill cap (0.1.9,
+  hash-changing, held)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:43:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - bot
   - bot-fix

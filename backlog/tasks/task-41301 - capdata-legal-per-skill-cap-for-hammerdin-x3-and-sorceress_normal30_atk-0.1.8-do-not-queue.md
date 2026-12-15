@@ -1,10 +1,13 @@
 ---
 id: TASK-41301
-title: 'capdata: legal per-skill cap for hammerdin x3 and sorceress_normal30_atk (0.1.8, do not queue)'
-status: Proposed
+title: >-
+  capdata: legal per-skill cap for hammerdin x3 and sorceress_normal30_atk
+  (0.1.8, do not queue)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:48:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - bot
   - bot-fix

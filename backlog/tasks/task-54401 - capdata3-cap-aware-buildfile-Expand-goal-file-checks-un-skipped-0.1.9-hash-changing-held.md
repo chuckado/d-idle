@@ -1,10 +1,13 @@
 ---
 id: TASK-54401
-title: 'capdata3: cap-aware buildfile Expand, goal-file checks un-skipped (0.1.9, hash-changing, held)'
-status: Proposed
+title: >-
+  capdata3: cap-aware buildfile Expand, goal-file checks un-skipped (0.1.9,
+  hash-changing, held)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:53:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - bot
   - bot-fix
