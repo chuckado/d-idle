@@ -628,7 +628,6 @@ docs/ui-linux-build.md  credit-runner  uilinux2
 docs/ui-rc.md  credit-runner  decisions-apply
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uiwindow
-docs/ui-test-howto.md  credit-runner  uifixture3
 docs/ui-test-howto.md  credit-runner  uisec2
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/ui/window-final/  live-agent  rcfinal
@@ -1324,8 +1323,6 @@ tools/ui-ci-check.sh  credit-runner  hangulcheck
 tools/ui-ci-check.sh  credit-runner  ui110-pins
 tools/ui-ci-check_test.sh  credit-runner  hangulcheck
 tools/ui-ci-check_test.sh  credit-runner  ui110-pins
-tools/uishots/fixtures_actions.go  credit-runner  uifixture3
-tools/uishots/fixtures_actions_test.go  credit-runner  uifixture3
 tools/uishots/fixtures_builds.go  credit-runner  planrespecgold
 tools/uishots/plancheck.py  credit-runner  planrespecgold
 tools/updatedrill-evidence.sh  live-agent  g5tool
@@ -1436,8 +1433,6 @@ ui/tools/mac.sh  credit-runner  uisec2
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
-ui/tools/replay.py  credit-runner  uifixture3
-ui/tools/test_replay.py  credit-runner  uifixture3
 ui/tools/test_testkit.py  credit-runner  uisec2
 ui/tools/test_verify_pubcache.py  credit-runner  uipubclean
 ui/tools/test_wirecheck.py  credit-runner  wirelines
