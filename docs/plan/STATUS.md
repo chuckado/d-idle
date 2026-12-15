@@ -192,7 +192,6 @@
 | w-act5 | proposed | - | `internal/boss/waves.go`<br>`internal/boss/act5.go`<br>`internal/boss/waves_test.go`<br>`internal/boss/sim_test.go` | - |
 | wseals | proposed | - | `internal/boss/seals.go`<br>`internal/boss/seals_alive_test.go`<br>`internal/boss/sim_test.go`<br>`internal/boss/act4_test.go` | - |
 | wstairs | proposed | - | `internal/boss/summit.go`<br>`internal/boss/summit_test.go`<br>`internal/boss/act45.go` | - |
-| macsoakfix2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | w-tidy1 | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_tidy.mjs`<br>`internal/watch/vaultapi_tidy.go`<br>`docs/automation-unlocks.md` | - |
 | parksynth | in-progress | - | `docs/probes/park-synthetic-2026-12-10.md`<br>`internal/bot/playcapsynth_test.go`<br>`internal/watch/playcapsynth_test.go`<br>`cmd/d2bot/playcapsynth_test.go` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |

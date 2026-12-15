@@ -2013,10 +2013,8 @@ tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  soakfreeze
 tools/macsoak.sh  credit-runner  soakmerc
 tools/macsoak.sh  credit-runner  strfloor
-tools/macsoak.sh  live-agent  macsoakfix2
 tools/macsoak_test.sh  credit-runner  soakmerc
 tools/macsoak_test.sh  credit-runner  strfloor
-tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/morning.sh  credit-runner  morning0117
 tools/morning.sh  credit-runner  nightfix
 tools/morning.sh  credit-runner  nightharden
