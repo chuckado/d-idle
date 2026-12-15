@@ -262,7 +262,8 @@ def prune_file(root, kind, today, threshold=None, days=PRUNE_DAYS, dry=False, ar
     error nothing is changed and one line is printed. Archives are written (temp, then replace) and git-added before the file is
     replaced, so a crash in between leaves duplicates that the next run skips (a line already in the archive is not appended twice)."""
     rel, prefix, default = KINDS[kind]
-    threshold = default if threshold is None else threshold
+    if threshold is None:  # SHAREDGEN_PRUNE_BYTES lowers both triggers for rehearsals of the merge step
+        threshold = int(os.environ.get("SHAREDGEN_PRUNE_BYTES") or default)
     path = os.path.join(root, rel)
     tmps = []
     try:

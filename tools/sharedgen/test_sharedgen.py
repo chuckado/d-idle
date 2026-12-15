@@ -350,6 +350,22 @@ class T(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(before, self.read("CHANGELOG.md"))
 
+    def test_apply_rehearsal_through_the_merge_step_sequence(self):
+        self.seed_changelog()
+        git(self.d, "add", "-A")
+        git(self.d, "commit", "-q", "-m", "seed")
+        env = dict(os.environ, SHAREDGEN_PRUNE_BYTES="10")
+        r = subprocess.run([sys.executable, "-I", os.path.join(self.d, "tools/sharedgen/sharedgen.py"), "apply", "--branch", "agent/new",
+                            "--summary", "s", "--date", "2026-12-15", "--repo", self.d], capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        git(self.d, "add", "-u")
+        git(self.d, "commit", "-q", "-m", "preflight shared files")
+        names = git(self.d, "show", "--name-only", "--format=", "HEAD").split()
+        self.assertIn("docs/archive/CHANGELOG-merged-2026-10.md", names)
+        self.assertIn("docs/archive/CHANGELOG-merged-2026-11.md", names)
+        self.assertIn("sg:agent/new-->", self.read("CHANGELOG.md"))
+        self.assertEqual(git(self.d, "status", "--porcelain"), "")
+
     def test_changelog_prune_below_threshold_touches_nothing(self):
         self.seed_changelog()
         before = self.read("CHANGELOG.md")
