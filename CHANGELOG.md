@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today) <!--sg:agent/areavault-rules-->
 - areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07 <!--sg:agent/areamap-->
 - wirepin: shape goldens for every endpoint botsample.sh reads, plus a ratchet on the script's path list <!--sg:agent/wirepin-->
 - uici: card partial (boxes 1-2 need a GitHub run) <!--sg:agent/uici-->

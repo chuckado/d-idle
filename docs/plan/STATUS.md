@@ -687,6 +687,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bf2421518 12-14 19:26 `Merge agent/areavault-rules: areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today)` (areavault-rules)
 - 79e484559 12-14 18:56 `Merge agent/areamap: areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07` (areamap)
 - 2f6bb10a8 12-14 18:31 `Merge agent/wirepin: wirepin: shape goldens for every endpoint botsample.sh reads, plus a ratchet on the script's path list` (wirepin)
 - ef7368c3c 12-14 18:02 `Merge agent/uici: uici: card partial (boxes 1-2 need a GitHub run)` (uici)
@@ -696,5 +697,4 @@
 - 69b4b2507 12-14 16:59 `Merge agent/lanemanifest: lanemanifest: enforced lane manifest, check.py with tests, wired into check.sh` (lanemanifest)
 - 0f42c01dd 12-14 15:41 `Merge agent/lanedec2: lanedec2: the card owns the three new card files` (lanedec2)
 - f9d521795 12-14 15:03 `Merge agent/lanes: lanes: owner decisions 2026-12-14 recorded (lanedec-01..11 Done), first pilot cards To Do, red-main source verified` (lanes)
-- 932a8baf0 12-14 14:54 `Merge remote-tracking branch 'origin/main' into agent/lanes` (-)
 <!-- statusgen:end -->
