@@ -1,10 +1,11 @@
 ---
 id: TASK-65209
 title: 'quietworker: options to keep the worker host quiet while the owner plays'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T19:15:00Z'
+updated_date: '2026-12-15T21:05:00Z'
 labels:
   - docs
   - research

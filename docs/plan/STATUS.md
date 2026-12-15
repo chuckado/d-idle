@@ -232,7 +232,6 @@
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
-| quietworker | proposed | - | `docs/process/quiet-worker-options-2026-12-11.md` | - |
 | waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
 | paladinplan | proposed | - | `docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | levers | proposed | - | `docs/process/progression-levers-2026-12-11.md` | - |
