@@ -1683,7 +1683,6 @@ ui/assets/tokens.json  credit-runner  uipolish3
 ui/lib/  credit-runner  uireal
 ui/lib/app.dart  credit-runner  flactions
 ui/lib/app.dart  credit-runner  flgates2
-ui/lib/app.dart  credit-runner  flpanels
 ui/lib/app.dart  credit-runner  h264prod-app
 ui/lib/app.dart  credit-runner  tokenfix
 ui/lib/app.dart  credit-runner  uifixes
@@ -1725,14 +1724,12 @@ ui/lib/panels/  credit-runner  uifocus
 ui/lib/panels/alerts.dart  credit-runner  uihero
 ui/lib/panels/away.dart  credit-runner  uicontract16
 ui/lib/panels/away.dart  credit-runner  uipanels2
-ui/lib/panels/characters.dart  credit-runner  flpanels
 ui/lib/panels/characters.dart  credit-runner  uihero
 ui/lib/panels/h264_panel.dart  credit-runner  h264prod-app
 ui/lib/panels/health_strip.dart  credit-runner  uihero
 ui/lib/panels/health_strip.dart  credit-runner  uiqafix
 ui/lib/panels/hero_panel.dart  credit-runner  uiart
 ui/lib/panels/hero_panel.dart  credit-runner  uifixes
-ui/lib/panels/hero_section.dart  credit-runner  flpanels
 ui/lib/panels/hero_section.dart  credit-runner  uihero
 ui/lib/panels/hero_section.dart  credit-runner  uipolish2
 ui/lib/panels/hero_section.dart  credit-runner  uipolish3
@@ -1745,7 +1742,6 @@ ui/lib/panels/live.dart  credit-runner  uipanels2
 ui/lib/panels/live.dart  credit-runner  uipolish3
 ui/lib/panels/live.dart  credit-runner  uiqafix
 ui/lib/panels/live.dart  credit-runner  uiunlocks
-ui/lib/panels/orders.dart  credit-runner  flpanels
 ui/lib/panels/orders.dart  credit-runner  uiact
 ui/lib/panels/orders.dart  credit-runner  uipolish3
 ui/lib/panels/progress_panel.dart  credit-runner  uihero
@@ -1753,13 +1749,11 @@ ui/lib/panels/quest_strip.dart  credit-runner  uiact
 ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/quests.dart  credit-runner  uiact
 ui/lib/panels/quests.dart  credit-runner  uipolish2
-ui/lib/panels/section_bits.dart  credit-runner  flpanels
 ui/lib/panels/section_bits.dart  credit-runner  uipolish3
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uiact
 ui/lib/panels/settings.dart  credit-runner  uinotice
 ui/lib/panels/shell.dart  credit-runner  flgates2
-ui/lib/panels/shell.dart  credit-runner  flpanels
 ui/lib/panels/shell.dart  credit-runner  uipolish2
 ui/lib/panels/unlocks.dart  credit-runner  uipanels2
 ui/lib/panels/unlocks.dart  credit-runner  uiunlocks
@@ -1792,12 +1786,10 @@ ui/lib/state/health_model.dart  credit-runner  uihero
 ui/lib/state/journal_model.dart  credit-runner  uihero
 ui/lib/state/live_model.dart  credit-runner  uifixes
 ui/lib/state/media_kit_backend.dart  credit-runner  h264prod-app
-ui/lib/state/panel_models.dart  credit-runner  flpanels
 ui/lib/state/panel_models.dart  credit-runner  uiact
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/pause_model.dart  credit-runner  uiact
 ui/lib/state/progress_model.dart  credit-runner  uihero
-ui/lib/state/read_model.dart  credit-runner  flpanels
 ui/lib/state/scoped_loader.dart  credit-runner  uicontract16
 ui/lib/state/scoped_loader.dart  credit-runner  uipanels2
 ui/lib/state/unlocks_model.dart  credit-runner  uicontract16
@@ -1848,11 +1840,6 @@ ui/test/art_test.dart  credit-runner  uivaultart
 ui/test/client_test.dart  credit-runner  uicontract16
 ui/test/client_test.dart  credit-runner  uiqafix
 ui/test/fixtures/  credit-runner  uiclient
-ui/test/fixtures/*_real.json  credit-runner  flpanels
-ui/test/fixtures/characters.json  credit-runner  flpanels
-ui/test/fixtures/codex.json  credit-runner  flpanels
-ui/test/fixtures/commands.json  credit-runner  flpanels
-ui/test/fixtures/loadout.json  credit-runner  flpanels
 ui/test/fixtures/vault.json  credit-runner  fwvault
 ui/test/fixtures/vault_grid.json  credit-runner  fwvault
 ui/test/fixtures/vault_item_tipview.json  credit-runner  fwvault
@@ -1869,7 +1856,6 @@ ui/test/goldens/macos/live_disconnected.png  credit-runner  uiqafix
 ui/test/goldens/macos/live_noquests.png  credit-runner  uiqafix
 ui/test/goldens/macos/live_unlocks_1280.png  credit-runner  uiunlocks
 ui/test/goldens/macos/live_unlocks_800.png  credit-runner  uiunlocks
-ui/test/goldens/macos/shell_*.png  credit-runner  flpanels
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uipolish2
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uiqafix
 ui/test/goldens/macos/shell_expanded_1280.png  credit-runner  uipolish2
@@ -1897,7 +1883,6 @@ ui/test/live_unlocks_golden_test.dart  credit-runner  uiunlocks
 ui/test/live_view_test.dart  credit-runner  livegame
 ui/test/live_view_test.dart  credit-runner  uivideopolicy
 ui/test/orders_actions_test.dart  credit-runner  uiact
-ui/test/panels_test.dart  credit-runner  flpanels
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
 ui/test/progress_golden_test.dart  credit-runner  uihero
@@ -1909,7 +1894,6 @@ ui/test/rc_test.dart  credit-runner  uirc
 ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  uiact
 ui/test/settings_test.dart  credit-runner  uinotice
-ui/test/shell_test.dart  credit-runner  flpanels
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/token_handshake_test.dart  credit-runner  tokenfix
 ui/test/tripwire_test.dart  credit-runner  uitrip
@@ -1931,7 +1915,6 @@ ui/test/video_panel_test.dart  credit-runner  uivideopolicy
 ui/test/video_source_test.dart  credit-runner  h264prod-app
 ui/test/video_words_test.dart  credit-runner  uipolish3
 ui/test/video_words_test.dart  credit-runner  uiqafix
-ui/test/wire_support.dart  credit-runner  flpanels
 ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  flgates2
 ui/tools  credit-runner  uiwindow
