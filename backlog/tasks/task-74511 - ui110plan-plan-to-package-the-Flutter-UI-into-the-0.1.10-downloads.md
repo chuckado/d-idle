@@ -1,10 +1,11 @@
 ---
 id: TASK-74511
 title: 'ui110plan: plan to package the Flutter UI into the 0.1.10 downloads'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:16:00Z'
+updated_date: '2026-12-15T22:37:00Z'
 labels:
   - docs
   - research
