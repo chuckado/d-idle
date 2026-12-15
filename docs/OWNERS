@@ -369,6 +369,7 @@ cmd/didlebundle/libcheck.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  tokenfix
 cmd/didlebundle/main.go  credit-runner  trayfix
+cmd/didlebundle/main.go  credit-runner  ui110-launcher
 cmd/didlebundle/main.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  uigo2
 cmd/didlebundle/main.go  credit-runner  uilaunch
@@ -377,6 +378,7 @@ cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
 cmd/didlebundle/openwait.go  credit-runner  tokenfix
+cmd/didlebundle/openwait.go  credit-runner  ui110-launcher
 cmd/didlebundle/openwait.go  credit-runner  uigo
 cmd/didlebundle/openwait_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  openwait
@@ -393,8 +395,10 @@ cmd/didlebundle/uiaddr_test.go  credit-runner  tokenfix
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp.go  credit-runner  tokenfix
+cmd/didlebundle/uiapp.go  credit-runner  ui110-launcher
 cmd/didlebundle/uiapp.go  credit-runner  uigo
 cmd/didlebundle/uiapp.go  credit-runner  uilaunch
+cmd/didlebundle/uiapp_test.go  credit-runner  ui110-launcher
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp_test.go  credit-runner  uilaunch
@@ -1010,6 +1014,7 @@ docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-quickstart.md  credit-runner  decisions-apply
 docs/standalone-quickstart.md  credit-runner  trayfix
+docs/standalone-quickstart.md  credit-runner  ui110-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity

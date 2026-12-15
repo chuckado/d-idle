@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into ui110b <!--sg:agent/ui110b-->
 - Merge branch 'main' into ui110d <!--sg:agent/ui110d-->
 - Merge branch 'main' into ui110c <!--sg:agent/ui110c-->
 - areavault-file: the area file lanes/bot/vault/CLAUDE.md and a test that keeps it short and true <!--sg:agent/areavault-file-->
