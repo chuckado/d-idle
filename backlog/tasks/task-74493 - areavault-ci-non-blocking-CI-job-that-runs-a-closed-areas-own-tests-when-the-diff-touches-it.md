@@ -1,7 +1,7 @@
 ---
 id: TASK-74493
 title: 'areavault-ci: non-blocking CI job that runs a closed area''s own tests when the diff touches it'
-status: Queued
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:23:00Z'
@@ -29,7 +29,7 @@ owns:
   - "docs/ci.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-15 04:58'
+updated_date: '2026-12-15 05:11'
 ---
 
 ## Description

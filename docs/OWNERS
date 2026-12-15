@@ -127,6 +127,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/app-release.yml  credit-runner  relreviewer
+.github/workflows/ci.yml  credit-runner  areavault-ci
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/ci.yml  credit-runner  uici-required
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
@@ -524,6 +525,7 @@ docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
 docs/backlog-howto.md  credit-runner  fixeskey
 docs/cheats.md  credit-runner  labstat
+docs/ci.md  credit-runner  areavault-ci
 docs/ci.md  credit-runner  uici-required
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
@@ -1897,6 +1899,8 @@ release/ui-pins.json  credit-runner  ui110-pins
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
+tools/areas/ci.sh  credit-runner  areavault-ci
+tools/areas/ci_test.go  credit-runner  areavault-ci
 tools/backlog/check.py  credit-runner  fixeskey
 tools/backlog/new_task.py  credit-runner  fixeskey
 tools/backlog/test_check.py  credit-runner  fixeskey
