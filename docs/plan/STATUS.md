@@ -218,7 +218,6 @@
 | aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | stall2 | proposed | - | `docs/probes/recert-stall-diagnosis-2026-12-11.md` | - |
-| councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | timebudget | proposed | - | `docs/probes/recert-time-budget-2026-12-11.md` | - |
 | aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
 | leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |

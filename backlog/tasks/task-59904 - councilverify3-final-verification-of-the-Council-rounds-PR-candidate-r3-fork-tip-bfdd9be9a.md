@@ -1,10 +1,13 @@
 ---
 id: TASK-59904
-title: 'councilverify3: final verification of the Council rounds PR candidate (r3, fork tip bfdd9be9a)'
-status: Proposed
+title: >-
+  councilverify3: final verification of the Council rounds PR candidate (r3,
+  fork tip bfdd9be9a)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:19:00Z'
+updated_date: '2026-12-15T20:59:00Z'
 labels:
   - docs
   - readonly
