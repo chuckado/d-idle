@@ -17,6 +17,7 @@ branch: agent/lanesfix
 lane: next
 fixes: main-red
 verified: U
+result: "added the lanes.tsv row for internal/env/tuning_vault.go (bot); go test ./tools/areas red to green; not live"
 owns:
   - "tools/lanes/lanes.tsv"
 exclusive: []
