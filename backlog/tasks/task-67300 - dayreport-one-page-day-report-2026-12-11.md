@@ -1,10 +1,11 @@
 ---
 id: TASK-67300
 title: 'dayreport: one-page day report for the owner, 2026-12-11'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:00:00Z'
+updated_date: '2026-12-15T21:08:00Z'
 labels:
   - docs
   - research
