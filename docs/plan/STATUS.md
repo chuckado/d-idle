@@ -202,7 +202,6 @@
 | nophone | in-progress | - | `internal/d2dinput/crashenv.go`<br>`internal/d2dinput/crashenv_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/nophone_test.go` | - |
 | act2chain | in-progress | - | `cmd/d2bot/tombscan.go`<br>`cmd/d2bot/tombscan_test.go`<br>`cmd/d2bot/objects.go`<br>`internal/task/act2.go`<br>`internal/task/openandtake_test.go` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
-| bakegio | proposed | - | `docs/research/bake-off-gio-2026-12-10.md`<br>`docs/research/data/bake-gio/` | - |
 | w-dualwield | proposed | - | `internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`internal/scenario/geartier_attack.go`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | routetable | proposed | - | `internal/watch/routetable_test.go`<br>`internal/watch/testdata/routes.tsv` | - |
