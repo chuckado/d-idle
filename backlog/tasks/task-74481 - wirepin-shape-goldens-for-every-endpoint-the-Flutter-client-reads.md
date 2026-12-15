@@ -1,10 +1,11 @@
 ---
 id: TASK-74481
 title: 'wirepin: shape goldens for every endpoint the Flutter client reads'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
+updated_date: '2026-12-15T03:46:00Z'
 labels:
   - watch
   - feature
@@ -16,10 +17,11 @@ dependencies:
 priority: medium
 ordinal: 68781000
 card: "wirepin"
-branch: agent/wirepin
+branch: agent/board-20261214b
 lane: next
 verified: U
 result: "Verified offline, not live. botsample.sh samples 17 paths; before: 3 had a golden (config, hero, vault), now all 17 (new: TestContractShapesApp*, 24 app-*.shape files, both rig classes where the reply differs; the allow-list appNoGolden is empty) plus TestContractCoversEveryBotsamplePath, which reads the script and fails for a new path without a golden. Deleting json sinceSec of UptimeView failed: app-uptime-paladin: the reply lost .sinceSec:number (a required path of the contract)."
+evidence: "D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./internal/watch (TestContractShape*, TestContractCoversEveryBotsamplePath); 24 app-*.shape goldens on main"
 owns:
   - "internal/watch/contract_test.go"
   - "internal/watch/testdata/contract/"
