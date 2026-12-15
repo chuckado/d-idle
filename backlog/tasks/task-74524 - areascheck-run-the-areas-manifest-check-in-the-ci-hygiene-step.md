@@ -1,7 +1,7 @@
 ---
 id: TASK-74524
 title: 'areascheck: run the areas manifest check in the ci hygiene step'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-15T03:28:00Z'
@@ -25,7 +25,7 @@ owns:
   - "tools/ci/test_areascheck.sh"
 exclusive: []
 contracts: []
-updated_date: '2026-12-15 03:37'
+updated_date: '2026-12-15 03:58'
 ---
 
 ## Description

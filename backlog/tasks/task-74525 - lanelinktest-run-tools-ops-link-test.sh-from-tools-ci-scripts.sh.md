@@ -1,7 +1,7 @@
 ---
 id: TASK-74525
 title: 'lanelinktest: run tools/ops-link-test.sh from tools/ci/scripts.sh'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-15T03:28:00Z'
@@ -24,7 +24,7 @@ owns:
   - "tools/ci/scripts.sh"
 exclusive: []
 contracts: []
-updated_date: '2026-12-15 03:37'
+updated_date: '2026-12-15 03:58'
 ---
 
 ## Description
