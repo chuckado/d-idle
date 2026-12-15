@@ -620,7 +620,7 @@
 | lane2-api | proposed | - | `lanes/api/` | - |
 | lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
-| areavault-ci | in-progress | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
+| areavault-ci | queued | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
 | areavault-pilot | in-progress | - | `docs/probes/area-pilot-vault-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | areadec-07 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
@@ -646,7 +646,6 @@
 | areascheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_areascheck.sh` | - |
 | lanelinktest | proposed | - | `tools/ci/scripts.sh` | - |
 | verifysweep2 | proposed | - | `backlog/tasks/` | - |
-| uiworkflow | proposed | - | `.github/workflows/didle-release.yml` | - |
 | boardd | proposed | - | `backlog/tasks/` | - |
 | uiworkflow2 | proposed | - | `.github/workflows/didle-release.yml` | - |
 | boarde | proposed | - | `backlog/tasks/` | - |
