@@ -1,11 +1,11 @@
 ---
 id: TASK-74546
 title: 'boardg: tables5 answers, per-class table cards, wirepin3'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:14:00Z'
-updated_date: '2026-12-15T05:15:00Z'
+updated_date: '2026-12-15T05:40:00Z'
 labels:
   - docs
   - chore
