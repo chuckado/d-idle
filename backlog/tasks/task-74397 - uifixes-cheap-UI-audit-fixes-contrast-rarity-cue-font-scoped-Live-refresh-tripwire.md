@@ -1,10 +1,13 @@
 ---
 id: TASK-74397
-title: 'uifixes: cheap UI audit fixes (contrast, rarity cue, font, scoped Live refresh, tripwire)'
-status: Proposed
+title: >-
+  uifixes: cheap UI audit fixes (contrast, rarity cue, font, scoped Live
+  refresh, tripwire)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T21:06:00Z'
+updated_date: '2026-12-15T21:26:00Z'
 labels:
   - docs
   - feature
