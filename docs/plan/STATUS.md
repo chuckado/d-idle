@@ -163,7 +163,6 @@
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | summfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-30510 - summfix-summoner-script-comments.md` | - |
 | act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
-| act34auto | proposed | - | `data/questboard/act3.json`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_hop_test.go`<br>`internal/questboard/def.go`<br>`internal/questboard/desk.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questboard.go`<br>`docs/questboard.md`<br>`internal/watch/testdata/quests/` | - |
 | decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
 | decomp61 | in-progress | - | `docs/research/decomp61-fire-hit-tohit-2026-12-10.md`<br>`tools/emu/d61_*`<br>`docs/research/data/decomp61-*` | - |
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |

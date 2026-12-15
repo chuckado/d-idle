@@ -464,7 +464,6 @@ data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/act1.json  credit-runner  deathrules
 data/questboard/act2.json  credit-runner  tyrbot
-data/questboard/act3.json  credit-runner  act34auto
 data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
@@ -803,7 +802,6 @@ docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/process/worker-restart-plan-2026-12-11.md  credit-runner  workerplan
 docs/process/wrought-host-2026-12-11.md  credit-runner  wroughtdoc
-docs/questboard.md  credit-runner  act34auto
 docs/questboard.md  credit-runner  act3portal
 docs/questboard.md  credit-runner  bosscap
 docs/questboard.md  credit-runner  bosscapneeds
@@ -1149,7 +1147,6 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/actallowed_test.go  credit-runner  act2fixes
 internal/bot/actallowed_test.go  credit-runner  act2summoner
 internal/bot/actgate.go  credit-runner  act2fixes
-internal/bot/actgate.go  credit-runner  act34auto
 internal/bot/actgate.go  credit-runner  andfix
 internal/bot/actgate.go  credit-runner  land019p7fix
 internal/bot/actgate.go  credit-runner  w-barb019d
@@ -1257,7 +1254,6 @@ internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playcapsynth_test.go  live-agent  wpark
 internal/bot/playeraction.go  credit-runner  earned-rogue2
 internal/bot/povertyfarm.go  credit-runner  leanloop
-internal/bot/questboard.go  credit-runner  act34auto
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard.go  credit-runner  smithbudget
@@ -1680,13 +1676,9 @@ internal/questboard  credit-runner  deathrules
 internal/questboard/  credit-runner  bosscap
 internal/questboard/  credit-runner  bosscapneeds
 internal/questboard/  credit-runner  mercplayer
-internal/questboard/auto.go  credit-runner  act34auto
 internal/questboard/auto.go  credit-runner  navsweep
-internal/questboard/auto_hop_test.go  credit-runner  act34auto
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
-internal/questboard/def.go  credit-runner  act34auto
 internal/questboard/def.go  credit-runner  tyrbot
-internal/questboard/desk.go  credit-runner  act34auto
 internal/questboard/exec.go  credit-runner  navstall
 internal/questboard/exec.go  credit-runner  smithbudget
 internal/questboard/exec_sm.go  credit-runner  navstall
@@ -1874,7 +1866,6 @@ internal/watch/testdata/contract/  credit-runner  apicontract
 internal/watch/testdata/contract/  credit-runner  wirepin2
 internal/watch/testdata/contract/  credit-runner  wirepin3
 internal/watch/testdata/glance/*  credit-runner  uigo
-internal/watch/testdata/quests/  credit-runner  act34auto
 internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
 internal/watch/update.go  credit-runner  uigo
