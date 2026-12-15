@@ -1744,7 +1744,6 @@ ui/lib/data/client.dart  credit-runner  uiqafix
 ui/lib/data/client.dart  credit-runner  uiqueryfix
 ui/lib/data/connection.dart  credit-runner  uirc
 ui/lib/data/hmac.dart  credit-runner  tokenfix
-ui/lib/data/models.dart  credit-runner  flhealth
 ui/lib/data/models.dart  credit-runner  uicontract16
 ui/lib/data/token.dart  credit-runner  tokenfix
 ui/lib/data/token.dart  credit-runner  uirc
@@ -1772,7 +1771,6 @@ ui/lib/panels/away.dart  credit-runner  uipanels2
 ui/lib/panels/characters.dart  credit-runner  flpanels
 ui/lib/panels/characters.dart  credit-runner  uihero
 ui/lib/panels/h264_panel.dart  credit-runner  h264prod-app
-ui/lib/panels/health_strip.dart  credit-runner  flhealth
 ui/lib/panels/health_strip.dart  credit-runner  uihero
 ui/lib/panels/health_strip.dart  credit-runner  uiqafix
 ui/lib/panels/hero_panel.dart  credit-runner  uiart
@@ -1785,7 +1783,6 @@ ui/lib/panels/journal.dart  credit-runner  fljournal
 ui/lib/panels/journal.dart  credit-runner  uihero
 ui/lib/panels/licenses.dart  credit-runner  uilicense
 ui/lib/panels/live.dart  credit-runner  flactions
-ui/lib/panels/live.dart  credit-runner  flhealth
 ui/lib/panels/live.dart  credit-runner  flprogress
 ui/lib/panels/live.dart  credit-runner  flvideo
 ui/lib/panels/live.dart  credit-runner  livegame
@@ -1840,7 +1837,6 @@ ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/alerts_model.dart  credit-runner  uihero
 ui/lib/state/away_model.dart  credit-runner  uicontract16
 ui/lib/state/away_model.dart  credit-runner  uipanels2
-ui/lib/state/health_model.dart  credit-runner  flhealth
 ui/lib/state/health_model.dart  credit-runner  uihero
 ui/lib/state/journal_model.dart  credit-runner  fljournal
 ui/lib/state/journal_model.dart  credit-runner  uihero
@@ -1920,7 +1916,6 @@ ui/test/golden_guard.dart  credit-runner  goldenslinux
 ui/test/goldens/  credit-runner  flactions
 ui/test/goldens/linux  credit-runner  goldenslinux
 ui/test/goldens/linux/vault_  credit-runner  fwvault
-ui/test/goldens/macos  credit-runner  flhealth
 ui/test/goldens/macos  credit-runner  flvideo
 ui/test/goldens/macos  credit-runner  uihero
 ui/test/goldens/macos  credit-runner  uivaultart
@@ -1948,7 +1943,6 @@ ui/test/goldens/macos/vault_error.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_grid.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_loading.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
-ui/test/health_strip_test.dart  credit-runner  flhealth
 ui/test/health_strip_test.dart  credit-runner  uihero
 ui/test/hero_data_test.dart  credit-runner  uihero
 ui/test/hero_scroll_test.dart  credit-runner  uipolish2
