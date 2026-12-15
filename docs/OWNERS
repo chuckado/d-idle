@@ -1972,6 +1972,7 @@ tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
+tools/lanes/lanes.tsv  credit-runner  lanesfix
 tools/lib/portable.sh  credit-runner  portable
 tools/lib/portable.sh  credit-runner  portable2
 tools/lib/portable_test.sh  credit-runner  portable

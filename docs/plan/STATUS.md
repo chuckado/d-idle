@@ -629,6 +629,7 @@
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
+| lanesfix | proposed | - | `tools/lanes/lanes.tsv` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -687,6 +688,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 93b2140eb 12-14 20:48 `Merge agent/lanesfix: lanesfix: fill card result` (lanesfix)
 - 6f5f2e3a3 12-14 20:07 `Merge agent/vaultglow: Merge branch 'main' into vaultglow` (vaultglow)
 - 85d5e0276 12-14 20:01 `Merge branch 'main' into vaultglow` (-)
 - 9e69f27b8 12-14 19:56 `Merge agent/areavault-knobs: areavault-knobs: the 15 vault knob registrations move to internal/env/tuning_vault.go (order, keys and values unchanged; effcfg hashes and knob dump identical)` (areavault-knobs)
@@ -696,5 +698,4 @@
 - ef7368c3c 12-14 18:02 `Merge agent/uici: uici: card partial (boxes 1-2 need a GitHub run)` (uici)
 - 6fe055043 12-14 17:29 `Merge agent/lanelink: lanelink: ops.sh link --lane writes the lane import into CLAUDE.local.md` (lanelink)
 - 7b66abaff 12-14 17:06 `Merge agent/lanesfile: Merge remote-tracking branch 'origin/main' into agent/lanesfile` (lanesfile)
-- 8e23dfbe7 12-14 17:02 `Merge remote-tracking branch 'origin/main' into agent/lanesfile` (-)
 <!-- statusgen:end -->
