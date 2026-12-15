@@ -239,7 +239,6 @@
 | uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
 | uigates | proposed | - | `ui/tools/`<br>`tools/ci/ui-gates.sh` | - |
 | fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/`<br>`ui/assets/tokens.json`<br>`ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/data/client.dart`<br>`ui/test/vault_golden_test.dart`<br>`ui/test/fixtures/vault.json`<br>`ui/test/fixtures/vault_grid.json`<br>`ui/test/fixtures/vault_item_tipview.json`<br>`ui/test/goldens/macos/vault_`<br>`ui/test/goldens/macos/vault_empty.png`<br>`ui/test/goldens/macos/vault_error.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_loading.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png`<br>`ui/test/goldens/linux/vault_`<br>`ui/tools/measure.py`<br>`data/ui-flutter-vault-tooltip.png` | - |
-| uisign | proposed | - | `tools/macapp.sh`<br>`tools/macsign.sh`<br>`cmd/didlepack/`<br>`docs/ui-build.md` | - |
 | decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
 | extractsec | proposed | - | `internal/didleupdate/extract_links_adv_test.go` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |

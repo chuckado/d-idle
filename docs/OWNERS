@@ -369,7 +369,6 @@ cmd/didlebundle/wizard.go  credit-runner  wizfix
 cmd/didlebundle/wizard_test.go  credit-runner  wizfix
 cmd/didlepack  credit-runner  h264prod-go
 cmd/didlepack/  credit-runner  ui110packlinux
-cmd/didlepack/  credit-runner  uisign
 cmd/didlepack/ui.go  credit-runner  updharden
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
 cmd/effcfg/  credit-runner  shipdigest
@@ -800,7 +799,6 @@ docs/ui-build.md  credit-runner  h264prod-sign
 docs/ui-build.md  credit-runner  uipubclean
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisec2
-docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-linux-build.md  credit-runner  uialsa
@@ -1654,7 +1652,6 @@ tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/mac  live-agent  maclab
 tools/macapp.sh  credit-runner  h264prod-sign
-tools/macapp.sh  credit-runner  uisign
 tools/macapp_test.sh  credit-runner  h264prod-sign
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
@@ -1662,7 +1659,6 @@ tools/macnotarize.sh  credit-runner  h264prod-sign
 tools/macnotarize_test.sh  credit-runner  h264prod-sign
 tools/macshims  live-agent  maclab
 tools/macsign.sh  credit-runner  h264prod-sign
-tools/macsign.sh  credit-runner  uisign
 tools/macsign_test.sh  credit-runner  h264prod-sign
 tools/macsoak-gate-evidence.sh  live-agent  macE
 tools/macsoak-gate-evidence.sh  pro-runner  g3prep
