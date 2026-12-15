@@ -32,6 +32,6 @@ Why: wirepin2 pinned 238 of 239 paths; the last one has a space in its key and b
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the Go golden reader and writer in contract_test.go read and write one path per line, so a key such as .sealed.not immune:string can be pinned
-- [ ] #2 loadout .sealed.not immune:string has a golden line; D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./internal/watch passes
+- [x] #1 the Go golden reader and writer in contract_test.go read and write one path per line, so a key such as .sealed.not immune:string can be pinned
+- [x] #2 loadout .sealed.not immune:string has a golden line; D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1 ./internal/watch passes
 <!-- AC:END -->

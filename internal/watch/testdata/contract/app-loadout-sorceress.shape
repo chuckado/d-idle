@@ -29,6 +29,7 @@
 .schema:string
 .sealed.groups:string
 .sealed.hurt:string
+.sealed.not immune:string
 .sealed.resting:string
 .sealed:object
 .slots:array
