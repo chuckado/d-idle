@@ -259,7 +259,6 @@
 | rel017main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.7.md`<br>`docs/probes/waiver-G1-0.1.7-2026-12-11.md`<br>`docs/probes/waiver-G2-0.1.7-2026-12-11.md`<br>`docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md`<br>`docs/probes/update-drill-real-2026-12-11-macos.md` | - |
 | soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
-| adr38b | proposed | - | `docs/adr/0038-flutter-second-toolchain.md` | - |
 | 75300 | in-progress | - | `docs/releases/0.1.7.md` | - |
 | flsettings | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_test.dart` | - |
 | nightharden | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |

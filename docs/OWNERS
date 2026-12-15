@@ -456,7 +456,6 @@ data/unlocks/automations.json  credit-runner  mercplayer
 docs/act2.md  pro-runner  durielhp
 docs/adr/0035-one-system-mode-keyed-variables.md  credit-runner  decisions-apply
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  decisions-apply
-docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38b
 docs/adr/0038-flutter-second-toolchain.md  credit-runner  decisions-apply
 docs/adr/0039-free-rogue-auto-claim.md  credit-runner  decisions-apply
 docs/adr/0040-quest-auto-start-at-andariel.md  credit-runner  decisions-apply
