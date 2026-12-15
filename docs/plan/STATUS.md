@@ -653,6 +653,7 @@
 | amazondead | proposed | - | `internal/combat/classdata/profiles.json` | - |
 | assfade | proposed | - | `internal/plandata/` | - |
 | wirepin3 | proposed | - | `internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/` | - |
+| boardh | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -710,6 +711,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 57d380a52 12-15 00:46 `Merge agent/board-20261215d: board: owner has no objection to amazondead and assfade` (board-20261215d)
 - 7afc2e50d 12-15 00:37 `Merge agent/wirelines: Merge branch 'main' into wirelines` (wirelines)
 - e9130a8a3 12-15 00:36 `Merge branch 'main' into wirelines` (-)
 - fdf110ff4 12-15 00:25 `Merge agent/board-20261215c: Merge branch 'main' into board-20261215c` (board-20261215c)
@@ -719,5 +721,4 @@
 - d554d8ec1 12-15 00:07 `Merge agent/nightprep: Merge branch 'main' into nightprep` (nightprep)
 - d14d88601 12-15 00:07 `Merge agent/actionlint: Merge branch 'main' into actionlint` (actionlint)
 - 31f3ee102 12-15 00:05 `Merge branch 'main' into nightprep` (-)
-- af42f5d06 12-15 00:05 `Merge branch 'main' into actionlint` (-)
 <!-- statusgen:end -->
