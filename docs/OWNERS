@@ -1954,12 +1954,14 @@ tools/buildstamp.sh  credit-runner  nightly-uistamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  areascheck
+tools/ci/check.sh  credit-runner  backlogsize
 tools/ci/check.sh  credit-runner  redfix
 tools/ci/check.sh  credit-runner  rowmetrics
 tools/ci/docs_hygiene.py  credit-runner  utcdate
 tools/ci/ownscheck.py  credit-runner  utcdate
 tools/ci/scripts.sh  credit-runner  lanelinktest
 tools/ci/test_areascheck.sh  credit-runner  areascheck
+tools/ci/test_checksize.sh  credit-runner  backlogsize
 tools/ci/test_windows_check.py  credit-runner  redfix
 tools/ci/ui-gates.sh  credit-runner  uigates
 tools/ci/windows-check.sh  credit-runner  redfix
