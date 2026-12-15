@@ -22,7 +22,7 @@ mk() { # $1 name $2 yes|no
 mk good yes; mk bad no
 echo 0.1 0.1 0.1 1/1 1 > "$T/low"; echo 40.0 1 1 1/1 1 > "$T/high"
 run() { NIGHT_DATE=$T/date NIGHT_NPROC=$T/nproc NIGHT_LABRUN=$T/labrun NIGHT_CACHE=$T/cache NIGHT_SOAK_DIR=$T/soak NIGHT_LABFORK=$T/fork \
-	NIGHT_BASE=HEAD NIGHT_EFFCFG="echo d7bdc011c09b" "$N" "$@" 2>&1; }
+	NIGHT_BASE=HEAD NIGHT_EFFCFG="echo 7b7012c6c52b" "$N" "$@" 2>&1; }
 
 out=$(NIGHT_LOADAVG=$T/low NIGHT_WT=$T/good run pin --dry); rc=$?
 [ $rc = 0 ] && echo "$out" | grep -q 'macsoakfix on origin/main' && echo "$out" | grep -q 'would run' && [ ! -e "$T/cache/night-engine-commit.txt" ] && ok "pin --dry prints and writes nothing" || bad "pin --dry: $out"
@@ -68,7 +68,7 @@ out=$(NIGHT_ID=2026-12-12 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2
 [ $rc != 0 ] && echo "$out" | grep -q 'already holds runs.*mv ' && [ -f "$T/andy/night-2026-12-12/level.x-6110/RUN.txt" ] && ok "drain refuses stale seeds, prints the mv, moves nothing" || bad "drain stale: $out"
 
 out=$(NIGHT_LOADAVG=$T/low FAKE_HM=2315 MAC_LABRUN_HOST=mac run status | grep '^night: next'); echo "$out" | grep -q 'flip at 23:30' && ok "status next step by clock" || bad "status: $out"
-out=$(PT_FORCE_FALLBACK=1 NIGHT_NPROC=$T/nproc NIGHT_LOADAVG=$T/low NIGHT_LABRUN=$T/labrun NIGHT_CACHE=$T/cache NIGHT_SOAK_DIR=$T/soak NIGHT_LABFORK=$T/fork NIGHT_BASE=HEAD NIGHT_EFFCFG="echo d7bdc011c09b" "$N" status 2>&1)
+out=$(PT_FORCE_FALLBACK=1 NIGHT_NPROC=$T/nproc NIGHT_LOADAVG=$T/low NIGHT_LABRUN=$T/labrun NIGHT_CACHE=$T/cache NIGHT_SOAK_DIR=$T/soak NIGHT_LABFORK=$T/fork NIGHT_BASE=HEAD NIGHT_EFFCFG="echo 7b7012c6c52b" "$N" status 2>&1)
 echo "$out" | grep -qE '^night: EST [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$' && ok "default date helper (fallback path) prints the EST clock" || bad "fallback date: $out"
 # tree-for-the-label line and the Paladin class filter after 00:20 (fake worktree good: clean, HEAD on origin/main)
 out=$(NIGHT_WT=$T/good NIGHT_ID=2026-12-13 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2330 run drain --dry)

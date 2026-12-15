@@ -19,7 +19,7 @@ set -euo pipefail
 : "${NIGHT_DATE:=pt_date}" "${NIGHT_LOADAVG:=/proc/loadavg}" "${NIGHT_NPROC:=pt_nproc}" "${NIGHT_LABRUN:=labrun}"
 : "${NIGHT_WT:=$HOME/code/d2lod-wt/nightrun}" "${NIGHT_CACHE:=$HOME/.cache/tick}" "${NIGHT_SOAK_DIR:=$HOME/.cache/linuxsoak5}"
 : "${NIGHT_LABFORK:=$HOME/d2d-lab/fork}" "${NIGHT_ENGINE:=d2d.line20261209-e882f88b-linuxbuild}"
-: "${NIGHT_CFG:=d7bdc011c09b}" "${NIGHT_BASE:=1767faa24}" "${NIGHT_MAX_LOAD:=2}"
+: "${NIGHT_CFG:=7b7012c6c52b}" "${NIGHT_BASE:=1767faa24}" "${NIGHT_MAX_LOAD:=2}"
 : "${NIGHT_EFFCFG:=env -u D2BOT_RUN go run ./cmd/effcfg --app --check}"
 : "${NIGHT_ANDY_BASE:=$HOME/.cache/andyrecert}" "${NIGHT_STATE:=$NIGHT_CACHE/night-state.env}"
 # The soak bundle of tonight (the 0.1.6 rc); override all five for another release. SOAK_* reach tools/linuxsoak-launch.sh.

@@ -21,6 +21,7 @@ owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
+result: "text/config only, nothing verified live; go run ./cmd/effcfg --app printed hash 7b7012c6c52b on this tree (12-15)"
 ---
 
 ## Description
@@ -31,5 +32,5 @@ Why: the pinned effective app config hash d7bdc011c09b no longer matches main: g
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 release/gates.json config_hash is 7b7012c6c52b and go run ./cmd/effcfg --app prints the same on the branch tip
+- [x] #1 release/gates.json config_hash is 7b7012c6c52b and go run ./cmd/effcfg --app prints the same on the branch tip
 <!-- AC:END -->
