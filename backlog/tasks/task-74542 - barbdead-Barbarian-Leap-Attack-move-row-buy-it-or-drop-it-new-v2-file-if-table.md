@@ -19,6 +19,7 @@ lane: next
 verified: U
 owns:
   - "internal/combat/classdata/profiles.json"
+  - "internal/combat/move_test.go"
   - "internal/plandata/"
 exclusive: []
 contracts: []

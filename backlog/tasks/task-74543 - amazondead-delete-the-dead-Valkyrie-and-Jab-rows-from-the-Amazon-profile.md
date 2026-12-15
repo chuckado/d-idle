@@ -19,6 +19,7 @@ lane: next
 verified: U
 owns:
   - "internal/combat/classdata/profiles.json"
+  - "internal/combat/barbshouts_test.go"
 exclusive: []
 contracts: []
 result: "Valkyrie buff row and the three Jab band entries removed from the default amazon profile (data only); box 2 waits for the test patch (tests outside owns); merged, not verified live"
