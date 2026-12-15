@@ -610,7 +610,6 @@ docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
 docs/research/boss1-trace.md  credit-runner  decomp57
 docs/research/dart-mcp-spike-2026-12-13.md  credit-runner  dartmcp
-docs/research/data/bake-flutter  credit-runner  flgates2
 docs/research/data/bake-flutter/  credit-runner  uifixture
 docs/research/data/bake-flutter/  credit-runner  uigates9
 docs/research/data/d61d_*  credit-runner  decomp61d
@@ -1682,7 +1681,6 @@ ui/assets/tokens.json  credit-runner  uipolish2
 ui/assets/tokens.json  credit-runner  uipolish3
 ui/lib/  credit-runner  uireal
 ui/lib/app.dart  credit-runner  flactions
-ui/lib/app.dart  credit-runner  flgates2
 ui/lib/app.dart  credit-runner  h264prod-app
 ui/lib/app.dart  credit-runner  tokenfix
 ui/lib/app.dart  credit-runner  uifixes
@@ -1712,7 +1710,6 @@ ui/lib/live/live_api.dart  credit-runner  uiact
 ui/lib/live/live_view_model.dart  credit-runner  flactions
 ui/lib/live/live_view_model.dart  credit-runner  uifixes
 ui/lib/live_view/  credit-runner  livegame
-ui/lib/main.dart  credit-runner  flgates2
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  h264prod-app
 ui/lib/main.dart  credit-runner  tokenfix
@@ -1753,7 +1750,6 @@ ui/lib/panels/section_bits.dart  credit-runner  uipolish3
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uiact
 ui/lib/panels/settings.dart  credit-runner  uinotice
-ui/lib/panels/shell.dart  credit-runner  flgates2
 ui/lib/panels/shell.dart  credit-runner  uipolish2
 ui/lib/panels/unlocks.dart  credit-runner  uipanels2
 ui/lib/panels/unlocks.dart  credit-runner  uiunlocks
@@ -1874,7 +1870,6 @@ ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
 ui/test/health_strip_test.dart  credit-runner  uihero
 ui/test/hero_data_test.dart  credit-runner  uihero
 ui/test/hero_scroll_test.dart  credit-runner  uipolish2
-ui/test/initial_section_test.dart  credit-runner  flgates2
 ui/test/licenses_test.dart  credit-runner  uilicense
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_fps_test.dart  credit-runner  uivideopolicy
@@ -1916,7 +1911,6 @@ ui/test/video_source_test.dart  credit-runner  h264prod-app
 ui/test/video_words_test.dart  credit-runner  uipolish3
 ui/test/video_words_test.dart  credit-runner  uiqafix
 ui/third_party/volume_controller  credit-runner  uialsa
-ui/tools  credit-runner  flgates2
 ui/tools  credit-runner  uiwindow
 ui/tools/  credit-runner  uigates
 ui/tools/  credit-runner  uigates9

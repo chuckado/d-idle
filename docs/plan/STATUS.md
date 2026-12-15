@@ -266,7 +266,6 @@
 | splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
 | act2sorckit | proposed | - | `tools/provingground/scenarios/stepexec-act2.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | uiqueryfix | proposed | - | `ui/lib/data/client.dart`<br>`ui/test/api_client_test.dart` | - |
-| flgates2 | proposed | - | `ui/tools`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/initial_section_test.dart`<br>`docs/research/data/bake-flutter` | - |
 | flactions | proposed | - | `ui/lib/live/action_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/test/actions_test.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/test/quests_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/goldens/` | - |
 | act2tests | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`tools/provingground/scenarios/act2town.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/stepgrounds/steps.json`<br>`cmd/d2bot/mercact2hire_test.go`<br>`internal/bot/mercact2hire_test.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/act2-tests-2026-12-12.md` | - |
 | land019docs | proposed | - | `docs/watch-api.md` | - |

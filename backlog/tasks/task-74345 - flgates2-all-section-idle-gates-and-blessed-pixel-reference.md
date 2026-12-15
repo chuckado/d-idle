@@ -1,10 +1,11 @@
 ---
 id: TASK-74345
 title: 'flgates2: all-section idle gates and blessed pixel reference'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T00:11:00Z'
+updated_date: '2026-12-15T21:22:00Z'
 labels:
   - watch
   - feature
