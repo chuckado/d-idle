@@ -1,10 +1,13 @@
 ---
 id: TASK-31622
-title: 'act3portal: Act 3 hop reads the first kill from the quest word (portal open in every later game)'
-status: In Progress
+title: >-
+  act3portal: Act 3 hop reads the first kill from the quest word (portal open in
+  every later game)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:06:00Z'
+updated_date: '2026-12-15T20:45:00Z'
 labels:
   - bot
   - bot-fix

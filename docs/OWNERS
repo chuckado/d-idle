@@ -462,7 +462,6 @@ data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/act1.json  credit-runner  deathrules
 data/questboard/act2.json  credit-runner  tyrbot
-data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/questspec/act2.json  credit-runner  act2fixes
@@ -498,7 +497,6 @@ data/unlocks/automations.json  credit-runner  mercplayer
 deploy/d2d-container  credit-runner  sockpath
 deploy/d2d-container/**  credit-runner  w-lastchar
 docs/act2.md  pro-runner  durielhp
-docs/act3.md  credit-runner  act3portal
 docs/adr/0035-one-system-mode-keyed-variables.md  credit-runner  decisions-apply
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  decisions-apply
 docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38
@@ -795,7 +793,6 @@ docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/process/worker-restart-plan-2026-12-11.md  credit-runner  workerplan
 docs/process/wrought-host-2026-12-11.md  credit-runner  wroughtdoc
-docs/questboard.md  credit-runner  act3portal
 docs/questboard.md  credit-runner  bosscap
 docs/questboard.md  credit-runner  bosscapneeds
 docs/questboard.md  credit-runner  decisions-apply
@@ -1656,9 +1653,7 @@ internal/points/tables_test.go  credit-runner  capdata
 internal/points/tables_test.go  credit-runner  capdata2
 internal/points/tables_test.go  credit-runner  capdata3
 internal/power/  credit-runner  dlv-cleanup
-internal/quest/act3.go  credit-runner  act3portal
 internal/quest/baaldone.go  credit-runner  mercplayer
-internal/quest/hops.go  credit-runner  act3portal
 internal/questboard  credit-runner  deathrules
 internal/questboard/  credit-runner  bosscap
 internal/questboard/  credit-runner  bosscapneeds
@@ -1737,14 +1732,11 @@ internal/task/act2.go  credit-runner  act2duriel
 internal/task/act2.go  credit-runner  w-mercprice
 internal/task/act2.go  live-agent  act2chain
 internal/task/act2tomb_test.go  credit-runner  act2duriel
-internal/task/act3.go  credit-runner  act3portal
 internal/task/act3.go  credit-runner  w-act3
 internal/task/act3.go  credit-runner  w-act3b
 internal/task/act3.go  credit-runner  w-mercprice
-internal/task/act3_test.go  credit-runner  act3portal
 internal/task/act3_test.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  w-act3b
-internal/task/act3town_test.go  credit-runner  act3portal
 internal/task/act5.go  credit-runner  w-mercprice
 internal/task/claim.go  credit-runner  earnedrogue
 internal/task/cloisterwp_test.go  credit-runner  wpsteps
