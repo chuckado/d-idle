@@ -382,7 +382,6 @@
 | backlogsize | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
 | dryrunref | proposed | - | `docs/research/dryrun-ref-workflow-patch-2026-12-15.md` | - |
 | dryrunfix | proposed | - | `docs/research/dryrun-1-findings-2026-12-15.md` | - |
-| ffpin | proposed | - | `release/macos/ffmpeg.manifest`<br>`tools/ffmpeg-pin-check_test.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
