@@ -1,10 +1,13 @@
 ---
 id: TASK-74492
-title: 'areavault-file: the area file lanes/bot/vault/CLAUDE.md and a test that keeps it true'
-status: In Progress
+title: >-
+  areavault-file: the area file lanes/bot/vault/CLAUDE.md and a test that keeps
+  it true
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:23:00Z'
+updated_date: '2026-12-15T02:48:00Z'
 labels:
   - docs
   - chore

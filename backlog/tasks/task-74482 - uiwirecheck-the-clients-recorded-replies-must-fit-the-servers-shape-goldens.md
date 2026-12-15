@@ -1,7 +1,7 @@
 ---
 id: TASK-74482
 title: 'uiwirecheck: the client''s recorded replies must fit the server''s shape goldens'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
@@ -24,6 +24,7 @@ owns:
   - "tools/ci/check.sh"
 exclusive: []
 contracts: []
+updated_date: '2026-12-15 02:48'
 ---
 
 ## Description
