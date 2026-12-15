@@ -843,7 +843,6 @@ docs/research/data/pn2-gidpack-d2d-before.txt  credit-runner  prnext2
 docs/research/data/pn2-gidpack-game.txt  credit-runner  prnext2
 docs/research/data/prnext3-*.txt  credit-runner  prnext3
 docs/research/data/ui-mac-raylib/**  credit-runner  raylibmac
-docs/research/data/ui-mac-rerun/**  live-agent  macrerun
 docs/research/data/video-cpu/  credit-runner  uivideocpu
 docs/research/data/video-spike  credit-runner  vspike
 docs/research/death-is-inevitable-act1-2026-12-11.md  credit-runner  deathprice
@@ -925,7 +924,6 @@ docs/research/ui-all-platforms-scope-2026-12-14.md  credit-runner  uiscope
 docs/research/ui-gates-2026-12-13.md  credit-runner  uigates9
 docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md  credit-runner  ui110plan
 docs/research/ui-mac-window-raylib-2026-12-10.md  credit-runner  raylibmac
-docs/research/ui-mac-window-rerun-2026-12-10.md  live-agent  macrerun
 docs/research/ui-principles-audit-2026-12-13.md  credit-runner  uiprinc
 docs/research/ui-real-bot-smoke-2026-12-13.md  credit-runner  uireal
 docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
@@ -1010,13 +1008,10 @@ docs/watch.md  credit-runner  apiresume
 docs/watch.md  credit-runner  apislice1
 docs/watch.md  credit-runner  apisse
 docs/watch.md  credit-runner  decisions-apply
-experiments/flutter-mac/**  live-agent  macrerun
 experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/h264proto  credit-runner  h264prod-go
 experiments/h264proto  credit-runner  h264proto
-experiments/macrerun/**  live-agent  macrerun
 experiments/raylib-mac/**  credit-runner  raylibmac
-experiments/slint-mac/**  live-agent  macrerun
 internal/admit/admit.go  credit-runner  land019lean
 internal/admit/admit_test.go  credit-runner  earnedpicker
 internal/agency  credit-runner  w-barb019c

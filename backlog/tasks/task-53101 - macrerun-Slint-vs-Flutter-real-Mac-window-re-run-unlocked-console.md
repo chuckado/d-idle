@@ -1,10 +1,11 @@
 ---
 id: TASK-53101
 title: 'macrerun: Slint vs Flutter real Mac window re-run (unlocked console)'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T03:13:00Z'
+updated_date: '2026-12-15T20:50:00Z'
 labels:
   - docs
   - research
