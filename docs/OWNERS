@@ -332,7 +332,6 @@ data/questboard/act2.json  credit-runner  tyrbot
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/questspec/act2.json  credit-runner  act2fixes
-data/questspec/act2.json  credit-runner  act2sancgate
 data/seeds/heldout.d/act2entry.json  credit-runner  act2entry
 data/seeds/heldout.d/andyrecert.json  credit-runner  w-barb019d
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
@@ -759,7 +758,6 @@ internal/bot/goal.go  credit-runner  act2duriel
 internal/bot/goal.go  credit-runner  act2fix3
 internal/bot/goal.go  credit-runner  act2fixes
 internal/bot/goal.go  credit-runner  act2rerun
-internal/bot/goal.go  credit-runner  act2sancgate
 internal/bot/goal.go  credit-runner  andfix
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  earnedtrips
@@ -769,7 +767,6 @@ internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
-internal/bot/leveling.go  credit-runner  act2sancgate
 internal/bot/leveling.go  credit-runner  earnedrogue
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/loop.go  credit-runner  beltrefill
@@ -792,25 +789,20 @@ internal/bot/observe.go  credit-runner  stage2
 internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
 internal/bot/plan.go  credit-runner  act2fixes
-internal/bot/plan.go  credit-runner  act2sancgate
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/plan_farmband.go  credit-runner  act2rerun
-internal/bot/plan_farmband.go  credit-runner  act2sancgate
 internal/bot/plan_farmband.go  credit-runner  past30b
 internal/bot/plan_farmband_nm_test.go  credit-runner  past30b
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019d
 internal/bot/plan_gate.go  credit-runner  act2fixes
 internal/bot/plan_gate.go  credit-runner  act2rerun
-internal/bot/plan_gate.go  credit-runner  act2sancgate
 internal/bot/plan_gate_test.go  credit-runner  act2fixes
 internal/bot/plan_gate_test.go  credit-runner  act2rerun
-internal/bot/plan_gate_test.go  credit-runner  act2sancgate
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playeraction.go  credit-runner  earned-rogue2
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard_goal_test.go  credit-runner  act2fix3
-internal/bot/resource.go  credit-runner  act2sancgate
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/resource.go  credit-runner  earned-rogue2
 internal/bot/respec.go  credit-runner  planrespecgold
@@ -1102,7 +1094,6 @@ internal/plandata/farmband_test.go  credit-runner  w-barb019d
 internal/plandata/farmband_zerofloor_test.go  credit-runner  land019zero
 internal/plandata/guidefix_palbar_test.go  credit-runner  w-barb019d
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
-internal/plandata/progression-normal.json  credit-runner  act2sancgate
 internal/points/autoalloc.go  credit-runner  planrespecgold
 internal/points/desk.go  credit-runner  planrespecgold
 internal/points/respecstate.go  credit-runner  planrespecgold
