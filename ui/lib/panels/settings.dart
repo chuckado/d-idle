@@ -449,6 +449,7 @@ class _SettingsPanelState extends State<SettingsPanel> {
             if (m.automations != null && m.automations!.isNotEmpty)
               ..._automation(t),
             ..._config(t),
+            ..._about(t),
           ],
         ),
       );
@@ -571,6 +572,16 @@ class _SettingsPanelState extends State<SettingsPanel> {
           style: TextStyle(color: t.color('warn'), fontSize: t.type('small')),
         ),
       ),
+  ];
+
+  List<Widget> _about(Tokens t) => [
+    _head('About', t),
+    Text(
+      'd.idle is an unofficial offline tool. It is not affiliated with or '
+      'endorsed by Blizzard Entertainment. Diablo is a trademark of its owner.',
+      key: const ValueKey('about-notice'),
+      style: TextStyle(color: t.color('textDim'), fontSize: t.type('small')),
+    ),
   ];
 
   List<Widget> _config(Tokens t) {
