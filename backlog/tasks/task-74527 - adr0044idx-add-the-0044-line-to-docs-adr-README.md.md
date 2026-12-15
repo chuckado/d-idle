@@ -5,6 +5,7 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-15T03:57:00Z'
+updated_date: '2026-12-15T03:59:00Z'
 labels:
   - docs
   - chore
@@ -17,6 +18,7 @@ allow-adr: true
 card: "adr0044idx"
 branch: agent/board-20261214c
 lane: next
+result: "Verified offline, not live. docs/adr/README.md now lists 0044 after 0043; allow-adr set by the coordinator at the owner's go."
 evidence: tools/preflight-local.sh clean; README lists 0044
 verified: U
 owns:
@@ -33,5 +35,5 @@ Why: ADR 0044 exists but is missing from the index. Owner decided it 2026-12-14 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/adr/README.md has a 0044 line after 0043
+- [x] #1 docs/adr/README.md has a 0044 line after 0043
 <!-- AC:END -->
