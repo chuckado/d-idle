@@ -1,11 +1,11 @@
 ---
 id: TASK-59504
 title: 'radverify2: independent re-verification of the Radament search PR candidate r2'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:52:00Z'
-updated_date: '2026-12-11T15:04:00Z'
+updated_date: '2026-12-15T20:58:00Z'
 labels:
   - docs
   - readonly
