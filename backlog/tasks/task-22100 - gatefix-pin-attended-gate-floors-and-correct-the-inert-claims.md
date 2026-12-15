@@ -1,7 +1,7 @@
 ---
 id: TASK-22100
 title: 'gatefix: pin attended B03 and B12 floors, correct the inert claims in the gate registers'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T18:00:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-41900
 title: 'g1cards: 0.1.8 Group 1 work card specs'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:00:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-1549
 title: 'uxreview: UI/UX and first-experience review as a stranger meets it'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:23:00Z'
@@ -22,6 +22,7 @@ exclusive: []
 contracts: []
 result: "Review doc docs/reviews/ux-review-2026-12-03.md: findings ranked important or nit, tagged CONFIRMED or OPINION, with effort; top 10 quick wins; 8 open decisions. Docs only, no code. NOT verified live: pages were served on loopback from the simulated runner and the watch package test rigs, the launcher ran in a scratch folder with fake helpers, headless browser only; no real game picture, art, inventory, skills or policy page was seen. Not build-specific. Tests: none (docs); checks: backlog check.py, contracts check.py, leakcheck -mode fail."
 evidence: "docs/reviews/ux-review-2026-12-03.md section 0 (what was run)"
+verified: U
 ---
 
 ## Description

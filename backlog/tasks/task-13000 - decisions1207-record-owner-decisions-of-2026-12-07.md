@@ -1,7 +1,7 @@
 ---
 id: TASK-13000
 title: 'decisions1207: record owner decisions of 2026-12-07'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T17:00:00Z'

@@ -3,7 +3,7 @@ id: TASK-1528
 title: >-
   fableboss: boss fight review, Andariel, Paladin and Sorceress versus veteran
   play
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:10:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Review written: docs/reviews/boss-fight-review-2026-12-03.md (10 important gaps, 8 nits, 4 scenarios, data-first proposal, test plan). Docs only, code trace at origin/main 4df5b675a, nothing run in a game, not verified live. Build-specific parts: none changed; the proposal puts Paladin and Sorceress boss behaviour in internal/combat/classdata/profiles.json rows and boss facts in a boss row. Checks: leakcheck -mode fail 0 hits, tools/ci/doclinks.py, tools/backlog/check.py."
 evidence: "docs/reviews/boss-fight-review-2026-12-03.md section 2 (code trace table)"
+verified: U
 ---
 
 ## Description

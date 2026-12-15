@@ -1,7 +1,7 @@
 ---
 id: TASK-2870
 title: 'act5fid: Act 5 Normal monster fidelity, game.exe 1.14d vs d2d (21 families, think replay, oracles, population)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T10:30:00Z'

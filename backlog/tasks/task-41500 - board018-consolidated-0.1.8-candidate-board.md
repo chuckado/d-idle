@@ -1,7 +1,7 @@
 ---
 id: TASK-41500
 title: 'board018: consolidated 0.1.8 candidate board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'

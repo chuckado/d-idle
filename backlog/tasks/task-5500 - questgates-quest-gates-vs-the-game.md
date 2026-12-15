@@ -1,7 +1,7 @@
 ---
 id: TASK-5500
 title: 'questgates: our quest board gates against the game (Act 2 to 5)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T12:00:00Z'

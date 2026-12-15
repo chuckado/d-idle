@@ -1,7 +1,7 @@
 ---
 id: TASK-21000
 title: 'gatesyn: gate synthesis, every A-D gate against SoloLeveling and SoloPlay, phase-2 proof plan'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T17:00:00Z'

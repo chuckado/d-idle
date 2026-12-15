@@ -1,7 +1,7 @@
 ---
 id: TASK-20710
 title: 'slgates: SoloLeveling progression gates by area with file and line'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T11:00:00Z'

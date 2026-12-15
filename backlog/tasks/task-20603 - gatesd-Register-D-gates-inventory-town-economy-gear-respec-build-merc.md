@@ -1,7 +1,7 @@
 ---
 id: TASK-20603
 title: 'gatesd: Register D gates inventory (town, economy, gear, respec, skill and stat allocation, merc, meta)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T15:00:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-2837
 title: 'act4fid: Act 4 Normal monster fidelity, game.exe vs d2d, chart and matrix rows'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T15:00:00Z'

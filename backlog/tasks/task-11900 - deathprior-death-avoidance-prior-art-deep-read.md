@@ -1,7 +1,7 @@
 ---
 id: TASK-11900
 title: 'deathprior: death avoidance prior-art deep read (Kolbot, SoloPlay, SoloLeveling, Koolo)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T21:00:00Z'

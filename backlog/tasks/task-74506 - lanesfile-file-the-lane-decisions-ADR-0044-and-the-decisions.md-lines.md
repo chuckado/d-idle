@@ -1,7 +1,7 @@
 ---
 id: TASK-74506
 title: 'lanesfile: file the lane decisions: ADR 0044 and the decisions.md lines'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T21:59:00Z'

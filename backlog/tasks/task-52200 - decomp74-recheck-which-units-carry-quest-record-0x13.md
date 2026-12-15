@@ -1,7 +1,7 @@
 ---
 id: TASK-52200
 title: 'decomp74 recheck: which units get quest record 0x13 from game.exe''s own attach path (Council, orb monster)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:30:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-42800
 title: 'night018: night plan for the 0.1.8 Group 1 live proof'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'

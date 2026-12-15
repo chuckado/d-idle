@@ -1,7 +1,7 @@
 ---
 id: TASK-2060
 title: 'priorartcommunity: community knowledge for Andariel and early leveling'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'

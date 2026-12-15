@@ -1,7 +1,7 @@
 ---
 id: TASK-7314
 title: 'questverbs: quest talk verbs in the fork and quest text in the UI (design)'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-07T14:40:00Z'

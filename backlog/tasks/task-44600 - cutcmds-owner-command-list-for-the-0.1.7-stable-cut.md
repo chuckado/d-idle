@@ -1,7 +1,7 @@
 ---
 id: TASK-44600
 title: 'cutcmds: owner command list for the 0.1.7 stable cut'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T21:00:00Z'

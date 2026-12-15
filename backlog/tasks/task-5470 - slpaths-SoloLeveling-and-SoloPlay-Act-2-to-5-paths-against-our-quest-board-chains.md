@@ -1,7 +1,7 @@
 ---
 id: TASK-5470
 title: 'slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T01:00:00Z'

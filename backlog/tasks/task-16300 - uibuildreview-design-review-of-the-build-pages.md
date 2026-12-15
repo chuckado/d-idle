@@ -1,7 +1,7 @@
 ---
 id: TASK-16300
 title: 'uibuildreview: design review of the build pages (Setup plan step, Policy plan card, Skills tabs)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T04:50:00Z'

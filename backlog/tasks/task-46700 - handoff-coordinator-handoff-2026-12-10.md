@@ -1,7 +1,7 @@
 ---
 id: TASK-46700
 title: 'handoff: coordinator handoff doc for the d.idle coordinator, 2026-12-10'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:40:00Z'

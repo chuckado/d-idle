@@ -1,7 +1,7 @@
 ---
 id: TASK-61800
 title: 'fluttertrip: Flutter tripwires and gates after the owner re-confirm'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T12:00:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Flutter gate table (owner 2026-12-11), 9 early tripwires with one-day tests, cost-of-switching-to-Raylib guidance, UI start order after the 0.1.7 cut. Docs only, nothing run."
+evidence: "docs/research/flutter-tripwires-and-gates-2026-12-11.md on origin/main"
 ---
 
 ## Description

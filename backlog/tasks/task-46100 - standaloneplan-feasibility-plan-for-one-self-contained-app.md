@@ -1,7 +1,7 @@
 ---
 id: TASK-46100
 title: 'standaloneplan: feasibility plan for one self-contained app'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T22:00:00Z'

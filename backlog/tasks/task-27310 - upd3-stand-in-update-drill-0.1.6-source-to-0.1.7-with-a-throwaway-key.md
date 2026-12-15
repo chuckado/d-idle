@@ -1,7 +1,7 @@
 ---
 id: TASK-27310
 title: 'upd3: stand-in update drill (0.1.6 source, throwaway key, 0.1.7) on Linux'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T15:00:00Z'

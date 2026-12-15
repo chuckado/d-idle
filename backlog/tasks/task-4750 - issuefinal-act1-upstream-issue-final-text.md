@@ -1,7 +1,7 @@
 ---
 id: TASK-4750
 title: 'issuefinal: final checked text of the Act 1 upstream tracking issue (not posted)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T22:00:00Z'

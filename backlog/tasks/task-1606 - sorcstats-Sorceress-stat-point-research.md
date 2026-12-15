@@ -1,7 +1,7 @@
 ---
 id: TASK-1606
 title: 'sorcstats: Sorceress stat point research'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T03:54:00Z'

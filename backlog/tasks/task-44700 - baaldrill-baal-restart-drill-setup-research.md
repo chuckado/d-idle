@@ -1,7 +1,7 @@
 ---
 id: TASK-44700
 title: 'baaldrill: can the baal-restart drill setup set the progression byte (research)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T23:00:00Z'

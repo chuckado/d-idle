@@ -1,7 +1,7 @@
 ---
 id: TASK-20800
 title: 'soloplaygates: Kolbot-SoloPlay progression gates by area (prior art)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T18:00:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/research/priorart-soloplay-gates-2026-12-08.md"
 exclusive: []
 contracts: []
+evidence: "docs/research/priorart-soloplay-gates-2026-12-08.md on origin/main"
 ---
 
 ## Description

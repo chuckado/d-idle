@@ -1,7 +1,7 @@
 ---
 id: TASK-47700
 title: 'barbsl: Barbarian prior-art read (SoloPlay and SoloLeveling) versus our Barbarian plan'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'

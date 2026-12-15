@@ -1,7 +1,7 @@
 ---
 id: TASK-27990
 title: 'reviewstatus: status of weekly review 2026-12-09 actions A-1..A-5 and decisions U-2, U-3'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T15:30:00Z'
@@ -20,6 +20,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Docs only: docs/reviews/weekly/2026-12-09-actions-status.md lists each action and decision with status, evidence (commits, queue ids, branches) and what remains. All five actions IN PROGRESS, U-2 and U-3 open. Nothing run live."
+evidence: "docs/reviews/weekly/2026-12-09-actions-status.md on origin/main"
+verified: U
 ---
 
 ## Description

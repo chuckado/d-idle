@@ -1,7 +1,7 @@
 ---
 id: TASK-43700
 title: 'decomp76: Baal kill writes, next difficulty unlock and hop, G7 synthetic save faithfulness'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T22:00:00Z'

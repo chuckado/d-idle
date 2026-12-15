@@ -1,7 +1,7 @@
 ---
 id: TASK-2080
 title: 'priorartengine: decompilation, data and engine knowledge projects research'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'

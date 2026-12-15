@@ -1,7 +1,7 @@
 ---
 id: TASK-1730
 title: 'monfid1: static fidelity audit of every Act 1 monster class (Normal) against game.exe'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:30:00Z'
@@ -16,7 +16,7 @@ card: "monfid1"
 no_milestone: "follows the fidelity line (bossfidelity, fidstatic, fiddyn)"
 branch: agent/monfid1
 lane: next
-verified: S
+verified: U
 result: "Static audit plus the night run of 2026-12-04 (V run against fork head c8e3eeeab): think replay 3,000 cases per AI: Zombie, Brute, Blood Hawk, Corrupt Rogue and Lancer, Fallen flee, Fallen Shaman, Blood Raven, Wraith, Skeleton Archer 0 differ (were 649 to 1,820); Arach 923, Fetish 14, Foul Crow Nest 1,018 still differ; monster mode rate 100,000 and get-hit length 110,836 cases 0 differ. 15 MATCH, 3 DEVIATES, 5 UNTESTED of 23 families. Fork branch didle/monfid1-arach (9871b4fef, private remote): 923 to 101, not a proven fix, no PR. Missile flight, pack integration, path and unique effects not run. Not verified live."
 evidence: "docs/research/act1-monster-fidelity-2026-12-04.md"
 controls: "static audit only: no emulator job, no game, V run counts are those of the cited earlier traces"

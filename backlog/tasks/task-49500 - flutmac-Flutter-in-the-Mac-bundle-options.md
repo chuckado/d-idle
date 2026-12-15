@@ -1,7 +1,7 @@
 ---
 id: TASK-49500
 title: 'flutmac: Flutter in the Mac bundle, symlink and BUILD stamp options'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T02:00:00Z'

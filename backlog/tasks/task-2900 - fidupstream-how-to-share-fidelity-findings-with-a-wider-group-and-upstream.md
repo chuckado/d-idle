@@ -1,7 +1,7 @@
 ---
 id: TASK-2900
 title: 'fidupstream: how to share the fidelity findings with a wider group and upstream'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T16:30:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-45300
 title: 'evidencecol: collection checklist for the 0.1.7 gate evidence'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T22:00:00Z'
