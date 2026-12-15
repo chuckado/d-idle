@@ -1357,6 +1357,7 @@ internal/combat/arrival.go  credit-runner  act2arrivalknob
 internal/combat/arrival_test.go  credit-runner  act2arrivalknob
 internal/combat/aura.go  live-agent  palskills
 internal/combat/auraconds_test.go  live-agent  palskills
+internal/combat/barbshouts_test.go  credit-runner  amazondead
 internal/combat/barbshouts_test.go  credit-runner  tablewire
 internal/combat/blockedswings_test.go  credit-runner  navstall
 internal/combat/classdata.go  live-agent  barbsmelevers
@@ -1411,6 +1412,7 @@ internal/combat/mark.go  live-agent  barbsmelevers
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/mercfield_test.go  credit-runner  andystage
 internal/combat/mercfield_test.go  pro-runner  act2threat
+internal/combat/move_test.go  credit-runner  barbdead
 internal/combat/necro.go  live-agent  palskills
 internal/combat/palprobe_test.go  live-agent  engagefix
 internal/combat/pinfight_test.go  credit-runner  pinwire

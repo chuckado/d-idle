@@ -645,8 +645,8 @@
 | necrodefault | proposed | - | `internal/plandata/` | - |
 | necrocaps2 | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/` | - |
 | drudefault | proposed | - | `internal/plandata/`<br>`internal/combat/classdata/profiles.json` | - |
-| barbdead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/` | - |
-| amazondead | proposed | - | `internal/combat/classdata/profiles.json` | - |
+| barbdead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/move_test.go`<br>`internal/plandata/` | - |
+| amazondead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/barbshouts_test.go` | - |
 | assfade | proposed | - | `internal/plandata/` | - |
 | wirepin3 | proposed | - | `internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/` | - |
 | sessioncap1 | proposed | - | `AGENTS.md`<br>`lanes/coordinator/CLAUDE.md` | - |
@@ -709,6 +709,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ff6beffee 12-15 08:54 `Merge agent/deadrows: Merge branch 'main' into deadrows` (deadrows)
+- 61c18a80f 12-15 08:53 `Merge branch 'main' into deadrows` (-)
 - 7a84eb770 12-15 08:49 `Merge agent/andyrecert-doc: andyrecert2: earned Paladin Andariel check 2026-12-15 results doc (0 of 2 judged)` (andyrecert-doc)
 - 7cbf5bff2 12-15 08:32 `Merge agent/tablesplan: tablesplan: assassin v2 hotkeys follow the profile layout (hotkeydrift ratchet 0)` (tablesplan)
 - 7c00a3377 12-15 08:18 `Merge branch 'main' into tablesplan` (-)
@@ -717,6 +719,4 @@
 - e40019dd1 12-15 08:07 `Merge agent/wirepin3: wirepin3: card result` (wirepin3)
 - 57d380a52 12-15 00:46 `Merge agent/board-20261215d: board: owner has no objection to amazondead and assfade` (board-20261215d)
 - 7afc2e50d 12-15 00:37 `Merge agent/wirelines: Merge branch 'main' into wirelines` (wirelines)
-- e9130a8a3 12-15 00:36 `Merge branch 'main' into wirelines` (-)
-- fdf110ff4 12-15 00:25 `Merge agent/board-20261215c: Merge branch 'main' into board-20261215c` (board-20261215c)
 <!-- statusgen:end -->
