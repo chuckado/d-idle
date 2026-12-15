@@ -230,6 +230,41 @@ class T(unittest.TestCase):
         self.assertIn("sg:agent/foo-->", self.read("docs/BACKLOG.md"))
         self.assertTrue(os.path.exists(os.path.join(self.d, "docs/archive/BACKLOG-merged-2026-10.md")) is False)  # default threshold: no prune
 
+    def test_prune_stages_archives_so_git_add_u_commits_them(self):
+        self.seed_backlog()
+        git(self.d, "add", "-A")
+        git(self.d, "commit", "-q", "-m", "seed")
+        before = len(self.read("docs/BACKLOG.md"))
+        self.prune()
+        git(self.d, "add", "-u")  # what merge.sh does
+        git(self.d, "commit", "-q", "-m", "shared")
+        names = git(self.d, "show", "--name-only", "--format=", "HEAD").split()
+        self.assertIn("docs/archive/BACKLOG-merged-2026-10.md", names)
+        self.assertIn("docs/archive/BACKLOG-merged-2026-11.md", names)
+        self.assertIn("docs/BACKLOG.md", names)
+        self.assertLess(len(self.read("docs/BACKLOG.md")), before)
+        self.assertEqual(git(self.d, "status", "--porcelain"), "")
+
+    def test_prune_with_failing_git_add_leaves_backlog_untouched(self):
+        self.seed_backlog()
+        git(self.d, "add", "-A")
+        git(self.d, "commit", "-q", "-m", "seed")
+        before = self.read("docs/BACKLOG.md")
+        write(self.d, ".git/index.lock", "")  # git add now fails
+        r = self.prune()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("prune skipped", r.stdout)
+        self.assertEqual(before, self.read("docs/BACKLOG.md"))
+        self.assertFalse([n for n in os.listdir(os.path.join(self.d, "docs/archive")) if n.endswith(".sgtmp")])
+
+    def test_prune_outside_a_git_repo_leaves_backlog_untouched(self):
+        self.seed_backlog()
+        before = self.read("docs/BACKLOG.md")
+        shutil.rmtree(os.path.join(self.d, ".git"))
+        r = self.prune()
+        self.assertIn("prune skipped", r.stdout)
+        self.assertEqual(before, self.read("docs/BACKLOG.md"))
+
     def test_prune_error_leaves_files_untouched(self):
         self.seed_backlog()
         before = self.read("docs/BACKLOG.md")

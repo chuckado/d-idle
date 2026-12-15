@@ -257,9 +257,17 @@ def prune_backlog(root, today, threshold=PRUNE_BYTES, days=PRUNE_DAYS, dry=False
         for ap, ls in sorted(moved.items()):
             for tp, text in _fill_parts(ap, ls, archive_cap).items():
                 tmps.append((_tmp_write(tp, text), tp))
-        tmps.append((_tmp_write(path, "\n".join(keep)), path))  # BACKLOG last
-        for t, dst in tmps:
+        backlog_tmp = _tmp_write(path, "\n".join(keep))
+        tmps.append((backlog_tmp, path))
+        arch = tmps[:-1]
+        for t, dst in arch:
             os.replace(t, dst)
+        tmps = [tmps[-1]]
+        # merge.sh commits with `git add -u`, which skips new files: stage the archives ourselves, before BACKLOG changes
+        r = subprocess.run(["git", "-C", root, "add", "--"] + [dst for _, dst in arch], capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError("git add of the archive files failed: %s" % (r.stderr.strip()[-200:] or r.returncode))
+        os.replace(backlog_tmp, path)
         tmps = []
         return moved
     except Exception as e:  # a prune bug must never block a merge
