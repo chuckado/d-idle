@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- andyrecert2: earned Paladin Andariel check 2026-12-15 results doc (0 of 2 judged) <!--sg:agent/andyrecert-doc-->
 - tablesplan: assassin v2 hotkeys follow the profile layout (hotkeydrift ratchet 0) <!--sg:agent/tablesplan-->
 - Merge branch 'main' into sessioncap <!--sg:agent/sessioncap-->
 - wirepin3: card result <!--sg:agent/wirepin3-->
