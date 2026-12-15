@@ -699,3 +699,192 @@ jobs:
               gh release upload "$TAG" $files --repo "$GITHUB_REPOSITORY" --clobber ;;
             *) echo "release $TAG exists and is published: refusing to touch it" >&2; exit 1 ;;
           esac
+
+  # ---- Flutter UI build jobs (card uiworkflow; plan docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md, option A) ----
+  # OFF by default (repository variables DIDLE_UI_LINUX, DIDLE_UI_MAC), continue-on-error, and NO other job needs them:
+  # they cannot block or change the release. They only upload the built app as an artifact; putting it into the archives
+  # (didlepack --ui-dir) is a later card. Not run in CI yet (U). No third-party action: the Flutter SDK is a plain git clone
+  # at the tag of ui/.flutter-version, its commit checked against release/ui-pins.json by tools/ui-ci-check.sh.
+  ui-linux:
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && vars.DIDLE_UI_LINUX == 'true' }}
+    continue-on-error: true
+    runs-on: ubuntu-24.04
+    # debian:13 is the ABI baseline of the Linux bundle (glibc 2.41), see the ABI check in `build`.
+    container: debian:13
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      FLUTTER_ROOT: /opt/flutter
+    steps:
+      - name: System packages (docs/ui-linux-build.md step 2)
+        run: |
+          set -eu
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates git curl unzip xz-utils python3 clang cmake ninja-build pkg-config libgtk-3-dev libmpv-dev
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+      - name: Flutter SDK at the pinned tag
+        run: |
+          set -eu
+          git config --global --add safe.directory '*'
+          ver=$(tr -d ' \t\r\n' < ui/.flutter-version)
+          git clone --depth 1 -b "$ver" https://github.com/flutter/flutter "$FLUTTER_ROOT"
+          if [ -n "$(git -C "$FLUTTER_ROOT" status --porcelain)" ]; then echo "SDK git checkout has local changes" >&2; exit 1; fi
+          echo "$FLUTTER_ROOT/bin" >> "$GITHUB_PATH"
+      - name: Pins (SDK commit, pubspec.lock hash, media_kit versions, pub get --enforce-lockfile)
+        run: |
+          set -eu
+          flutter config --no-analytics
+          flutter --version
+          bash tools/ui-ci-check.sh
+      - name: flutter test (goldens strict)
+        working-directory: ui
+        env:
+          GOLDEN_STRICT: "1"
+        run: flutter test
+      - name: flutter build linux --release
+        working-directory: ui
+        run: flutter build linux --release
+      - name: Check the bundle
+        run: |
+          set -eu
+          b=ui/build/linux/x64/release/bundle
+          test -x "$b/didle-ui"
+          test -d "$b/lib" && test -d "$b/data"
+          du -sh "$b"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: didle-ui-linux
+          path: ui/build/linux/x64/release/bundle/
+          if-no-files-found: error
+
+  ui-mac:
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && vars.DIDLE_UI_MAC == 'true' }}
+    continue-on-error: true
+    runs-on: macos-15
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      FLUTTER_ROOT: ${{ runner.temp }}/flutter
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+      - name: Flutter SDK at the pinned tag
+        run: |
+          set -eu
+          ver=$(tr -d ' \t\r\n' < ui/.flutter-version)
+          git clone --depth 1 -b "$ver" https://github.com/flutter/flutter "$FLUTTER_ROOT"
+          if [ -n "$(git -C "$FLUTTER_ROOT" status --porcelain)" ]; then echo "SDK git checkout has local changes" >&2; exit 1; fi
+          echo "$FLUTTER_ROOT/bin" >> "$GITHUB_PATH"
+      - name: CocoaPods (media_kit runs pod install; docs/ui-build.md)
+        run: pod --version || brew install cocoapods
+      - name: Pins (SDK commit, pubspec.lock hash, media_kit versions, pub get --enforce-lockfile)
+        run: |
+          set -eu
+          flutter config --no-analytics
+          flutter --version
+          bash tools/ui-ci-check.sh
+      - name: flutter build macos --release
+        working-directory: ui
+        run: flutter build macos --release
+      - name: Check the app
+        run: |
+          set -eu
+          app=$(ls -d ui/build/macos/Build/Products/Release/*.app | head -n 1)
+          test -d "$app/Contents/MacOS"
+          echo "app=$app"
+          echo "APP=$app" >> "$GITHUB_ENV"
+      # ditto keeps the framework symlinks; upload-artifact would flatten them, so the app travels as a zip.
+      - name: Zip the app (symlinks kept)
+        run: |
+          set -eu
+          mkdir -p ui-out
+          ditto -c -k --keepParent "$APP" ui-out/didle-ui-mac.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: didle-ui-mac
+          path: ui-out/
+          if-no-files-found: error
+
+  # FFmpeg for the macOS bundle, built from the pinned source in release/macos/ffmpeg.manifest
+  # (docs/research/mac-ffmpeg-ci-step-2026-12-14.md). LGPL only, h264_videotoolbox, no external library. Unsigned here:
+  # mac-sign signs bin/ffmpeg with the rest of the folder once a later card passes it to `mac`. Needs no secrets.
+  ffmpeg-mac:
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && vars.DIDLE_UI_MAC == 'true' }}
+    continue-on-error: true
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+      - name: Check the pin file
+        run: bash tools/ffmpeg-pin-check.sh
+      - name: Fetch the pinned source and check its sha256
+        run: |
+          set -eu
+          m=release/macos/ffmpeg.manifest
+          get() { sed -n "s/^$1=//p" "$m" | head -n 1; }
+          mkdir -p "$RUNNER_TEMP/ff"
+          curl --fail --location --silent --show-error -o "$RUNNER_TEMP/ff/src.tar.xz" "$(get source_url)"
+          got=$(shasum -a 256 "$RUNNER_TEMP/ff/src.tar.xz" | awk '{print $1}')
+          [ "$got" = "$(get source_sha256)" ] || { echo "ffmpeg source sha256 $got does not match the pin" >&2; exit 1; }
+          tar xJf "$RUNNER_TEMP/ff/src.tar.xz" -C "$RUNNER_TEMP/ff"
+      - name: Configure, build, strip
+        run: |
+          set -eu
+          m="$PWD/release/macos/ffmpeg.manifest"
+          cfg=$(sed -n 's/^configure=//p' "$m" | head -n 1)
+          cd "$RUNNER_TEMP/ff/ffmpeg-$(sed -n 's/^version=//p' "$m" | head -n 1)"
+          # shellcheck disable=SC2086
+          ./configure --prefix="$RUNNER_TEMP/ff/out" $cfg
+          make -j"$(sysctl -n hw.ncpu)" ffmpeg
+          mkdir -p "$GITHUB_WORKSPACE/ffmpeg-out"
+          cp ffmpeg "$GITHUB_WORKSPACE/ffmpeg-out/ffmpeg"
+          strip -x "$GITHUB_WORKSPACE/ffmpeg-out/ffmpeg"
+          cp COPYING.LGPLv2.1 "$GITHUB_WORKSPACE/ffmpeg-out/FFmpeg-LICENSE.txt"
+      - name: Verify the built binary (LGPL, h264_videotoolbox, arm64, system links only)
+        run: |
+          set -eu
+          m=release/macos/ffmpeg.manifest
+          get() { sed -n "s/^$1=//p" "$m" | head -n 1; }
+          f=ffmpeg-out/ffmpeg
+          lipo -archs "$f" | grep -qx arm64
+          conf=$("$f" -hide_banner -buildconf)
+          enc=$("$f" -hide_banner -encoders)
+          for e in $(get expect_encoders); do
+            printf '%s\n' "$enc" | grep -Eq "^ V[.A-Z]+ +$e( |$)" || { echo "encoder $e is missing" >&2; exit 1; }
+          done
+          for flag in $(get expect_buildconf_absent); do
+            if printf '%s\n' "$conf" | grep -q -e "$flag"; then echo "buildconf has $flag" >&2; exit 1; fi
+          done
+          printf '%s\n' "$conf" | grep -q -e '--disable-gpl'
+          "$f" -hide_banner -version | head -n 1
+          prefixes=$(get expect_link_prefixes)
+          otool -L "$f" | tail -n +2 | awk '{print $1}' | while read -r lib; do
+            ok=0; for p in $prefixes; do case $lib in "$p"*) ok=1 ;; esac; done
+            [ "$ok" = 1 ] || { echo "unexpected link: $lib" >&2; exit 1; }
+          done
+          got=$(shasum -a 256 "$f" | awk '{print $1}')
+          echo "ffmpeg binary sha256 $got"
+          pin=$(get sha256)
+          case $pin in
+            REPLACE*) echo "::warning::sha256= in ffmpeg.manifest is still the placeholder: pin $got after reviewing this run" ;;
+            *) [ "$got" = "$pin" ] || { echo "binary sha256 $got does not match the pin $pin" >&2; exit 1; } ;;
+          esac
+          echo "$got" > ffmpeg-out/ffmpeg.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: didle-ffmpeg-mac
+          path: ffmpeg-out/
+          if-no-files-found: error
