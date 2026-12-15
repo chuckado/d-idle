@@ -371,7 +371,6 @@ docs/adr/README.md  credit-runner  decisions-apply
 docs/automation-unlocks.md  credit-runner  decisions-apply
 docs/automation-unlocks.md  credit-runner  earnedrogue
 docs/automation-unlocks.md  credit-runner  mercplayer
-docs/backlog-howto.md  credit-runner  fixeskey
 docs/cheats.md  credit-runner  labstat
 docs/ci.md  credit-runner  areavault-ci
 docs/ci.md  credit-runner  uici-required
@@ -1205,10 +1204,6 @@ release/ui-pins.json  credit-runner  ui110-pins
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
-tools/backlog/check.py  credit-runner  fixeskey
-tools/backlog/new_task.py  credit-runner  fixeskey
-tools/backlog/test_check.py  credit-runner  fixeskey
-tools/backlog/test_new_task.py  credit-runner  fixeskey
 tools/buildstamp.sh  credit-runner  nightly-uistamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  areascheck
