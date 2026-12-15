@@ -1,7 +1,7 @@
 ---
 id: TASK-74555
 title: 'sessioncap2: session cap text says hard stop at 450 turns or 24 hours'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:47:00Z'
@@ -17,6 +17,7 @@ no_milestone: "owner rule text change"
 branch: agent/sessioncap2
 lane: next
 verified: U
+result: "text only, nothing to verify live"
 owns:
   - "AGENTS.md"
   - "lanes/coordinator/CLAUDE.md"
@@ -32,5 +33,5 @@ Why: owner 2026-12-15 raised the session-cap hard stop from 9 to 24 hours (turns
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 AGENTS.md line 38 and lanes/coordinator/CLAUDE.md line 45 say hard stop at 450 turns or 24 hours; the warning stays at 300 turns or 6 hours
+- [x] #1 AGENTS.md line 38 and lanes/coordinator/CLAUDE.md line 45 say hard stop at 450 turns or 24 hours; the warning stays at 300 turns or 6 hours
 <!-- AC:END -->
