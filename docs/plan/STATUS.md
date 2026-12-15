@@ -232,7 +232,6 @@
 | roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
 | waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
 | videofpsfix | proposed | - | `internal/watch/videofps_test.go` | - |
-| barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
 | quietpub | proposed | - | `tools/gaming-mode`<br>`tools/gaming-mode_test.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`docs/process/quiet-worker-gaming-mode.md` | - |
 | tapsign | proposed | - | `docs/probes/tapskip-xp-sign-2026-12-11.md` | - |
 | probes | proposed | - | `internal/bot/roadprobe.go`<br>`internal/bot/roadprobe_test.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/loop.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/runner.go` | - |

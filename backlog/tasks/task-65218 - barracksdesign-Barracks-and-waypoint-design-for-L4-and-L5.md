@@ -1,10 +1,11 @@
 ---
 id: TASK-65218
 title: 'barracksdesign: Barracks and waypoint design for L4 and L5'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:00:00Z'
+updated_date: '2026-12-15T21:06:00Z'
 labels:
   - docs
   - research
