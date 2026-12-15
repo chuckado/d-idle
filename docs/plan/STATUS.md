@@ -220,7 +220,6 @@
 | councilfix | in-progress | - | `docs/upstream/drafts/council-rounds.md`<br>`docs/research/prnext3-council-rounds-2026-12-11.md`<br>`tools/emu/cf_council.py`<br>`tools/emu/cf_run.sh` | - |
 | g1val | in-progress | - | `docs/probes/group1-main-validation-2026-12-11.md` | - |
 | councilverify2 | in-progress | - | `docs/probes/council-rounds-reverification-2026-12-11.md`<br>`docs/probes/data/councilverify2/` | - |
-| handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | h6diag | proposed | - | `docs/probes/soak-h6-blood-raven-2026-12-11.md` | - |
 | h6stall | proposed | - | `docs/probes/standin-soaks-h6-stall-2026-12-11.md` | - |
 | aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
@@ -356,7 +355,6 @@
 | redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
 | apiresume | proposed | - | `internal/watch/hub.go`<br>`internal/watch/http_view.go`<br>`internal/watch/views.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/contracts/watch-api/vq.md` | - |
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
-| 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | tripprobe | proposed | - | `docs/research/flutter-tripwire-probes-2026-12-11.md`<br>`docs/research/data/flutter-tripwire/glow_summary.json`<br>`docs/research/data/flutter-tripwire/scale.json`<br>`docs/research/data/flutter-tripwire/win_1000x640_2x.png`<br>`docs/research/data/flutter-tripwire/win_1280x800_2x.png`<br>`ui/lib/probe/probe_app.dart`<br>`ui/lib/probe/probe_main.dart`<br>`ui/test/probe_text_test.dart`<br>`ui/test/probe_scale_test.dart`<br>`ui/tools/probe_run.py` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | flakefix2 | proposed | - | `internal/viewport/stream.go`<br>`internal/viewport/viewport_test.go` | - |

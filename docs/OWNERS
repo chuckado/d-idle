@@ -694,7 +694,6 @@ docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/cleanup-order-audit-2026-12-11.md  credit-runner  cleanupaudit
-docs/process/coordinator-handoff-2026-12-11.md  credit-runner  handoff2
 docs/process/coordinator-runbook.md  credit-runner  coordrunbook
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  63900
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  cut017docs4
@@ -718,7 +717,6 @@ docs/process/drain-on-mac-feasibility-2026-12-11.md  credit-runner  macdrain
 docs/process/effective-config.md  credit-runner  shipdigest
 docs/process/g1-evidence-options-2026-12-11.md  credit-runner  65900
 docs/process/handoff-2026-12-12.md  credit-runner  69500
-docs/process/handoff-2026-12-12.md  credit-runner  71700
 docs/process/handoff-2026-12-12.md  credit-runner  handoff3
 docs/process/lab-lane.md  credit-runner  lanelab
 docs/process/lane-queue-plan.md  credit-runner  laneq
