@@ -1,10 +1,11 @@
 ---
 id: TASK-69120
 title: 'apislice1: first Flutter slice API map (nothing missing in Go)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:26:00Z'
+updated_date: '2026-12-15T21:11:00Z'
 labels:
   - watch
   - chore

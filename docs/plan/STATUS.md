@@ -245,7 +245,6 @@
 | apisse | in-progress | - | `internal/watch/http_view.go`<br>`internal/watch/hub.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`internal/watch/charactersapi.go`<br>`internal/watch/http_view_test.go` | - |
 | uisign | proposed | - | `tools/macapp.sh`<br>`tools/macsign.sh`<br>`cmd/didlepack/`<br>`docs/ui-build.md` | - |
 | flutterweek1 | proposed | - | `docs/research/flutter-app-week-one-plan-2026-12-11.md`<br>`backlog/tasks/task-69108*`<br>`backlog/tasks/task-69109*`<br>`backlog/tasks/task-69110*`<br>`backlog/tasks/task-69111*`<br>`backlog/tasks/task-69112*`<br>`backlog/tasks/task-69113*`<br>`backlog/tasks/task-69114*`<br>`backlog/tasks/task-69116*`<br>`backlog/tasks/task-69117*`<br>`backlog/tasks/task-69118*` | - |
-| apislice1 | proposed | - | `docs/watch.md` | - |
 | decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
 | healerverify | proposed | - | `docs/probes/healer-stamina-verification-2026-12-11.md` | - |
 | extractsec | proposed | - | `internal/didleupdate/extract_links_adv_test.go` | - |
