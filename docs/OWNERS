@@ -1232,6 +1232,7 @@ release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  rel019
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
+release/macos/ffmpeg.manifest  credit-runner  ffpin
 release/macos/ffmpeg.manifest  credit-runner  h264prod-sign
 release/macos/ffmpeg.manifest  credit-runner  ui110e
 release/release.json  credit-runner  rel017main
@@ -1289,6 +1290,7 @@ tools/emu/hp_*  credit-runner  decomp67
 tools/emu/pn6_heal.py  credit-runner  decompnext
 tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/ffmpeg-pin-check.sh  credit-runner  ui110e
+tools/ffmpeg-pin-check_test.sh  credit-runner  ffpin
 tools/ffmpeg-pin-check_test.sh  credit-runner  ui110e
 tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
