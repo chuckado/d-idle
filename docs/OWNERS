@@ -555,7 +555,6 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
 docs/research/boss1-trace.md  credit-runner  decomp57
-docs/research/dart-mcp-spike-2026-12-13.md  credit-runner  dartmcp
 docs/research/data/d61d_*  credit-runner  decomp61d
 docs/research/data/decomp57-*  credit-runner  decomp57
 docs/research/data/decomp58-*  credit-runner  decomp58
@@ -1619,7 +1618,6 @@ ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  uiwindow
 ui/tools/  credit-runner  uigates
 ui/tools/  credit-runner  uirc
-ui/tools/dartmcp-wrapper.sh  credit-runner  dartmcp
 ui/tools/mac.sh  credit-runner  h264prod-app
 ui/tools/mac.sh  credit-runner  uipubclean
 ui/tools/mac.sh  credit-runner  uisec2
