@@ -20,7 +20,10 @@ preflight: <last line of tools/preflight-local.sh>
 outside lane paths: none        (else list the files)
 also on the card
 ```
-- The coordinator queues it and replies with the queue id and, when known, the result. The lead does not queue.
+- The coordinator queues it. The lead does not queue.
+- The coordinator ANSWERS EVERY lane report by message (owner rule 2026-12-15), in the same turn it acts: what it did (queued, queue id, tip checked against the message), what merged since the lead's last note (queue ids, main tip, CI), answers to any open question in the report, and what it needs from the lead.
+- When the queued branch merges or fails, the coordinator sends a short follow-up with the queue id and the reason. A lead can rely on these messages and does not need to poll the queue.
+- An answer is still a nudge: the card is the order.
 - A lead may subscribe with `notify_when_idle` on the coordinator to learn when it is idle before sending.
 
 ## No answer
