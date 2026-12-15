@@ -2356,6 +2356,7 @@ ui/lib/panels/vault.dart  credit-runner  uipolish2
 ui/lib/panels/vault.dart  credit-runner  uipolish3
 ui/lib/panels/vault.dart  credit-runner  uiqafix
 ui/lib/panels/vault.dart  credit-runner  uivaultart
+ui/lib/panels/vault.dart  credit-runner  uivaultclose
 ui/lib/panels/vault.dart  credit-runner  vaultdetail
 ui/lib/panels/vault.dart  credit-runner  vaultglow
 ui/lib/panels/vault_actions.dart  credit-runner  uipolish2
@@ -2432,6 +2433,7 @@ ui/test  credit-runner  uifixes
 ui/test  credit-runner  uitest23
 ui/test/  credit-runner  uireal
 ui/test/a11y_test.dart  credit-runner  uifocus
+ui/test/a11y_test.dart  credit-runner  uivaultclose
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/actions_test.dart  credit-runner  uiact
 ui/test/alerts_test.dart  credit-runner  flalerts
