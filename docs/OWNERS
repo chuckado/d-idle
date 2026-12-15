@@ -1890,13 +1890,10 @@ release/release.json  credit-runner  rel019
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
-tools/areas/allow.tsv  credit-runner  areavault-rules
 tools/areas/areafile_test.go  credit-runner  areavault-file
 tools/areas/areas.tsv  credit-runner  areavault-knobs
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
-tools/areas/rules.tsv  credit-runner  areavault-rules
-tools/areas/rules_test.go  credit-runner  areavault-rules
 tools/backlog/check.py  credit-runner  fixeskey
 tools/backlog/new_task.py  credit-runner  fixeskey
 tools/backlog/test_check.py  credit-runner  fixeskey

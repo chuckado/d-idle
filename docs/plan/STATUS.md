@@ -618,7 +618,6 @@
 | lane2-api | proposed | - | `lanes/api/` | - |
 | lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
-| areavault-rules | in-progress | - | `tools/areas/rules.tsv`<br>`tools/areas/allow.tsv`<br>`tools/areas/rules_test.go` | - |
 | areavault-knobs | in-progress | - | `internal/env/tuning_vault.go`<br>`internal/env/tuning_vault_test.go`<br>`internal/env/tuning_loot.go`<br>`tools/areas/areas.tsv`<br>`docs/research/lane-drafts/lanes-draft.tsv` | - |
 | areavault-file | in-progress | - | `lanes/bot/vault/CLAUDE.md`<br>`tools/areas/areafile_test.go` | - |
 | areavault-ci | in-progress | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |

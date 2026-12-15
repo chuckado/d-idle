@@ -1,10 +1,13 @@
 ---
 id: TASK-74490
-title: 'areavault-rules: import rules for the closed area bot/vault with a shrinking allow list'
-status: In Progress
+title: >-
+  areavault-rules: import rules for the closed area bot/vault with a shrinking
+  allow list
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:23:00Z'
+updated_date: '2026-12-15T00:40:00Z'
 labels:
   - ops
   - chore
