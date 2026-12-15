@@ -1,10 +1,11 @@
 ---
 id: TASK-74454
 title: 'wizfix: wizard ~ expansion and signed-in dashboard hand-off'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T16:08:00Z'
+updated_date: '2026-12-15T22:35:00Z'
 labels:
   - bot
   - bug
