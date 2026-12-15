@@ -1,10 +1,11 @@
 ---
 id: TASK-74415
 title: 'uilicense: bundle the Plex OFL text and show licences in the app'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:41:00Z'
+updated_date: '2026-12-15T22:29:00Z'
 labels:
   - watch
   - feature

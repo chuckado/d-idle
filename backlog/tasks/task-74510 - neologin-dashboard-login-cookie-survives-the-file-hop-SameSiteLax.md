@@ -1,10 +1,11 @@
 ---
 id: TASK-74510
 title: 'neologin: dashboard login cookie survives the file:// hop (SameSite=Lax)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:11:00Z'
+updated_date: '2026-12-15T22:37:00Z'
 labels:
   - watch
   - bug

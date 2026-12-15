@@ -1,10 +1,11 @@
 ---
 id: TASK-74524
 title: 'areascheck: run the areas manifest check in the ci hygiene step'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T03:28:00Z'
+updated_date: '2026-12-15T22:39:00Z'
 labels:
   - ops
   - chore
@@ -16,7 +17,7 @@ ordinal: 68806000
 card: "areascheck"
 branch: agent/cicheck
 lane: next
-verified: V
+verified: offline
 result: "merged, offline only: check.sh hygiene runs go test ./tools/areas (manifest vs lanes.tsv); tools/ci/test_areascheck.sh shows a mismatching row fails it"
 evidence: "bash tools/ci/test_areascheck.sh prints ok: areascheck; the check is green on main"
 owns:
@@ -24,7 +25,6 @@ owns:
   - "tools/ci/test_areascheck.sh"
 exclusive: []
 contracts: []
-updated_date: '2026-12-15 03:58'
 ---
 
 ## Description

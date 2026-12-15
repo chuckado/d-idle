@@ -1,10 +1,13 @@
 ---
 id: TASK-74559
-title: 'hashpinship: release/gates.json config_hash matches the current main effcfg (7b7012c6c52b)'
-status: Proposed
+title: >-
+  hashpinship: release/gates.json config_hash matches the current main effcfg
+  (7b7012c6c52b)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T15:35:00Z'
+updated_date: '2026-12-15T22:41:00Z'
 labels:
   - ops
   - chore

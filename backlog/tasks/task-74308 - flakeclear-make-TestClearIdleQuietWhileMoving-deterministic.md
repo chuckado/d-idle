@@ -15,7 +15,8 @@ ordinal: 68719000
 card: "flakeclear"
 branch: agent/flakeclear
 lane: next
-verified: V
+verified: offline
+evidence: "merged via queue #3093 (commit d529775, 2026-12-12); not verified live"
 owns:
   - "internal/bot/failsafe_test.go"
   - "internal/bot/fakes_test.go"

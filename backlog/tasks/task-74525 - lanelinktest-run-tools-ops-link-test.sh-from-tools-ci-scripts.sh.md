@@ -1,10 +1,11 @@
 ---
 id: TASK-74525
 title: 'lanelinktest: run tools/ops-link-test.sh from tools/ci/scripts.sh'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T03:28:00Z'
+updated_date: '2026-12-15T22:39:00Z'
 labels:
   - ops
   - chore
@@ -16,14 +17,13 @@ ordinal: 68807000
 card: "lanelinktest"
 branch: agent/cicheck
 lane: next
-verified: V
+verified: offline
 result: "merged, offline only: tools/ci/scripts.sh runs tools/ops-link-test.sh and fails the step on failure"
 evidence: "bash tools/ci/scripts.sh exit 0 with the test included"
 owns:
   - "tools/ci/scripts.sh"
 exclusive: []
 contracts: []
-updated_date: '2026-12-15 03:58'
 ---
 
 ## Description

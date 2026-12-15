@@ -1,10 +1,11 @@
 ---
 id: TASK-74459
 title: 'wimpv: Windows libmpv licence and pinned ffmpeg plan'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T17:08:00Z'
+updated_date: '2026-12-15T22:35:00Z'
 labels:
   - docs
   - research

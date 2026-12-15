@@ -1,10 +1,13 @@
 ---
 id: TASK-74566
-title: 'dryrunref: workflow patch text so a dry run can build the UI jobs from a branch or commit, not only an existing didle-v tag'
-status: Proposed
+title: >-
+  dryrunref: workflow patch text so a dry run can build the UI jobs from a
+  branch or commit, not only an existing didle-v tag
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:02:00Z'
+updated_date: '2026-12-15T22:42:00Z'
 labels:
   - docs
   - research

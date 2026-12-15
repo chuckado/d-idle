@@ -1,10 +1,11 @@
 ---
 id: TASK-74410
 title: 'uipolish3: UI follow-ups (format, Vault fit, Hero two columns, QA P3)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:15:00Z'
+updated_date: '2026-12-15T22:29:00Z'
 labels:
   - watch
   - bug

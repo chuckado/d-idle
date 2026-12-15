@@ -1,10 +1,11 @@
 ---
 id: TASK-74441
 title: 'earnedreflex: softcore boss-room reflex (potion, portal, accept)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:22:00Z'
+updated_date: '2026-12-15T22:33:00Z'
 labels:
   - bot
   - bot-fix

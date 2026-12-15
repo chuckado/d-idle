@@ -16,7 +16,7 @@ card: "updrun"
 no_milestone: "follow-up of drills card"
 branch: agent/updrun
 lane: next
-verified: V
+verified: offline
 result: "The loopback drill cannot run against the real 0.1.5 bundle: it predates DIDLE_UPDATE_BASE and calls the real feed (V, mirror saw 0 requests). updatedrill.sh now refuses such a bundle (exit 2) and has --channel rc (0.1.6 is an rc manifest). Verified offline with the 0.1.5 code: 0.1.6 manifest signature, admit (rc only), asset hash and unpacked layout all pass. Swap, rollback and data survival with the real launcher are NOT run (U): need a published prerelease or a 0.1.6-based drill. Not run with the game."
 controls: 'free: offline, no game, nothing published'
 owns:

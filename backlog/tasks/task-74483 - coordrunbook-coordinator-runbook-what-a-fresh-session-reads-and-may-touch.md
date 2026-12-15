@@ -1,10 +1,11 @@
 ---
 id: TASK-74483
 title: 'coordrunbook: coordinator runbook: what a fresh session reads and may touch'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
+updated_date: '2026-12-15T22:38:00Z'
 labels:
   - docs
   - chore

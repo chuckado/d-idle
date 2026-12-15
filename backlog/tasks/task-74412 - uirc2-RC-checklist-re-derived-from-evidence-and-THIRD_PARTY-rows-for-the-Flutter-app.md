@@ -1,10 +1,13 @@
 ---
 id: TASK-74412
-title: 'uirc2: RC checklist re-derived from evidence and THIRD_PARTY rows for the Flutter app'
-status: Proposed
+title: >-
+  uirc2: RC checklist re-derived from evidence and THIRD_PARTY rows for the
+  Flutter app
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:35:00Z'
+updated_date: '2026-12-15T22:29:00Z'
 labels:
   - docs
   - chore

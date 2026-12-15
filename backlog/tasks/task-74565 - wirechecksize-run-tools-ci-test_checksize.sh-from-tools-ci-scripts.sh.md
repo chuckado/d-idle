@@ -1,10 +1,11 @@
 ---
 id: TASK-74565
 title: 'wirechecksize: run tools/ci/test_checksize.sh from tools/ci/scripts.sh'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T18:59:00Z'
+updated_date: '2026-12-15T22:42:00Z'
 labels:
   - ops
   - chore

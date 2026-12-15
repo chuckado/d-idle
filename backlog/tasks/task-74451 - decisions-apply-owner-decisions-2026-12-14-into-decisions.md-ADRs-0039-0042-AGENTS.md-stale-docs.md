@@ -1,10 +1,13 @@
 ---
 id: TASK-74451
-title: 'decisions-apply: owner decisions 2026-12-14 into decisions.md, ADRs 0039-0043, AGENTS.md, stale docs'
-status: Proposed
+title: >-
+  decisions-apply: owner decisions 2026-12-14 into decisions.md, ADRs 0039-0043,
+  AGENTS.md, stale docs
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T04:56:00Z'
+updated_date: '2026-12-15T22:34:00Z'
 labels:
   - docs
   - chore

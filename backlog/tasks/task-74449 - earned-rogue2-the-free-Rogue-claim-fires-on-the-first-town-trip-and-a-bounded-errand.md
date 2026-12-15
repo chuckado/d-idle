@@ -1,10 +1,13 @@
 ---
 id: TASK-74449
-title: 'earned-rogue2: the free Rogue claim fires on the first town trip and a bounded errand'
-status: Proposed
+title: >-
+  earned-rogue2: the free Rogue claim fires on the first town trip and a bounded
+  errand
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T04:23:00Z'
+updated_date: '2026-12-15T22:34:00Z'
 labels:
   - bot
   - bot-fix

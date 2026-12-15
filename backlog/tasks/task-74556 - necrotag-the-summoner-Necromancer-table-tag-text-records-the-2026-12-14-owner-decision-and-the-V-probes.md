@@ -1,10 +1,13 @@
 ---
 id: TASK-74556
-title: 'necrotag: the summoner Necromancer table tag text records the 2026-12-14 owner decision and the V probes'
-status: Proposed
+title: >-
+  necrotag: the summoner Necromancer table tag text records the 2026-12-14 owner
+  decision and the V probes
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:49:00Z'
+updated_date: '2026-12-15T22:40:00Z'
 labels:
   - bot
   - chore

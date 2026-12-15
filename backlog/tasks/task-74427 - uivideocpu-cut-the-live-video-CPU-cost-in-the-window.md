@@ -1,10 +1,11 @@
 ---
 id: TASK-74427
 title: 'uivideocpu: cut the live video CPU cost in the window'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T00:42:00Z'
+updated_date: '2026-12-15T22:31:00Z'
 labels:
   - watch
   - feature

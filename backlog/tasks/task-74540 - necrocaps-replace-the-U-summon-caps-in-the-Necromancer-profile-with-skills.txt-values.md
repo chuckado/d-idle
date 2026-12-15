@@ -1,10 +1,13 @@
 ---
 id: TASK-74540
-title: 'necrocaps2: replace the U summon caps in the Necromancer profile with skills.txt values'
-status: Proposed
+title: >-
+  necrocaps2: replace the U summon caps in the Necromancer profile with
+  skills.txt values
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:13:00Z'
+updated_date: '2026-12-15T22:40:00Z'
 labels:
   - bot
   - chore
@@ -16,7 +19,8 @@ ordinal: 68815000
 card: "necrocaps2"
 branch: agent/necrocaps2
 lane: next
-verified: V
+verified: U
+evidence: "merged via queue #3335 (commit 09a16e4, 2026-12-15); not verified live"
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/"

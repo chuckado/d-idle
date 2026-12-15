@@ -1,10 +1,13 @@
 ---
 id: TASK-74557
-title: 'hangulcheck: the UI bundle check fails if hangul.txt or its CC BY-SA text is in the built app'
-status: Proposed
+title: >-
+  hangulcheck: the UI bundle check fails if hangul.txt or its CC BY-SA text is
+  in the built app
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:54:00Z'
+updated_date: '2026-12-15T22:41:00Z'
 labels:
   - ops
   - chore

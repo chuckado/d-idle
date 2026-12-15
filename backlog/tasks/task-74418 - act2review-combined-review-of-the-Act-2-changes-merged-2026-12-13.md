@@ -1,10 +1,11 @@
 ---
 id: TASK-74418
 title: 'act2review: combined review of the Act 2 changes merged 2026-12-13'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:46:00Z'
+updated_date: '2026-12-15T22:30:00Z'
 labels:
   - docs
   - research

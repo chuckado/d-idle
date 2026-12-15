@@ -1,10 +1,11 @@
 ---
 id: TASK-74458
 title: 'uilaunch: Flutter folder bundle bin/didle-ui/ in the launcher'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T17:07:00Z'
+updated_date: '2026-12-15T22:35:00Z'
 labels:
   - bot
   - feature

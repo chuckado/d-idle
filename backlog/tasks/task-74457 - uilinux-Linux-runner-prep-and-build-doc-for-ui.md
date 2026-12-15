@@ -1,10 +1,11 @@
 ---
 id: TASK-74457
 title: 'uilinux: Linux runner prep and build doc for ui/'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T17:05:00Z'
+updated_date: '2026-12-15T22:35:00Z'
 labels:
   - docs
   - chore

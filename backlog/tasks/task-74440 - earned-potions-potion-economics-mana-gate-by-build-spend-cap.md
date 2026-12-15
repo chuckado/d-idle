@@ -1,10 +1,11 @@
 ---
 id: TASK-74440
 title: 'earned-potions: potion economics (mana gate by build, spend cap)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:21:00Z'
+updated_date: '2026-12-15T22:32:00Z'
 labels:
   - bot
   - bot-fix

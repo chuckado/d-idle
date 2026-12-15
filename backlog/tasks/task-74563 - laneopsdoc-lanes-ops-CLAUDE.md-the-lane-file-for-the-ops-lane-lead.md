@@ -1,10 +1,11 @@
 ---
 id: TASK-74563
 title: 'laneopsdoc: lanes/ops/CLAUDE.md, the lane file for the ops lane lead'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T18:18:00Z'
+updated_date: '2026-12-15T22:41:00Z'
 labels:
   - docs
   - chore

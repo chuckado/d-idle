@@ -1,10 +1,11 @@
 ---
 id: TASK-74515
 title: 'ui110d: arm64 macOS ffmpeg pin options (LGPL, VideoToolbox)'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:27:00Z'
+updated_date: '2026-12-15T22:37:00Z'
 labels:
   - docs
   - research

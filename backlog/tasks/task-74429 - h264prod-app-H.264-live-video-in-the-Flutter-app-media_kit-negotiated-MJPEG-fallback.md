@@ -1,10 +1,13 @@
 ---
 id: TASK-74429
-title: 'h264prod-app: H.264 live video in the Flutter app (media_kit, negotiated, MJPEG fallback)'
-status: Proposed
+title: >-
+  h264prod-app: H.264 live video in the Flutter app (media_kit, negotiated,
+  MJPEG fallback)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T01:24:00Z'
+updated_date: '2026-12-15T22:32:00Z'
 labels:
   - watch
   - feature

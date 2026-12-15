@@ -1,10 +1,11 @@
 ---
 id: TASK-74453
 title: 'uiscope: scope the Flutter UI for Linux, Windows and macOS (all platforms)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T16:06:00Z'
+updated_date: '2026-12-15T22:35:00Z'
 labels:
   - docs
   - research

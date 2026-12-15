@@ -1,10 +1,11 @@
 ---
 id: TASK-74456
 title: 'andfix: Andariel gate from plan, retreat rule, Catacombs kit floor, trip cap'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T16:31:00Z'
+updated_date: '2026-12-15T22:35:00Z'
 labels:
   - bot
   - bot-fix

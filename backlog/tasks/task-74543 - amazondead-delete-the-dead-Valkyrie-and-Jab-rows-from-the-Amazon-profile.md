@@ -1,10 +1,11 @@
 ---
 id: TASK-74543
 title: 'amazondead: delete the dead Valkyrie and Jab rows from the Amazon profile'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:14:00Z'
+updated_date: '2026-12-15T22:40:00Z'
 labels:
   - bot
   - chore

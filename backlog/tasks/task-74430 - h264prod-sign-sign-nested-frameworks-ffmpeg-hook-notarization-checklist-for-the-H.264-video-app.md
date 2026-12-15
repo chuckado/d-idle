@@ -1,10 +1,13 @@
 ---
 id: TASK-74430
-title: 'h264prod-sign: sign nested frameworks, ffmpeg hook, notarization checklist for the H.264 video app'
-status: Proposed
+title: >-
+  h264prod-sign: sign nested frameworks, ffmpeg hook, notarization checklist for
+  the H.264 video app
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T01:25:00Z'
+updated_date: '2026-12-15T22:31:00Z'
 labels:
   - ops
   - feature

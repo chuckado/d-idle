@@ -1,10 +1,13 @@
 ---
 id: TASK-74553
-title: 'stageportalfix: the Andariel stage keeps one portal scroll for the way home and buys it before extra potions'
-status: Proposed
+title: >-
+  stageportalfix: the Andariel stage keeps one portal scroll for the way home
+  and buys it before extra potions
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:42:00Z'
+updated_date: '2026-12-15T22:41:00Z'
 labels:
   - bot
   - bot-fix

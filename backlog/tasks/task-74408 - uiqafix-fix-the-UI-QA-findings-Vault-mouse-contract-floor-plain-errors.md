@@ -1,10 +1,11 @@
 ---
 id: TASK-74408
 title: 'uiqafix: fix the UI QA findings (Vault mouse, contract floor, plain errors)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T22:58:00Z'
+updated_date: '2026-12-15T22:28:00Z'
 labels:
   - bot
   - bug

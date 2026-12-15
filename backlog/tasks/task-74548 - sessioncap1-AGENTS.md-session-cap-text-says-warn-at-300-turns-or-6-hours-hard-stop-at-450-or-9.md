@@ -1,10 +1,13 @@
 ---
 id: TASK-74548
-title: 'sessioncap1: AGENTS.md session cap text says warn at 300 turns or 6 hours, hard stop at 450 or 9'
-status: Proposed
+title: >-
+  sessioncap1: AGENTS.md session cap text says warn at 300 turns or 6 hours,
+  hard stop at 450 or 9
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T13:00:00Z'
+updated_date: '2026-12-15T22:39:00Z'
 labels:
   - docs
   - chore

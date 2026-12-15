@@ -1,10 +1,11 @@
 ---
 id: TASK-74516
 title: 'ui110e: Mac ffmpeg source pin, CI step text and pin check'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:34:00Z'
+updated_date: '2026-12-15T22:38:00Z'
 labels:
   - ops
   - chore

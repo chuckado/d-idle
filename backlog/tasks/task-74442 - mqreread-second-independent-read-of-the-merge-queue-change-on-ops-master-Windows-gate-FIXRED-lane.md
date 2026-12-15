@@ -1,10 +1,13 @@
 ---
 id: TASK-74442
-title: 'mqreread: second independent read of the merge-queue change on ops master (Windows gate, FIXRED lane)'
-status: Proposed
+title: >-
+  mqreread: second independent read of the merge-queue change on ops master
+  (Windows gate, FIXRED lane)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:23:00Z'
+updated_date: '2026-12-15T22:33:00Z'
 labels:
   - docs
   - research
