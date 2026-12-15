@@ -16,7 +16,7 @@ import (
 // though Expand is cap-aware (their goal files, where one exists, match the table: the druid and necromancer tests).
 var capBanked = map[string]bool{
 	"paladin_hammerdin_endgame90": true, "sorceress_normal30_atk": true,
-	"amazon_javelin_normal30": true, "amazon_multishot_endgame90": true, "assassin_fireblast_normal30": true,
+	"amazon_javelin_normal30": true, "amazon_multishot_endgame90": true, "assassin_fireblast_normal30": true, "assassin_fireblast_normal30-v2": true,
 	"assassin_sentry_endgame90": true, "druid_fire_guide": true, "druid_tornado_endgame90": true,
 	"necromancer_poison_nova_sme": true,
 }

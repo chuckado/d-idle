@@ -145,6 +145,35 @@ build-amazon_multishot_endgame90.json clvl 89: attack Multiple Shot|Magic Arrow|
 build-amazon_multishot_endgame90.json clvl 8: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
 build-amazon_multishot_endgame90.json clvl 90: attack Multiple Shot|Magic Arrow|Attack; buffs [Valkyrie]; auras 
 build-amazon_multishot_endgame90.json clvl 9: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-assassin_fireblast_normal30-v2.json clvl 10: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 11: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 12: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 13: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 14: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 15: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 16: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 17: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 18: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 19: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 20: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 21: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 22: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 23: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 24: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 25: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 26: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 27: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 28: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 29: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 2: attack Fire Trauma|Attack; buffs ; auras 
+build-assassin_fireblast_normal30-v2.json clvl 30: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 3: attack Fire Trauma|Attack; buffs ; auras 
+build-assassin_fireblast_normal30-v2.json clvl 4: attack Fire Trauma|Attack; buffs ; auras 
+build-assassin_fireblast_normal30-v2.json clvl 5: attack Fire Trauma|Attack; buffs ; auras 
+build-assassin_fireblast_normal30-v2.json clvl 6: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 7: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 8: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-assassin_fireblast_normal30-v2.json clvl 9: attack Fire Trauma|Attack; buffs [Quickness]; auras 
 build-assassin_fireblast_normal30.json clvl 10: attack Fire Trauma|Attack; buffs [Quickness]; auras 
 build-assassin_fireblast_normal30.json clvl 11: attack Fire Trauma|Attack; buffs [Quickness]; auras 
 build-assassin_fireblast_normal30.json clvl 12: attack Fire Trauma|Attack; buffs [Quickness]; auras 
@@ -577,6 +606,35 @@ build-druid_fire_guide.json clvl 97: attack Eruption|Firestorm|Molten Boulder|At
 build-druid_fire_guide.json clvl 98: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
 build-druid_fire_guide.json clvl 99: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
 build-druid_fire_guide.json clvl 9: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 10: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 11: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 12: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 13: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 14: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 15: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 16: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 17: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 18: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 19: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 20: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 21: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 22: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 23: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 24: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 25: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 26: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 27: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 28: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 29: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 2: attack Firestorm|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 30: attack Eruption|Firestorm|Molten Boulder|Attack; buffs [Cyclone Armor]; auras 
+build-druid_fire_normal30-v2.json clvl 3: attack Firestorm|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 4: attack Firestorm|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 5: attack Firestorm|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 6: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 7: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 8: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-druid_fire_normal30-v2.json clvl 9: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
 build-druid_fire_normal30.json clvl 10: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
 build-druid_fire_normal30.json clvl 11: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
 build-druid_fire_normal30.json clvl 12: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
