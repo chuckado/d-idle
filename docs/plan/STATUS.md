@@ -654,6 +654,8 @@
 | andyrecert2 | proposed | - | `docs/probes/earned-andariel-recert-2026-12-15.md` | - |
 | stageportal | proposed | - | `docs/probes/andariel-stage-portal-2026-12.md` | - |
 | mercfeed | proposed | - | `docs/probes/andariel-merc-feed-2026-12.md` | - |
+| sessioncap2 | in-progress | - | `AGENTS.md`<br>`lanes/coordinator/CLAUDE.md` | - |
+| necrotag | proposed | - | `internal/plandata/build-necromancer_summoner_normal30.json`<br>`docs/plan/data/build-necromancer_summoner_normal30.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -711,6 +713,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 81fbeaaa8 12-15 09:55 `Merge agent/necrotag: Merge branch 'main' into necrotag` (necrotag)
+- 2e682a0f8 12-15 09:54 `Merge branch 'main' into necrotag` (-)
+- c4577fe51 12-15 09:53 `Merge agent/sessioncap2: sessioncap2: leave the status to the merge step` (sessioncap2)
 - 0291468cd 12-15 09:40 `Merge agent/stagediag: mercfeed: merc feed diagnosis doc; tick both cards` (stagediag)
 - c67695007 12-15 09:17 `Merge agent/uiwirecheck-empty: uiwirecheck-empty: wirecheck_known.txt has no entries` (uiwirecheck-empty)
 - ff6beffee 12-15 08:54 `Merge agent/deadrows: Merge branch 'main' into deadrows` (deadrows)
@@ -718,7 +723,4 @@
 - 7a84eb770 12-15 08:49 `Merge agent/andyrecert-doc: andyrecert2: earned Paladin Andariel check 2026-12-15 results doc (0 of 2 judged)` (andyrecert-doc)
 - 7cbf5bff2 12-15 08:32 `Merge agent/tablesplan: tablesplan: assassin v2 hotkeys follow the profile layout (hotkeydrift ratchet 0)` (tablesplan)
 - 7c00a3377 12-15 08:18 `Merge branch 'main' into tablesplan` (-)
-- b12e890ff 12-15 08:14 `Merge agent/sessioncap: Merge branch 'main' into sessioncap` (sessioncap)
-- 5d42d9b79 12-15 08:12 `Merge branch 'main' into sessioncap` (-)
-- e40019dd1 12-15 08:07 `Merge agent/wirepin3: wirepin3: card result` (wirepin3)
 <!-- statusgen:end -->
