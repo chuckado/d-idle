@@ -17,6 +17,7 @@ no_milestone: "dry run 3 finding (run 49666763799)"
 branch: agent/uipackneeds
 lane: now
 verified: U
+result: "docs only: option (d), no needs edge, wait step in build and mac; patch checked with git apply --check, YAML parse, bash -n and a stub run; not run on GitHub"
 owns:
   - "docs/research/ui-pack-needs-workflow-patch-2026-12-15.md"
 exclusive: []
@@ -31,6 +32,6 @@ Why: dry run 3 (DIDLE_UI_PACK unset) showed the build job started only after ui-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/ui-pack-needs-workflow-patch-2026-12-15.md has the exact diff against the CURRENT .github/workflows/didle-release.yml (main) so that with DIDLE_UI_PACK unset or false the build and mac jobs do not depend on ui-linux, ui-mac or ffmpeg-mac at all (start immediately, as in dry run 2), and with it true they wait for them and fail loudly if an artifact is missing; the UI jobs themselves still run when DIDLE_UI_LINUX or DIDLE_UI_MAC is true (non-blocking, as today)
-- [ ] #2 the doc shows how it was checked: git apply --check on the real file, a YAML parse of the patched scratch copy, and a table of the cases (pack off with ui jobs running or cancelled, pack on with all artifacts, pack on with a missing artifact); with owner steps and rollback; no workflow file is edited
+- [x] #1 docs/research/ui-pack-needs-workflow-patch-2026-12-15.md has the exact diff against the CURRENT .github/workflows/didle-release.yml (main) so that with DIDLE_UI_PACK unset or false the build and mac jobs do not depend on ui-linux, ui-mac or ffmpeg-mac at all (start immediately, as in dry run 2), and with it true they wait for them and fail loudly if an artifact is missing; the UI jobs themselves still run when DIDLE_UI_LINUX or DIDLE_UI_MAC is true (non-blocking, as today)
+- [x] #2 the doc shows how it was checked: git apply --check on the real file, a YAML parse of the patched scratch copy, and a table of the cases (pack off with ui jobs running or cancelled, pack on with all artifacts, pack on with a missing artifact); with owner steps and rollback; no workflow file is edited
 <!-- AC:END -->
