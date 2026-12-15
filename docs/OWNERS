@@ -200,11 +200,8 @@ cmd/d2bot/ladder_test.go  credit-runner  h264prod-go
 cmd/d2bot/live.go  credit-runner  vault404
 cmd/d2bot/main_test.go  credit-runner  cleanupmed
 cmd/d2bot/mercact2hire_test.go  credit-runner  act2tests
-cmd/d2bot/mercauto_test.go  credit-runner  w-mercprice
 cmd/d2bot/mercwire.go  credit-runner  bosscap
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
-cmd/d2bot/mercwire.go  credit-runner  w-mercprice
-cmd/d2bot/mercwire_test.go  credit-runner  w-mercprice
 cmd/d2bot/objects.go  credit-runner  w-act3
 cmd/d2bot/objects.go  live-agent  act2chain
 cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3
@@ -446,7 +443,6 @@ docs/merc-revive.md  credit-runner  decisions-apply
 docs/merc-revive.md  credit-runner  mercplayer
 docs/merc-wire.md  credit-runner  earnedrogue
 docs/merc-wire.md  credit-runner  mercplayer
-docs/merc.md  credit-runner  w-mercprice
 docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/build-necromancer_summoner_normal30.json  credit-runner  necrotag
 docs/probes/  credit-runner  skb-unsupported
@@ -683,9 +679,6 @@ docs/research/windows-libmpv-licence-2026-12-14.md  credit-runner  wimpv
 docs/resource.md  credit-runner  potionA
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
-docs/sme/blood-raven-caster.md  credit-runner  w-mercprice
-docs/sme/economy-data.md  credit-runner  w-mercprice
-docs/sme/mercenary.md  credit-runner  w-mercprice
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
@@ -693,7 +686,6 @@ docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-quickstart.md  credit-runner  decisions-apply
 docs/standalone-quickstart.md  credit-runner  ui110-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
-docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  h264prod-sign
 docs/ui-build.md  credit-runner  uipubclean
@@ -820,7 +812,6 @@ internal/bot/leveling.go  credit-runner  act2sancgate
 internal/bot/leveling.go  credit-runner  earnedrogue
 internal/bot/leveling.go  credit-runner  farmgates
 internal/bot/leveling.go  credit-runner  gatekn2
-internal/bot/leveling.go  credit-runner  land019claim
 internal/bot/loop.go  credit-runner  beltrefill
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  probes
@@ -832,8 +823,6 @@ internal/bot/mercact2hire_test.go  credit-runner  act2tests
 internal/bot/mercclaim.go  credit-runner  earned-rogue2
 internal/bot/mercclaim_test.go  credit-runner  earned-rogue2
 internal/bot/mercclaim_test.go  credit-runner  earnedrogue
-internal/bot/mercclaim_test.go  credit-runner  land019claim
-internal/bot/merchiregate_test.go  credit-runner  w-mercprice
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
 internal/bot/observe.go  credit-runner  act2fixes
@@ -873,7 +862,6 @@ internal/bot/resource.go  credit-runner  act2sancgate
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/resource.go  credit-runner  earned-rogue2
 internal/bot/resource.go  credit-runner  farmgates
-internal/bot/resource.go  credit-runner  w-mercprice
 internal/bot/respec.go  credit-runner  planrespecgold
 internal/bot/respec.go  credit-runner  respecdriver
 internal/bot/respec_test.go  credit-runner  planrespecgold
@@ -1066,7 +1054,6 @@ internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stage2
-internal/env/tuning_bot.go  credit-runner  w-mercprice
 internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
@@ -1088,7 +1075,6 @@ internal/env/tuning_respec.go  credit-runner  planrespecgold
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_route.go  credit-runner  andfix
 internal/env/tuning_route.go  credit-runner  gatekn2
-internal/env/tuning_route.go  credit-runner  w-mercprice
 internal/env/tuning_town.go  credit-runner  andfix
 internal/env/tuning_town.go  credit-runner  earned-potions
 internal/env/tuning_town.go  live-agent  barbsmelevers
@@ -1126,9 +1112,7 @@ internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  bosscap
 internal/merc/  credit-runner  mercplayer
 internal/merc/gear_test.go  credit-runner  andystage
-internal/merc/logs.go  credit-runner  w-mercprice
 internal/merc/logs_test.go  credit-runner  andystage
-internal/merc/logs_test.go  credit-runner  w-mercprice
 internal/nav/  credit-runner  navexec
 internal/nav/act2plan_test.go  credit-runner  act2nav
 internal/nav/arcane74_test.go  credit-runner  act2summoner
@@ -1184,9 +1168,6 @@ internal/plandata/farmband_gates_test.go  credit-runner  past30b
 internal/plandata/farmband_test.go  credit-runner  w-barb019d
 internal/plandata/farmband_zerofloor_test.go  credit-runner  land019zero
 internal/plandata/guidefix_palbar_test.go  credit-runner  w-barb019d
-internal/plandata/hireprice.go  credit-runner  w-mercprice
-internal/plandata/hireprice.json  credit-runner  w-mercprice
-internal/plandata/hireprice_test.go  credit-runner  w-mercprice
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/plandata/progression-normal.json  credit-runner  act2sancgate
 internal/points/autoalloc.go  credit-runner  planrespecgold
@@ -1258,22 +1239,17 @@ internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
 internal/task/  credit-runner  mercplayer
 internal/task/act2.go  credit-runner  act2duriel
-internal/task/act2.go  credit-runner  w-mercprice
 internal/task/act2.go  live-agent  act2chain
 internal/task/act2tomb_test.go  credit-runner  act2duriel
 internal/task/act3.go  credit-runner  w-act3
-internal/task/act3.go  credit-runner  w-mercprice
 internal/task/act3_test.go  credit-runner  w-act3
-internal/task/act5.go  credit-runner  w-mercprice
 internal/task/claim.go  credit-runner  earnedrogue
 internal/task/gate.go  credit-runner  andfix
 internal/task/gate_test.go  credit-runner  andfix
-internal/task/hiregold_test.go  credit-runner  w-mercprice
 internal/task/mercmanual_test.go  credit-runner  earnedrogue
 internal/task/openandtake_test.go  live-agent  act2chain
 internal/task/route.go  credit-runner  andfix
 internal/task/world.go  credit-runner  andfix
-internal/task/world.go  credit-runner  w-mercprice
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/choice.go  credit-runner  act2fix3
 internal/town/choice_test.go  credit-runner  act2fix3
@@ -1282,7 +1258,6 @@ internal/town/chores.go  credit-runner  cainfix4
 internal/town/chores.go  credit-runner  stageportalfix
 internal/town/earnedpotions_test.go  credit-runner  earned-potions
 internal/town/manarestock_test.go  credit-runner  earned-potions
-internal/town/merc.go  credit-runner  w-mercprice
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/npc.go  credit-runner  townnpcpreset
 internal/town/npcpreset.go  credit-runner  townnpcpreset
