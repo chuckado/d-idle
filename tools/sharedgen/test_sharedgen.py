@@ -1,5 +1,6 @@
 #!/usr/bin/env python3 -I
 """Offline tests for sharedgen.py in a scratch git repo (never the real one): python3 -I tools/sharedgen/test_sharedgen.py"""
+import glob
 import os
 import shutil
 import subprocess
@@ -280,6 +281,139 @@ class T(unittest.TestCase):
         bad = self.gen("prune", "--today", "not-a-date", "--threshold", "10")
         self.assertEqual(bad.returncode, 0, bad.stderr)
         self.assertIn("prune skipped", bad.stdout)
+
+    # ---- changelogprune ----
+    def load_sg(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sg", os.path.join(self.d, "tools/sharedgen/sharedgen.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return m
+
+    def seed_changelog(self):
+        names = [("a", "2026-10-30"), ("b", "2026-11-02"), ("c", "2026-12-05"), ("d", "2026-12-10"), ("e", "2026-12-15")]
+        bl = ["- %s: x (TASK-%d, merged %s) <!--sg:agent/%s-->" % (n, i, d, n) for i, (n, d) in enumerate(names)]
+        write(self.d, "docs/BACKLOG.md", "# Backlog\n\n## 2. Open\n" + "\n".join(bl) + "\n\n## 3. Needs the user\nx\n")
+        cl = ["- change %s <!--sg:agent/%s-->" % (n, n) for n, _ in reversed(names)]
+        cl.insert(1, "- no backlog date <!--sg:agent/nodate-->")
+        cl.insert(2, "- hand line, no marker")
+        write(self.d, "CHANGELOG.md", "# Changelog\n\nintro\n\n## Unreleased / known issues\n" + "\n".join(cl) + "\n\n## 2026-11-01\n- older <!--sg:agent/hand-->\n")
+
+    def cprune(self, *extra):
+        return self.gen("prune", "--kind", "CHANGELOG", "--today", "2026-12-15", "--threshold", "10", *extra)
+
+    def test_changelog_prune_moves_old_lines_by_backlog_date_and_is_idempotent(self):
+        self.seed_changelog()
+        r = self.cprune()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        c = self.read("CHANGELOG.md")
+        for n in "cde":
+            self.assertIn("sg:agent/%s-->" % n, c)
+        for n in "ab":
+            self.assertNotIn("sg:agent/%s-->" % n, c)
+        self.assertIn("sg:agent/nodate-->", c)  # no date: stays
+        self.assertIn("- hand line, no marker", c)
+        self.assertIn("intro", c)
+        self.assertIn("sg:agent/hand-->", c)  # release section untouched
+        self.assertIn("sg:agent/a-->", self.read("docs/archive/CHANGELOG-merged-2026-10.md"))
+        self.assertIn("sg:agent/b-->", self.read("docs/archive/CHANGELOG-merged-2026-11.md"))
+        self.assertIn("by tools/sharedgen/sharedgen.py (changelogprune)", self.read("docs/archive/CHANGELOG-merged-2026-11.md"))
+        snap = {k: self.read(k) for k in ("CHANGELOG.md", "docs/archive/CHANGELOG-merged-2026-10.md", "docs/archive/CHANGELOG-merged-2026-11.md")}
+        r2 = self.cprune()
+        self.assertIn("moved 0 lines", r2.stdout)
+        self.assertEqual(snap, {k: self.read(k) for k in snap})
+
+    def test_changelog_prune_uses_dates_of_backlog_archives(self):
+        self.seed_changelog()
+        self.gen("prune", "--kind", "BACKLOG", "--today", "2026-12-15", "--threshold", "10")  # BACKLOG lines a, b move to archives
+        self.assertNotIn("sg:agent/a-->", self.read("docs/BACKLOG.md"))
+        self.cprune()
+        self.assertNotIn("sg:agent/a-->", self.read("CHANGELOG.md"))
+
+    def test_changelog_prune_splits_a_month_into_capped_parts(self):
+        self.seed_changelog()
+        sg = self.load_sg()
+        before = self.read("CHANGELOG.md")
+        mv = sg.prune_file(self.d, "CHANGELOG", "2026-12-15", threshold=10, days=14, archive_cap=300)
+        self.assertEqual(sum(map(len, mv.values())), 2)
+        parts = sorted(os.listdir(os.path.join(self.d, "docs/archive")))
+        self.assertEqual(parts, ["CHANGELOG-merged-2026-10.md", "CHANGELOG-merged-2026-11.md"])
+        write(self.d, "CHANGELOG.md", before)
+        sg.prune_file(self.d, "CHANGELOG", "2026-12-15", threshold=10, days=14, archive_cap=1)
+        self.assertEqual(self.read("docs/archive/CHANGELOG-merged-2026-10.md").count("sg:agent/a"), 1)  # no duplicate on rerun
+
+    def test_add_lines_skips_a_marker_found_in_a_changelog_archive(self):
+        self.seed_changelog()
+        self.cprune()
+        before = self.read("CHANGELOG.md")
+        r = self.gen("apply", "--branch", "agent/a", "--summary", "again")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(before, self.read("CHANGELOG.md"))
+
+    def test_changelog_prune_below_threshold_touches_nothing(self):
+        self.seed_changelog()
+        before = self.read("CHANGELOG.md")
+        r = self.gen("prune", "--kind", "CHANGELOG", "--today", "2026-12-15")  # default 400000
+        self.assertIn("moved 0 lines", r.stdout)
+        self.assertEqual(before, self.read("CHANGELOG.md"))
+        self.assertFalse(os.path.exists(os.path.join(self.d, "docs/archive")))
+
+    def test_changelog_prune_stages_archives_so_git_add_u_commits_them(self):
+        self.seed_changelog()
+        git(self.d, "add", "-A")
+        git(self.d, "commit", "-q", "-m", "seed")
+        before = len(self.read("CHANGELOG.md"))
+        self.cprune()
+        git(self.d, "add", "-u")  # what merge.sh does
+        git(self.d, "commit", "-q", "-m", "shared")
+        names = git(self.d, "show", "--name-only", "--format=", "HEAD").split()
+        self.assertIn("docs/archive/CHANGELOG-merged-2026-10.md", names)
+        self.assertIn("docs/archive/CHANGELOG-merged-2026-11.md", names)
+        self.assertIn("CHANGELOG.md", names)
+        self.assertLess(len(self.read("CHANGELOG.md")), before)
+        self.assertEqual(git(self.d, "status", "--porcelain"), "")
+
+    def test_changelog_prune_with_failing_git_add_leaves_changelog_untouched(self):
+        self.seed_changelog()
+        git(self.d, "add", "-A")
+        git(self.d, "commit", "-q", "-m", "seed")
+        before = self.read("CHANGELOG.md")
+        write(self.d, ".git/index.lock", "")
+        r = self.cprune()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("prune skipped", r.stdout)
+        self.assertEqual(before, self.read("CHANGELOG.md"))
+        self.assertFalse([n for n in os.listdir(os.path.join(self.d, "docs/archive")) if n.endswith(".sgtmp")])
+
+    def test_changelog_prune_error_leaves_files_untouched(self):
+        self.seed_changelog()
+        before = self.read("CHANGELOG.md")
+        bad = self.gen("prune", "--kind", "CHANGELOG", "--today", "not-a-date", "--threshold", "10")
+        self.assertEqual(bad.returncode, 0, bad.stderr)
+        self.assertIn("prune skipped", bad.stdout)
+        self.assertEqual(before, self.read("CHANGELOG.md"))
+
+    def test_changelog_prune_of_the_real_files_keeps_every_marker(self):
+        sg = self.load_sg()
+        for rel in ("CHANGELOG.md", "docs/BACKLOG.md"):
+            shutil.copy(os.path.join(REPO, rel), os.path.join(self.d, rel))
+        for f in glob.glob(os.path.join(REPO, "docs/archive/BACKLOG-merged-*.md")):
+            os.makedirs(os.path.join(self.d, "docs/archive"), exist_ok=True)
+            shutil.copy(f, os.path.join(self.d, "docs/archive"))
+        git(self.d, "add", "-A")
+        git(self.d, "commit", "-q", "-m", "real")
+        markers = sg.MARK_RE.findall(self.read("CHANGELOG.md"))
+        self.assertGreater(len(markers), 100)
+        size = len(self.read("CHANGELOG.md").encode())
+        self.cprune()
+        found = self.read("CHANGELOG.md") + "".join(open(f).read() for f in glob.glob(os.path.join(self.d, "docs/archive/CHANGELOG-merged-*.md")))
+        self.assertEqual([m for m in markers if "<!--sg:%s-->" % m not in found], [])
+        self.assertLess(len(self.read("CHANGELOG.md").encode()), size)
+        for f in glob.glob(os.path.join(self.d, "docs/archive/CHANGELOG-merged-*.md")):
+            self.assertLess(os.path.getsize(f), 262144, f)
+        snap = self.read("CHANGELOG.md")
+        self.assertIn("moved 0 lines", self.cprune().stdout)
+        self.assertEqual(snap, self.read("CHANGELOG.md"))
 
 
 if __name__ == "__main__":
