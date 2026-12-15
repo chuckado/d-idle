@@ -8,6 +8,10 @@ Rules, after stripping YAML comments:
   1. The tokens `labmac` and `self-hosted` (case-insensitive, whole token) are
      forbidden everywhere in .github/workflows/* except inside job `ui-mac`
      of didle-release.yml.
+  1b. The bare labels `macOS` and `ARM64` (case-insensitive, whole token) are
+     forbidden in the `runs-on` and `strategy:` blocks outside that job: a self-hosted
+     runner carries the default labels, so `runs-on: macOS` could match it. Hosted
+     names such as `macos-15` or `macos-latest` are not bare tokens and pass.
   2. Outside that job, `runs-on` may not be a mapping (group/labels), and the
      `strategy:` and `runs-on` blocks may not use fromJSON( / vars. / secrets.
      (a matrix filled from a repository variable could carry the label).
@@ -28,6 +32,7 @@ TOKEN = re.compile(r"(?<![A-Za-z0-9_-])(labmac|self-hosted)(?![A-Za-z0-9_-])", r
 RUNS_ON = re.compile(r"^\s*(?:-\s*)?runs-on\s*:\s*(.*)$")
 JOB_KEY = re.compile(r"^  ([A-Za-z0-9_][A-Za-z0-9_-]*)\s*:")
 TOP_KEY = re.compile(r"^    ([A-Za-z0-9_-]+)\s*:")
+BARE = re.compile(r"(?<![A-Za-z0-9_-])(macos|arm64)(?![A-Za-z0-9_-])", re.I)
 DYNAMIC = re.compile(r"fromJSON\s*\(|\bvars\.|\bsecrets\.", re.I)
 MAP_KEY = re.compile(r"^\s+(group|labels)\s*:")
 OK_EXPR = re.compile(r"^\$\{\{\s*matrix\.os\s*\}\}$")
@@ -73,6 +78,9 @@ def check_file(path, name):
                 for m in TOKEN.finditer(line):
                     where = f"job {job}" if job else "outside any job"
                     out.append(f"{name}:{n}: forbidden runner label '{m.group(1)}' ({where}); only job {ALLOWED_JOB} of {ALLOWED_FILE} may use it")
+            if not allowed and block:
+                for m in BARE.finditer(line):
+                    out.append(f"{name}:{n}: bare runner label '{m.group(1)}' in {block} of job {job}; a self-hosted runner could match it")
             if not allowed and block and DYNAMIC.search(line):
                 out.append(f"{name}:{n}: dynamic value (fromJSON/vars/secrets) in {block} of job {job}; could carry a runner label")
             if not allowed and block == "runs-on" and MAP_KEY.match(line):

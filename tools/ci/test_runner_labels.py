@@ -12,7 +12,7 @@ import runner_labels  # noqa: E402
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 CLEAN = "name: x\non: [push]\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n"
-REL = "name: r\njobs:\n  build:\n    runs-on: ubuntu-latest\n  ui-mac:\n    runs-on: [self-hosted, macOS, ARM64, labmac]\n  later:\n    runs-on: macos-15\n"
+REL = "name: r\njobs:\n  build:\n    runs-on: ubuntu-latest\n  ui-mac:\n    runs-on: [self-hosted, labmac]\n  later:\n    runs-on: macos-15\n"
 
 
 class T(unittest.TestCase):
@@ -56,6 +56,31 @@ class T(unittest.TestCase):
 
     def test_only_ui_mac_passes(self):
         rc, _ = self.run_tree({"didle-release.yml": REL, "ci.yml": CLEAN})
+        self.assertEqual(rc, 0)
+
+    def test_hosted_macos_name_passes(self):
+        rc, _ = self.run_tree({"ci.yml": CLEAN.replace("ubuntu-latest", "macos-15")})
+        self.assertEqual(rc, 0)
+        rc, _ = self.run_tree({"ci.yml": CLEAN.replace("ubuntu-latest", "macos-latest")})
+        self.assertEqual(rc, 0)
+
+    def test_bare_macos_fails(self):
+        rc, out = self.run_tree({"ci.yml": CLEAN.replace("ubuntu-latest", "macOS")})
+        self.assertEqual(rc, 1)
+        self.assertIn("ci.yml:5:", out)
+
+    def test_self_hosted_arm64_fails(self):
+        rc, out = self.run_tree({"ci.yml": CLEAN.replace("ubuntu-latest", "[self-hosted, ARM64]")})
+        self.assertEqual(rc, 1)
+        self.assertIn("ARM64", out)
+
+    def test_bare_arm64_in_matrix_fails(self):
+        y = "jobs:\n  a:\n    strategy:\n      matrix:\n        os: [ubuntu-latest, arm64]\n    runs-on: ${{ matrix.os }}\n"
+        rc, _ = self.run_tree({"desktop-app.yml": y})
+        self.assertEqual(rc, 1)
+
+    def test_bare_macos_ok_in_ui_mac(self):
+        rc, _ = self.run_tree({"didle-release.yml": REL.replace("labmac", "labmac, macOS")})
         self.assertEqual(rc, 0)
 
     def test_comment_ignored(self):
