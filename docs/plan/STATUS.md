@@ -220,7 +220,6 @@
 | w-hirereader | in-progress | - | `internal/d2dmerc/**` | - |
 | w-mercprice | proposed | - | `internal/plandata/hireprice.go`<br>`internal/plandata/hireprice.json`<br>`internal/plandata/hireprice_test.go`<br>`internal/task/world.go`<br>`internal/task/act2.go`<br>`internal/task/act3.go`<br>`internal/task/act5.go`<br>`internal/task/hiregold_test.go`<br>`internal/env/tuning_route.go`<br>`internal/env/tuning_bot.go`<br>`internal/bot/resource.go`<br>`internal/bot/merchiregate_test.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/mercwire_test.go`<br>`cmd/d2bot/mercauto_test.go`<br>`internal/town/merc.go`<br>`internal/merc/logs.go`<br>`internal/merc/logs_test.go`<br>`docs/merc.md`<br>`docs/sme/mercenary.md`<br>`docs/sme/economy-data.md`<br>`docs/sme/blood-raven-caster.md`<br>`docs/survival/ledger.md` | - |
 | past30b | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband.go`<br>`internal/plandata/farmband_gates_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan_farmband_nm_test.go`<br>`docs/research/farmband-past30b-2026-12-11.md` | - |
-| lp4 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
 | lp4sme | proposed | - | `docs/research/levelplan-four-classes-sme-2026-12-11.md` | - |
 | prnext3 | in-progress | - | `docs/research/prnext3-council-rounds-2026-12-11.md`<br>`docs/upstream/drafts/council-rounds.md`<br>`docs/research/data/prnext3-*.txt`<br>`tools/emu/pn3_*`<br>`tools/emu/council_rounds.expect` | - |
 | 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
