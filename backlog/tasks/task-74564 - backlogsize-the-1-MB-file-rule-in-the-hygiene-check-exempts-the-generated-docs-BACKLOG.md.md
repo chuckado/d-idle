@@ -16,7 +16,6 @@ card: "backlogsize"
 no_milestone: "blocks every merge: main docs/BACKLOG.md is 1048480 bytes, limit 1048576"
 branch: agent/backlogsize
 lane: now
-fixes: main-red
 verified: U
 owns:
   - "tools/ci/check.sh"
