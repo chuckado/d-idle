@@ -1,0 +1,7 @@
+# Closed areas: an area listed here keeps two rules, checked by tools/areas (go test ./tools/areas).
+#   1. Its packages import only themselves, the standard library and the lanes or areas named in column 2.
+#   2. No library package (internal/, data/) of another area of the SAME lane imports it.
+# Every edge that breaks a rule today is one line of allow.tsv. That list only shrinks: a new edge fails the test,
+# and so does a line whose edge is gone. Mains (cmd/, tools/) and the lanes above (api, lab) are not bound by rule 2.
+# Format: <area><TAB><comma list of lanes or areas it may import>
+bot/vault	core
