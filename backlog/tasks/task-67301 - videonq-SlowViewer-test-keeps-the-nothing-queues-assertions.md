@@ -1,10 +1,11 @@
 ---
 id: TASK-67301
 title: 'videonq: SlowViewer test keeps the nothing-queues assertions'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:34:00Z'
+updated_date: '2026-12-15T21:08:00Z'
 labels:
   - watch
   - chore
