@@ -228,7 +228,6 @@
 | ownercheck | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
 | potionpol | in-progress | - | `docs/process/potion-spend-policy-proposal-2026-12-11.md` | - |
-| ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
 | notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | potionq | queued | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
 | stall6111 | queued | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
