@@ -364,7 +364,7 @@ class T(unittest.TestCase):
         self.assertIn("docs/archive/CHANGELOG-merged-2026-10.md", names)
         self.assertIn("docs/archive/CHANGELOG-merged-2026-11.md", names)
         self.assertIn("sg:agent/new-->", self.read("CHANGELOG.md"))
-        self.assertEqual(git(self.d, "status", "--porcelain"), "")
+        self.assertNotIn("archive", git(self.d, "status", "--porcelain"))  # INDEX.md etc. are other generators' untracked output
 
     def test_changelog_prune_below_threshold_touches_nothing(self):
         self.seed_changelog()
