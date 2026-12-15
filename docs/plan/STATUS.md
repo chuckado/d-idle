@@ -630,6 +630,7 @@
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
+| uialsa | proposed | - | `ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`ui/third_party/volume_controller`<br>`ui/DEPENDENCIES.md`<br>`docs/ui-linux-build.md` | - |
 | lanesfix | proposed | - | `tools/lanes/lanes.tsv` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -689,6 +690,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e056f2569 12-14 21:18 `Merge agent/uialsa: Merge branch 'main' into uialsa` (uialsa)
+- c5a1dfd55 12-14 21:16 `Merge branch 'main' into uialsa` (-)
 - 2b32ce8e8 12-14 21:16 `Merge agent/laneui: laneui-claude: lanes/ui/CLAUDE.md, lanes/README.md, size check, ui/CLAUDE.md import` (laneui)
 - 471fecc24 12-14 20:59 `Merge agent/uilinux2: Merge branch 'main' into uilinux2` (uilinux2)
 - 9fd8db86d 12-14 20:58 `Merge branch 'main' into uilinux2` (-)
@@ -697,6 +700,4 @@
 - 6f5f2e3a3 12-14 20:07 `Merge agent/vaultglow: Merge branch 'main' into vaultglow` (vaultglow)
 - 0844833b7 12-14 20:01 `Merge branch 'main' into uilinux2` (-)
 - 85d5e0276 12-14 20:01 `Merge branch 'main' into vaultglow` (-)
-- 9e69f27b8 12-14 19:56 `Merge agent/areavault-knobs: areavault-knobs: the 15 vault knob registrations move to internal/env/tuning_vault.go (order, keys and values unchanged; effcfg hashes and knob dump identical)` (areavault-knobs)
-- bf2421518 12-14 19:26 `Merge agent/areavault-rules: areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today)` (areavault-rules)
 <!-- statusgen:end -->
