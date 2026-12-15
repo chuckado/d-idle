@@ -1,10 +1,11 @@
 ---
 id: TASK-71906
 title: 'utcdate: compute today in UTC in the date gates'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:57:00Z'
+updated_date: '2026-12-15T21:14:00Z'
 labels:
   - ops
   - chore
