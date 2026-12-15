@@ -534,7 +534,6 @@ docs/ci.md  credit-runner  uici-required
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
-docs/contracts/soak-gates.md  credit-runner  winsoft
 docs/contracts/watch-api/  credit-runner  apicontract
 docs/contracts/watch-api/vq.md  credit-runner  apifields
 docs/contracts/watch-api/vq.md  credit-runner  apiresume
@@ -772,7 +771,6 @@ docs/process/dark-launch.md  credit-runner  darkext
 docs/process/day-report-2026-12-11.md  credit-runner  dayreport
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
-docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/drain-on-mac-feasibility-2026-12-11.md  credit-runner  macdrain
 docs/process/g1-evidence-options-2026-12-11.md  credit-runner  65900
 docs/process/handoff-2026-12-12.md  credit-runner  69500
@@ -810,7 +808,6 @@ docs/process/quiet-worker-options-2026-12-11.md  credit-runner  quietworker
 docs/process/recert-plan-0.1.9-2026-12-12.md  credit-runner  recert19
 docs/process/red-main-prevention-2026-12-11.md  credit-runner  redprevent
 docs/process/route-sweeps.md  credit-runner  sweepnight
-docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/stack-0.1.9-conflict-map-2026-12-11.md  credit-runner  stack19map
 docs/process/stack-0.1.9-conflict-map-2026-12-11b.md  credit-runner  stack19map2
@@ -1947,7 +1944,6 @@ release/gates.json  credit-runner  hashpinship
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  rel018main
 release/gates.json  credit-runner  rel019
-release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
 release/macos/ffmpeg.manifest  credit-runner  h264prod-sign
 release/macos/ffmpeg.manifest  credit-runner  ui110e
@@ -1994,7 +1990,6 @@ tools/darklaunch/test_expiring.py  credit-runner  redfix
 tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  relfix
-tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/didle-release-meta_test.sh  credit-runner  relmetafix
 tools/emu/cf_council.py  credit-runner  councilfix
