@@ -645,6 +645,7 @@
 | uiworkflow2 | proposed | - | `.github/workflows/didle-release.yml` | - |
 | nightprep | proposed | - | `tools/night.sh`<br>`tools/night_test.sh` | - |
 | boardf | proposed | - | `backlog/tasks/` | - |
+| wirelines | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py` | - |
 | necrodefault | proposed | - | `internal/plandata/` | - |
 | necrocaps2 | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/` | - |
 | drudefault | proposed | - | `internal/plandata/`<br>`internal/combat/classdata/profiles.json` | - |
@@ -710,6 +711,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7afc2e50d 12-15 00:37 `Merge agent/wirelines: Merge branch 'main' into wirelines` (wirelines)
+- e9130a8a3 12-15 00:36 `Merge branch 'main' into wirelines` (-)
 - fdf110ff4 12-15 00:25 `Merge agent/board-20261215c: Merge branch 'main' into board-20261215c` (board-20261215c)
 - 5d5f69aee 12-15 00:23 `Merge branch 'main' into board-20261215c` (-)
 - 35451383d 12-15 00:13 `Merge agent/wirepin2work: Merge branch 'main' into wirepin2work` (wirepin2work)
@@ -718,6 +721,4 @@
 - d14d88601 12-15 00:07 `Merge agent/actionlint: Merge branch 'main' into actionlint` (actionlint)
 - 31f3ee102 12-15 00:05 `Merge branch 'main' into nightprep` (-)
 - af42f5d06 12-15 00:05 `Merge branch 'main' into actionlint` (-)
-- a6ae1f0ea 12-15 00:05 `Merge agent/board-20261215b: Merge branch 'main' into board-20261215b` (board-20261215b)
-- 1b554df4c 12-15 00:03 `Merge branch 'main' into board-20261215b` (-)
 <!-- statusgen:end -->

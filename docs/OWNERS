@@ -2599,10 +2599,12 @@ ui/tools/test_replay.py  credit-runner  uifixture2
 ui/tools/test_replay.py  credit-runner  uifixture3
 ui/tools/test_testkit.py  credit-runner  uisec2
 ui/tools/test_verify_pubcache.py  credit-runner  uipubclean
+ui/tools/test_wirecheck.py  credit-runner  wirelines
 ui/tools/testkit.sh  credit-runner  uisec2
 ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uisec2
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 ui/tools/verify_pubcache.py  credit-runner  uipubclean
+ui/tools/wirecheck.py  credit-runner  wirelines
 ui/tools/wirecheck_known.txt  credit-runner  uiwirecheck-empty
 # END GENERATED OWNERS

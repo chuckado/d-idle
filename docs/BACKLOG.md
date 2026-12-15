@@ -3134,6 +3134,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - nightprep: night.sh pins the d7bdc011c09b config for the Paladin check (TASK-74533, merged 2026-12-15, acceptance 2 of 2): NIGHT_CFG default now d7bdc011c09b (matches release/gates.json and effcfg at origin/main); night_test.sh green; dry runs only, not verified live <!--sg:agent/nightprep-->
 - wirepin2: pin the richer fixture paths in the shape goldens (TASK-74519, merged 2026-12-15, acceptance 1 of 3): 238 of 239 pinned offline (goldens are unions of the idle rig and rigs loaded as a live bot is: hero, config, characters, glance, codex, journal, loadout, points, quests, vault) ... <!--sg:agent/wirepin2work-->
 - boardg: tables5 answers, per-class table cards, wirepin3 (TASK-74546, merged 2026-12-15, acceptance 1 of 1): Verified offline, not live. TASK-1659 Done; cards 74539-74545 created (Proposed). <!--sg:agent/board-20261215c-->
+- wirelines: wirecheck.py reads goldens per line so keys with a space can be pinned (TASK-74538, merged 2026-12-15, acceptance 2 of 2): merged, offline only: goldens read one entry per line; 2 new tests; wirecheck counts unchanged (14 pinned, 239 known) <!--sg:agent/wirelines-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
