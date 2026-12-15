@@ -624,7 +624,6 @@
 | areavault-ci | in-progress | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
 | areavault-pilot | in-progress | - | `docs/probes/area-pilot-vault-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
-| areadec-06 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
 | areadec-07 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
@@ -649,6 +648,7 @@
 | lanelinktest | proposed | - | `tools/ci/scripts.sh` | - |
 | verifysweep2 | proposed | - | `backlog/tasks/` | - |
 | uiworkflow | proposed | - | `.github/workflows/didle-release.yml` | - |
+| boardd | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -707,6 +707,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5ae93ba3f 12-14 23:42 `Merge agent/board-20261214d: board: boardd card carries the batch` (board-20261214d)
 - ff23230f1 12-14 23:33 `Merge agent/uiworkflow: Merge branch 'main' into uiworkflow` (uiworkflow)
 - 5ff5511c2 12-14 23:32 `Merge branch 'main' into uiworkflow` (-)
 - 7942fc02d 12-14 23:32 `Merge agent/cicheck: cicheck: run areas manifest check in hygiene, ops-link-test in scripts.sh` (cicheck)
@@ -716,5 +717,4 @@
 - 17bc1db52 12-14 23:04 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
 - ce0f2c474 12-14 23:03 `Merge branch 'main' into verifysweep` (-)
 - dcb138ae8 12-14 23:03 `Merge agent/board-20261214c: Merge branch 'main' into board-20261214c` (board-20261214c)
-- 8345b2f3c 12-14 23:02 `Merge branch 'main' into board-20261214c` (-)
 <!-- statusgen:end -->

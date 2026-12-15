@@ -3122,6 +3122,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - closec: close Verify sweep class-c research cards (TASK-74528, merged 2026-12-14, acceptance 1 of 1): Closed 137 of 138 class-c Verify cards to Done (docs/research cards whose doc is on main); skipped TASK-1840 monfid2b (unticked night-run box). Card files only; nothing verified live. <!--sg:agent/closec-->
 - areascheck: run the areas manifest check in the ci hygiene step (TASK-74524, merged 2026-12-14, acceptance 2 of 2): merged, offline only: check.sh hygiene runs go test ./tools/areas (manifest vs lanes.tsv); tools/ci/test_areascheck.sh shows a mismatching row fails it <!--sg:agent/cicheck-->
 - uiworkflow: ui-linux, ui-mac, ffmpeg-mac jobs in didle-release.yml (TASK-74529, merged 2026-12-14, acceptance 2 of 3): merged, not run in CI; YAML parsed and release script tests only. Needs repo variables DIDLE_UI_LINUX / DIDLE_UI_MAC = true. <!--sg:agent/uiworkflow-->
+- boardd: record areadec-06, unblock the player-question cards (TASK-74530, merged 2026-12-14, acceptance 1 of 1): Verified offline, not live. areadec-06 Done (blocking now); cards 2345-2351 lane next. <!--sg:agent/board-20261214d-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
