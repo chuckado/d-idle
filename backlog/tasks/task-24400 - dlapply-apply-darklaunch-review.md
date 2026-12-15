@@ -9,6 +9,7 @@ updated_date: '2026-12-08T15:00:00Z'
 labels:
   - docs
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 800000
@@ -41,3 +42,5 @@ Why: the user approved the one-go table of the dark-launch review. Done when: th
 - [x] #2 KEEP DARK rows dated and noted, no default changed
 - [x] #3 Rows for the treatment levers on main that had none
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T18:30:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 748000
@@ -47,3 +48,5 @@ Why: docs/research/ui-audit-2026-12-07.md finding 12 (quests live in two places,
 - [x] #2 tools/uishots.sh --fit journey* passes at 390 px (Quests tab) and 1280 px (drawer): header, Now, Finished, Still ahead, 44 px, no question; the j-small defect fails
 - [x] #3 node quest_ui.mjs and choice_ui.mjs, go vet and go test for internal/watch and tools/uishots pass; asset budget raised only with the recorded reason
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

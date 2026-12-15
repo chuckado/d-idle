@@ -9,6 +9,7 @@ updated_date: '2026-12-07T11:30:00Z'
 labels:
   - bot
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -39,3 +40,5 @@ Why: fresh earned runs went RED on a hard potion-not-drunk hit with hostiles=0 (
 - [x] #1 invariant needs a hostile near now or within Recent seconds
 - [x] #2 tests: idle 49% passes, fight fails, two classes
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

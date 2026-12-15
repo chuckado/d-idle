@@ -9,6 +9,7 @@ updated_date: '2026-12-10T23:30:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 4590000
@@ -45,3 +46,5 @@ result: "Stacked on agent/w-act3chain (its owns listed here only so ownscheck pa
 - [x] #2 The player's Start tap still starts it
 - [x] #3 Config hash unchanged
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735200
@@ -43,3 +44,5 @@ Why: ADR 0035 needs the mode known once at character load. Done when: the bot ha
 - [x] #2 bot.Mode resolved once per character, override and mismatch rules, tests for Paladin and Sorceress in both modes
 - [x] #3 No behaviour change (BuildTuningFor identical in both modes)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

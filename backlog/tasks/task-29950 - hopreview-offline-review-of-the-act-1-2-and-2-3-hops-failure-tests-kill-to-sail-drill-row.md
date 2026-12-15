@@ -9,6 +9,7 @@ updated_date: '2026-12-10T17:00:00Z'
 labels:
   - bot
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 29950000
@@ -39,3 +40,5 @@ The Act 1 to 2 hop is the next unproven step; review it offline and harden the t
 - [x] #1 Failure-mode tests for the Act 1 and Act 2 hops pass
 - [x] #2 docs/probes/act-hop-review-2026-12-10.md names the night-window drill
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

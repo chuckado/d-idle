@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -38,3 +39,5 @@ Why: the notes still said ad hoc signed and not notarized. Done when: notes, REA
 - [x] #1 Notes, README and CHANGELOG say Developer ID signed and notarized, with the real limits
 - [x] #2 They say the dmg is not attached to the draft
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

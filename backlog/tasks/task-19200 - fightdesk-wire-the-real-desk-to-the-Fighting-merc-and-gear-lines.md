@@ -9,6 +9,7 @@ updated_date: '2026-12-08T14:10:00Z'
 labels:
   - watch
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 15002200
@@ -50,3 +51,5 @@ Why: on a real desk the Fighting page said not read yet for merc and gear. Done 
 - [x] #2 Unit tests and fightcheck accept the real values
 - [ ] #3 live check: a real hero shows its merc and worn gear
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

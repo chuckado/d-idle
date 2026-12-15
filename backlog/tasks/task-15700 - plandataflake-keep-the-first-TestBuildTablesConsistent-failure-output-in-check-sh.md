@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:40:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: low
 ordinal: 735000
@@ -37,3 +38,5 @@ Why: one preflight failure of TestBuildTablesConsistent passed on rerun and the 
 - [x] #1 check.sh prints the first failing run of the consistency test
 - [x] #2 the test logs its inputs on failure
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

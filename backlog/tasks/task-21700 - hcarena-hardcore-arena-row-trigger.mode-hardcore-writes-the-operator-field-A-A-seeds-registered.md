@@ -9,6 +9,7 @@ updated_date: '2026-12-08T20:00:00Z'
 labels:
   - bot
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -45,3 +46,5 @@ Why: the hardcore overlay (data/modevars/hardcore.json) has 12 UNVERIFIED rows a
 - [x] #2 hardcore arena row with tiers row, setup golden and registered seeds 2900-2915
 - [ ] #3 Live: hardcore character created through the OOG flow, flag read back, A/A cell run in the night window (lab step, not done here)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

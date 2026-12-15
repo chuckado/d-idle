@@ -9,6 +9,7 @@ updated_date: '2026-12-08T05:20:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 735000
@@ -55,3 +56,5 @@ Why: build pages redesign review problems 1, 5, 7, 11 (docs/research/ui-build-pa
 - [x] #3 stars, pros and cons no longer emitted; no waiting-for-you while Auto-spend is on
 - [x] #4 tests with Paladin, Sorceress, a held point and a late quest point
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

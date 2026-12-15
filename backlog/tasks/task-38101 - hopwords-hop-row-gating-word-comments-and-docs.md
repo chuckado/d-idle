@@ -9,6 +9,7 @@ updated_date: '2026-12-10T14:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: low
 ordinal: 734300
@@ -42,3 +43,5 @@ Why: decomp67 B1/B3 found comments and docs naming word 7 as the Go East gate. D
 - [x] #1 the five places name quest 6 bit 0 and cite the decomp67 doc
 - [x] #2 no behaviour change (effcfg --app --check bfaf8094fdc6)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

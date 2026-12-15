@@ -10,6 +10,7 @@ labels:
   - ops
   - chore
   - lane-ops
+  - merged-not-verified
 milestone: m-10
 dependencies: []
 priority: medium
@@ -42,3 +43,5 @@ Why: the owner wants every task tagged by code lane so each lane session pulls i
 - [x] #2 check.py fails a card with two code lane labels and an unknown lane-* label; test_code_lane_labels covers both and the planning lane: key
 - [x] #3 docs/backlog-howto.md section Code lanes tells a lane how to list its ready cards and that the label is not the lane: key
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

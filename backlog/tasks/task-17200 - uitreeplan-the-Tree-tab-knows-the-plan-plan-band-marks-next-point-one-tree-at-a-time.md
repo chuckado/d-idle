@@ -8,6 +8,7 @@ created_date: '2026-12-08T06:00:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 15003000
@@ -94,3 +95,5 @@ Why: build pages redesign review problems 8 and 11 (docs/research/ui-build-pages
 - [x] #4 One tree visible at a time at 390 px with the plan's main tree first; three columns at 1280 px
 - [x] #5 treecheck.py passes at 390 and 1280 px for Sorceress and Paladin; Go and node tests pass
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

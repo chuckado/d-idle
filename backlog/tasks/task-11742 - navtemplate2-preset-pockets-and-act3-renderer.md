@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:21:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies:
   - TASK-11300
 priority: medium
@@ -40,3 +41,5 @@ Why: the navtemplate proof left two open correctness questions. Presets 120 (Arr
 - [x] #2 Act 3 renderer disagreement classified and fixed in cmd/navtemplate; agreement per act reported in docs/nav-template-coverage.md
 - [x] #3 data/navtemplate/failing.json regenerated (ids only) and navtemplate check passes against it
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

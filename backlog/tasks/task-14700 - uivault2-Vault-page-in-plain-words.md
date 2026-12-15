@@ -9,6 +9,7 @@ updated_date: '2026-12-07T20:00:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -47,3 +48,5 @@ Why: audit findings 10 and 11 (docs/research/ui-audit-2026-12-07.md): Ether jarg
 - [x] #1 No Ether word and no question text on the Vault page in the fixture states
 - [x] #2 Chips wrap, no sideways scroll, controls at least 44 px, one shared header at 390 and 1280 px
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

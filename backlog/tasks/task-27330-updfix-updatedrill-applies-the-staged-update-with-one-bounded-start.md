@@ -9,6 +9,7 @@ updated_date: '2026-12-10T16:00:00Z'
 labels:
   - ops
   - drill
+  - merged-not-verified
 milestone: m-14
 dependencies: []
 priority: low
@@ -43,3 +44,5 @@ Why: the stand-in drill showed assertion 3 cannot pass without a start after a s
 - [x] #2 self-test fails a client that stages without applying
 - [x] #3 documented in docs/bundle-drills.md
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

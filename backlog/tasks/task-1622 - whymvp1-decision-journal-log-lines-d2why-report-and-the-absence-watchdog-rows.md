@@ -11,6 +11,7 @@ updated_date: '2026-12-04T15:10:00Z'
 labels:
   - bot
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 733000
@@ -65,3 +66,5 @@ Why: most of the week's 30 defects were found by grepping logs after the run; th
 - [x] #4 Tests for two heroes/bosses, golden d2why outputs, go vet and package tests pass
 - [ ] #5 One short accelerated lab run shown through d2why (live check, may stay open)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

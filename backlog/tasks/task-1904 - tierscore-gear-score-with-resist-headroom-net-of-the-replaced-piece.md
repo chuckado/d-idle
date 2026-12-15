@@ -8,6 +8,7 @@ created_date: '2026-12-05T20:00:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 763000
@@ -40,3 +41,5 @@ Why: SoloLeveling scores resist only up to the cap minus what the hero has after
 - [x] #2 a capped resist scores zero for a second ring, a replacement scores its net (fixtures, 10 per class)
 - [x] #3 two classes (Paladin, Sorceress)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

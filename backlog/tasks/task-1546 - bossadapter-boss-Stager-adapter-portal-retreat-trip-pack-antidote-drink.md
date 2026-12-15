@@ -9,6 +9,7 @@ updated_date: '2026-12-03T06:40:00Z'
 labels:
   - bot
   - feature
+  - unverified-live
 milestone: m-16
 dependencies: []
 priority: medium
@@ -59,3 +60,5 @@ Why: the bossstage rows were inert, the live adapter had no Stager. Done when: t
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

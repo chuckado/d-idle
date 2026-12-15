@@ -9,6 +9,7 @@ updated_date: '2026-12-04T06:34:00Z'
 labels:
   - bot
   - probe
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 730000
@@ -42,3 +43,5 @@ Why: owner asked whether bot.arbiterControl and bot.arbiterFamilies can go defau
 - [x] #2 A/B accelerated earned runs, off vs on, Paladin and Sorceress, one seed (320), shortened budget
 - [x] #3 report with recommended mask and risks
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

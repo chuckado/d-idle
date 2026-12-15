@@ -11,6 +11,7 @@ updated_date: '2026-12-04T21:08:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 738000
@@ -46,3 +47,5 @@ Why: owner approved 2026-12-04. Done when: default 2, knobs.md regenerated, row 
 - [x] #1 Default of combat.deliveryUpkeep is 2, [dark-launch] removed, knobs.md regenerated, ledger row default-on
 - [x] #2 Tests: Paladin and Sorceress with the driver on by default, knob-off path (0) still works
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

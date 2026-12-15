@@ -9,6 +9,7 @@ updated_date: '2026-12-06T20:40:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 734100
@@ -41,3 +42,5 @@ Why: the fresh earned Paladin died in Stony Field at clvl 7 with 8 healing potio
 - [x] #1 Refusal pause in the field drinks under the drink line and ends early with a hostile near (Paladin, Sorceress)
 - [x] #2 Knob bot.fieldPauseWatch 0, town pauses and pauses inside a running action stay plain sleeps
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

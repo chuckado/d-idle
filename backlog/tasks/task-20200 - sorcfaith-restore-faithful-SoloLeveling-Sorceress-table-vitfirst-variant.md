@@ -9,6 +9,7 @@ updated_date: '2026-12-08T11:00:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -49,3 +50,5 @@ Why: build-sololeveling_sorceress_leveling.json must again mean exactly SoloLeve
 - [x] #3 sorc-b back on the faithful table, new row sorc-c on the variant, d2scenario validate and setup golden green
 - [x] #4 Faithful table's three underground_passage/act2 caster flags listed in known_flags.txt
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

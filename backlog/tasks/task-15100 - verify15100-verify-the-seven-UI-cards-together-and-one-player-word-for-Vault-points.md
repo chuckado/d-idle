@@ -9,6 +9,7 @@ updated_date: '2026-12-07T19:50:00Z'
 labels:
   - watch
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -44,3 +45,5 @@ Why: the cards interact; the Journey said Ether while the Vault says Vault point
 - [x] #1 All check scripts pass at 390 and 1280 px
 - [x] #2 Vault points everywhere a player sees the wallet; no need-you or question prompt left
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

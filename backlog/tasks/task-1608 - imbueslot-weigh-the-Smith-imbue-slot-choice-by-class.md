@@ -9,6 +9,7 @@ updated_date: '2026-12-04T05:45:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 milestone: m-15
 dependencies: []
 priority: medium
@@ -41,3 +42,5 @@ Why: the flat rare score made the weakest worn slot (Chain Boots) win the Smith 
 - [x] #1 PickImbue multiplies the gain by a data slot weight; weapon and body armor beat boots
 - [x] #2 Tests for Paladin and Sorceress; fail first
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

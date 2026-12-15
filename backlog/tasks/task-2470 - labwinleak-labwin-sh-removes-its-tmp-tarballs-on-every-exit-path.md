@@ -9,6 +9,7 @@ updated_date: '2026-12-06T12:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000
@@ -36,3 +37,5 @@ Why: a failed copy to the Windows lab left the tree tarball (tens of MB, up to ~
 - [x] #1 EXIT/INT/TERM trap removes all /tmp/labvenus-* files the invocation built
 - [x] #2 stubbed-ssh test: old script leaks the tree tgz when scp fails, new one does not
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

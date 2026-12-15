@@ -8,6 +8,7 @@ created_date: '2026-12-05T20:00:00Z'
 labels:
   - ops
   - probe
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 2160000
@@ -37,3 +38,5 @@ Why: the owner needs one more notarize run with the newest app features and a dr
 - [x] #1 kit5 and notarize-app5.sh prepared on the Mac, dry run ok
 - [x] #2 GUI drill of the signed app through open -n, built into the script
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

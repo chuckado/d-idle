@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:40:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 15000000
@@ -55,3 +56,5 @@ Why: the Setup page and the Policy plan card were built before their endpoints a
 - [x] #2 /api/plans playStyle filled
 - [x] #3 Setup page JS uses gamecheck, /api/plans?class= and sends plan on create
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

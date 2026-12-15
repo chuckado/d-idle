@@ -8,6 +8,7 @@ created_date: '2026-12-05T14:38:00Z'
 labels:
   - watch
   - bug
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 757000
@@ -41,3 +42,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 poster of the last picture painted at mount, test fails first
 - [ ] #2 live check on a lab bundle with a browser (Live -> Vault -> Live)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

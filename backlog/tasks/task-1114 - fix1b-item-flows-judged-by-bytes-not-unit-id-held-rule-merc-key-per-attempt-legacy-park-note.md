@@ -11,6 +11,7 @@ updated_date: '2026-11-28T08:06:00Z'
 labels:
   - bot
   - bug
+  - unverified-live
 milestone: m-21
 dependencies: []
 priority: high
@@ -43,3 +44,5 @@ Fable review round 2 part A (docs/design/fable-review-2026-11-28/10-fix-review-i
 - [x] #5 B2: legacy board: ResumeNote truthful, Reset clears a stored park (must-fail test)
 - [ ] #6 Live check: direct Equip, Carry, Stow across a new game on a throwaway hero
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

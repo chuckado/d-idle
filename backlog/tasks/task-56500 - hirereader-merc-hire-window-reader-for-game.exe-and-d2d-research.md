@@ -8,6 +8,7 @@ created_date: '2026-12-11T06:17:00Z'
 labels:
   - docs
   - research
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 5650000
@@ -37,3 +38,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 Trace answers where the hire list lives in game.exe and what d2d does
 - [x] #2 Reader spec, test plan, live capture recipe and cards
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

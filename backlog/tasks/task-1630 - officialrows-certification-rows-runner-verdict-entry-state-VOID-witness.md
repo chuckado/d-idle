@@ -9,6 +9,7 @@ updated_date: '2026-12-04T19:18:00Z'
 labels:
   - d2d
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000
@@ -60,3 +61,5 @@ Why: review 2026-12-04 findings 2, 3, 4, 6, 9: official verdicts were hand-judge
 - [x] #5 VOID against FAIL classification with tests
 - [x] #6 witness field and report-only witness command
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-08T17:00:00Z'
 labels:
   - ops
   - chore
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -45,3 +46,5 @@ Gates synthesis 2026-12-08 items 1 and 5, phase 2: trust the prior art (neither 
 - [x] #2 treatment rows with fresh registered seeds, expect_label Earned, validate ok
 - [ ] #3 live control vs treatment runs (coordinator, not run here)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

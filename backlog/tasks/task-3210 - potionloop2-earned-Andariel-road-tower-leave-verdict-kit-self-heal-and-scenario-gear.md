@@ -11,6 +11,7 @@ updated_date: '2026-12-06T22:12:00Z'
 labels:
   - bot
   - bug
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 736000
@@ -49,3 +50,5 @@ Why: earned Paladin runs on tip f55babbfb still sat at clvl 19-20 between town a
 - [x] #2 Scenario rows level.fresh-andariel-a/-b set resource.gearDecisions 1, setup golden regenerated
 - [ ] #3 Live fresh-Paladin earned run on the Mac lab: route guard open, then the Andariel fight starts (writes after start 0)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

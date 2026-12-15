@@ -9,6 +9,7 @@ updated_date: '2026-12-07T02:14:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 744100
@@ -44,3 +45,5 @@ Why: owner popup 2026-12-06 "Always automatic" supersedes the 2026-11-09 player-
 - [x] #2 gold-short visit skips without blocking; old saves with repair_always still load
 - [x] #3 docs/decisions.md Current truth and docs/repair.md updated
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-08T01:10:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000
@@ -48,3 +49,5 @@ Why: under load the checks failed with connection refused and on text the page's
 - [x] #1 readiness wait in the wrapper and the checks, settle before assertions
 - [x] #2 three full runs under load and one delayed-viewer run pass
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

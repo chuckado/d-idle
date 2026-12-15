@@ -10,6 +10,7 @@ labels:
   - bot
   - feature
   - ladder
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 745370
@@ -69,3 +70,5 @@ Why: owner decisions of 2026-12-05 (ADR 0034): drop the live questions. Wave 1 i
 - [x] #5 arena smoke, 8 fresh seeds per arm per class registered before the run, kills of 8 cards off against cards on (PARTIAL: Sorceress cards-on arm 3 of 8 seeds, see the probe)
 - [x] #6 ADR 0034 and the decisions index
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

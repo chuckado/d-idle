@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:10:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: low
 card: "backlogdrift2"
@@ -63,3 +64,5 @@ Why: follow-up of backlogdrift1207 (report docs/process/backlog-drift-2026-12-07
 - [x] #2 All-ticked open cards with real evidence are Done, the rest listed with why
 - [x] #3 Done-rule proposal written, not implemented
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

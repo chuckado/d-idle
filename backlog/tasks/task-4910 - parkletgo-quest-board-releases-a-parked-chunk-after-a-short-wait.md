@@ -11,6 +11,7 @@ updated_date: '2026-12-07T03:57:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 734000
@@ -55,3 +56,5 @@ Why: a parked chunk is a live run and, with one quest live at a time, held the w
 - [x] #3 Player Pause releases and starts nothing; a player Stop is never retried by the board; the player's Start clears the record
 - [x] #4 Away card line "Parked X (why). Moved on to Y."; tests on Paladin and Sorceress
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

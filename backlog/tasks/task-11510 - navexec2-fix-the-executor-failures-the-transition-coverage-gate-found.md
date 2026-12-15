@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:00:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 734400
@@ -39,3 +40,5 @@ Why: TestTransitionCoverage (navcorpus) found about 370 pairs of 12,487 where th
 - [x] #2 the top classes fixed with a regression test each on corpus seeds; baseline updated only with pairs that arrive
 - [x] #3 remaining classes listed with their reason
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

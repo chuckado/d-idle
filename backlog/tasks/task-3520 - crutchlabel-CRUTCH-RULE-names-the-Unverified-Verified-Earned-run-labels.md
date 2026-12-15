@@ -9,6 +9,7 @@ updated_date: '2026-12-06T12:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -35,3 +36,5 @@ Why: the CRUTCH RULE must state the run labels. Done when: the approved sentence
 <!-- AC:BEGIN -->
 - [x] #1 The approved sentence is appended to the CRUTCH RULE bullet, no other change
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

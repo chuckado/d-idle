@@ -10,6 +10,7 @@ labels:
   - bot
   - feature
   - ladder
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 744344
@@ -45,3 +46,5 @@ Why: The owner proposes to drop the player-facing questions. The cheapest revers
 - [x] #2 Parity tests of internal/decide and internal/ladder stay green; a two-class test shows equal decisions with cards on and unanswered against cards off
 - [x] #3 Bundle and container set it; docs/t0-slice.md gets a status banner
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

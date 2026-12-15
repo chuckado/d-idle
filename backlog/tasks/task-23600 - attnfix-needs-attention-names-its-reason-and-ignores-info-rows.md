@@ -9,6 +9,7 @@ updated_date: '2026-12-08T12:00:00Z'
 labels:
   - ops
   - chore
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -42,3 +43,5 @@ Why: healthy installs reported needs-attention with no reason. Done when: info r
 - [x] #2 documented in docs/standalone-bundle.md
 - [ ] #3 live check on a real bundle (not run)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

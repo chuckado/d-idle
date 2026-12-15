@@ -9,6 +9,7 @@ updated_date: '2026-12-07T21:00:00Z'
 labels:
   - watch
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735100
@@ -40,3 +41,5 @@ Why: the Policy page was the one page without a fixture check script. Done when:
 - [x] #1 policycheck.py passes at 390 and 1280 px for Sorceress and Paladin
 - [x] #2 tools/uishots/pagechecks.sh runs every page check
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

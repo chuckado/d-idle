@@ -9,6 +9,7 @@ updated_date: '2026-12-10T20:00:00Z'
 labels:
   - bot
   - probe
+  - merged-not-verified
 milestone: m-16
 dependencies: []
 priority: medium
@@ -39,3 +40,5 @@ Why: decomp76 found the G7 synthetic save only partially faithful. Done when the
 - [x] #2 A test fails when the fixture differs from the game values
 - [x] #3 New probe with the GATE G7 line
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

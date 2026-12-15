@@ -9,6 +9,7 @@ updated_date: '2026-12-07T18:28:00Z'
 labels:
   - d2d
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 6612000
@@ -44,3 +45,5 @@ Why: the owner design (docs/design/imbue-socket-ui-2026-12-07.md) spends Charsi'
 - [x] #2 input.ItemServiceVerbs, a fake, the d2d controller implementing it, tests offline
 - [ ] #3 live check on the lab engine with didle/item-verbs (checklist in the result)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

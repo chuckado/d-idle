@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:50:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -44,3 +45,5 @@ Why: the header chip (uihdr) and the Policy plan card need the active plan from 
 - [x] #1 /api/hero carries plan {name, style, proof}, absent without a known table
 - [x] #2 Paladin and Sorceress tests; playStyle on every catalogue build
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-05T15:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 2150000
@@ -54,3 +55,5 @@ Why: one bad card on main blocked every mergeq add; queue-only checks were found
 - [x] #3 heldout.d register split with check, readers and tests
 - [x] #4 tools/ci/gowhole-early.sh and the failure-count doc
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

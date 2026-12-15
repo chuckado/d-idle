@@ -11,6 +11,7 @@ updated_date: '2026-12-07T01:29:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 4163000
@@ -45,3 +46,5 @@ Why: a fresh earned Paladin (job 20261206-183352-61d8d-c306c6) died 11 times at 
 - [x] #2 Knob bot.failFightN (3, ON): a failed field step with that many hostiles near sweeps before the wait; failure count kept; offline test on Paladin and Sorceress
 - [x] #3 Fresh earned Paladin lab run started (job id in the result)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

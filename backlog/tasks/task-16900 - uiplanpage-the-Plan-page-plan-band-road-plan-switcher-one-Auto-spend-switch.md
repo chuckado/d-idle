@@ -8,6 +8,7 @@ created_date: '2026-12-08T05:40:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 15002000
@@ -73,3 +74,5 @@ Why: build pages redesign review problems 1, 2, 4 to 7 and 11 (docs/research/ui-
 - [x] #4 ONE Auto-spend switch, gold and respec price with the balance, no stars/pros/cons, no developer text, no question text
 - [x] #5 plancheck.py passes at 390 and 1280 px for Sorceress and Paladin fixtures; Go and node tests pass
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

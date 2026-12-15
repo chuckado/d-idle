@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:00:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000
@@ -45,3 +46,5 @@ Why: four pages used three different headers (audit finding 14) and small touch 
 - [x] #2 Header and nav controls at least 44 px; keyboard order starts with a skip link; aria labels
 - [x] #3 Rendered check (tools/uishots/hdrcheck.py) and node/Go tests pass; asset budget not raised
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

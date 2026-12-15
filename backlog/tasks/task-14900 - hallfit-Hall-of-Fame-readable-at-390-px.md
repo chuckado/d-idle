@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:00:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 738000
@@ -41,3 +42,5 @@ Why: the UI audit (docs/research/ui-audit-2026-12-07.md) found the Hall table cu
 - [x] #1 cards instead of a table, plain words, shared header, controls >= 44 px
 - [x] #2 tools/uishots/hallcheck.py and a Go page-text test
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

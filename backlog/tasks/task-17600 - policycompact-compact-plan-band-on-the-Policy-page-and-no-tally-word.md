@@ -8,6 +8,7 @@ created_date: '2026-12-08T06:40:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 15003100
@@ -57,3 +58,5 @@ Why: uipolicyplan grew the Policy page to 1,547 px at 390 px; tally was never ex
 - [x] #2 The player-facing word tally is replaced by points and cannot return (denylists)
 - [x] #3 Go tests and goldens updated; policycheck passes at 390 and 1280 px for Sorceress and Paladin
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

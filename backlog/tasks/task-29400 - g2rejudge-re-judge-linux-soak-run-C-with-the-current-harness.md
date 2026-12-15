@@ -9,6 +9,7 @@ updated_date: '2026-12-10T20:00:00Z'
 labels:
   - docs
   - readonly
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 29400000
@@ -38,3 +39,5 @@ Re-judge run C of the rc bundle with the current harness and update the G2 line 
 - [x] #1 verdict-only output on a copy of run-C pasted into the doc
 - [x] #2 the G2 line reflects the outcome (kept PARTIAL, reason stated)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

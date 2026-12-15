@@ -9,6 +9,7 @@ updated_date: '2026-12-03T05:11:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 milestone: m-6
 dependencies: []
 priority: medium
@@ -55,3 +56,5 @@ Why: build tests need a fixed kit that is honestly labelled (user decision 2026-
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

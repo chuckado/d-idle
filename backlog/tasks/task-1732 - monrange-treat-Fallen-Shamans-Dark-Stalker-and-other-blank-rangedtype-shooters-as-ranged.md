@@ -11,6 +11,7 @@ updated_date: '2026-12-05T02:26:00Z'
 labels:
   - bot
   - bot-fix
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 738000
@@ -45,3 +46,5 @@ monstats rangedtype is blank for 20 of 53 missile-firing Act 1/2 rows (four Fall
 - [x] #1 The rule is implemented from data and a unit test covers it for two builds
 - [x] #2 The card result says what is verified live and what is not
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

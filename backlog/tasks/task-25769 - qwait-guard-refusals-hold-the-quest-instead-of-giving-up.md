@@ -9,6 +9,7 @@ updated_date: '2026-12-09T23:27:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 25631000
@@ -41,3 +42,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 A potion shortage hold sends the hero to town with the route kit (guard floor), independent of combat.townPotionMin
 - [x] #3 Permanent failures still park after 3; tests green
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

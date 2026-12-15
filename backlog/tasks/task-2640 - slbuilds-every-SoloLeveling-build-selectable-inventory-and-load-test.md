@@ -9,6 +9,7 @@ updated_date: '2026-12-06T15:00:00Z'
 labels:
   - bot
   - research
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -78,3 +79,5 @@ Why: the owner wants every build of the SoloLeveling prior-art bot selectable in
 - [x] #3 Load test: every catalogue table parses, its skills resolve, it is selectable by name
 - [ ] #4 Live check: pick a new table on a fresh hero in the picker (not run)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

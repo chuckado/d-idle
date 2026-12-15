@@ -11,6 +11,7 @@ updated_date: '2026-12-12T18:02:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 51800000
@@ -67,3 +68,5 @@ Why: follow-up of TASK-51800; owner 2026-12-10, the mercenary is the player's un
 - [x] #3 the claim order takes the hero home as a town errand
 - [x] #4 the Andariel unlock predicate matches the Act 2 hop (Done or reward pending)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

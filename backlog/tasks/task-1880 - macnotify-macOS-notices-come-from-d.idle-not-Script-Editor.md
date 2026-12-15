@@ -9,6 +9,7 @@ updated_date: '2026-12-05T17:50:00Z'
 labels:
   - ops
   - chore
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 735000
@@ -48,3 +49,5 @@ Why: a click on a d.idle alert on macOS opened Script Editor, because osascript 
 - [x] #2 offline tests for both paths, spool content, mode 0600, pruning
 - [ ] #3 live: permission prompt answered, banner shows d.idle, click opens the dashboard (owner, one click)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

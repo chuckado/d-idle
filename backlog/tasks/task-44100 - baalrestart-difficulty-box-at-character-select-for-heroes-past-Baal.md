@@ -9,6 +9,7 @@ updated_date: '2026-12-10T20:00:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 no_milestone: "decomp76 follow-up fix, held"
 priority: high
@@ -45,3 +46,5 @@ decomp76 findings B1 and B2: every restart of a hero past Baal hangs at the diff
 - [x] #2 New tests fail at runtime on the old behaviour (recorded in the result)
 - [x] #3 vet and tests of the changed packages pass; effcfg hash bfaf8094fdc6
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-11T02:30:00Z'
 labels:
   - research
   - docs
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 4940000
@@ -37,3 +38,5 @@ Checks the two Slint risks named by the bake-off decision pack: whether a GPL-3.
 - [x] #1 Licence section: three options, fit for d.idle, combination reading, distribution limits, one-sentence recommendation, marked not legal advice
 - [x] #2 Retina section: 2560x1600 Live and Vault render time, memory, PNG determinism, compared with 1x
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

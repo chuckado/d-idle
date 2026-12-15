@@ -9,6 +9,7 @@ labels:
   - bot
   - feature
   - dark
+  - merged-not-verified
 milestone: m-21
 dependencies: []
 priority: medium
@@ -64,3 +65,5 @@ Why: save points cost a restart and a cut video feed; d2d can save in place (doc
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: not verified live (offline tests only); live checklist in docs/adaptive-save.md
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

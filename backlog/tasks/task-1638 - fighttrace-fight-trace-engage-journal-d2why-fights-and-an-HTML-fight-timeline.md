@@ -11,6 +11,7 @@ updated_date: '2026-12-04T22:07:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -61,3 +62,5 @@ Owner use case: see why the Paladin is distracted mid-combat. Record then scrub,
 - [x] #3 d2why -fights -html: self-contained scrubbable timeline, -f rewrite, -clip note
 - [x] #4 measured on real lab logs, Paladin vs Sorceress, in the probe doc
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

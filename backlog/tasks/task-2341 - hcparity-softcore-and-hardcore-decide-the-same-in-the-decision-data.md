@@ -10,6 +10,7 @@ labels:
   - bot
   - chore
   - ladder
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 744341
@@ -44,3 +45,5 @@ Why: Owner rule 2026-12-05: softcore and hardcore are identical except for what 
 - [x] #2 Test: for every point and context of the rule-file universe the decision is equal with the hardcore flag on and off (two classes)
 - [x] #3 The corpse-run and gold-sweep branches in internal/bot stay and carry a comment naming the rule (they are consequences of death)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
