@@ -1,10 +1,11 @@
 ---
 id: TASK-74314
 title: 'apifields: update status gains channel (contract 1.5)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:35:00Z'
+updated_date: '2026-12-15T21:17:00Z'
 labels:
   - watch
   - feature
