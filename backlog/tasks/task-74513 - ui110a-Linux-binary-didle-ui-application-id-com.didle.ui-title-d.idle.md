@@ -17,6 +17,7 @@ card: "ui110a"
 branch: agent/ui110a
 lane: next
 verified: U
+result: "Linux runner renamed (BINARY_NAME didle-ui, id com.didle.ui, title d.idle). Built and run on the worker host under guirun: bundle/didle-ui starts, panels render (V). flutter analyze clean; flutter test 396 pass, 23 fail, all goldens without goldens/linux (pre-existing). Mac check not re-run (lock unchanged)."
 owns:
   - "ui/linux/CMakeLists.txt"
   - "ui/linux/runner/my_application.cc"
@@ -33,6 +34,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ui/linux BINARY_NAME didle-ui, APPLICATION_ID com.didle.ui, title d.idle
-- [ ] #2 flutter build linux gives bundle/didle-ui and it runs under guirun
+- [x] #1 ui/linux BINARY_NAME didle-ui, APPLICATION_ID com.didle.ui, title d.idle
+- [x] #2 flutter build linux gives bundle/didle-ui and it runs under guirun
 <!-- AC:END -->
