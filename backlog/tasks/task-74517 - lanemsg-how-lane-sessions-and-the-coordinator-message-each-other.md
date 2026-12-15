@@ -21,6 +21,7 @@ owns:
   - "lanes/MESSAGING.md"
 exclusive: []
 contracts: []
+result: "lanes/MESSAGING.md written (34 lines), docs only, not verified live."
 ---
 
 ## Description
@@ -28,7 +29,6 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Why: owner request 2026-12-14, one page on how lane sessions and the coordinator message each other. Done when: lanes/MESSAGING.md is on main.
 <!-- SECTION:DESCRIPTION:END -->
-result: "lanes/MESSAGING.md written (34 lines), docs only, not verified live."
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
