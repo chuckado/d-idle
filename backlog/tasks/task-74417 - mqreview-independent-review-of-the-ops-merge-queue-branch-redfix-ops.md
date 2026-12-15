@@ -1,10 +1,11 @@
 ---
 id: TASK-74417
 title: 'mqreview: independent review of the ops merge-queue branch redfix-ops'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:44:00Z'
+updated_date: '2026-12-15T22:30:00Z'
 labels:
   - docs
   - research

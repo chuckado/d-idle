@@ -1,10 +1,11 @@
 ---
 id: TASK-74423
 title: 'fixeskey: accept fixes: main-red card key'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T00:15:00Z'
+updated_date: '2026-12-15T22:30:00Z'
 labels:
   - ops
   - chore
