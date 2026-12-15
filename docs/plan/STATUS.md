@@ -218,7 +218,6 @@
 | aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | stall2 | proposed | - | `docs/probes/recert-stall-diagnosis-2026-12-11.md` | - |
-| timebudget | proposed | - | `docs/probes/recert-time-budget-2026-12-11.md` | - |
 | aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
 | imbueverify | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | bandfix | proposed | - | `internal/plandata/farmband.json`<br>`internal/bot/plan_farmband_late_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/plandata/farmband.go` | - |

@@ -1,10 +1,11 @@
 ---
 id: TASK-59906
 title: 'timebudget: where the recert time went (seed 6112) and the smallest fix'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:31:00Z'
+updated_date: '2026-12-15T21:10:00Z'
 labels:
   - docs
   - research
