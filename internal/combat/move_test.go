@@ -143,7 +143,7 @@ func TestGapClose(t *testing.T) {
 		through bool
 	}{{d2.Barbarian, idLeap, true}, {d2.Paladin, idCharge, false}} {
 		for _, mode := range []int{0, 1, 2} {
-			h, w := moveWorld(t, c.class, "", mode, c.skill)
+			h, w := moveWorld(t, c.class, moveBuild(c.class), mode, c.skill)
 			if pr := h.f.profileFor(w.snap.Player); len(pr.Moves) == 0 {
 				t.Fatalf("profile %s has no move row", pr.ProfileID())
 			}
@@ -168,18 +168,18 @@ func TestGapClose(t *testing.T) {
 				t.Fatalf("%v shadow %d", c.class, h.f.MoveShadowCasts())
 			}
 		}
-		h, w := moveWorld(t, c.class, "", 2, c.skill)
+		h, w := moveWorld(t, c.class, moveBuild(c.class), 2, c.skill)
 		for _, d := range []float64{3, 40} { // inside minGap, beyond the range
 			if aimed, _ := h.f.gapClose(w.snap, Target{Unit: mon(300, 1, 100+int(d), 100), Dist: d}, nil); aimed || len(w.casts) > 0 {
 				t.Fatalf("%v cast at distance %v", c.class, d)
 			}
 		}
-		h, w = moveWorld(t, c.class, "", 2) // skill not learned: refused, counted
+		h, w = moveWorld(t, c.class, moveBuild(c.class), 2) // skill not learned: refused, counted
 		if aimed, _ := h.f.gapClose(w.snap, Target{Unit: mon(300, 1, 110, 100), Dist: 10}, nil); aimed {
 			t.Fatalf("%v cast an unknown skill", c.class)
 		}
 	}
-	h, w := moveWorld(t, d2.Barbarian, "", 2, idLeap)
+	h, w := moveWorld(t, d2.Barbarian, "frenzy", 2, idLeap)
 	surround(w, 5)
 	w.snap.Player.Life = 150
 	if acted, _ := h.f.moveTick(w.snap, newFightState()); !acted || len(w.casts) != 1 {
@@ -217,7 +217,7 @@ func TestGapAndWhirlAskTheMouthGateAndCountAsCasts(t *testing.T) {
 		class d2.Class
 		skill int
 	}{{d2.Barbarian, idLeap}, {d2.Paladin, idCharge}} {
-		h, w := moveWorld(t, c.class, "", 2, c.skill)
+		h, w := moveWorld(t, c.class, moveBuild(c.class), 2, c.skill)
 		h.f.mv = &mouthAt{Mover: h.f.mv, c: input.Point{X: 110, Y: 100}, r: 3}
 		tg := Target{Unit: mon(300, 1, 110, 100), Dist: 10, Name: "Fallen"}
 		st := newFightState()
@@ -235,4 +235,12 @@ func TestGapAndWhirlAskTheMouthGateAndCountAsCasts(t *testing.T) {
 	if acted, err := h.f.whirlTick(w.snap, st); !acted || err != nil || st.casts != 1 {
 		t.Fatalf("whirl leg: acted %v err %v fight casts %d, want one counted cast", acted, err, st.casts)
 	}
+}
+
+// moveBuild: the default Barbarian profile has no Leap Attack row (card barbdead); the frenzy build keeps it.
+func moveBuild(c d2.Class) string {
+	if c == d2.Barbarian {
+		return "frenzy"
+	}
+	return ""
 }

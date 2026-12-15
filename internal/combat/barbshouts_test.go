@@ -13,7 +13,7 @@ import (
 // them in a band or a buff group (card barbshouts, skill-usage review 2026-12-04 section 0 point 2). Each entry is a
 // known gap owned by a later card; the test fails when an entry stops being a gap, so the list can only shrink.
 var knownTableGaps = map[string][]string{
-	"amazon":    {"Jab", "Valkyrie"},
+	"amazon":    nil,
 	"paladin":   {"Holy Shield"},
 	"sorceress": {"Charged Bolt", "Chilling Armor", "Shiver Armor"},
 }

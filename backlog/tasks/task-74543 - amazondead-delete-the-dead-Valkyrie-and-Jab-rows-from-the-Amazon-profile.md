@@ -14,13 +14,15 @@ dependencies: []
 priority: medium
 ordinal: 68818000
 card: "amazondead"
-branch: agent/amazondead
+branch: agent/deadrows
 lane: next
 verified: U
 owns:
   - "internal/combat/classdata/profiles.json"
+  - "internal/combat/barbshouts_test.go"
 exclusive: []
 contracts: []
+result: "Valkyrie buff row and the three Jab band entries removed from the default amazon profile (data only); merged, not verified live"
 ---
 
 ## Description
@@ -31,6 +33,6 @@ Why: research T4: dead rows the default table never reaches. Proposed to the own
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the Amazon profile has no buff row for Valkyrie (6 prerequisites at reqLevel 30) and no Jab fallback row the table cannot reach
-- [ ] #2 tablecover test passes
+- [x] #1 the Amazon profile has no buff row for Valkyrie (6 prerequisites at reqLevel 30) and no Jab fallback row the table cannot reach
+- [x] #2 tablecover test passes
 <!-- AC:END -->

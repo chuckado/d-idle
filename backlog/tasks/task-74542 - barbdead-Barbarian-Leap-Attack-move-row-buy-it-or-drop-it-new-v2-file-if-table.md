@@ -14,14 +14,16 @@ dependencies: []
 priority: medium
 ordinal: 68817000
 card: "barbdead"
-branch: agent/barbdead
+branch: agent/deadrows
 lane: next
 verified: U
 owns:
   - "internal/combat/classdata/profiles.json"
+  - "internal/combat/move_test.go"
   - "internal/plandata/"
 exclusive: []
 contracts: []
+result: "dropped the Leap Attack move row from the default barbarian profile (smaller than a -v2 table, no freshBuild wiring, Freeze holds a second weapon; the frenzy and whirlwind builds keep their rows); merged, not verified live"
 ---
 
 ## Description
@@ -32,6 +34,6 @@ Why: research T3b (docs/research/default-tables-five-classes-2026-12.md). The se
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the Barbarian profile has no move row for a skill the table never buys (buy Leap Attack in a -v2 table, or drop the row; say which and why)
-- [ ] #2 tablecover test passes
+- [x] #1 the Barbarian profile has no move row for a skill the table never buys (buy Leap Attack in a -v2 table, or drop the row; say which and why)
+- [x] #2 tablecover test passes
 <!-- AC:END -->
