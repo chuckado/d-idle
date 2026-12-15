@@ -1,10 +1,13 @@
 ---
 id: TASK-74569
-title: 'closepass: honest evidence lines on the finished cards so auto-done can close them'
-status: Proposed
+title: >-
+  closepass: honest evidence lines on the finished cards so auto-done can close
+  them
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:35:00Z'
+updated_date: '2026-12-15T19:50:00Z'
 labels:
   - docs
   - chore
