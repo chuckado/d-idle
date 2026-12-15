@@ -1,10 +1,11 @@
 ---
 id: TASK-58302
 title: 'h6diag: why the stand-in soaks E and G tripped h6 Blood Raven (0.1.6 rc)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T12:05:00Z'
+updated_date: '2026-12-15T20:56:00Z'
 labels:
   - docs
   - readonly
