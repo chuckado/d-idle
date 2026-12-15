@@ -73,10 +73,10 @@ func TestUnknownCurveIsRefused(t *testing.T) {
 }
 
 // Card necrocaps2: each necromancer summon cap is the game's petmax at the hard-point cap (V: skills.txt lines 72, 82, 97:
-// Raise Skeleton and Raise Skeletal Mage 2+lvl/3, Revive lvl, maxlvl 20), read once into the profile. Both necromancer
+// Raise Skeleton and Raise Skeletal Mage 2+lvl/3, Revive lvl, level 30 = hard 20 + 10 gear, an owner decision of 2026-12-15 and not a Skills.txt field), read once into the profile. Both necromancer
 // builds carry it; a non-necromancer profile has no necro block to carry a stale cap.
 func TestNecroSummonCapsAreSkillsTxt(t *testing.T) {
-	want := map[string]int{"skeleton": wishFor("step3", 20, 99), "mage": wishFor("step3", 20, 99), "revive": 20}
+	want := map[string]int{"skeleton": wishFor("step3", 30, 99), "mage": wishFor("step3", 30, 99), "revive": 30}
 	for _, build := range []Build{"", "summoner"} {
 		pr, err := LookupProfile(d2.Necromancer, build)
 		if err != nil {

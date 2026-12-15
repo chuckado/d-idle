@@ -657,22 +657,22 @@
      {
       "name": "Raise Skeleton",
       "kind": "skeleton",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 20,
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`, maxlvl 20, so 20 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [
@@ -777,22 +777,22 @@
      {
       "name": "Raise Skeleton",
       "kind": "skeleton",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 20,
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`, maxlvl 20, so 20 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [
@@ -904,22 +904,22 @@
      {
       "name": "Raise Skeleton",
       "kind": "skeleton",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 20,
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`, maxlvl 20, so 20 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [
@@ -1507,22 +1507,22 @@
      {
       "name": "Raise Skeleton",
       "kind": "skeleton",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 20,
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`, maxlvl 20, so 20 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [
@@ -2568,22 +2568,22 @@
      {
       "name": "Raise Skeleton",
       "kind": "skeleton",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 8,
+      "max": 12,
       "curve": "step3",
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`, maxlvl 20, so 8 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 20,
-      "source": "V skills.txt (d2 1.14d table, md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`, maxlvl 20, so 20 at the hard-point cap (gear +skills can exceed it; capSeen still finds the real cap live)"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [

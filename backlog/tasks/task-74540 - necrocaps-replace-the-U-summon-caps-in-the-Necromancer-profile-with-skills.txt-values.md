@@ -22,7 +22,7 @@ owns:
   - "internal/combat/"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Caps now Raise Skeleton 8, Raise Skeletal Mage 8, Revive 20 = petmax at maxlvl 20 (skills.txt lines 72, 82, 97), tagged V in profiles.json; was 12/4/8 U. Build-specific: necromancer necro blocks only (data in profiles.json)."
+result: "merged, not verified live. Caps now Raise Skeleton 12, Raise Skeletal Mage 12, Revive 30 = petmax at skill level 30 (hard 20 + 10 gear, owner decision) (skills.txt lines 72, 82, 97), tagged V in profiles.json; was 12/4/8 U. Build-specific: necromancer necro blocks only (data in profiles.json)."
 ---
 
 ## Description
