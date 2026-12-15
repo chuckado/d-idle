@@ -1,10 +1,13 @@
 ---
 id: TASK-61802
-title: 'councilfix6: Council rounds PR packaging r4, fork branch rebuilt on current upstream'
-status: Proposed
+title: >-
+  councilfix6: Council rounds PR packaging r4, fork branch rebuilt on current
+  upstream
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:22:00Z'
+updated_date: '2026-12-15T21:00:00Z'
 labels:
   - docs
   - upstream-pr

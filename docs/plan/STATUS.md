@@ -224,7 +224,6 @@
 | bandfix | proposed | - | `internal/plandata/farmband.json`<br>`internal/bot/plan_farmband_late_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/plandata/farmband.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
-| councilfix6 | proposed | - | `docs/upstream/drafts/council-rounds.md` | - |
 | ownercheck | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
 | potionpol | in-progress | - | `docs/process/potion-spend-policy-proposal-2026-12-11.md` | - |
