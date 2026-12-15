@@ -17,6 +17,7 @@ card: "nightprep"
 branch: agent/nightprep
 lane: next
 verified: U
+result: "NIGHT_CFG default now d7bdc011c09b (matches release/gates.json and effcfg at origin/main); night_test.sh green; dry runs only, not verified live"
 owns:
   - "tools/night.sh"
   - "tools/night_test.sh"
@@ -27,11 +28,11 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: night.sh still pinned the old config hash. Done when: default matches gates.json and the test is green.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 NIGHT_CFG default matches release/gates.json and effcfg
-- [ ] #2 night_test.sh green
+- [x] #1 NIGHT_CFG default matches release/gates.json and effcfg
+- [x] #2 night_test.sh green
 <!-- AC:END -->
