@@ -19,6 +19,7 @@ bash tools/ops-link-test.sh || { echo "FAIL: ops-link-test.sh"; fail=1; }
 D2FLEET_MAX_LOAD_FACTOR=-1 bash tools/container-checklist.sh || { echo "FAIL: container-checklist.sh"; fail=1; }
 bash packaging/release.sh --dry-run ci || { echo "FAIL: release.sh --dry-run"; fail=1; }
 python3 -m unittest discover -s tools/ci/tests -t tools/ci || { echo "FAIL: tools/ci python tests"; fail=1; }
+python3 -I tools/ci/test_runner_labels.py || { echo "FAIL: test_runner_labels.py"; fail=1; }
 python3 -m unittest discover -s tools/discord/tests -t tools/discord -p "test_tick_post.py" || { echo "FAIL: tick_post tests"; fail=1; }
 python3 -m unittest discover -s tools/discord/tests -t tools/discord -p "test_board_feed.py" || { echo "FAIL: board_feed tests"; fail=1; }
 python3 -m unittest discover -s tools/discord/tests -t tools/discord -p "test_work_channels.py" || { echo "FAIL: work_channels tests"; fail=1; }
