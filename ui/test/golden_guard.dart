@@ -1,14 +1,5 @@
-// Goldens are kept per OS (goldens/<os>/). Only goldens/macos is committed (card uitest23): on an OS with no file for a
-// state there is nothing to compare against, so the comparison is skipped instead of failing. `flutter test
-// --update-goldens` still writes the files, and GOLDEN_STRICT=1 makes a missing file fail as before.
-import 'dart:io';
-
+// Goldens are kept per OS (goldens/<os>/): macos from the lab Mac, linux from the debian:13 CI image (card goldenslinux).
+// A state with no file for the running OS fails. `flutter test --update-goldens` writes the files.
 import 'package:flutter_test/flutter_test.dart';
 
-Matcher osGolden(String path) {
-  final strict = Platform.environment['GOLDEN_STRICT'] == '1';
-  if (!autoUpdateGoldenFiles && !strict && !File('test/$path').existsSync()) {
-    return anything;
-  }
-  return matchesGoldenFile(path);
-}
+Matcher osGolden(String path) => matchesGoldenFile(path);
