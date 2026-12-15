@@ -1,0 +1,36 @@
+---
+id: TASK-74509
+title: 'lanesfix: lanes.tsv row for internal/env/tuning_vault.go (fix red areas test)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-15T01:40:00Z'
+labels:
+  - ops
+  - bug
+milestone: m-10
+dependencies: []
+priority: medium
+ordinal: 68802000
+card: "lanesfix"
+branch: agent/lanesfix
+lane: next
+fixes: main-red
+verified: U
+result: "added the lanes.tsv row for internal/env/tuning_vault.go (bot); go test ./tools/areas red to green; not live"
+owns:
+  - "tools/lanes/lanes.tsv"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 go test ./tools/areas green with the new lanes row
+<!-- AC:END -->
