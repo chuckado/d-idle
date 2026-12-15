@@ -1,10 +1,11 @@
 ---
 id: TASK-74477
 title: 'lanemanifest: lane manifest and a check that every changed file has one lane'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:45:00Z'
+updated_date: '2026-12-15T22:36:00Z'
 labels:
   - ops
   - chore
