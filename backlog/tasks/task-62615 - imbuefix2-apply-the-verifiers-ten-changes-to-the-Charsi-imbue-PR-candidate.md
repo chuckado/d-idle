@@ -1,10 +1,11 @@
 ---
 id: TASK-62615
 title: 'imbuefix2: apply the verifier''s ten changes to the Charsi imbue PR candidate'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:08:00Z'
+updated_date: '2026-12-15T21:03:00Z'
 labels:
   - d2d
   - upstream-pr
