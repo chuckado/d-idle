@@ -544,7 +544,6 @@ docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
-docs/research/mac-ffmpeg-ci-step-2026-12-14.md  credit-runner  ui110e
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
@@ -1020,7 +1019,6 @@ release/gates.json  credit-runner  hashpinship
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
-release/macos/ffmpeg.manifest  credit-runner  ui110e
 release/release.json  credit-runner  rel017main
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
@@ -1068,8 +1066,6 @@ tools/emu/d75_sel14.py  credit-runner  decomp75
 tools/emu/hp_*  credit-runner  decomp67
 tools/emu/pn6_heal.py  credit-runner  decompnext
 tools/emu/pn6_inc.py  credit-runner  decompnext
-tools/ffmpeg-pin-check.sh  credit-runner  ui110e
-tools/ffmpeg-pin-check_test.sh  credit-runner  ui110e
 tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
