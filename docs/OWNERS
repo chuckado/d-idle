@@ -970,7 +970,6 @@ lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
 lanes/ops/CLAUDE.md  credit-runner  laneopsdoc
 release/features.json  credit-runner  mercplayer
-release/gates.json  credit-runner  hashpinship
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch

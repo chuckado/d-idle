@@ -298,7 +298,6 @@
 | stageportal | proposed | - | `docs/probes/andariel-stage-portal-2026-12.md` | - |
 | mercfeed | proposed | - | `docs/probes/andariel-merc-feed-2026-12.md` | - |
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
-| hashpinship | proposed | - | `release/gates.json` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | msgrule | proposed | - | `lanes/MESSAGING.md` | - |
 | ui110packlinux | proposed | - | `cmd/didlepack/` | - |
