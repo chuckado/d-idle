@@ -613,7 +613,7 @@
 | vaultglow | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_tip_glow_test.dart` | - |
 | vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
-| laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md` | - |
+| laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md`<br>`tools/lanes/lanes.tsv` | - |
 | uiwirecheck | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
 | coordrunbook | proposed | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
 | uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
@@ -689,6 +689,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2b32ce8e8 12-14 21:16 `Merge agent/laneui: laneui-claude: lanes/ui/CLAUDE.md, lanes/README.md, size check, ui/CLAUDE.md import` (laneui)
 - 471fecc24 12-14 20:59 `Merge agent/uilinux2: Merge branch 'main' into uilinux2` (uilinux2)
 - 9fd8db86d 12-14 20:58 `Merge branch 'main' into uilinux2` (-)
 - 93b2140eb 12-14 20:48 `Merge agent/lanesfix: lanesfix: fill card result` (lanesfix)
@@ -698,5 +699,4 @@
 - 85d5e0276 12-14 20:01 `Merge branch 'main' into vaultglow` (-)
 - 9e69f27b8 12-14 19:56 `Merge agent/areavault-knobs: areavault-knobs: the 15 vault knob registrations move to internal/env/tuning_vault.go (order, keys and values unchanged; effcfg hashes and knob dump identical)` (areavault-knobs)
 - bf2421518 12-14 19:26 `Merge agent/areavault-rules: areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today)` (areavault-rules)
-- 79e484559 12-14 18:56 `Merge agent/areamap: areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07` (areamap)
 <!-- statusgen:end -->
