@@ -268,7 +268,6 @@
 | land019knobs | proposed | - | `cmd/d2bot/resource_test.go` | - |
 | land019zero | proposed | - | `internal/plandata/farmband_zerofloor_test.go` | - |
 | tidy019 | proposed | - | `data/darklaunch/loot.rulesEngineLate.json`<br>`internal/env/tuning_loot.go`<br>`internal/loot/rulesengine_test.go` | - |
-| act2arrivalknob | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/arrival.go`<br>`internal/combat/arrival_test.go`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | act2sailgate | proposed | - | `cmd/d2bot/task.go`<br>`cmd/d2bot/task_test.go` | - |
 | tyrbot | proposed | - | `data/questboard/act2.json`<br>`internal/questboard/def.go`<br>`internal/questboard/state.go`<br>`internal/questboard/state_test.go`<br>`internal/bot/stepexec.go`<br>`internal/bot/stepexec_act2chunks_test.go`<br>`internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/bot/fakes_test.go`<br>`backlog/tasks/` | - |
 | uideps | proposed | - | `ui/DEPENDENCIES.md`<br>`THIRD_PARTY.md` | - |

@@ -929,8 +929,6 @@ internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/  credit-runner  necrocaps2
 internal/combat/act2threat_test.go  pro-runner  act2threat
-internal/combat/arrival.go  credit-runner  act2arrivalknob
-internal/combat/arrival_test.go  credit-runner  act2arrivalknob
 internal/combat/aura.go  live-agent  palskills
 internal/combat/auraconds_test.go  live-agent  palskills
 internal/combat/barbshouts_test.go  credit-runner  amazondead
@@ -1070,7 +1068,6 @@ internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  w-mercprice
 internal/env/tuning_bot.go  live-agent  engagefix
-internal/env/tuning_combat.go  credit-runner  act2arrivalknob
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_loot.go  credit-runner  tidy019
@@ -1484,7 +1481,6 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  land019gold5
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  credit-runner  w-barb019d
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
-tools/provingground/golden/setup-played.tsv  credit-runner  act2arrivalknob
 tools/provingground/golden/setup-played.tsv  credit-runner  act2rerun
 tools/provingground/golden/setup-played.tsv  credit-runner  act2summoner
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
@@ -1536,7 +1532,6 @@ tools/provingground/scenarios/questdrill.json  credit-runner  act2fix3
 tools/provingground/scenarios/questdrill.json  credit-runner  act2tests
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/stepexec-act2.json  credit-runner  act2sorckit
-tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2arrivalknob
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2summoner
 tools/provingground/scenarios/stepgrounds_gen.json  credit-runner  act2summoner
 tools/provingground/scenarios/tiers.json  credit-runner  act2entry
