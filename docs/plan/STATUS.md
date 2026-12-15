@@ -206,7 +206,6 @@
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
-| capbotrule | proposed | - | `internal/points/`<br>`internal/skilltree/`<br>`internal/agency/`<br>`internal/leveler/autoalloc.go`<br>`docs/points.md` | - |
 | act4plan | in-progress | - | `docs/research/act4-fix-plan-2026-12-10.md` | - |
 | capdata | proposed | - | `internal/plandata/`<br>`internal/buildfile/`<br>`internal/buildlint/allowlist.json`<br>`internal/agency/testdata/agreement.json`<br>`internal/leveler/`<br>`internal/points/tables_test.go`<br>`internal/combat/testdata/`<br>`data/build-cap-ratchet.json`<br>`docs/plan/data/` | - |
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
@@ -708,6 +707,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d0b355f38 12-14 23:53 `Merge agent/capbot-close: Merge branch 'main' into capbot-close` (capbot-close)
+- dd09e236a 12-14 23:52 `Merge branch 'main' into capbot-close` (-)
 - 3d174e8be 12-14 23:52 `Merge agent/uiworkflow2: uiworkflow2: card` (uiworkflow2)
 - 5ae93ba3f 12-14 23:42 `Merge agent/board-20261214d: board: boardd card carries the batch` (board-20261214d)
 - ff23230f1 12-14 23:33 `Merge agent/uiworkflow: Merge branch 'main' into uiworkflow` (uiworkflow)
@@ -716,6 +717,4 @@
 - 3d5c86609 12-14 23:15 `Merge agent/closec: Merge branch 'main' into closec` (closec)
 - e3ee772b8 12-14 23:14 `Merge branch 'main' into closec` (-)
 - a34e7b19b 12-14 23:09 `Merge agent/goldenslinux: goldens-linux: mark box 3 partial` (goldenslinux)
-- 17bc1db52 12-14 23:04 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
-- ce0f2c474 12-14 23:03 `Merge branch 'main' into verifysweep` (-)
 <!-- statusgen:end -->
