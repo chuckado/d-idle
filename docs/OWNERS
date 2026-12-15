@@ -1496,7 +1496,6 @@ tools/updatedrill-evidence_test.sh  live-agent  g5tool
 tools/winsoak-win.ps1  credit-runner  winsmoke
 tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
-ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
 ui/  credit-runner  uislice
 ui/DEPENDENCIES.md  credit-runner  h264prod-app

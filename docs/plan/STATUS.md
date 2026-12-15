@@ -260,7 +260,6 @@
 | act2fix3 | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`tools/provingground/scenarios/act1more.json`<br>`tools/provingground/scenarios/questdrill.json`<br>`internal/town/choice.go`<br>`internal/town/choice_test.go`<br>`internal/bot/goal.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`internal/bot/questboard_goal_test.go` | - |
 | land019p7fix | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_notables_test.go` | - |
 | uitrip | proposed | - | `docs/research/ui-tripwires-2026-12-13.md`<br>`ui/test/tripwire_test.dart` | - |
-| uifeed | proposed | - | `ui/` | - |
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | tyraellinux | proposed | - | `docs/probes/act2-tyrael-linux-2026-12-13.md` | - |
 | uislice | proposed | - | `ui/` | - |

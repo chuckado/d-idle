@@ -1,10 +1,11 @@
 ---
 id: TASK-74370
 title: 'uifeed: feed rarity colour and unknown gold'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T15:00:00Z'
+updated_date: '2026-12-15T21:24:00Z'
 labels:
   - watch
   - feature
