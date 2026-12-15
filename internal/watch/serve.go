@@ -239,8 +239,12 @@ func tokenGate(token string, next http.Handler) http.Handler {
 	if token == "" {
 		return next
 	}
+	// Lax, not Strict: the app opens a local login page (file://) that forwards to /watch?t=; the token redirect
+	// that follows is a chain started by another site, and browsers do not send a Strict cookie on its last hop,
+	// so the clean address showed the sign-in page (reproduced in headless Chromium and Firefox, 2026-12-14).
+	// Lax still withholds the cookie from cross-site POSTs and subresources; the d2dview gate has no state-changing GET.
 	setCookie := func(w http.ResponseWriter) {
-		http.SetCookie(w, &http.Cookie{Name: "d2dview", Value: SessionValue(token), Path: "/", HttpOnly: true, SameSite: http.SameSiteStrictMode,
+		http.SetCookie(w, &http.Cookie{Name: "d2dview", Value: SessionValue(token), Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode,
 			MaxAge: int(tokenCookieAge / time.Second)})
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
