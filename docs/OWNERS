@@ -194,7 +194,6 @@ backlog/tasks/task-41301 - capdata-legal-per-skill-cap-for-hammerdin-x3-and-sorc
 backlog/tasks/task-43501 - heldint-held-Group-1-integration-check.md  credit-runner  docdrift2
 backlog/tasks/task-43701 - clvl30-who-spends-points-past-clvl-30-and-the-minimal-continuation.md  credit-runner  docdrift2
 backlog/tasks/task-44200 - runegap-Mac-run-E-sampling-gap-2026-12-10.md  credit-runner  docdrift2
-backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-checklist-item-10.md  live-agent  wpark
 backlog/tasks/task-45400 - parkfind-park-findings-hint-truncation-and-chores-while-parked.md  credit-runner  docdrift2
 backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
 backlog/tasks/task-46301 - navstuck-M4-seed-2800-nav-stuck-analysis.md  credit-runner  docdrift2
@@ -287,7 +286,6 @@ cmd/d2bot/objects.go  live-agent  act2chain
 cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3
 cmd/d2bot/play_test.go  credit-runner  cleanupmed
 cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
-cmd/d2bot/playcapsynth_test.go  live-agent  wpark
 cmd/d2bot/questwire.go  credit-runner  bosscap
 cmd/d2bot/questwire.go  credit-runner  bosscapneeds
 cmd/d2bot/questwire.go  credit-runner  mercplayer
@@ -654,7 +652,6 @@ docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/probes/palskills-2026-12.md  live-agent  palskills
 docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
-docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/quest-drill-matrix-2026-11-23.md  credit-runner  docdrift
 docs/probes/radament-search-rebase-addendum-2026-12-11.md  credit-runner  radfix3
 docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radverify2
@@ -1080,7 +1077,6 @@ internal/bot/goal.go  credit-runner  navexec
 internal/bot/goal.go  credit-runner  roamloop
 internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
-internal/bot/goal.go  live-agent  wpark
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leanfar_test.go  credit-runner  leanloop
@@ -1138,7 +1134,6 @@ internal/bot/plan_gate_test.go  credit-runner  act2fixes
 internal/bot/plan_gate_test.go  credit-runner  act2rerun
 internal/bot/plan_gate_test.go  credit-runner  act2sancgate
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
-internal/bot/playcapsynth_test.go  live-agent  wpark
 internal/bot/playeraction.go  credit-runner  earned-rogue2
 internal/bot/povertyfarm.go  credit-runner  leanloop
 internal/bot/questboard.go  credit-runner  cainfix4
@@ -1699,9 +1694,7 @@ internal/watch/funwire.go  credit-runner  watchapi2
 internal/watch/gate_test.go  credit-runner  tokenfix
 internal/watch/glance.go  credit-runner  uigo
 internal/watch/glance.go  credit-runner  watchapi2
-internal/watch/glance.go  live-agent  wpark
 internal/watch/glance_test.go  credit-runner  uigo
-internal/watch/glance_test.go  live-agent  wpark
 internal/watch/h264  credit-runner  h264prod-go
 internal/watch/h264  credit-runner  h264proto
 internal/watch/h264wire.go  credit-runner  h264prod-go
@@ -1715,9 +1708,7 @@ internal/watch/hub.go  credit-runner  apisse
 internal/watch/hub.go  credit-runner  h264prod-go
 internal/watch/hub.go  credit-runner  watchapi2
 internal/watch/mercapi.go  credit-runner  mercplayer
-internal/watch/orders.go  live-agent  wpark
 internal/watch/playcapsynth_test.go  credit-runner  parksynth
-internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/rebind.go  credit-runner  tokenfix
