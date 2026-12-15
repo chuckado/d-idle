@@ -648,7 +648,6 @@
 | areascheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_areascheck.sh` | - |
 | lanelinktest | proposed | - | `tools/ci/scripts.sh` | - |
 | verifysweep2 | proposed | - | `backlog/tasks/` | - |
-| adr0044idx | proposed | - | `docs/adr/README.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -707,6 +706,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a34e7b19b 12-14 23:09 `Merge agent/goldenslinux: goldens-linux: mark box 3 partial` (goldenslinux)
 - 17bc1db52 12-14 23:04 `Merge agent/verifysweep: Merge branch 'main' into verifysweep` (verifysweep)
 - ce0f2c474 12-14 23:03 `Merge branch 'main' into verifysweep` (-)
 - dcb138ae8 12-14 23:03 `Merge agent/board-20261214c: Merge branch 'main' into board-20261214c` (board-20261214c)
@@ -716,5 +716,4 @@
 - f36ac3e08 12-14 22:32 `Merge branch 'main' into boardfix` (-)
 - d2a75190f 12-14 22:31 `Merge agent/goldenslinux: Merge branch 'main' into goldenslinux` (goldenslinux)
 - 67af6d2f2 12-14 22:30 `Merge branch 'main' into goldenslinux` (-)
-- f8fe4941f 12-14 22:15 `Merge agent/lanecoord: Merge branch 'main' into lanecoord` (lanecoord)
 <!-- statusgen:end -->

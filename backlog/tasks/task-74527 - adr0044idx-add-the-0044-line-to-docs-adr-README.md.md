@@ -1,11 +1,11 @@
 ---
 id: TASK-74527
 title: 'adr0044idx: add the 0044 line to docs/adr/README.md'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T03:57:00Z'
-updated_date: '2026-12-15T03:59:00Z'
+updated_date: '2026-12-15T04:09:00Z'
 labels:
   - docs
   - chore
