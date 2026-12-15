@@ -245,3 +245,131 @@ func TestMercDownLeaveGapAndWatchOff(t *testing.T) {
 		})
 	}
 }
+
+const itAntidote = 9200
+
+// snapReader serves the sim's snapshot as the env's state reader (the harness has none).
+type snapReader struct {
+	d2.StateReader
+	s *sim
+}
+
+func (r snapReader) Snapshot() (*d2.Snapshot, error) { return r.s.snapshot() }
+
+// putSim is semSim plus the d2d belt put: the pack antidote moves into the belt box.
+type putSim struct {
+	*semSim
+	puts    [][2]int
+	putFail bool
+	noLand  bool
+}
+
+func (p *putSim) BeltPut(id uint32, box int) error {
+	p.puts = append(p.puts, [2]int{int(id), box})
+	if p.putFail {
+		return errTest
+	}
+	if p.noLand {
+		return nil
+	}
+	p.sim.mu.Lock()
+	defer p.sim.mu.Unlock()
+	for i := range p.sim.belt {
+		if u := &p.sim.belt[i]; u.ID == id {
+			u.Item.Where, u.Item.GX, u.Item.GY = d2.ContBelt, box%beltCols, box/beltCols
+		}
+	}
+	return nil
+}
+
+type testErr string
+
+func (e testErr) Error() string { return string(e) }
+
+const errTest = testErr("verb failed")
+
+func feedHarness(t *testing.T, class d2.Class) (*harness, *bytes.Buffer) {
+	t.Helper()
+	h, buf, _ := mercHarness(t, merc.MercState{Known: true, Owned: true, Alive: true, LifePct: 100})
+	h.s.class = class
+	h.f.cat.(MapCatalog).Items[itAntidote] = ItemClass{Potion: PotionAntidote, Tier: 1}
+	h.f.e.Read = snapReader{s: h.s}
+	return h, buf
+}
+
+func antidote(id uint32, where d2.Container, box int) d2.Unit {
+	return d2.Unit{Type: d2.TypeItem, Class: itAntidote, ID: id, Item: &d2.Item{Where: where, GX: box % beltCols, GY: box / beltCols}}
+}
+
+// Card mercfeedfix: GiveMercAntidotes feeds from a belt column, first puts a pack antidote into the belt, and logs every
+// early exit. Two builds (Sorceress, Paladin).
+func TestGiveMercAntidotes(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String()+" belt column", func(t *testing.T) {
+			h, buf := feedHarness(t, class)
+			ps := &putSim{semSim: &semSim{sim: h.s}}
+			h.f.e.In = ps
+			h.s.belt = append(h.s.belt, antidote(1, d2.ContBelt, 2), antidote(2, d2.ContBelt, 6))
+			if got := h.f.GiveMercAntidotes(1); got != 1 || len(ps.puts) != 0 || len(ps.belts) != 1 || ps.belts[0] != (beltCall{2, true}) {
+				t.Errorf("gave %d puts %v belts %v\n%s", got, ps.puts, ps.belts, buf)
+			}
+		})
+		t.Run(class.String()+" pack only", func(t *testing.T) {
+			h, buf := feedHarness(t, class)
+			ps := &putSim{semSim: &semSim{sim: h.s}}
+			h.f.e.In = ps
+			h.s.stock(itHP1, 0, 2) // healing owns column 1
+			h.s.belt = append(h.s.belt, antidote(7, d2.ContInventory, 0))
+			if got := h.f.GiveMercAntidotes(1); got != 1 {
+				t.Fatalf("gave %d\n%s", got, buf)
+			}
+			if len(ps.puts) != 1 || ps.puts[0] != [2]int{7, 1} { // first empty column, bottom box
+				t.Errorf("puts %v, want id 7 into box 1", ps.puts)
+			}
+			if len(ps.belts) != 1 || ps.belts[0] != (beltCall{1, true}) {
+				t.Errorf("belts %v, want column 2 with the merc flag", ps.belts)
+			}
+			if !strings.Contains(buf.String(), "antidote put in belt") || !strings.Contains(buf.String(), "gave antidote col=2") {
+				t.Errorf("log:\n%s", buf)
+			}
+		})
+		t.Run(class.String()+" none", func(t *testing.T) {
+			h, buf := feedHarness(t, class)
+			ps := &putSim{semSim: &semSim{sim: h.s}}
+			h.f.e.In = ps
+			if got := h.f.GiveMercAntidotes(2); got != 0 || len(ps.puts)+len(ps.belts) != 0 || !strings.Contains(buf.String(), "none in the belt or the pack") {
+				t.Errorf("gave %d\n%s", got, buf)
+			}
+		})
+		t.Run(class.String()+" no put verb", func(t *testing.T) {
+			h, buf := feedHarness(t, class)
+			ss := &semSim{sim: h.s}
+			h.f.e.In = ss
+			h.s.belt = append(h.s.belt, antidote(7, d2.ContInventory, 0))
+			if got := h.f.GiveMercAntidotes(1); got != 0 || len(ss.belts) != 0 || !strings.Contains(buf.String(), "input has no belt put") {
+				t.Errorf("gave %d\n%s", got, buf)
+			}
+		})
+		t.Run(class.String()+" put fails or does not land", func(t *testing.T) {
+			for _, c := range []struct {
+				fail, noLand bool
+				want         string
+			}{{true, false, "belt put failed"}, {false, true, "did not land"}} {
+				h, buf := feedHarness(t, class)
+				ps := &putSim{semSim: &semSim{sim: h.s}, putFail: c.fail, noLand: c.noLand}
+				h.f.e.In = ps
+				h.s.belt = append(h.s.belt, antidote(7, d2.ContInventory, 0))
+				if got := h.f.GiveMercAntidotes(1); got != 0 || len(ps.belts) != 0 || !strings.Contains(buf.String(), c.want) {
+					t.Errorf("gave %d, want log %q\n%s", got, c.want, buf)
+				}
+			}
+		})
+		t.Run(class.String()+" no semantic input", func(t *testing.T) {
+			h, buf := feedHarness(t, class)
+			h.s.belt = append(h.s.belt, antidote(1, d2.ContBelt, 0))
+			if got := h.f.GiveMercAntidotes(1); got != 0 || !strings.Contains(buf.String(), "no semantic input") {
+				t.Errorf("gave %d\n%s", got, buf)
+			}
+		})
+	}
+}

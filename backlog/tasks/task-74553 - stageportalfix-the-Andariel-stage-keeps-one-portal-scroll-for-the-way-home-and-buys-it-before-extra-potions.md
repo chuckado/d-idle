@@ -26,6 +26,8 @@ owns:
   - "internal/boss/encounter.go"
   - "internal/town/chores.go"
   - "internal/town/shop.go"
+  - "internal/boss/stagecasts_test.go"
+  - "internal/town/stagescroll_test.go"
 exclusive: []
 contracts: []
 result: "merged, not verified live. View.TPCasts (boss.View); stageUp skips the staging portal at one cast; the stage kit (Antidotes > 0) buys its spare scroll before bulk potions and ignores the poor-character one-scroll cap (shop.go buyScrolls keepSpare); d2dTown.ToTown logs nearestPortal and casts. Build-specific: nothing; the shop test runs Sorceress and Paladin."

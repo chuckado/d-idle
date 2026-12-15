@@ -136,22 +136,33 @@ func (f *Fighter) mercPotion(snap *d2.Snapshot, hs []Target) bool {
 
 func castBlockedBool(in SafetyInput) bool { b, _ := in.castBlocked(); return b }
 
-// GiveMercAntidotes hands the merc up to n antidotes from the belt (card mercantidote), one verb per potion with the same gap as
-// the healing potion. It reports how many went; an input without the semantic verb gives none (logged once a minute elsewhere).
+// beltPutter is an input that moves a pack item into a belt box (d2d "cmd belt put"; internal/town has the same seam).
+type beltPutter interface {
+	BeltPut(id uint32, box int) error
+}
+
+// GiveMercAntidotes hands the merc up to n antidotes (card mercantidote), one verb per potion with the same gap as the healing
+// potion. The verb drinks from a belt column only, and the shop buys antidotes into the pack (docs/probes/andariel-merc-feed-2026-12.md,
+// 15 of 15 feeds left before the verb), so a pack antidote is first put into a free belt box (card mercfeedfix). It reports how
+// many went and logs every early exit. UNVERIFIED live: the put and the feed verb have never run in a real game.
 func (f *Fighter) GiveMercAntidotes(n int) int {
 	sem, ok := input.AsSemantic(f.e.In)
 	if !ok {
+		f.log().Info(merc.Prefix + "antidote not given: no semantic input")
 		return 0
 	}
 	gave := 0
 	for ; gave < n; gave++ {
 		snap, err := f.e.Snapshot()
 		if err != nil || snap.Player == nil {
+			f.log().Info(fmt.Sprintf("%santidote not given: no snapshot (%v)", merc.Prefix, err))
 			break
 		}
 		col, ok := BeltOf(snap.Inventory, f.cat).ColumnFor(PotionAntidote, false)
 		if !ok {
-			break
+			if col, ok = f.putAntidoteInBelt(snap); !ok {
+				break
+			}
 		}
 		if err := sem.Belt(col, true); err != nil {
 			f.log().Info(fmt.Sprintf("%santidote failed col=%d err=%v", merc.Prefix, col+1, err))
@@ -160,4 +171,72 @@ func (f *Fighter) GiveMercAntidotes(n int) int {
 		f.log().Info(fmt.Sprintf("%sgave antidote col=%d", merc.Prefix, col+1))
 	}
 	return gave
+}
+
+// putAntidoteInBelt moves one pack antidote into a belt box and returns its column once the belt shows it.
+func (f *Fighter) putAntidoteInBelt(snap *d2.Snapshot) (int, bool) {
+	pack := f.packPotion(snap, PotionAntidote)
+	if pack == nil {
+		f.log().Info(merc.Prefix + "antidote not given: none in the belt or the pack")
+		return 0, false
+	}
+	bp, ok := f.e.In.(beltPutter)
+	if !ok {
+		f.log().Info(fmt.Sprintf("%santidote not given: pack antidote %d, input has no belt put", merc.Prefix, pack.ID))
+		return 0, false
+	}
+	box, ok := f.antidoteBox(snap)
+	if !ok {
+		f.log().Info(fmt.Sprintf("%santidote not given: pack antidote %d, no free belt box", merc.Prefix, pack.ID))
+		return 0, false
+	}
+	if err := bp.BeltPut(pack.ID, box); err != nil {
+		f.log().Info(fmt.Sprintf("%santidote belt put failed id=%d box=%d err=%v", merc.Prefix, pack.ID, box, err))
+		return 0, false
+	}
+	for try := 0; try < 4; try++ {
+		if try > 0 {
+			f.e.Clock.Sleep(200 * time.Millisecond)
+		}
+		if s, err := f.e.Snapshot(); err == nil {
+			if col, ok := BeltOf(s.Inventory, f.cat).ColumnFor(PotionAntidote, false); ok {
+				f.log().Info(fmt.Sprintf("%santidote put in belt id=%d box=%d col=%d", merc.Prefix, pack.ID, box, col+1))
+				return col, true
+			}
+		}
+	}
+	f.log().Info(fmt.Sprintf("%santidote not given: belt put id=%d box=%d did not land", merc.Prefix, pack.ID, box))
+	return 0, false
+}
+
+// antidoteBox is the lowest free box of a column already holding antidotes, else the bottom box of an empty column
+// (the game's own placement rule for a potion, internal/town/belt.Place; an antidote is no potion kind there).
+func (f *Fighter) antidoteBox(snap *d2.Snapshot) (int, bool) {
+	slots := BeltCapacity(snap.Inventory, f.e.Data)
+	if slots < beltCols {
+		slots = beltCols // tables unknown: the boxes of the bottom row
+	}
+	used := map[int]bool{}
+	for _, u := range snap.Inventory.Container(d2.ContBelt) {
+		if u.Item != nil {
+			used[u.Item.GY*beltCols+u.Item.GX] = true
+		}
+	}
+	b := BeltOf(snap.Inventory, f.cat)
+	for c := 0; c < beltCols; c++ {
+		if b.Cols[c].Count == 0 || b.Cols[c].Kind != PotionAntidote || b.Cols[c].Mixed {
+			continue
+		}
+		for box := c; box < slots; box += beltCols {
+			if !used[box] {
+				return box, true
+			}
+		}
+	}
+	for c := 0; c < beltCols; c++ {
+		if b.Cols[c].Count == 0 && !used[c] {
+			return c, true
+		}
+	}
+	return 0, false
 }
