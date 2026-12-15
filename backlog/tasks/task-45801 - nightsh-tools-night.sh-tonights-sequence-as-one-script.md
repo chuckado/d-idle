@@ -1,10 +1,11 @@
 ---
 id: TASK-45801
 title: 'nightsh: tools/night.sh, tonight''s night sequence as one script'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T23:11:00Z'
+updated_date: '2026-12-15T20:47:00Z'
 labels:
   - ops
   - chore
