@@ -44,6 +44,7 @@ One folder you can unpack anywhere. Run `didle` in it and a bot plays a Diablo I
 2. Run `./didle --check` for a verdict on the bundle and your game folder; it starts nothing. (Pass `--game "/path/to/Diablo II"` if you already know the folder.)
 3. Run `./didle`. On a terminal the first run asks, in order: your game folder (it lists installs it found, or you type a path or a `.zip`), a hero name (2 to 15 letters, an inner `-` or `_` is fine), the class for a new hero, and who may open the dashboard (default: this computer only). A hero that already has a save is loaded and the class is not asked.
 4. The launcher prints `dashboard (this computer only): http://127.0.0.1:<port>` and then an `open:` link. The link holds your access token: do not share it. `./didle --open` also opens it in your browser.
+   If the bundle carries the app (`bin/didle-ui/`, or `bin/didle-ui.app` on macOS) the launcher opens that window instead of a browser tab. It falls back to the browser when there is no app, no display on Linux (`DISPLAY` or `WAYLAND_DISPLAY`), a missing library, or a window that exits within 3 seconds of starting. `DIDLE_UI=browser` never starts the window (`DIDLE_NO_UI=1` does the same), `DIDLE_UI=app` starts only the window and never falls back, `DIDLE_UI=auto` (default) is the behaviour above.
 5. Your choices are remembered, so later starts need no arguments. `./didle --setup` asks again (change game folder, hero or class). `./didle --dry-run` shows the commands it would run with tokens masked.
 
 
