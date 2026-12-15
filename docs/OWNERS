@@ -1518,7 +1518,6 @@ ui/lib/app.dart  credit-runner  uilicense
 ui/lib/app.dart  credit-runner  uipanels2
 ui/lib/app.dart  credit-runner  uipolish2
 ui/lib/app.dart  credit-runner  uiwindow
-ui/lib/art  credit-runner  uiart
 ui/lib/art/art_cache.dart  credit-runner  uivaultart
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
@@ -1551,7 +1550,6 @@ ui/lib/panels/away.dart  credit-runner  uicontract16
 ui/lib/panels/away.dart  credit-runner  uipanels2
 ui/lib/panels/h264_panel.dart  credit-runner  h264prod-app
 ui/lib/panels/health_strip.dart  credit-runner  uiqafix
-ui/lib/panels/hero_panel.dart  credit-runner  uiart
 ui/lib/panels/hero_panel.dart  credit-runner  uifixes
 ui/lib/panels/hero_section.dart  credit-runner  uipolish2
 ui/lib/panels/hero_section.dart  credit-runner  uipolish3
@@ -1577,7 +1575,6 @@ ui/lib/panels/shell.dart  credit-runner  uipolish2
 ui/lib/panels/unlocks.dart  credit-runner  uipanels2
 ui/lib/panels/unlocks.dart  credit-runner  uiunlocks
 ui/lib/panels/vault.dart  credit-runner  fwvault
-ui/lib/panels/vault.dart  credit-runner  uiart
 ui/lib/panels/vault.dart  credit-runner  uifixes
 ui/lib/panels/vault.dart  credit-runner  uipolish2
 ui/lib/panels/vault.dart  credit-runner  uipolish3
@@ -1648,7 +1645,6 @@ ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uicontract16
 ui/test/api_client_test.dart  credit-runner  uiqafix
 ui/test/api_client_test.dart  credit-runner  uiqueryfix
-ui/test/art_test.dart  credit-runner  uiart
 ui/test/art_test.dart  credit-runner  uivaultart
 ui/test/client_test.dart  credit-runner  uicontract16
 ui/test/client_test.dart  credit-runner  uiqafix

@@ -1,10 +1,11 @@
 ---
 id: TASK-74378
 title: 'uiart: vault item art, hero badge, identified default'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:52:00Z'
+updated_date: '2026-12-15T21:25:00Z'
 labels:
   - watch
   - feature

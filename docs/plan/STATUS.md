@@ -263,7 +263,6 @@
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | tyraellinux | proposed | - | `docs/probes/act2-tyrael-linux-2026-12-13.md` | - |
 | uislice | proposed | - | `ui/` | - |
-| uiart | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/art`<br>`ui/test/art_test.dart` | - |
 | livegame | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live_view/`<br>`ui/test/video_panel_test.dart`<br>`ui/test/live_view_test.dart`<br>`ui/test/live_fps_test.dart` | - |
 | uirc | proposed | - | `ui/lib/data/token.dart`<br>`ui/lib/data/connection.dart`<br>`ui/lib/main.dart`<br>`ui/tools/`<br>`ui/macos/`<br>`ui/pubspec.yaml`<br>`ui/test/rc_test.dart`<br>`docs/ui-rc.md` | - |
 | uiact | proposed | - | `ui/lib/panels/orders.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/quest_strip.dart`<br>`ui/lib/live/action_api.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test/orders_actions_test.dart`<br>`ui/test/quests_board_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/actions_test.dart`<br>`ui/test/answer_base_test.dart` | - |
