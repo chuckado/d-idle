@@ -16,12 +16,13 @@ ordinal: 68815000
 card: "necrocaps2"
 branch: agent/necrocaps2
 lane: next
-verified: U
+verified: V
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Caps now Raise Skeleton 8, Raise Skeletal Mage 8, Revive 20 = petmax at maxlvl 20 (skills.txt lines 72, 82, 97), tagged V in profiles.json; was 12/4/8 U. Build-specific: necromancer necro blocks only (data in profiles.json)."
 ---
 
 ## Description
@@ -32,6 +33,6 @@ Why: summon caps (12/4/8) are tagged U (default-tables-five-classes-2026-12.md T
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 each necromancer summons max value is read once from Skills.txt and tagged V with the file and row
-- [ ] #2 go test -count=1 -p 1 ./internal/combat passes
+- [x] #1 each necromancer summons max value is read once from Skills.txt and tagged V with the file and row
+- [x] #2 go test -count=1 -p 1 ./internal/combat passes
 <!-- AC:END -->
