@@ -703,6 +703,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 35451383d 12-15 00:13 `Merge agent/wirepin2work: Merge branch 'main' into wirepin2work` (wirepin2work)
+- f40998941 12-15 00:11 `Merge branch 'main' into wirepin2work` (-)
 - d554d8ec1 12-15 00:07 `Merge agent/nightprep: Merge branch 'main' into nightprep` (nightprep)
 - d14d88601 12-15 00:07 `Merge agent/actionlint: Merge branch 'main' into actionlint` (actionlint)
 - 31f3ee102 12-15 00:05 `Merge branch 'main' into nightprep` (-)
@@ -711,6 +713,4 @@
 - 1b554df4c 12-15 00:03 `Merge branch 'main' into board-20261215b` (-)
 - 7b51eb5bc 12-14 23:59 `Merge agent/areavault-ci: Merge branch 'main' into areavault-ci` (areavault-ci)
 - 6345de454 12-14 23:58 `Merge branch 'main' into areavault-ci` (-)
-- 566dbc717 12-14 23:56 `Merge agent/areavault-pilot: Merge branch 'main' into areavault-pilot` (areavault-pilot)
-- f64392c5b 12-14 23:56 `Merge agent/tables5: Merge branch 'main' into tables5` (tables5)
 <!-- statusgen:end -->
