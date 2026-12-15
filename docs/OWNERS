@@ -1079,10 +1079,8 @@ tools/macsoak_test.sh  credit-runner  strfloor
 tools/night-precheck.sh  credit-runner  hashpinops
 tools/night-precheck_test.sh  credit-runner  hashpinops
 tools/night.sh  credit-runner  hashpinops
-tools/night.sh  credit-runner  nightprep
 tools/night.sh  credit-runner  nightproof
 tools/night_test.sh  credit-runner  hashpinops
-tools/night_test.sh  credit-runner  nightprep
 tools/night_test.sh  credit-runner  nightproof
 tools/provingground/andyrecert.py  credit-runner  w-barb019d
 tools/provingground/andyrecert.sh  credit-runner  w-barb019d
