@@ -14,9 +14,10 @@ dependencies: []
 priority: medium
 ordinal: 68814000
 card: "necrodefault"
-branch: agent/necrodefault
+branch: agent/tablesplan
 lane: next
 verified: U
+result: "partial, not merged, not verified live: TestDefaultTablesAndOptIns pins necromancer_summoner_normal30 as default and necromancer_leveling_normal30 as opt-in (plus the Sorceress pair), decision and V probes recorded in the test comment; the build tag text (box 2) needs the mirror docs/plan/data/build-necromancer_summoner_normal30.json too (TestPlanDataMirror), which is outside owns; no row change"
 owns:
   - "internal/plandata/"
 exclusive: []
@@ -31,6 +32,6 @@ Why: owner popup 2026-12-14: keep the summoner Necromancer table as default, the
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a test in internal/plandata pins necromancer_summoner_normal30 as the default and necromancer_leveling_normal30 as opt-in
+- [x] #1 a test in internal/plandata pins necromancer_summoner_normal30 as the default and necromancer_leveling_normal30 as opt-in
 - [ ] #2 the build tag text records the owner decision 2026-12-14 and the V probes (necromancer-compare-2026-12-05, necrosolid-2026-12-06; both CHEATED, direction only)
 <!-- AC:END -->

@@ -1,0 +1,446 @@
+{
+ "build": "assassin_fireblast_normal30-v2",
+ "class": "assassin",
+ "combat": "assassin",
+ "schema": "per-clvl allocation, same shape as build-paladin-normal30.json (leveler.ParseBuild). main_attack: extra, for combat: skill to use as main attack per clvl range, weapon says which equipped weapon type it needs ('any' = none). Quest points (Den, Radament, Izual) are skill entries with a quest key on the row where the guide spends them: rows count level points only, and a tagged point is bought as soon as its quest point is granted.",
+ "tags": "Skills: V Maxroll Assassin leveling https://maxroll.gg/d2/guides/assassin-leveling (docs/classes/assassin.md): Fire Blast 2-5, Claw Mastery from the Den of Evil point, Burst of Speed 5 points at 6-10 (guidefix 2026-11-30: Maxroll and Icy Veins both have 5 by clvl 11, research doc S1; was 1 point), Fire Blast at 11, Wake of Fire from 12; Radament and Izual points tagged (quest key) on rows 15 and 21 (Wake of Fire). Questpoints 2026-11-30: Izual is 2 points, one on Wake of Fire (20, the hard 20 base-point ceiling of the buildfile rules) and one on Fire Blast (the Wake synergy); Maxroll and Icy Veins put both on Wake, the cap forces the split (S). U: exact split of 6-11 (the guide text is ambiguous) and the last point (clvl 30) into Fire Blast once Wake of Fire is at 20; the respec to Lightning Sentry traps at 36-38 is not used. Stats: V Maxroll (2-3 Energy, 4-10 Vit, 11 Str, then Vit; 22-25 add 18 Str); the 3/2 split in row 25 and Vit 26-30 are U. No weapon is required (Fire Blast and traps are skill attacks, claws only add Claw Mastery, V skills.txt itypea empty); martial arts is not used (needs two-step timing, docs/classes/assassin.md). Prerequisites and reqlevels checked by gen_builds.py against skills.txt (V Patch_D2.mpq). ASSASSIN v2 (card assfade, research docs/research/default-tables-five-classes-2026-12.md T5, owner no objection 2026-12-15): row 18 buys 1 Fade point instead of the Wake of Fire point (Fade reqLevel 18, prerequisite Quickness bought at clvl 6 to 10, V capabilities.json and this table); the profile assassin buffs group is [Quickness, Fade] (V profiles.json). Cost 1 of 19 Wake of Fire points; U effect on play, nothing verified live. The old table assassin_fireblast_normal30 stays for heroes that began on it.",
+ "respec": {
+  "enabled": false
+ },
+ "hotkeys": [
+  {
+   "key": "F1",
+   "skill": "Fire Trauma",
+   "hand": "right",
+   "from_clvl": 2
+  },
+  {
+   "key": "F2",
+   "skill": "Quickness",
+   "hand": "right",
+   "from_clvl": 6
+  },
+  {
+   "key": "F3",
+   "skill": "Wake of Fire Sentry",
+   "hand": "right",
+   "from_clvl": 12
+  }
+ ],
+ "main_attack": [
+  {
+   "from_clvl": 1,
+   "until_clvl": 11,
+   "skill": "Fire Trauma",
+   "weapon": "any",
+   "note": "Fire Blast; melee Attack is the fallback"
+  },
+  {
+   "from_clvl": 12,
+   "until_clvl": 30,
+   "skill": "Wake of Fire Sentry",
+   "weapon": "any",
+   "note": "trap laid at the pack; Fire Blast for bosses and while the trap stands"
+  }
+ ],
+ "rows": [
+  {
+   "clvl": 2,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 5,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 3,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 5,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 4,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 5,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    },
+    {
+     "skill": "Claw Mastery",
+     "points": 1,
+     "quest": "den_of_evil"
+    }
+   ]
+  },
+  {
+   "clvl": 6,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Quickness",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 7,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Quickness",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 8,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Quickness",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 9,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Quickness",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 10,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Quickness",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 11,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 12,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 13,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 14,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 15,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1,
+     "quest": "radament"
+    }
+   ]
+  },
+  {
+   "clvl": 16,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 17,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 18,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fade",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 19,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 20,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 21,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    },
+    {
+     "skill": "Fire Trauma",
+     "points": 1,
+     "quest": "izual"
+    }
+   ]
+  },
+  {
+   "clvl": 22,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1,
+     "quest": "izual"
+    }
+   ]
+  },
+  {
+   "clvl": 23,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 24,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 25,
+   "strength": 3,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 26,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 27,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 28,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 29,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 30,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Wake of Fire Sentry",
+     "points": 1
+    },
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    },
+    {
+     "skill": "Fire Trauma",
+     "points": 1
+    }
+   ]
+  }
+ ],
+ "selector": "assassin_fireblast_normal30-v2"
+}

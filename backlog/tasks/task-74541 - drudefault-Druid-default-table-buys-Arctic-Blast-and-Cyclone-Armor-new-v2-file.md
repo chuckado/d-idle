@@ -14,9 +14,10 @@ dependencies: []
 priority: medium
 ordinal: 68816000
 card: "drudefault"
-branch: agent/drudefault
+branch: agent/tablesplan
 lane: next
 verified: U
+result: "partial, not merged, not verified live: plandata part done (druid_fire_normal30-v2 (rows 17, 18; Fissure 17 points) file, selector self-registration, catalog entry, plandata tests green); the freshBuild entry and the files other packages need for any new table (leveler/build.go, gear/gear.go buildNames, buildlint allowlist, combat tablerotations golden, buildfile share_test, reach known_flags) are outside owns and wait for a widened card"
 owns:
   - "internal/plandata/"
   - "internal/combat/classdata/profiles.json"
