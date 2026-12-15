@@ -1,10 +1,13 @@
 ---
 id: TASK-74425
-title: 'tokenfix: UI token handling (app handshake, cookie, Host check, no token in argv)'
-status: Proposed
+title: >-
+  tokenfix: UI token handling (app handshake, cookie, Host check, no token in
+  argv)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T00:20:00Z'
+updated_date: '2026-12-15T22:31:00Z'
 labels:
   - watch
   - bug
