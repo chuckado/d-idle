@@ -280,7 +280,6 @@
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
-| coordrunbook | in-progress | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
 | uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
 | laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
 | lane2-api | proposed | - | `lanes/api/` | - |

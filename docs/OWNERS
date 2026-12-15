@@ -465,7 +465,6 @@ docs/probes/waiver-G2-0.1.7-2026-12-11.md  credit-runner  rel017main
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
-docs/process/coordinator-runbook.md  credit-runner  coordrunbook
 docs/process/dark-launch.md  credit-runner  darkext
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/effective-config.md  credit-runner  shipdigest
@@ -1007,7 +1006,6 @@ internal/watch/web/points.js  credit-runner  planrespecgold
 lanes/MESSAGING.md  credit-runner  msgrule
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
-lanes/coordinator/  credit-runner  coordrunbook
 lanes/coordinator/CLAUDE.md  credit-runner  sessioncap1
 lanes/coordinator/CLAUDE.md  credit-runner  sessioncap2
 lanes/core/  credit-runner  lane3-bot
