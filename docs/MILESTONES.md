@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 1007 | 364 | 45 | 1 | 270 | 0 | 327 | 36% | 2026-12-15 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-6 Combat loadout | 64 | 35 | 2 | 0 | 4 | 0 | 23 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-10 Backlog and merge tooling | 101 | 64 | 4 | 1 | 9 | 0 | 23 | 63% | 2026-12-15 | 25 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
-| m-14 Proving Ground and lab | 139 | 121 | 5 | 0 | 6 | 0 | 5 | 87% | 2026-12-15 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
+| m-14 Proving Ground and lab | 139 | 121 | 5 | 0 | 7 | 0 | 4 | 87% | 2026-12-15 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-19 Watch screen and UI | 162 | 123 | 0 | 0 | 3 | 0 | 36 | 76% | 2026-12-15 | 9 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-54703 raylibmac |
 | m-15 Town and economy | 70 | 52 | 0 | 0 | 2 | 0 | 12 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 142 | 114 | 5 | 0 | 7 | 0 | 15 | 80% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |

@@ -342,11 +342,9 @@ cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/tap.go  credit-runner  act2fix3
 cmd/d2scenario/tap.go  credit-runner  earnedrogue
-cmd/d2scenario/tap.go  credit-runner  tapskip
 cmd/d2scenario/tap.go  credit-runner  tapswitch
 cmd/d2scenario/tap_test.go  credit-runner  act2fix3
 cmd/d2scenario/tap_test.go  credit-runner  earnedrogue
-cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  tapswitch
 cmd/d2scenario/tapmerc.go  credit-runner  earnedrogue
 cmd/didleapp/install.go  credit-runner  buildstamp
