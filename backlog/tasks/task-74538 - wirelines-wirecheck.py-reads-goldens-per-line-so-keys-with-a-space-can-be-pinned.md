@@ -1,10 +1,13 @@
 ---
 id: TASK-74538
-title: 'wirelines: wirecheck.py reads goldens per line so keys with a space can be pinned'
-status: Proposed
+title: >-
+  wirelines: wirecheck.py reads goldens per line so keys with a space can be
+  pinned
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:08:00Z'
+updated_date: '2026-12-15T22:39:00Z'
 labels:
   - docs
   - chore

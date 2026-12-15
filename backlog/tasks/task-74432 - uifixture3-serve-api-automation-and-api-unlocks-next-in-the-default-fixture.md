@@ -1,10 +1,11 @@
 ---
 id: TASK-74432
 title: 'uifixture3: serve /api/automation and /api/unlocks/next in the default fixture'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T01:43:00Z'
+updated_date: '2026-12-15T22:32:00Z'
 labels:
   - watch
   - chore

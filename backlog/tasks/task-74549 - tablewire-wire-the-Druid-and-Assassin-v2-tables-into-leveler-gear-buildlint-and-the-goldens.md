@@ -1,10 +1,13 @@
 ---
 id: TASK-74549
-title: 'tablewire: wire the Druid and Assassin v2 tables into leveler, gear, buildlint and the goldens'
-status: Proposed
+title: >-
+  tablewire: wire the Druid and Assassin v2 tables into leveler, gear, buildlint
+  and the goldens
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T13:10:00Z'
+updated_date: '2026-12-15T22:40:00Z'
 labels:
   - bot
   - chore

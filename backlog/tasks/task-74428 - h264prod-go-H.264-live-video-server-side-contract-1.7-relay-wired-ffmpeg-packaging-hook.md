@@ -1,10 +1,13 @@
 ---
 id: TASK-74428
-title: 'h264prod-go: H.264 live video server side (contract 1.7, relay wired, ffmpeg packaging hook)'
-status: Proposed
+title: >-
+  h264prod-go: H.264 live video server side (contract 1.7, relay wired, ffmpeg
+  packaging hook)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T01:17:00Z'
+updated_date: '2026-12-15T22:31:00Z'
 labels:
   - watch
   - feature

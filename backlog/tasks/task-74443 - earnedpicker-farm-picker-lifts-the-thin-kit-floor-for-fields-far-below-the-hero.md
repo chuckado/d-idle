@@ -1,10 +1,13 @@
 ---
 id: TASK-74443
-title: 'earnedpicker: farm picker lifts the thin-kit floor for fields far below the hero'
-status: Proposed
+title: >-
+  earnedpicker: farm picker lifts the thin-kit floor for fields far below the
+  hero
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:24:00Z'
+updated_date: '2026-12-15T22:33:00Z'
 labels:
   - bot
   - bot-fix

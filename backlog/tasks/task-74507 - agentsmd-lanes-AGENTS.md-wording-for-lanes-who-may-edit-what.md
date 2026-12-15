@@ -1,11 +1,11 @@
 ---
 id: TASK-74507
 title: 'agentsmd-lanes: AGENTS.md wording for lanes: who may edit what'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T21:59:00Z'
-updated_date: '2026-12-15T19:05:00Z'
+updated_date: '2026-12-15T22:42:00Z'
 labels:
   - docs
   - chore

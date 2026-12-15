@@ -1,10 +1,11 @@
 ---
 id: TASK-74533
 title: 'nightprep: night.sh pins the d7bdc011c09b config for the Paladin check'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:54:00Z'
+updated_date: '2026-12-15T22:39:00Z'
 labels:
   - ops
   - chore

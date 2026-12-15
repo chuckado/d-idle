@@ -1,10 +1,11 @@
 ---
 id: TASK-74514
 title: 'ui110-pins: pin Flutter SDK and pubspec.lock for UI CI'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:25:00Z'
+updated_date: '2026-12-15T22:37:00Z'
 labels:
   - ops
   - chore

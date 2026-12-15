@@ -1,10 +1,13 @@
 ---
 id: TASK-74448
-title: 'uisec2: UI tooling security leftovers (B4 docs, B7 SHOT_TOKEN, B8 testkit ports)'
-status: Proposed
+title: >-
+  uisec2: UI tooling security leftovers (B4 docs, B7 SHOT_TOKEN, B8 testkit
+  ports)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T04:20:00Z'
+updated_date: '2026-12-15T22:34:00Z'
 labels:
   - ops
   - chore

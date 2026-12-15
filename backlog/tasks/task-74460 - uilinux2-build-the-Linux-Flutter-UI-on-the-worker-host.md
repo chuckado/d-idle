@@ -1,10 +1,11 @@
 ---
 id: TASK-74460
 title: 'uilinux2: build the Linux Flutter UI on the worker host'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T17:24:00Z'
+updated_date: '2026-12-15T22:36:00Z'
 labels:
   - docs
   - chore

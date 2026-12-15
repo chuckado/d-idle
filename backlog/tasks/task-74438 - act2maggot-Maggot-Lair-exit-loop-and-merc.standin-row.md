@@ -1,10 +1,11 @@
 ---
 id: TASK-74438
 title: 'act2maggot: Maggot Lair exit loop and merc.standin row'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:09:00Z'
+updated_date: '2026-12-15T22:33:00Z'
 labels:
   - bot
   - bug

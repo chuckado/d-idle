@@ -1,10 +1,11 @@
 ---
 id: TASK-74555
 title: 'sessioncap2: session cap text says hard stop at 450 turns or 24 hours'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:47:00Z'
+updated_date: '2026-12-15T22:40:00Z'
 labels:
   - docs
   - chore

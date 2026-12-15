@@ -1,10 +1,11 @@
 ---
 id: TASK-74433
 title: 'uipubclean: clean verified pub cache for release builds'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T01:44:00Z'
+updated_date: '2026-12-15T22:32:00Z'
 labels:
   - docs
   - feature

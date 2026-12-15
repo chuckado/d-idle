@@ -1,10 +1,11 @@
 ---
 id: TASK-74450
 title: 'nightly-uistamp: buildstamp.sh works without shasum on PATH'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T04:26:00Z'
+updated_date: '2026-12-15T22:34:00Z'
 labels:
   - ops
   - bug

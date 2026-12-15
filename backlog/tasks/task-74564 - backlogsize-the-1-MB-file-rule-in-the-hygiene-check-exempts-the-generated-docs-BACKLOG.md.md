@@ -1,10 +1,13 @@
 ---
 id: TASK-74564
-title: 'backlogsize: the 1 MB file rule in the hygiene check exempts the generated docs/BACKLOG.md'
-status: Proposed
+title: >-
+  backlogsize: the 1 MB file rule in the hygiene check exempts the generated
+  docs/BACKLOG.md
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T18:39:00Z'
+updated_date: '2026-12-15T22:42:00Z'
 labels:
   - ops
   - bug

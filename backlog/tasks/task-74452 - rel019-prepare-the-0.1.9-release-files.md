@@ -1,10 +1,11 @@
 ---
 id: TASK-74452
 title: 'rel019: prepare the 0.1.9 release files'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T14:18:00Z'
+updated_date: '2026-12-15T22:34:00Z'
 labels:
   - docs
   - chore

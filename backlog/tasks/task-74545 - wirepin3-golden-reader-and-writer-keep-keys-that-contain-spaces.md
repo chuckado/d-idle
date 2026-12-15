@@ -1,10 +1,11 @@
 ---
 id: TASK-74545
 title: 'wirepin3: golden reader and writer keep keys that contain spaces'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T05:14:00Z'
+updated_date: '2026-12-15T22:39:00Z'
 labels:
   - watch
   - chore

@@ -1,10 +1,13 @@
 ---
 id: TASK-74562
-title: 'ui110packlinux: didlepack --ui-dir packs a Linux and Windows Flutter bundle folder into bin/didle-ui/'
-status: Proposed
+title: >-
+  ui110packlinux: didlepack --ui-dir packs a Linux and Windows Flutter bundle
+  folder into bin/didle-ui/
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T18:17:00Z'
+updated_date: '2026-12-15T22:41:00Z'
 labels:
   - ops
   - feature

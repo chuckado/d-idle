@@ -1,10 +1,13 @@
 ---
 id: TASK-74439
-title: 'earnedrogue: stand-in player takes the free Rogue (merc:claim row) in earned runs'
-status: Proposed
+title: >-
+  earnedrogue: stand-in player takes the free Rogue (merc:claim row) in earned
+  runs
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:20:00Z'
+updated_date: '2026-12-15T22:33:00Z'
 labels:
   - bot
   - bot-fix

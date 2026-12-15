@@ -1,10 +1,11 @@
 ---
 id: TASK-74461
 title: 'vaultglow: vault tooltip glow hugs the card'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T18:03:00Z'
+updated_date: '2026-12-15T22:36:00Z'
 labels:
   - watch
   - bug

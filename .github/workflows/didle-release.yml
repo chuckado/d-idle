@@ -8,6 +8,8 @@
 #     DIDLE_MAC_ENABLED=true or, on a manual run, the input `mac`. With neither the draft is exactly the six files it was;
 #     with it seven (the darwin tar.gz); with the job `mac-sign` too (DIDLE_MAC_SIGN) eight (the notarized d.idle-<version>.dmg,
 #     a download only: in SHA256SUMS, never in MANIFEST.json). The set is checked by tools/didle-release-files.sh.
+#   - the Flutter window and ffmpeg are in the archives only with the repository variable DIDLE_UI_PACK=true (default off): jobs
+#     ui-linux, ui-mac and ffmpeg-mac then run and `build` and `mac` pack their artifacts; without it nothing changes.
 # Warning: GitHub creates a missing environment on first use WITHOUT reviewers, and `app-release` has none today (V). Until the owner adds one,
 # `sign` runs unattended on any tag didle-v* pushed by a collaborator with write access. Set the variable last.
 name: didle-release
@@ -90,8 +92,11 @@ jobs:
   # but the runner is up anyway and the binaries are then signed where they are built). Nothing here is signed with a
   # real key and nothing is published: the archive goes to the `build` job, which adds it to the manifest.
   mac:
-    needs: ref
-    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac) }}
+    needs: [ref, ui-mac, ffmpeg-mac]
+    # ui-mac and ffmpeg-mac are skipped unless the UI is on: a skipped need must not skip `mac`, hence !cancelled(). Their own
+    # result is NOT tested here (continue-on-error jobs may report success after a failure, U): the step "Require the UI inputs"
+    # and the artifact download decide, and only when DIDLE_UI_PACK is true.
+    if: ${{ !cancelled() && needs.ref.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac) }}
     runs-on: macos-15
     timeout-minutes: 30
     permissions:
@@ -166,6 +171,58 @@ jobs:
             codesign --force --sign - "$f"
           done
 
+      # ---- UI and ffmpeg in the archive: only with the repository variable DIDLE_UI_PACK=true (default off: nothing below runs)
+      - name: Require the UI inputs (DIDLE_UI_PACK)
+        if: ${{ vars.DIDLE_UI_PACK == 'true' }}
+        env:
+          UI_MAC_RESULT: ${{ needs['ui-mac'].result }}
+          FFMPEG_MAC_RESULT: ${{ needs['ffmpeg-mac'].result }}
+        run: |
+          set -eu
+          [ "$UI_MAC_RESULT" = success ] || { echo "DIDLE_UI_PACK is on but job ui-mac is $UI_MAC_RESULT" >&2; exit 1; }
+          [ "$FFMPEG_MAC_RESULT" = success ] || { echo "DIDLE_UI_PACK is on but job ffmpeg-mac is $FFMPEG_MAC_RESULT" >&2; exit 1; }
+
+      - name: Download the UI app (DIDLE_UI_PACK)
+        if: ${{ vars.DIDLE_UI_PACK == 'true' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: didle-ui-mac
+          path: ui-in/didle-ui-mac
+
+      - name: Download ffmpeg (DIDLE_UI_PACK)
+        if: ${{ vars.DIDLE_UI_PACK == 'true' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: didle-ffmpeg-mac
+          path: ui-in/didle-ffmpeg-mac
+
+      # The app arrives as a zip made by ditto (ui-mac keeps the framework symlinks that upload-artifact would flatten). It is
+      # stamped (BUILD, tools/macsign.sh --stamp-ui) and sealed ad hoc here; mac-sign re-signs it inside-out with the real identity.
+      # ffmpeg is checked against the sha256 pinned in release/macos/ffmpeg.manifest BEFORE it is signed (signing changes the bytes),
+      # then ad hoc signed like the Go binaries. The paths are handed to the next step through PACK_UI_ARGS.
+      - name: Prepare the UI app and ffmpeg (DIDLE_UI_PACK)
+        if: ${{ vars.DIDLE_UI_PACK == 'true' }}
+        run: |
+          set -eu
+          [ -f ui-in/didle-ui-mac/didle-ui-mac.zip ] || { echo "artifact didle-ui-mac holds no didle-ui-mac.zip" >&2; exit 1; }
+          [ -f ui-in/didle-ffmpeg-mac/ffmpeg ] && [ -f ui-in/didle-ffmpeg-mac/FFmpeg-LICENSE.txt ] || { echo "artifact didle-ffmpeg-mac holds no ffmpeg and FFmpeg-LICENSE.txt" >&2; exit 1; }
+          rm -rf ui-app && mkdir ui-app
+          ditto -x -k ui-in/didle-ui-mac/didle-ui-mac.zip ui-app
+          [ "$(find ui-app -mindepth 1 -maxdepth 1 -name '*.app' | wc -l | tr -d ' ')" = 1 ] || { echo "didle-ui-mac.zip must hold exactly one .app" >&2; exit 1; }
+          app=$(find ui-app -mindepth 1 -maxdepth 1 -name '*.app')
+          bash tools/macsign.sh --stamp-ui --commit "$(git rev-parse HEAD)" "$app"
+          codesign --force --deep --sign - "$app"
+          codesign --verify --strict --deep "$app"
+          m=release/macos/ffmpeg.manifest
+          get() { sed -n "s/^$1=//p" "$m" | head -n 1; }
+          pin=$(get sha256)
+          printf '%s' "$pin" | grep -Eq '^[0-9a-f]{64}$' || { echo "ffmpeg.manifest sha256 is not a pinned 64-hex value" >&2; exit 1; }
+          got=$(shasum -a 256 ui-in/didle-ffmpeg-mac/ffmpeg | awk '{print $1}')
+          [ "$got" = "$pin" ] || { echo "ffmpeg artifact sha256 $got does not match the pin $pin" >&2; exit 1; }
+          chmod 755 ui-in/didle-ffmpeg-mac/ffmpeg
+          codesign --force --sign - ui-in/didle-ffmpeg-mac/ffmpeg
+          echo "PACK_UI_ARGS=--ui-dir $app --ffmpeg ui-in/didle-ffmpeg-mac/ffmpeg --ffmpeg-source $(get source_url)" >> "$GITHUB_ENV"
+
       - name: Assemble, check and pack the macOS bundle
         env:
           VERSION: ${{ steps.tag.outputs.version }}
@@ -174,6 +231,8 @@ jobs:
           set -eu
           lic=$(jq -r .licenses_dir release/fork-pins.json)
           rm -rf stage-lic && cp -r "$lic" stage-lic && rm -f stage-lic/README.txt
+          # the ffmpeg licence text travels with the binary (didlepack refuses --ffmpeg without it)
+          if [ -n "${PACK_UI_ARGS:-}" ]; then cp ui-in/didle-ffmpeg-mac/FFmpeg-LICENSE.txt stage-lic/; fi
           [ -f stage-lic/GPL-3.0.txt ] || { echo "$lic/GPL-3.0.txt is missing" >&2; exit 1; }
           # the macOS libraries need their licence texts in the bundle (SDL3 zlib, OpenAL Soft LGPL, StormLib MIT)
           for f in SDL3.txt OpenAL-Soft-LGPL-2.0.txt StormLib-MIT.txt; do
@@ -193,7 +252,7 @@ jobs:
           # shellcheck disable=SC2086
           go run ./cmd/didlepack --os darwin --out "bundle-mac/didle-$VERSION" --version "$VERSION" \
             --didle out/mac/didle --d2bot out/mac/d2bot --d2dview out/mac/d2dview \
-            --d2d "$fork_root/d2d" $args \
+            --d2d "$fork_root/d2d" $args ${PACK_UI_ARGS:-} \
             --licenses stage-lic --overlay data/overlay/didle-v1 \
             --d2d-repo "https://github.com/$(jq -r .repo release/fork-pins.json)" --d2d-commit "$fork_sha" \
             --bot-repo "https://github.com/$GITHUB_REPOSITORY" --bot-commit "$(git rev-parse HEAD)" --bot-tag "$BOT_TAG" \
@@ -212,6 +271,15 @@ jobs:
           tar xzf "mac-out/didle-$VERSION-darwin-arm64.tar.gz" -C "$RUNNER_TEMP"
           [ -x "$RUNNER_TEMP/didle-$VERSION/d2d/d2d" ] || { echo "d2d lost its executable bit in the archive" >&2; exit 1; }
           "$RUNNER_TEMP/didle-$VERSION/d2d/d2d" --help >/dev/null
+          # with the UI on: the app and ffmpeg are in the archive, intact and runnable (U until the first run)
+          if [ -n "${PACK_UI_ARGS:-}" ]; then
+            u="$RUNNER_TEMP/didle-$VERSION/bin"
+            [ -f "$u/didle-ui.app/Contents/Info.plist" ] && [ -f "$u/didle-ui.app/Contents/Resources/BUILD" ] || { echo "the archive holds no stamped bin/didle-ui.app" >&2; exit 1; }
+            codesign --verify --strict --deep "$u/didle-ui.app"
+            [ -x "$u/ffmpeg" ] || { echo "ffmpeg lost its executable bit in the archive" >&2; exit 1; }
+            codesign --verify --strict "$u/ffmpeg"
+            "$u/ffmpeg" -hide_banner -version | head -n 1
+          fi
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
@@ -224,8 +292,10 @@ jobs:
   # DIDLE_MAC_SIGN=true (not set) on top of the mac job, and the environment `app-release` (no required reviewer today, V). The secrets
   # are named here only; their values are the owner's one-time setup. The keychain lives in RUNNER_TEMP and is deleted after.
   mac-sign:
-    needs: mac
-    if: ${{ needs.mac.result == 'success' && vars.DIDLE_MAC_SIGN == 'true' }}
+    needs: [ref, mac]
+    # Never on a dry run: it signs with the Developer ID secrets of the environment, and a dry run may build a branch, not the tag
+    # this job checks out below.
+    if: ${{ needs.mac.result == 'success' && vars.DIDLE_MAC_SIGN == 'true' && needs.ref.outputs.custom != 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: macos-15
     environment: app-release
     timeout-minutes: 45
@@ -282,6 +352,12 @@ jobs:
           tar xzf "mac-in/didle-$version-darwin-arm64.tar.gz" -C mac-work
           tools/macsign.sh --notarize --tar "mac-out/didle-$version-darwin-arm64.tar.gz" --out mac-zip "mac-work/didle-$version"
           cp mac-in/SOURCE-mac.txt mac-out/
+          # with the UI in the folder (DIDLE_UI_PACK at the mac job): every Mach-O of the app signed with the runtime flag and a
+          # secure timestamp, and ffmpeg signed with the runtime flag
+          if [ -d "mac-work/didle-$version/bin/didle-ui.app" ]; then
+            bash tools/macsign.sh --audit "mac-work/didle-$version/bin/didle-ui.app"
+            codesign -dvv "mac-work/didle-$version/bin/ffmpeg" 2>&1 | grep -q 'flags=0x[0-9a-f]*([^)]*runtime' || { echo "bin/ffmpeg has no hardened runtime flag" >&2; exit 1; }
+          fi
           # the signature adds bytes: the manifest wants the unpacked size of the SIGNED folder
           find "mac-work/didle-$version" -type f -exec stat -f %z {} + | awk '{s+=$1} END {print s}' > mac-out/unpacked.txt
       # The installer: d.idle.app (the signed bundle above plus the launcher cmd/didleapp and the menu bar helper) in a dmg, notarized and stapled
@@ -298,6 +374,10 @@ jobs:
           mkdir -p mac-app
           swiftc -O -swift-version 5 -o mac-app/d.idle-menubar release/macos/menubar/main.swift
           tools/macapp.sh --notarize --dmg --menubar mac-app/d.idle-menubar --out mac-app "mac-work/didle-$version"
+          # macapp.sh copies the folder, UI app and ffmpeg included, into the app and seals it again: audit what the dmg holds
+          if [ -d "mac-work/didle-$version/bin/didle-ui.app" ]; then
+            bash tools/macsign.sh --audit "mac-app/d.idle.app/Contents/Resources/bundle/bin/didle-ui.app"
+          fi
           rm -rf mac-app/d.idle.app mac-app/dmg-stage mac-app/d.idle-menubar
           rm -f mac-app/*-app.zip
           spctl -a -vvv -t open --context context:primary-signature "mac-app/d.idle-$version.dmg"
@@ -320,8 +400,9 @@ jobs:
           retention-days: 14
 
   build:
-    needs: [ref, mac, mac-sign]
+    needs: [ref, mac, mac-sign, ui-linux]
     # `mac` is skipped when macOS is off: that must not skip the build. A failed mac job (when it ran) stops the release.
+    # ui-linux is skipped unless the UI is on; its result is not tested here: the step "Require the UI inputs" does, only with DIDLE_UI_PACK.
     if: ${{ !cancelled() && needs.ref.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && needs.mac.result != 'failure' && needs['mac-sign'].result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -444,9 +525,53 @@ jobs:
           go build -trimpath -o out/tools/d2sign ./cmd/d2sign
           go build -trimpath -o out/tools/didlesign ./release/didlesign
 
+      # ---- UI in the Linux archive: only with the repository variable DIDLE_UI_PACK=true (default off: nothing below runs).
+      # The Windows zip has no UI: no ui-windows job exists yet, so --ui-dir is passed for linux only.
+      - name: Require the UI inputs (DIDLE_UI_PACK)
+        if: ${{ vars.DIDLE_UI_PACK == 'true' }}
+        env:
+          UI_LINUX_RESULT: ${{ needs['ui-linux'].result }}
+        run: |
+          set -eu
+          [ "$UI_LINUX_RESULT" = success ] || { echo "DIDLE_UI_PACK is on but job ui-linux is $UI_LINUX_RESULT" >&2; exit 1; }
+
+      - name: Download the Linux UI bundle (DIDLE_UI_PACK)
+        if: ${{ vars.DIDLE_UI_PACK == 'true' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: didle-ui-linux
+          path: ui-in/linux
+
+      - name: Check the Linux UI bundle (DIDLE_UI_PACK)
+        if: ${{ vars.DIDLE_UI_PACK == 'true' }}
+        run: |
+          set -eu
+          # upload-artifact does not keep file modes (S, its README): restore the entry binary's before the pack
+          chmod 755 ui-in/linux/didle-ui
+          [ -d ui-in/linux/lib ] && [ -d ui-in/linux/data ] || { echo "didle-ui-linux holds no lib/ and data/" >&2; exit 1; }
+          # every ELF of the UI: glibc and libstdc++ symbol versions within the pinned limits (the bundle's own ABI baseline)
+          maxg=$(jq -r .linux_abi.max_glibc release/fork-pins.json)
+          maxx=$(jq -r .linux_abi.max_glibcxx release/fork-pins.json)
+          fail=0
+          for f in ui-in/linux/didle-ui $(find ui-in/linux/lib -type f -name '*.so*'); do
+            for pair in "GLIBC_:$maxg" "GLIBCXX_:$maxx"; do
+              pre=${pair%%:*}; lim=${pair#*:}
+              top=$(objdump -T "$f" | grep -o "$pre[0-9][0-9.]*" | sed "s/^$pre//" | sort -V | tail -n 1)
+              if [ -n "$top" ] && [ "$(printf '%s\n%s\n' "$top" "$lim" | sort -V | tail -n 1)" != "$lim" ]; then
+                echo "$f needs $pre$top, newer than the pinned $pre$lim" >&2; fail=1
+              fi
+            done
+            # informational: NEEDED libraries that are not shipped next to the UI (libmpv, GTK: system packages). A pinned list is a later card.
+            for n in $(readelf -d "$f" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
+              [ -e "ui-in/linux/lib/$n" ] || echo "note: $f needs system library $n"
+            done
+          done
+          exit $fail
+
       - name: Assemble the two bundles
         env:
           VERSION: ${{ steps.meta.outputs.version }}
+          UI_PACK: ${{ vars.DIDLE_UI_PACK }}
           BOT_COMMIT: ${{ steps.meta.outputs.bot_commit }}
           FORK_REPO: ${{ steps.meta.outputs.fork_repo }}
           FORK_TAG: ${{ steps.meta.outputs.fork_tag }}
@@ -462,6 +587,8 @@ jobs:
             args=""
             for l in $(jq -r ".libs.$os[]" release/fork-pins.json); do args="$args --lib fork/$os-root/$l"; done
             case $os in linux) ext=""; pk="--tar didle-out/didle-$VERSION-linux-x86_64.tar.gz" ;; windows) ext=".exe"; pk="--zip didle-out/didle-$VERSION-windows-x86_64.zip" ;; esac
+            ui=""
+            if [ "$UI_PACK" = true ] && [ "$os" = linux ]; then ui="--ui-dir ui-in/linux"; fi
             # shellcheck disable=SC2086
             go run ./cmd/didlepack --os "$os" --out "bundle-$os/didle-$VERSION" --version "$VERSION" \
               --didle "out/$os/didle$ext" --d2bot "out/$os/d2bot$ext" --d2dview "out/$os/d2dview$ext" \
@@ -469,7 +596,7 @@ jobs:
               --licenses stage-lic --overlay data/overlay/didle-v1 \
               --d2d-repo "https://github.com/$FORK_REPO" --d2d-commit "$FORK_COMMIT" --d2d-tag "$FORK_TAG" \
               --bot-repo "https://github.com/$GITHUB_REPOSITORY" --bot-commit "$BOT_COMMIT" --bot-tag "$BOT_TAG" \
-              $pk
+              $ui $pk
           done
           cp "bundle-linux/didle-$VERSION/SOURCE.txt" didle-out/SOURCE.txt
 
@@ -578,6 +705,7 @@ jobs:
       - name: Verify what was built (nothing is published here)
         env:
           VERSION: ${{ steps.meta.outputs.version }}
+          UI_PACK: ${{ vars.DIDLE_UI_PACK }}
         run: |
           set -eu
           ( cd didle-out && sha256sum -c SHA256SUMS )
@@ -586,8 +714,18 @@ jobs:
           got=$("$RUNNER_TEMP/didle-$VERSION/didle" --version | head -n 1)
           case "$got" in *"$VERSION"*) ;; *) echo "didle --version says: $got" >&2; exit 1 ;; esac
           unzip -l "didle-out/didle-$VERSION-windows-x86_64.zip" | grep -q "didle-$VERSION/didle.exe"
+          if [ "$UI_PACK" = true ]; then
+            # the Linux archive holds the UI and its entry binary is executable; the Windows zip has no UI yet and must say so by absence
+            tar tvzf "didle-out/didle-$VERSION-linux-x86_64.tar.gz" | grep -Eq "^-rwx[^ ]* .* didle-$VERSION/bin/didle-ui/didle-ui\$" || { echo "linux tar: bin/didle-ui/didle-ui missing or not executable" >&2; exit 1; }
+            tar tzf "didle-out/didle-$VERSION-linux-x86_64.tar.gz" | grep -q "^didle-$VERSION/bin/didle-ui/data/" || { echo "linux tar: bin/didle-ui/data/ missing" >&2; exit 1; }
+            ! unzip -l "didle-out/didle-$VERSION-windows-x86_64.zip" | grep -q "didle-$VERSION/bin/didle-ui" || { echo "windows zip unexpectedly holds a UI" >&2; exit 1; }
+          fi
           if [ -f "didle-out/didle-$VERSION-darwin-arm64.tar.gz" ]; then
             tar tzf "didle-out/didle-$VERSION-darwin-arm64.tar.gz" | grep -q "^didle-$VERSION/d2d/d2d$"
+            if [ "$UI_PACK" = true ]; then
+              tar tzf "didle-out/didle-$VERSION-darwin-arm64.tar.gz" | grep -q "^didle-$VERSION/bin/didle-ui.app/Contents/Info.plist$" || { echo "darwin tar: bin/didle-ui.app missing" >&2; exit 1; }
+              tar tzf "didle-out/didle-$VERSION-darwin-arm64.tar.gz" | grep -q "^didle-$VERSION/bin/ffmpeg$" || { echo "darwin tar: bin/ffmpeg missing" >&2; exit 1; }
+            fi
             out/tools/didlemanifest summary -in didle-out/MANIFEST.json | grep -q "darwin/arm64"
           fi
           if [ -f "didle-out/d.idle-$VERSION.dmg" ]; then
@@ -748,13 +886,13 @@ jobs:
           esac
 
   # ---- Flutter UI build jobs (card uiworkflow; plan docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md, option A) ----
-  # OFF by default (repository variables DIDLE_UI_LINUX, DIDLE_UI_MAC), continue-on-error, and NO other job needs them:
-  # they cannot block or change the release. They only upload the built app as an artifact; putting it into the archives
-  # (didlepack --ui-dir) is a later card. Not run in CI yet (U). No third-party action: the Flutter SDK is a plain git clone
+  # OFF by default (repository variables DIDLE_UI_LINUX, DIDLE_UI_MAC, or DIDLE_UI_PACK), continue-on-error. With DIDLE_UI_PACK off, `mac` and `build` wait for them but ignore their result:
+  # they cannot block or change the release. They upload the built app as an artifact; with DIDLE_UI_PACK=true (which also
+  # starts them) the jobs `build` and `mac` download it and pack it (didlepack --ui-dir, --ffmpeg). No third-party action: the Flutter SDK is a plain git clone
   # at the tag of ui/.flutter-version, its commit checked against release/ui-pins.json by tools/ui-ci-check.sh.
   ui-linux:
     needs: ref
-    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && vars.DIDLE_UI_LINUX == 'true' }}
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_UI_LINUX == 'true' || vars.DIDLE_UI_PACK == 'true') }}
     continue-on-error: true
     runs-on: ubuntu-24.04
     # debian:13 is the ABI baseline of the Linux bundle (glibc 2.41), see the ABI check in `build`.
@@ -812,7 +950,7 @@ jobs:
 
   ui-mac:
     needs: ref
-    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && vars.DIDLE_UI_MAC == 'true' }}
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_UI_MAC == 'true' || (vars.DIDLE_UI_PACK == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac))) }}
     continue-on-error: true
     runs-on: macos-15
     timeout-minutes: 45
@@ -866,7 +1004,7 @@ jobs:
   # mac-sign signs bin/ffmpeg with the rest of the folder once a later card passes it to `mac`. Needs no secrets.
   ffmpeg-mac:
     needs: ref
-    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && vars.DIDLE_UI_MAC == 'true' }}
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_UI_MAC == 'true' || (vars.DIDLE_UI_PACK == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac))) }}
     continue-on-error: true
     runs-on: macos-15
     timeout-minutes: 30
