@@ -512,7 +512,6 @@ docs/act3.md  credit-runner  act3portal
 docs/adr/0035-one-system-mode-keyed-variables.md  credit-runner  decisions-apply
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  decisions-apply
 docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
-docs/adr/0037-release-gates-and-night-window.md  user  decisions1210
 docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38
 docs/adr/0038-flutter-second-toolchain.md  credit-runner  adr38b
 docs/adr/0038-flutter-second-toolchain.md  credit-runner  decisions-apply
@@ -542,7 +541,6 @@ docs/contracts/watch-api/vq.md  credit-runner  tokenfix
 docs/contracts/watch-api/vq.md  credit-runner  watchapi2
 docs/decisions.md  credit-runner  adr38
 docs/decisions.md  credit-runner  decisions-apply
-docs/decisions.md  user  decisions1210
 docs/decisions.md  user  decisions1210b
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  relreviewer
 docs/epics/epic-act1.md  credit-runner  docdrift
