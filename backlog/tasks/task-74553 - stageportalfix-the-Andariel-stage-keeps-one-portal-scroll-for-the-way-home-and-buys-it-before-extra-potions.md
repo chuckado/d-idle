@@ -28,6 +28,7 @@ owns:
   - "internal/town/shop.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. View.TPCasts (boss.View); stageUp skips the staging portal at one cast; the stage kit (Antidotes > 0) buys its spare scroll before bulk potions and ignores the poor-character one-scroll cap (shop.go buyScrolls keepSpare); d2dTown.ToTown logs nearestPortal and casts. Build-specific: nothing; the shop test runs Sorceress and Paladin."
 ---
 
 ## Description
@@ -38,7 +39,7 @@ Why: docs/probes/andariel-stage-portal-2026-12.md (merged): 19 stage trips ended
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the boss View carries a portal cast count; stageUp does not spend the last cast on the staging portal (note 'staging portal skipped (one cast left)'), tested with 0, 1 and 2 casts for two builds (Sorceress and Paladin)
-- [ ] #2 the shop plan buys the portal scroll up to TPScrollTarget before potions beyond the first column, tested in internal/town; d2dTown.ToTown logs the nearest portal distance and scroll count when it falls through
-- [ ] #3 go test -count=1 -short -p 1 passes for ./internal/boss ./internal/town ./cmd/d2bot; GOOS=windows go vet for the same; result says merged, not verified live
+- [x] #1 the boss View carries a portal cast count; stageUp does not spend the last cast on the staging portal (note 'staging portal skipped (one cast left)'), tested with 0, 1 and 2 casts for two builds (Sorceress and Paladin)
+- [x] #2 the shop plan buys the portal scroll up to TPScrollTarget before potions beyond the first column, tested in internal/town; d2dTown.ToTown logs the nearest portal distance and scroll count when it falls through
+- [x] #3 go test -count=1 -short -p 1 passes for ./internal/boss ./internal/town ./cmd/d2bot; GOOS=windows go vet for the same; result says merged, not verified live
 <!-- AC:END -->

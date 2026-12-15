@@ -108,6 +108,22 @@ func (g *bossGame) logUniques(s *d2.Snapshot, v boss.View) {
 	}
 }
 
+// portalCasts is the number of town portal casts the pack holds: scrolls plus the quantity stat of each tome (an empty
+// tome counts 0). It is the same count as combat's portalScrolls, read from the snapshot.
+func (g *bossGame) portalCasts(s *d2.Snapshot) int {
+	if s == nil || s.Inventory == nil {
+		return 0
+	}
+	n := 0
+	for i := range s.Inventory.Items {
+		u := &s.Inventory.Items[i]
+		if u.Item != nil && u.Item.Where == d2.ContInventory && g.cat.Item(u.Class).Portal {
+			n += combat.PortalQty(u, g.cat, g.stats())
+		}
+	}
+	return n
+}
+
 // stats is the reader's stat source (nil without a reader: a tome then counts as usable).
 func (g *bossGame) stats() combat.Stats {
 	if g.e == nil || g.e.Read == nil {
@@ -151,6 +167,7 @@ func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 		}
 	}
 	v.HasTP = combat.PortalSource(s, g.cat, g.stats()) != nil
+	v.TPCasts = g.portalCasts(s)
 	hostile := map[uint32]bool{}
 	for _, t := range combat.Hostiles(s, combat.HostileCtx{Cat: g.cat, Diff: p.Difficulty, ClassLvl: p.Level}) {
 		hostile[t.Unit.ID] = true

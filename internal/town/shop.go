@@ -520,7 +520,10 @@ func (t *Town) tomeQty(s *d2.Snapshot) int {
 }
 
 // buyScrolls tops up town portal and identify scrolls (and buys a tome when affordable).
-func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport) error {
+//
+// keepSpare is the boss stage kit: the poor-character cap below (one scroll is enough to get home) does not apply, because the
+// staging portal uses a cast and the way home needs a second one (card stageportalfix).
+func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport, keepSpare bool) error {
 	s, err := t.current()
 	if err != nil {
 		return err
@@ -573,7 +576,7 @@ func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport) er
 		}
 		// Poor: one scroll gets the character home, the rest of the gold is for potions (G1 attempt 8 burned 100 gold a trip).
 		// Under twice the floor at most two spares: the Fresha i5 soak spent 12 scrolls (1200 gold) at clvl 4-6 while the belt starved.
-		if floor := t.e.Tune.Resource.TripGoldFloor; j.scroll == "tsc" && floor > 0 {
+		if floor := t.e.Tune.Resource.TripGoldFloor; j.scroll == "tsc" && floor > 0 && !keepSpare {
 			switch {
 			case !t.restockFree(cur, floor):
 				// g2e F2b: a poor character that already carries its potions keeps TPReserve scrolls, so a dive does
