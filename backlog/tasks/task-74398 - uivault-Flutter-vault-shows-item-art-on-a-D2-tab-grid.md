@@ -1,10 +1,11 @@
 ---
 id: TASK-74398
-title: "uivaultart: Flutter vault shows item art on a D2 tab grid"
-status: Proposed
+title: 'uivaultart: Flutter vault shows item art on a D2 tab grid'
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T21:06:00Z'
+updated_date: '2026-12-15T21:26:00Z'
 labels:
   - watch
   - bug

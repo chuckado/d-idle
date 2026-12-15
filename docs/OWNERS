@@ -667,7 +667,6 @@ docs/ui-test-howto.md  credit-runner  uisec2
 docs/ui-test-howto.md  credit-runner  uitestkit
 docs/ui-test-howto.md  credit-runner  uitestkit3
 docs/ui-test-howto.md  credit-runner  uitestkit4
-docs/ui-vault.md  credit-runner  uivaultart
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/ui/window-final/  live-agent  rcfinal
 docs/ui/window-final/  live-agent  rcpair
@@ -1427,11 +1426,9 @@ tools/uishots/fixtures_builds.go  credit-runner  planrespecgold
 tools/uishots/fixtures_chars.go  credit-runner  uifixture2
 tools/uishots/fixtures_glance.go  credit-runner  uifixture2
 tools/uishots/fixtures_loadout.go  credit-runner  uifixture2
-tools/uishots/fixtures_phone.go  credit-runner  uivaultart
 tools/uishots/fixtures_quests.go  credit-runner  uifixture2
 tools/uishots/fixtures_vault.go  credit-runner  uifixture2
 tools/uishots/fixtures_vaulttabs.go  credit-runner  uifixture2
-tools/uishots/fixtures_vaulttabs_test.go  credit-runner  uivaultart
 tools/uishots/main.go  credit-runner  uifixture2
 tools/uishots/plancheck.py  credit-runner  planrespecgold
 tools/uishots/serve.go  credit-runner  uifixture2
@@ -1458,7 +1455,6 @@ ui/lib/app.dart  credit-runner  uilicense
 ui/lib/app.dart  credit-runner  uipanels2
 ui/lib/app.dart  credit-runner  uipolish2
 ui/lib/app.dart  credit-runner  uiwindow
-ui/lib/art/art_cache.dart  credit-runner  uivaultart
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
 ui/lib/data/client.dart  credit-runner  tokenfix
@@ -1509,7 +1505,6 @@ ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uipolish2
 ui/lib/panels/vault.dart  credit-runner  uipolish3
 ui/lib/panels/vault.dart  credit-runner  uiqafix
-ui/lib/panels/vault.dart  credit-runner  uivaultart
 ui/lib/panels/vault.dart  credit-runner  vaultdetail
 ui/lib/panels/vault.dart  credit-runner  vaultglow
 ui/lib/panels/vault_actions.dart  credit-runner  uipolish2
@@ -1567,19 +1562,16 @@ ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uicontract16
 ui/test/api_client_test.dart  credit-runner  uiqafix
 ui/test/api_client_test.dart  credit-runner  uiqueryfix
-ui/test/art_test.dart  credit-runner  uivaultart
 ui/test/client_test.dart  credit-runner  uicontract16
 ui/test/client_test.dart  credit-runner  uiqafix
 ui/test/fixtures/  credit-runner  uiclient
 ui/test/fixtures/vault.json  credit-runner  fwvault
 ui/test/fixtures/vault_grid.json  credit-runner  fwvault
 ui/test/fixtures/vault_item_tipview.json  credit-runner  fwvault
-ui/test/fixtures/vault_tabs.json  credit-runner  uivaultart
 ui/test/golden_guard.dart  credit-runner  goldenslinux
 ui/test/goldens/  credit-runner  flactions
 ui/test/goldens/linux  credit-runner  goldenslinux
 ui/test/goldens/linux/vault_  credit-runner  fwvault
-ui/test/goldens/macos  credit-runner  uivaultart
 ui/test/goldens/macos/*.png  credit-runner  uipolish3
 ui/test/goldens/macos/live_data.png  credit-runner  uiqafix
 ui/test/goldens/macos/live_disconnected.png  credit-runner  uiqafix
@@ -1626,9 +1618,7 @@ ui/test/uipolish3_test.dart  credit-runner  uipolish3
 ui/test/vault_actions_test.dart  credit-runner  uipolish2
 ui/test/vault_detail_pane_test.dart  credit-runner  vaultdetail
 ui/test/vault_golden_test.dart  credit-runner  fwvault
-ui/test/vault_golden_test.dart  credit-runner  uivaultart
 ui/test/vault_tabs_test.dart  credit-runner  uiqafix
-ui/test/vault_tabs_test.dart  credit-runner  uivaultart
 ui/test/vault_tip_glow_test.dart  credit-runner  vaultglow
 ui/test/video_panel_test.dart  credit-runner  livegame
 ui/test/video_panel_test.dart  credit-runner  uiqafix
