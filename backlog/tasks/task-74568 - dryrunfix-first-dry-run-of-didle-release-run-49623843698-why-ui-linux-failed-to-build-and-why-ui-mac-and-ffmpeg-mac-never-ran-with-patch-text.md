@@ -1,10 +1,13 @@
 ---
 id: TASK-74568
-title: 'dryrunfix: first dry run of didle-release (run 49623843698): why ui-linux failed to build and why ui-mac and ffmpeg-mac never ran, with patch text'
-status: Proposed
+title: >-
+  dryrunfix: first dry run of didle-release (run 49623843698): why ui-linux
+  failed to build and why ui-mac and ffmpeg-mac never ran, with patch text
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:29:00Z'
+updated_date: '2026-12-15T22:42:00Z'
 labels:
   - docs
   - research
