@@ -659,20 +659,20 @@
       "kind": "skeleton",
       "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 4,
+      "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 8,
-      "source": "U guess: revive count is bounded by skill level and corpses, skills.txt params not read; capSeen finds the real cap live"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [
@@ -779,20 +779,20 @@
       "kind": "skeleton",
       "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 4,
+      "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 8,
-      "source": "U guess: revive count is bounded by skill level and corpses, skills.txt params not read; capSeen finds the real cap live"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [
@@ -906,20 +906,20 @@
       "kind": "skeleton",
       "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 4,
+      "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 8,
-      "source": "U guess: revive count is bounded by skill level and corpses, skills.txt params not read; capSeen finds the real cap live"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [
@@ -1509,20 +1509,20 @@
       "kind": "skeleton",
       "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 4,
+      "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 8,
-      "source": "U guess: revive count is bounded by skill level and corpses, skills.txt params not read; capSeen finds the real cap live"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [
@@ -2570,20 +2570,20 @@
       "kind": "skeleton",
       "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 72 (Raise Skeleton): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
-      "max": 4,
+      "max": 12,
       "curve": "step3",
-      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 82 (Raise Skeletal Mage): petmax `(lvl < 4) ?lvl:(2+lvl/3)`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 12; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
       "kind": "revive",
-      "max": 8,
-      "source": "U guess: revive count is bounded by skill level and corpses, skills.txt params not read; capSeen finds the real cap live"
+      "max": 30,
+      "source": "V extracted Skills.txt (md5 7babf899d415889834d90f02d61834b1) line 97 (Revive): petmax `lvl`; evaluated at skill level 30 = hard 20 + 10 gear (owner decision 2026-12-15, a choice and not a Skills.txt field), so 30; capSeen still finds the real cap live"
      }
     ],
     "curses": [
