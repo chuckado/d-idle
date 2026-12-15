@@ -17,6 +17,8 @@ card: "necrodefault"
 branch: agent/tablesplan
 lane: next
 verified: U
+partial: true
+partial_reason: "the files the work needs are outside owns (see result); the coordinator widens owns or splits a wiring card"
 result: "partial, not merged, not verified live: TestDefaultTablesAndOptIns pins necromancer_summoner_normal30 as default and necromancer_leveling_normal30 as opt-in (plus the Sorceress pair), decision and V probes recorded in the test comment; the build tag text (box 2) needs the mirror docs/plan/data/build-necromancer_summoner_normal30.json too (TestPlanDataMirror), which is outside owns; no row change"
 owns:
   - "internal/plandata/"

@@ -17,6 +17,8 @@ card: "drudefault"
 branch: agent/tablesplan
 lane: next
 verified: U
+partial: true
+partial_reason: "the files the work needs are outside owns (see result); the coordinator widens owns or splits a wiring card"
 result: "partial, not merged, not verified live: plandata part done (druid_fire_normal30-v2 (rows 17, 18; Fissure 17 points) file, selector self-registration, catalog entry, plandata tests green); the freshBuild entry and the files other packages need for any new table (leveler/build.go, gear/gear.go buildNames, buildlint allowlist, combat tablerotations golden, buildfile share_test, reach known_flags) are outside owns and wait for a widened card"
 owns:
   - "internal/plandata/"
