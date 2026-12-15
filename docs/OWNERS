@@ -152,6 +152,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/  credit-runner  boardd
+backlog/tasks/  credit-runner  boarde
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/  credit-runner  verifysweep2
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -629,7 +630,6 @@ docs/probes/barbarian-levers-2026-12-06.md  live-agent  barbsmelevers
 docs/probes/belt-refill-2026-12-05.md  credit-runner  beltrefill
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
-docs/probes/classorder1.md  user  classorder1
 docs/probes/council-follow-up-2026-12-11.md  credit-runner  councilfollow
 docs/probes/council-rounds-final-verification-2026-12-11.md  credit-runner  councilverify3
 docs/probes/council-rounds-reverification-2026-12-11.md  credit-runner  councilverify2

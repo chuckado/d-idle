@@ -649,6 +649,7 @@
 | uiworkflow | proposed | - | `.github/workflows/didle-release.yml` | - |
 | boardd | proposed | - | `backlog/tasks/` | - |
 | uiworkflow2 | proposed | - | `.github/workflows/didle-release.yml` | - |
+| boarde | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -683,7 +684,6 @@
 | fid-lowvalue | deferred | - | `docs/probes/fid/fid-lowvalue.md` | - |
 | ckptlive | proposed | - | `docs/probes/checkpoint-live-drill.md` | - |
 | flipwave2 | proposed | - | `docs/probes/flipwave2.md` | - |
-| classorder1 | proposed | - | `docs/probes/classorder1.md` | - |
 
 ### Gates
 - contract [act1-campaign](../contracts/act1-campaign.md): 9 requirements
@@ -707,7 +707,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8e58d3d85 12-14 23:54 `Merge agent/board-20261214e: Merge branch 'main' into board-20261214e` (board-20261214e)
 - d0b355f38 12-14 23:53 `Merge agent/capbot-close: Merge branch 'main' into capbot-close` (capbot-close)
+- ad6284179 12-14 23:52 `Merge branch 'main' into board-20261214e` (-)
 - dd09e236a 12-14 23:52 `Merge branch 'main' into capbot-close` (-)
 - 3d174e8be 12-14 23:52 `Merge agent/uiworkflow2: uiworkflow2: card` (uiworkflow2)
 - 5ae93ba3f 12-14 23:42 `Merge agent/board-20261214d: board: boardd card carries the batch` (board-20261214d)
@@ -715,6 +717,4 @@
 - 5ff5511c2 12-14 23:32 `Merge branch 'main' into uiworkflow` (-)
 - 7942fc02d 12-14 23:32 `Merge agent/cicheck: cicheck: run areas manifest check in hygiene, ops-link-test in scripts.sh` (cicheck)
 - 3d5c86609 12-14 23:15 `Merge agent/closec: Merge branch 'main' into closec` (closec)
-- e3ee772b8 12-14 23:14 `Merge branch 'main' into closec` (-)
-- a34e7b19b 12-14 23:09 `Merge agent/goldenslinux: goldens-linux: mark box 3 partial` (goldenslinux)
 <!-- statusgen:end -->

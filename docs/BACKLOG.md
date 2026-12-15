@@ -3125,6 +3125,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - boardd: record areadec-06, unblock the player-question cards (TASK-74530, merged 2026-12-14, acceptance 1 of 1): Verified offline, not live. areadec-06 Done (blocking now); cards 2345-2351 lane next. <!--sg:agent/board-20261214d-->
 - uiworkflow2: fix job-level runner context in ui-mac (didle-release.yml) (TASK-74531, merged 2026-12-14, acceptance 1 of 1): fixed: FLUTTER_ROOT set inside the step from RUNNER_TEMP; actionlint clean; not run in CI. <!--sg:agent/uiworkflow2-->
 - capbotrule: the bot''s skill legality matches game.exe (clvl >= reqlevel + points held) (TASK-41201, merged 2026-12-14, acceptance 2 of 2): skilltree.CanAdd/lockedBy, agency Validate/CanAdd, leveler DBRule (the plan) and points docs/tests now use game.exe's rule clvl >= reqlevel + points held (V run decomp71), tests for Paladin (Blessed Hammer) and Sorceress (Fire Ball). ... <!--sg:agent/capbot-close-->
+- boarde: record the class order (classorder1) (TASK-74532, merged 2026-12-14, acceptance 1 of 1): Verified offline, not live. classorder1 Done with the owner order. <!--sg:agent/board-20261214e-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
