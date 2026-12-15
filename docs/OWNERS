@@ -1025,7 +1025,6 @@ internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
-internal/bot/leanfar_test.go  credit-runner  leanloop
 internal/bot/leveling.go  credit-runner  act2sancgate
 internal/bot/leveling.go  credit-runner  earnedrogue
 internal/bot/leveling.go  credit-runner  farmgates
@@ -1077,7 +1076,6 @@ internal/bot/plan_gate_test.go  credit-runner  act2rerun
 internal/bot/plan_gate_test.go  credit-runner  act2sancgate
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playeraction.go  credit-runner  earned-rogue2
-internal/bot/povertyfarm.go  credit-runner  leanloop
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard.go  credit-runner  smithbudget
@@ -1088,7 +1086,6 @@ internal/bot/resource.go  credit-runner  act2sancgate
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/resource.go  credit-runner  earned-rogue2
 internal/bot/resource.go  credit-runner  farmgates
-internal/bot/resource.go  credit-runner  leanloop
 internal/bot/resource.go  credit-runner  w-mercprice
 internal/bot/respec.go  credit-runner  planrespecgold
 internal/bot/respec.go  credit-runner  respecdriver

@@ -1,10 +1,11 @@
 ---
 id: TASK-59908
 title: 'leanloop: a lean hero from clvl 13 farms far-below areas'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:42:00Z'
+updated_date: '2026-12-15T20:59:00Z'
 labels:
   - bot
   - bot-fix

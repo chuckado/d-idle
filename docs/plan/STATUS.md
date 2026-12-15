@@ -220,7 +220,6 @@
 | stall2 | proposed | - | `docs/probes/recert-stall-diagnosis-2026-12-11.md` | - |
 | timebudget | proposed | - | `docs/probes/recert-time-budget-2026-12-11.md` | - |
 | aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
-| leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
 | imbueverify | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | bandfix | proposed | - | `internal/plandata/farmband.json`<br>`internal/bot/plan_farmband_late_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/plandata/farmband.go` | - |
 | workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
