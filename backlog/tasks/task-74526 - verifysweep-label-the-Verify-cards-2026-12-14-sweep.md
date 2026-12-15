@@ -1,10 +1,11 @@
 ---
 id: TASK-74526
 title: 'verifysweep2: label the Verify cards (2026-12-14 sweep)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T03:56:00Z'
+updated_date: '2026-12-15T22:38:00Z'
 labels:
   - docs
   - chore

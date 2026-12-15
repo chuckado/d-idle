@@ -296,7 +296,6 @@
 | goldenslinux | proposed | - | `ui/test/goldens/linux`<br>`ui/test/golden_guard.dart` | - |
 | areascheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_areascheck.sh` | - |
 | lanelinktest | proposed | - | `tools/ci/scripts.sh` | - |
-| verifysweep2 | proposed | - | `backlog/tasks/` | - |
 | nightprep | proposed | - | `tools/night.sh`<br>`tools/night_test.sh` | - |
 | wirelines | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py` | - |
 | necrodefault | proposed | - | `internal/plandata/` | - |
