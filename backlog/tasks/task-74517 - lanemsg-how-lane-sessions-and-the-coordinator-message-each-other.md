@@ -1,0 +1,35 @@
+---
+id: TASK-74517
+title: 'lanemsg: how lane sessions and the coordinator message each other'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-15T02:40:00Z'
+labels:
+  - docs
+  - chore
+  - lane-ops
+milestone: m-10
+dependencies: []
+priority: medium
+ordinal: 68804000
+card: "lanemsg"
+branch: agent/lanemsg
+lane: next
+verified: U
+owns:
+  - "lanes/MESSAGING.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 lanes/MESSAGING.md exists, 40 lines or fewer, consistent with lanes/ui/CLAUDE.md
+<!-- AC:END -->
