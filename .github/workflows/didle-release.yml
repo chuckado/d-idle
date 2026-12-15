@@ -92,10 +92,9 @@ jobs:
   # but the runner is up anyway and the binaries are then signed where they are built). Nothing here is signed with a
   # real key and nothing is published: the archive goes to the `build` job, which adds it to the manifest.
   mac:
-    needs: [ref, ui-mac, ffmpeg-mac]
-    # ui-mac and ffmpeg-mac are skipped unless the UI is on: a skipped need must not skip `mac`, hence !cancelled(). Their own
-    # result is NOT tested here (continue-on-error jobs may report success after a failure, U): the step "Require the UI inputs"
-    # and the artifact download decide, and only when DIDLE_UI_PACK is true.
+    needs: [ref]
+    # No edge to ui-mac or ffmpeg-mac: a static edge would hold this job behind a macOS runner queue with DIDLE_UI_PACK off. With the pack
+    # on, the step "Require the UI inputs" waits for them and checks their result.
     if: ${{ !cancelled() && needs.ref.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac) }}
     runs-on: macos-15
     timeout-minutes: 30
@@ -175,12 +174,26 @@ jobs:
       - name: Require the UI inputs (DIDLE_UI_PACK)
         if: ${{ vars.DIDLE_UI_PACK == 'true' }}
         env:
-          UI_MAC_RESULT: ${{ needs['ui-mac'].result }}
-          FFMPEG_MAC_RESULT: ${{ needs['ffmpeg-mac'].result }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          [ "$UI_MAC_RESULT" = success ] || { echo "DIDLE_UI_PACK is on but job ui-mac is $UI_MAC_RESULT" >&2; exit 1; }
-          [ "$FFMPEG_MAC_RESULT" = success ] || { echo "DIDLE_UI_PACK is on but job ffmpeg-mac is $FFMPEG_MAC_RESULT" >&2; exit 1; }
+          # No `needs` edge to the UI jobs (a static edge would make this job wait for a macOS runner even with the pack off, dry run 3):
+          # wait here on the run's own job list, only when the pack is on. Fails loudly on any job that is not a success.
+          deadline=$(( $(date +%s) + 1200 ))
+          appear=$(( $(date +%s) + 300 ))
+          for j in ui-mac ffmpeg-mac; do
+            while :; do
+              row=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" --jq ".jobs[] | select(.name == \"$j\") | .status + \" \" + (.conclusion // \"-\")" 2>/dev/null) || row=""
+              case "$row" in
+                "completed success") break ;;
+                completed*) echo "DIDLE_UI_PACK is on but job $j finished as: $row" >&2; exit 1 ;;
+              esac
+              now=$(date +%s)
+              if [ -z "$row" ] && [ "$now" -gt "$appear" ]; then echo "DIDLE_UI_PACK is on but job $j never appeared in this run" >&2; exit 1; fi
+              if [ "$now" -gt "$deadline" ]; then echo "DIDLE_UI_PACK is on but job $j did not finish in time (last state: ${row:-none})" >&2; exit 1; fi
+              sleep 20
+            done
+          done
 
       - name: Download the UI app (DIDLE_UI_PACK)
         if: ${{ vars.DIDLE_UI_PACK == 'true' }}
@@ -400,9 +413,9 @@ jobs:
           retention-days: 14
 
   build:
-    needs: [ref, mac, mac-sign, ui-linux]
+    needs: [ref, mac, mac-sign]
     # `mac` is skipped when macOS is off: that must not skip the build. A failed mac job (when it ran) stops the release.
-    # ui-linux is skipped unless the UI is on; its result is not tested here: the step "Require the UI inputs" does, only with DIDLE_UI_PACK.
+    # No edge to ui-linux (see mac): the step "Require the UI inputs" waits for it and checks its result, only with DIDLE_UI_PACK.
     if: ${{ !cancelled() && needs.ref.result == 'success' && vars.DIDLE_RELEASE_ENABLED == 'true' && needs.mac.result != 'failure' && needs['mac-sign'].result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -530,10 +543,26 @@ jobs:
       - name: Require the UI inputs (DIDLE_UI_PACK)
         if: ${{ vars.DIDLE_UI_PACK == 'true' }}
         env:
-          UI_LINUX_RESULT: ${{ needs['ui-linux'].result }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          [ "$UI_LINUX_RESULT" = success ] || { echo "DIDLE_UI_PACK is on but job ui-linux is $UI_LINUX_RESULT" >&2; exit 1; }
+          # No `needs` edge to the UI jobs (a static edge would make this job wait for a macOS runner even with the pack off, dry run 3):
+          # wait here on the run's own job list, only when the pack is on. Fails loudly on any job that is not a success.
+          deadline=$(( $(date +%s) + 2400 ))
+          appear=$(( $(date +%s) + 300 ))
+          for j in ui-linux; do
+            while :; do
+              row=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" --jq ".jobs[] | select(.name == \"$j\") | .status + \" \" + (.conclusion // \"-\")" 2>/dev/null) || row=""
+              case "$row" in
+                "completed success") break ;;
+                completed*) echo "DIDLE_UI_PACK is on but job $j finished as: $row" >&2; exit 1 ;;
+              esac
+              now=$(date +%s)
+              if [ -z "$row" ] && [ "$now" -gt "$appear" ]; then echo "DIDLE_UI_PACK is on but job $j never appeared in this run" >&2; exit 1; fi
+              if [ "$now" -gt "$deadline" ]; then echo "DIDLE_UI_PACK is on but job $j did not finish in time (last state: ${row:-none})" >&2; exit 1; fi
+              sleep 20
+            done
+          done
 
       - name: Download the Linux UI bundle (DIDLE_UI_PACK)
         if: ${{ vars.DIDLE_UI_PACK == 'true' }}
@@ -952,7 +981,7 @@ jobs:
     needs: ref
     if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_UI_MAC == 'true' || (vars.DIDLE_UI_PACK == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac))) }}
     continue-on-error: true
-    runs-on: macos-15
+    runs-on: [self-hosted, macOS, ARM64, labmac]
     timeout-minutes: 45
     permissions:
       contents: read
@@ -970,7 +999,9 @@ jobs:
           if [ -n "$(git -C "$FLUTTER_ROOT" status --porcelain)" ]; then echo "SDK git checkout has local changes" >&2; exit 1; fi
           echo "$FLUTTER_ROOT/bin" >> "$GITHUB_PATH"
       - name: CocoaPods (media_kit runs pod install; docs/ui-build.md)
-        run: pod --version || brew install cocoapods
+        run: |
+          set -eu
+          pod --version || { echo "CocoaPods missing on the lab runner" >&2; exit 1; }
       - name: Pins (SDK commit, pubspec.lock hash, media_kit versions, pub get --enforce-lockfile)
         run: |
           set -eu
