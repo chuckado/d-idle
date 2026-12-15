@@ -1018,6 +1018,7 @@ docs/ui-build.md  credit-runner  uisec2
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
+docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-linux-build.md  credit-runner  uilinux2
 docs/ui-rc.md  credit-runner  decisions-apply
@@ -1974,6 +1975,7 @@ tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  lanesfix
+tools/lanes/lanes.tsv  credit-runner  laneui-claude
 tools/lib/portable.sh  credit-runner  portable
 tools/lib/portable.sh  credit-runner  portable2
 tools/lib/portable_test.sh  credit-runner  portable
@@ -2203,6 +2205,7 @@ ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
 ui/CLAUDE.md  credit-runner  laneui-claude
 ui/DEPENDENCIES.md  credit-runner  h264prod-app
+ui/DEPENDENCIES.md  credit-runner  uialsa
 ui/DEPENDENCIES.md  credit-runner  uideps
 ui/DEPENDENCIES.md  credit-runner  uidepsfix
 ui/DEPENDENCIES.md  credit-runner  uifixes
@@ -2392,10 +2395,12 @@ ui/macos/Runner.xcodeproj/project.pbxproj  credit-runner  h264prod-app
 ui/macos/Runner.xcworkspace/contents.xcworkspacedata  credit-runner  h264prod-app
 ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.lock  credit-runner  h264prod-app
+ui/pubspec.lock  credit-runner  uialsa
 ui/pubspec.lock  credit-runner  uilinux2
 ui/pubspec.lock  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  h264prod-app
+ui/pubspec.yaml  credit-runner  uialsa
 ui/pubspec.yaml  credit-runner  uifixes
 ui/pubspec.yaml  credit-runner  uilicense
 ui/pubspec.yaml  credit-runner  uilinux2
@@ -2544,6 +2549,7 @@ ui/test/wire_support.dart  credit-runner  uiquests
 ui/test/wire_test.dart  credit-runner  flsettings
 ui/test/wire_test.dart  credit-runner  uiports
 ui/test/wire_test.dart  credit-runner  uiquests
+ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  flgates2
 ui/tools  credit-runner  uiwindow
 ui/tools/  credit-runner  uigates
