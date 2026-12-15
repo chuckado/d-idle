@@ -230,7 +230,6 @@
 | roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
 | waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
 | probes | proposed | - | `internal/bot/roadprobe.go`<br>`internal/bot/roadprobe_test.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/loop.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/runner.go` | - |
-| orderflake | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
 | tapseeds | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | orderproof | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
 | wroughtdoc | proposed | - | `docs/process/wrought-host-2026-12-11.md` | - |

@@ -1,10 +1,11 @@
 ---
 id: TASK-67601
 title: 'orderflake: stop the order-queue wire test racing its TempDir cleanup'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:04:00Z'
+updated_date: '2026-12-15T21:09:00Z'
 labels:
   - bot
   - bug

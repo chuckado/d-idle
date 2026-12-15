@@ -262,7 +262,6 @@ cmd/d2bot/d2dbackend_test.go  credit-runner  timingwave2
 cmd/d2bot/d2dwire.go  credit-runner  stageportalfix
 cmd/d2bot/etherwire_test.go  credit-runner  timingwave2
 cmd/d2bot/ladder.go  credit-runner  h264prod-go
-cmd/d2bot/ladder.go  credit-runner  orderflake
 cmd/d2bot/ladder.go  credit-runner  orderproof
 cmd/d2bot/ladder.go  credit-runner  uigo
 cmd/d2bot/ladder_h264_test.go  credit-runner  h264prod-go
@@ -304,7 +303,6 @@ cmd/d2bot/task.go  credit-runner  act2sailgate
 cmd/d2bot/task_test.go  credit-runner  act2sailgate
 cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
-cmd/d2bot/unlockwire_test.go  credit-runner  orderflake
 cmd/d2bot/unlockwire_test.go  credit-runner  orderproof
 cmd/d2drill/portal_copy.go  credit-runner  stageportalfix
 cmd/d2dview/fps_test.go  credit-runner  uigo
