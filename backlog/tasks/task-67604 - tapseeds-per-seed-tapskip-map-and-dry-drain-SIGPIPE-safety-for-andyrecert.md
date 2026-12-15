@@ -1,10 +1,11 @@
 ---
 id: TASK-67604
 title: 'tapseeds: per-seed tapskip map and dry-drain SIGPIPE safety for andyrecert'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:29:00Z'
+updated_date: '2026-12-15T21:09:00Z'
 labels:
   - ops
   - chore

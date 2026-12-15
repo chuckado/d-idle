@@ -1757,10 +1757,8 @@ tools/night_test.sh  credit-runner  nightproof
 tools/preflight-local.sh  credit-runner  redfix
 tools/provingground/andyrecert.py  credit-runner  w-barb019d
 tools/provingground/andyrecert.sh  credit-runner  nightharden
-tools/provingground/andyrecert.sh  credit-runner  tapseeds
 tools/provingground/andyrecert.sh  credit-runner  w-barb019d
 tools/provingground/andyrecert_drain_test.sh  credit-runner  nightharden
-tools/provingground/andyrecert_drain_test.sh  credit-runner  tapseeds
 tools/provingground/andyrecert_test.py  credit-runner  w-barb019d
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagefix
