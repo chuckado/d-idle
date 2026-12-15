@@ -14,12 +14,11 @@ dependencies: []
 priority: medium
 ordinal: 68806000
 card: "areascheck"
-branch: agent/areascheck
+branch: agent/cicheck
 lane: next
-verified: U
-partial: true
-partial_reason: "card created ahead of the work; not started"
-result: "not started: card created ahead of the work"
+verified: V
+result: "merged, offline only: check.sh hygiene runs go test ./tools/areas (manifest vs lanes.tsv); tools/ci/test_areascheck.sh shows a mismatching row fails it"
+evidence: "bash tools/ci/test_areascheck.sh prints ok: areascheck; the check is green on main"
 owns:
   - "tools/ci/check.sh"
   - "tools/ci/test_areascheck.sh"
@@ -36,6 +35,6 @@ Why: main went red because areavault-knobs put internal/env/tuning_vault.go in a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 check.sh hygiene step runs the areas and lanes.tsv consistency check
-- [ ] #2 A test shows a deliberate lanes.tsv row mismatch fails tools/ci/check.sh --hygiene-only
+- [x] #1 check.sh hygiene step runs the areas and lanes.tsv consistency check
+- [x] #2 A test shows a deliberate lanes.tsv row mismatch fails tools/ci/check.sh --hygiene-only
 <!-- AC:END -->
