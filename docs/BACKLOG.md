@@ -3112,6 +3112,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - uibuilddoc: docs/ui-build.md says the ffmpeg manifest pins url; it now records a source pin (TASK-74518, merged 2026-12-14, acceptance 1 of 1): docs/ui-build.md line 59 and the owner step (1) describe the source pin; checked against release/macos/ffmpeg.manifest on agent/ui110e (not yet on main). Docs only. <!--sg:agent/uibuilddoc-->
 - wirepin2: pin the richer fixture paths in the shape goldens (TASK-74519, merged 2026-12-14, acceptance 0 of 3): not started: card created ahead of the work <!--sg:agent/wirepin2-->
 - uiwirecheck-empty: empty ui/tools/wirecheck_known.txt (TASK-74520, merged 2026-12-14, acceptance 0 of 2): not started: card created ahead of the work <!--sg:agent/uiwirecheck-empty-->
+- uiwirecheck: the client''s recorded replies must fit the server''s shape goldens (TASK-74482, merged 2026-12-14, acceptance 3 of 3): wirecheck.py + test + check.sh hygiene hook; verified offline, not live. The goldens are a floor (idle-rig shapes) and the live fixtures are richer: 239 fixture paths are not pinned yet and are ratcheted in ui/tools/wirecheck_known.txt (new gaps fail, none ... <!--sg:agent/uiwirecheck-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

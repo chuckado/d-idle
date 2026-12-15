@@ -614,7 +614,7 @@
 | vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
 | laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md`<br>`tools/lanes/lanes.tsv` | - |
-| uiwirecheck | queued | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
+| uiwirecheck | queued | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh`<br>`ui/tools/wirecheck_known.txt` | - |
 | coordrunbook | proposed | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
 | uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
 | laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
@@ -700,6 +700,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 336fc2d32 12-14 22:10 `Merge agent/uiwirecheck: Merge branch 'main' into uiwirecheck` (uiwirecheck)
+- 0d48fc3e1 12-14 22:08 `Merge branch 'main' into uiwirecheck` (-)
 - b822dbb3d 12-14 22:07 `Merge agent/uiwirecheck-empty: Merge branch 'main' into uiwirecheck-empty` (uiwirecheck-empty)
 - 002e7c2cb 12-14 22:06 `Merge agent/wirepin2: Merge branch 'main' into wirepin2` (wirepin2)
 - ba2042d32 12-14 22:06 `Merge agent/uibuilddoc: uibuilddoc: ui-build.md describes the ffmpeg manifest as a source pin` (uibuilddoc)
@@ -708,6 +710,4 @@
 - 429fc6fd4 12-14 22:03 `Merge branch 'main' into wirepin2` (-)
 - d0cf4b81f 12-14 22:03 `Merge branch 'main' into lanemsg` (-)
 - 0801bdd5b 12-14 21:42 `Merge agent/ui110e: Merge branch 'main' into ui110e` (ui110e)
-- 07f090d95 12-14 21:42 `Merge agent/ui110a: Merge branch 'main' into ui110a` (ui110a)
-- 2663b2b98 12-14 21:42 `Merge agent/ui110b: Merge branch 'main' into ui110b` (ui110b)
 <!-- statusgen:end -->
