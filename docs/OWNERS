@@ -536,7 +536,6 @@ docs/epics/epic-normal.md  live-agent  epic-normal
 docs/ffmpeg-packaging.md  credit-runner  h264prod-go
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
-docs/items.md  credit-runner  mercprice
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  bosscap
 docs/knobs.md  credit-runner  bosscapneeds
@@ -876,9 +875,6 @@ docs/research/mac-ffmpeg-ci-step-2026-12-14.md  credit-runner  ui110e
 docs/research/mac-ffmpeg-pin-options-2026-12-14.md  credit-runner  ui110d
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/marionette-trial-2026-12-13.md  credit-runner  uimarionette
-docs/research/merc-and-sellprompt-2026-12-10.md  credit-runner  mercprice
-docs/research/merc-hire-price-correction-2026-12-11.md  credit-runner  mercprice
-docs/research/merc-player-managed-spec-2026-12-10.md  credit-runner  mercprice
 docs/research/merge-queue-reread-2026-12-14.md  credit-runner  mqreread
 docs/research/merge-queue-review-2026-12-13.md  credit-runner  mqreview
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
@@ -931,7 +927,6 @@ docs/standalone-quickstart.md  credit-runner  ui110-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity
-docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  h264prod-sign
 docs/ui-build.md  credit-runner  uipubclean
 docs/ui-build.md  credit-runner  uisdk

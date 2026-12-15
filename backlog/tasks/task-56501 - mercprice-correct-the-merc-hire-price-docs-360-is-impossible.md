@@ -1,11 +1,11 @@
 ---
 id: TASK-56501
 title: 'mercprice: correct the merc hire price docs (360 is impossible)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T06:31:00Z'
-updated_date: '2026-12-11T06:34:00Z'
+updated_date: '2026-12-15T20:53:00Z'
 labels:
   - docs
   - research
