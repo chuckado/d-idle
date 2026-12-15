@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fixtures.dart';
 import 'vault_actions_test.dart' show FakeActions;
+import 'golden_guard.dart';
 
 int _crc(List<int> b) {
   var c = 0xFFFFFFFF;
@@ -328,9 +329,7 @@ void main() {
       expect(find.byKey(const ValueKey('stack-7')), findsOneWidget);
       await expectLater(
         find.byType(VaultPanel),
-        matchesGoldenFile(
-          'goldens/${Platform.operatingSystem}/vault_tabs_grid.png',
-        ),
+        osGolden('goldens/${Platform.operatingSystem}/vault_tabs_grid.png'),
       );
     },
   );

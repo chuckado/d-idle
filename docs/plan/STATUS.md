@@ -614,8 +614,8 @@
 | vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
 | laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md`<br>`tools/lanes/lanes.tsv` | - |
-| uiwirecheck | queued | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
-| coordrunbook | proposed | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
+| uiwirecheck | queued | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh`<br>`ui/tools/wirecheck_known.txt` | - |
+| coordrunbook | in-progress | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
 | uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
 | laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
 | lane2-api | proposed | - | `lanes/api/` | - |
@@ -638,6 +638,12 @@
 | ui110-pins | proposed | - | `release/ui-pins.json`<br>`tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
 | ui110d | in-progress | - | `docs/research/mac-ffmpeg-pin-options-2026-12-14.md` | - |
 | ui110e | proposed | - | `release/macos/ffmpeg.manifest`<br>`tools/ffmpeg-pin-check.sh`<br>`tools/ffmpeg-pin-check_test.sh`<br>`docs/research/mac-ffmpeg-ci-step-2026-12-14.md` | - |
+| lanemsg | proposed | - | `lanes/MESSAGING.md` | - |
+| uibuilddoc | proposed | - | `docs/ui-build.md` | - |
+| wirepin2 | proposed | - | `internal/watch/testdata/contract/`<br>`internal/watch/contract_test.go` | - |
+| uiwirecheck-empty | proposed | - | `ui/tools/wirecheck_known.txt` | - |
+| uitest23 | proposed | - | `docs/ui-linux-build.md`<br>`ui/test` | - |
+| uivaultclose | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/a11y_test.dart` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -696,14 +702,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0801bdd5b 12-14 21:42 `Merge agent/ui110e: Merge branch 'main' into ui110e` (ui110e)
-- 07f090d95 12-14 21:42 `Merge agent/ui110a: Merge branch 'main' into ui110a` (ui110a)
-- 2663b2b98 12-14 21:42 `Merge agent/ui110b: Merge branch 'main' into ui110b` (ui110b)
-- b0ac59967 12-14 21:39 `Merge branch 'main' into ui110e` (-)
-- 57182c04d 12-14 21:39 `Merge branch 'main' into ui110a` (-)
-- 39811cb6d 12-14 21:39 `Merge branch 'main' into ui110b` (-)
-- 752ed01da 12-14 21:39 `Merge agent/ui110d: Merge branch 'main' into ui110d` (ui110d)
-- 60807f351 12-14 21:37 `Merge branch 'main' into ui110d` (-)
-- 69e59ba13 12-14 21:34 `Merge agent/ui110c: Merge branch 'main' into ui110c` (ui110c)
-- e650afe3c 12-14 21:32 `Merge branch 'main' into ui110c` (-)
+- f8fe4941f 12-14 22:15 `Merge agent/lanecoord: Merge branch 'main' into lanecoord` (lanecoord)
+- 20543e7a6 12-14 22:14 `Merge branch 'main' into lanecoord` (-)
+- c2ea5ca5b 12-14 22:10 `Merge agent/uivaultclose: Merge branch 'main' into uivaultclose` (uivaultclose)
+- 29a4c38e9 12-14 22:10 `Merge agent/uitest23: Merge branch 'main' into uitest23` (uitest23)
+- 336fc2d32 12-14 22:10 `Merge agent/uiwirecheck: Merge branch 'main' into uiwirecheck` (uiwirecheck)
+- 6cbce73b6 12-14 22:08 `Merge branch 'main' into uivaultclose` (-)
+- 910883d84 12-14 22:08 `Merge branch 'main' into uitest23` (-)
+- 0d48fc3e1 12-14 22:08 `Merge branch 'main' into uiwirecheck` (-)
+- b822dbb3d 12-14 22:07 `Merge agent/uiwirecheck-empty: Merge branch 'main' into uiwirecheck-empty` (uiwirecheck-empty)
+- 002e7c2cb 12-14 22:06 `Merge agent/wirepin2: Merge branch 'main' into wirepin2` (wirepin2)
 <!-- statusgen:end -->

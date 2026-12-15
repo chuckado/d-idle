@@ -1021,6 +1021,7 @@ docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity
 docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  h264prod-sign
+docs/ui-build.md  credit-runner  uibuilddoc
 docs/ui-build.md  credit-runner  uipubclean
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisec2
@@ -1031,6 +1032,7 @@ docs/ui-linux-build.md  credit-runner  ui110a
 docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-linux-build.md  credit-runner  uilinux2
+docs/ui-linux-build.md  credit-runner  uitest23
 docs/ui-rc.md  credit-runner  decisions-apply
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uirc2
@@ -1803,6 +1805,7 @@ internal/watch/capture.go  credit-runner  uigo
 internal/watch/charactersapi.go  credit-runner  apisse
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/contract_test.go  credit-runner  apicontract
+internal/watch/contract_test.go  credit-runner  wirepin2
 internal/watch/events_resume_test.go  credit-runner  apifields
 internal/watch/events_resume_test.go  credit-runner  apiresume
 internal/watch/events_resume_test.go  credit-runner  h264prod-go
@@ -1852,6 +1855,7 @@ internal/watch/testdata/config.json  credit-runner  apisse
 internal/watch/testdata/config.json  credit-runner  h264prod-go
 internal/watch/testdata/contract  credit-runner  h264prod-go
 internal/watch/testdata/contract/  credit-runner  apicontract
+internal/watch/testdata/contract/  credit-runner  wirepin2
 internal/watch/testdata/glance/*  credit-runner  uigo
 internal/watch/testdata/quests/  credit-runner  act34auto
 internal/watch/testdata/routes.tsv  credit-runner  routetable
@@ -1878,6 +1882,7 @@ internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/vault.js  credit-runner  w-tidy1
 internal/watch/web/vault.json  credit-runner  w-tidy1
 lanes/  credit-runner  laneui-claude
+lanes/MESSAGING.md  credit-runner  lanemsg
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
 lanes/coordinator/  credit-runner  coordrunbook
@@ -2351,6 +2356,7 @@ ui/lib/panels/vault.dart  credit-runner  uipolish2
 ui/lib/panels/vault.dart  credit-runner  uipolish3
 ui/lib/panels/vault.dart  credit-runner  uiqafix
 ui/lib/panels/vault.dart  credit-runner  uivaultart
+ui/lib/panels/vault.dart  credit-runner  uivaultclose
 ui/lib/panels/vault.dart  credit-runner  vaultdetail
 ui/lib/panels/vault.dart  credit-runner  vaultglow
 ui/lib/panels/vault_actions.dart  credit-runner  uipolish2
@@ -2424,8 +2430,10 @@ ui/pubspec.yaml  credit-runner  uilinux2
 ui/pubspec.yaml  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uifixes
+ui/test  credit-runner  uitest23
 ui/test/  credit-runner  uireal
 ui/test/a11y_test.dart  credit-runner  uifocus
+ui/test/a11y_test.dart  credit-runner  uivaultclose
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/actions_test.dart  credit-runner  uiact
 ui/test/alerts_test.dart  credit-runner  flalerts
@@ -2591,4 +2599,5 @@ ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uisec2
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 ui/tools/verify_pubcache.py  credit-runner  uipubclean
+ui/tools/wirecheck_known.txt  credit-runner  uiwirecheck-empty
 # END GENERATED OWNERS
