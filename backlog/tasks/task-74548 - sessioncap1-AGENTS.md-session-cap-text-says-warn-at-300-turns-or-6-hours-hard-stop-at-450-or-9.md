@@ -17,6 +17,7 @@ no_milestone: "owner rule text change"
 branch: agent/sessioncap
 lane: next
 verified: U
+result: "AGENTS.md and lanes/coordinator/CLAUDE.md updated; text only, nothing to verify live"
 owns:
   - "AGENTS.md"
   - "lanes/coordinator/CLAUDE.md"
@@ -32,5 +33,5 @@ Why: owner 2026-12-15 changed the session-cap hook to warn at 300 turns or 6 hou
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 AGENTS.md session line and lanes/coordinator/CLAUDE.md line 45 say: warn at 300 turns or 6 hours, hard stop (launch refused) at 450 turns or 9 hours; handoff stays the last act
+- [x] #1 AGENTS.md session line and lanes/coordinator/CLAUDE.md line 45 say: warn at 300 turns or 6 hours, hard stop (launch refused) at 450 turns or 9 hours; handoff stays the last act
 <!-- AC:END -->

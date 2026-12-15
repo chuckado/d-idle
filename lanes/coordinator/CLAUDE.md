@@ -42,4 +42,4 @@ You manage the board. You never edit code, tests, tools, workflows or lane docs:
 - The pilot record `docs/probes/lane-pilot-ui.md` (card uipilot, when present) is written from git history and the queue log only: counts, dates, restarts. No remembered numbers.
 
 ## End of session
-- Write the handoff file: five headings (running now, in the queue, waiting on the owner, next three per lane, not finished), at most 40 lines, pointers not content. Cap: 300 turns or 6 hours; the handoff is the last act.
+- Write the handoff file: five headings (running now, in the queue, waiting on the owner, next three per lane, not finished), at most 40 lines, pointers not content. Warn at 300 turns or 6 hours, hard stop at 450 turns or 9 hours; the handoff is the last act.
