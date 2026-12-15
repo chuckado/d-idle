@@ -666,6 +666,7 @@
 | ui110packlinux | proposed | - | `cmd/didlepack/` | - |
 | laneopsdoc | proposed | - | `lanes/ops/CLAUDE.md` | - |
 | backlogsize | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
+| dryrunref | proposed | - | `docs/research/dryrun-ref-workflow-patch-2026-12-15.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -723,6 +724,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0ea7a8052 12-15 14:10 `Merge agent/dryrunref: Merge branch 'main' into dryrunref` (dryrunref)
+- 1a7c22705 12-15 14:08 `Merge branch 'main' into dryrunref` (-)
 - c33713e1e 12-15 14:06 `Merge agent/wirechecksize: ci: run test_checksize.sh from scripts.sh (TASK-74565)` (wirechecksize)
 - d45846a93 12-15 13:55 `Merge agent/packlinux: Merge branch 'main' into packlinux` (packlinux)
 - f36ca53a0 12-15 13:54 `Merge branch 'main' into packlinux` (-)
@@ -731,6 +734,4 @@
 - 1039dc1e9 12-15 13:26 `Merge agent/laneopsdoc: laneopsdoc: lanes/ops/CLAUDE.md, the lane file for the ops lane lead` (laneopsdoc)
 - 6ec362b26 12-15 10:49 `Merge agent/msgrule: Merge branch 'main' into msgrule` (msgrule)
 - b562b0477 12-15 10:48 `Merge branch 'main' into msgrule` (-)
-- bbe0fbed4 12-15 10:44 `Merge agent/hashpin: hashpinops: mark the card partial until the drain cases can run` (hashpin)
-- 78012ef9b 12-15 10:19 `Merge agent/stagefix2: Merge branch 'main' into stagefix2` (stagefix2)
 <!-- statusgen:end -->
