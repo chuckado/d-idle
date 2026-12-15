@@ -2005,6 +2005,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `archive/`
 
 - [BACKLOG-2026-10-30.md](archive/BACKLOG-2026-10-30.md): Archived 2026-10-31 (doctrim): the backlog as of 2026-10-30 evening, before the trim. Done items were not...
+- [BACKLOG-merged-2026-11-02.md](archive/BACKLOG-merged-2026-11-02.md): BACKLOG lines merged in 2026-11 (part 2) (status: continuation of BACKLOG-merged-2026-11.md; generated, do not edit.)
+- [BACKLOG-merged-2026-11.md](archive/BACKLOG-merged-2026-11.md): BACKLOG lines merged in 2026-11 (status: moved here from docs/BACKLOG.md by tools/sharedgen/sharedgen.py (backlogprune); generated, do not edit.)
 - [INDEX-20261030.md](archive/INDEX-20261030.md): docs/INDEX.md (hand-written map, 2026-10-30) (status: archived 2026-11-05. Superseded by the generated ../INDEX.md (by area) and ../START-HERE.md. Kept for its...)
 - [archive/README.md](archive/README.md): docs/archive
 - [deathautopsy.md](archive/deathautopsy.md): Death autopsy: G1 attempts 11 to 13 (2026-10-29)

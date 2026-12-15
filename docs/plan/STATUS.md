@@ -725,6 +725,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a0bce7818 12-15 14:55 `Merge agent/archivefix: Merge branch 'main' into archivefix` (archivefix)
+- 9c70de9df 12-15 14:53 `Merge branch 'main' into archivefix` (-)
 - 6008e36fd 12-15 14:46 `Merge agent/cardstateev: Merge branch 'main' into cardstateev` (cardstateev)
 - b1b3904df 12-15 14:45 `Merge branch 'main' into cardstateev` (-)
 - 19d5cdb7c 12-15 14:45 `Merge agent/closepass: Merge branch 'main' into closepass` (closepass)
@@ -733,6 +735,4 @@
 - 7f04b3633 12-15 14:36 `Merge branch 'main' into dryrunfix` (-)
 - b6ff0161a 12-15 14:34 `Merge agent/backlogprune: Merge branch 'main' into backlogprune` (backlogprune)
 - 2e2b571a5 12-15 14:33 `Merge branch 'main' into backlogprune` (-)
-- d4aec5c38 12-15 14:16 `Merge agent/agentsmd-lanes: Merge branch 'main' into agentsmd-lanes` (agentsmd-lanes)
-- 43f581989 12-15 14:14 `Merge branch 'main' into agentsmd-lanes` (-)
 <!-- statusgen:end -->
