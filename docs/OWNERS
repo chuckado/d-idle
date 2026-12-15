@@ -498,7 +498,6 @@ docs/adr/README.md  credit-runner  decisions-apply
 docs/automation-unlocks.md  credit-runner  decisions-apply
 docs/automation-unlocks.md  credit-runner  earnedrogue
 docs/automation-unlocks.md  credit-runner  mercplayer
-docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/backlog-howto.md  credit-runner  fixeskey
 docs/cheats.md  credit-runner  labstat
 docs/ci.md  credit-runner  areavault-ci
@@ -1734,11 +1733,9 @@ internal/watch/testdata/contract/  credit-runner  wirepin2
 internal/watch/testdata/contract/  credit-runner  wirepin3
 internal/watch/testdata/glance/*  credit-runner  uigo
 internal/watch/testdata/routes.tsv  credit-runner  routetable
-internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
 internal/watch/update.go  credit-runner  uigo
 internal/watch/update_test.go  credit-runner  uigo
 internal/watch/vaultapi_test.go  credit-runner  timingwave2
-internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/video_test.go  credit-runner  uigo
 internal/watch/videofps_test.go  credit-runner  videofpsfix
 internal/watch/videofps_test.go  credit-runner  videonq
@@ -1752,8 +1749,6 @@ internal/watch/views_test.go  credit-runner  apicontract
 internal/watch/watchapi2.go  credit-runner  watchapi2
 internal/watch/watchapi2_test.go  credit-runner  watchapi2
 internal/watch/web/points.js  credit-runner  planrespecgold
-internal/watch/web/vault.js  credit-runner  w-tidy1
-internal/watch/web/vault.json  credit-runner  w-tidy1
 lanes/MESSAGING.md  credit-runner  lanemsg
 lanes/MESSAGING.md  credit-runner  msgrule
 lanes/api/  credit-runner  lane2-api
