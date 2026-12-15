@@ -9,6 +9,7 @@ updated_date: '2026-12-05T18:30:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 802045
@@ -38,3 +39,5 @@ Why: the equip unlock needs a scorer. Three recipes exist (prior art doc 3.5): K
 - [x] #2 Tests: resists past cap add nothing; a 16 slot belt beats a 12 slot belt
 - [x] #3 Two builds give the order the data says
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

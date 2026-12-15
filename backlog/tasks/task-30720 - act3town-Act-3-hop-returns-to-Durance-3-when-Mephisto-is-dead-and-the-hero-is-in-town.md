@@ -9,6 +9,7 @@ updated_date: '2026-12-10T18:00:00Z'
 labels:
   - bot
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 30720000
@@ -36,3 +37,5 @@ Mephisto dead and hero in town idled the Act 3 hop. Done when the hero returns t
 - [x] #1 Killed-in-town hero returns to Durance 3 (Paladin and Sorceress tests)
 - [x] #2 effcfg hash unchanged
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

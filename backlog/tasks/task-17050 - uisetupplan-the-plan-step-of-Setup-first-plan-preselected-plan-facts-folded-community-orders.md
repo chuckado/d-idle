@@ -8,6 +8,7 @@ created_date: '2026-12-08T06:00:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 15002000
@@ -40,3 +41,5 @@ Why: build pages redesign card 3 (docs/research/ui-build-pages-review-2026-12-07
 - [x] #2 Cards show a short name, a sentence, three You will see lines and plan facts, with a proof only when measured
 - [x] #3 Community orders are one folded group, each named and described, never preselected; controls are 44 px or more at 390 and 1280
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T05:08:00Z'
 labels:
   - ops
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 734100
@@ -38,3 +39,5 @@ Why: job 20261206-225729-3dcf12-8cf1c8 (fresh earned Paladin arm A, seed 2600) s
 - [x] #1 HTTP tapper (cmd/d2scenario) taps Hand in when the last hand-in is done, failed or blocked; holds it while running or confirming (test)
 - [x] #2 Scripted-taps engine (internal/scenario TapEngine) has the same rule (test)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

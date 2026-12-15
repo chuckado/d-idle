@@ -9,6 +9,7 @@ updated_date: '2026-12-07T19:30:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 734200
@@ -38,3 +39,5 @@ Why: slice A/B found Paladin arena seed 9905 void in both arms ("the Andariel ga
 - [x] #1 The failing transition and the code path that ran are named from the job log
 - [x] #2 Offline corpus and a two-build regression test cover Catacombs 3 to 4
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

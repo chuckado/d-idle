@@ -9,6 +9,7 @@ updated_date: '2026-12-08T23:37:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 25601000
@@ -47,3 +48,5 @@ No plan chosen means points banked forever (soak hero at 49 life, Fire Bolt 1). 
 - [x] #2 Chosen plans untouched; a later player choice replaces the default
 - [x] #3 Plan page says 'Using the default plan: change anytime'
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

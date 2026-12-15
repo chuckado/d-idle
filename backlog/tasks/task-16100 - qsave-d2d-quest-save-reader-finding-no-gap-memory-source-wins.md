@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:50:00Z'
 labels:
   - docs
   - chore
+  - merged-not-verified
 dependencies: []
 priority: low
 ordinal: 735000
@@ -57,3 +58,5 @@ Why: savedirs (TASK-15800) left the d2d quest reader's Wine save path unfixed. D
 - [x] #1 what depends on the save dir and what happens when the read fails is documented
 - [x] #2 decision recorded: real gap or dead leg
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

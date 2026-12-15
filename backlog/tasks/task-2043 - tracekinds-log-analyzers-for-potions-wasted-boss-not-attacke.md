@@ -11,6 +11,7 @@ updated_date: '2026-12-05T21:33:00Z'
 labels:
   - ops
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 802043
@@ -42,3 +43,5 @@ Why: the jcageman Trace tool names detectors that find waste in recorded games (
 - [x] #2 Report over one real log, numbers pasted in the result
 - [x] #3 No private hostnames or home paths in output
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

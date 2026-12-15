@@ -9,6 +9,7 @@ updated_date: '2026-12-07T17:40:00Z'
 labels:
   - ops
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 856000
@@ -37,3 +38,5 @@ Why: Tower Cellar Level 3 stairs sealed by barrels; the break interact was sent 
 - [x] #1 a preset blocker takes the listed object's unit id (Paladin and Sorceress subtests)
 - [x] #2 go vet and go test of internal/nav pass
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:00:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -42,3 +43,5 @@ Why: the Return page read as empty chrome and had no place for what waits for th
 - [x] #2 Waiting list with choice link and hand-in tap; no question text
 - [x] #3 retcheck.py passes at 390 and 1280 px
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

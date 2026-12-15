@@ -8,6 +8,7 @@ created_date: '2026-12-08T16:00:00Z'
 labels:
   - bot
   - model-check
+  - merged-not-verified
 milestone: m-21
 dependencies:
   - TASK-19904
@@ -40,3 +41,5 @@ Why: the reachtest class table was hand-written (S) and its 131 known flags were
 - [x] #2 triage doc with a verdict per flag and proposed data fixes for the REAL ones (not applied)
 - [x] #3 reach tests green, two classes in the generator test
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

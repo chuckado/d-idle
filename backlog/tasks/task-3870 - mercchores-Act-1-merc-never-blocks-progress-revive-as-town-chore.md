@@ -9,6 +9,7 @@ updated_date: '2026-12-06T23:59:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 734000
@@ -64,3 +65,5 @@ Done when: a met act gate lifts the margin wall to risky (merc dead, none or ali
 - [x] #4 go vet and go test of the changed packages, tools/preflight-local.sh clean
 - [x] #5 Lab: one fresh earned Paladin run started on the Mac lab, Verified-kit regression base vs tip queued (job ids in result)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

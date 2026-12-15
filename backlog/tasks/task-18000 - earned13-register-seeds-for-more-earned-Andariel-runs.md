@@ -9,6 +9,7 @@ updated_date: '2026-12-08T07:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 800000
@@ -35,3 +36,5 @@ Why: the earned label needs a registered seed. Done when: the register is on mai
 <!-- AC:BEGIN -->
 - [x] #1 8 Sorceress and 8 Paladin seeds registered in data/seeds/heldout.d/earned13.json
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

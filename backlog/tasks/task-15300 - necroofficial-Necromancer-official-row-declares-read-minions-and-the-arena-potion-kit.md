@@ -9,6 +9,7 @@ updated_date: '2026-12-07T20:00:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 735000
@@ -39,3 +40,5 @@ Why: the Necromancer official cell read 0 of 9 where the arena cell read 10 to 1
 - [x] #1 official row carries needs read.minions and kit_extra hp1 x4, golden regenerated
 - [x] #2 test: official rows' needs follows the combat profile (Necromancer and Sorceress)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

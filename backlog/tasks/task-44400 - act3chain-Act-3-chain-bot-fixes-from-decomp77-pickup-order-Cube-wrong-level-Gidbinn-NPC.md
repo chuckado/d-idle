@@ -9,6 +9,7 @@ updated_date: '2026-12-10T23:00:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 4440000
@@ -57,3 +58,5 @@ result: "B4: openAndTake picks up first, clicks only when nothing lies there. B3
 - [x] #3 Wrong-level object search fails with a named error (B8)
 - [x] #4 Gidbinn code g33 and Ormus hand-in in code; board data and guard kill reported, not changed (B1)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

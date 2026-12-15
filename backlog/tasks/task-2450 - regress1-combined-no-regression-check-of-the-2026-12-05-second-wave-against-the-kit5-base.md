@@ -9,6 +9,7 @@ updated_date: '2026-12-05T21:30:00Z'
 labels:
   - bot
   - probe
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 2450000
@@ -39,3 +40,5 @@ Why: about thirty lanes merged ON on 2026-12-05 without their own arena run (eve
 - [x] #2 Paladin, Sorceress and Necromancer cells at clvl 18 run for the base and the new arm, 12 seeds each, A/A for the Paladin
 - [x] #3 a verdict per class; a regression is bisected to a lane (docs/probes/regress1-2026-12-05.md)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

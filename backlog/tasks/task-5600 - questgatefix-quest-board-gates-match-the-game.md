@@ -9,6 +9,7 @@ updated_date: '2026-12-07T05:55:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 5600000
@@ -45,3 +46,5 @@ Why: the game offers Rite of Passage without Betrayal and Terror's End after the
 - [x] #1 Board gates changed as data, chain tests pass, goldens updated
 - [x] #2 Docs updated
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

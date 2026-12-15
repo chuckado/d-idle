@@ -9,6 +9,7 @@ updated_date: '2026-12-07T16:45:00Z'
 labels:
   - bot
   - bot-fix
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 734000
@@ -42,3 +43,5 @@ Why: the earned Sorceress of seed 2710 started on sorceress_normal30_atk, was on
 - [x] #2 Planner holds a point for a level-blocked future row; test on Sorceress and Paladin tables
 - [ ] #3 A fresh earned Sorceress on main keeps sorceress_normal30_atk past clvl 12 (live re-run)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

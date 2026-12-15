@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:00:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -40,3 +41,5 @@ Why: the Policy page was 2,500 px tall with dev jargon and 28 px buttons (audit 
 - [x] #1 Plain words, no jargon on the page, tested for two builds
 - [x] #2 Controls at least 44 px, page about 1240 px at 390
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

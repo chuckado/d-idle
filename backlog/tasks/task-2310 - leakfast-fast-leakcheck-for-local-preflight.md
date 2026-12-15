@@ -9,6 +9,7 @@ updated_date: '2026-12-05T12:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -42,3 +43,5 @@ Why: every agent preflight ran the full leakcheck (about 100 s of CPU) and `go r
 - [x] #2 tools/leakcheck.sh cached binary; preflight-local.sh and precommit-cards.sh use it
 - [x] #3 Before/after time and CPU measured
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

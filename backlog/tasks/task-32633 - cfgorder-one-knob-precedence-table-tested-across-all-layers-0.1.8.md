@@ -9,6 +9,7 @@ updated_date: '2026-12-10T19:30:00Z'
 labels:
   - bot
   - chore
+  - merged-not-verified
 milestone: m-21
 dependencies:
   - TASK-32632
@@ -53,3 +54,5 @@ Why: the tuner replaced the app preset twice; tunefix fixed and tested that, but
 - [x] #4 the automation-versus-dashboard order (an earned automation's knob overwrites a saved dashboard edit, a config-file key beats it) is tested as it is today and the owner question is in the result; no order changes without the owner's line
 - [x] #5 (revised 2026-12-10, owner decision) the only intended behaviour change is dashboard beats earned automation; the config hash of --app, --lab and all 455 scenario rows is equal before and after the effcfg order fix (app bfaf8094fdc6)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

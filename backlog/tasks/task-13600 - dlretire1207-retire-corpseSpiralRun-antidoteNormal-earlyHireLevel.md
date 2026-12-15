@@ -11,6 +11,7 @@ updated_date: '2026-12-07T23:11:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000
@@ -46,3 +47,5 @@ Why: owner decision 2026-12-07: retire the three rows expiring 12-08/09. Done wh
 - [x] #1 Three rows retired, knobs removed, behaviour unchanged
 - [x] #2 Tests on Paladin and Sorceress
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

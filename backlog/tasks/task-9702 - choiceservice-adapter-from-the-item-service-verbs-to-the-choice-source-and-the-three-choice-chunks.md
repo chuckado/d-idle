@@ -9,6 +9,7 @@ updated_date: '2026-12-07T19:30:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 970200
@@ -56,3 +57,5 @@ Why: C1 (agent/choiceboard) made the board wait for the player's item choice; C2
 - [x] #3 choice flag on the Charsi, Larzuk and Anya chunks; no task step emits imbue:best or a bare sockets pick
 - [x] #4 OnChoiceWaiting wired to one feed line and one alert
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

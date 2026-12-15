@@ -9,6 +9,7 @@ updated_date: '2026-12-03T23:39:00Z'
 labels:
   - d2d
   - probe
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 724000
@@ -51,3 +52,5 @@ Why: the user's official held-out Andariel check for the Paladin (2026-12-03). D
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

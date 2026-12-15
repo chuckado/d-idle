@@ -9,6 +9,7 @@ updated_date: '2026-12-07T18:00:00Z'
 labels:
   - bot
   - chore
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 734000
@@ -39,3 +40,5 @@ Why: the nav root-cause review (docs/research/nav-root-cause-2026-12-07.md, step
 - [x] #2 cmd/navledger walk: walk rate per transition class over the raw map corpus, unwalkable list
 - [x] #3 docs/probes/nav-ledger-2026-12-07.md: ranked tables and conclusion
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

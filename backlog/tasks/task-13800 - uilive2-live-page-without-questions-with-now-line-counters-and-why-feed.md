@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:40:00Z'
 labels:
   - watch
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -73,3 +74,5 @@ Why: the Live page still showed live questions, no counter row and no Now line, 
 - [x] #2 Counter row, Now line and Why feed present in both modes
 - [x] #3 Controls at least 44 px (zone map nodes excepted, named in result); rendered check, node and Go tests pass
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

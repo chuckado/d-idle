@@ -11,6 +11,7 @@ updated_date: '2026-11-29T23:32:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 milestone: m-5
 dependencies: []
 priority: medium
@@ -56,3 +57,5 @@ User decision 2026-11-29: when loot.vaultTabs is turned on for Questy and the ca
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

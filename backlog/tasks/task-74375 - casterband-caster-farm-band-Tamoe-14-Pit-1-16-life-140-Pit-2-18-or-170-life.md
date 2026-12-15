@@ -11,6 +11,7 @@ updated_date: '2026-12-13T17:44:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 68739000
@@ -42,3 +43,5 @@ Owner decision 2026-12-13 (SME note sme-caster-band-2026-12-12). No contract nam
 - [x] #2 Barbarian overlap fixed (Tamoe 14-15, Pit 1 16-17, Pit 2 18+); Paladin and martial get the caster band; tamoe_pit2_late retired
 - [x] #3 tests on Sorceress and Necromancer; new effcfg config hash recorded
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

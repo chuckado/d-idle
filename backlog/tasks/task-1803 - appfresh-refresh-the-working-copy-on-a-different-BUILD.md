@@ -9,6 +9,7 @@ updated_date: '2026-12-05T12:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 1803000
@@ -43,3 +44,5 @@ Why: an app with the same VERSION but a newer didle left the old working copy in
 - [x] #1 Equal VERSION with a different or missing BUILD refreshes; equal BUILD does not; a higher updater version is not downgraded; data kept; running instance waits
 - [x] #2 macapp.sh writes BUILD; rule table in the installer doc
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

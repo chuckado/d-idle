@@ -9,6 +9,7 @@ updated_date: '2026-12-08T21:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -37,3 +38,5 @@ Why: the state reply gains clock= with upstream PR 1019; ReplyHash hashes the li
 <!-- AC:BEGIN -->
 - [x] #1 clock= masked in state replies, other verbs and old replies unchanged, tests pass
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

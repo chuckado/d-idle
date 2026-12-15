@@ -8,6 +8,7 @@ created_date: '2026-12-04T04:28:00Z'
 labels:
   - ops
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 731000
@@ -48,3 +49,5 @@ Why: milestone M2 of the macOS plan (build side): the release line can produce a
 - [x] #3 machocheck and didlepack darwin tests pass
 - [x] #4 docs: notarization slot and compatibility hazard
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

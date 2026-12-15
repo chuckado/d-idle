@@ -9,6 +9,7 @@ updated_date: '2026-12-07T10:30:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 735140
@@ -41,3 +42,5 @@ Why: a caster short of the Andariel gate's mana potions in the field parked the 
 - [x] #3 The boss gate's caster mana floor is clamped to the supply plan's mana minimum
 - [x] #4 Tests on a Sorceress and a Paladin, the splice test failing on the old code
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T12:10:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -37,3 +38,5 @@ Why: arm A seed 2602 (job 20261207-025828-37a37b-47b8c1) used all 8 Stop taps, t
 - [x] #1 spent budget re-arms on a level-up or 60 virtual minutes, each re-arm logged with its reason
 - [x] #2 hard cap of 40 stops per chunk; no re-arm without a trigger; tests for all three
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

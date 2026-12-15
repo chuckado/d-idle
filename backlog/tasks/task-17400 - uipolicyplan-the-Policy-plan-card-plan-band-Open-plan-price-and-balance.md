@@ -8,6 +8,7 @@ created_date: '2026-12-08T06:10:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 15003000
@@ -82,3 +83,5 @@ Why: build pages redesign review problems 10 and 11 and page 5 (docs/research/ui
 - [x] #3 Boldness keeps its place with a plain line of what it changes; no questions, no developer text, taps 44 px
 - [x] #4 policycheck.py passes at 390 and 1280 px for Sorceress and Paladin (band, Open plan, price and balance checked); goldens and Go tests updated
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

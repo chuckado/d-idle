@@ -9,6 +9,7 @@ updated_date: '2026-12-06T19:20:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 739000
@@ -38,3 +39,5 @@ Why: after a death with an abandoned corpse the rebuy ran with budget 0 and the 
 <!-- AC:BEGIN -->
 - [x] #1 Poverty rebuy withdraws from the stash and spends the whole purse (two-class test)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

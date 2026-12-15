@@ -9,6 +9,7 @@ updated_date: '2026-12-10T18:31:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 milestone: m-21
 dependencies: []
 priority: medium
@@ -51,3 +52,5 @@ Context: TASK-1325 (sorcstall) gives the road guard's field hops a mid-route ver
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: not verified live
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

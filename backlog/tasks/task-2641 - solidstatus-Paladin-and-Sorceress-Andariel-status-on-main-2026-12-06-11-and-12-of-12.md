@@ -8,6 +8,7 @@ created_date: '2026-12-06T15:23:00Z'
 labels:
   - docs
   - probe
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 2453000
@@ -36,3 +37,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 status table written
 - [x] #2 fresh 12-seed cells run, runner judged
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -8,6 +8,7 @@ created_date: '2026-12-08T18:20:00Z'
 labels:
   - bot
   - feature
+  - unverified-live
 milestone: m-14
 dependencies: []
 priority: medium
@@ -38,3 +39,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 tiers.json rows, setup golden regenerated, d2scenario validate ok
 - [ ] #3 Live: run both rows (not done, no lab run)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

@@ -11,6 +11,7 @@ updated_date: '2026-12-03T12:52:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 milestone: m-16
 dependencies: []
 priority: medium
@@ -52,3 +53,5 @@ Why: the Andariel earned run (docs/probes/andariel-earned-retreat-2026-12-03.md)
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-10T00:29:00Z'
 labels:
   - watch
   - bug
+  - merged-not-verified
 milestone: m-5
 dependencies: []
 priority: medium
@@ -45,3 +46,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 StatLines never drops a property silently: Unknown property fallback, counted and logged at debug
 - [x] #3 Per-kind StatLines tests, +0 never shown
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

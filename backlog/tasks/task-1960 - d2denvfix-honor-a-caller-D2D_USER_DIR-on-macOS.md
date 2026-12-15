@@ -9,6 +9,7 @@ updated_date: '2026-12-05T12:00:00Z'
 labels:
   - ops
   - bug
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 735000
@@ -43,3 +44,5 @@ Why: the maclab default overrode the bundle's D2D_USER_DIR, so a fresh bot found
 - [x] #2 table tests for darwin with and without a caller value, caller-wins guard for every GOOS
 - [ ] #3 live: macbuild4 drill re-run on a Mac (Characters > 0, d2bot stays up)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

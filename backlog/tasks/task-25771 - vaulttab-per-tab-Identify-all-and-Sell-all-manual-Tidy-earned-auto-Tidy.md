@@ -9,6 +9,7 @@ updated_date: '2026-12-10T01:21:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 milestone: m-5
 dependencies: []
 priority: medium
@@ -60,3 +61,5 @@ Card C of docs/research/vault-actions-audit-2026-12-09.md; owner decisions 2026-
 - [x] #3 auto_vault_tidy unlock row (locked by default) and its town-visit runner
 - [x] #4 Tests and DOM goldens pass
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

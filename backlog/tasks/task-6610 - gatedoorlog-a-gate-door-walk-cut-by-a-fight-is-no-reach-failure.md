@@ -9,6 +9,7 @@ updated_date: '2026-12-07T12:30:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 6610000
@@ -39,3 +40,5 @@ Why: the Sorceress rerun of seed 2710 looked like the Monastery Gate door bug wa
 - [x] #2 TestGateDoorWalkCancelledByAFightIsNoReachFailure (Paladin and Sorceress) passes and fails without the fix
 - [x] #3 go vet and go test of internal/nav and internal/bot pass
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

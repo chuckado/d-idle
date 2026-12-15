@@ -9,6 +9,7 @@ updated_date: '2026-12-04T18:00:00Z'
 labels:
   - bot
   - bug
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -41,3 +42,5 @@ Why: the respecdriver probe measured 0x2001 after use and an ok/cancel confirm m
 - [x] #1 Comments and docs say 0x2001 after use, V live from the probe
 - [x] #2 Test pins 0x2001 as used
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

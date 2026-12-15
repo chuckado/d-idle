@@ -9,6 +9,7 @@ updated_date: '2026-12-07T20:45:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000
@@ -39,3 +40,5 @@ Why: owner rule, adopt proven prior-art ideas first, verify no regression after.
 - [x] #1 Load grace, nudge, post-pickup buff and death summary line implemented with tests on two classes
 - [x] #2 No threshold changed per mode
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-08T06:00:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 736000
@@ -56,3 +57,5 @@ Why: the planroad road must reach the end of every table and mark quest points. 
 - [x] #1 preview not cut at level 30, payload size checked
 - [x] #2 quest tags on preview skill entries, tests for Paladin, Sorceress and a table beyond 30
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

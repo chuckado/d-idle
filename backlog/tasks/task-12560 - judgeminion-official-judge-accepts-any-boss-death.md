@@ -9,6 +9,7 @@ updated_date: '2026-12-07T16:45:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -40,3 +41,5 @@ Why: a Necromancer whose minions kill Andariel read RED. Done when: any death of
 - [x] #1 judges accept killtime or combat kill of the boss, any killer
 - [x] #2 table tests for hero, minion, none, other boss, after death, merc, DoT
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

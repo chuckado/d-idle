@@ -9,6 +9,7 @@ updated_date: '2026-12-10T14:30:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: low
 ordinal: 734301
@@ -44,3 +45,5 @@ Why: decomp67 B2: a forced-visible travel row clicks Talk when bit 0 never arriv
 - [x] #2 row clicked once the bit shows after a re-greet
 - [x] #3 Nightmare and Hell read their own difficulty's word (TestStatusReadsTheLiveDifficulty)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

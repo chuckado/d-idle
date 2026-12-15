@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:40:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 1370100
@@ -38,3 +39,5 @@ Why: invariant build-drift fired once in the earned Sorceress run seed 2711 alth
 - [x] #1 Drift accepts a quest point claimed after the next row's level, on Sorceress, Paladin and Amazon tables
 - [x] #2 A point bought from a later row is still drift
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-05T21:33:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 milestone: m-6
 dependencies: []
 priority: medium
@@ -37,3 +38,5 @@ Why: without the `read.minions` need the bot census is blind on d2d, the golem i
 - [x] #1 arenaScenario adds needs read.minions when the hero profile has a minions or necro block, and not for the Paladin or Sorceress (two-class test)
 - [x] #2 go test ./cmd/d2scenario -run BossArena -p 1 passes; d2scenario bossarena plan -class Necromancer prints the need in the plan once the tier card is merged
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

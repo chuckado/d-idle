@@ -9,6 +9,7 @@ updated_date: '2026-12-08T18:00:00Z'
 labels:
   - bot
   - bot-fix
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 739000
@@ -60,3 +61,5 @@ Why: potion-count gates produced a deadlock and 114 to 122 town/field loops in o
 - [x] #4 Paired Earned rows -b-potion with fresh registered seeds 2780 to 2791
 - [ ] #5 Paired earned runs judged (live check, not done here)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

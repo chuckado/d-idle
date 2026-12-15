@@ -8,6 +8,7 @@ created_date: '2026-12-05T16:01:00Z'
 labels:
   - ops
   - probe
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 1806000
@@ -37,3 +38,5 @@ Why: the owner needs one more notarize run with main's app features. Done when: 
 - [x] #1 kit3 and notarize-app3.sh prepared on the Mac, dry run ok
 - [x] #2 local drill of the signed app: install, BUILD refresh, openwait, in game
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

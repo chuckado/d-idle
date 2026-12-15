@@ -9,6 +9,7 @@ updated_date: '2026-12-08T22:30:00Z'
 labels:
   - docs
   - research
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 735600
@@ -37,3 +38,5 @@ Why: the soak record calls the 8 h gate MET on kills per hour while the bot log 
 - [x] #2 Stall episodes with start, end and what the bot waited for; the no-eligible-area chain mapped to register rows
 - [x] #3 Prior-art equivalent, paired fix per stall, and replacement text for the soak record
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

@@ -11,6 +11,7 @@ updated_date: '2026-12-07T20:23:00Z'
 labels:
   - bot
   - bot-fix
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 734200
@@ -49,3 +50,5 @@ Why: Acts 2 to 5 had only a default row read off the map, and the ledger found H
 - [x] #3 CI test: rows exist in the area table, arrive matches the link, no act transition without a row, the executor loads all five files; Paladin and Sorceress regression shapes for Acts 2 to 5
 - [ ] #4 Live smoke (coordinator)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

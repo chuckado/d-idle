@@ -9,6 +9,7 @@ updated_date: '2026-12-14T16:52:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 68762000
@@ -46,3 +47,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 town trip lines carry trigger values
 - [x] #3 diagnosis doc with proposals tagged V/U
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

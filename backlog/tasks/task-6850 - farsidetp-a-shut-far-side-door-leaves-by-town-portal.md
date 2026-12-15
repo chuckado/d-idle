@@ -9,6 +9,7 @@ updated_date: '2026-12-07T13:00:00Z'
 labels:
   - bot
   - bug
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 735160
@@ -39,3 +40,5 @@ Why: a hero in the Cathedral whose route home crosses the Inner Cloister door (s
 - [x] #2 failed portal or other exit errors keep the old leg fault path
 - [x] #3 tests on two classes (Sorceress, Paladin)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

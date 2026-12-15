@@ -8,6 +8,7 @@ created_date: '2026-12-08T19:00:00Z'
 labels:
   - docs
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 18210000
@@ -41,3 +42,5 @@ Why: user decision D1 (2026-12-08), 0.1.6 and later are published as stable. Don
 - [x] #2 Offline test: stable non-prerelease, rc prerelease, mismatch fails
 - [x] #3 docs/self-update-didle.md states the stable/rc rule
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

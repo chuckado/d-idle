@@ -9,6 +9,7 @@ updated_date: '2026-12-07T13:00:00Z'
 labels:
   - bot
   - bot-fix
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 734000
@@ -54,3 +55,5 @@ Why: owner decision 2026-12-07 (popup): the hero heals at the reward NPC wheneve
 - [x] #3 Tests on Paladin and Sorceress: reward paid gives one event, no reward gives none
 - [x] #4 docs/live1.md L4 and docs/town.md updated
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

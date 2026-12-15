@@ -9,6 +9,7 @@ updated_date: '2026-12-07T15:30:00Z'
 labels:
   - bot
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 734200
@@ -51,3 +52,5 @@ Why: owner decisions 2026-12-07: replace the click-based NPC quest dialogue with
 - [x] #4 Tests on fakes: verb path on Paladin and Sorceress, refusal fails visibly, a failure before the talk opened falls back, caps missing and knob 0 click
 - [ ] #5 Live drill on two hidden d2d instances, two classes, writes disabled after the start (after the coordinator updates the lab engine)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

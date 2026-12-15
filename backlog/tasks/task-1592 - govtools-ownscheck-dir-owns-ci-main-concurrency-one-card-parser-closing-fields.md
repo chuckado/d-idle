@@ -11,6 +11,7 @@ updated_date: '2026-12-04T02:49:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 728000
@@ -50,3 +51,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 ownscheck accepts dir owns, sibling tests, own new cards; ADR guard unchanged
 - [x] #2 check.py uses status.frontmatter; closing fields checked
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

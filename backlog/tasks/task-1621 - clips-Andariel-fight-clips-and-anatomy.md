@@ -9,6 +9,7 @@ updated_date: '2026-12-04T23:46:00Z'
 labels:
   - d2d
   - d2d-measure
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 732000
@@ -42,3 +43,5 @@ Why: the owner asked why clvl about 20 seems needed for Andariel (monster level 
 - [x] #1 Eight Andariel fight clips (Paladin and Sorceress, clvl 14/16/18/20) exist under the lab clips dir with index.md
 - [x] #2 docs/research/andariel-fight-anatomy-2026-12-04.md answers squishy vs damage vs other with numbers, V/S/U tagged
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

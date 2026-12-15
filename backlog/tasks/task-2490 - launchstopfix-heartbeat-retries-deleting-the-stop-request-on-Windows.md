@@ -9,6 +9,7 @@ updated_date: '2026-12-06T14:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -36,3 +37,5 @@ Why: the heartbeat ignored a failed os.Remove of stop.request (sharing violation
 - [x] #1 heartbeat removes stop.request through retrySharing
 - [x] #2 didlebundle and didleupdate tests pass, lifecycle test stable at -count=20
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

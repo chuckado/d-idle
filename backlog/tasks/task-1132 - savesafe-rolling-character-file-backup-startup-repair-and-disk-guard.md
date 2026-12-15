@@ -9,6 +9,7 @@ updated_date: '2026-11-28T10:23:00Z'
 labels:
   - bot
   - bug
+  - unverified-live
 milestone: m-21
 dependencies: []
 priority: high
@@ -56,3 +57,5 @@ Incident 2026-11-28: a full disk left the sandbox hero's d2s at 0 bytes. Done wh
 - [x] #6 Fork request docs/design/fork-save-atomic.md and runbook docs/ops/save-backups.md
 - [ ] #7 LIVE: on a sandbox, truncate a copy hero's d2s while stopped, start, see save repair in ops log and the viewer bar
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

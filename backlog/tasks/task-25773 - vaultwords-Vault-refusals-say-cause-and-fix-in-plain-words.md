@@ -9,6 +9,7 @@ updated_date: '2026-12-10T00:57:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 milestone: m-5
 dependencies: []
 priority: medium
@@ -49,3 +50,5 @@ Audit card A (docs/research/vault-actions-audit-2026-12-09.md, ranks 1, 6, 10 an
 - [x] #4 Numbers on stash short, shop broke, room cap; cube, shelf and cancel sentences
 - [x] #5 Keep with an identical item on the hero proceeds (ADR 0036 item 8), test updated
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

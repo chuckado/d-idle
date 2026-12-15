@@ -8,6 +8,7 @@ created_date: '2026-12-04T01:38:00Z'
 labels:
   - docs
   - probe
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 729000
@@ -49,3 +50,5 @@ Why: re-certify the Paladin Andariel check on fresh seeds after navfix (owner ap
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

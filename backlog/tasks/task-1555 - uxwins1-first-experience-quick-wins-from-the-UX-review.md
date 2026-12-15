@@ -9,6 +9,7 @@ updated_date: '2026-12-03T06:40:00Z'
 labels:
   - watch
   - feature
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 712000
@@ -75,3 +76,5 @@ Why: the 2026-12-03 UX review (docs/reviews/ux-review-2026-12-03.md) found the f
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

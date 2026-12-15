@@ -9,6 +9,7 @@ updated_date: '2026-12-07T13:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -40,3 +41,5 @@ Why: find where the earned bot stops after Andariel. Done when: the row exists, 
 - [x] #1 row level.fresh-act2 with a registered seed, tiers and golden regenerated
 - [x] #2 probe doc with the read commands and the stuck signs
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

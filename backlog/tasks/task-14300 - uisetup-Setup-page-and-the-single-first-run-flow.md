@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:00:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 737000
@@ -46,3 +47,5 @@ Why: there was no setup screen (audit findings 7 and 8): New hero was a sheet, a
 - [x] #2 Tour and Help help is a side help that never covers content; controls at least 44 px
 - [x] #3 Rendered check (tools/uishots/setupcheck.py), node and Go tests pass; asset budget not raised
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

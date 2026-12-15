@@ -9,6 +9,7 @@ updated_date: '2026-12-08T01:00:00Z'
 labels:
   - watch
   - bug
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -45,3 +46,5 @@ Why: the Setup plan step offered community orders but created the hero on the bu
 - [x] #1 charsel accepts build ids and order ids, rejects wrong-class and unknown ids naming them (Paladin, Sorceress, Necromancer tested)
 - [x] #2 the Setup JS posts the order id
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

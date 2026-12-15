@@ -9,6 +9,7 @@ updated_date: '2026-12-07T21:30:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 milestone: m-6
 dependencies: []
 partial: true
@@ -46,3 +47,5 @@ Why: the Necromancer clvl 18 arena cell needs a Verified rerun on main and the o
 - [x] #3 Necromancer official row and fresh seeds registered
 - [ ] #4 Verified arena rerun (not started: no free Mac slot)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

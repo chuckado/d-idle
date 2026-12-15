@@ -9,6 +9,7 @@ updated_date: '2026-12-06T12:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 735000
@@ -37,3 +38,5 @@ Why: the pre-commit ownscheck rejected a commit that renames a backlog card file
 - [x] #1 ownscheck accepts both sides of a rename of the branch's own card file
 - [x] #2 test covers the rename and a foreign card removal
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -11,6 +11,7 @@ updated_date: '2026-12-05T17:08:00Z'
 labels:
   - ops
   - probe
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 757000
@@ -43,3 +44,5 @@ Why: loot.vaultTabs graduation (docs/probes/vault-tabs-graduation-2026-12-05.md)
 <!-- AC:BEGIN -->
 - [x] #1 counts follow what a field start really records; vault.tabs-place gem gcb has a quality; missed.count rule fixed; pending removed; scenarios green on a vault-verbs d2d, two classes
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

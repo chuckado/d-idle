@@ -9,6 +9,7 @@ updated_date: '2026-12-07T23:45:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 739000
@@ -44,3 +45,5 @@ Why: a chunk awaiting the player's hand-in tap did not show under Waiting for yo
 - [x] #1 awaiting_handin non-auto listed with plain words and a hand-in button, auto not listed
 - [x] #2 failed, awaiting_choice and empty cases kept; fixture tests on two builds
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

@@ -9,6 +9,7 @@ updated_date: '2026-12-08T09:00:00Z'
 labels:
   - bot
   - bot-fix
+  - unverified-live
 dependencies: []
 priority: high
 ordinal: 736000
@@ -40,3 +41,5 @@ Why: sorc-b (2722) had max life 51 at clvl 12, so the underground_passage road (
 - [x] #2 Plan-data test proves the life milestones for two builds
 - [ ] #3 Reruns 2720 to 2723 on the merged code (coordinator, live)
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

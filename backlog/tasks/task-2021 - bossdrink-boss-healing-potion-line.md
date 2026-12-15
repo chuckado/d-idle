@@ -11,6 +11,7 @@ updated_date: '2026-12-05T23:40:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 milestone: m-21
 dependencies: []
 priority: medium
@@ -46,3 +47,5 @@ SoloPlay drinks healing at 80 percent and rejuvenation at 50 (Core/Globals.js:58
 - [x] #1 encounter row field drinkPct (default today's 50), unit test of the lookup for two classes
 - [x] #2 arena A/B, 10 seeds per arm, real potion kit (arena kit defect fixed first), result in docs/probes/drink-thresholds-2026-12-05.md with variable-control labels
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

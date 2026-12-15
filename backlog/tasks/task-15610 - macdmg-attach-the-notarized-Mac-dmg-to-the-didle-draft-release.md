@@ -9,6 +9,7 @@ updated_date: '2026-12-07T22:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 734100
@@ -41,3 +42,5 @@ Why: owner decision 2026-12-07, the notarized Mac dmg must be attached to the re
 - [x] #2 draft enforces 6/7/8 files and the dmg checksum line, via a tested script
 - [x] #3 docs/standalone-macos.md states the signed, notarized, dmg truth
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

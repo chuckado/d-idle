@@ -9,6 +9,7 @@ updated_date: '2026-12-06T13:00:00Z'
 labels:
   - ops
   - chore
+  - merged-not-verified
 dependencies: []
 priority: medium
 ordinal: 736000
@@ -47,3 +48,5 @@ Why: the Barbarian chickens at 20-28 percent life with a belt of Minor Healing w
 - [x] #2 tests on Paladin and Sorceress
 - [x] #3 Barbarian clvl 22 and Paladin clvl 18 measured with A/A, writes after start 0
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

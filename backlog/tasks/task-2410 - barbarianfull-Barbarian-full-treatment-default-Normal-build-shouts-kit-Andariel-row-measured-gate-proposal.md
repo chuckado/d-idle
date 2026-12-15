@@ -9,6 +9,7 @@ updated_date: '2026-12-06T04:22:00Z'
 labels:
   - bot
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 735000
@@ -49,3 +50,5 @@ Why: the owner picked the Barbarian as the next class (2026-12-05). Done when: a
 - [x] #3 Seeds registered before any run; build comparison and cells at clvl 14, 16, 18, 20 measured (A/A not run)
 - [x] #4 Barbarian gate row proposed in the probe doc
 <!-- AC:END -->
+
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

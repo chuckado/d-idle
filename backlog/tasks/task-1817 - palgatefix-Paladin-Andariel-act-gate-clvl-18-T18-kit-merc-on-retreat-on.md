@@ -8,6 +8,7 @@ created_date: '2026-12-05T16:49:00Z'
 labels:
   - bot
   - bot-fix
+  - unverified-live
 dependencies: []
 priority: medium
 ordinal: 1807000
@@ -34,3 +35,5 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Why: owner decision 2026-12-05: the Paladin gate moves from clvl 15/14 to 18 on the arena evidence in the card's evidence line. Done when: actgates.json Paladin row is 18/18, tests encode it, the pacing doc and questboard doc say so.
 <!-- SECTION:DESCRIPTION:END -->
+
+Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

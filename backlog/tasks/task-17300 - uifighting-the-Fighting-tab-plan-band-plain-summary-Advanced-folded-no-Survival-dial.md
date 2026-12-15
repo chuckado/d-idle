@@ -8,6 +8,7 @@ created_date: '2026-12-08T05:50:00Z'
 labels:
   - watch
   - feature
+  - merged-not-verified
 dependencies: []
 priority: high
 ordinal: 15002100
@@ -96,3 +97,4 @@ Why: build pages redesign review problems 9, 10 and 11 (docs/research/ui-build-p
 - [x] #4 fightcheck.py passes at 390 and 1280 px for Sorceress and Paladin; page at most 1400 px tall at 390 px collapsed; Go and node tests pass
 <!-- AC:END -->
 
+Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
