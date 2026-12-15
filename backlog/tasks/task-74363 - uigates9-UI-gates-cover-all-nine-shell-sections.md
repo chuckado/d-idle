@@ -1,17 +1,18 @@
 ---
 id: TASK-74363
 title: 'uigates9: UI gates cover all nine shell sections'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T05:02:00Z'
-result: "Gates cover all nine shell sections (progress and video live inside live); full table run on the Mac, all PASS, record in docs/research/ui-gates-2026-12-13.md; pixel refs blessed for hero, characters, orders. Verified live on the lab Mac mini (fixture viewer, not a real bot)."
+updated_date: '2026-12-15T21:24:00Z'
 labels:
   - docs
   - chore
 dependencies: []
 priority: medium
 ordinal: 68734000
+result: "Gates cover all nine shell sections (progress and video live inside live); full table run on the Mac, all PASS, record in docs/research/ui-gates-2026-12-13.md; pixel refs blessed for hero, characters, orders. Verified live on the lab Mac mini (fixture viewer, not a real bot)."
 card: "uigates9"
 no_milestone: "owner decided Flutter 2026-12-10; native app UI, parallel to release work"
 branch: agent/uifinal

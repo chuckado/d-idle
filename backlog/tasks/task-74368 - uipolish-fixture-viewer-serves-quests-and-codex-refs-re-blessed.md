@@ -1,17 +1,18 @@
 ---
 id: TASK-74368
 title: 'uifixture: fixture viewer serves quests and codex, refs re-blessed'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T05:43:00Z'
-result: "tools/uishots answers /api/quests without a Referer (running variant) and /api/codex (recorded real reply); Go test TestNativeAppRoutesAnswer; all nine gate refs re-blessed from a Mac window capture. Verified on the Mac window."
+updated_date: '2026-12-15T21:24:00Z'
 labels:
   - docs
   - chore
 dependencies: []
 priority: medium
 ordinal: 68737000
+result: "tools/uishots answers /api/quests without a Referer (running variant) and /api/codex (recorded real reply); Go test TestNativeAppRoutesAnswer; all nine gate refs re-blessed from a Mac window capture. Verified on the Mac window."
 card: "uifixture"
 no_milestone: "owner decided Flutter 2026-12-10; native app UI, parallel to release work"
 branch: agent/uifinal

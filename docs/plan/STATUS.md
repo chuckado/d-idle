@@ -260,11 +260,7 @@
 | tidy019 | proposed | - | `data/darklaunch/loot.rulesEngineLate.json`<br>`internal/env/tuning_loot.go`<br>`internal/loot/rulesengine_test.go` | - |
 | tyrbot | proposed | - | `data/questboard/act2.json`<br>`internal/questboard/def.go`<br>`internal/questboard/state.go`<br>`internal/questboard/state_test.go`<br>`internal/bot/stepexec.go`<br>`internal/bot/stepexec_act2chunks_test.go`<br>`internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/bot/fakes_test.go`<br>`backlog/tasks/` | - |
 | act2fix3 | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`tools/provingground/scenarios/act1more.json`<br>`tools/provingground/scenarios/questdrill.json`<br>`internal/town/choice.go`<br>`internal/town/choice_test.go`<br>`internal/bot/goal.go`<br>`tools/provingground/golden/setup-banked.tsv`<br>`internal/bot/questboard_goal_test.go` | - |
-| uigates9 | proposed | - | `ui/tools/`<br>`docs/research/data/bake-flutter/`<br>`docs/research/ui-gates-2026-12-13.md` | - |
 | land019p7fix | proposed | - | `internal/bot/actgate.go`<br>`internal/bot/actgate_notables_test.go` | - |
-| uireal | proposed | - | `ui/lib/`<br>`ui/test/`<br>`ui/tools/botsample.sh`<br>`docs/research/ui-real-bot-smoke-2026-12-13.md` | - |
-| uifocus | proposed | - | `ui/lib/panels/`<br>`ui/test/a11y_test.dart` | - |
-| uifixture | proposed | - | `tools/uishots/`<br>`docs/research/data/bake-flutter/` | - |
 | uitrip | proposed | - | `docs/research/ui-tripwires-2026-12-13.md`<br>`ui/test/tripwire_test.dart` | - |
 | uifeed | proposed | - | `ui/` | - |
 | act2cubeamulet | proposed | - | `tools/provingground/scenarios/questdrill.json`<br>`docs/probes/act2-cube-amulet-triage-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv` | - |

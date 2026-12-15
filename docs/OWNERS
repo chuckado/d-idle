@@ -576,8 +576,6 @@ docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
 docs/research/boss1-trace.md  credit-runner  decomp57
 docs/research/dart-mcp-spike-2026-12-13.md  credit-runner  dartmcp
-docs/research/data/bake-flutter/  credit-runner  uifixture
-docs/research/data/bake-flutter/  credit-runner  uigates9
 docs/research/data/d61d_*  credit-runner  decomp61d
 docs/research/data/decomp57-*  credit-runner  decomp57
 docs/research/data/decomp58-*  credit-runner  decomp58
@@ -655,10 +653,8 @@ docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/ui-all-platforms-scope-2026-12-14.md  credit-runner  uiscope
-docs/research/ui-gates-2026-12-13.md  credit-runner  uigates9
 docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md  credit-runner  ui110plan
 docs/research/ui-principles-audit-2026-12-13.md  credit-runner  uiprinc
-docs/research/ui-real-bot-smoke-2026-12-13.md  credit-runner  uireal
 docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/video-cpu-2026-12-13.md  credit-runner  uivideocpu
@@ -1484,7 +1480,6 @@ tools/ui-ci-check.sh  credit-runner  hangulcheck
 tools/ui-ci-check.sh  credit-runner  ui110-pins
 tools/ui-ci-check_test.sh  credit-runner  hangulcheck
 tools/ui-ci-check_test.sh  credit-runner  ui110-pins
-tools/uishots/  credit-runner  uifixture
 tools/uishots/fixtures_actions.go  credit-runner  uifixture2
 tools/uishots/fixtures_actions.go  credit-runner  uifixture3
 tools/uishots/fixtures_actions_test.go  credit-runner  uifixture2
@@ -1521,7 +1516,6 @@ ui/assets/tokens.json  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  uifixes
 ui/assets/tokens.json  credit-runner  uipolish2
 ui/assets/tokens.json  credit-runner  uipolish3
-ui/lib/  credit-runner  uireal
 ui/lib/app.dart  credit-runner  flactions
 ui/lib/app.dart  credit-runner  h264prod-app
 ui/lib/app.dart  credit-runner  tokenfix
@@ -1559,7 +1553,6 @@ ui/lib/main.dart  credit-runner  uilicense
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
 ui/lib/main_marionette.dart  credit-runner  uimarionette
-ui/lib/panels/  credit-runner  uifocus
 ui/lib/panels/alerts.dart  credit-runner  uihero
 ui/lib/panels/away.dart  credit-runner  uicontract16
 ui/lib/panels/away.dart  credit-runner  uipanels2
@@ -1664,8 +1657,6 @@ ui/pubspec.yaml  credit-runner  uilinux2
 ui/pubspec.yaml  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uifixes
-ui/test/  credit-runner  uireal
-ui/test/a11y_test.dart  credit-runner  uifocus
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/actions_test.dart  credit-runner  uiact
 ui/test/answer_base_test.dart  credit-runner  uiact
@@ -1755,9 +1746,7 @@ ui/test/video_words_test.dart  credit-runner  uiqafix
 ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  uiwindow
 ui/tools/  credit-runner  uigates
-ui/tools/  credit-runner  uigates9
 ui/tools/  credit-runner  uirc
-ui/tools/botsample.sh  credit-runner  uireal
 ui/tools/dartmcp-wrapper.sh  credit-runner  dartmcp
 ui/tools/mac.sh  credit-runner  h264prod-app
 ui/tools/mac.sh  credit-runner  uipubclean
