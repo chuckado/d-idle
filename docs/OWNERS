@@ -279,7 +279,6 @@ cmd/didlepack/  credit-runner  ui110packlinux
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
 cmd/effcfg/  credit-runner  shipdigest
 cmd/h264serve  credit-runner  h264prod-go
-cmd/h264serve  credit-runner  h264proto
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
@@ -600,7 +599,6 @@ docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
-docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
 docs/research/mac-ffmpeg-ci-step-2026-12-14.md  credit-runner  ui110e
 docs/research/mac-ffmpeg-pin-options-2026-12-14.md  credit-runner  ui110d
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
@@ -654,7 +652,6 @@ docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch-api.md  credit-runner  decisions-apply
 docs/watch.md  credit-runner  decisions-apply
 experiments/h264proto  credit-runner  h264prod-go
-experiments/h264proto  credit-runner  h264proto
 internal/admit/admit_test.go  credit-runner  earnedpicker
 internal/agency/derive.go  credit-runner  w-barb019d
 internal/agency/testdata/agreement.json  credit-runner  w-barb019d
@@ -1144,7 +1141,6 @@ internal/watch/contract_test.go  credit-runner  wirepin3
 internal/watch/events_resume_test.go  credit-runner  h264prod-go
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/h264  credit-runner  h264prod-go
-internal/watch/h264  credit-runner  h264proto
 internal/watch/h264wire.go  credit-runner  h264prod-go
 internal/watch/h264wire_test.go  credit-runner  h264prod-go
 internal/watch/hub.go  credit-runner  h264prod-go

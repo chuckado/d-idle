@@ -1,10 +1,11 @@
 ---
 id: TASK-74424
 title: 'h264proto: H.264 live video prototype'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T00:17:00Z'
+updated_date: '2026-12-15T22:31:00Z'
 labels:
   - watch
   - research
