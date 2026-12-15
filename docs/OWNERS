@@ -585,6 +585,7 @@ docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/  credit-runner  capdata
 docs/plan/data/  credit-runner  capdata2
 docs/plan/data/  credit-runner  capdata3
+docs/plan/data/build-necromancer_summoner_normal30.json  credit-runner  necrotag
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
@@ -1635,6 +1636,7 @@ internal/plandata/admission.json  credit-runner  earnedpicker
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019c
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019d
+internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  necrotag
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/plandata/farmband.go  credit-runner  bandfix
 internal/plandata/farmband.go  credit-runner  farmgates
