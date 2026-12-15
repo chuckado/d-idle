@@ -370,7 +370,6 @@ cmd/didlebundle/drift_test.go  credit-runner  uigo
 cmd/didlebundle/libcheck.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  tokenfix
-cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/main.go  credit-runner  ui110-launcher
 cmd/didlebundle/main.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  uigo2
@@ -801,7 +800,6 @@ docs/questboard.md  credit-runner  bosscap
 docs/questboard.md  credit-runner  bosscapneeds
 docs/questboard.md  credit-runner  decisions-apply
 docs/questboard.md  credit-runner  mercplayer
-docs/releases/0.1.7-draft.md  credit-runner  trayfix
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/releases/0.1.7.md  credit-runner  75300
@@ -994,7 +992,6 @@ docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-quickstart.md  credit-runner  decisions-apply
-docs/standalone-quickstart.md  credit-runner  trayfix
 docs/standalone-quickstart.md  credit-runner  ui110-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/survival/ledger.md  credit-runner  w-mercprice

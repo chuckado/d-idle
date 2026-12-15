@@ -164,7 +164,6 @@
 | decomp61 | in-progress | - | `docs/research/decomp61-fire-hit-tohit-2026-12-10.md`<br>`tools/emu/d61_*`<br>`docs/research/data/decomp61-*` | - |
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
 | decomp62 | in-progress | - | `docs/research/decomp62-mephisto-portal-2026-12-10.md`<br>`docs/research/data/decomp62-mephisto-run.txt`<br>`docs/research/data/decomp62-guardian-join.txt`<br>`tools/emu/d62_mephisto_death.py`<br>`tools/emu/d62_run.sh` | - |
-| trayfix | proposed | - | `cmd/didlebundle/main.go`<br>`docs/standalone-quickstart.md`<br>`docs/releases/0.1.7-draft.md` | - |
 | act3portal | in-progress | - | `internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/task/act3town_test.go`<br>`internal/quest/hops.go`<br>`internal/quest/act3.go`<br>`data/questboard/act3.json`<br>`docs/questboard.md`<br>`docs/act3.md` | - |
 | decomp64 | in-progress | - | `docs/research/decomp64-duriel-gate-2026-12-10.md`<br>`tools/emu/d64_*`<br>`docs/research/data/decomp64-*` | - |
 | decomp61c | in-progress | - | `docs/research/decomp61c-fire-hit-fix-2026-12-10.md`<br>`docs/upstream/drafts/sandraider-fire-hit.md`<br>`tools/emu/d61c_*`<br>`docs/research/data/decomp61c-*` | `fork-branch:didle/sandraider-firehit` |
