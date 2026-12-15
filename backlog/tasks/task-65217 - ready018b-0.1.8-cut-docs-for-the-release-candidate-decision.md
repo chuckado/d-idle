@@ -1,10 +1,11 @@
 ---
 id: TASK-65217
 title: 'ready018b: 0.1.8 cut docs for the release candidate decision'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T20:57:00Z'
+updated_date: '2026-12-15T21:06:00Z'
 labels:
   - docs
   - research

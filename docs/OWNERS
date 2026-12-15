@@ -677,8 +677,6 @@ docs/process/coordinator-runbook.md  credit-runner  coordrunbook
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-owner-checklist-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  cut017docs4
-docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  ready018b
-docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018b
 docs/process/dark-launch.md  credit-runner  darkext
 docs/process/day-report-2026-12-11.md  credit-runner  dayreport
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
@@ -699,7 +697,6 @@ docs/process/night-final-sheet-2026-12-11.md  credit-runner  sheetone
 docs/process/night-paladin-sheet-2026-12-12.md  credit-runner  palnight
 docs/process/night-review-2026-12-11.md  credit-runner  nightreview
 docs/process/owner-decision-brief-2026-12-12.md  credit-runner  decisionbrief
-docs/process/paladin-recert-plan-2026-12-11.md  credit-runner  ready018b
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/potion-spend-policy-proposal-2026-12-11.md  credit-runner  potionpol
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -722,7 +719,6 @@ docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/releases/0.1.7.md  credit-runner  75300
 docs/releases/0.1.7.md  credit-runner  rel017main
-docs/releases/0.1.8-draft.md  credit-runner  ready018b
 docs/releases/0.1.8.md  credit-runner  rel018main
 docs/releases/0.1.9.md  credit-runner  rel019
 docs/research/act2-combined-review-2026-12-13.md  credit-runner  act2review
