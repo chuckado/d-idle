@@ -133,13 +133,11 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 AGENTS.md  credit-runner  agentsmd-lanes
-AGENTS.md  credit-runner  decisions-apply
 AGENTS.md  credit-runner  sessioncap1
 AGENTS.md  credit-runner  sessioncap2
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
-THIRD_PARTY.md  credit-runner  decisions-apply
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -339,16 +337,6 @@ data/sweeps/trend.jsonl  credit-runner  sweepnight
 data/ui-flutter-vault-tooltip.png  credit-runner  fwvault
 data/unlocks/automations.json  credit-runner  mercplayer
 docs/act2.md  pro-runner  durielhp
-docs/adr/0035-one-system-mode-keyed-variables.md  credit-runner  decisions-apply
-docs/adr/0036-idle-vs-play-balance.md  credit-runner  decisions-apply
-docs/adr/0038-flutter-second-toolchain.md  credit-runner  decisions-apply
-docs/adr/0039-free-rogue-auto-claim.md  credit-runner  decisions-apply
-docs/adr/0040-quest-auto-start-at-andariel.md  credit-runner  decisions-apply
-docs/adr/0041-play-time-cap-ab.md  credit-runner  decisions-apply
-docs/adr/0042-softcore-boss-room-reflex.md  credit-runner  decisions-apply
-docs/adr/0043-ui-cpu-gate-with-video.md  credit-runner  decisions-apply
-docs/adr/README.md  credit-runner  decisions-apply
-docs/automation-unlocks.md  credit-runner  decisions-apply
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/cheats.md  credit-runner  labstat
 docs/ci.md  credit-runner  areavault-ci
@@ -356,7 +344,6 @@ docs/ci.md  credit-runner  uici-required
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
-docs/decisions.md  credit-runner  decisions-apply
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -383,7 +370,6 @@ docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
 docs/liveruns-checks.md  pro-runner  durielhp
-docs/merc-revive.md  credit-runner  decisions-apply
 docs/merc-revive.md  credit-runner  mercplayer
 docs/merc-wire.md  credit-runner  mercplayer
 docs/nav-transitions.md  credit-runner  navexec
@@ -512,7 +498,6 @@ docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  bosscap
-docs/questboard.md  credit-runner  decisions-apply
 docs/questboard.md  credit-runner  mercplayer
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
@@ -550,7 +535,6 @@ docs/research/data/flutter-tripwire/scale.json  credit-runner  tripprobe
 docs/research/data/flutter-tripwire/win_1000x640_2x.png  credit-runner  tripprobe
 docs/research/data/flutter-tripwire/win_1280x800_2x.png  credit-runner  tripprobe
 docs/research/data/video-spike  credit-runner  vspike
-docs/research/decisions-draft-2026-12-14.md  credit-runner  decisions-apply
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
 docs/research/decomp58b-duriel-hf-differential-2026-12-10.md  credit-runner  decomp58b
@@ -602,7 +586,6 @@ docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-macos.md  credit-runner  macdeploy
-docs/standalone-quickstart.md  credit-runner  decisions-apply
 docs/standalone-quickstart.md  credit-runner  ui110-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
@@ -611,7 +594,6 @@ docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-linux-build.md  credit-runner  uilinux2
-docs/ui-rc.md  credit-runner  decisions-apply
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uiwindow
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
@@ -622,8 +604,6 @@ docs/ui/window-rc  credit-runner  uiwindow
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
-docs/watch-api.md  credit-runner  decisions-apply
-docs/watch.md  credit-runner  decisions-apply
 internal/agency/derive.go  credit-runner  w-barb019d
 internal/agency/testdata/agreement.json  credit-runner  w-barb019d
 internal/apppreset/  credit-runner  mercplayer
@@ -1085,7 +1065,6 @@ lanes/coordinator/CLAUDE.md  credit-runner  sessioncap2
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
 lanes/ops/CLAUDE.md  credit-runner  laneopsdoc
-release/features.json  credit-runner  decisions-apply
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  andfix
 release/gates.json  credit-runner  hashpinship
