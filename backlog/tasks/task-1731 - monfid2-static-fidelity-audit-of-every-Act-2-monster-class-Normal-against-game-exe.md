@@ -17,7 +17,7 @@ ordinal: 737000
 card: "monfid2"
 no_milestone: "follows the fidelity line (bossfidelity, fidstatic, fiddyn)"
 lane: next
-verified: S
+verified: U
 evidence: "docs/research/act1-monster-fidelity-2026-12-04.md"
 controls: "static audit only: no emulator job, no game, V run counts are those of the cited earlier traces"
 owns:

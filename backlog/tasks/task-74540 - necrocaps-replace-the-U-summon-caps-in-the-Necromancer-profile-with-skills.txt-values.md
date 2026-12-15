@@ -16,7 +16,8 @@ ordinal: 68815000
 card: "necrocaps2"
 branch: agent/necrocaps2
 lane: next
-verified: V
+verified: U
+evidence: "merged via queue #3335 (commit 09a16e4, 2026-12-15); not verified live"
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/"

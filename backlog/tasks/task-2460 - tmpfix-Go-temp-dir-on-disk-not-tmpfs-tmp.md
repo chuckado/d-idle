@@ -18,7 +18,7 @@ branch: agent/tmpfix
 lane: next
 evidence: "bash -n on the three scripts; tools/agentrun.sh X -- sh -c (echo GOTMPDIR) prints the disk dir; an already set GOTMPDIR is kept"
 result: "agentrun.sh, preflight-local.sh and gowhole-early.sh set GOTMPDIR=$HOME/.cache/gotmp (mkdir -p) when unset, so Go build/test scratch leaves the tmpfs /tmp. Verified offline, not in a merge gate. The ops-side half (merge.sh, mergeq, janitor) is branch agent/tmpfix-ops in the ops repo."
-verified: V
+verified: offline
 owns:
   - "tools/agentrun.sh"
   - "tools/preflight-local.sh"

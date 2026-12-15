@@ -16,7 +16,7 @@ card: "solidstatus"
 no_milestone: "status probe"
 branch: agent/solidstatus
 lane: next
-verified: V
+verified: live
 result: "Fresh runner-judged arena cells on origin/main 2c5295ec7, same M4 host, writes after start 0: Paladin clvl 18 11 of 12 (62 to 100), Sorceress clvl 18 12 of 12 (74 to 100); the one Paladin miss is a nav stall (never started the boss run). Kit-solid arena evidence only, not an official row. Table of all earlier probes and release-gate gaps in docs/probes/solid-status-2026-12-06.md."
 controls: TODO
 owns:

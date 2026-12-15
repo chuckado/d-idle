@@ -17,7 +17,7 @@ no_milestone: "follows macsign line"
 branch: agent/macbuild3
 lane: next
 verify: live
-verified: V
+verified: live
 controls: "unnotarized app only (the notary profile is not readable by agents); the second app's BUILD file was hand edited, so only the refresh rule was tested; no memory writes (writes after start: none)"
 evidence: "docs/probes/mac-app-build3-2026-12-05.md: dry run DRY RUN OK on the Mac; drill: working copy installed, BUILD stamp copied, real d2d in game (19 kill lines), open called when the page answered 200, different BUILD refreshed with data kept"
 result: "kit3 (didle from main, launcher, tools, release/macos) and notarize-app3.sh are on the Mac; the owner runs bash ~/macapp-work/notarize-app3.sh in their own Terminal. Verified on the Mac: build and Developer ID signing dry run, first-run install, BUILD refresh keeping data, openwait, d2d in game within 2 minutes. NOT verified: notarization, stapling, Gatekeeper acceptance."
