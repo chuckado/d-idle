@@ -236,11 +236,9 @@ cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/background.go  credit-runner  openwait
 cmd/didlebundle/background_test.go  credit-runner  openwait
-cmd/didlebundle/libcheck.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  ui110-launcher
 cmd/didlebundle/main.go  credit-runner  uigo2
-cmd/didlebundle/main.go  credit-runner  uilaunch
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
@@ -255,10 +253,8 @@ cmd/didlebundle/uiaddr_test.go  credit-runner  neologin
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp.go  credit-runner  ui110-launcher
-cmd/didlebundle/uiapp.go  credit-runner  uilaunch
 cmd/didlebundle/uiapp_test.go  credit-runner  ui110-launcher
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
-cmd/didlebundle/uiapp_test.go  credit-runner  uilaunch
 cmd/didlepack/  credit-runner  ui110packlinux
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
 cmd/effcfg/  credit-runner  shipdigest
