@@ -331,7 +331,6 @@ data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/act2.json  credit-runner  tyrbot
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
-data/questspec/act2.json  credit-runner  act2fixes
 data/seeds/heldout.d/act2entry.json  credit-runner  act2entry
 data/seeds/heldout.d/andyrecert.json  credit-runner  w-barb019d
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
@@ -681,7 +680,6 @@ internal/boss/act2.go  pro-runner  durielhp
 internal/boss/act2_test.go  pro-runner  durielhp
 internal/boss/act3.go  credit-runner  w-act3
 internal/boss/act3_test.go  credit-runner  w-act3
-internal/boss/anchorwalk_test.go  credit-runner  act2fixes
 internal/boss/boss_test.go  credit-runner  earnedreflex
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andfix
@@ -696,7 +694,6 @@ internal/boss/fake_test.go  credit-runner  earnedreflex
 internal/boss/lines_test.go  credit-runner  andfix
 internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
-internal/boss/run.go  credit-runner  act2fixes
 internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  earnedreflex
 internal/boss/run.go  credit-runner  townbuycure
@@ -707,8 +704,6 @@ internal/boss/yield_test.go  credit-runner  andfix
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  bosscap
 internal/bot/  credit-runner  mercplayer
-internal/bot/actallowed_test.go  credit-runner  act2fixes
-internal/bot/actgate.go  credit-runner  act2fixes
 internal/bot/actgate.go  credit-runner  andfix
 internal/bot/actgate.go  credit-runner  land019p7fix
 internal/bot/actgate.go  credit-runner  w-barb019d
@@ -727,7 +722,6 @@ internal/bot/failcause.go  credit-runner  navbot
 internal/bot/failcause_test.go  credit-runner  navbot
 internal/bot/failhazard_test.go  credit-runner  navbot
 internal/bot/failsafe_test.go  credit-runner  flakeclear
-internal/bot/fakes_test.go  credit-runner  act2fixes
 internal/bot/fakes_test.go  credit-runner  flakeclear
 internal/bot/fakes_test.go  credit-runner  tyrbot
 internal/bot/farmmodel_test.go  credit-runner  earnedpicker
@@ -737,7 +731,6 @@ internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  act2duriel
 internal/bot/goal.go  credit-runner  act2fix3
-internal/bot/goal.go  credit-runner  act2fixes
 internal/bot/goal.go  credit-runner  act2rerun
 internal/bot/goal.go  credit-runner  andfix
 internal/bot/goal.go  credit-runner  cainfix4
@@ -763,21 +756,17 @@ internal/bot/mercclaim_test.go  credit-runner  earned-rogue2
 internal/bot/mercclaim_test.go  credit-runner  earnedrogue
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
-internal/bot/observe.go  credit-runner  act2fixes
 internal/bot/observe.go  credit-runner  andfix
 internal/bot/observe.go  credit-runner  probes
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
-internal/bot/plan.go  credit-runner  act2fixes
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/plan_farmband.go  credit-runner  act2rerun
 internal/bot/plan_farmband.go  credit-runner  past30b
 internal/bot/plan_farmband_nm_test.go  credit-runner  past30b
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019d
-internal/bot/plan_gate.go  credit-runner  act2fixes
 internal/bot/plan_gate.go  credit-runner  act2rerun
-internal/bot/plan_gate_test.go  credit-runner  act2fixes
 internal/bot/plan_gate_test.go  credit-runner  act2rerun
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playeraction.go  credit-runner  earned-rogue2
@@ -801,7 +790,6 @@ internal/bot/rogueerrand_test.go  credit-runner  earned-rogue2
 internal/bot/routeguard.go  credit-runner  andfix
 internal/bot/routeguard.go  credit-runner  beltrefill
 internal/bot/routeguard.go  credit-runner  probes
-internal/bot/runner.go  credit-runner  act2fixes
 internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  earned-rogue2
@@ -819,15 +807,12 @@ internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
 internal/bot/stepexec.go  credit-runner  tyrbot
 internal/bot/stepexec_act2chunks_test.go  credit-runner  tyrbot
-internal/bot/task.go  credit-runner  act2fixes
 internal/bot/task.go  credit-runner  andfix
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/tripcap.go  credit-runner  andfix
-internal/bot/waypoints.go  credit-runner  act2fixes
 internal/bot/waypoints.go  credit-runner  probes
 internal/bot/waypoints_test.go  credit-runner  act2duriel
-internal/bot/waypoints_test.go  credit-runner  act2fixes
 internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/share_test.go  credit-runner  tablewire

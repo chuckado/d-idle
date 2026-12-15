@@ -1,10 +1,11 @@
 ---
 id: TASK-74420
 title: 'act2fixes: fix the Act 2 combined review findings'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:57:00Z'
+updated_date: '2026-12-15T22:30:00Z'
 labels:
   - bot
   - bot-fix

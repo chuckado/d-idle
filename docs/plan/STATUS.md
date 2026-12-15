@@ -275,7 +275,6 @@
 | act2integ | proposed | - | `docs/probes/act2-integration-2026-12-13.md` | - |
 | uiqa | proposed | - | `docs/probes/ui-qa-marionette-2026-12-13.md` | - |
 | mqreview | proposed | - | `docs/research/merge-queue-review-2026-12-13.md` | - |
-| act2fixes | proposed | - | `internal/bot/goal.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/waypoints_test.go`<br>`internal/bot/fakes_test.go`<br>`internal/bot/plan_gate.go`<br>`internal/bot/plan_gate_test.go`<br>`internal/bot/task.go`<br>`internal/bot/runner.go`<br>`internal/bot/actgate.go`<br>`internal/boss/run.go`<br>`internal/boss/anchorwalk_test.go`<br>`internal/bot/observe.go`<br>`internal/bot/actallowed_test.go`<br>`internal/bot/plan.go`<br>`data/questspec/act2.json` | - |
 | uilivevideo | proposed | - | `docs/probes/ui-live-video-2026-12-13.md`<br>`docs/ui/window-live/` | `instance:i4` |
 | fixeskey | proposed | - | `tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`docs/backlog-howto.md` | - |
 | h264proto | proposed | - | `internal/watch/h264`<br>`cmd/h264serve`<br>`experiments/h264proto`<br>`docs/research/h264-prototype-2026-12-13.md` | - |
