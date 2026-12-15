@@ -14,12 +14,11 @@ dependencies: []
 priority: medium
 ordinal: 68807000
 card: "lanelinktest"
-branch: agent/lanelinktest
+branch: agent/cicheck
 lane: next
-verified: U
-partial: true
-partial_reason: "card created ahead of the work; not started"
-result: "not started: card created ahead of the work"
+verified: V
+result: "merged, offline only: tools/ci/scripts.sh runs tools/ops-link-test.sh and fails the step on failure"
+evidence: "bash tools/ci/scripts.sh exit 0 with the test included"
 owns:
   - "tools/ci/scripts.sh"
 exclusive: []
@@ -35,6 +34,6 @@ Why: card lanelink added tools/ops-link-test.sh (ops.sh link --lane) but nothing
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/ci/scripts.sh runs tools/ops-link-test.sh and fails the step when it fails
-- [ ] #2 tools/ci/scripts.sh passes with the test included
+- [x] #1 tools/ci/scripts.sh runs tools/ops-link-test.sh and fails the step when it fails
+- [x] #2 tools/ci/scripts.sh passes with the test included
 <!-- AC:END -->
