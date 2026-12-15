@@ -1352,13 +1352,8 @@ internal/plandata/hireprice.json  credit-runner  w-mercprice
 internal/plandata/hireprice_test.go  credit-runner  w-mercprice
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/plandata/progression-normal.json  credit-runner  act2sancgate
-internal/points/autoalloc.go  credit-runner  deskpanic
 internal/points/autoalloc.go  credit-runner  planrespecgold
-internal/points/desk.go  credit-runner  deskpanic
 internal/points/desk.go  credit-runner  planrespecgold
-internal/points/legal.go  credit-runner  deskpanic
-internal/points/points_test.go  credit-runner  deskpanic
-internal/points/readback_test.go  credit-runner  deskpanic
 internal/points/respecstate.go  credit-runner  planrespecgold
 internal/points/road.go  credit-runner  planrespecgold
 internal/points/switch.go  credit-runner  planrespecgold

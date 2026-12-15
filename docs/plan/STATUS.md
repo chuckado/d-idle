@@ -256,7 +256,6 @@
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
 | tablesrace | proposed | - | `internal/gear/tables.go`<br>`internal/gear/lock_unix.go`<br>`internal/gear/lock_other.go`<br>`internal/gear/tables_race_test.go` | - |
-| deskpanic | proposed | - | `internal/points/desk.go`<br>`internal/points/points_test.go`<br>`internal/points/autoalloc.go`<br>`internal/points/legal.go`<br>`internal/points/readback_test.go` | - |
 | relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
 | adr38 | proposed | - | `docs/adr/0038-flutter-second-toolchain.md`<br>`docs/decisions.md` | - |
 | chickenarm | proposed | - | `docs/research/chicken-arm-experiment-2026-12-12.md` | - |

@@ -1,10 +1,11 @@
 ---
 id: TASK-74301
 title: 'deskpanic: points desk read-back survives a nil player'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:13:00Z'
+updated_date: '2026-12-15T21:16:00Z'
 labels:
   - bot
   - bug
