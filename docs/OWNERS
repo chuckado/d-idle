@@ -200,7 +200,6 @@ cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
 cmd/d2bot/questwire.go  credit-runner  bosscap
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
-cmd/d2bot/resource_test.go  credit-runner  earnedtrips
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
 cmd/d2bot/resource_test.go  credit-runner  stage2
 cmd/d2bot/respecd2d.go  credit-runner  planrespecgold
@@ -690,7 +689,6 @@ internal/bot/goal.go  credit-runner  act2fix3
 internal/bot/goal.go  credit-runner  act2rerun
 internal/bot/goal.go  credit-runner  andfix
 internal/bot/goal.go  credit-runner  cainfix4
-internal/bot/goal.go  credit-runner  earnedtrips
 internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  navexec
 internal/bot/goal.go  credit-runner  wiredeliv
@@ -908,7 +906,6 @@ internal/env/tuning_nav.go  credit-runner  navexec
 internal/env/tuning_quests.go  credit-runner  bosscap
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  beltrefill
-internal/env/tuning_resource.go  credit-runner  earnedtrips
 internal/env/tuning_resource.go  credit-runner  gatekn2
 internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  planrespecgold
@@ -1023,17 +1020,10 @@ internal/resource/gear_test.go  credit-runner  gatekn2
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
 internal/resource/policy_test.go  credit-runner  beltrefill
-internal/resource/preengage.go  credit-runner  earnedtrips
-internal/resource/sim.go  credit-runner  earnedtrips
-internal/resource/sim_test.go  credit-runner  earnedtrips
 internal/resource/town.go  credit-runner  beltrefill
-internal/resource/town.go  credit-runner  earnedtrips
-internal/resource/trips_sim_test.go  credit-runner  earnedtrips
 internal/resource/tuning.go  credit-runner  beltrefill
-internal/resource/tuning.go  credit-runner  earnedtrips
 internal/resource/tuning.go  credit-runner  gatekn2
 internal/resource/types.go  credit-runner  beltrefill
-internal/resource/types.go  credit-runner  earnedtrips
 internal/scenario/earned.go  credit-runner  saveedit
 internal/scenario/geartier_attack.go  credit-runner  w-barb019d
 internal/scenario/geartier_attack_test.go  credit-runner  w-barb019d

@@ -1,10 +1,11 @@
 ---
 id: TASK-74444
 title: 'earnedtrips: town trip policy, fewer scroll-burning trips'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:31:00Z'
+updated_date: '2026-12-15T22:33:00Z'
 labels:
   - bot
   - feature
