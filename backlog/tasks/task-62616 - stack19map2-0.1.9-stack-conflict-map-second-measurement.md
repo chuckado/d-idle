@@ -1,10 +1,11 @@
 ---
 id: TASK-62616
 title: 'stack19map2: 0.1.9 stack conflict map, second measurement'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:10:00Z'
+updated_date: '2026-12-15T21:02:00Z'
 labels:
   - docs
   - research
