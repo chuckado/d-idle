@@ -645,6 +645,14 @@
 | uiworkflow2 | proposed | - | `.github/workflows/didle-release.yml` | - |
 | nightprep | proposed | - | `tools/night.sh`<br>`tools/night_test.sh` | - |
 | boardf | proposed | - | `backlog/tasks/` | - |
+| necrodefault | proposed | - | `internal/plandata/` | - |
+| necrocaps2 | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/` | - |
+| drudefault | proposed | - | `internal/plandata/`<br>`internal/combat/classdata/profiles.json` | - |
+| barbdead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/` | - |
+| amazondead | proposed | - | `internal/combat/classdata/profiles.json` | - |
+| assfade | proposed | - | `internal/plandata/` | - |
+| wirepin3 | proposed | - | `internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/` | - |
+| boardg | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -702,6 +710,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fdf110ff4 12-15 00:25 `Merge agent/board-20261215c: Merge branch 'main' into board-20261215c` (board-20261215c)
+- 5d5f69aee 12-15 00:23 `Merge branch 'main' into board-20261215c` (-)
 - 35451383d 12-15 00:13 `Merge agent/wirepin2work: Merge branch 'main' into wirepin2work` (wirepin2work)
 - f40998941 12-15 00:11 `Merge branch 'main' into wirepin2work` (-)
 - d554d8ec1 12-15 00:07 `Merge agent/nightprep: Merge branch 'main' into nightprep` (nightprep)
@@ -710,6 +720,4 @@
 - af42f5d06 12-15 00:05 `Merge branch 'main' into actionlint` (-)
 - a6ae1f0ea 12-15 00:05 `Merge agent/board-20261215b: Merge branch 'main' into board-20261215b` (board-20261215b)
 - 1b554df4c 12-15 00:03 `Merge branch 'main' into board-20261215b` (-)
-- 7b51eb5bc 12-14 23:59 `Merge agent/areavault-ci: Merge branch 'main' into areavault-ci` (areavault-ci)
-- 6345de454 12-14 23:58 `Merge branch 'main' into areavault-ci` (-)
 <!-- statusgen:end -->

@@ -48,9 +48,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 981 | 352 | 48 | 5 | 246 | 0 | 330 | 36% | 2026-12-15 | 214 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
-| m-10 Backlog and merge tooling | 99 | 58 | 5 | 1 | 9 | 0 | 26 | 59% | 2026-12-15 | 30 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
+| m-6 Combat loadout | 64 | 35 | 2 | 0 | 4 | 0 | 23 | 55% | 2026-12-15 | 80 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
+| m-10 Backlog and merge tooling | 100 | 58 | 5 | 1 | 9 | 0 | 27 | 58% | 2026-12-15 | 30 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
 | m-14 Proving Ground and lab | 139 | 121 | 5 | 0 | 6 | 0 | 5 | 87% | 2026-12-15 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
-| m-19 Watch screen and UI | 161 | 123 | 0 | 2 | 2 | 0 | 34 | 76% | 2026-12-15 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
+| m-19 Watch screen and UI | 162 | 123 | 0 | 2 | 2 | 0 | 35 | 76% | 2026-12-15 | 11 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
 | m-15 Town and economy | 70 | 52 | 0 | 0 | 2 | 0 | 12 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 142 | 114 | 5 | 1 | 5 | 0 | 16 | 80% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
 | m-21 Bot core and arbiter | 169 | 138 | 2 | 0 | 12 | 0 | 14 | 82% | 2026-12-14 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
@@ -67,7 +68,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-17 Combat (legacy) | 89 | 78 | 0 | 0 | 0 | 0 | 10 | 88% | 2026-12-10 | 23 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 60 | 58 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-12-09 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-22 Agency, ladder and epics | 47 | 27 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-09 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
-| m-6 Combat loadout | 58 | 34 | 2 | 0 | 4 | 0 | 18 | 59% | 2026-12-07 | 68 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-12 Sandboxes and autodeploy | 29 | 28 | 0 | 0 | 0 | 0 | 1 | 97% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-4 Find the fun | 91 | 81 | 0 | 0 | 0 | 0 | 2 | 89% | 2026-11-30 | 22 | TASK-108 qdensity, TASK-115 qqueue |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
