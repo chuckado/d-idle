@@ -707,7 +707,6 @@ docs/process/long-rows-switch-2026-12-11.md  credit-runner  longrows
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-after-2026-12-12.md  credit-runner  morningafter
 docs/process/morning-after-2026-12-12.md  credit-runner  nightfix
-docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
 docs/process/night-2026-12-11-commands.md  credit-runner  tapswitch
 docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  drynote
 docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  sheetone
@@ -1796,10 +1795,8 @@ tools/linuxsoak-gate-evidence.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
-tools/linuxsoak-launch.sh  credit-runner  nighttools
 tools/linuxsoak-launch.sh  credit-runner  portable
 tools/linuxsoak-launch.sh  credit-runner  portable2
-tools/linuxsoak-launch_test.sh  credit-runner  nighttools
 tools/linuxsoak-launch_test.sh  credit-runner  portable
 tools/mac  live-agent  maclab
 tools/macapp.sh  credit-runner  h264prod-sign
@@ -1825,13 +1822,11 @@ tools/macsoak_test.sh  credit-runner  soakmerc
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/morning.sh  credit-runner  nightfix
 tools/morning.sh  credit-runner  nightharden
-tools/morning.sh  credit-runner  nighttools
 tools/morning.sh  credit-runner  portable
 tools/morning.sh  credit-runner  portable2
 tools/morning.sh  credit-runner  rowmetrics
 tools/morning.sh  credit-runner  stallfreeze
 tools/morning_test.sh  credit-runner  nightharden
-tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
 tools/morning_test.sh  credit-runner  stallfreeze
 tools/night-precheck.sh  credit-runner  andfix
@@ -1852,7 +1847,6 @@ tools/night.sh  credit-runner  nightfix
 tools/night.sh  credit-runner  nightharden
 tools/night.sh  credit-runner  nightprep
 tools/night.sh  credit-runner  nightproof
-tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  paladintools
 tools/night.sh  credit-runner  portable
 tools/night.sh  credit-runner  portable2
@@ -1860,7 +1854,6 @@ tools/night_test.sh  credit-runner  hashpinops
 tools/night_test.sh  credit-runner  nightharden
 tools/night_test.sh  credit-runner  nightprep
 tools/night_test.sh  credit-runner  nightproof
-tools/night_test.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  paladintools
 tools/night_test.sh  credit-runner  portable
 tools/preflight-local.sh  credit-runner  redfix
