@@ -382,6 +382,7 @@
 | backlogsize | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
 | dryrunref | proposed | - | `docs/research/dryrun-ref-workflow-patch-2026-12-15.md` | - |
 | dryrunfix | proposed | - | `docs/research/dryrun-1-findings-2026-12-15.md` | - |
+| closepass2 | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -439,6 +440,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1776ae401 12-15 17:23 `Merge agent/closepass2: Merge branch 'main' into closepass2` (closepass2)
+- 90fdef8a0 12-15 17:22 `Merge branch 'main' into closepass2` (-)
 - a5eb32eb5 12-15 17:21 `Merge agent/runneryaml: Merge branch 'main' into runneryaml` (runneryaml)
 - b34b66ef8 12-15 17:20 `Merge branch 'main' into runneryaml` (-)
 - c0495bf72 12-15 17:14 `Merge agent/runnerdoc: Merge branch 'main' into runnerdoc` (runnerdoc)
@@ -447,6 +450,4 @@
 - 40e5aac70 12-15 17:06 `Merge branch 'main' into uidocbuild` (-)
 - f9feba865 12-15 16:54 `Merge agent/runnerlabels: Merge branch 'main' into runnerlabels` (runnerlabels)
 - d3d6f137d 12-15 16:53 `Merge branch 'main' into runnerlabels` (-)
-- b18cb457e 12-15 16:46 `Merge agent/ffpin: Merge branch 'main' into ffpin` (ffpin)
-- ec03b3ba0 12-15 16:44 `Merge branch 'main' into ffpin` (-)
 <!-- statusgen:end -->
