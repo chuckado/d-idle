@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 68817000
 card: "barbdead"
-branch: agent/barbdead
+branch: agent/deadrows
 lane: next
 verified: U
 owns:

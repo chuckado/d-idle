@@ -502,7 +502,6 @@
       "Multiple Shot",
       "Fire Arrow",
       "Magic Arrow",
-      "Jab",
       "Attack"
      ]
     },
@@ -513,7 +512,6 @@
       "Exploding Arrow",
       "Fire Arrow",
       "Magic Arrow",
-      "Jab",
       "Attack"
      ]
     },
@@ -521,16 +519,11 @@
      "attack": [
       "Magic Arrow",
       "Fire Arrow",
-      "Jab",
       "Attack"
      ]
     }
    ],
-   "buffs": [
-    [
-     "Valkyrie"
-    ]
-   ],
+   "buffs": [],
    "layout": {
     "Magic Arrow": "f1",
     "Fire Arrow": "f2",
@@ -1053,16 +1046,6 @@
     "Battle Command": "f4"
    },
    "moves": [
-    {
-     "name": "Leap Attack",
-     "uses": ["gap", "escape"],
-     "range": 12,
-     "minGap": 6,
-     "through": 1,
-     "escapeSurround": 4,
-     "escapeLifePct": 55,
-     "source": "U judgment: range, gap and escape numbers are planning values; the landing rule of Leap Attack (a point, not a unit) is the live look of the move card"
-    },
     {
      "name": "Whirlwind",
      "uses": ["whirl"],

@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 68818000
 card: "amazondead"
-branch: agent/amazondead
+branch: agent/deadrows
 lane: next
 verified: U
 owns:
