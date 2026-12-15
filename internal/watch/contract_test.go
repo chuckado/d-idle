@@ -235,7 +235,11 @@ func TestContractShapesVault(t *testing.T) {
 	}{{"vault-tabs-on", true}, {"vault-tabs-off", false}} {
 		*r.on = tc.on
 		list := rawGet(t, r.a, "/api/vault")
-		checkShape(t, tc.name, list)
+		// the same vault with the parts the bot binds (Keep, Reveal and Sell, Equip and Carry), each refused as in a bot
+		// whose game build lacks the verbs: the blocks and their reasons are in the reply
+		d := r.a.desk()
+		d.Keep, d.Act, d.Equip = richKeeper{}, richActor{}, &fakeCarrier{fakeEquip: fakeEquip{on: false}}
+		checkShapeUnion(t, tc.name, list, rawGet(t, r.a, "/api/vault"))
 		var v struct {
 			Items []struct {
 				ID string `json:"id"`
@@ -247,6 +251,30 @@ func TestContractShapesVault(t *testing.T) {
 		path := "/api/vault/item/" + v.Items[0].ID
 		checkShape(t, "vault-item-"+strings.TrimPrefix(tc.name, "vault-"), rawGet(t, r.a, path))
 	}
+}
+
+const noVerbs = "this game build cannot take items out of the vault: restart the game with the latest launcher"
+
+type richKeeper struct{}
+
+func (richKeeper) Gate(context.Context) (bool, string, string) { return false, "verbs", noVerbs }
+func (richKeeper) Enqueue(context.Context, []string, string, bool) []VaultKeepResult {
+	return nil
+}
+func (richKeeper) Progress() VaultKeepView { return VaultKeepView{Why: noVerbs} }
+
+type richActor struct{}
+
+func (richActor) GateReveal(context.Context) (bool, string, string)               { return false, "verbs", noVerbs }
+func (richActor) GateSell(context.Context) (bool, string, string)                 { return false, "verbs", noVerbs }
+func (richActor) EnqueueReveal(context.Context, []string, bool) []VaultKeepResult { return nil }
+func (richActor) EnqueueSell(context.Context, []string, bool) []VaultKeepResult   { return nil }
+func (richActor) Cancel([]string) []VaultKeepResult                               { return nil }
+func (richActor) DismissOffer()                                                   {}
+func (richActor) Act(context.Context) VaultActView {
+	return VaultActView{
+		Reveal: VaultRevealView{Why: noVerbs, Code: "verbs", Charges: 1, PerItem: 1, EtherPer: 1, Balance: 205, Methods: []string{"gold"}, Note: "Cain is not rescued yet: identify is manual"},
+		Sell:   VaultSellView{All: &VaultSellAll{}, InstantWhy: "this game build cannot add gold or read prices", ConfirmAt: 2000, Why: noVerbs, Code: "verbs"}}
 }
 
 // A config reply from an engine older than the handshake has no contract fields: it must still parse, and the client
