@@ -249,7 +249,6 @@
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | flakefix2 | proposed | - | `internal/viewport/stream.go`<br>`internal/viewport/viewport_test.go` | - |
 | redfix | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/windows-skip.txt`<br>`tools/ci/test_windows_check.py`<br>`tools/darklaunch/expiring.py`<br>`tools/darklaunch/test_expiring.py`<br>`tools/darklaunch/report.py`<br>`tools/ci/check.sh`<br>`tools/preflight-local.sh` | - |
-| palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
 | utcdate | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`tools/ci/docs_hygiene.py`<br>`tools/ci/ownscheck.py` | - |
 | deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
 | archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |

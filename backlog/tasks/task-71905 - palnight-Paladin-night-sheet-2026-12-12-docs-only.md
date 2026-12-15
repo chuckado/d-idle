@@ -1,10 +1,11 @@
 ---
 id: TASK-71905
 title: 'palnight: Paladin night sheet 2026-12-12 (docs only)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:46:00Z'
+updated_date: '2026-12-15T21:14:00Z'
 labels:
   - ops
   - readonly
