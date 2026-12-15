@@ -1,10 +1,11 @@
 ---
 id: TASK-68500
 title: 'cleanupaudit: test cleanup-order audit, background writers vs TempDir removal'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:00:00Z'
+updated_date: '2026-12-15T21:09:00Z'
 labels:
   - docs
   - research
