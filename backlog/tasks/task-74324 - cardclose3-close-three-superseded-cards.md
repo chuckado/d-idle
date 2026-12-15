@@ -1,10 +1,11 @@
 ---
 id: TASK-74324
 title: 'cardclose3: close three superseded cards'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T16:30:00Z'
+updated_date: '2026-12-15T21:19:00Z'
 labels:
   - docs
   - chore
