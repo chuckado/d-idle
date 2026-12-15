@@ -216,7 +216,6 @@
 | past30b | proposed | - | `internal/plandata/farmband.json`<br>`internal/plandata/farmband.go`<br>`internal/plandata/farmband_gates_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan_farmband_nm_test.go`<br>`docs/research/farmband-past30b-2026-12-11.md` | - |
 | resistpen | proposed | - | `internal/d2dsrc/resistbasis_test.go`<br>`internal/bot/resistbasis_test.go`<br>`internal/d2dsrc/player.go`<br>`internal/d2/player.go`<br>`internal/leveler/resistgate.go`<br>`internal/bot/readinessfacts.go` | - |
 | aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
-| apiadd2 | in-progress | - | `internal/watch`<br>`internal/charsel`<br>`docs/watch.md`<br>`docs/watch-api.md` | - |
 | w-brcount | in-progress | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go`<br>`internal/bot/task.go`<br>`internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go` | - |
 | radverify | in-progress | - | `docs/probes/radament-search-verification-2026-12-11.md` | - |
 | finalsteps | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md` | - |
