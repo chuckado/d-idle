@@ -257,7 +257,6 @@
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
 | uiwinlin | proposed | - | `docs/research/flutter-windows-linux-plan-2026-12-12.md` | - |
-| handoff3 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | tablesrace | proposed | - | `internal/gear/tables.go`<br>`internal/gear/lock_unix.go`<br>`internal/gear/lock_other.go`<br>`internal/gear/tables_race_test.go` | - |
 | deskpanic | proposed | - | `internal/points/desk.go`<br>`internal/points/points_test.go`<br>`internal/points/autoalloc.go`<br>`internal/points/legal.go`<br>`internal/points/readback_test.go` | - |
 | relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
