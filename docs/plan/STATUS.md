@@ -144,7 +144,7 @@
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | resistown | proposed | - | `internal/questboard`<br>`data/questboard`<br>`data/gates`<br>`docs/questboard.md` | - |
-| barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
+| barbsmefin | in-progress | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | nightplan | proposed | - | `docs/probes/night-plan-2026-12-10.md` | - |
 | gatelaunch | in-progress | - | `release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`.github/workflows/didle-release.yml`<br>`backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md` | - |
 | decomp57 | in-progress | - | `docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md`<br>`tools/emu/d57_*`<br>`docs/research/data/decomp57-*`<br>`docs/research/boss-fidelity-static-2026-12-04.md`<br>`docs/research/boss-fidelity-2026-12-04.md`<br>`docs/research/boss1-trace.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md`<br>`docs/research/priorart/engine-knowledge-2026-12-05.md` | - |
