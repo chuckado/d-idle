@@ -225,7 +225,6 @@
 | imbueverify2 | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
-| macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
 | councilfix6 | proposed | - | `docs/upstream/drafts/council-rounds.md` | - |
 | flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
 | ownercheck | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |

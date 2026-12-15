@@ -1,10 +1,11 @@
 ---
 id: TASK-61801
 title: 'macdrain: can the Andariel recert drain run on the Mac host'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:19:00Z'
+updated_date: '2026-12-15T21:00:00Z'
 labels:
   - docs
   - readonly
