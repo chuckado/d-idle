@@ -369,6 +369,7 @@ cmd/didlebundle/libcheck.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  tokenfix
 cmd/didlebundle/main.go  credit-runner  trayfix
+cmd/didlebundle/main.go  credit-runner  ui110-launcher
 cmd/didlebundle/main.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  uigo2
 cmd/didlebundle/main.go  credit-runner  uilaunch
@@ -377,6 +378,7 @@ cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
 cmd/didlebundle/openwait.go  credit-runner  tokenfix
+cmd/didlebundle/openwait.go  credit-runner  ui110-launcher
 cmd/didlebundle/openwait.go  credit-runner  uigo
 cmd/didlebundle/openwait_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  openwait
@@ -393,8 +395,10 @@ cmd/didlebundle/uiaddr_test.go  credit-runner  tokenfix
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp.go  credit-runner  tokenfix
+cmd/didlebundle/uiapp.go  credit-runner  ui110-launcher
 cmd/didlebundle/uiapp.go  credit-runner  uigo
 cmd/didlebundle/uiapp.go  credit-runner  uilaunch
+cmd/didlebundle/uiapp_test.go  credit-runner  ui110-launcher
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp_test.go  credit-runner  uilaunch
@@ -944,6 +948,7 @@ docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
 docs/research/levelplan-four-classes-sme-2026-12-11.md  credit-runner  lp4sme
+docs/research/mac-ffmpeg-ci-step-2026-12-14.md  credit-runner  ui110e
 docs/research/mac-ffmpeg-pin-options-2026-12-14.md  credit-runner  ui110d
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/marionette-trial-2026-12-13.md  credit-runner  uimarionette
@@ -1010,6 +1015,7 @@ docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-quickstart.md  credit-runner  decisions-apply
 docs/standalone-quickstart.md  credit-runner  trayfix
+docs/standalone-quickstart.md  credit-runner  ui110-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity
@@ -1021,6 +1027,7 @@ docs/ui-build.md  credit-runner  uisec2
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
+docs/ui-linux-build.md  credit-runner  ui110a
 docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-linux-build.md  credit-runner  uilinux2
@@ -1873,7 +1880,6 @@ internal/watch/web/vault.json  credit-runner  w-tidy1
 lanes/  credit-runner  laneui-claude
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
-lanes/bot/vault/CLAUDE.md  credit-runner  areavault-file
 lanes/coordinator/  credit-runner  coordrunbook
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
@@ -1887,6 +1893,7 @@ release/gates.json  credit-runner  rel019
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
 release/macos/ffmpeg.manifest  credit-runner  h264prod-sign
+release/macos/ffmpeg.manifest  credit-runner  ui110e
 release/release.json  credit-runner  rel017main
 release/release.json  credit-runner  rel018main
 release/release.json  credit-runner  rel019
@@ -1894,7 +1901,6 @@ release/ui-pins.json  credit-runner  ui110-pins
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
-tools/areas/areafile_test.go  credit-runner  areavault-file
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
 tools/backlog/check.py  credit-runner  fixeskey
@@ -1907,7 +1913,6 @@ tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  redfix
 tools/ci/check.sh  credit-runner  rowmetrics
-tools/ci/check.sh  credit-runner  uiwirecheck
 tools/ci/docs_hygiene.py  credit-runner  utcdate
 tools/ci/ownscheck.py  credit-runner  utcdate
 tools/ci/test_windows_check.py  credit-runner  redfix
@@ -1974,6 +1979,8 @@ tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4
+tools/ffmpeg-pin-check.sh  credit-runner  ui110e
+tools/ffmpeg-pin-check_test.sh  credit-runner  ui110e
 tools/gaming-mode  credit-runner  quietpub
 tools/gaming-mode_test.sh  credit-runner  quietpub
 tools/labdriver  credit-runner  labdriver2
@@ -2392,6 +2399,8 @@ ui/lib/state/why_model.dart  credit-runner  uipanels2
 ui/lib/theme  credit-runner  uifixes
 ui/lib/theme/tokens.dart  credit-runner  uipolish2
 ui/linux  credit-runner  uilinux2
+ui/linux/CMakeLists.txt  credit-runner  ui110a
+ui/linux/runner/my_application.cc  credit-runner  ui110a
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
 ui/macos/Flutter/Flutter-Debug.xcconfig  credit-runner  h264prod-app
@@ -2577,11 +2586,9 @@ ui/tools/test_replay.py  credit-runner  uifixture2
 ui/tools/test_replay.py  credit-runner  uifixture3
 ui/tools/test_testkit.py  credit-runner  uisec2
 ui/tools/test_verify_pubcache.py  credit-runner  uipubclean
-ui/tools/test_wirecheck.py  credit-runner  uiwirecheck
 ui/tools/testkit.sh  credit-runner  uisec2
 ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uisec2
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 ui/tools/verify_pubcache.py  credit-runner  uipubclean
-ui/tools/wirecheck.py  credit-runner  uiwirecheck
 # END GENERATED OWNERS

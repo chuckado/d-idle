@@ -614,14 +614,13 @@
 | vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
 | laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md`<br>`tools/lanes/lanes.tsv` | - |
-| uiwirecheck | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
+| uiwirecheck | queued | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
 | coordrunbook | proposed | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
 | uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
 | laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
 | lane2-api | proposed | - | `lanes/api/` | - |
 | lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
-| areavault-file | in-progress | - | `lanes/bot/vault/CLAUDE.md`<br>`tools/areas/areafile_test.go` | - |
 | areavault-ci | in-progress | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
 | areavault-pilot | in-progress | - | `docs/probes/area-pilot-vault-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
@@ -634,8 +633,11 @@
 | lanesfix | proposed | - | `tools/lanes/lanes.tsv` | - |
 | neologin | proposed | - | `internal/watch/serve.go`<br>`internal/watch/rebind_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | ui110plan | proposed | - | `docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md` | - |
+| ui110-launcher | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/openwait.go`<br>`docs/standalone-quickstart.md` | - |
+| ui110a | proposed | - | `ui/linux/CMakeLists.txt`<br>`ui/linux/runner/my_application.cc`<br>`docs/ui-linux-build.md` | - |
 | ui110-pins | proposed | - | `release/ui-pins.json`<br>`tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
 | ui110d | in-progress | - | `docs/research/mac-ffmpeg-pin-options-2026-12-14.md` | - |
+| ui110e | proposed | - | `release/macos/ffmpeg.manifest`<br>`tools/ffmpeg-pin-check.sh`<br>`tools/ffmpeg-pin-check_test.sh`<br>`docs/research/mac-ffmpeg-ci-step-2026-12-14.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -694,14 +696,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0801bdd5b 12-14 21:42 `Merge agent/ui110e: Merge branch 'main' into ui110e` (ui110e)
+- 07f090d95 12-14 21:42 `Merge agent/ui110a: Merge branch 'main' into ui110a` (ui110a)
+- 2663b2b98 12-14 21:42 `Merge agent/ui110b: Merge branch 'main' into ui110b` (ui110b)
+- b0ac59967 12-14 21:39 `Merge branch 'main' into ui110e` (-)
+- 57182c04d 12-14 21:39 `Merge branch 'main' into ui110a` (-)
+- 39811cb6d 12-14 21:39 `Merge branch 'main' into ui110b` (-)
 - 752ed01da 12-14 21:39 `Merge agent/ui110d: Merge branch 'main' into ui110d` (ui110d)
 - 60807f351 12-14 21:37 `Merge branch 'main' into ui110d` (-)
 - 69e59ba13 12-14 21:34 `Merge agent/ui110c: Merge branch 'main' into ui110c` (ui110c)
 - e650afe3c 12-14 21:32 `Merge branch 'main' into ui110c` (-)
-- fcd4d304d 12-14 21:32 `Merge agent/areavault-file: areavault-file: the area file lanes/bot/vault/CLAUDE.md and a test that keeps it short and true` (areavault-file)
-- 851045021 12-14 21:30 `Merge agent/ui110plan: Merge branch 'main' into ui110plan` (ui110plan)
-- f44d12ec8 12-14 21:29 `Merge branch 'main' into ui110plan` (-)
-- 7ac4e5c95 12-14 21:23 `Merge agent/neologin: Merge branch 'main' into neologin` (neologin)
-- 4d6a78bd2 12-14 21:22 `Merge branch 'main' into neologin` (-)
-- e056f2569 12-14 21:18 `Merge agent/uialsa: Merge branch 'main' into uialsa` (uialsa)
 <!-- statusgen:end -->

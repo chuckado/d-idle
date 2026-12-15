@@ -7,12 +7,13 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"time"
 )
 
 // The Flutter window (ui/, ADR 0038) travels in the bundle as bin/didle-ui.app (macOS, shipped) or as the folder
 // bin/didle-ui/ holding didle-ui[.exe] with its libs and data beside it (Linux, Windows; owner decision 2026-12-14; nothing
 // builds the folder yet, U). When it is there the launcher opens it instead of a
-// browser tab; DIDLE_NO_UI=1 keeps the browser. The app gets the dashboard address and the PATH of the token file
+// browser tab; DIDLE_UI=browser (or DIDLE_NO_UI=1) keeps the browser; DIDLE_UI=app never falls back to it. The app gets the dashboard address and the PATH of the token file
 // (DIDLE_UI_ADDR, DIDLE_UI_TOKEN_FILE), never the token itself, so it is in no argv or environment dump.
 const relUIApp = "bin/didle-ui"
 
@@ -79,10 +80,41 @@ func publishUIToken(d deps, tokenFile string) (string, error) {
 	return dst, nil
 }
 
+// uiMode reads DIDLE_UI: "browser" never starts the window, "app" starts it with no browser fallback (drills), anything
+// else is auto (window when present, browser otherwise). DIDLE_NO_UI stays an alias for browser.
+func uiMode(getenv func(string) string) string {
+	if getenv == nil {
+		return "auto"
+	}
+	if getenv("DIDLE_NO_UI") != "" {
+		return "browser"
+	}
+	switch m := strings.ToLower(strings.TrimSpace(getenv("DIDLE_UI"))); m {
+	case "app", "browser":
+		return m
+	}
+	return "auto"
+}
+
+// uiGrace is how long a window may take to die at launch (missing lib, no GL or sound) before the browser takes over.
+const uiGrace = 3 * time.Second
+
 // openUI starts the app for the dashboard at base and reports whether it did; false means "use the browser".
 func (d deps) openUI(base, tokenFile string) bool {
-	if tokenFile == "" || d.Getenv("DIDLE_NO_UI") != "" || d.Exe == "" {
+	mode := uiMode(d.Getenv)
+	if tokenFile == "" || mode == "browser" || d.Exe == "" {
 		return false
+	}
+	// fail reports why there is no window: auto falls back to the browser, app (a drill) keeps the failure visible.
+	fail := func(format string, a ...any) bool {
+		if d.Stderr != nil {
+			if mode == "app" {
+				fmt.Fprintf(d.Stderr, "didle: "+format+" (DIDLE_UI=app: no browser)\n", a...)
+			} else {
+				fmt.Fprintf(d.Stderr, "didle: "+format+"; opening the browser instead\n", a...)
+			}
+		}
+		return mode == "app"
 	}
 	goos := d.GOOS
 	if goos == "" {
@@ -90,7 +122,13 @@ func (d deps) openUI(base, tokenFile string) bool {
 	}
 	app := uiAppPath(filepath.Dir(d.Exe), goos)
 	if app == "" {
+		if mode == "app" {
+			return fail("DIDLE_UI=app but the bundle has no %s", relUIApp)
+		}
 		return false
+	}
+	if goos == "linux" && d.Getenv != nil && d.Getenv("DISPLAY") == "" && d.Getenv("WAYLAND_DISPLAY") == "" {
+		return fail("no graphical session (DISPLAY and WAYLAND_DISPLAY are empty), so no app window")
 	}
 	if _, err := publishUIToken(d, tokenFile); err != nil && d.Stderr != nil {
 		fmt.Fprintf(d.Stderr, "didle: could not write the app's token file (%v); the app still gets the launcher's own\n", err)
@@ -101,10 +139,7 @@ func (d deps) openUI(base, tokenFile string) bool {
 	dir := filepath.Dir(app) // libs and data sit next to the binary
 	if goos == "linux" {
 		if lr := CheckLibs(app, filepath.Join(dir, "lib"), d.Getenv("LD_LIBRARY_PATH"), systemDirs()); !lr.OK() {
-			if d.Stderr != nil {
-				fmt.Fprintf(d.Stderr, "didle: %s; opening the browser instead\n", lr.MessageFor("the d.idle app"))
-			}
-			return false
+			return fail("%s", lr.MessageFor("the d.idle app"))
 		}
 	}
 	if goos == "darwin" {
@@ -114,20 +149,38 @@ func (d deps) openUI(base, tokenFile string) bool {
 	}
 	run := d.RunUI
 	if run == nil {
-		run = func(name string, args, env []string, dir string) error {
-			c := exec.Command(name, args...)
-			c.Dir = dir
-			if env != nil {
-				c.Env = env
-			}
-			return c.Start()
-		}
+		run = realRunUI
 	}
-	if err := run(name, args, env, dir); err != nil {
-		if d.Stderr != nil {
-			fmt.Fprintf(d.Stderr, "didle: could not start the app (%v); opening the browser instead\n", err)
-		}
-		return false
+	exited, err := run(name, args, env, dir)
+	if err != nil {
+		return fail("could not start the app (%v)", err)
 	}
-	return true
+	if exited == nil || goos == "darwin" { // open(1) returns at once: nothing to watch
+		return true
+	}
+	grace := d.UIGrace
+	if grace == nil {
+		grace = func() <-chan time.Time { return time.After(uiGrace) }
+	}
+	select {
+	case <-exited:
+		return fail("the app window closed within %d seconds of starting (crash at launch?)", int(uiGrace/time.Second))
+	case <-grace():
+		return true
+	}
+}
+
+// realRunUI starts the window; the channel closes when the process has exited.
+func realRunUI(name string, args, env []string, dir string) (<-chan struct{}, error) {
+	c := exec.Command(name, args...)
+	c.Dir = dir
+	if env != nil {
+		c.Env = env
+	}
+	if err := c.Start(); err != nil {
+		return nil, err
+	}
+	done := make(chan struct{})
+	go func() { c.Wait(); close(done) }()
+	return done, nil
 }
