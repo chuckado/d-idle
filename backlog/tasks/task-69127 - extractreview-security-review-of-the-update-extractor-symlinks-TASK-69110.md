@@ -1,11 +1,11 @@
 ---
 id: TASK-69127
 title: 'extractreview: security review of the update extractor symlinks (TASK-69110)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T01:43:00Z'
-updated_date: '2026-12-12T01:43:00Z'
+updated_date: '2026-12-15T21:12:00Z'
 labels:
   - docs
   - readonly
