@@ -1,10 +1,11 @@
 ---
 id: TASK-56902
 title: 'notes018e: reconcile 0.1.8 release draft'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T07:08:00Z'
+updated_date: '2026-12-15T20:54:00Z'
 labels:
   - docs
   - chore
