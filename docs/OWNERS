@@ -250,7 +250,6 @@ cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/boss.go  credit-runner  stageportalfix
-cmd/d2bot/boss.go  live-agent  w-brcount
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stageportalfix
 cmd/d2bot/bossstage_test.go  credit-runner  stageportalfix
@@ -953,8 +952,6 @@ internal/agency/testdata/agreement.json  credit-runner  capdata2
 internal/agency/testdata/agreement.json  credit-runner  capdata3
 internal/agency/testdata/agreement.json  credit-runner  w-barb019d
 internal/apppreset/  credit-runner  mercplayer
-internal/attempt/attempt.go  live-agent  w-brcount
-internal/attempt/attempt_test.go  live-agent  w-brcount
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/boss/act2.go  credit-runner  durfix
@@ -1006,9 +1003,7 @@ internal/bot/andarielfloor.go  credit-runner  andfix
 internal/bot/andplan_test.go  credit-runner  andfix
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
-internal/bot/broke.go  live-agent  w-brcount
 internal/bot/broke_test.go  credit-runner  brgate
-internal/bot/broke_test.go  live-agent  w-brcount
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/death.go  credit-runner  gatekn2
@@ -1151,7 +1146,6 @@ internal/bot/stepexec_act2chunks_test.go  credit-runner  tyrbot
 internal/bot/task.go  credit-runner  act2fixes
 internal/bot/task.go  credit-runner  andfix
 internal/bot/task.go  credit-runner  smithbudget
-internal/bot/task.go  live-agent  w-brcount
 internal/bot/task_test.go  credit-runner  campaignflake
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
