@@ -1923,6 +1923,7 @@ lanes/coordinator/CLAUDE.md  credit-runner  sessioncap1
 lanes/coordinator/CLAUDE.md  credit-runner  sessioncap2
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
+lanes/ops/CLAUDE.md  credit-runner  laneopsdoc
 release/features.json  credit-runner  decisions-apply
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  andfix

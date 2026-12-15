@@ -663,6 +663,7 @@
 | hashpinship | proposed | - | `release/gates.json` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | msgrule | proposed | - | `lanes/MESSAGING.md` | - |
+| laneopsdoc | proposed | - | `lanes/ops/CLAUDE.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -720,6 +721,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1039dc1e9 12-15 13:26 `Merge agent/laneopsdoc: laneopsdoc: lanes/ops/CLAUDE.md, the lane file for the ops lane lead` (laneopsdoc)
 - 6ec362b26 12-15 10:49 `Merge agent/msgrule: Merge branch 'main' into msgrule` (msgrule)
 - b562b0477 12-15 10:48 `Merge branch 'main' into msgrule` (-)
 - bbe0fbed4 12-15 10:44 `Merge agent/hashpin: hashpinops: mark the card partial until the drain cases can run` (hashpin)
@@ -729,5 +731,4 @@
 - 91b76165f 12-15 10:17 `Merge branch 'main' into uinotice` (-)
 - 241093a0b 12-15 10:16 `Merge agent/hangulcheck: Merge branch 'main' into hangulcheck` (hangulcheck)
 - 42a1d7b85 12-15 10:14 `Merge branch 'main' into hangulcheck` (-)
-- 09a16e4cd 12-15 10:10 `Merge agent/necrocaps2: Merge branch 'main' into necrocaps2` (necrocaps2)
 <!-- statusgen:end -->
