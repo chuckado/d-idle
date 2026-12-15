@@ -19,6 +19,7 @@ card: "lanelink"
 branch: agent/lanelink
 lane: next
 verified: U
+evidence: "merged via queue #3273 (commit 6fe0550, 2026-12-14); not verified live"
 result: "ops.sh link --lane L validates lanes/L/CLAUDE.md first (exit 2, one line, file untouched), then writes the private import plus @lanes/L/CLAUDE.md; status prints lane L. tools/ops-link-test.sh passes (fake ops dir, red on old ops.sh). Not verified live; not wired into tools/ci/scripts.sh (not in owns)."
 owns:
   - "tools/ops.sh"

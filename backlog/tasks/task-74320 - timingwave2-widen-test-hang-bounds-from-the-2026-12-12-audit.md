@@ -16,6 +16,7 @@ card: "timingwave2"
 branch: agent/timingwave2
 lane: next
 verified: U
+evidence: "merged via queue #3110 (commit 7caf2e7, 2026-12-12); not verified live"
 result: "hang bounds widened in 7 test files (vault ratio vs control; boardmode negative settles left); count=20 passes on the worker host; vault mutation fails; not live"
 owns:
   - "internal/watch/vaultapi_test.go"

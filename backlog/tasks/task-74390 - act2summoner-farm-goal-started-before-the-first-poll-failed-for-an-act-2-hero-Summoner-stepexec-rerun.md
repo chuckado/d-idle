@@ -16,6 +16,7 @@ no_milestone: "act 2 closing push"
 branch: agent/act2-summoner
 lane: next
 verified: U
+evidence: "merged via queue #3202 (commit 1ed84f5, 2026-12-13); not verified live"
 owns:
   - "internal/bot/runner.go"
   - "internal/bot/actallowed_test.go"

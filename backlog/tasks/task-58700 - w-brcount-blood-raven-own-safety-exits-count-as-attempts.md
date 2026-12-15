@@ -16,6 +16,7 @@ no_milestone: "h6 stall fix"
 branch: agent/w-brcount
 lane: next
 verified: U
+evidence: "merged via queue #2914 (commit cd64bd6, 2026-12-11); not verified live"
 owns:
   - "internal/bot/broke.go"
   - "internal/bot/broke_test.go"

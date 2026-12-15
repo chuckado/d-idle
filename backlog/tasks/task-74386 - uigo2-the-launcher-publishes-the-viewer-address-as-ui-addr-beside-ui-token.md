@@ -16,6 +16,7 @@ no_milestone: "follow-up of uigo: Finder launch needs the address"
 branch: agent/uigo2
 lane: next
 verified: U
+evidence: "merged via queue #3189 (commit c6abfcc, 2026-12-13); not verified live"
 owns:
   - "cmd/didlebundle/uiaddr.go"
   - "cmd/didlebundle/uiaddr_test.go"

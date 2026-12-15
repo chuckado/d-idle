@@ -16,6 +16,7 @@ card: "gateglobs"
 branch: agent/gateglobs
 lane: next
 verified: U
+evidence: "merged via queue #2688 (commit 6f41013, 2026-12-10); not verified live"
 owns:
   - "release/gates.json"
   - "tools/didle-gate-check_test.sh"

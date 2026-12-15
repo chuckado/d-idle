@@ -16,6 +16,7 @@ no_milestone: "prep for the owner's pending native toolkit choice (2026-12-10)"
 branch: agent/uifair
 lane: next
 verified: U
+evidence: "merged via queue #2831 (commit 2dfa732, 2026-12-11); not verified live"
 owns:
   - "docs/research/ui-fair-pixel-compare-2026-12-10.md"
   - "docs/research/data/ui-fair"

@@ -17,6 +17,7 @@ branch: agent/portable2
 result: "pt_sha256 and pt_loadavg in tools/lib/portable.sh, used by night, morning, linuxsoak-launch; Linux output unchanged (night, morning, launch and portable tests pass); nightly.sh (timeout) and run.sh (sha256sum pipe) deliberately untouched. Not run live."
 lane: next
 verified: U
+evidence: "merged via queue #2946 (commit 20eb3d3, 2026-12-11); not verified live"
 owns:
   - "tools/lib/portable.sh"
   - "tools/lib/portable_test.sh"

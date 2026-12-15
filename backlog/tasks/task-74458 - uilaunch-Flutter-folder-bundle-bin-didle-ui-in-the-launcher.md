@@ -16,6 +16,7 @@ card: "uilaunch"
 branch: agent/uilaunch
 lane: next
 verified: U
+evidence: "merged via queue #3264 (commit 5d8ff80, 2026-12-14); not verified live"
 owns:
   - "cmd/didlebundle/uiapp.go"
   - "cmd/didlebundle/uiapp_test.go"

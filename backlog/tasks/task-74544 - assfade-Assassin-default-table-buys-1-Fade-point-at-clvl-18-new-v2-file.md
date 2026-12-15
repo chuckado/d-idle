@@ -17,6 +17,7 @@ card: "assfade"
 branch: agent/tablesplan
 lane: next
 verified: U
+evidence: "merged via queue #3328 (commit 7cbf5bf, 2026-12-15); not verified live"
 result: "merged, not verified live: assassin_fireblast_normal30-v2 (1 Fade point at clvl 18 instead of a Wake of Fire point) is the fresh Assassin table via freshBuild (card tablewire); old table stays; data in internal/plandata; plandata tests and TestBuildTablesConsistent pass"
 owns:
   - "internal/plandata/"

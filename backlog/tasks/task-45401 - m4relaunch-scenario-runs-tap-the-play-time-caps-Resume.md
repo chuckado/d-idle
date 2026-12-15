@@ -17,6 +17,7 @@ result: "Tapper POSTs /api/playcap/resume every D2SCEN_PLAYCAP_RESUME_S virtual 
 branch: agent/m4relaunch
 lane: next
 verified: U
+evidence: "merged via queue #2780 (commit 2faef30, 2026-12-10); not verified live"
 owns:
   - "cmd/d2scenario/tap.go"
   - "cmd/d2scenario/tap_test.go"

@@ -17,6 +17,7 @@ card: "sockpath"
 branch: agent/sockpath
 lane: next
 verified: U
+evidence: "merged via queue #2916 (commit 5f87e9b, 2026-12-11); not verified live"
 owns:
   - "cmd/didlebundle"
   - "deploy/d2d-container"

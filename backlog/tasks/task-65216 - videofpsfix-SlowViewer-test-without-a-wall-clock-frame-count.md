@@ -16,6 +16,7 @@ card: "videofpsfix"
 branch: agent/videofpsfix
 lane: next
 verified: U
+evidence: "merged via queue #2978 (commit 95f8572, 2026-12-11); not verified live"
 result: "SlowViewer test now drives the source and needs every frame taken (10 s upper-bound only). Under 40 busy loops on the build host: old 11 of 20 fail, new 0 of 20; mutant with blocking send still fails. Offline, not live."
 owns:
   - "internal/watch/videofps_test.go"

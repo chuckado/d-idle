@@ -18,6 +18,7 @@ branch: agent/gidgverify
 result: "PASS WITH CHANGES: per seed from the game seed state, the patched d2d makes the same guardian (kind, mod ids, pack) as game.exe in 450 of 450 oracle rows, parent 0 of 450; test should go per seed and the draft limits bullet be corrected. Offline (emulator data re-analysed, d2d built and run on the worker host), not verified live"
 lane: next
 verified: U
+evidence: "merged via queue #2867 (commit 9649d51, 2026-12-11); not verified live"
 owns:
   - "docs/probes/gidbinn-guardian-verification-2026-12-11.md"
 exclusive: []

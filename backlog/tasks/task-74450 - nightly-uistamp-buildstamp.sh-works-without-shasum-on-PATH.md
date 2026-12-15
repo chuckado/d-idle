@@ -16,6 +16,7 @@ card: "nightly-uistamp"
 branch: agent/nightly-uistamp
 lane: next
 verified: U
+evidence: "merged via queue #3255 (commit a8587d7, 2026-12-14); not verified live"
 owns:
   - "tools/buildstamp.sh"
 exclusive: []

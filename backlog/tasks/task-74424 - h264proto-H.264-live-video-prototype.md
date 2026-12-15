@@ -16,6 +16,7 @@ card: "h264proto"
 branch: agent/h264proto
 lane: next
 verified: U
+evidence: "merged via queue #3233 (commit 19ab469, 2026-12-14); not verified live"
 result: "H.264 prototype built and measured on the lab Mac (not the real game, no live game run): relay internal/watch/h264 + cmd/h264serve (fake-ffmpeg tests pass), media_kit player in experiments/h264proto: 12.8 pct focused / 12.0 unfocused (+3.6 VideoToolbox helper) vs MJPEG 38 to 50 pct, RSS 150 MB, latency about 180 ms, bundle +22 MB, libs LGPL (no GPL). Recommendation: productionise after the RC; notarization untested. Doc docs/research/h264-prototype-2026-12-13.md."
 owns:
   - "internal/watch/h264"

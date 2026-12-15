@@ -17,6 +17,7 @@ no_milestone: "review doc for TASK-69110"
 branch: agent/extractreview
 lane: next
 verified: U
+evidence: "merged via queue #3035 (commit 07e8ceb, 2026-12-12); not verified live"
 owns:
   - "docs/probes/extract-links-security-review-2026-12-11.md"
 exclusive: []

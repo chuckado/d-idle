@@ -16,6 +16,7 @@ no_milestone: "UI follow-up"
 branch: agent/uipolish3
 lane: next
 verified: U
+evidence: "merged via queue #3216 (commit 70fc0f4, 2026-12-13); not verified live"
 result: "Format fixed; Vault cell fits width and height (24..48); Hero two columns from 900 px; P3: whole-word cell names, Dismiss on ended orders, items-in-this-tab label, Live card uses narrow width. mac.sh check green (6 live and 3 vault goldens regenerated, explained); real-window screenshots checked on the lab Mac; not verified against a real bot"
 owns:
   - "ui/lib/panels/vault.dart"

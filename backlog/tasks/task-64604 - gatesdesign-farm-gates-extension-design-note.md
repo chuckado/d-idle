@@ -16,6 +16,7 @@ card: "gatesdesign"
 branch: agent/gatesdesign
 lane: next
 verified: U
+evidence: "merged via queue #2956 (commit f4ff566, 2026-12-11); verified live"
 owns:
   - "docs/research/farm-gates-extension-design-2026-12-11.md"
 exclusive: []

@@ -16,6 +16,7 @@ card: "uialsa"
 branch: agent/uialsa
 lane: next
 verified: U
+evidence: "merged via queue #3284 (commit e056f25, 2026-12-15); not verified live"
 owns:
   - "ui/pubspec.yaml"
   - "ui/pubspec.lock"

@@ -16,6 +16,7 @@ no_milestone: "held branch, queue after 0.1.8 group 1"
 branch: agent/w-lastchar
 lane: later
 verified: U
+evidence: "merged via queue #2897 (commit 94c33c0, 2026-12-11); not verified live"
 owns:
   - "deploy/d2d-container/**"
   - "cmd/didlebundle/**"

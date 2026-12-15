@@ -16,6 +16,7 @@ no_milestone: "ready the moment the owner says yes to Slint (2026-12-10)"
 branch: agent/slintpack
 lane: next
 verified: U
+evidence: "merged via queue #2846 (commit 66de185, 2026-12-11); not verified live"
 owns:
   - "docs/research/slint-decision-pack-2026-12-10.md"
 exclusive: []

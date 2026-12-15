@@ -16,6 +16,7 @@ no_milestone: "docs-only README update"
 branch: agent/readme016
 lane: next
 verified: U
+evidence: "merged via queue #2855 (commit 7f9a59d, 2026-12-11); not verified live"
 result: "README download section updated for the 0.1.6 pre-release; docs only, not verified live."
 owns:
   - "README.md"

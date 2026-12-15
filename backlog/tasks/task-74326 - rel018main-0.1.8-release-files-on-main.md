@@ -17,6 +17,7 @@ no_milestone: "release bookkeeping"
 branch: agent/rel018main
 lane: next
 verified: U
+evidence: "merged via queue #3123 (commit 8c98032, 2026-12-12); not verified live"
 result: "Brought the 0.1.8 notes (cut-time comment blocks stripped), G1 waiver, release.json (0.1.8, seq 9, rc) and gates.json from release/0.1.8-prep1 onto main. Not verified live (docs only)."
 owns:
   - "release/release.json"

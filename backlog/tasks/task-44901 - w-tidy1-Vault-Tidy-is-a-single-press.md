@@ -16,6 +16,7 @@ no_milestone: "owner request 0.1.8"
 branch: agent/w-tidy1
 lane: next
 verified: U
+evidence: "merged via queue #2879 (commit 0809e10, 2026-12-11); not verified live"
 owns:
   - "internal/watch/web/vault.js"
   - "internal/watch/web/vault.json"

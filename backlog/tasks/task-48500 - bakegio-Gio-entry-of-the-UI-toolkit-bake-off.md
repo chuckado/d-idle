@@ -16,6 +16,7 @@ no_milestone: "research picture set for the native UI toolkit decision"
 branch: agent/bake-gio
 lane: next
 verified: U
+evidence: "merged via queue #2805 (commit f5fa789, 2026-12-11); not verified live"
 owns:
   - "docs/research/bake-off-gio-2026-12-10.md"
   - "docs/research/data/bake-gio/"

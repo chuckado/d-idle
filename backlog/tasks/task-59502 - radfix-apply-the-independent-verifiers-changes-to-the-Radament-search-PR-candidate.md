@@ -16,6 +16,7 @@ card: "radfix2"
 branch: agent/radfix
 lane: next
 verified: U
+evidence: "merged via queue #2915 (commit 15334a0, 2026-12-11); not verified live"
 result: "Draft r2 and addendum: wording fixed, disassembly cited, oracle calls the real champion and unique makers; oracle 864 rows byte-identical, test 48 mismatches before and 0 after (one test target, worker host); fork follow-up 71188c8c5 on the private remote. Offline, not verified live"
 owns:
   - "docs/upstream/drafts/radament-search.md"

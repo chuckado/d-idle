@@ -18,6 +18,7 @@ branch: agent/meshverify
 result: "PASS WITH CHANGES: the act-change arm FUN_0053acc0 run natively keeps index 5 and lands (208,58) on 16 seeds; d2d before 16/48, after 0/48, Warriv controls equal. Changes: oracle must run the real arm (it hand-set +0x1ac), re-author fork commits with the Agent trailer, name the env vars in the re-check. Offline (emulator and d2d unit test), not verified live."
 lane: next
 verified: U
+evidence: "merged via queue #2840 (commit 103fbf3, 2026-12-11); not verified live"
 owns:
   - "docs/probes/meshif-pr-verification-2026-12-10.md"
   - "tools/emu/mv_actarm.py"

@@ -16,6 +16,7 @@ card: "uiwire3"
 branch: agent/uiwire
 lane: next
 verified: U
+evidence: "merged via queue #3191 (commit 62cbf67, 2026-12-13); not verified live"
 owns:
   - "ui/lib/app.dart"
   - "ui/lib/panels/shell.dart"

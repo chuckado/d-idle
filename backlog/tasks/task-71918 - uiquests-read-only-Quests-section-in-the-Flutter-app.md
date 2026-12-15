@@ -16,6 +16,7 @@ no_milestone: "Flutter week-one follow-up"
 branch: agent/uiquests
 lane: next
 verified: U
+evidence: "merged via queue #3083 (commit 6a37e0a, 2026-12-12); not verified live"
 result: "Quests section (read-only, GET /api/quests via the shared Session) on top of the merged uiwire app. mac.sh check 144 tests green, gates.sh PASS: cpu 0.20 pct focused and unfocused, RSS 142.8 MB on the lab Mac with fake data; not verified against a live bot; no screenshot."
 owns:
   - "ui/lib/panels/quests.dart"

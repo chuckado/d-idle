@@ -18,6 +18,7 @@ no_milestone: "wiring for drudefault and assfade"
 branch: agent/tablesplan
 lane: next
 verified: U
+evidence: "merged via queue #3328 (commit 7cbf5bf, 2026-12-15); not verified live"
 result: "merged, not verified live: Druid and Assassin v2 tables wired (freshBuild, gear buildNames, buildlint, golden, capBanked, known_flags) and the two tests that encoded the old defaults updated; per-package tests of plandata, leveler, gear, buildlint, combat, buildfile, reach pass, windows vet and go build ./cmd/d2bot pass"
 owns:
   - "internal/leveler/build.go"

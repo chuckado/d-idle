@@ -16,6 +16,7 @@ card: "gidfix"
 branch: agent/gidfix
 lane: next
 verified: U
+evidence: "merged via queue #2830 (commit 068206c, 2026-12-11); not verified live"
 owns:
   - "docs/research/decomp78-correction-2026-12-10.md"
   - "docs/research/decomp78-gidbinn-2026-12-10.md"

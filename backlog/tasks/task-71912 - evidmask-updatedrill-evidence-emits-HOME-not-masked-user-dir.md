@@ -17,6 +17,7 @@ branch: agent/evidmask
 result: "home paths now $HOME / %USERPROFILE% in doc and embedded paste; new paths test fails on old tool, passes on new; not verified live"
 lane: next
 verified: U
+evidence: "merged via queue #3064 (commit 8f84476, 2026-12-12); not verified live"
 owns:
   - "tools/updatedrill-evidence.sh"
   - "tools/updatedrill-evidence_test.sh"

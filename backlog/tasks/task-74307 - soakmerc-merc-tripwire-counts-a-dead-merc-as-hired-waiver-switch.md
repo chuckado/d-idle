@@ -16,6 +16,7 @@ card: "soakmerc"
 branch: agent/soakmerc
 lane: next
 verified: U
+evidence: "merged via queue #3080 (commit dea7d3f, 2026-12-12); not verified live"
 owns:
   - "tools/macsoak.sh"
   - "tools/macsoak_test.sh"

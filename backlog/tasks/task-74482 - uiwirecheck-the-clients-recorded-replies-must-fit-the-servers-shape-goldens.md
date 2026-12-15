@@ -18,6 +18,7 @@ card: "uiwirecheck"
 branch: agent/uiwirecheck
 lane: next
 verified: U
+evidence: "merged via queue #3293 (commit 336fc2d, 2026-12-15); not verified live"
 owns:
   - "ui/tools/wirecheck.py"
   - "ui/tools/test_wirecheck.py"

@@ -17,6 +17,7 @@ no_milestone: "research follow-up of uiscope"
 branch: agent/wimpv
 lane: next
 verified: U
+evidence: "merged via queue #3266 (commit ea27c26, 2026-12-14); not verified live"
 owns:
   - "docs/research/windows-libmpv-licence-2026-12-14.md"
 exclusive: []

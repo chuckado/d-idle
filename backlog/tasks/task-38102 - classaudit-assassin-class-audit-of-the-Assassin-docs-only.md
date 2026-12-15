@@ -16,6 +16,7 @@ no_milestone: "owner class-readiness audit, docs only"
 branch: agent/audit-assassin
 lane: next
 verified: U
+evidence: "merged via queue #2737 (commit 2522737, 2026-12-10); not verified live"
 owns:
   - "docs/research/class-audit-assassin-2026-12-10.md"
 exclusive: []

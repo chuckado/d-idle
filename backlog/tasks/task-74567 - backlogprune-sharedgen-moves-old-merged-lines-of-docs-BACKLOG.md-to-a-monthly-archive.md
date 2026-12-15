@@ -20,6 +20,7 @@ no_milestone: "ops lane chore, board size"
 branch: agent/backlogprune
 lane: next
 verified: U
+evidence: "merged via queue #3348 (commit b6ff016, 2026-12-15); not verified live"
 owns:
   - "tools/sharedgen/sharedgen.py"
   - "tools/sharedgen/test_sharedgen.py"

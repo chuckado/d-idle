@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native UI week one"
 branch: agent/uivideo
 lane: next
 verified: U
+evidence: "merged via queue #3141 (commit 34d2152, 2026-12-12); not verified live"
 result: "Video panel in the Live view (GET /stream MJPEG with bearer header, fps cap as ?fps=, opens only when visible+focused+recently active, 60 s idle stop as data, states connecting/live/no feed (404/503)/error+Retry, one decode in flight); 16 widget/unit tests, stub proof (focus rule broken -> unfocused test fails); mac.sh check exit 0 (191 tests, format 0 changed, No issues found); no golden changes. Live smoke against a recorded MJPEG fixture on the M4 (lab-engine runs have no video source): stream closes on unfocus and at 60 s idle, focused streaming 7.3 percent CPU / 141 MB, unfocused 0.13 percent. Not run against the real bot video; no app-window screenshot with frames (Screen Recording missing on the Mac)."
 owns:
   - "ui/lib/panels/video_panel.dart"

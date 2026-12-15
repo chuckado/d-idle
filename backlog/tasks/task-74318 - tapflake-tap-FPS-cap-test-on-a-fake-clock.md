@@ -16,6 +16,7 @@ no_milestone: "test flake fix"
 branch: agent/tapflake
 lane: next
 verified: U
+evidence: "merged via queue #3092 (commit 3318061, 2026-12-12); not verified live"
 owns:
   - "internal/watch/tapcapture.go"
   - "internal/watch/tapcapture_test.go"

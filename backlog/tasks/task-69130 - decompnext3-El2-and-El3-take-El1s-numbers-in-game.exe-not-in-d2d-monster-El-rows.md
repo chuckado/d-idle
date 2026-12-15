@@ -16,6 +16,7 @@ card: "decompnext3"
 branch: agent/decompnext3
 lane: next
 verified: U
+evidence: "merged via queue #3044 (commit ea313ed, 2026-12-12); not verified live"
 controls: "free: docs and emulator run of game.exe code plus a fork unit test, no game run"
 result: "game.exe FUN_005a4f50 gives El2 and El3 El1's min, max and length (mask 0x40 + slot, V read) and skips a chance of 0; d2d reads each slot's own columns and 0 as 100. V run emulator differential: 64 of 867 game rows fail before, 0 after the 7-line fix; El drain record amounts equal on 2,940 of 2,940 cases (MA18 closed on the d2d side). Local fork branch didle/el-slot-numbers tip 6476a3c0f on the private remote, not posted; needs rebase, full ctest and Opus verifier. Offline, not verified live."
 owns:

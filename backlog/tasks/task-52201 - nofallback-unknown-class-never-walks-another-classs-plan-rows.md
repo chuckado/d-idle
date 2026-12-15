@@ -16,6 +16,7 @@ card: "nofallback"
 branch: agent/w-nofallback
 lane: next
 verified: U
+evidence: "merged via queue #2894 (commit 381ceb6, 2026-12-11); not verified live"
 result: "6 fallbacks found, 1 fixed (Plan.stepsFor unknown class); old code red at runtime: TestStepsForUnknownClassNoFallback: class \"warlock\": 44 steps, want none; class \"warlock\": Pick found a step (same for empty class). Not verified live. Config hash unchanged (no data change)."
 owns:
   - "internal/bot/plan.go"

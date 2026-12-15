@@ -16,6 +16,7 @@ no_milestone: "one-off feasibility note"
 branch: agent/macdrain
 lane: next
 verified: U
+evidence: "merged via queue #2930 (commit 1a6efb7, 2026-12-11); not verified live"
 owns:
   - "docs/process/drain-on-mac-feasibility-2026-12-11.md"
 exclusive: []

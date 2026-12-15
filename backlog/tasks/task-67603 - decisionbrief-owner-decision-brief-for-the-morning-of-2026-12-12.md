@@ -17,6 +17,7 @@ card: "decisionbrief"
 branch: agent/decisionbrief
 lane: next
 verified: U
+evidence: "merged via queue #2993 (commit 85aeb4e, 2026-12-11); not verified live"
 result: "One-page owner decision brief for 2026-12-12 (10 items in blocking order, uncertain parts marked); docs only, nothing run, not verified live."
 owns:
   - "docs/process/owner-decision-brief-2026-12-12.md"

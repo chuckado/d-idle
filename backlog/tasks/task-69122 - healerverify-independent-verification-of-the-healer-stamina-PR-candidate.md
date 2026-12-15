@@ -16,6 +16,7 @@ card: "healerverify"
 branch: agent/healerverify
 lane: next
 verified: U
+evidence: "merged via queue #3033 (commit 815d1a9, 2026-12-12); not verified live"
 result: "PASS WITH CHANGES: game.exe FUN_00578d30 refills stamina (V read), differential reproduced from scratch seeds 1/7/4242 (11968/11896/11960 before, 0 after, cmp identical), 4 mutants fail, pr_guard 0/0; two fix-up commits local on the container (oracle rename + docstring, stale comments); full ctest 858 passed, 0 failed, 14 skipped; author identity and PR template left to the owner. Not verified live (offline oracle)."
 owns:
   - "docs/probes/healer-stamina-verification-2026-12-11.md"

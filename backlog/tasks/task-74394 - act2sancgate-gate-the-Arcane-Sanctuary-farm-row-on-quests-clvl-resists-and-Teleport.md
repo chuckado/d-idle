@@ -16,6 +16,7 @@ card: "act2sancgate"
 branch: agent/act2-sancgate
 lane: next
 verified: U
+evidence: "merged via queue #3199 (commit f4b7e38, 2026-12-13); not verified live"
 result: "Normal Sanctuary row gated (cube, staff, Radament cleared; Duriel not cleared; clvl 24; resists 30; needs teleport); summoner chain pre added. Offline only, not verified live. Config hash 06c3ea44b075 -> c39c1d973780 (held until after 0.1.7: done)."
 owns:
   - "internal/plandata/progression-normal.json"

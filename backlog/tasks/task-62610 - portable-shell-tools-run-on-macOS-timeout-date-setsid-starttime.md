@@ -16,6 +16,7 @@ no_milestone: "tooling"
 branch: agent/portable
 lane: next
 verified: U
+evidence: "merged via queue #2943 (commit b760884, 2026-12-11); not verified live"
 owns:
   - "tools/lib/portable.sh"
   - "tools/lib/portable_test.sh"

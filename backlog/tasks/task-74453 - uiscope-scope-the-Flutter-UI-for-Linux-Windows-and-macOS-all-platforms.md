@@ -16,6 +16,7 @@ no_milestone: "research doc"
 branch: agent/uiscope
 lane: next
 verified: U
+evidence: "merged via queue #3261 (commit c3cd707, 2026-12-14); not verified live"
 result: "Scope doc for the Flutter UI on macOS, Linux and Windows: per-platform exists/missing, launcher layout fix, CI jobs, 13 cards with sizes, order, open questions. Docs only; read and fetched sources, nothing run."
 owns:
   - "docs/research/ui-all-platforms-scope-2026-12-14.md"

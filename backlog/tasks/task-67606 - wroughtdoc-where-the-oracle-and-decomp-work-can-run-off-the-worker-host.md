@@ -17,6 +17,7 @@ result: "Docs-only survey, nothing run live: wrought is the Warcraft III contain
 branch: agent/wroughtdoc
 lane: next
 verified: U
+evidence: "merged via queue #3001 (commit 5a39e6d, 2026-12-11); not verified live"
 owns:
   - "docs/process/wrought-host-2026-12-11.md"
 exclusive: []

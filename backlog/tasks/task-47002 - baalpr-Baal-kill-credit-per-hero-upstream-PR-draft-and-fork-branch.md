@@ -16,6 +16,7 @@ no_milestone: "single upstream PR draft"
 branch: agent/baalpr
 lane: next
 verified: U
+evidence: "merged via queue #2792 (commit 5410490, 2026-12-11); verified live"
 owns:
   - "docs/upstream/drafts/baal-kill-credit.md"
 exclusive:

@@ -17,6 +17,7 @@ branch: agent/uifixes
 lane: next
 result: "Done on the lab Mac (flutter test, analyze, format clean; goldens regenerated there), not verified in a live window. Contrast: textMute 3.83->4.72, bad 3.86->4.54 (worst surface), life/mana track 2.2->3.07/3.10; rarity mark+edge+tooltip name; IBM Plex Sans (OFL) bundled; LiveModel and LiveViewModel refresh by topic (vault change: 0 GETs); FrameSource held in app state; tripwire tests for contrast and repeat/BackdropFilter."
 verified: U
+evidence: "merged via queue #3201 (commit 4199e87, 2026-12-13); not verified live"
 owns:
   - "ui/assets/tokens.json"
   - "ui/assets/fonts"

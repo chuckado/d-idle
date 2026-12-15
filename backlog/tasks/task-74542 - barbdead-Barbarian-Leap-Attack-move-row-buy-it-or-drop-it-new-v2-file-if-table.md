@@ -17,6 +17,7 @@ card: "barbdead"
 branch: agent/deadrows
 lane: next
 verified: U
+evidence: "merged via queue #3330 (commit ff6beff, 2026-12-15); not verified live"
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/move_test.go"

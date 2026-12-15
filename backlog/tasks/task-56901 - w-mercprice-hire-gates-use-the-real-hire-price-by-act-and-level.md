@@ -16,6 +16,7 @@ no_milestone: "follow-up to the held 0.1.9 merc stack"
 branch: agent/land019-p3
 lane: next
 verified: U
+evidence: "merged via queue #3155 (commit 8d131ac, 2026-12-13); not verified live"
 owns:
   - "internal/plandata/hireprice.go"
   - "internal/plandata/hireprice.json"

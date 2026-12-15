@@ -18,6 +18,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, paralle
 branch: agent/uisign
 lane: next
 verified: U
+evidence: "merged via queue #3050 (commit 5a2a351, 2026-12-12); not verified live"
 owns:
   - "tools/macapp.sh"
   - "tools/macsign.sh"

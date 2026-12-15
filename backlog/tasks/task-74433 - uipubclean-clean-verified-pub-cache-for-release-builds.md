@@ -16,6 +16,7 @@ card: "uipubclean"
 branch: agent/uipubclean
 lane: next
 verified: U
+evidence: "merged via queue #3239 (commit e2f34e2, 2026-12-14); not verified live"
 owns:
   - "ui/tools/mac.sh"
   - "ui/tools/verify_pubcache.py"

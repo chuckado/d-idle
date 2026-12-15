@@ -16,6 +16,7 @@ no_milestone: "CI flake fix"
 branch: agent/orderflake
 lane: next
 verified: U
+evidence: "merged via queue #2995 (commit 90079fc, 2026-12-11); not verified live"
 owns:
   - "cmd/d2bot/unlockwire_test.go"
   - "cmd/d2bot/ladder.go"

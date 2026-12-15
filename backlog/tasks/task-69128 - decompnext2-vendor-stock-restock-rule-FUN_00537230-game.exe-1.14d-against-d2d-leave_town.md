@@ -16,6 +16,7 @@ no_milestone: "downtime decomp pull"
 branch: agent/decompnext2
 lane: next
 verified: U
+evidence: "merged via queue #3038 (commit 4574aa8, 2026-12-12); not verified live"
 result: "game.exe FUN_00537230 re-rolls vendor stock when the last player leaves a town (4-minute timer only with other players, 0x3a980 ms); d2d leave_town equals it for single player: clean, no PR candidate. V run emulator 640 cases byte-identical on rerun; earlier no-timer/no-setter claims corrected. Offline, not verified live."
 owns:
   - "docs/probes/vendor-restock-2026-12-11.md"

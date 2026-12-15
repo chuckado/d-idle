@@ -16,6 +16,7 @@ no_milestone: "fix of a merged slice"
 branch: agent/uiports
 lane: next
 verified: U
+evidence: "merged via queue #3089 (commit 8893d0a, 2026-12-12); not verified live"
 owns:
   - "ui/lib/data/token.dart"
   - "ui/lib/live/live_api.dart"

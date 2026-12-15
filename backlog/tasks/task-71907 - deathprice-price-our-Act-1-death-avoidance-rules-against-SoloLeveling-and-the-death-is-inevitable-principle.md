@@ -16,6 +16,7 @@ no_milestone: "research card, owner-approved popup 2026-12-11"
 branch: agent/deathprice
 lane: next
 verified: U
+evidence: "merged via queue #3060 (commit 2ffea4b, 2026-12-12); not verified live"
 result: "Research doc written from the SoloLeveling source (e938a70) and our docs; no run, no game, not verified live. Verdicts are proposals; deaths-avoided is U per rule."
 owns:
   - "docs/research/death-is-inevitable-act1-2026-12-11.md"

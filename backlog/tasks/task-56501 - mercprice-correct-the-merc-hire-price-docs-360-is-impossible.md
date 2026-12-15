@@ -17,6 +17,7 @@ no_milestone: "docs-only correction"
 branch: agent/mercprice
 lane: next
 verified: U
+evidence: "merged via queue #2876 (commit ff56c78, 2026-12-11); not verified live"
 result: "Docs only, not verified live: real hire price ranges per act and difficulty from the V run table model (docs/research/merc-hire-price-correction-2026-12-11.md); 360 corrected to 350 in town.md and items.md, banners on the two merc docs, code constants listed as findings."
 owns:
   - "docs/research/merc-hire-price-correction-2026-12-11.md"

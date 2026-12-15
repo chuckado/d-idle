@@ -16,6 +16,7 @@ no_milestone: "docs-only research note"
 branch: agent/gateown
 lane: next
 verified: U
+evidence: "merged via queue #3068 (commit d39540d, 2026-12-12); not verified live"
 owns:
   - "docs/research/gate-conflicts-owner-2026-12-12.md"
 exclusive: []

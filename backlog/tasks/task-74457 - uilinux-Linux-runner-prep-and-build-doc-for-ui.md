@@ -16,6 +16,7 @@ no_milestone: "scope card 2 of ui-all-platforms-scope"
 branch: agent/uilinux
 lane: next
 verified: U
+evidence: "merged via queue #3265 (commit a27f90f, 2026-12-14); not verified live"
 owns:
   - "docs/ui-linux-build.md"
 exclusive: []

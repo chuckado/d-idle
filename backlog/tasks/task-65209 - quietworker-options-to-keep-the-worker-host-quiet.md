@@ -16,6 +16,7 @@ no_milestone: "one-off ops analysis"
 branch: agent/quietworker
 lane: next
 verified: U
+evidence: "merged via queue #2968 (commit 14e3868, 2026-12-11); not verified live"
 owns:
   - "docs/process/quiet-worker-options-2026-12-11.md"
 exclusive: []

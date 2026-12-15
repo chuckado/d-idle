@@ -16,6 +16,7 @@ no_milestone: "research picture set for the native UI decision"
 branch: agent/bake-flutter
 lane: next
 verified: U
+evidence: "merged via queue #2804 (commit b1dc013, 2026-12-11); not verified live"
 owns:
   - "docs/research/bake-off-flutter-2026-12-10.md"
   - "docs/research/data/bake-flutter/"

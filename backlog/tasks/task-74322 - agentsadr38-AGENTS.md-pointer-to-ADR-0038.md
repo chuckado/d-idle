@@ -16,6 +16,7 @@ no_milestone: "one-line docs pointer"
 branch: agent/agentsadr38
 lane: next
 verified: U
+evidence: "merged via queue #3115 (commit fdd7b8c, 2026-12-12); not verified live"
 result: "AGENTS.md now points to ADR 0038 (Dart/Flutter ui/ exception); docs only, not live"
 owns:
   - "AGENTS.md"

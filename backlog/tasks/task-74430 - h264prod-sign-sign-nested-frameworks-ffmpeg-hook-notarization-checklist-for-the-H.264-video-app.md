@@ -16,6 +16,7 @@ card: "h264prod-sign"
 branch: agent/h264prod-sign
 lane: next
 verified: U
+evidence: "merged via queue #3234 (commit 102d52f, 2026-12-14); not verified live"
 result: "macsign.sh now signs every nested Mach-O and bundle of a 23-framework media_kit app deepest first with stable identifiers (--hardened, --audit added); ffmpeg hook, manifest and notarization checklist script written. Verified on the lab Mac with ad hoc signing only: no Developer ID, no notarization, Gatekeeper rejects ad hoc as expected; no entitlement beyond sandbox-off was shown necessary."
 owns:
   - "tools/macsign.sh"

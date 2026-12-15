@@ -17,6 +17,7 @@ no_milestone: "docs only"
 branch: agent/recert19
 lane: next
 verified: U
+evidence: "merged via queue #3066 (commit e8b4716, 2026-12-12); not verified live"
 owns:
   - "docs/process/recert-plan-0.1.9-2026-12-12.md"
 exclusive: []

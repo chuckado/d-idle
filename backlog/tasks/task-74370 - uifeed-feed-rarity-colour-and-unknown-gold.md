@@ -16,6 +16,7 @@ card: "uifeed"
 branch: agent/ui-quests-settings
 lane: next
 verified: U
+evidence: "merged via queue #3175 (commit d9b7e80, 2026-12-13); not verified live"
 result: "Code and test written; NOT run (no Flutter SDK on this host or the worker host). Quests and Settings panels were already on main."
 owns:
   - "ui/"

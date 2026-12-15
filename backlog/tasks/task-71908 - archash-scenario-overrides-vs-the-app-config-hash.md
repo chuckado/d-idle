@@ -17,6 +17,7 @@ no_milestone: "docs-only research"
 branch: agent/archash
 lane: next
 verified: U
+evidence: "merged via queue #3062 (commit 16de9f6, 2026-12-12); not verified live"
 owns:
   - "docs/research/scenario-overrides-and-hash-2026-12-11.md"
 exclusive: []

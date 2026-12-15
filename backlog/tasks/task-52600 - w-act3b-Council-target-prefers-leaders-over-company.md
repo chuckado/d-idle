@@ -17,6 +17,7 @@ card: "w-act3b"
 branch: agent/w-act3b
 lane: next
 verified: U
+evidence: "merged via queue #2854 (commit bf02c14, 2026-12-11); not verified live"
 owns:
   - "internal/boss/run.go"
   - "internal/boss/script.go"

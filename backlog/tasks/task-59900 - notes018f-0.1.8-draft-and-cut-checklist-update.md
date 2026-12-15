@@ -16,6 +16,7 @@ card: "notes018f"
 branch: agent/notes018f
 lane: next
 verified: U
+evidence: "merged via queue #2917 (commit 7700c44, 2026-12-11); not verified live"
 owns:
   - "docs/releases/0.1.8-draft.md"
   - "docs/process/cut-0.1.8-plan-2026-12-10.md"

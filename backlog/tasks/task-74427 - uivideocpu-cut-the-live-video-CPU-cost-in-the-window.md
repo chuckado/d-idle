@@ -16,6 +16,7 @@ card: "uivideocpu"
 branch: agent/uivideocpu
 lane: next
 verified: U
+evidence: "merged via queue #3232 (commit 4bd0de2, 2026-12-14); not verified live"
 owns:
   - "ui/lib/panels/video_panel.dart"
   - "ui/lib/state/video_model.dart"

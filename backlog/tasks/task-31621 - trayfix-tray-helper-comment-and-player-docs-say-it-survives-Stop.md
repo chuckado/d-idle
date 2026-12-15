@@ -16,6 +16,7 @@ no_milestone: "small doc fix"
 branch: agent/trayfix
 lane: next
 verified: U
+evidence: "merged via queue #2704 (commit db0fc68, 2026-12-10); not verified live"
 owns:
   - "cmd/didlebundle/main.go"
   - "docs/standalone-quickstart.md"

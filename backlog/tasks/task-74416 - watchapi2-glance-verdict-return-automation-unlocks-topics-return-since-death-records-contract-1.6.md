@@ -16,6 +16,7 @@ no_milestone: "additive watch API follow-up for the UI agents"
 branch: agent/watchapi2
 lane: next
 verified: U
+evidence: "merged via queue #3219 (commit eeec7f5, 2026-12-13); not verified live"
 result: "Contract 1.6, additive: glance verdict+verdictReason, topics return/automation/unlocks, /api/return since=<seconds> (never a look) and deathRecords[]. Offline tests only, not verified live."
 owns:
   - "internal/watch/watchapi2.go"

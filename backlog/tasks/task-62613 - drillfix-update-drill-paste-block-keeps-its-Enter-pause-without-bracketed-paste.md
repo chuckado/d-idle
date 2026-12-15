@@ -16,6 +16,7 @@ card: "drillfix"
 branch: agent/drillfix
 lane: next
 verified: U
+evidence: "merged via queue #2947 (commit 6fbb04a, 2026-12-11); not verified live"
 owns:
   - "docs/process/update-drill-neo.md"
 exclusive: []

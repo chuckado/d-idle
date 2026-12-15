@@ -18,6 +18,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, paralle
 branch: agent/fwvault
 lane: next
 verified: U
+evidence: "merged via queue #3061 (commit 1f3bd80, 2026-12-12); not verified live"
 owns:
   - "ui/lib/panels/vault.dart"
   - "ui/lib/effects/glow.dart"

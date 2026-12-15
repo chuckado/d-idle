@@ -17,6 +17,7 @@ no_milestone: "coordinator request 2026-12-15 (loadout .sealed.not immune)"
 branch: agent/wirelines
 lane: next
 verified: U
+evidence: "merged via queue #3324 (commit 7afc2e5, 2026-12-15); not verified live"
 result: "merged, offline only: goldens read one entry per line; 2 new tests; wirecheck counts unchanged (14 pinned, 239 known)"
 owns:
   - "ui/tools/wirecheck.py"

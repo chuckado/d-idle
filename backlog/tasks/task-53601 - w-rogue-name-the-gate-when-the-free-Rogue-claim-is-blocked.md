@@ -16,6 +16,7 @@ card: "w-rogue"
 branch: agent/w-rogue
 lane: next
 verified: U
+evidence: "merged via queue #2895 (commit 20d7215, 2026-12-11); not verified live"
 owns:
   - "internal/bot/leveling.go"
   - "internal/bot/runner.go"

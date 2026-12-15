@@ -17,6 +17,7 @@ no_milestone: "owner order 2026-12-15: second lane after ui"
 branch: agent/laneopsdoc
 lane: now
 verified: U
+evidence: "merged via queue #3343 (commit 1039dc1, 2026-12-15); not verified live"
 owns:
   - "lanes/ops/CLAUDE.md"
 exclusive: []

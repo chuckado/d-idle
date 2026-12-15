@@ -16,6 +16,7 @@ no_milestone: "docs refresh"
 branch: agent/adr38b
 lane: next
 verified: U
+evidence: "merged via queue #3084 (commit 43f8f9a, 2026-12-12); not verified live"
 owns:
   - "docs/adr/0038-flutter-second-toolchain.md"
 exclusive: []
