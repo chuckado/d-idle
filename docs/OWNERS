@@ -875,8 +875,6 @@ docs/research/decomp67-act-hop-2026-12-10.md  credit-runner  decomp67
 docs/research/decomp68-act3-2026-12-10.md  credit-runner  decomp68
 docs/research/decomp69-act4-2026-12-10.md  credit-runner  decomp69
 docs/research/decomp75-hop-words-2026-12-10.md  credit-runner  decomp75
-docs/research/decomp78-correction-2026-12-10.md  credit-runner  gidfix
-docs/research/decomp78-gidbinn-2026-12-10.md  credit-runner  gidfix
 docs/research/dryrun-1-findings-2026-12-15.md  credit-runner  dryrunfix
 docs/research/dryrun-ref-workflow-patch-2026-12-15.md  credit-runner  dryrunref
 docs/research/earned-hero-broke-2026-12-10.md  credit-runner  brokehero
@@ -893,7 +891,6 @@ docs/research/flutter-codesign-recipe-2026-12-10.md  credit-runner  fcodesign
 docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
 docs/research/flutter-windows-linux-plan-2026-12-12.md  credit-runner  uiwinlin
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
-docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidfix
 docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
@@ -909,7 +906,6 @@ docs/research/merc-hire-price-correction-2026-12-11.md  credit-runner  mercprice
 docs/research/merc-player-managed-spec-2026-12-10.md  credit-runner  mercprice
 docs/research/merge-queue-reread-2026-12-14.md  credit-runner  mqreread
 docs/research/merge-queue-review-2026-12-13.md  credit-runner  mqreview
-docs/research/next-upstream-prs-2026-12-10.md  credit-runner  gidfix
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/phone-home-audit-2026-12-10.md  live-agent  phonehome
@@ -1003,7 +999,6 @@ docs/upstream/drafts/council-rounds.md  credit-runner  councilfix6
 docs/upstream/drafts/council-rounds.md  credit-runner  prnext3
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/el-slot-numbers.md  credit-runner  decompnext3
-docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidfix
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  gidgfix
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  prnext2
 docs/upstream/drafts/imbue-*  credit-runner  prnext5
@@ -1930,7 +1925,6 @@ tools/emu/d75_q14.py  credit-runner  decomp75
 tools/emu/d75_row.py  credit-runner  decomp75
 tools/emu/d75_run.sh  credit-runner  decomp75
 tools/emu/d75_sel14.py  credit-runner  decomp75
-tools/emu/d78_gid.py  credit-runner  gidfix
 tools/emu/dn3_chain.py  credit-runner  decompnext3
 tools/emu/dn3_drain.py  credit-runner  decompnext3
 tools/emu/dp2_restock.expect  credit-runner  decompnext2
