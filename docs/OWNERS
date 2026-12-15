@@ -134,7 +134,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-mac-bundle.yml  credit-runner  updharden
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  credit-runner  relreviewer
-.github/workflows/didle-release.yml  credit-runner  uiworkflow
 .github/workflows/didle-release.yml  credit-runner  uiworkflow2
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 AGENTS.md  credit-runner  agentsadr38
@@ -152,7 +151,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/  credit-runner  boardd
-backlog/tasks/  credit-runner  boarde
+backlog/tasks/  credit-runner  boardf
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/  credit-runner  verifysweep2
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -1023,18 +1022,15 @@ docs/survival/ledger.md  credit-runner  w-mercprice
 docs/t0-variants.md  credit-runner  qdensity
 docs/town.md  credit-runner  mercprice
 docs/ui-build.md  credit-runner  h264prod-sign
-docs/ui-build.md  credit-runner  uibuilddoc
 docs/ui-build.md  credit-runner  uipubclean
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisec2
 docs/ui-build.md  credit-runner  uisign
 docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
-docs/ui-linux-build.md  credit-runner  ui110a
 docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
 docs/ui-linux-build.md  credit-runner  uilinux2
-docs/ui-linux-build.md  credit-runner  uitest23
 docs/ui-rc.md  credit-runner  decisions-apply
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uirc2
@@ -1879,7 +1875,6 @@ internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/vault.js  credit-runner  w-tidy1
 internal/watch/web/vault.json  credit-runner  w-tidy1
-lanes/  credit-runner  laneui-claude
 lanes/MESSAGING.md  credit-runner  lanemsg
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
@@ -1914,12 +1909,16 @@ tools/buildstamp.sh  credit-runner  buildstamp
 tools/buildstamp.sh  credit-runner  nightly-uistamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/actionlint.sh  credit-runner  actionlint
+tools/ci/check.sh  credit-runner  actionlint
 tools/ci/check.sh  credit-runner  areascheck
 tools/ci/check.sh  credit-runner  redfix
 tools/ci/check.sh  credit-runner  rowmetrics
 tools/ci/docs_hygiene.py  credit-runner  utcdate
 tools/ci/ownscheck.py  credit-runner  utcdate
+tools/ci/scripts.sh  credit-runner  actionlint
 tools/ci/scripts.sh  credit-runner  lanelinktest
+tools/ci/test_actionlint.sh  credit-runner  actionlint
 tools/ci/test_areascheck.sh  credit-runner  areascheck
 tools/ci/test_windows_check.py  credit-runner  redfix
 tools/ci/ui-gates.sh  credit-runner  uigates
@@ -1994,7 +1993,6 @@ tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lanes/lanes.tsv  credit-runner  lanesfix
-tools/lanes/lanes.tsv  credit-runner  laneui-claude
 tools/lib/portable.sh  credit-runner  portable
 tools/lib/portable.sh  credit-runner  portable2
 tools/lib/portable_test.sh  credit-runner  portable
@@ -2060,6 +2058,7 @@ tools/night-precheck_test.sh  credit-runner  rel019
 tools/night.sh  credit-runner  longrows
 tools/night.sh  credit-runner  nightfix
 tools/night.sh  credit-runner  nightharden
+tools/night.sh  credit-runner  nightprep
 tools/night.sh  credit-runner  nightproof
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
@@ -2067,6 +2066,7 @@ tools/night.sh  credit-runner  paladintools
 tools/night.sh  credit-runner  portable
 tools/night.sh  credit-runner  portable2
 tools/night_test.sh  credit-runner  nightharden
+tools/night_test.sh  credit-runner  nightprep
 tools/night_test.sh  credit-runner  nightproof
 tools/night_test.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nighttools
@@ -2224,7 +2224,6 @@ tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
-ui/CLAUDE.md  credit-runner  laneui-claude
 ui/DEPENDENCIES.md  credit-runner  h264prod-app
 ui/DEPENDENCIES.md  credit-runner  uialsa
 ui/DEPENDENCIES.md  credit-runner  uideps
@@ -2357,7 +2356,6 @@ ui/lib/panels/vault.dart  credit-runner  uipolish2
 ui/lib/panels/vault.dart  credit-runner  uipolish3
 ui/lib/panels/vault.dart  credit-runner  uiqafix
 ui/lib/panels/vault.dart  credit-runner  uivaultart
-ui/lib/panels/vault.dart  credit-runner  uivaultclose
 ui/lib/panels/vault.dart  credit-runner  vaultdetail
 ui/lib/panels/vault.dart  credit-runner  vaultglow
 ui/lib/panels/vault_actions.dart  credit-runner  uipolish2
@@ -2406,8 +2404,6 @@ ui/lib/state/why_model.dart  credit-runner  uipanels2
 ui/lib/theme  credit-runner  uifixes
 ui/lib/theme/tokens.dart  credit-runner  uipolish2
 ui/linux  credit-runner  uilinux2
-ui/linux/CMakeLists.txt  credit-runner  ui110a
-ui/linux/runner/my_application.cc  credit-runner  ui110a
 ui/macos/  credit-runner  uirc
 ui/macos/  credit-runner  uishell
 ui/macos/Flutter/Flutter-Debug.xcconfig  credit-runner  h264prod-app
@@ -2431,10 +2427,8 @@ ui/pubspec.yaml  credit-runner  uilinux2
 ui/pubspec.yaml  credit-runner  uimarionette
 ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uifixes
-ui/test  credit-runner  uitest23
 ui/test/  credit-runner  uireal
 ui/test/a11y_test.dart  credit-runner  uifocus
-ui/test/a11y_test.dart  credit-runner  uivaultclose
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/actions_test.dart  credit-runner  uiact
 ui/test/alerts_test.dart  credit-runner  flalerts

@@ -1,7 +1,7 @@
 ---
 id: TASK-74522
 title: 'uivaultclose: vault detail close button is a PanelButton, not a bare GestureDetector'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:52:00Z'
@@ -22,6 +22,7 @@ owns:
   - "ui/test/a11y_test.dart"
 exclusive: []
 contracts: []
+evidence: "merge of agent/uivaultclose on origin/main (c2ea5ca5b); checks as stated in result"
 result: "Close button is a PanelButton (same key, same onClose, semantic label Close details). a11y_test passes on the worker host (Linux). Not verified on Mac, not live. Vault tests otherwise pass except vault_golden_test (4) and rarity_cue_test tooltip, which fail identically before this change (no linux goldens)."
 ---
 

@@ -12,6 +12,7 @@ bash tools/questloop_test.sh || { echo "FAIL: questloop_test.sh"; fail=1; }
 bash tools/winereap_test.sh || { echo "FAIL: winereap_test.sh"; fail=1; }
 bash tools/didle-release-files_test.sh || { echo "FAIL: didle-release-files_test.sh"; fail=1; }
 bash tools/didle-release-meta_test.sh || { echo "FAIL: didle-release-meta_test.sh"; fail=1; }
+bash tools/ci/test_actionlint.sh || { echo "FAIL: test_actionlint.sh"; fail=1; }
 bash tools/ops-link-test.sh || { echo "FAIL: ops-link-test.sh"; fail=1; }
 # fake-mode HTTP test: host load is irrelevant, and d2fleet admission would refuse the slot on a busy host
 D2FLEET_MAX_LOAD_FACTOR=-1 bash tools/container-checklist.sh || { echo "FAIL: container-checklist.sh"; fail=1; }
