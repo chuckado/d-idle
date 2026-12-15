@@ -645,6 +645,8 @@
 | uitest23 | proposed | - | `docs/ui-linux-build.md`<br>`ui/test` | - |
 | uivaultclose | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/a11y_test.dart` | - |
 | goldenslinux | proposed | - | `ui/test/goldens/linux`<br>`ui/test/golden_guard.dart` | - |
+| areascheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_areascheck.sh` | - |
+| lanelinktest | proposed | - | `tools/ci/scripts.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -703,6 +705,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a7c5271c5 12-14 22:33 `Merge agent/boardfix: Merge branch 'main' into boardfix` (boardfix)
+- f36ac3e08 12-14 22:32 `Merge branch 'main' into boardfix` (-)
 - d2a75190f 12-14 22:31 `Merge agent/goldenslinux: Merge branch 'main' into goldenslinux` (goldenslinux)
 - 67af6d2f2 12-14 22:30 `Merge branch 'main' into goldenslinux` (-)
 - f8fe4941f 12-14 22:15 `Merge agent/lanecoord: Merge branch 'main' into lanecoord` (lanecoord)
@@ -711,6 +715,4 @@
 - 29a4c38e9 12-14 22:10 `Merge agent/uitest23: Merge branch 'main' into uitest23` (uitest23)
 - 336fc2d32 12-14 22:10 `Merge agent/uiwirecheck: Merge branch 'main' into uiwirecheck` (uiwirecheck)
 - 6cbce73b6 12-14 22:08 `Merge branch 'main' into uivaultclose` (-)
-- 910883d84 12-14 22:08 `Merge branch 'main' into uitest23` (-)
-- 0d48fc3e1 12-14 22:08 `Merge branch 'main' into uiwirecheck` (-)
 <!-- statusgen:end -->
