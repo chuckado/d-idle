@@ -1,10 +1,13 @@
 ---
 id: TASK-74580
-title: 'uipackwire: workflow patch text so the release tars and the Mac bundle contain the UI built by ui-linux, ui-mac and ffmpeg-mac'
-status: Proposed
+title: >-
+  uipackwire: workflow patch text so the release tars and the Mac bundle contain
+  the UI built by ui-linux, ui-mac and ffmpeg-mac
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T22:30:00Z'
+updated_date: '2026-12-15T23:07:00Z'
 labels:
   - docs
   - research
