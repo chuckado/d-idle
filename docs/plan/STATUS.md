@@ -162,7 +162,6 @@
 | decomp60 | in-progress | - | `docs/research/decomp60-summoner-skills-2026-12-10.md`<br>`tools/emu/d60_*`<br>`docs/research/data/decomp60-*` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | summfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-30510 - summfix-summoner-script-comments.md` | - |
-| decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
 | decomp61 | in-progress | - | `docs/research/decomp61-fire-hit-tohit-2026-12-10.md`<br>`tools/emu/d61_*`<br>`docs/research/data/decomp61-*` | - |
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
 | decomp62 | in-progress | - | `docs/research/decomp62-mephisto-portal-2026-12-10.md`<br>`docs/research/data/decomp62-mephisto-run.txt`<br>`docs/research/data/decomp62-guardian-join.txt`<br>`tools/emu/d62_mephisto_death.py`<br>`tools/emu/d62_run.sh` | - |
