@@ -508,6 +508,11 @@ func (r *runner) stageUp(ctx context.Context) error {
 		r.note("staging portal skipped (stager %v, portal %v)", ok, v.HasTP)
 		return nil
 	}
+	if v.TPCasts == 1 {
+		// the staging cast would use the only one and the way home would be gone (Andariel recert, 19 trips ended no-portal)
+		r.note("staging portal skipped (one cast left)")
+		return nil
+	}
 	r.phase("stage")
 	if p := r.stagePoint(); v.Pos.Dist(p) > 6 {
 		if err := r.a.GoTo(ctx, p); err != nil {

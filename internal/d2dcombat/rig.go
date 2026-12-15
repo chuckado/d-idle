@@ -197,3 +197,9 @@ func minionReader(ctx context.Context, c *d2dctl.Client) func() ([]combat.Minion
 		return rows, nil
 	}
 }
+
+// BeltPut moves a pack item into a belt box (d2d "cmd belt put"): the fighter's merc feed puts a bought antidote in the
+// belt before the feed verb (combat.beltPutter, card mercfeedfix). U live: never run in a real game.
+func (in *Input) BeltPut(id uint32, box int) error {
+	return in.C.BeltPut(in.ctx, int(id), box)
+}

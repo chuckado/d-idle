@@ -216,18 +216,30 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 type d2dTown struct {
 	townAdapter
 	portal func(context.Context) error
+	casts  func(*d2.Snapshot) int // portal casts held, for the fall-through log; nil leaves it out
 }
 
 func (t d2dTown) ToTown(ctx context.Context) error {
 	cancelled := false
 	if s, err := t.e.Snapshot(); err == nil && s.Player != nil && !s.Player.InTown() && t.portal != nil {
-		open := false
+		open, nearest := false, -1
 		for _, o := range s.Objects {
-			open = open || (o.Class == town.ObjPortal && max(abs(o.X-s.Player.X), abs(o.Y-s.Player.Y)) <= 25)
+			if o.Class != town.ObjPortal {
+				continue
+			}
+			d := max(abs(o.X-s.Player.X), abs(o.Y-s.Player.Y))
+			open = open || d <= 25
+			if nearest < 0 || d < nearest {
+				nearest = d
+			}
 		}
 		if !open {
-			if err := t.portal(ctx); err != nil && !errors.Is(err, combat.ErrNoPortal) {
-				t.e.Log.Info("d2d town: no portal opened, falling back", "err", err)
+			if err := t.portal(ctx); err != nil {
+				casts := -1
+				if t.casts != nil {
+					casts = t.casts(s)
+				}
+				t.e.Log.Info("d2d town: no portal opened, falling back", "err", err, "nearestPortal", nearest, "casts", casts)
 				cancelled = errors.Is(err, town.ErrPortalCancelled)
 			}
 		}

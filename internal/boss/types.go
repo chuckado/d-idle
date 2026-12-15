@@ -86,6 +86,7 @@ type View struct {
 	Potions    int  // healing + rejuvenation potions
 	BeltSlots  int  // potion slots of the equipped belt, 0 = unknown
 	HasTP      bool
+	TPCasts    int  // portal casts held (scrolls plus tome charges); 0 with HasTP means the adapter does not count
 	Hardcore   bool // the hero plays hardcore (the adapter reads the resolved mode); selects the rows modes.hardcore
 	MercAlive  bool // a hired merc is alive (the adapter's merc state; false when unknown)
 	Monsters   []Mon
