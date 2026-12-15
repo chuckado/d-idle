@@ -1137,8 +1137,6 @@ tools/provingground/scenarios/tiers.json  live-agent  slgear
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
-tools/ui-ci-check.sh  credit-runner  hangulcheck
-tools/ui-ci-check_test.sh  credit-runner  hangulcheck
 tools/uishots/fixtures_builds.go  credit-runner  planrespecgold
 tools/uishots/plancheck.py  credit-runner  planrespecgold
 tools/updatedrill-evidence.sh  live-agent  g5tool
