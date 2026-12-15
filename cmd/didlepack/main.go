@@ -48,7 +48,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	fl.StringVar(&in.D2D, "d2d", "", "the fork's d2d binary")
 	fl.Var(&libs, "lib", "a shared library d2d links (repeatable); goes to d2d/lib/")
 	fl.StringVar(&in.Licenses, "licenses", "", "folder with the licence texts (must hold GPL-3.0.txt)")
-	fl.StringVar(&in.UIDir, "ui-dir", "", "optional, with --os darwin: a built and signed Flutter didle-ui.app folder (tools/macsign.sh --app); goes to bin/didle-ui.app and the tar keeps its in-bundle symlinks")
+	fl.StringVar(&in.UIDir, "ui-dir", "", "optional: with --os darwin a built and signed didle-ui.app (tools/macsign.sh --app) for bin/didle-ui.app, the tar keeps its in-bundle symlinks; with linux or windows a Flutter bundle folder holding didle-ui[.exe], lib/, data/ for bin/didle-ui/ (symlinks refused)")
 	fl.StringVar(&in.FFmpeg, "ffmpeg", "", "optional: the ffmpeg binary for the H.264 live video (docs/ffmpeg-packaging.md); goes to bin/ffmpeg[.exe]; needs --ffmpeg-source and licenses/FFmpeg-LICENSE.txt")
 	fl.StringVar(&in.FFmpegSHA256, "ffmpeg-sha256", "", "optional: refuse the ffmpeg file unless it has this sha256 (data/ffmpeg/manifest.json)")
 	fl.StringVar(&in.FFmpegSource, "ffmpeg-source", "", "public https URL of the source of that exact ffmpeg build (the LGPL offer written into SOURCE.txt)")

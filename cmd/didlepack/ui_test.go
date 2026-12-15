@@ -84,7 +84,6 @@ func TestUIDirRefusals(t *testing.T) {
 		link [2]string // extra symlink: target, path inside the app
 		want string
 	}{
-		"linux":          {"linux", [2]string{}, "needs --os darwin"},
 		"escape":         {"darwin", [2]string{"../../../../d2d/d2d", "Contents/Frameworks/x"}, "leaves"},
 		"absolute":       {"darwin", [2]string{"/etc/passwd", "Contents/x"}, "absolute"},
 		"late dot dot":   {"darwin", [2]string{"A/../../../..", "Contents/Frameworks/y"}, ""},

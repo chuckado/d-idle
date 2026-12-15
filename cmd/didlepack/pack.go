@@ -27,7 +27,7 @@ type Inputs struct {
 	Didle, D2Bot, D2DView, D2D string
 	Libs                       []string
 	Licenses                   string
-	UIDir                      string // optional (darwin only): a built, signed Flutter didle-ui.app tree; goes to bin/didle-ui.app with its symlinks
+	UIDir                      string // optional: darwin a signed didle-ui.app (bin/didle-ui.app, symlinks kept); linux/windows a Flutter bundle folder (bin/didle-ui/, no symlinks)
 	FFmpeg                     string // optional: the ffmpeg binary of the H.264 live video (docs/ffmpeg-packaging.md); goes to bin/ffmpeg[.exe]
 	FFmpegSHA256               string // optional: the sha256 the FFmpeg file must have (the pinned entry of data/ffmpeg/manifest.json)
 	FFmpegSource               string // public https URL of the source of that exact build (the LGPL offer); required with FFmpeg
@@ -170,7 +170,12 @@ func Assemble(in Inputs) (err error) {
 		}
 	}
 	if in.UIDir != "" {
-		if err = copyUIApp(in.UIDir, filepath.Join(in.Out, relUIApp)); err != nil {
+		if in.uiFolder() {
+			err = copyUIFolder(in.UIDir, filepath.Join(in.Out, relUIDir))
+		} else {
+			err = copyUIApp(in.UIDir, filepath.Join(in.Out, relUIApp))
+		}
+		if err != nil {
 			return err
 		}
 	}
@@ -200,11 +205,11 @@ This bundle contains these programs.
   - %s (the game engine), GPL-3.0-or-later, our modified version of d2decomped by psi29a.
     %s
     The build recipe is in that commit.
-%sThird-party libraries and their licences are in licenses/. The libraries in %s are loaded by d2d at run time
+%s%sThird-party libraries and their licences are in licenses/. The libraries in %s are loaded by d2d at run time
 and can be replaced by a build of your own.
 You can get the source of everything in this bundle at the addresses above. We keep these addresses available for as
 long as we offer this bundle and for at least three years after we last distribute it.
-`, in.Version, nDidle, nBot, nTap, ref(in.BotRepo, in.BotTag, in.BotCommit), nD2D, ref(in.D2DRepo, in.D2DTag, in.D2DCommit), ffmpegText(in), libDir+"/")
+`, in.Version, nDidle, nBot, nTap, ref(in.BotRepo, in.BotTag, in.BotCommit), nD2D, ref(in.D2DRepo, in.D2DTag, in.D2DCommit), ffmpegText(in), in.uiText(), libDir+"/")
 }
 
 func VersionText(in Inputs) string {
