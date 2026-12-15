@@ -141,7 +141,6 @@ CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
 THIRD_PARTY.md  credit-runner  decisions-apply
-THIRD_PARTY.md  credit-runner  uideps
 THIRD_PARTY.md  credit-runner  uirc2
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
@@ -1517,7 +1516,6 @@ ui/  credit-runner  uisdk
 ui/  credit-runner  uislice
 ui/DEPENDENCIES.md  credit-runner  h264prod-app
 ui/DEPENDENCIES.md  credit-runner  uialsa
-ui/DEPENDENCIES.md  credit-runner  uideps
 ui/DEPENDENCIES.md  credit-runner  uidepsfix
 ui/DEPENDENCIES.md  credit-runner  uifixes
 ui/DEPENDENCIES.md  credit-runner  uimarionette

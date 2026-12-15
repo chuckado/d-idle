@@ -1,10 +1,11 @@
 ---
 id: TASK-74360
 title: 'uideps: licence inventory for the didle-ui Flutter app'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T04:57:00Z'
+updated_date: '2026-12-15T21:23:00Z'
 labels:
   - docs
   - research
