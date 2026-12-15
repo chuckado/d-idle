@@ -1,10 +1,11 @@
 ---
 id: TASK-74413
 title: 'uifixture2: fixture and replay POST verbs for the UI QA'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:39:00Z'
+updated_date: '2026-12-15T22:30:00Z'
 labels:
   - watch
   - chore
