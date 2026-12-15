@@ -3119,6 +3119,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - goldenslinux: generate goldens/linux from the debian:13 CI image, then drop the golden skip (TASK-74523, merged 2026-12-14, acceptance 0 of 3) <!--sg:agent/goldenslinux-->
 - wirepin: shape goldens for every endpoint the Flutter client reads (TASK-74481, merged 2026-12-14, acceptance 3 of 3): Verified offline, not live. botsample.sh samples 17 paths; before: 3 had a golden (config, hero, vault), now all 17 (new: TestContractShapesApp*, 24 app-*.shape files, both rig classes where the reply differs ... <!--sg:agent/board-20261214b-->
 - adr0044idx: add the 0044 line to docs/adr/README.md (TASK-74527, merged 2026-12-14, acceptance 1 of 1): Verified offline, not live. docs/adr/README.md now lists 0044 after 0043; allow-adr set by the coordinator at the owner's go. <!--sg:agent/board-20261214c-->
+- closec: close Verify sweep class-c research cards (TASK-74528, merged 2026-12-14, acceptance 1 of 1): Closed 137 of 138 class-c Verify cards to Done (docs/research cards whose doc is on main); skipped TASK-1840 monfid2b (unticked night-run box). Card files only; nothing verified live. <!--sg:agent/closec-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
