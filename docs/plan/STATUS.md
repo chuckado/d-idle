@@ -692,6 +692,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fcd4d304d 12-14 21:32 `Merge agent/areavault-file: areavault-file: the area file lanes/bot/vault/CLAUDE.md and a test that keeps it short and true` (areavault-file)
 - 851045021 12-14 21:30 `Merge agent/ui110plan: Merge branch 'main' into ui110plan` (ui110plan)
 - f44d12ec8 12-14 21:29 `Merge branch 'main' into ui110plan` (-)
 - 7ac4e5c95 12-14 21:23 `Merge agent/neologin: Merge branch 'main' into neologin` (neologin)
@@ -701,5 +702,4 @@
 - 2b32ce8e8 12-14 21:16 `Merge agent/laneui: laneui-claude: lanes/ui/CLAUDE.md, lanes/README.md, size check, ui/CLAUDE.md import` (laneui)
 - 471fecc24 12-14 20:59 `Merge agent/uilinux2: Merge branch 'main' into uilinux2` (uilinux2)
 - 9fd8db86d 12-14 20:58 `Merge branch 'main' into uilinux2` (-)
-- 93b2140eb 12-14 20:48 `Merge agent/lanesfix: lanesfix: fill card result` (lanesfix)
 <!-- statusgen:end -->
