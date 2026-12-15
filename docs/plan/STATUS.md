@@ -299,7 +299,6 @@
 | mercfeed | proposed | - | `docs/probes/andariel-merc-feed-2026-12.md` | - |
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
-| ui110packlinux | proposed | - | `cmd/didlepack/` | - |
 | laneopsdoc | proposed | - | `lanes/ops/CLAUDE.md` | - |
 | backlogsize | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
 | dryrunref | proposed | - | `docs/research/dryrun-ref-workflow-patch-2026-12-15.md` | - |

@@ -242,7 +242,6 @@ cmd/didlebundle/uiaddr.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
-cmd/didlepack/  credit-runner  ui110packlinux
 cmd/didlepack/ui_test.go  credit-runner  uisignfix
 cmd/effcfg/  credit-runner  shipdigest
 cmd/navinfer/analyze.go  credit-runner  navbot
