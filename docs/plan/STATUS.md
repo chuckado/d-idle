@@ -609,6 +609,8 @@
 | uilinux | proposed | - | `docs/ui-linux-build.md` | - |
 | uilaunch | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/libcheck.go`<br>`cmd/didlebundle/main.go` | - |
 | wimpv | proposed | - | `docs/research/windows-libmpv-licence-2026-12-14.md` | - |
+| vaultglow | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_tip_glow_test.dart` | - |
+| vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
 | laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md` | - |
 | uiwirecheck | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
@@ -686,6 +688,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6f5f2e3a3 12-14 20:07 `Merge agent/vaultglow: Merge branch 'main' into vaultglow` (vaultglow)
+- 85d5e0276 12-14 20:01 `Merge branch 'main' into vaultglow` (-)
 - 9e69f27b8 12-14 19:56 `Merge agent/areavault-knobs: areavault-knobs: the 15 vault knob registrations move to internal/env/tuning_vault.go (order, keys and values unchanged; effcfg hashes and knob dump identical)` (areavault-knobs)
 - bf2421518 12-14 19:26 `Merge agent/areavault-rules: areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today)` (areavault-rules)
 - 79e484559 12-14 18:56 `Merge agent/areamap: areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07` (areamap)
@@ -694,6 +698,4 @@
 - 6fe055043 12-14 17:29 `Merge agent/lanelink: lanelink: ops.sh link --lane writes the lane import into CLAUDE.local.md` (lanelink)
 - 7b66abaff 12-14 17:06 `Merge agent/lanesfile: Merge remote-tracking branch 'origin/main' into agent/lanesfile` (lanesfile)
 - 8e23dfbe7 12-14 17:02 `Merge remote-tracking branch 'origin/main' into agent/lanesfile` (-)
-- 69b4b2507 12-14 16:59 `Merge agent/lanemanifest: lanemanifest: enforced lane manifest, check.py with tests, wired into check.sh` (lanemanifest)
-- 0f42c01dd 12-14 15:41 `Merge agent/lanedec2: lanedec2: the card owns the three new card files` (lanedec2)
 <!-- statusgen:end -->

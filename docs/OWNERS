@@ -2336,6 +2336,8 @@ ui/lib/panels/vault.dart  credit-runner  uipolish2
 ui/lib/panels/vault.dart  credit-runner  uipolish3
 ui/lib/panels/vault.dart  credit-runner  uiqafix
 ui/lib/panels/vault.dart  credit-runner  uivaultart
+ui/lib/panels/vault.dart  credit-runner  vaultdetail
+ui/lib/panels/vault.dart  credit-runner  vaultglow
 ui/lib/panels/vault_actions.dart  credit-runner  uipolish2
 ui/lib/panels/vault_actions.dart  credit-runner  uipolish3
 ui/lib/panels/vault_actions.dart  credit-runner  uiqafix
@@ -2521,10 +2523,12 @@ ui/test/uipanels_test.dart  credit-runner  uipanels2
 ui/test/uipanels_test.dart  credit-runner  uiunlocks
 ui/test/uipolish3_test.dart  credit-runner  uipolish3
 ui/test/vault_actions_test.dart  credit-runner  uipolish2
+ui/test/vault_detail_pane_test.dart  credit-runner  vaultdetail
 ui/test/vault_golden_test.dart  credit-runner  fwvault
 ui/test/vault_golden_test.dart  credit-runner  uivaultart
 ui/test/vault_tabs_test.dart  credit-runner  uiqafix
 ui/test/vault_tabs_test.dart  credit-runner  uivaultart
+ui/test/vault_tip_glow_test.dart  credit-runner  vaultglow
 ui/test/video_panel_test.dart  credit-runner  flvideo
 ui/test/video_panel_test.dart  credit-runner  livegame
 ui/test/video_panel_test.dart  credit-runner  uiqafix
