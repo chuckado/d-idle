@@ -9,7 +9,7 @@
 On the worker host, in its own directory: `git clone --depth 1 -b 3.50.3 https://github.com/flutter/flutter ~/flutter-3.50.3` (U: tag name format; confirm against `ui/.flutter-version`), then `~/flutter-3.50.3/bin/flutter --version` and `flutter config --no-analytics`.
 
 ## Step 2: system packages (Debian 13 / Ubuntu; U: exact names per distro)
-- Build: `clang cmake ninja-build pkg-config libgtk-3-dev libmpv-dev` (plus `curl git unzip xz-utils`).
+- Build: `build-essential clang cmake ninja-build pkg-config libgtk-3-dev libmpv-dev` (plus `curl git unzip xz-utils`). `build-essential` (make, gcc, g++) is needed even with clang: a minimal Debian 13 (`apt-get install --no-install-recommends`, as the CI image does) gets clang without make or g++, and `flutter build linux --release` fails until it is added (V: CI dry run 2026-12-15, fixed in the workflow apt line, 2706642c8).
 - Run (what the user's machine needs): `libgtk-3-0 libmpv2` (`libmpv.so.2`), and a GL driver. media_kit_libs_linux does not ship libmpv (S: media-kit README). Arch names: `gtk3 mpv`.
 
 ## Step 3: create the runner and the dependency (once, then commit)
