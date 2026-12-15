@@ -103,8 +103,9 @@ func checkShapeUnion(t *testing.T, name string, bodies ...[]byte) {
 	for _, s := range got {
 		have[s] = true
 	}
-	for _, want := range strings.Fields(string(b)) {
-		if !have[want] {
+	// One path per line: a JSON key may hold a space (".sealed.not immune:string").
+	for _, want := range strings.Split(string(b), "\n") {
+		if want = strings.TrimRight(want, "\r"); want != "" && !have[want] {
 			t.Errorf("%s: the reply lost %s (a required path of the contract)", name, want)
 		}
 	}
@@ -509,7 +510,7 @@ func (d richLoadoutDesk) View() (LoadoutView, error) {
 	names := map[string][]string{"paladin": {"Zeal", "Attack", "Holy Fire", "Might"}, "sorceress": {"Blizzard", "Attack", "Frozen Armor", "Static Field"}}[d.class]
 	v := LoadoutView{Schema: LoadoutSchema, Hero: "Wire", Class: d.class, Level: 17, Follow: loadout.FollowExample, Origin: "example", Editable: true,
 		Survival: "Your hero drinks, steps back, leaves the game and escapes on its own rules, whatever the loadout says.",
-		Sealed:   map[string]string{"groups": "only against a group", "resting": "only while the hero rests and its life is low", "hurt": "in a fight, when life is low and the belt runs short"},
+		Sealed:   map[string]string{"groups": "only against a group", "resting": "only while the hero rests and its life is low", "hurt": "in a fight, when life is low and the belt runs short", "not immune": "only against a target the element does not spare"},
 		Lanes:    []LoadoutLaneLabel{{ID: "cast", Label: "Casts", Hint: "the first that has something to do is cast"}, {ID: "aura", Label: "Aura", Hint: "the first that applies is on"}},
 		Presets:  []LoadoutPreset{{Follow: "example", Label: "Example"}, {Follow: "auto", Label: "Auto: the hero's own guess"}}}
 	for i, n := range names {

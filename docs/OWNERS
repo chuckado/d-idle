@@ -138,6 +138,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 AGENTS.md  credit-runner  agentsadr38
 AGENTS.md  credit-runner  agentsmd-lanes
 AGENTS.md  credit-runner  decisions-apply
+AGENTS.md  credit-runner  sessioncap1
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
@@ -1886,6 +1887,7 @@ lanes/MESSAGING.md  credit-runner  lanemsg
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
 lanes/coordinator/  credit-runner  coordrunbook
+lanes/coordinator/CLAUDE.md  credit-runner  sessioncap1
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
 release/features.json  credit-runner  decisions-apply
