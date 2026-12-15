@@ -160,7 +160,6 @@
 | g3prep | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`tools/macsoak-gate-evidence_test.sh` | - |
 | g2prep | in-progress | - | `tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
 | winpsfix | proposed | - | `tools/winsoak.sh`<br>`tools/winsoak-win.ps1`<br>`docs/probes/windows-smoke-0.1.6-2026-12-10.md`<br>`docs/probes/windows-soak-0.1.6-2026-12-10.md` | - |
-| refuted58 | proposed | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md` | - |
 | decomp60 | in-progress | - | `docs/research/decomp60-summoner-skills-2026-12-10.md`<br>`tools/emu/d60_*`<br>`docs/research/data/decomp60-*` | - |
 | hcwire | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/types.go`<br>`internal/boss/hcwire_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/hcwire_test.go`<br>`internal/bot/mode.go`<br>`internal/bot/death.go`<br>`internal/bot/loop.go`<br>`internal/bot/actgate.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/hcadapter_test.go`<br>`docs/modevars.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |

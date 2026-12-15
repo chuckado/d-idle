@@ -1,10 +1,11 @@
 ---
 id: TASK-29513
 title: 'refuted58: mark the Duriel Holy Freeze 1/4/8 claim refuted'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T15:49:00Z'
+updated_date: '2026-12-15T20:43:00Z'
 labels:
   - docs
   - chore
