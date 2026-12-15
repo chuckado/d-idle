@@ -191,7 +191,6 @@ cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
 cmd/d2bot/d2dwire.go  credit-runner  stageportalfix
 cmd/d2bot/ladder.go  credit-runner  h264prod-go
 cmd/d2bot/ladder.go  credit-runner  orderproof
-cmd/d2bot/ladder.go  credit-runner  uigo
 cmd/d2bot/ladder_h264_test.go  credit-runner  h264prod-go
 cmd/d2bot/ladder_test.go  credit-runner  cleanupmed
 cmd/d2bot/ladder_test.go  credit-runner  h264prod-go
@@ -224,11 +223,8 @@ cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
 cmd/d2bot/unlockwire_test.go  credit-runner  orderproof
 cmd/d2drill/portal_copy.go  credit-runner  stageportalfix
-cmd/d2dview/fps_test.go  credit-runner  uigo
-cmd/d2dview/frames.go  credit-runner  uigo
 cmd/d2dview/main.go  credit-runner  tokenfix
 cmd/d2dview/pacing_test.go  credit-runner  cleanupmed
-cmd/d2dview/pacing_test.go  credit-runner  uigo
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
@@ -253,15 +249,12 @@ cmd/didleapp/install.go  credit-runner  uiextract
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/background.go  credit-runner  openwait
-cmd/didlebundle/background.go  credit-runner  uigo
 cmd/didlebundle/background_test.go  credit-runner  openwait
 cmd/didlebundle/background_test.go  credit-runner  tokenfix
-cmd/didlebundle/drift_test.go  credit-runner  uigo
 cmd/didlebundle/libcheck.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  tokenfix
 cmd/didlebundle/main.go  credit-runner  ui110-launcher
-cmd/didlebundle/main.go  credit-runner  uigo
 cmd/didlebundle/main.go  credit-runner  uigo2
 cmd/didlebundle/main.go  credit-runner  uilaunch
 cmd/didlebundle/main.go  credit-runner  wizfix
@@ -270,14 +263,11 @@ cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
 cmd/didlebundle/openwait.go  credit-runner  tokenfix
 cmd/didlebundle/openwait.go  credit-runner  ui110-launcher
-cmd/didlebundle/openwait.go  credit-runner  uigo
 cmd/didlebundle/openwait_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  tokenfix
-cmd/didlebundle/plan.go  credit-runner  uigo
 cmd/didlebundle/plan.go  live-agent  nophone
 cmd/didlebundle/run_test.go  credit-runner  openwait
-cmd/didlebundle/tapvideo_test.go  credit-runner  uigo
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/didlebundle/uiaddr.go  credit-runner  tokenfix
 cmd/didlebundle/uiaddr.go  credit-runner  uigo2
@@ -287,10 +277,8 @@ cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp.go  credit-runner  tokenfix
 cmd/didlebundle/uiapp.go  credit-runner  ui110-launcher
-cmd/didlebundle/uiapp.go  credit-runner  uigo
 cmd/didlebundle/uiapp.go  credit-runner  uilaunch
 cmd/didlebundle/uiapp_test.go  credit-runner  ui110-launcher
-cmd/didlebundle/uiapp_test.go  credit-runner  uigo
 cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
 cmd/didlebundle/uiapp_test.go  credit-runner  uilaunch
 cmd/didlebundle/webwizard.go  credit-runner  wizfix
@@ -673,7 +661,6 @@ docs/ui-build.md  credit-runner  h264prod-sign
 docs/ui-build.md  credit-runner  uipubclean
 docs/ui-build.md  credit-runner  uisdk
 docs/ui-build.md  credit-runner  uisec2
-docs/ui-go-side.md  credit-runner  uigo
 docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-linux-build.md  credit-runner  uialsa
 docs/ui-linux-build.md  credit-runner  uilinux
@@ -1001,8 +988,6 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
 internal/didleupdate/  credit-runner  uiextract
-internal/didleupdate/adapter.go  credit-runner  uigo
-internal/didleupdate/adapter_test.go  credit-runner  uigo
 internal/didleupdate/darwin_apfs_links_test.go  credit-runner  extractmac
 internal/didleupdate/extract.go  credit-runner  winfix5
 internal/didleupdate/extract_links_adv_test.go  credit-runner  extractsec
@@ -1226,7 +1211,6 @@ internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch/apiadd_test.go  credit-runner  h264prod-go
 internal/watch/apiadd_test.go  credit-runner  watchapi2
-internal/watch/capture.go  credit-runner  uigo
 internal/watch/contract_test.go  credit-runner  wirepin2
 internal/watch/contract_test.go  credit-runner  wirepin3
 internal/watch/events_resume_test.go  credit-runner  h264prod-go
@@ -1234,9 +1218,7 @@ internal/watch/events_resume_test.go  credit-runner  watchapi2
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/funwire.go  credit-runner  watchapi2
 internal/watch/gate_test.go  credit-runner  tokenfix
-internal/watch/glance.go  credit-runner  uigo
 internal/watch/glance.go  credit-runner  watchapi2
-internal/watch/glance_test.go  credit-runner  uigo
 internal/watch/h264  credit-runner  h264prod-go
 internal/watch/h264  credit-runner  h264proto
 internal/watch/h264wire.go  credit-runner  h264prod-go
@@ -1262,10 +1244,6 @@ internal/watch/testdata/config.json  credit-runner  h264prod-go
 internal/watch/testdata/contract  credit-runner  h264prod-go
 internal/watch/testdata/contract/  credit-runner  wirepin2
 internal/watch/testdata/contract/  credit-runner  wirepin3
-internal/watch/testdata/glance/*  credit-runner  uigo
-internal/watch/update.go  credit-runner  uigo
-internal/watch/update_test.go  credit-runner  uigo
-internal/watch/video_test.go  credit-runner  uigo
 internal/watch/views.go  credit-runner  h264prod-go
 internal/watch/views.go  credit-runner  watchapi2
 internal/watch/watchapi2.go  credit-runner  watchapi2
