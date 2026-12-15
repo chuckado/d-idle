@@ -1,10 +1,11 @@
 ---
 id: TASK-65216
 title: 'videofpsfix: SlowViewer test without a wall-clock frame count'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T20:49:00Z'
+updated_date: '2026-12-15T21:07:00Z'
 labels:
   - watch
   - chore
