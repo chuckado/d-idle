@@ -293,7 +293,6 @@
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
-| uialsa | proposed | - | `ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`ui/third_party/volume_controller`<br>`ui/DEPENDENCIES.md`<br>`docs/ui-linux-build.md` | - |
 | neologin | proposed | - | `internal/watch/serve.go`<br>`internal/watch/rebind_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | ui110plan | proposed | - | `docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md` | - |
 | ui110-launcher | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/openwait.go`<br>`docs/standalone-quickstart.md` | - |

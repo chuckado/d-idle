@@ -1,10 +1,11 @@
 ---
 id: TASK-74508
 title: 'uialsa: volume_controller must not abort the Linux UI without audio'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T00:59:00Z'
+updated_date: '2026-12-15T22:37:00Z'
 labels:
   - docs
   - bug
