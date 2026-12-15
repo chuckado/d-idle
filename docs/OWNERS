@@ -604,8 +604,6 @@ docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/council-follow-up-2026-12-11.md  credit-runner  councilfollow
 docs/probes/council-rounds-final-verification-2026-12-11.md  credit-runner  councilverify3
 docs/probes/council-rounds-reverification-2026-12-11.md  credit-runner  councilverify2
-docs/probes/council-rounds-verification-2026-12-11.md  credit-runner  councilverify
-docs/probes/data/councilverify/  credit-runner  councilverify
 docs/probes/data/councilverify2/  credit-runner  councilverify2
 docs/probes/data/councilverify3/  credit-runner  councilverify3
 docs/probes/earned-act1-baseline-2026-12-14.md  credit-runner  earned-baseline
