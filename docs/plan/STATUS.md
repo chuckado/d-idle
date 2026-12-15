@@ -609,6 +609,7 @@
 | uilinux | proposed | - | `docs/ui-linux-build.md` | - |
 | uilaunch | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/libcheck.go`<br>`cmd/didlebundle/main.go` | - |
 | wimpv | proposed | - | `docs/research/windows-libmpv-licence-2026-12-14.md` | - |
+| uilinux2 | proposed | - | `ui/linux`<br>`ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`docs/ui-linux-build.md` | - |
 | vaultglow | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_tip_glow_test.dart` | - |
 | vaultdetail | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/vault_detail_pane_test.dart` | - |
 | uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
@@ -688,14 +689,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 471fecc24 12-14 20:59 `Merge agent/uilinux2: Merge branch 'main' into uilinux2` (uilinux2)
+- 9fd8db86d 12-14 20:58 `Merge branch 'main' into uilinux2` (-)
 - 93b2140eb 12-14 20:48 `Merge agent/lanesfix: lanesfix: fill card result` (lanesfix)
+- 6a05bee30 12-14 20:07 `Merge branch 'main' into uilinux2` (-)
 - 6f5f2e3a3 12-14 20:07 `Merge agent/vaultglow: Merge branch 'main' into vaultglow` (vaultglow)
+- 0844833b7 12-14 20:01 `Merge branch 'main' into uilinux2` (-)
 - 85d5e0276 12-14 20:01 `Merge branch 'main' into vaultglow` (-)
 - 9e69f27b8 12-14 19:56 `Merge agent/areavault-knobs: areavault-knobs: the 15 vault knob registrations move to internal/env/tuning_vault.go (order, keys and values unchanged; effcfg hashes and knob dump identical)` (areavault-knobs)
 - bf2421518 12-14 19:26 `Merge agent/areavault-rules: areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today)` (areavault-rules)
 - 79e484559 12-14 18:56 `Merge agent/areamap: areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07` (areamap)
-- 2f6bb10a8 12-14 18:31 `Merge agent/wirepin: wirepin: shape goldens for every endpoint botsample.sh reads, plus a ratchet on the script's path list` (wirepin)
-- ef7368c3c 12-14 18:02 `Merge agent/uici: uici: card partial (boxes 1-2 need a GitHub run)` (uici)
-- 6fe055043 12-14 17:29 `Merge agent/lanelink: lanelink: ops.sh link --lane writes the lane import into CLAUDE.local.md` (lanelink)
-- 7b66abaff 12-14 17:06 `Merge agent/lanesfile: Merge remote-tracking branch 'origin/main' into agent/lanesfile` (lanesfile)
 <!-- statusgen:end -->

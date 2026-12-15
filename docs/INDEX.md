@@ -852,7 +852,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ui-build.md](ui-build.md): Building and measuring ui/ (the Flutter window) (status: current (card uisdk, TASK-69108, first slice). Plan: flutter-app-week-one-plan. Tags: V = run on the lab...)
 - [ui-design-system.md](ui-design-system.md): d.idle watch UI design system (TASK-228, uidesign) (status: accepted design (user decisions 2026-11-09 in section 13), being implemented in small PRs (section 15)....)
 - [ui-go-side.md](ui-go-side.md): d.idle window: Go side (launcher) (status: current, 2026-12-13 (card uigo). Closes RC blockers B1 and B2 of docs/ui-rc.md. Tags: V = test run, S =...)
-- [ui-linux-build.md](ui-linux-build.md): Building the Flutter UI on Linux x86_64 (status: prepared, nothing built (card uilinux, TASK-74457). Plan: ui-all-platforms-scope-2026-12-14 card 2. Tags:...)
+- [ui-linux-build.md](ui-linux-build.md): Building the Flutter UI on Linux x86_64 (status: built and run once under Xvfb on the worker host (card uilinux2, TASK-74460); prepared by card uilinux,...)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
 - [ui-rc.md](ui-rc.md): d.idle window (ui/): first release candidate, definition of done (status: re-derived 2026-12-13 (card uirc2) from origin/main b36379383; first written by card uirc. Tags: V = read...)
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
