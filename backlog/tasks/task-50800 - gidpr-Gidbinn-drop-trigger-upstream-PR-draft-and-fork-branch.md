@@ -1,10 +1,11 @@
 ---
 id: TASK-50800
 title: 'gidpr: Gidbinn drop trigger, upstream PR draft and fork branch'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T23:59:00Z'
+updated_date: '2026-12-15T20:48:00Z'
 labels:
   - docs
   - upstream-pr

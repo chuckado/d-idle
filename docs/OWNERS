@@ -895,7 +895,6 @@ docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
 docs/research/flutter-windows-linux-plan-2026-12-12.md  credit-runner  uiwinlin
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidfix
-docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
 docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
@@ -1008,7 +1007,6 @@ docs/upstream/drafts/council-rounds.md  credit-runner  prnext3
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/el-slot-numbers.md  credit-runner  decompnext3
 docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidfix
-docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidpr
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  gidgfix
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  prnext2
 docs/upstream/drafts/imbue-*  credit-runner  prnext5
