@@ -139,6 +139,7 @@ AGENTS.md  credit-runner  agentsadr38
 AGENTS.md  credit-runner  agentsmd-lanes
 AGENTS.md  credit-runner  decisions-apply
 AGENTS.md  credit-runner  sessioncap1
+AGENTS.md  credit-runner  sessioncap2
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
@@ -584,6 +585,7 @@ docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/  credit-runner  capdata
 docs/plan/data/  credit-runner  capdata2
 docs/plan/data/  credit-runner  capdata3
+docs/plan/data/build-necromancer_summoner_normal30.json  credit-runner  necrotag
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
@@ -1634,6 +1636,7 @@ internal/plandata/admission.json  credit-runner  earnedpicker
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019c
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019d
+internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  necrotag
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/plandata/farmband.go  credit-runner  bandfix
 internal/plandata/farmband.go  credit-runner  farmgates
@@ -1901,6 +1904,7 @@ lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
 lanes/coordinator/  credit-runner  coordrunbook
 lanes/coordinator/CLAUDE.md  credit-runner  sessioncap1
+lanes/coordinator/CLAUDE.md  credit-runner  sessioncap2
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
 release/features.json  credit-runner  decisions-apply
