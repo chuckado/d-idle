@@ -3,11 +3,11 @@ id: TASK-74572
 title: >-
   changelogprune: sharedgen moves old merged lines of CHANGELOG.md to a monthly
   archive
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:59:00Z'
-updated_date: '2026-12-15T20:02:00Z'
+updated_date: '2026-12-15T20:37:00Z'
 labels:
   - ops
   - chore
