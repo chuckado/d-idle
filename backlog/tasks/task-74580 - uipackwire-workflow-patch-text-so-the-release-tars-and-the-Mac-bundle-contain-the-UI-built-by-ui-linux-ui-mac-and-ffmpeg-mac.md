@@ -17,6 +17,7 @@ no_milestone: "0.1.10 with the UI in the downloads (owner decision 2026-12-14), 
 branch: agent/uipackwire
 lane: now
 verified: U
+evidence: "git apply --check of patch A and B on the real file; yaml.safe_load of patched scratch copies; bash -n of every run block (doc section 6); not run in CI"
 result: "docs only, workflow NOT edited: docs/research/ui-pack-wire-workflow-patch-2026-12-15.md holds patch A (pack wiring behind DIDLE_UI_PACK, darwin UI and ffmpeg go through didlepack in the mac job, no macapp.sh change) and optional patch B (mac-sign never on a dry run); git apply --check, YAML parse and bash -n done, nothing run in CI (U)"
 owns:
   - "docs/research/ui-pack-wire-workflow-patch-2026-12-15.md"
