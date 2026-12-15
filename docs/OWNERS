@@ -192,7 +192,6 @@ backlog/tasks/task-36770 - decomp70-Act-5-end-to-end-for-earned-runs-game-vs-d2d
 backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-builds-in-the-plan-data.md  credit-runner  buildlint
 backlog/tasks/task-41301 - capdata-legal-per-skill-cap-for-hammerdin-x3-and-sorceress_normal30_atk-0.1.8-do-not-queue.md  credit-runner  capdata2
 backlog/tasks/task-41301 - capdata-legal-per-skill-cap-for-hammerdin-x3-and-sorceress_normal30_atk-0.1.8-do-not-queue.md  credit-runner  capdata3
-backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md  credit-runner  w-act3b
 backlog/tasks/task-43501 - heldint-held-Group-1-integration-check.md  credit-runner  docdrift2
 backlog/tasks/task-43701 - clvl30-who-spends-points-past-clvl-30-and-the-minimal-continuation.md  credit-runner  docdrift2
 backlog/tasks/task-44200 - runegap-Mac-run-E-sampling-gap-2026-12-10.md  credit-runner  docdrift2
@@ -285,10 +284,8 @@ cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/mercwire.go  credit-runner  w-mercprice
 cmd/d2bot/mercwire_test.go  credit-runner  w-mercprice
 cmd/d2bot/objects.go  credit-runner  w-act3
-cmd/d2bot/objects.go  credit-runner  w-act3b
 cmd/d2bot/objects.go  live-agent  act2chain
 cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3
-cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3b
 cmd/d2bot/play_test.go  credit-runner  cleanupmed
 cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
 cmd/d2bot/playcapsynth_test.go  live-agent  wpark
@@ -1023,9 +1020,7 @@ internal/boss/act2.go  credit-runner  summfix
 internal/boss/act2.go  pro-runner  durielhp
 internal/boss/act2_test.go  pro-runner  durielhp
 internal/boss/act3.go  credit-runner  w-act3
-internal/boss/act3.go  credit-runner  w-act3b
 internal/boss/act3_test.go  credit-runner  w-act3
-internal/boss/act3_test.go  credit-runner  w-act3b
 internal/boss/act45.go  credit-runner  wstairs
 internal/boss/act4_test.go  credit-runner  wseals
 internal/boss/act5.go  credit-runner  w-act5
@@ -1052,8 +1047,6 @@ internal/boss/run.go  credit-runner  act2summoner
 internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  earnedreflex
 internal/boss/run.go  credit-runner  townbuycure
-internal/boss/run.go  credit-runner  w-act3b
-internal/boss/script.go  credit-runner  w-act3b
 internal/boss/seals.go  credit-runner  wseals
 internal/boss/seals_alive_test.go  credit-runner  wseals
 internal/boss/sim_test.go  credit-runner  w-act5
@@ -1086,7 +1079,6 @@ internal/bot/broke.go  live-agent  w-brcount
 internal/bot/broke_test.go  credit-runner  brgate
 internal/bot/broke_test.go  live-agent  w-brcount
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
-internal/bot/campsim_objects_test.go  credit-runner  w-act3b
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/death.go  credit-runner  gatekn2
 internal/bot/denshuttle_test.go  credit-runner  gatekn2
@@ -1672,10 +1664,8 @@ internal/task/act2.go  credit-runner  w-mercprice
 internal/task/act2.go  live-agent  act2chain
 internal/task/act2tomb_test.go  credit-runner  act2duriel
 internal/task/act3.go  credit-runner  w-act3
-internal/task/act3.go  credit-runner  w-act3b
 internal/task/act3.go  credit-runner  w-mercprice
 internal/task/act3_test.go  credit-runner  w-act3
-internal/task/act3_test.go  credit-runner  w-act3b
 internal/task/act5.go  credit-runner  w-mercprice
 internal/task/claim.go  credit-runner  earnedrogue
 internal/task/cloisterwp_test.go  credit-runner  wpsteps

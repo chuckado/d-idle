@@ -64,7 +64,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-24 Research and reviews | 94 | 73 | 2 | 3 | 2 | 0 | 13 | 78% | 2026-12-12 | 5 | TASK-50100 brokehero, TASK-45800 g5tool, TASK-62602 potionq |
 | m-25 Fidelity gates | 32 | 22 | 0 | 0 | 1 | 0 | 2 | 69% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
-| m-5 Vault tabs | 43 | 35 | 2 | 0 | 5 | 0 | 1 | 81% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-52600 w-act3b, TASK-1333 fam-vaulttabs |
+| m-5 Vault tabs | 43 | 35 | 1 | 0 | 6 | 0 | 1 | 81% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-1333 fam-vaulttabs |
 | m-17 Combat (legacy) | 89 | 78 | 0 | 0 | 0 | 0 | 10 | 88% | 2026-12-10 | 23 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 60 | 58 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-12-09 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-22 Agency, ladder and epics | 47 | 27 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-09 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |

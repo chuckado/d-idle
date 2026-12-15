@@ -1,11 +1,11 @@
 ---
 id: TASK-52600
 title: 'w-act3b: Council target prefers the leaders (SU 26, 27, 29) over company units'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'
-updated_date: '2026-12-10T20:00:00Z'
+updated_date: '2026-12-15T20:51:00Z'
 labels:
   - bot
   - bot-fix
@@ -33,6 +33,7 @@ exclusive: []
 contracts: []
 result: "runner.find prefers alive units whose super unique number is in Match.Prefer (Council leaders SU 26, 29 class 345 and 27 class 346, table councilLeaders in act3.go); company units are the fallback. Test TestCouncilPicksLeaderOverCompany (three scripts, leader and company of the same class, plus dead-leader fallback). RED-BEFORE at runtime on the old run.go (Prefer not read, first alive class match wins): FAIL TestCouncilPicksLeaderOverCompany High Council: picked ID 1 (company), want the leader (ID 2). Not verified live. Hash unchanged (no knob touched)."
 ---
+
 ---
 
 ## Description
