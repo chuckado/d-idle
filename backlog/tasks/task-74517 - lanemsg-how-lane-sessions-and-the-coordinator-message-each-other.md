@@ -26,8 +26,9 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: owner request 2026-12-14, one page on how lane sessions and the coordinator message each other. Done when: lanes/MESSAGING.md is on main.
 <!-- SECTION:DESCRIPTION:END -->
+result: "lanes/MESSAGING.md written (34 lines), docs only, not verified live."
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
