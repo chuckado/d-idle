@@ -265,7 +265,6 @@
 | act2nav | proposed | - | `internal/nav/act2plan_test.go` | - |
 | splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
 | act2sorckit | proposed | - | `tools/provingground/scenarios/stepexec-act2.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| tyraeldoor | proposed | - | `docs/research/decomp-tyrael-door-2026-12-12.md` | - |
 | navracefast | proposed | - | `internal/nav/transition_acts_test.go`<br>`internal/nav/coverage_test.go`<br>`internal/nav/execpairs_test.go`<br>`internal/nav/transition_test.go` | - |
 | uiqueryfix | proposed | - | `ui/lib/data/client.dart`<br>`ui/test/api_client_test.dart` | - |
 | flvideo | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/video_panel_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/macos` | - |

@@ -1,10 +1,13 @@
 ---
 id: TASK-74338
-title: 'tyraeldoor: decomp of Tyrael''s door (object 153) in Duriel''s Lair, game.exe vs d2d'
-status: Proposed
+title: >-
+  tyraeldoor: decomp of Tyrael's door (object 153) in Duriel's Lair, game.exe vs
+  d2d
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T20:17:00Z'
+updated_date: '2026-12-15T21:20:00Z'
 labels:
   - docs
   - research
