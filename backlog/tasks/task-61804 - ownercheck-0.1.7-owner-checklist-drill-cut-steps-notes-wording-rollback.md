@@ -1,10 +1,11 @@
 ---
 id: TASK-61804
 title: 'ownercheck: 0.1.7 owner checklist (drill, cut steps, notes wording, rollback)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:26:00Z'
+updated_date: '2026-12-15T21:02:00Z'
 labels:
   - docs
   - chore
