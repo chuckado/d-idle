@@ -1,10 +1,13 @@
 ---
 id: TASK-74463
-title: 'uidepsfix: ui/DEPENDENCIES.md stale lines, owner licence decisions, hangul check'
-status: Proposed
+title: >-
+  uidepsfix: ui/DEPENDENCIES.md stale lines, owner licence decisions, hangul
+  check
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:24:00Z'
+updated_date: '2026-12-15T22:36:00Z'
 labels:
   - docs
   - chore

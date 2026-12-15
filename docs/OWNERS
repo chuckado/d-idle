@@ -1204,7 +1204,6 @@ tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uisdk
 ui/  credit-runner  uislice
 ui/DEPENDENCIES.md  credit-runner  uialsa
-ui/DEPENDENCIES.md  credit-runner  uidepsfix
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
 ui/lib/app.dart  credit-runner  flactions
