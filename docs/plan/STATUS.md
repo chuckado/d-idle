@@ -280,7 +280,6 @@
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
-| decisions-draft | proposed | - | `docs/research/decisions-draft-2026-12-14.md` | - |
 | earned-rogue2 | proposed | - | `internal/bot/mercclaim.go`<br>`internal/bot/mercclaim_test.go`<br>`internal/bot/rogueerrand_test.go`<br>`internal/bot/playeraction.go`<br>`internal/bot/resource.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_merc.go` | - |
 | nightly-uistamp | proposed | - | `tools/buildstamp.sh` | - |
 | decisions-apply | proposed | - | `docs/decisions.md`<br>`docs/adr/0039-free-rogue-auto-claim.md`<br>`docs/adr/0040-quest-auto-start-at-andariel.md`<br>`docs/adr/0041-play-time-cap-ab.md`<br>`docs/adr/0042-softcore-boss-room-reflex.md`<br>`docs/adr/0043-ui-cpu-gate-with-video.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/adr/0035-one-system-mode-keyed-variables.md`<br>`docs/adr/0038-flutter-second-toolchain.md`<br>`docs/adr/README.md`<br>`AGENTS.md`<br>`docs/watch-api.md`<br>`docs/merc-revive.md`<br>`docs/watch.md`<br>`docs/ui-rc.md`<br>`docs/automation-unlocks.md`<br>`docs/questboard.md`<br>`docs/standalone-quickstart.md`<br>`release/features.json`<br>`THIRD_PARTY.md`<br>`docs/research/decisions-draft-2026-12-14.md` | - |

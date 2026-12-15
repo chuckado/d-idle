@@ -1,10 +1,11 @@
 ---
 id: TASK-74446
 title: 'decisions-draft: owner decisions 2026-12-13/14 as proposed text'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T04:20:00Z'
+updated_date: '2026-12-15T22:34:00Z'
 labels:
   - docs
   - research
