@@ -126,14 +126,12 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
-.github/workflows/app-release.yml  credit-runner  relreviewer
 .github/workflows/ci.yml  credit-runner  areavault-ci
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/ci.yml  credit-runner  uici-required
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
 .github/workflows/didle-mac-bundle.yml  credit-runner  updharden
 .github/workflows/didle-release.yml  credit-runner  relfix
-.github/workflows/didle-release.yml  credit-runner  relreviewer
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 AGENTS.md  credit-runner  agentsadr38
 AGENTS.md  credit-runner  agentsmd-lanes
@@ -481,7 +479,6 @@ docs/contracts/watch-api/vq.md  credit-runner  h264prod-go
 docs/contracts/watch-api/vq.md  credit-runner  tokenfix
 docs/contracts/watch-api/vq.md  credit-runner  watchapi2
 docs/decisions.md  credit-runner  decisions-apply
-docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  relreviewer
 docs/epics/epic-act1.md  credit-runner  docdrift
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -513,7 +510,6 @@ docs/knobs.md  credit-runner  potionA
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
-docs/live-checks.md  credit-runner  relreviewer
 docs/liveruns-checks.md  pro-runner  durielhp
 docs/merc-revive.md  credit-runner  decisions-apply
 docs/merc-revive.md  credit-runner  mercplayer
@@ -752,7 +748,6 @@ docs/research/project-review-2026-12-14.md  credit-runner  projreview
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
-docs/research/self-update-design.md  credit-runner  relreviewer
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/ui-all-platforms-scope-2026-12-14.md  credit-runner  uiscope
 docs/research/ui-gates-2026-12-13.md  credit-runner  uigates9
@@ -768,8 +763,6 @@ docs/research/windows-libmpv-licence-2026-12-14.md  credit-runner  wimpv
 docs/resource.md  credit-runner  potionA
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
-docs/self-update-didle.md  credit-runner  relreviewer
-docs/self-update-release.md  credit-runner  relreviewer
 docs/sme/blood-raven-caster.md  credit-runner  w-mercprice
 docs/sme/economy-data.md  credit-runner  w-mercprice
 docs/sme/mercenary.md  credit-runner  w-mercprice

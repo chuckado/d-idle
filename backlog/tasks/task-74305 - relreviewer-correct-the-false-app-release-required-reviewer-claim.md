@@ -1,10 +1,11 @@
 ---
 id: TASK-74305
 title: 'relreviewer: correct the false app-release required reviewer claim'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T06:16:00Z'
+updated_date: '2026-12-15T21:16:00Z'
 labels:
   - docs
   - chore
