@@ -993,14 +993,12 @@ internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch/contract_test.go  credit-runner  wirepin2
-internal/watch/contract_test.go  credit-runner  wirepin3
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/mercapi.go  credit-runner  mercplayer
 internal/watch/playcapsynth_test.go  credit-runner  parksynth
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/testdata/contract/  credit-runner  wirepin2
-internal/watch/testdata/contract/  credit-runner  wirepin3
 internal/watch/web/points.js  credit-runner  planrespecgold
 lanes/MESSAGING.md  credit-runner  msgrule
 lanes/api/  credit-runner  lane2-api

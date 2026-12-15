@@ -300,7 +300,6 @@
 | barbdead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/move_test.go`<br>`internal/plandata/` | - |
 | amazondead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/barbshouts_test.go` | - |
 | assfade | proposed | - | `internal/plandata/` | - |
-| wirepin3 | proposed | - | `internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/` | - |
 | sessioncap1 | proposed | - | `AGENTS.md`<br>`lanes/coordinator/CLAUDE.md` | - |
 | tablewire | proposed | - | `internal/leveler/build.go`<br>`internal/gear/gear.go`<br>`internal/buildlint/allowlist.json`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/buildfile/share_test.go`<br>`internal/reach/known_flags.txt`<br>`internal/leveler/palzeal_test.go`<br>`internal/combat/barbshouts_test.go` | - |
 | andyrecert2 | proposed | - | `docs/probes/earned-andariel-recert-2026-12-15.md` | - |
