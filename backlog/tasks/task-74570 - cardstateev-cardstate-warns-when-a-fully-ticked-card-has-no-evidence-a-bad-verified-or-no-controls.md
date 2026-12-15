@@ -3,11 +3,11 @@ id: TASK-74570
 title: >-
   cardstateev: cardstate warns when a fully ticked card has no evidence, a bad
   verified, or no controls
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:36:00Z'
-updated_date: '2026-12-15T19:37:00Z'
+updated_date: '2026-12-15T20:37:00Z'
 labels:
   - ops
   - chore
