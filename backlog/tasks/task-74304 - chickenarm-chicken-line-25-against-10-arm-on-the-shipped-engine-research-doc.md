@@ -1,10 +1,13 @@
 ---
 id: TASK-74304
-title: 'chickenarm: chicken line 25 against 10 arm on the shipped engine (research doc)'
-status: Proposed
+title: >-
+  chickenarm: chicken line 25 against 10 arm on the shipped engine (research
+  doc)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T06:07:00Z'
+updated_date: '2026-12-15T21:16:00Z'
 labels:
   - docs
   - research
