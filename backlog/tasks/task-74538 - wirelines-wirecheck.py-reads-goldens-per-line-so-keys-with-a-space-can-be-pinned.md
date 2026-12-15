@@ -17,6 +17,7 @@ no_milestone: "coordinator request 2026-12-15 (loadout .sealed.not immune)"
 branch: agent/wirelines
 lane: next
 verified: U
+result: "merged, offline only: goldens read one entry per line; 2 new tests; wirecheck counts unchanged (14 pinned, 239 known)"
 owns:
   - "ui/tools/wirecheck.py"
   - "ui/tools/test_wirecheck.py"
@@ -32,6 +33,6 @@ Why: loadout golden path '.sealed.not immune:string' has a space and wirecheck.p
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 wirecheck.py parses a golden line as path:type (split on the last colon, whole line, not whitespace), so a key containing a space is read as one path
-- [ ] #2 test_wirecheck.py covers a golden line with a space in the key; python3 -I ui/tools/wirecheck.py still exits 0
+- [x] #1 wirecheck.py parses a golden line as path:type (split on the last colon, whole line, not whitespace), so a key containing a space is read as one path
+- [x] #2 test_wirecheck.py covers a golden line with a space in the key; python3 -I ui/tools/wirecheck.py still exits 0
 <!-- AC:END -->

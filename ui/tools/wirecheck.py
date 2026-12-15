@@ -84,7 +84,8 @@ def check(fixdir=FIX, golddir=GOLD, mapping=MAP):
         have = set()
         for g in files:
             with open(g) as h:
-                have.update(h.read().split())
+                # one entry per line: a JSON key may hold a space (the Go reader splits the same way)
+                have.update(l for l in h.read().splitlines() if l)
         with open(f) as h:
             got = shape(json.load(h))
         names = ",".join(os.path.basename(g) for g in files)
