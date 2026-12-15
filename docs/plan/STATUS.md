@@ -652,6 +652,8 @@
 | sessioncap1 | proposed | - | `AGENTS.md`<br>`lanes/coordinator/CLAUDE.md` | - |
 | tablewire | proposed | - | `internal/leveler/build.go`<br>`internal/gear/gear.go`<br>`internal/buildlint/allowlist.json`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/buildfile/share_test.go`<br>`internal/reach/known_flags.txt`<br>`internal/leveler/palzeal_test.go`<br>`internal/combat/barbshouts_test.go` | - |
 | andyrecert2 | proposed | - | `docs/probes/earned-andariel-recert-2026-12-15.md` | - |
+| stageportal | proposed | - | `docs/probes/andariel-stage-portal-2026-12.md` | - |
+| mercfeed | proposed | - | `docs/probes/andariel-merc-feed-2026-12.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -709,6 +711,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0291468cd 12-15 09:40 `Merge agent/stagediag: mercfeed: merc feed diagnosis doc; tick both cards` (stagediag)
 - c67695007 12-15 09:17 `Merge agent/uiwirecheck-empty: uiwirecheck-empty: wirecheck_known.txt has no entries` (uiwirecheck-empty)
 - ff6beffee 12-15 08:54 `Merge agent/deadrows: Merge branch 'main' into deadrows` (deadrows)
 - 61c18a80f 12-15 08:53 `Merge branch 'main' into deadrows` (-)
@@ -718,5 +721,4 @@
 - b12e890ff 12-15 08:14 `Merge agent/sessioncap: Merge branch 'main' into sessioncap` (sessioncap)
 - 5d42d9b79 12-15 08:12 `Merge branch 'main' into sessioncap` (-)
 - e40019dd1 12-15 08:07 `Merge agent/wirepin3: wirepin3: card result` (wirepin3)
-- 57d380a52 12-15 00:46 `Merge agent/board-20261215d: board: owner has no objection to amazondead and assfade` (board-20261215d)
 <!-- statusgen:end -->
