@@ -654,6 +654,8 @@
 | andyrecert2 | proposed | - | `docs/probes/earned-andariel-recert-2026-12-15.md` | - |
 | stageportal | proposed | - | `docs/probes/andariel-stage-portal-2026-12.md` | - |
 | mercfeed | proposed | - | `docs/probes/andariel-merc-feed-2026-12.md` | - |
+| stageportalfix | proposed | - | `cmd/d2bot/bossstage.go`<br>`cmd/d2bot/bossstage_test.go`<br>`cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/boss.go`<br>`internal/boss/types.go`<br>`internal/boss/encounter.go`<br>`internal/town/chores.go`<br>`internal/town/shop.go`<br>`internal/boss/stagecasts_test.go`<br>`internal/town/stagescroll_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
+| mercfeedfix | proposed | - | `internal/combat/mercfield.go`<br>`internal/combat/mercfield_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/d2dcombat/rig_test.go` | - |
 | sessioncap2 | in-progress | - | `AGENTS.md`<br>`lanes/coordinator/CLAUDE.md` | - |
 | necrotag | proposed | - | `internal/plandata/build-necromancer_summoner_normal30.json`<br>`docs/plan/data/build-necromancer_summoner_normal30.json` | - |
 | hangulcheck | proposed | - | `tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
@@ -715,14 +717,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 78012ef9b 12-15 10:19 `Merge agent/stagefix2: Merge branch 'main' into stagefix2` (stagefix2)
+- f4e29a32d 12-15 10:18 `Merge branch 'main' into stagefix2` (-)
 - 8a071c973 12-15 10:18 `Merge agent/uinotice: Merge branch 'main' into uinotice` (uinotice)
 - 91b76165f 12-15 10:17 `Merge branch 'main' into uinotice` (-)
 - 241093a0b 12-15 10:16 `Merge agent/hangulcheck: Merge branch 'main' into hangulcheck` (hangulcheck)
 - 42a1d7b85 12-15 10:14 `Merge branch 'main' into hangulcheck` (-)
 - 09a16e4cd 12-15 10:10 `Merge agent/necrocaps2: Merge branch 'main' into necrocaps2` (necrocaps2)
+- 806fd4530 12-15 10:00 `Merge branch 'main' into stagefix2` (-)
 - 37b6d9960 12-15 10:00 `Merge branch 'main' into hangulcheck` (-)
 - 4ffa85105 12-15 10:00 `Merge branch 'main' into necrocaps2` (-)
-- 81fbeaaa8 12-15 09:55 `Merge agent/necrotag: Merge branch 'main' into necrotag` (necrotag)
-- 2e682a0f8 12-15 09:54 `Merge branch 'main' into necrotag` (-)
-- c4577fe51 12-15 09:53 `Merge agent/sessioncap2: sessioncap2: leave the status to the merge step` (sessioncap2)
 <!-- statusgen:end -->

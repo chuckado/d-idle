@@ -260,9 +260,12 @@ cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  hcwire
 cmd/d2bot/boss.go  credit-runner  stage2
+cmd/d2bot/boss.go  credit-runner  stageportalfix
 cmd/d2bot/boss.go  live-agent  w-brcount
 cmd/d2bot/bossstage.go  credit-runner  hcwire
 cmd/d2bot/bossstage.go  credit-runner  stage2
+cmd/d2bot/bossstage.go  credit-runner  stageportalfix
+cmd/d2bot/bossstage_test.go  credit-runner  stageportalfix
 cmd/d2bot/burialword_test.go  credit-runner  w-rogue
 cmd/d2bot/bus_test.go  credit-runner  timingwave2
 cmd/d2bot/charwire.go  credit-runner  vault404
@@ -271,6 +274,7 @@ cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
 cmd/d2bot/d2dbackend_test.go  credit-runner  timingwave2
+cmd/d2bot/d2dwire.go  credit-runner  stageportalfix
 cmd/d2bot/etherwire_test.go  credit-runner  timingwave2
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/ladder.go  credit-runner  h264prod-go
@@ -321,6 +325,7 @@ cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
 cmd/d2bot/unlockwire_test.go  credit-runner  orderflake
 cmd/d2bot/unlockwire_test.go  credit-runner  orderproof
+cmd/d2drill/portal_copy.go  credit-runner  stageportalfix
 cmd/d2dview/fps_test.go  credit-runner  uigo
 cmd/d2dview/frames.go  credit-runner  uigo
 cmd/d2dview/main.go  credit-runner  tokenfix
@@ -1128,6 +1133,7 @@ internal/boss/encounter.go  credit-runner  andfix
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  hcwire
 internal/boss/encounter.go  credit-runner  smithbudget
+internal/boss/encounter.go  credit-runner  stageportalfix
 internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounter_test.go  credit-runner  andfix
 internal/boss/encounters.json  credit-runner  andfix
@@ -1150,9 +1156,11 @@ internal/boss/seals.go  credit-runner  wseals
 internal/boss/seals_alive_test.go  credit-runner  wseals
 internal/boss/sim_test.go  credit-runner  w-act5
 internal/boss/sim_test.go  credit-runner  wseals
+internal/boss/stagecasts_test.go  credit-runner  stageportalfix
 internal/boss/summit.go  credit-runner  wstairs
 internal/boss/summit_test.go  credit-runner  wstairs
 internal/boss/types.go  credit-runner  hcwire
+internal/boss/types.go  credit-runner  stageportalfix
 internal/boss/waves.go  credit-runner  w-act5
 internal/boss/waves_test.go  credit-runner  w-act5
 internal/boss/wire_test.go  credit-runner  earnedreflex
@@ -1413,8 +1421,10 @@ internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
 internal/combat/hcwire_test.go  credit-runner  hcwire
 internal/combat/mark.go  live-agent  barbsmelevers
+internal/combat/mercfield.go  credit-runner  mercfeedfix
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/mercfield_test.go  credit-runner  andystage
+internal/combat/mercfield_test.go  credit-runner  mercfeedfix
 internal/combat/mercfield_test.go  pro-runner  act2threat
 internal/combat/move_test.go  credit-runner  barbdead
 internal/combat/necro.go  live-agent  palskills
@@ -1455,7 +1465,9 @@ internal/d2/classtraits.go  credit-runner  beltrefill
 internal/d2/classtraits.json  credit-runner  beltrefill
 internal/d2/classtraits_test.go  credit-runner  beltrefill
 internal/d2/player.go  credit-runner  resistpen
+internal/d2dcombat/rig.go  credit-runner  mercfeedfix
 internal/d2dcombat/rig.go  live-agent  engagefix
+internal/d2dcombat/rig_test.go  credit-runner  mercfeedfix
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/respecgold.go  credit-runner  planrespecgold
@@ -1790,6 +1802,7 @@ internal/town/choice.go  credit-runner  act2fix3
 internal/town/choice_test.go  credit-runner  act2fix3
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4
+internal/town/chores.go  credit-runner  stageportalfix
 internal/town/earnedpotions_test.go  credit-runner  earned-potions
 internal/town/manarestock_test.go  credit-runner  earned-potions
 internal/town/merc.go  credit-runner  w-mercprice
@@ -1803,7 +1816,9 @@ internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/town/seed_test.go  credit-runner  townnpcpreset
 internal/town/shop.go  credit-runner  earned-potions
+internal/town/shop.go  credit-runner  stageportalfix
 internal/town/shop.go  live-agent  barbsmelevers
+internal/town/stagescroll_test.go  credit-runner  stageportalfix
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
