@@ -634,6 +634,8 @@
 | lanesfix | proposed | - | `tools/lanes/lanes.tsv` | - |
 | neologin | proposed | - | `internal/watch/serve.go`<br>`internal/watch/rebind_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | ui110plan | proposed | - | `docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md` | - |
+| ui110-pins | proposed | - | `release/ui-pins.json`<br>`tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
+| ui110d | in-progress | - | `docs/research/mac-ffmpeg-pin-options-2026-12-14.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -692,14 +694,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 752ed01da 12-14 21:39 `Merge agent/ui110d: Merge branch 'main' into ui110d` (ui110d)
+- 60807f351 12-14 21:37 `Merge branch 'main' into ui110d` (-)
+- 69e59ba13 12-14 21:34 `Merge agent/ui110c: Merge branch 'main' into ui110c` (ui110c)
+- e650afe3c 12-14 21:32 `Merge branch 'main' into ui110c` (-)
 - fcd4d304d 12-14 21:32 `Merge agent/areavault-file: areavault-file: the area file lanes/bot/vault/CLAUDE.md and a test that keeps it short and true` (areavault-file)
 - 851045021 12-14 21:30 `Merge agent/ui110plan: Merge branch 'main' into ui110plan` (ui110plan)
 - f44d12ec8 12-14 21:29 `Merge branch 'main' into ui110plan` (-)
 - 7ac4e5c95 12-14 21:23 `Merge agent/neologin: Merge branch 'main' into neologin` (neologin)
 - 4d6a78bd2 12-14 21:22 `Merge branch 'main' into neologin` (-)
 - e056f2569 12-14 21:18 `Merge agent/uialsa: Merge branch 'main' into uialsa` (uialsa)
-- c5a1dfd55 12-14 21:16 `Merge branch 'main' into uialsa` (-)
-- 2b32ce8e8 12-14 21:16 `Merge agent/laneui: laneui-claude: lanes/ui/CLAUDE.md, lanes/README.md, size check, ui/CLAUDE.md import` (laneui)
-- 471fecc24 12-14 20:59 `Merge agent/uilinux2: Merge branch 'main' into uilinux2` (uilinux2)
-- 9fd8db86d 12-14 20:58 `Merge branch 'main' into uilinux2` (-)
 <!-- statusgen:end -->
