@@ -1,0 +1,37 @@
+---
+id: TASK-74540
+title: 'necrocaps2: replace the U summon caps in the Necromancer profile with skills.txt values'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-15T05:13:00Z'
+labels:
+  - bot
+  - chore
+  - lane-bot
+milestone: m-6
+dependencies: []
+priority: medium
+ordinal: 68815000
+card: "necrocaps2"
+branch: agent/necrocaps2
+lane: next
+verified: U
+owns:
+  - "internal/combat/classdata/profiles.json"
+  - "internal/combat/"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: summon caps (12/4/8) are tagged U (default-tables-five-classes-2026-12.md T1b, review gap 10). Done when the boxes hold.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 each necromancer summons max value is read once from Skills.txt and tagged V with the file and row
+- [ ] #2 go test -count=1 -p 1 ./internal/combat passes
+<!-- AC:END -->
