@@ -1,10 +1,13 @@
 ---
 id: TASK-74390
-title: 'act2summoner: farm goal started before the first poll failed for an act 2 hero; Summoner stepexec rerun'
-status: Proposed
+title: >-
+  act2summoner: farm goal started before the first poll failed for an act 2
+  hero; Summoner stepexec rerun
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:43:00Z'
+updated_date: '2026-12-15T21:26:00Z'
 labels:
   - bot
   - bot-fix
@@ -39,7 +42,6 @@ owns:
 exclusive: []
 contracts: []
 result: "Palace Cellar step ground GREEN 2/3 (run 20261213-144128) after Runner.actAllowed fix. drill.act2.summoner.stepexec GREEN 3/3 on Sorceress (run 20261213-154610) and Paladin (run 20261213-155524) after: kit mana (stats 9/8) for the Sorceress Teleport hops, boss.gotoAnchor re-issuing a capped walk that made progress, and a stuck seam walk trying a teleport pad (nav.GoTo). Level-74 grid and presets fixtures captured read-only. Lab engine, CHEATED setup, writes after start 0, not verified on the real game. docs/probes/act2-summoner-2026-12-13.md."
-updated_date: '2026-12-15 19:47'
 ---
 
 ## Description

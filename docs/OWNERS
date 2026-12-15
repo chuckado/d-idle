@@ -352,7 +352,6 @@ data/seeds/heldout.json  credit-runner  navstall
 data/seeds/heldout.json  credit-runner  necroarena
 data/seeds/heldout.json  credit-runner  sweepnight
 data/seeds/heldout.json  live-agent  engagefix
-data/stepgrounds/steps.json  credit-runner  act2summoner
 data/stepgrounds/steps.json  credit-runner  act2tests
 data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
@@ -446,7 +445,6 @@ docs/probes/act2-entry-2026-12-12.md  credit-runner  act2entry
 docs/probes/act2-integration-2026-12-13.md  live-agent  act2integ
 docs/probes/act2-maggot-2026-12-14.md  credit-runner  act2maggot
 docs/probes/act2-rerun-2026-12-14.md  credit-runner  act2rerun
-docs/probes/act2-summoner-2026-12-13.md  credit-runner  act2summoner
 docs/probes/act2-tests-2026-12-12.md  credit-runner  act2tests
 docs/probes/act2-town-waypoints-2026-12-13.md  credit-runner  act2town
 docs/probes/act2-tyrael-linux-2026-12-13.md  credit-runner  tyraellinux
@@ -697,7 +695,6 @@ internal/boss/act2_test.go  pro-runner  durielhp
 internal/boss/act3.go  credit-runner  w-act3
 internal/boss/act3_test.go  credit-runner  w-act3
 internal/boss/anchorwalk_test.go  credit-runner  act2fixes
-internal/boss/anchorwalk_test.go  credit-runner  act2summoner
 internal/boss/boss_test.go  credit-runner  earnedreflex
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andfix
@@ -713,7 +710,6 @@ internal/boss/lines_test.go  credit-runner  andfix
 internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  act2fixes
-internal/boss/run.go  credit-runner  act2summoner
 internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  earnedreflex
 internal/boss/run.go  credit-runner  townbuycure
@@ -725,7 +721,6 @@ internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  bosscap
 internal/bot/  credit-runner  mercplayer
 internal/bot/actallowed_test.go  credit-runner  act2fixes
-internal/bot/actallowed_test.go  credit-runner  act2summoner
 internal/bot/actgate.go  credit-runner  act2fixes
 internal/bot/actgate.go  credit-runner  andfix
 internal/bot/actgate.go  credit-runner  land019p7fix
@@ -820,7 +815,6 @@ internal/bot/routeguard.go  credit-runner  andfix
 internal/bot/routeguard.go  credit-runner  beltrefill
 internal/bot/routeguard.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  act2fixes
-internal/bot/runner.go  credit-runner  act2summoner
 internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  earned-rogue2
@@ -829,7 +823,6 @@ internal/bot/runner.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/runner.go  credit-runner  wiredeliv
 internal/bot/runner.go  live-agent  engagefix
-internal/bot/runner_test.go  credit-runner  act2summoner
 internal/bot/shrine.go  credit-runner  shrinewell
 internal/bot/shrine.go  credit-runner  wiredeliv
 internal/bot/shrine_test.go  credit-runner  shrinewell
@@ -953,7 +946,6 @@ internal/d2dmerc/**  live-agent  w-hirereader
 internal/d2dworld/border.go  credit-runner  navbot
 internal/d2dworld/border.go  credit-runner  navsweep
 internal/d2dworld/doors_test.go  credit-runner  navbot
-internal/d2dworld/gridcapture.go  credit-runner  act2summoner
 internal/d2dworld/npcpreset_test.go  credit-runner  navbot
 internal/d2dworld/placelinked_test.go  credit-runner  navsweep
 internal/d2dworld/testdata/inference  credit-runner  navbot
@@ -962,7 +954,6 @@ internal/d2dworld/testdata/seed207/  credit-runner  navsweep
 internal/d2dworld/testdata/seed208/  credit-runner  navsweep
 internal/d2dworld/testdata/seed219/  credit-runner  navsweep
 internal/d2dworld/testdata/seed224/  credit-runner  navsweep
-internal/d2dworld/world.go  credit-runner  act2summoner
 internal/d2dworld/world.go  credit-runner  navbot
 internal/d2dworld/world.go  credit-runner  navsweep
 internal/d2map/static.go  credit-runner  navbot
@@ -1043,8 +1034,6 @@ internal/merc/gear_test.go  credit-runner  andystage
 internal/merc/logs_test.go  credit-runner  andystage
 internal/nav/  credit-runner  navexec
 internal/nav/act2plan_test.go  credit-runner  act2nav
-internal/nav/arcane74_test.go  credit-runner  act2summoner
-internal/nav/arcane74pads_test.go  credit-runner  act2summoner
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
 internal/nav/evasive_test.go  credit-runner  wiredeliv
@@ -1055,7 +1044,6 @@ internal/nav/farside_test.go  credit-runner  navbot
 internal/nav/gatedoor.go  credit-runner  navsweep
 internal/nav/gatedoor.go  live-agent  monkgatenav
 internal/nav/monkgate_test.go  live-agent  monkgatenav
-internal/nav/nav.go  credit-runner  act2summoner
 internal/nav/nav.go  credit-runner  navbot
 internal/nav/navdump.go  credit-runner  navsweep
 internal/nav/nearwho_test.go  credit-runner  act2duriel
@@ -1066,8 +1054,6 @@ internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
 internal/nav/teleport.go  credit-runner  wiredeliv
-internal/nav/testdata/arcane74.grid.gz  credit-runner  act2summoner
-internal/nav/testdata/arcane74.presets.txt  credit-runner  act2summoner
 internal/nav/testdata/maggot63.grid.gz  credit-runner  act2maggot
 internal/nav/transition.go  credit-runner  act2maggot
 internal/nav/walk.go  credit-runner  act2duriel
@@ -1360,7 +1346,6 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  act2entry
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2fix3
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2rerun
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2sorckit
-tools/provingground/golden/setup-banked.tsv  credit-runner  act2summoner
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2tests
 tools/provingground/golden/setup-banked.tsv  credit-runner  act2town
 tools/provingground/golden/setup-banked.tsv  credit-runner  labstat
@@ -1368,7 +1353,6 @@ tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  credit-runner  w-barb019d
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
 tools/provingground/golden/setup-played.tsv  credit-runner  act2rerun
-tools/provingground/golden/setup-played.tsv  credit-runner  act2summoner
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
 tools/provingground/golden/setup-played.tsv  credit-runner  w-barb019d
 tools/provingground/golden/setup-played.tsv  live-agent  engagefix
@@ -1417,8 +1401,6 @@ tools/provingground/scenarios/questdrill.json  credit-runner  act2fix3
 tools/provingground/scenarios/questdrill.json  credit-runner  act2tests
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/stepexec-act2.json  credit-runner  act2sorckit
-tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2summoner
-tools/provingground/scenarios/stepgrounds_gen.json  credit-runner  act2summoner
 tools/provingground/scenarios/tiers.json  credit-runner  act2entry
 tools/provingground/scenarios/tiers.json  credit-runner  act2rerun
 tools/provingground/scenarios/tiers.json  credit-runner  act2tests
