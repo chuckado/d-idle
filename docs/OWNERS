@@ -415,6 +415,7 @@ cmd/didlebundle/webwizard_test.go  credit-runner  wizfix
 cmd/didlebundle/wizard.go  credit-runner  wizfix
 cmd/didlebundle/wizard_test.go  credit-runner  wizfix
 cmd/didlepack  credit-runner  h264prod-go
+cmd/didlepack/  credit-runner  ui110packlinux
 cmd/didlepack/  credit-runner  uisign
 cmd/didlepack/ui.go  credit-runner  updharden
 cmd/didlepack/ui_test.go  credit-runner  uisignfix

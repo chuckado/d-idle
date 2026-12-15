@@ -663,6 +663,7 @@
 | hashpinship | proposed | - | `release/gates.json` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | msgrule | proposed | - | `lanes/MESSAGING.md` | - |
+| ui110packlinux | proposed | - | `cmd/didlepack/` | - |
 | laneopsdoc | proposed | - | `lanes/ops/CLAUDE.md` | - |
 | backlogsize | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -722,14 +723,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d45846a93 12-15 13:55 `Merge agent/packlinux: Merge branch 'main' into packlinux` (packlinux)
+- f36ca53a0 12-15 13:54 `Merge branch 'main' into packlinux` (-)
 - 2a2c834da 12-15 13:47 `Merge agent/backlogsize: backlogsize: exempt generated docs/BACKLOG.md from the 1 MB rule` (backlogsize)
+- 0f7aedd2e 12-15 13:39 `Merge branch 'main' into packlinux` (-)
 - 1039dc1e9 12-15 13:26 `Merge agent/laneopsdoc: laneopsdoc: lanes/ops/CLAUDE.md, the lane file for the ops lane lead` (laneopsdoc)
 - 6ec362b26 12-15 10:49 `Merge agent/msgrule: Merge branch 'main' into msgrule` (msgrule)
 - b562b0477 12-15 10:48 `Merge branch 'main' into msgrule` (-)
 - bbe0fbed4 12-15 10:44 `Merge agent/hashpin: hashpinops: mark the card partial until the drain cases can run` (hashpin)
 - 78012ef9b 12-15 10:19 `Merge agent/stagefix2: Merge branch 'main' into stagefix2` (stagefix2)
 - f4e29a32d 12-15 10:18 `Merge branch 'main' into stagefix2` (-)
-- 8a071c973 12-15 10:18 `Merge agent/uinotice: Merge branch 'main' into uinotice` (uinotice)
-- 91b76165f 12-15 10:17 `Merge branch 'main' into uinotice` (-)
-- 241093a0b 12-15 10:16 `Merge agent/hangulcheck: Merge branch 'main' into hangulcheck` (hangulcheck)
 <!-- statusgen:end -->
