@@ -853,7 +853,6 @@ docs/watch-api.md  credit-runner  decisions-apply
 docs/watch-api.md  credit-runner  land019docs
 docs/watch.md  credit-runner  apifields
 docs/watch.md  credit-runner  apiresume
-docs/watch.md  credit-runner  apisse
 docs/watch.md  credit-runner  decisions-apply
 experiments/h264proto  credit-runner  h264prod-go
 experiments/h264proto  credit-runner  h264proto
@@ -1526,11 +1525,9 @@ internal/viewport/viewport_test.go  credit-runner  flakefix2
 internal/viewport/viewport_test.go  credit-runner  timingwave2
 internal/watch/apiadd_test.go  credit-runner  apifields
 internal/watch/apiadd_test.go  credit-runner  apiresume
-internal/watch/apiadd_test.go  credit-runner  apisse
 internal/watch/apiadd_test.go  credit-runner  h264prod-go
 internal/watch/apiadd_test.go  credit-runner  watchapi2
 internal/watch/capture.go  credit-runner  uigo
-internal/watch/charactersapi.go  credit-runner  apisse
 internal/watch/contract_test.go  credit-runner  wirepin2
 internal/watch/contract_test.go  credit-runner  wirepin3
 internal/watch/events_resume_test.go  credit-runner  apifields
@@ -1549,10 +1546,7 @@ internal/watch/h264wire.go  credit-runner  h264prod-go
 internal/watch/h264wire_test.go  credit-runner  h264prod-go
 internal/watch/http_answer.go  credit-runner  tokenfix
 internal/watch/http_view.go  credit-runner  apiresume
-internal/watch/http_view.go  credit-runner  apisse
-internal/watch/http_view_test.go  credit-runner  apisse
 internal/watch/hub.go  credit-runner  apiresume
-internal/watch/hub.go  credit-runner  apisse
 internal/watch/hub.go  credit-runner  h264prod-go
 internal/watch/hub.go  credit-runner  watchapi2
 internal/watch/mercapi.go  credit-runner  mercplayer
@@ -1573,7 +1567,6 @@ internal/watch/tapcapture_test.go  credit-runner  tapflake
 internal/watch/testdata/**  credit-runner  watchapi2
 internal/watch/testdata/config.json  credit-runner  apifields
 internal/watch/testdata/config.json  credit-runner  apiresume
-internal/watch/testdata/config.json  credit-runner  apisse
 internal/watch/testdata/config.json  credit-runner  h264prod-go
 internal/watch/testdata/contract  credit-runner  h264prod-go
 internal/watch/testdata/contract/  credit-runner  wirepin2
@@ -1585,7 +1578,6 @@ internal/watch/vaultapi_test.go  credit-runner  timingwave2
 internal/watch/video_test.go  credit-runner  uigo
 internal/watch/views.go  credit-runner  apifields
 internal/watch/views.go  credit-runner  apiresume
-internal/watch/views.go  credit-runner  apisse
 internal/watch/views.go  credit-runner  h264prod-go
 internal/watch/views.go  credit-runner  watchapi2
 internal/watch/watchapi2.go  credit-runner  watchapi2
