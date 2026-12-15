@@ -46,6 +46,11 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into areavault-pilot <!--sg:agent/areavault-pilot-->
+- Merge branch 'main' into tables5 <!--sg:agent/tables5-->
+- Merge branch 'main' into board-20261214e <!--sg:agent/board-20261214e-->
+- Merge branch 'main' into capbot-close <!--sg:agent/capbot-close-->
+- uiworkflow2: card <!--sg:agent/uiworkflow2-->
 - board: boardd card carries the batch <!--sg:agent/board-20261214d-->
 - Merge branch 'main' into uiworkflow <!--sg:agent/uiworkflow-->
 - cicheck: run areas manifest check in hygiene, ops-link-test in scripts.sh <!--sg:agent/cicheck-->

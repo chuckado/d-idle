@@ -186,3 +186,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-10500 navbridge | #3 | Live smoke (coordinator) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-19200 fightdesk | #3 | live check: a real hero shows its merc and worn gear | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-27520 andyrecert | #4 | live: the 20 runs (live check, docs/live-checks.md) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-74529 uiworkflow | #3 | A real CI run of the three jobs is green (live check) | live drill on the sandbox, fresh hero, per the card result | open |

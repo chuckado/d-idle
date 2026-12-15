@@ -769,8 +769,6 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
-    env:
-      FLUTTER_ROOT: ${{ runner.temp }}/flutter
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
@@ -779,6 +777,7 @@ jobs:
       - name: Flutter SDK at the pinned tag
         run: |
           set -eu
+          FLUTTER_ROOT="$RUNNER_TEMP/flutter"
           ver=$(tr -d ' \t\r\n' < ui/.flutter-version)
           git clone --depth 1 -b "$ver" https://github.com/flutter/flutter "$FLUTTER_ROOT"
           if [ -n "$(git -C "$FLUTTER_ROOT" status --porcelain)" ]; then echo "SDK git checkout has local changes" >&2; exit 1; fi

@@ -47,8 +47,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 981 | 348 | 48 | 5 | 246 | 0 | 334 | 35% | 2026-12-15 | 214 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
-| m-10 Backlog and merge tooling | 95 | 55 | 5 | 1 | 8 | 0 | 26 | 58% | 2026-12-15 | 38 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
+| (none) no milestone | 981 | 349 | 48 | 5 | 246 | 0 | 333 | 36% | 2026-12-15 | 214 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| m-10 Backlog and merge tooling | 97 | 56 | 4 | 2 | 8 | 0 | 27 | 58% | 2026-12-15 | 34 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74482 uiwirecheck |
 | m-19 Watch screen and UI | 161 | 122 | 0 | 2 | 2 | 0 | 35 | 76% | 2026-12-15 | 9 | TASK-74377 uislice, TASK-74385 uiwire3, TASK-74321 planswitchdrill |
 | m-15 Town and economy | 70 | 52 | 0 | 0 | 2 | 0 | 12 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 142 | 114 | 5 | 1 | 5 | 0 | 16 | 80% | 2026-12-14 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
@@ -64,10 +64,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-25 Fidelity gates | 32 | 21 | 0 | 0 | 1 | 0 | 3 | 66% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
 | m-5 Vault tabs | 43 | 35 | 2 | 0 | 5 | 0 | 1 | 81% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-52600 w-act3b, TASK-1333 fam-vaulttabs |
-| m-17 Combat (legacy) | 89 | 77 | 0 | 0 | 0 | 0 | 11 | 87% | 2026-12-10 | 24 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
+| m-17 Combat (legacy) | 89 | 78 | 0 | 0 | 0 | 0 | 10 | 88% | 2026-12-10 | 23 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 60 | 58 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-12-09 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-22 Agency, ladder and epics | 47 | 27 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-09 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
-| m-6 Combat loadout | 58 | 34 | 2 | 0 | 4 | 0 | 18 | 59% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
+| m-6 Combat loadout | 58 | 34 | 2 | 0 | 4 | 0 | 18 | 59% | 2026-12-07 | 68 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-12 Sandboxes and autodeploy | 29 | 28 | 0 | 0 | 0 | 0 | 1 | 97% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-4 Find the fun | 91 | 81 | 0 | 0 | 0 | 0 | 2 | 89% | 2026-11-30 | 22 | TASK-108 qdensity, TASK-115 qqueue |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |

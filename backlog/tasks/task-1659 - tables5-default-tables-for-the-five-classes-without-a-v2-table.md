@@ -13,14 +13,15 @@ dependencies: []
 priority: medium
 ordinal: 744000
 card: "tables5"
-branch: agent/skillcards
+branch: agent/tables5
 lane: waiting-owner
 lane_note: "owner decision needed, recorded as a question in the card"
-evidence: docs/research/skill-usage-review-2026-12-04.md
+evidence: docs/research/default-tables-five-classes-2026-12.md
 verified: U
 owns:
   - "docs/research/default-tables-five-classes-2026-12.md"
 exclusive: []
+result: "Research doc; nothing built or run. Owner decision (popup, 2026-12-14): fix the five defaults now from the existing guide tables. Per class table, gap list and proposed cards in docs/research/default-tables-five-classes-2026-12.md; Barbarian already merged (TASK-1654), Necromancer stays summoner, others need one-row or profile cleanups."
 contracts: []
 ---
 
@@ -32,6 +33,6 @@ Only the Sorceress (sorceress_normal30_atk) and Paladin (paladin-normal30-v2) ha
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Owner decision (review section 7 point 3): fix the five defaults now from existing guide tables or wait for each class's proof run
-- [ ] #2 Per class (Necromancer first, then Barbarian, Druid, Amazon, Assassin): which table, which guide, the gap list from card tablecover
+- [x] #1 Owner decision (review section 7 point 3): fix the five defaults now from existing guide tables or wait for each class's proof run
+- [x] #2 Per class (Necromancer first, then Barbarian, Druid, Amazon, Assassin): which table, which guide, the gap list from card tablecover
 <!-- AC:END -->

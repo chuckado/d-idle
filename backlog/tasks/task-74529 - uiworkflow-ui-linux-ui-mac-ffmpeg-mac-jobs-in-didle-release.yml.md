@@ -1,10 +1,11 @@
 ---
 id: TASK-74529
 title: 'uiworkflow: ui-linux, ui-mac, ffmpeg-mac jobs in didle-release.yml'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:26:00Z'
+updated_date: '2026-12-15T04:58:00Z'
 labels:
   - ops
   - feature
