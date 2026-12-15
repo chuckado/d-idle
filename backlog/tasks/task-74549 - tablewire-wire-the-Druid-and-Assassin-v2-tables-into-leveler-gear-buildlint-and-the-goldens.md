@@ -28,6 +28,8 @@ owns:
   - "internal/combat/testdata/tablerotations.golden.txt"
   - "internal/buildfile/share_test.go"
   - "internal/reach/known_flags.txt"
+  - "internal/leveler/palzeal_test.go"
+  - "internal/combat/barbshouts_test.go"
 exclusive: []
 contracts: []
 ---
