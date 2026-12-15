@@ -17,6 +17,7 @@ no_milestone: "0.1.10 UI in the downloads (owner decision 2026-12-14), plan card
 branch: agent/packlinux
 lane: now
 verified: U
+result: "merged, not verified live; no real UI build was packed. Fake Flutter folders only: linux tar and windows zip pack and extract through the updater extractor, exec bit kept, symlink and missing-binary refusals."
 owns:
   - "cmd/didlepack/"
 exclusive: []
@@ -31,6 +32,6 @@ Why: docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md section 5 and card 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 didlepack --ui-dir accepts --os linux and --os windows: the dir is a Flutter bundle folder (didle-ui, lib/, data/), copied to bin/didle-ui/ in the tar/zip with exec bits kept, a provenance line, and any symlink refused with an error naming the path; the darwin .app path is unchanged
-- [ ] #2 tests in cmd/didlepack cover linux and windows folder packing, a symlink refusal, exec bit kept, and a missing didle-ui binary; go test -count=1 -short -p 1 ./cmd/didlepack ./internal/didleupdate passes; GOOS=windows go vet ./cmd/didlepack ./internal/didleupdate
+- [x] #1 didlepack --ui-dir accepts --os linux and --os windows: the dir is a Flutter bundle folder (didle-ui, lib/, data/), copied to bin/didle-ui/ in the tar/zip with exec bits kept, a provenance line, and any symlink refused with an error naming the path; the darwin .app path is unchanged
+- [x] #2 tests in cmd/didlepack cover linux and windows folder packing, a symlink refusal, exec bit kept, and a missing didle-ui binary; go test -count=1 -short -p 1 ./cmd/didlepack ./internal/didleupdate passes; GOOS=windows go vet ./cmd/didlepack ./internal/didleupdate
 <!-- AC:END -->
