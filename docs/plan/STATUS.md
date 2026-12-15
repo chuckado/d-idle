@@ -645,8 +645,8 @@
 | uitest23 | proposed | - | `docs/ui-linux-build.md`<br>`ui/test` | - |
 | uivaultclose | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/test/a11y_test.dart` | - |
 | goldenslinux | proposed | - | `ui/test/goldens/linux`<br>`ui/test/golden_guard.dart` | - |
-| areascheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_areascheck.sh` | - |
-| lanelinktest | proposed | - | `tools/ci/scripts.sh` | - |
+| areascheck | queued | - | `tools/ci/check.sh`<br>`tools/ci/test_areascheck.sh` | - |
+| lanelinktest | queued | - | `tools/ci/scripts.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
