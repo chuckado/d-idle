@@ -1,10 +1,13 @@
 ---
 id: TASK-57600
-title: 'lp4sme: SME answers for the four-class level plan (Amazon, Assassin, Necromancer, Druid)'
-status: Proposed
+title: >-
+  lp4sme: SME answers for the four-class level plan (Amazon, Assassin,
+  Necromancer, Druid)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T13:00:00Z'
+updated_date: '2026-12-15T20:54:00Z'
 labels:
   - docs
   - research
