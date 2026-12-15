@@ -72,6 +72,20 @@ class T(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn(".more:number", out)
 
+    def test_key_with_space_is_one_path(self):
+        body = {"sealed": {"not immune": "x"}}
+        self.put("a_real", body, [":object", ".sealed:object", ".sealed.not immune:string"])
+        self.mapped("a_real")
+        self.assertEqual(self.run_main()[0], 0)
+
+    def test_key_with_space_missing_fails(self):
+        body = {"sealed": {"not immune": "x"}}
+        self.put("a_real", body, [":object", ".sealed:object"])
+        self.mapped("a_real")
+        rc, out = self.run_main()
+        self.assertEqual(rc, 1)
+        self.assertIn(".sealed.not immune:string", out)
+
 
 if __name__ == "__main__":
     unittest.main()
