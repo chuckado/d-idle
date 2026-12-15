@@ -168,7 +168,7 @@
 | decomp64 | in-progress | - | `docs/research/decomp64-duriel-gate-2026-12-10.md`<br>`tools/emu/d64_*`<br>`docs/research/data/decomp64-*` | - |
 | decomp61c | in-progress | - | `docs/research/decomp61c-fire-hit-fix-2026-12-10.md`<br>`docs/upstream/drafts/sandraider-fire-hit.md`<br>`tools/emu/d61c_*`<br>`docs/research/data/decomp61c-*` | `fork-branch:didle/sandraider-firehit` |
 | decomp63 | in-progress | - | `docs/research/decomp63-radament-2026-12-10.md`<br>`docs/research/data/decomp63-search-run.txt`<br>`docs/research/data/decomp63-quest-hook-run.txt`<br>`docs/research/data/decomp63-death-run.txt`<br>`docs/research/data/decomp63-spawn-run.txt`<br>`tools/emu/d63_search.py`<br>`tools/emu/d63_quest_hook.py`<br>`tools/emu/d63_death.py`<br>`tools/emu/d63_spawn.py`<br>`tools/emu/d63_run.sh` | - |
-| shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md`<br>`docs/process/ship-digest.md` | - |
+| shipdigest | in-progress | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md`<br>`docs/process/ship-digest.md` | - |
 | durfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md` | - |
 | decomp65 | in-progress | - | `docs/research/decomp65-act2-staff-chain-2026-12-10.md`<br>`tools/emu/d65_*`<br>`docs/research/data/decomp65-*` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |

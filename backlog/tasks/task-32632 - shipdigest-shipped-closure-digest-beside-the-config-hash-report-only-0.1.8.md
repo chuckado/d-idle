@@ -1,7 +1,7 @@
 ---
 id: TASK-32632
 title: 'shipdigest: shipped-closure digest beside the config hash, report-only (0.1.8)'
-status: Queued
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:26:00Z'
@@ -31,7 +31,7 @@ owns:
   - "docs/process/ship-digest.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-10 18:31'
+updated_date: '2026-12-15 20:45'
 result: "Offline only, not live. effcfg --digest/--short/--digest-diff, warnings no longer hashed, gate check prints a report-only ship digest line (ship_digest and ship_digest_blocking=false in gates.json; key named ship_digest, not shipped_digest). Config hash bfaf8094fdc6 before and after, golden untouched. rc 1767faa24 = 96788aa88162, main 6a3001545 = 534d601f4d0d, 21 differing files (docs/process/ship-digest.md). AC4: the 7 files of the 0.1.7 cut doc are a subset, main has moved."
 ---
 
