@@ -220,7 +220,6 @@
 | w-lastchar | proposed | - | `deploy/d2d-container/**`<br>`cmd/didlebundle/**` | - |
 | farmgates | proposed | - | `internal/plandata/farmband.go`<br>`internal/plandata/farmband_gates_test.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan.go`<br>`internal/bot/goal.go`<br>`internal/bot/leveling.go`<br>`internal/bot/resource.go`<br>`internal/bot/plan_farmgates_test.go`<br>`internal/bot/plan_farmgates_runtime_test.go` | - |
 | raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
-| readme016 | proposed | - | `README.md` | - |
 | drillsteps | proposed | - | `docs/process/update-drill-neo-install-steps-2026-12-10.md` | - |
 | prnext2 | in-progress | - | `docs/research/pn2-gidbinn-guardian-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/data/pn2-gidpack-game.txt`<br>`tools/emu/pn2_gidpack.py`<br>`tools/emu/pn2_expect.py`<br>`docs/research/data/pn2-gidpack-d2d-before.txt`<br>`docs/research/data/pn2-gidpack-d2d-after.txt` | - |
 | cut018plan | proposed | - | `docs/process/cut-0.1.8-plan-2026-12-10.md` | - |

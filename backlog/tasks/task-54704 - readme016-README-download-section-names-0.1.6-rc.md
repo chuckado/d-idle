@@ -1,10 +1,11 @@
 ---
 id: TASK-54704
 title: 'readme016: README download section names 0.1.6 rc'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T04:27:00Z'
+updated_date: '2026-12-15T20:51:00Z'
 labels:
   - docs
   - chore
