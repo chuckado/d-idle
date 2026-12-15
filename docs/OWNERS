@@ -727,7 +727,6 @@ docs/process/lab-lane.md  credit-runner  lanelab
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/long-rows-switch-2026-12-11.md  credit-runner  longrows
 docs/process/mac-lab.md  live-agent  maclab
-docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/morning-after-2026-12-12.md  credit-runner  morningafter
 docs/process/morning-after-2026-12-12.md  credit-runner  nightfix
 docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
@@ -1894,7 +1893,6 @@ tools/macsoak.sh  credit-runner  soakmerc
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak_test.sh  credit-runner  soakmerc
 tools/macsoak_test.sh  credit-runner  strfloor
-tools/morning.sh  credit-runner  morning0117
 tools/morning.sh  credit-runner  nightfix
 tools/morning.sh  credit-runner  nightharden
 tools/morning.sh  credit-runner  nighttools
@@ -1902,7 +1900,6 @@ tools/morning.sh  credit-runner  portable
 tools/morning.sh  credit-runner  portable2
 tools/morning.sh  credit-runner  rowmetrics
 tools/morning.sh  credit-runner  stallfreeze
-tools/morning_test.sh  credit-runner  morning0117
 tools/morning_test.sh  credit-runner  nightharden
 tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
