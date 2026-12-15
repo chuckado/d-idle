@@ -244,7 +244,6 @@ backlog/tasks/task-69118*  credit-runner  flutterweek1
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 backlog/tasks/task-74424 - h264proto-H.264-live-video-prototype.md  credit-runner  h264prod-go
 cmd/buildlint/  credit-runner  buildlint
-cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/  credit-runner  cleanupfix
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  beltrefill
@@ -1311,7 +1310,6 @@ internal/buildfile/  credit-runner  capdata3
 internal/buildfile/share_test.go  credit-runner  tablewire
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/buildlint/  credit-runner  buildlint
-internal/buildlint/  credit-runner  buildlint8
 internal/buildlint/allowlist.json  credit-runner  capdata
 internal/buildlint/allowlist.json  credit-runner  capdata2
 internal/buildlint/allowlist.json  credit-runner  capdata3

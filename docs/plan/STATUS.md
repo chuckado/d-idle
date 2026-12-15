@@ -184,7 +184,6 @@
 | ladder-t2 | deferred | - | `docs/ladder-t2.md` | - |
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
-| buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
 | act4plan | in-progress | - | `docs/research/act4-fix-plan-2026-12-10.md` | - |
 | capdata | proposed | - | `internal/plandata/`<br>`internal/buildfile/`<br>`internal/buildlint/allowlist.json`<br>`internal/agency/testdata/agreement.json`<br>`internal/leveler/`<br>`internal/points/tables_test.go`<br>`internal/combat/testdata/`<br>`data/build-cap-ratchet.json`<br>`docs/plan/data/` | - |
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
