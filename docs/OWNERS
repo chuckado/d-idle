@@ -1700,7 +1700,6 @@ internal/watch/rebind.go  credit-runner  tokenfix
 internal/watch/rebind_test.go  credit-runner  neologin
 internal/watch/rebind_test.go  credit-runner  tokenfix
 internal/watch/returnscreen.go  credit-runner  watchapi2
-internal/watch/routetable_test.go  credit-runner  routetable
 internal/watch/serve.go  credit-runner  h264prod-go
 internal/watch/serve.go  credit-runner  neologin
 internal/watch/serve.go  credit-runner  tokenfix
@@ -1718,7 +1717,6 @@ internal/watch/testdata/contract/  credit-runner  apicontract
 internal/watch/testdata/contract/  credit-runner  wirepin2
 internal/watch/testdata/contract/  credit-runner  wirepin3
 internal/watch/testdata/glance/*  credit-runner  uigo
-internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/update.go  credit-runner  uigo
 internal/watch/update_test.go  credit-runner  uigo
 internal/watch/vaultapi_test.go  credit-runner  timingwave2

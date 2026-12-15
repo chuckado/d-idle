@@ -1,10 +1,11 @@
 ---
 id: TASK-49101
 title: 'routetable: route table checked against the watch mux registrations'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T01:00:00Z'
+updated_date: '2026-12-15T20:55:00Z'
 labels:
   - watch
   - chore
