@@ -10,7 +10,8 @@ labels:
   - chore
   - lane-ui
 milestone: m-10
-dependencies: []
+dependencies:
+  - TASK-74519
 priority: medium
 ordinal: 68805000
 card: "uiwirecheck-empty"
