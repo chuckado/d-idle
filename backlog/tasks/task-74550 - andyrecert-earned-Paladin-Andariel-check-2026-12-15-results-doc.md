@@ -22,6 +22,7 @@ owns:
   - "docs/probes/earned-andariel-recert-2026-12-15.md"
 exclusive: []
 contracts: []
+result: "0 of 2 judged earned Paladin runs killed Andariel (6101, 6102 RED; 6100 VOID, 6103 BLOCKED); P1 live (retreats at 30-49% hero life), P2-P4 dark and off; writes after start 0 on all results; not verified live beyond what the runs show"
 ---
 
 ## Description
@@ -32,6 +33,6 @@ Why: the overnight earned Paladin Andariel check (seeds 6100-6103, engine e882f8
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/probes/earned-andariel-recert-2026-12-15.md has a per-seed table (seed, result, why it ended, clvl, deaths, potions, Andariel attempts and her life %, run label per docs/process/run-labels.md, writes after start from the ledger) and k of n against the 12-14 baseline
-- [ ] #2 top failure patterns from the bot logs and what to fix next, each tagged VERIFIED or UNVERIFIED
+- [x] #1 docs/probes/earned-andariel-recert-2026-12-15.md has a per-seed table (seed, result, why it ended, clvl, deaths, potions, Andariel attempts and her life %, run label per docs/process/run-labels.md, writes after start from the ledger) and k of n against the 12-14 baseline
+- [x] #2 top failure patterns from the bot logs and what to fix next, each tagged VERIFIED or UNVERIFIED
 <!-- AC:END -->
