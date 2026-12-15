@@ -2,6 +2,7 @@ package watch
 
 import (
 	"bufio"
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -13,8 +14,11 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/loadout"
+	"d2lod-bot/internal/plandata"
+	"d2lod-bot/internal/points"
 	"d2lod-bot/internal/selfupdate"
 	"d2lod-bot/internal/senses"
 )
@@ -321,6 +325,66 @@ func TestContractShapesAppQuests(t *testing.T) {
 	}
 }
 
+// richPoints is /api/hero/points of the real desk the way the live bot runs it: a plan locked by default (so the road is
+// there, with rows, the respec price and the hand-off; by default or chosen), worn gear that asks for strength, and unspent points or none. The
+// plan tables and rows are fixtures; the road is built by points.BuildRoad.
+func richPoints(t *testing.T, class d2.Class, statPts int, byDefault bool) []byte {
+	t.Helper()
+	cls := strings.ToLower(class.String())
+	table := map[string]string{"paladin": "paladin-normal30-v2", "sorceress": "sorceress_normal30"}[cls]
+	skills := map[string][]string{"paladin": {"Might", "Holy Fire"}, "sorceress": {"Fire Bolt", "Frozen Armor"}}[cls]
+	p := d2.Player{Class: class, Level: 10, Strength: 20, Vitality: 20, StatPoints: statPts, SkillPoints: 1, Gold: 300}
+	tb := points.Tables{
+		Classes: []*data.CharClass{{Name: "Sorceress", Code: "sor", Str: 10, LifePerVit: 8, ManaPerEnergy: 8, StaminaPerVit: 4}, {Name: "Paladin", Code: "pal", Str: 25, LifePerVit: 12, ManaPerEnergy: 6, StaminaPerVit: 4}},
+		Skills: []*data.Skill{
+			{ID: 36, Key: "Fire Bolt", Name: "Fire Bolt", Class: "sor", Page: 1, ReqLevel: 1, MaxLevel: 20},
+			{ID: 42, Key: "Frozen Armor", Name: "Frozen Armor", Class: "sor", Page: 1, ReqLevel: 1, MaxLevel: 20},
+			{ID: 96, Key: "Might", Name: "Might", Class: "pal", Page: 1, ReqLevel: 1, MaxLevel: 20, Aura: true},
+			{ID: 123, Key: "Holy Fire", Name: "Holy Fire", Class: "pal", Page: 1, ReqLevel: 1, MaxLevel: 20, Aura: true},
+		},
+	}
+	rows := []points.PreviewRow{
+		{Clvl: 2, Skills: []points.PreviewSkill{{Skill: skills[0], Points: 1}}},
+		{Clvl: 4, Skills: []points.PreviewSkill{{Skill: skills[1], Points: 1}}, Stats: map[string]int{"str": 5}},
+		{Clvl: 12, Skills: []points.PreviewSkill{{Skill: skills[0], Points: 2}}},
+	}
+	// the catalogue's later tables of the build are listed too, so the road can name the level where the plan moves on
+	infos := []points.BuildInfo{{Name: table, Label: cls, Class: cls, Tier: points.BuildSupported, Preview: rows}}
+	if doc, err := plandata.Catalog(); err == nil {
+		if cb, err := doc.BuildForTable(table); err == nil {
+			for _, v := range cb.Variants {
+				if v.Table != table {
+					infos = append(infos, points.BuildInfo{Name: v.Table, Label: cls, Class: cls, Tier: points.BuildSupported, Preview: rows})
+				}
+			}
+		}
+	}
+	desk := points.NewDesk(points.Config{
+		Hero: "Wire", T: tb, Dir: t.TempDir(), Now: func() time.Time { return time.Unix(1_800_000_000, 0) },
+		Player:      func() *d2.Player { q := p; return &q },
+		Fresh:       func(context.Context) (*d2.Player, error) { q := p; return &q, nil },
+		Verbs:       func() points.Verbs { return points.Verbs{Stat: true, Skill: true, Via: "d2d verbs"} },
+		Gear:        func() []points.GearReq { return []points.GearReq{{Slot: "weapon", Item: "Crystal Sword", Str: 43}} },
+		Builds:      func() []points.BuildInfo { return infos },
+		Next:        func(string, string, *d2.Player) ([]points.Step, error) { return nil, nil },
+		Respec:      func() points.RespecParams { return points.RespecParams{BaseGold: 500, PerLevel: 100, MinGold: 1000} },
+		DefaultPlan: func(string, int) (string, error) { return table, nil },
+	})
+	if byDefault {
+		desk.AutoAllocOnce(context.Background()) // a hero with no plan adopts the class default (user decision 2026-12-08)
+	} else if r := desk.SetBuild(table, false); !r.OK {
+		t.Fatalf("lock %s: %+v", table, r)
+	}
+	api := NewPointsAPI()
+	api.Bind(desk)
+	w := httptest.NewRecorder()
+	api.Handler().ServeHTTP(w, httptest.NewRequest("GET", PointsRoute, nil))
+	if w.Code != 200 {
+		t.Fatalf("/api/hero/points %s: %d %s", cls, w.Code, w.Body)
+	}
+	return w.Body.Bytes()
+}
+
 func TestContractShapesAppPoints(t *testing.T) {
 	for _, c := range []struct {
 		class d2.Class
@@ -331,7 +395,8 @@ func TestContractShapesAppPoints(t *testing.T) {
 		if code != 200 {
 			t.Fatalf("/api/hero/points %s: %d %s", c.name, code, body)
 		}
-		checkApp(t, "points-"+c.name, []byte(body))
+		// with points to place, and with none (the + buttons then say why they are off)
+		checkShapeUnion(t, "app-points-"+c.name, []byte(body), richPoints(t, c.class, 3, false), richPoints(t, c.class, 0, true))
 	}
 }
 
@@ -385,8 +450,10 @@ func (d richLoadoutDesk) View() (LoadoutView, error) {
 	return v, nil
 }
 
-func (richLoadoutDesk) Put(string, []byte) (LoadoutView, error) { return LoadoutView{}, ErrLoadoutNotReady }
-func (richLoadoutDesk) Undo(string) (LoadoutView, error)        { return LoadoutView{}, ErrLoadoutNotReady }
+func (richLoadoutDesk) Put(string, []byte) (LoadoutView, error) {
+	return LoadoutView{}, ErrLoadoutNotReady
+}
+func (richLoadoutDesk) Undo(string) (LoadoutView, error) { return LoadoutView{}, ErrLoadoutNotReady }
 
 func TestContractShapesAppLoadout(t *testing.T) {
 	for _, class := range []string{"sorceress", "paladin"} {
