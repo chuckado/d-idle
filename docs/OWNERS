@@ -331,7 +331,6 @@ cmd/d2scenario/bossarena.go  credit-runner  arenagates
 cmd/d2scenario/bossarena_test.go  credit-runner  arenagates
 cmd/d2scenario/main.go  credit-runner  sweepnight
 cmd/d2scenario/run.go  credit-runner  arenagates
-cmd/d2scenario/run.go  credit-runner  m4relaunch
 cmd/d2scenario/run.go  credit-runner  saveedit
 cmd/d2scenario/run.go  credit-runner  splitpromote
 cmd/d2scenario/run.go  credit-runner  tapswitch
@@ -343,12 +342,10 @@ cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/tap.go  credit-runner  act2fix3
 cmd/d2scenario/tap.go  credit-runner  earnedrogue
-cmd/d2scenario/tap.go  credit-runner  m4relaunch
 cmd/d2scenario/tap.go  credit-runner  tapskip
 cmd/d2scenario/tap.go  credit-runner  tapswitch
 cmd/d2scenario/tap_test.go  credit-runner  act2fix3
 cmd/d2scenario/tap_test.go  credit-runner  earnedrogue
-cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  tapswitch
 cmd/d2scenario/tapmerc.go  credit-runner  earnedrogue
@@ -650,7 +647,6 @@ docs/probes/lane-pilot-ui.md  live-agent  uipilot
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/m4-act2-andariel-stall-2026-12-10.md  credit-runner  andystall
-docs/probes/m4-act2-arming-fix.md  credit-runner  m4relaunch
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md  credit-runner  rel017main
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung

@@ -1,10 +1,11 @@
 ---
 id: TASK-45401
 title: 'm4relaunch: scenario runs tap the play-time cap''s Resume'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T22:55:00Z'
+updated_date: '2026-12-15T20:46:00Z'
 labels:
   - ops
   - chore
