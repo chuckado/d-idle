@@ -1,10 +1,11 @@
 ---
 id: TASK-53601
 title: 'w-rogue: name the gate when the free Rogue claim is blocked'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:29:00Z'
+updated_date: '2026-12-15T20:55:00Z'
 labels:
   - bot
   - bot-fix

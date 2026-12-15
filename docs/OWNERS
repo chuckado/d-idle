@@ -255,7 +255,6 @@ cmd/d2bot/boss.go  live-agent  w-brcount
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stageportalfix
 cmd/d2bot/bossstage_test.go  credit-runner  stageportalfix
-cmd/d2bot/burialword_test.go  credit-runner  w-rogue
 cmd/d2bot/bus_test.go  credit-runner  timingwave2
 cmd/d2bot/charwire.go  credit-runner  vault404
 cmd/d2bot/charwire_gameexe_test.go  credit-runner  vault404
@@ -1073,7 +1072,6 @@ internal/bot/leveling.go  credit-runner  earnedrogue
 internal/bot/leveling.go  credit-runner  farmgates
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/leveling.go  credit-runner  land019claim
-internal/bot/leveling.go  credit-runner  w-rogue
 internal/bot/loop.go  credit-runner  beltrefill
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  probes
@@ -1144,7 +1142,6 @@ internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/roadprobe.go  credit-runner  probes
 internal/bot/roadprobe_test.go  credit-runner  probes
-internal/bot/roguclaim_test.go  credit-runner  w-rogue
 internal/bot/rogueerrand_test.go  credit-runner  earned-rogue2
 internal/bot/routeguard.go  credit-runner  andfix
 internal/bot/routeguard.go  credit-runner  beltrefill
@@ -1159,7 +1156,6 @@ internal/bot/runner.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  roamloop
 internal/bot/runner.go  credit-runner  smithbudget
 internal/bot/runner.go  credit-runner  stage2
-internal/bot/runner.go  credit-runner  w-rogue
 internal/bot/runner.go  credit-runner  wiredeliv
 internal/bot/runner.go  live-agent  engagefix
 internal/bot/runner_test.go  credit-runner  act2summoner
