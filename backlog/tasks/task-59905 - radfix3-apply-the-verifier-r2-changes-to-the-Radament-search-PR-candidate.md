@@ -1,10 +1,11 @@
 ---
 id: TASK-59905
 title: 'radfix3: apply the verifier r2 changes to the Radament search PR candidate'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:30:00Z'
+updated_date: '2026-12-15T20:59:00Z'
 labels:
   - d2d
   - upstream-pr
