@@ -1,10 +1,11 @@
 ---
 id: TASK-62612
 title: 'cut017docs: 0.1.7 owner docs prep2 to prep3'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:56:00Z'
+updated_date: '2026-12-15T21:02:00Z'
 labels:
   - docs
   - chore
