@@ -1,10 +1,11 @@
 ---
 id: TASK-64601
 title: 'precheck: one GO/NO-GO command for the night start'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:31:00Z'
+updated_date: '2026-12-15T21:03:00Z'
 labels:
   - ops
   - chore
