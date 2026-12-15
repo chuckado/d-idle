@@ -1,10 +1,11 @@
 ---
 id: TASK-74409
 title: 'uitestkit3: owner test dmg 0.1.8 at uiqafix, how-to refresh'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:10:00Z'
+updated_date: '2026-12-15T22:29:00Z'
 labels:
   - docs
   - chore

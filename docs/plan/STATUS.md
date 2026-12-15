@@ -274,7 +274,6 @@
 | uiwindow | proposed | - | `docs/probes/ui-window-run-2026-12-13.md`<br>`docs/ui/window-rc`<br>`ui/tools`<br>`ui/lib/app.dart`<br>`ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`docs/ui-rc.md`<br>`ui/macos/Runner/MainFlutterWindow.swift` | - |
 | act2integ | proposed | - | `docs/probes/act2-integration-2026-12-13.md` | - |
 | uiqa | proposed | - | `docs/probes/ui-qa-marionette-2026-12-13.md` | - |
-| uitestkit3 | proposed | - | `docs/ui-test-howto.md`<br>`docs/ui/window-rc2` | - |
 | uipolish3 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/panels/vault_actions.dart`<br>`ui/test/video_words_test.dart`<br>`ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/assets/tokens.json`<br>`ui/test/uipolish3_test.dart`<br>`ui/test/goldens/macos/*.png` | - |
 | uitestkit4 | proposed | - | `docs/ui-test-howto.md`<br>`docs/ui/window-rc3` | - |
 | uirc2 | proposed | - | `docs/ui-rc.md`<br>`THIRD_PARTY.md`<br>`ui/DEPENDENCIES.md` | - |
