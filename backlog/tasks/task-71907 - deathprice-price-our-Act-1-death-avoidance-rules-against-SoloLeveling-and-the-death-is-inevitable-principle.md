@@ -1,10 +1,13 @@
 ---
 id: TASK-71907
-title: 'deathprice: price our Act 1 death-avoidance rules against SoloLeveling and the death-is-inevitable principle'
-status: Proposed
+title: >-
+  deathprice: price our Act 1 death-avoidance rules against SoloLeveling and the
+  death-is-inevitable principle
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:01:00Z'
+updated_date: '2026-12-15T21:14:00Z'
 labels:
   - docs
   - research
