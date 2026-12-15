@@ -1,10 +1,11 @@
 ---
 id: TASK-74494
 title: 'areavault-pilot: before and after record of the bot/vault area pilot'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:23:00Z'
+updated_date: '2026-12-15T05:53:00Z'
 labels:
   - docs
   - research
