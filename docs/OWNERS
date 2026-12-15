@@ -631,7 +631,6 @@ docs/probes/extract-links-security-review-2026-12-11.md  credit-runner  extractr
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/gate-precheck-group1-2026-12-11.md  credit-runner  gatepre
 docs/probes/gidbinn-guardian-verification-2026-12-11.md  credit-runner  gidgverify
-docs/probes/gidbinn-pr-verification-2026-12-10.md  credit-runner  gidverify
 docs/probes/group1-main-validation-2026-12-11.md  live-agent  g1val
 docs/probes/healer-stamina-2026-12-11.md  credit-runner  decompnext
 docs/probes/healer-stamina-verification-2026-12-11.md  credit-runner  healerverify

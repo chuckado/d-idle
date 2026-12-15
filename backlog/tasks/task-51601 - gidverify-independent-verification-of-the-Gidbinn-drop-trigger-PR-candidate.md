@@ -1,11 +1,11 @@
 ---
 id: TASK-51601
 title: 'gidverify: independent verification of the Gidbinn drop trigger PR candidate'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T01:57:00Z'
-updated_date: '2026-12-11T02:04:00Z'
+updated_date: '2026-12-15T20:48:00Z'
 labels:
   - docs
   - readonly
