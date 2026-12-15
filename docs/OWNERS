@@ -184,8 +184,6 @@ backlog/tasks/task-29010 - storagesurvey3-pass-2-of-the-cold-disk-moves.md  cred
 backlog/tasks/task-30510 - summfix-summoner-script-comments.md  credit-runner  summfix
 backlog/tasks/task-31290 - decomp61b-independent-verification-of-the-Fire-Hit-to-hit-PR-candidate.md  credit-runner  docdrift2
 backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md  credit-runner  integcheck
-backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md  credit-runner  cfgscope
-backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md  credit-runner  cfgscope
 backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md  credit-runner  durfix
 backlog/tasks/task-33651 - nightpre-night-pre-flight-rehearsal-2026-12-10.md  credit-runner  docdrift2
 backlog/tasks/task-34150 - glossprop-glossary-term-proposals-from-the-2026-12-10-docs.md  credit-runner  docdrift2
@@ -828,7 +826,6 @@ docs/research/chicken-arm-experiment-2026-12-12.md  credit-runner  chickenarm
 docs/research/class-audit-assassin-2026-12-10.md  credit-runner  classaudit-assassin
 docs/research/class-fallback-audit-2026-12-10.md  credit-runner  nofallback
 docs/research/clvl31-45-sme-answers-2026-12-10.md  credit-runner  sme3145
-docs/research/config-scope-2026-12-10.md  credit-runner  cfgscope
 docs/research/dart-mcp-spike-2026-12-13.md  credit-runner  dartmcp
 docs/research/data/bake-flutter  credit-runner  flgates2
 docs/research/data/bake-flutter/  credit-runner  bake-flutter
