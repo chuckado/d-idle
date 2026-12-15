@@ -1,10 +1,13 @@
 ---
 id: TASK-74554
-title: 'mercfeedfix: GiveMercAntidotes moves pack antidotes to the belt and logs every early exit'
-status: Proposed
+title: >-
+  mercfeedfix: GiveMercAntidotes moves pack antidotes to the belt and logs every
+  early exit
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:42:00Z'
+updated_date: '2026-12-15T22:41:00Z'
 labels:
   - bot
   - bot-fix

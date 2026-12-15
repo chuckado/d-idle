@@ -173,14 +173,10 @@ cmd/d2bot/autoallocwire_test.go  credit-runner  strfloor
 cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  stage2
-cmd/d2bot/boss.go  credit-runner  stageportalfix
 cmd/d2bot/bossstage.go  credit-runner  stage2
-cmd/d2bot/bossstage.go  credit-runner  stageportalfix
-cmd/d2bot/bossstage_test.go  credit-runner  stageportalfix
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
-cmd/d2bot/d2dwire.go  credit-runner  stageportalfix
 cmd/d2bot/ladder.go  credit-runner  orderproof
 cmd/d2bot/ladder_test.go  credit-runner  cleanupmed
 cmd/d2bot/main_test.go  credit-runner  cleanupmed
@@ -209,7 +205,6 @@ cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
 cmd/d2bot/unlockwire_test.go  credit-runner  orderproof
-cmd/d2drill/portal_copy.go  credit-runner  stageportalfix
 cmd/d2dview/pacing_test.go  credit-runner  cleanupmed
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
@@ -584,7 +579,6 @@ internal/boss/act3.go  credit-runner  w-act3
 internal/boss/act3_test.go  credit-runner  w-act3
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
-internal/boss/encounter.go  credit-runner  stageportalfix
 internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounters.json  credit-runner  andystage
 internal/boss/encounters.json  credit-runner  townbuycure
@@ -592,8 +586,6 @@ internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  townbuycure
-internal/boss/stagecasts_test.go  credit-runner  stageportalfix
-internal/boss/types.go  credit-runner  stageportalfix
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  bosscap
 internal/bot/  credit-runner  mercplayer
@@ -728,10 +720,8 @@ internal/combat/hammerspot.go  live-agent  palskills
 internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
 internal/combat/mark.go  live-agent  barbsmelevers
-internal/combat/mercfield.go  credit-runner  mercfeedfix
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/mercfield_test.go  credit-runner  andystage
-internal/combat/mercfield_test.go  credit-runner  mercfeedfix
 internal/combat/mercfield_test.go  pro-runner  act2threat
 internal/combat/necro.go  live-agent  palskills
 internal/combat/palprobe_test.go  live-agent  engagefix
@@ -757,9 +747,7 @@ internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  beltrefill
 internal/d2/classtraits.json  credit-runner  beltrefill
 internal/d2/classtraits_test.go  credit-runner  beltrefill
-internal/d2dcombat/rig.go  credit-runner  mercfeedfix
 internal/d2dcombat/rig.go  live-agent  engagefix
-internal/d2dcombat/rig_test.go  credit-runner  mercfeedfix
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/respecgold.go  credit-runner  planrespecgold
@@ -954,7 +942,6 @@ internal/town/choice.go  credit-runner  act2fix3
 internal/town/choice_test.go  credit-runner  act2fix3
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4
-internal/town/chores.go  credit-runner  stageportalfix
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/npc.go  credit-runner  townnpcpreset
 internal/town/npcpreset.go  credit-runner  townnpcpreset
@@ -964,9 +951,7 @@ internal/town/packbuffer_test.go  credit-runner  beltrefill
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/town/seed_test.go  credit-runner  townnpcpreset
-internal/town/shop.go  credit-runner  stageportalfix
 internal/town/shop.go  live-agent  barbsmelevers
-internal/town/stagescroll_test.go  credit-runner  stageportalfix
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
