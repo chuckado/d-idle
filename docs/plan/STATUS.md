@@ -203,7 +203,6 @@
 | act2chain | in-progress | - | `cmd/d2bot/tombscan.go`<br>`cmd/d2bot/tombscan_test.go`<br>`cmd/d2bot/objects.go`<br>`internal/task/act2.go`<br>`internal/task/openandtake_test.go` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | uipics | proposed | - | `docs/research/ui-side-by-side-2026-12-10.md`<br>`docs/research/data/ui-sidebyside-live.png`<br>`docs/research/data/ui-sidebyside-vault.png`<br>`docs/research/data/ui-sidebyside-quest.png`<br>`docs/research/data/ui-engines-vault-header.png`<br>`docs/research/data/ui-gio-mockup.go.txt` | - |
-| baalpr | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | bake-flutter | proposed | - | `docs/research/bake-off-flutter-2026-12-10.md`<br>`docs/research/data/bake-flutter/` | - |
 | bakegio | proposed | - | `docs/research/bake-off-gio-2026-12-10.md`<br>`docs/research/data/bake-gio/` | - |
 | w-dualwield | proposed | - | `internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`internal/scenario/geartier_attack.go`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json` | - |

@@ -1,10 +1,11 @@
 ---
 id: TASK-47002
 title: 'baalpr: Baal kill credit per hero, upstream PR draft and fork branch'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T23:57:00Z'
+updated_date: '2026-12-15T20:47:00Z'
 labels:
   - docs
   - upstream-pr
