@@ -1,10 +1,11 @@
 ---
 id: TASK-74381
 title: 'uihero: hero data panels show what the watch API sends'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:55:00Z'
+updated_date: '2026-12-15T21:25:00Z'
 labels:
   - watch
   - feature
