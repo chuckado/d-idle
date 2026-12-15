@@ -66,6 +66,7 @@ do_purge() {
     esac
   done
   if [ "$dry" = 1 ]; then MODE=dry; elif [ "$yes" = 1 ]; then MODE=exec; else MODE=plan; fi
+  harden_path
   if [ "$MODE" != dry ]; then [ -n "$R" ] || [ "$EUID" -eq 0 ] || die "purge runs as root on the lab Mac (sudo bash $0 --purge ...)"; fi
   if id -u -- "$GHRUNNER_USER" >/dev/null 2>&1; then have_user=1; fi
   # check the home guard before changing anything, so a refusal leaves the install whole
@@ -76,7 +77,8 @@ do_purge() {
   x launchctl bootout "system/$LD_LABEL" || true
   x rm -f -- "$PLIST"
   if [ "$have_user" = 1 ]; then
-    if [ "$MODE" = exec ]; then kill_user_procs; else printf '+ kill every process of %s\n' "$GHRUNNER_USER"; fi
+    # processes, launchd domain, cron entry, per-user temp dirs and the user's files in the shared temp places
+    if [ "$MODE" = exec ]; then purge_persistence; else printf '+ kill every process of %s and drop its launchd jobs, cron entry and temp files\n' "$GHRUNNER_USER"; fi
   fi
   x pfctl -a "$PF_ANCHOR" -F all || true
   x rm -f -- "$ANCHOR_FILE"

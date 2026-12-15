@@ -16,15 +16,37 @@ lmr_setup_env() {
   T="$(cd -P "$(mktemp -d)" && pwd -P)"
   RT="$T/root"; UB="$RT/Users"; CALLS="$T/calls.log"
   mkdir -p "$T/bin" "$T/tmp" "$UB/labby" "$UB/Shared" "$RT/usr/local/libexec" "$RT/usr/local/var" "$RT/var/log" \
-    "$RT/Library/LaunchDaemons" "$RT/etc/pf.anchors"
+    "$RT/Library/LaunchDaemons" "$RT/etc/pf.anchors" "$RT/private/tmp" "$RT/private/var/tmp" "$RT/usr/lib/cron/tabs" \
+    "$RT/var/folders/ab/cdef1234/T" "$RT/var/folders/ab/cdef1234/C" "$RT/var/folders/ab/cdef1234/0"
   : >"$CALLS"
   local f
-  for f in launchctl gem chown sysadminctl; do
+  for f in gem chown sysadminctl; do
     printf '#!/bin/bash\necho "%s $*" >>"$FAKE_CALLS"\n' "$f" >"$T/bin/$f"
   done
+  # a bootout of the user domain removes the "submitted" launchd job stub; crontab -r removes the crontab file
+  cat >"$T/bin/launchctl" <<'EOF'
+#!/bin/bash
+echo "launchctl $*" >>"$FAKE_CALLS"
+case "$*" in *"bootout user/"*) rm -f "$FAKE_RT/launchd-submitted" ;; esac
+EOF
+  cat >"$T/bin/crontab" <<'EOF'
+#!/bin/bash
+echo "crontab $*" >>"$FAKE_CALLS"
+case "$*" in *" -r"*) rm -f "$FAKE_RT/usr/lib/cron/tabs/ghrunner" ;; esac
+EOF
+  cat >"$T/bin/getconf" <<'EOF'
+#!/bin/bash
+echo "getconf $*" >>"$FAKE_CALLS"
+echo "${FAKE_DARWIN:-$FAKE_RT/var/folders/ab/cdef1234/T/}"
+EOF
+  cat >"$T/bin/mount" <<'EOF'
+#!/bin/bash
+[ -f "$FAKE_MOUNT" ] && cat "$FAKE_MOUNT"; true
+EOF
   cat >"$T/bin/pfctl" <<'EOF'
 #!/bin/bash
 echo "pfctl $*" >>"$FAKE_CALLS"
+if [ -n "${FAKE_PF_FAIL:-}" ]; then case "$*" in *" -f "*) exit 1 ;; esac; fi
 case "$*" in *"-s info"*) echo "Status: Enabled" ;; *"-s rules"*) echo "block drop out quick inet proto tcp from any to any user = 501" ;; esac
 EOF
   cat >"$T/bin/ssh" <<'EOF'
@@ -38,6 +60,7 @@ EOF
   cat >"$T/bin/gh" <<'EOF'
 #!/bin/bash
 echo "gh $*" >>"$FAKE_CALLS"
+echo "GH_DEBUG=${GH_DEBUG:-unset}" >>"$FAKE_GHENV"
 case "$*" in
   *generate-jitconfig*)
     if [ -n "${FAKE_GH_REFUSE_SELFHOSTED:-}" ]; then case "$*" in *self-hosted*) echo "gh: HTTP 422" >&2; exit 1 ;; esac; fi
@@ -51,8 +74,13 @@ EOF
 echo "sudo $*" >>"$FAKE_CALLS"
 u=""; while [ $# -gt 0 ]; do case "$1" in -H) shift ;; -u) u="$2"; shift 2 ;; --) shift; break ;; *) break ;; esac; done
 case "$1" in
-  /bin/kill) rm -f "$FAKE_PS" ;;                     # never really kill -1: only clear the fake process list
+  /bin/kill) [ -n "${FAKE_KILL_FAIL:-}" ] || rm -f "$FAKE_PS" ;; # never really kill -1: only clear the fake process list
   /usr/bin/tar|/bin/bash) export HOME="$FAKE_UB/$u"; exec "$@" ;;
+  getconf) exec "$@" ;;
+  gem) # the unprivileged gem install: create what a real install would (install dir, name-version dir)
+    shift; d=""; v=""; n=""
+    while [ $# -gt 0 ]; do case "$1" in --install-dir) d="$2"; shift 2 ;; -v) v="$2"; shift 2 ;; --*) shift ;; *) n="$1"; shift ;; esac; done
+    mkdir -p "$d/gems/$n-$v" ;;
   *) exit 0 ;;
 esac
 EOF
@@ -94,7 +122,9 @@ EOF
   cat >"$T/src/run.sh" <<'EOF'
 #!/bin/bash
 printf 'jit=%s args=[%s]\n' "${ACTIONS_RUNNER_INPUT_JITCONFIG:+set}" "$*" >"$HOME/../../jobmark"
+printf 'nproc=%s fsize=%s\n' "$(ulimit -u)" "$(ulimit -f)" >"$HOME/../../ulimits"
 echo junk >"$HOME/junk"
+[ -e "$HOME/../../survivor" ] && echo 4242 >"$FAKE_PS"
 [ -e "$HOME/../../ttlmode" ] && exec sleep 30
 exit 7
 EOF
@@ -102,9 +132,11 @@ EOF
   tar -czf "$T/runner.tgz" -C "$T/src" run.sh
   export PATH="$T/bin:$PATH" TMPDIR="$T/tmp" LMR_TEST_ROOT="$RT" GHRUNNER_USER=ghrunner LMR_MIN_FREE_GB=0 LMR_POLL=0.2 \
     FAKE_CALLS="$CALLS" FAKE_HOSTS="$T/hosts.log" FAKE_JIT="$SECRET" FAKE_RUNNERS="$T/runners" FAKE_PS="$T/ps_out" \
+    FAKE_RT="$RT" FAKE_MOUNT="$T/mounts" FAKE_GHENV="$T/gh.env" LMR_UID_FLOOR=1 LMR_KILL_SLEEP=0 LMR_DISK_FLOOR_GB=0 \
+    LMR_NPROC=200000 LMR_FSIZE_BLOCKS=100000000 LMR_BOOT_ID=bootA \
     FAKE_UB="$UB" FAKE_ADMIN="$T/ghrunner_admin" FAKE_TARBALL="$T/runner.tgz" FAKE_SPOOL="$RT/usr/local/var/ghrunner/spool"
   LMR_RUNNER_SHA256="$(sha256sum "$T/runner.tgz" | awk '{print $1}')"; export LMR_RUNNER_SHA256
-  unset RUNNER_HOST FAKE_SSH_RACE FAKE_GH_REFUSE_SELFHOSTED FAKE_GHRUNNER_UID LMR_TTL 2>/dev/null || true
+  unset RUNNER_HOST FAKE_PF_FAIL FAKE_KILL_FAIL GH_DEBUG FAKE_SSH_RACE FAKE_GH_REFUSE_SELFHOSTED FAKE_GHRUNNER_UID LMR_TTL 2>/dev/null || true
   mkdir -m 0700 "$UB/ghrunner"; chmod 0755 "$UB/labby"
 }
 snapshot() { (cd "$RT" && find . -printf '%p %m %s\n' | sort); }
@@ -147,6 +179,8 @@ echo "$out" | grep -qF -- "$SECRET" && fail "arm printed the config"
 no_secret "$CALLS" "$T/hosts.log"
 grep -q "labels\[\]=self-hosted" "$CALLS" || fail "first mint should try self-hosted"
 grep -q "labels\[\]=labmac" "$CALLS" || fail "mint without labmac label"
+grep generate-jitconfig "$CALLS" | grep -qiE 'labels\[\]=(macos|arm64)' && fail "mint carries a macOS or ARM64 label: $(grep generate-jitconfig "$CALLS")"
+grep generate-jitconfig "$CALLS" | head -n 1 | grep -q 'labels\[\]=self-hosted' || fail "first mint should carry self-hosted"
 grep -q "runner_group_id=1" "$CALLS" || fail "mint without runner_group_id 1"
 ls -A "$RT/usr/local/var/ghrunner/spool" | grep -qv '^jit$' && fail "temp file left in spool"
 
@@ -219,7 +253,12 @@ grep -q "user ghrunner" "$RT/etc/pf.anchors/labmac.ghrunner" || fail "pf anchor 
 grep -q "192.0.2.53 port 53 user ghrunner" "$RT/etc/pf.anchors/labmac.ghrunner" || fail "pf anchor without DNS exception"
 grep -q "fc00::/7" "$RT/etc/pf.anchors/labmac.ghrunner" || fail "pf anchor without IPv6 ULA"
 grep -q "launchctl bootstrap system" "$CALLS" || fail "daemon not bootstrapped"
-grep -q "gem install .*-v 1.11.3 cocoapods" "$CALLS" || fail "CocoaPods pin not installed"
+grep -q "sudo -H -u ghrunner -- gem install .*-v 1.11.3 cocoapods" "$CALLS" || fail "CocoaPods pin not installed by the unprivileged user"
+grep -q "chown -R root:wheel $RT/usr/local/libexec/ghrunner-pods.stage" "$CALLS" || fail "staged gems not chowned to root after the install"
+[ -d "$RT/usr/local/libexec/ghrunner-pods/gems/gems/cocoapods-1.11.3" ] && [ ! -e "$RT/usr/local/libexec/ghrunner-pods.stage" ] || fail "staged gems not moved into place"
+grep -q "^pf_required=1$" "$L/lab.conf" || fail "pf_required not stored"
+grep -qx ghrunner "$RT/usr/lib/cron/cron.deny" || fail "runner user not in cron.deny"
+grep -q "100.64.0.0/10" "$RT/etc/pf.anchors/labmac.ghrunner" || fail "pf anchor without 100.64.0.0/10"
 grep -q "chown labby:staff $RT/usr/local/var/ghrunner/spool" "$CALLS" || fail "spool not owned by the lab user"
 [ "$(stat -c %a "$RT/usr/local/var/ghrunner/spool")" = 700 ] || fail "spool not 0700"
 [ "$(stat -c %a "$UB/labby")" = 700 ] || fail "lab home not tightened"
@@ -236,8 +275,8 @@ bash "$W" wrapper || fail "wrapper cycle failed"
 [ ! -e "$jit" ] || fail "spool file not consumed"
 [ -d "$UB/ghrunner" ] && [ -z "$(ls -A "$UB/ghrunner")" ] || fail "home not wiped after the job: $(ls -A "$UB/ghrunner")"
 [ "$(stat -c %a "$UB/ghrunner")" = 700 ] || fail "home not 0700"
-grep -Eq "name=labmac-[0-9T]+Z rc=7 pf=ok" "$RT/var/log/ghrunner-wrapper.log" || fail "log line: $(cat "$RT/var/log/ghrunner-wrapper.log")"
-grep -q "sudo -u ghrunner -- /bin/kill -9 -1" "$CALLS" || fail "ghrunner processes not killed"
+grep -Eq "name=labmac-[0-9T]+Z rc=7 pf=ok procs=ok" "$RT/var/log/ghrunner-wrapper.log" || fail "log line: $(cat "$RT/var/log/ghrunner-wrapper.log")"
+grep -Eq "sudo -u #[0-9]+ -- /bin/kill -9 -1" "$CALLS" || fail "ghrunner processes not killed (by uid)"
 [ ! -e "$RT/usr/local/var/ghrunner/active" ] || fail "lock left behind"
 no_secret "$CALLS" "$RT" "$T/hosts.log"
 
@@ -261,6 +300,138 @@ set +e; bash "$W" wrapper; rc=$?; set -e
 tail -1 "$RT/var/log/ghrunner-wrapper.log" | grep -q "bad-spool-file" || fail "bad spool file not logged"
 no_secret "$CALLS" "$RT" "$T/hosts.log"
 
+# --- ulimit and the poll loop's disk floor -------------------------------------------------------------------------
+[ "$(cat "$RT/ulimits")" = "nproc=200000 fsize=100000000" ] || fail "runner process limits: $(cat "$RT/ulimits")"
+bash "$SETUP" arm aliasenv >/dev/null 2>&1 || fail "arm before disk test failed"
+touch "$RT/ttlmode"
+LMR_DISK_FLOOR_GB=999999999 bash "$W" wrapper || fail "wrapper disk cycle failed"
+rm -f "$RT/ttlmode"
+tail -1 "$RT/var/log/ghrunner-wrapper.log" | grep -q "rc=disk" || fail "disk floor not logged: $(tail -1 "$RT/var/log/ghrunner-wrapper.log")"
+
+# --- hostile job: persistence outside the home is removed by the per-job cleanup ---------------------------------------
+HF="$RT/var/folders/ab/cdef1234"
+hostile() {
+  echo "* * * * * evil" >"$RT/usr/lib/cron/tabs/ghrunner"
+  echo job >"$RT/launchd-submitted"
+  echo c >"$HF/C/clang-modules-cache"; mkdir -p "$HF/T/sub"; echo t >"$HF/T/sub/payload"
+  echo stray >"$HF/stray-file"; mkdir -p "$HF/extra"; echo e >"$HF/extra/x"
+  echo p >"$RT/private/tmp/payload"; mkdir -p "$RT/private/var/tmp/d"; echo p >"$RT/private/var/tmp/d/payload"
+  echo p >"$UB/Shared/payload"
+}
+hostile
+bash "$SETUP" arm aliasenv >/dev/null 2>&1 || fail "arm before hostile test failed"
+bash "$W" wrapper || fail "wrapper hostile cycle failed"
+[ ! -e "$RT/usr/lib/cron/tabs/ghrunner" ] || fail "crontab survived the cleanup"
+grep -q "crontab -u ghrunner -r" "$CALLS" || fail "crontab -r not called"
+[ ! -e "$RT/launchd-submitted" ] || fail "submitted launchd job survived"
+grep -Eq "launchctl bootout user/[0-9]+" "$CALLS" || fail "user launchd domain not booted out"
+[ ! -e "$HF/C/clang-modules-cache" ] && [ ! -e "$HF/T/sub" ] && [ ! -e "$HF/stray-file" ] && [ ! -e "$HF/extra" ] || fail "DARWIN_USER_DIR content survived: $(ls -R "$HF")"
+[ -d "$HF/T" ] && [ -d "$HF/C" ] && [ -d "$HF/0" ] || fail "the standard 0, C and T dirs must stay"
+grep -q "getconf DARWIN_USER_DIR" "$CALLS" || fail "DARWIN_USER_DIR not asked for (as the runner user)"
+[ -z "$(ls -A "$RT/private/tmp")$(ls -A "$RT/private/var/tmp")" ] || fail "runner-owned files survived in the temp dirs: $(ls -RA "$RT/private")"
+[ ! -e "$UB/Shared/payload" ] && [ -d "$UB/Shared" ] || fail "Shared payload survived or Shared itself was deleted"
+[ ! -e "$RT/usr/local/var/ghrunner/taint" ] || fail "a clean cleanup must not taint"
+
+# files owned by someone else stay (the fake uid matches nothing); a DARWIN_USER_DIR outside var/folders/xx/yyyy is refused
+echo keep >"$RT/private/tmp/others"; echo keep >"$HF/T/others"
+(. "$SETUP"; MODE=exec; FAKE_GHRUNNER_UID=54321 guarded_clean_owned "$RT/private/tmp") >/dev/null 2>&1
+[ -f "$RT/private/tmp/others" ] || fail "a file of another uid was deleted"
+(. "$SETUP"; MODE=exec; FAKE_GHRUNNER_UID=54321 guarded_clean_darwin) >/dev/null 2>&1 && fail "darwin clean must refuse a dir not owned by the runner uid"
+[ -f "$HF/T/others" ] || fail "darwin dir of another uid was cleaned"
+mkdir -p "$RT/var/folders/ab/T"; echo keep >"$RT/var/folders/ab/T/sentinel"
+(. "$SETUP"; MODE=exec; FAKE_DARWIN="$RT/var/folders/ab/T/" guarded_clean_darwin) >/dev/null 2>&1 && fail "darwin clean accepted var/folders/xx"
+(. "$SETUP"; MODE=exec; FAKE_DARWIN="$UB/ghrunner/T/" guarded_clean_darwin) >/dev/null 2>&1 && fail "darwin clean accepted a path under the home"
+[ -f "$RT/var/folders/ab/T/sentinel" ] || fail "darwin refusal deleted something"
+rm -f "$RT/private/tmp/others" "$HF/T/others"
+(export LMR_UID_FLOOR=999999; . "$SETUP"; runner_uid) >/dev/null 2>&1 && fail "uid below the floor must be refused"
+(export LMR_UID_FLOOR=999999; . "$SETUP"; kill_user_procs) >/dev/null 2>&1 && fail "kill_user_procs must refuse a uid below the floor"
+
+# --- kill failure before the job: taint, refusal, clear -------------------------------------------------------------------
+: >"$CALLS"; rm -f "$RT/jobmark"
+bash "$SETUP" arm aliasenv >/dev/null 2>&1 || fail "arm before taint test failed"
+echo 999 >"$T/ps_out"
+set +e; FAKE_KILL_FAIL=1 bash "$W" wrapper >/dev/null 2>&1; rc=$?; set -e
+[ $rc != 0 ] || fail "survived processes before the job should refuse"
+[ -e "$RT/usr/local/var/ghrunner/taint" ] || fail "no taint file after a kill failure"
+[ ! -e "$RT/jobmark" ] || fail "the job ran with survivors"
+tail -1 "$RT/var/log/ghrunner-wrapper.log" | grep -q "procs=survived" || fail "survived not logged: $(tail -1 "$RT/var/log/ghrunner-wrapper.log")"
+rm -f "$T/ps_out"
+set +e; out="$(bash "$SETUP" arm aliasenv 2>&1)"; rc=$?; set -e
+[ $rc != 0 ] && echo "$out" | grep -q "tainted" || fail "arm must refuse on a taint: $out"
+printf 'x\n' >"$jit"
+set +e; bash "$W" wrapper >/dev/null 2>&1; rc=$?; set -e
+[ $rc != 0 ] || fail "wrapper must refuse on a taint"
+[ ! -e "$jit" ] && [ ! -e "$RT/jobmark" ] || fail "tainted wrapper left the arm file or ran a job"
+tail -1 "$RT/var/log/ghrunner-wrapper.log" | grep -q "tainted-refused" || fail "tainted refusal not logged"
+set +e; bash "$W" clear-taint >/dev/null 2>&1; rc=$?; set -e
+[ $rc = 3 ] && [ -e "$RT/usr/local/var/ghrunner/taint" ] || fail "clear-taint without --yes must print the plan, exit 3, change nothing (rc=$rc)"
+echo 999 >"$T/ps_out"
+set +e; FAKE_KILL_FAIL=1 bash "$W" clear-taint --yes >/dev/null 2>&1; rc=$?; set -e
+[ $rc != 0 ] && [ -e "$RT/usr/local/var/ghrunner/taint" ] || fail "clear-taint must keep the taint while the kill fails"
+rm -f "$T/ps_out"
+bash "$W" clear-taint --yes >/dev/null 2>&1 || fail "clear-taint --yes failed on a clean machine"
+[ ! -e "$RT/usr/local/var/ghrunner/taint" ] || fail "taint not cleared"
+bash "$SETUP" arm aliasenv >/dev/null 2>&1 || fail "arm after clearing the taint failed"
+rm -f "$jit"
+
+# --- kill failure after the job also taints ----------------------------------------------------------------------------
+bash "$SETUP" arm aliasenv >/dev/null 2>&1 || fail "arm before post-job taint test failed"
+touch "$RT/survivor"
+FAKE_KILL_FAIL=1 bash "$W" wrapper >/dev/null 2>&1 || true
+rm -f "$RT/survivor" "$T/ps_out"
+[ -e "$RT/usr/local/var/ghrunner/taint" ] || fail "no taint after a post-job kill failure"
+tail -1 "$RT/var/log/ghrunner-wrapper.log" | grep -Eq "rc=7 pf=ok procs=survived" || fail "post-job survived not logged: $(tail -1 "$RT/var/log/ghrunner-wrapper.log")"
+bash "$W" clear-taint --yes >/dev/null 2>&1 || fail "clear-taint after post-job taint"
+
+# --- a mount under the home refuses the wipe (and taints the machine) -----------------------------------------------------
+mkdir -p "$UB/ghrunner/mnt"; echo "/dev/disk9s1 on $UB/ghrunner/mnt (apfs, local)" >"$T/mounts"
+rm -f "$RT/jobmark"
+bash "$SETUP" arm aliasenv >/dev/null 2>&1 || fail "arm before mount test failed"
+set +e; bash "$W" wrapper >/dev/null 2>&1; rc=$?; set -e
+[ $rc != 0 ] || fail "a mount under the home must stop the job"
+[ -d "$UB/ghrunner/mnt" ] || fail "wipe went on with a mount under the home"
+[ ! -e "$RT/jobmark" ] || fail "job ran with a mount under the home"
+[ -e "$RT/usr/local/var/ghrunner/taint" ] || fail "no taint after a refused wipe"
+rm -f "$T/mounts"; rmdir "$UB/ghrunner/mnt"
+bash "$W" clear-taint --yes >/dev/null 2>&1 || fail "clear-taint after the mount test"
+
+# --- pf is fail-closed ----------------------------------------------------------------------------------------------------
+rm -f "$RT/jobmark"
+bash "$SETUP" arm aliasenv >/dev/null 2>&1 || fail "arm before pf test failed"
+set +e; FAKE_PF_FAIL=1 bash "$W" wrapper >/dev/null 2>&1; rc=$?; set -e
+[ $rc != 0 ] || fail "pf load failure with pf_required=1 must refuse the job"
+[ ! -e "$RT/jobmark" ] && [ ! -e "$jit" ] || fail "job ran, or the arm file was kept, after a pf refusal"
+tail -1 "$RT/var/log/ghrunner-wrapper.log" | grep -q "pf-refused" || fail "pf refusal not logged"
+sed -i 's/^pf_required=1$/pf_required=0/' "$L/lab.conf"
+bash "$SETUP" arm aliasenv >/dev/null 2>&1 || fail "arm before pf-optional test failed"
+FAKE_PF_FAIL=1 bash "$W" wrapper >/dev/null 2>&1 || fail "pf_required=0 should run unfiltered"
+tail -1 "$RT/var/log/ghrunner-wrapper.log" | grep -q "pf=failed" || fail "pf=failed not logged with pf_required=0"
+sed -i 's/^pf_required=0$/pf_required=1/' "$L/lab.conf"
+out="$(bash "$SETUP" install --lab-user labby --pf-optional --dry-run 2>&1)"; echo "$out" | grep -q "pf_required=0" || fail "--pf-optional should store pf_required=0"
+
+# --- stale lock after a reboot, live lock in this boot --------------------------------------------------------------------
+mkdir "$RT/usr/local/var/ghrunner/active"; echo "$$ bootOLD" >"$RT/usr/local/var/ghrunner/active/pid"
+bash "$W" wrapper || fail "wrapper with a stale lock failed"
+[ ! -e "$RT/usr/local/var/ghrunner/active" ] || fail "lock from another boot was kept (reused pid)"
+tail -1 "$RT/var/log/ghrunner-wrapper.log" | grep -q "stale-lock-cleared" || fail "stale lock not logged"
+mkdir "$RT/usr/local/var/ghrunner/active"; echo "$$ bootA" >"$RT/usr/local/var/ghrunner/active/pid"
+before_log="$(wc -l <"$RT/var/log/ghrunner-wrapper.log")"
+bash "$W" wrapper || fail "wrapper with a live lock should exit 0"
+[ -d "$RT/usr/local/var/ghrunner/active" ] && [ "$(wc -l <"$RT/var/log/ghrunner-wrapper.log")" = "$before_log" ] || fail "a live lock of this boot must be left alone"
+rm -f "$RT/usr/local/var/ghrunner/active/pid"; rmdir "$RT/usr/local/var/ghrunner/active"
+
+# --- arm: stale stop file, orphan temp files, GH_DEBUG ----------------------------------------------------------------------
+SP="$RT/usr/local/var/ghrunner/spool"
+touch "$SP/stop"; touch -d '1 hour ago' "$SP/.arm.111"; touch "$SP/.arm.222"
+out="$(GH_DEBUG=api bash "$SETUP" arm aliasenv 2>&1)" || fail "arm with a stale stop file failed: $out"
+echo "$out" | grep -q "cleared a stale stop file" || fail "stale stop file not announced: $out"
+[ ! -e "$SP/stop" ] && [ -f "$jit" ] || fail "stale stop file kept, or no arm file written"
+[ ! -e "$SP/.arm.111" ] || fail "old orphan temp file not swept"
+[ -e "$SP/.arm.222" ] || fail "a fresh temp file (another arm in progress) must not be swept"
+grep -q "GH_DEBUG=api" "$T/gh.env" && fail "GH_DEBUG reached gh"
+rm -f "$jit" "$SP/.arm.222"
+
+# --- the guard also refuses a mount under the home ---------------------------------------------------------------------------
 # --- the guard: every refusal deletes nothing ----------------------------------------------------------------------
 guard() { (. "$SETUP"; guarded_rm_rf "$@") >/dev/null 2>&1; }
 refused() { # description kind path [user]; the sentinels must survive
@@ -295,6 +466,14 @@ refused "home is a symlink" home "$UB/ghrunner" ghrunner
 rm "$UB/ghrunner"; mv "$T/ghrunner.real" "$UB/ghrunner"
 touch "$T/ghrunner_admin"; refused "admin user" home "$UB/ghrunner" ghrunner; rm -f "$T/ghrunner_admin"
 export FAKE_GHRUNNER_UID=54321; refused "home owned by another uid" home "$UB/ghrunner" ghrunner; unset FAKE_GHRUNNER_UID
+mkdir -p "$UB/ghrunner/mnt2"; echo "/dev/disk9s1 on $UB/ghrunner/mnt2 (apfs, local)" >"$T/mounts"
+refused "mount point under the home" home "$UB/ghrunner" ghrunner
+echo "/dev/disk9s1 on $UB/ghrunner (apfs, local)" >"$T/mounts"
+refused "home is itself a mount point" home "$UB/ghrunner" ghrunner
+rm -f "$T/mounts"; rmdir "$UB/ghrunner/mnt2"
+guard_floor() { (export LMR_UID_FLOOR=999999; . "$SETUP"; guarded_rm_rf "$@") >/dev/null 2>&1; }
+if guard_floor home "$UB/ghrunner" ghrunner; then fail "guard accepted a uid below the floor"; fi
+[ -e "$UB/ghrunner/sentinel" ] || fail "uid-floor refusal deleted the sentinel"
 refused "managed kind, other path" managed "$UB/ghrunner"
 refused "managed kind, parent of a managed dir" managed "$RT/usr/local/libexec"
 refused "unknown kind" other "$UB/ghrunner" ghrunner
@@ -303,9 +482,10 @@ guard home "$UB/ghrunner" ghrunner || fail "guard refused the real runner home"
 [ -f "$UB/labby/sentinel" ] || fail "lab home touched"
 
 # --- one rm -rf, shellcheck ----------------------------------------------------------------------------------------
-others="$(grep -n 'rm -rf' "$SETUP" "$REMOVE" | grep -vE ':[0-9]+:[[:space:]]*#' | grep -v 'x rm -rf -- "\$rp"' | grep -v "printf '+ rm -rf" || true)"
+others="$(grep -n 'rm -rf' "$SETUP" "$REMOVE" | grep -vE ':[0-9]+:[[:space:]]*#' | grep -v "printf '+ rm -rf" || true)"
 [ -z "$others" ] || fail "rm -rf outside the guarded function: $others"
-[ "$(grep -c 'x rm -rf -- "\$rp"' "$SETUP")" = 1 ] || fail "expected exactly one guarded rm -rf"
+[ "$(grep -c 'rm_rfx "\$rp"' "$SETUP")" = 1 ] || fail "expected exactly one guarded recursive delete"
+[ "$(grep -c 'rm_rfx' "$SETUP" "$REMOVE" | awk -F: '{n+=$2} END{print n}')" = 3 ] || fail "rm_rfx used outside the guard (definition, call, comment only)"
 if command -v shellcheck >/dev/null 2>&1; then
   shellcheck -x "$SETUP" "$REMOVE" || fail "shellcheck"
 else
