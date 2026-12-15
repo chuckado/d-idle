@@ -1,10 +1,11 @@
 ---
 id: TASK-69109
 title: 'apicontract: /api/config contract handshake and API goldens'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:20:00Z'
+updated_date: '2026-12-15T21:11:00Z'
 labels:
   - watch
   - feature
