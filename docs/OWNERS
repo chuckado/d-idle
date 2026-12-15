@@ -447,7 +447,6 @@ docs/probes/act2-entry-2026-12-12.md  credit-runner  act2entry
 docs/probes/act2-integration-2026-12-13.md  live-agent  act2integ
 docs/probes/act2-maggot-2026-12-14.md  credit-runner  act2maggot
 docs/probes/act2-rerun-2026-12-14.md  credit-runner  act2rerun
-docs/probes/act2-sorccube-2026-12-13.md  credit-runner  act2sorccube
 docs/probes/act2-summoner-2026-12-13.md  credit-runner  act2summoner
 docs/probes/act2-tests-2026-12-12.md  credit-runner  act2tests
 docs/probes/act2-town-waypoints-2026-12-13.md  credit-runner  act2town
@@ -761,7 +760,6 @@ internal/bot/goal.go  credit-runner  act2fix3
 internal/bot/goal.go  credit-runner  act2fixes
 internal/bot/goal.go  credit-runner  act2rerun
 internal/bot/goal.go  credit-runner  act2sancgate
-internal/bot/goal.go  credit-runner  act2sorccube
 internal/bot/goal.go  credit-runner  andfix
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  earnedtrips
@@ -859,7 +857,6 @@ internal/bot/waypoints.go  credit-runner  act2fixes
 internal/bot/waypoints.go  credit-runner  probes
 internal/bot/waypoints_test.go  credit-runner  act2duriel
 internal/bot/waypoints_test.go  credit-runner  act2fixes
-internal/bot/waypoints_test.go  credit-runner  act2sorccube
 internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/share_test.go  credit-runner  tablewire
