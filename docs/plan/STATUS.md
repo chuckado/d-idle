@@ -231,7 +231,6 @@
 | orderproof | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
 | cleanupmed | proposed | - | `cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/main_test.go`<br>`cmd/d2bot/ladder_test.go`<br>`cmd/d2bot/play_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2dview/pacing_test.go` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
-| councilfollow | proposed | - | `docs/probes/council-follow-up-2026-12-11.md` | - |
 | nightproof | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/probes/night-detach-proof-2026-12-11.md` | - |
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |

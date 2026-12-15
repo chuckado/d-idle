@@ -1,10 +1,11 @@
 ---
 id: TASK-69102
 title: 'councilfollow: Council rounds PR 1051 struct-registry follow-up'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:54:00Z'
+updated_date: '2026-12-15T21:11:00Z'
 labels:
   - d2d
   - upstream-pr
