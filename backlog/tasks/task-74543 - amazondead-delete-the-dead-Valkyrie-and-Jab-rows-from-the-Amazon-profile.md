@@ -26,7 +26,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: research T4: dead rows the default table never reaches. Proposed to the owner in the research doc question 3 (no objection recorded yet; the owner answered the other four). Done when the boxes hold.
+Why: research T4: dead rows the default table never reaches. Proposed to the owner in the research doc question 3 (owner 2026-12-15: no objection). Done when the boxes hold.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

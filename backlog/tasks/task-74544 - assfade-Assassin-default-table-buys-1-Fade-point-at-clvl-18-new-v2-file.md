@@ -26,7 +26,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: research T5, one-row change with a clear legal check. Proposed to the owner in the research doc question 3 (no objection recorded yet). Done when the boxes hold.
+Why: research T5, one-row change with a clear legal check. Proposed to the owner in the research doc question 3 (owner 2026-12-15: no objection). Done when the boxes hold.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
