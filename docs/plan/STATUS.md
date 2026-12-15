@@ -246,7 +246,6 @@
 | extractsec | proposed | - | `internal/didleupdate/extract_links_adv_test.go` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
 | extractmac | proposed | - | `internal/didleupdate/darwin_apfs_links_test.go`<br>`docs/probes/extract-apfs-codesign-2026-12-11.md` | - |
-| decompnext3 | proposed | - | `docs/probes/el-slot-numbers-2026-12-11.md`<br>`docs/upstream/drafts/el-slot-numbers.md`<br>`tools/emu/dn3_drain.py`<br>`tools/emu/dn3_chain.py` | - |
 | winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
 | redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
 | apiresume | proposed | - | `internal/watch/hub.go`<br>`internal/watch/http_view.go`<br>`internal/watch/views.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/contracts/watch-api/vq.md` | - |
