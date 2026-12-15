@@ -605,7 +605,6 @@ docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md  pro-runner  gatelines
 docs/probes/update-drill-real-2026-12-11-macos.md  credit-runner  rel017main
 docs/probes/update-drill-standin-2026-12-10.md  pro-runner  gatelines
 docs/probes/waiver-G1-0.1.7-2026-12-11.md  credit-runner  rel017main
-docs/probes/waiver-G1-0.1.8-2026-12-12.md  credit-runner  rel018main
 docs/probes/waiver-G1-0.1.9-2026-12-14.md  credit-runner  rel019
 docs/probes/waiver-G2-0.1.7-2026-12-11.md  credit-runner  rel017main
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
@@ -632,7 +631,6 @@ docs/questboard.md  credit-runner  mercplayer
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/releases/0.1.7.md  credit-runner  rel017main
-docs/releases/0.1.8.md  credit-runner  rel018main
 docs/releases/0.1.9.md  credit-runner  rel019
 docs/research/act2-combined-review-2026-12-13.md  credit-runner  act2review
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
@@ -1497,14 +1495,12 @@ release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  andfix
 release/gates.json  credit-runner  hashpinship
 release/gates.json  credit-runner  rel017main
-release/gates.json  credit-runner  rel018main
 release/gates.json  credit-runner  rel019
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
 release/macos/ffmpeg.manifest  credit-runner  h264prod-sign
 release/macos/ffmpeg.manifest  credit-runner  ui110e
 release/release.json  credit-runner  rel017main
-release/release.json  credit-runner  rel018main
 release/release.json  credit-runner  rel019
 release/ui-pins.json  credit-runner  ui110-pins
 tools/agentreap.sh  live-agent  maclab

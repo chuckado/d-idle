@@ -1,11 +1,11 @@
 ---
 id: TASK-74326
 title: 'rel018main: 0.1.8 release files on main'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T16:36:00Z'
-updated_date: '2026-12-12T16:37:00Z'
+updated_date: '2026-12-15T21:20:00Z'
 labels:
   - docs
   - chore

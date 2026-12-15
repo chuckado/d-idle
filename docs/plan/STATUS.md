@@ -261,7 +261,6 @@
 | flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | pinwire | proposed | - | `internal/combat/fight.go`<br>`internal/combat/pinfight_test.go` | - |
-| rel018main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.8.md`<br>`docs/probes/waiver-G1-0.1.8-2026-12-12.md` | - |
 | flhealth | proposed | - | `ui/lib/panels/health_strip.dart`<br>`ui/lib/state/health_model.dart`<br>`ui/test/health_strip_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/data/models.dart`<br>`ui/test/goldens/macos` | - |
 | smithbudget | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/bot/task.go`<br>`internal/bot/questboard.go`<br>`internal/bot/runner.go`<br>`internal/bot/smithbudget_test.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_test.go` | - |
 | wpsteps | in-progress | - | `internal/task/act1.go`<br>`internal/task/world.go`<br>`internal/task/cloisterwp_test.go`<br>`internal/task/testdata/plans/act1.txt` | - |
