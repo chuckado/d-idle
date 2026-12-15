@@ -17,7 +17,7 @@ dependencies: []
 priority: high
 ordinal: 68800000
 card: "areadec-06"
-branch: agent/board-20261214d
+branch: agent/areadec-06
 lane: next
 lane_note: "decided 2026-12-14 (owner popup): blocking now"
 verified: U
