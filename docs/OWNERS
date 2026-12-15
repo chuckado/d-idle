@@ -1107,7 +1107,6 @@ release/ui-pins.json  credit-runner  ui110-pins
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
-tools/buildstamp.sh  credit-runner  nightly-uistamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  areascheck
 tools/ci/check.sh  credit-runner  backlogsize
