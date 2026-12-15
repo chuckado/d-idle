@@ -724,6 +724,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d4aec5c38 12-15 14:16 `Merge agent/agentsmd-lanes: Merge branch 'main' into agentsmd-lanes` (agentsmd-lanes)
+- 43f581989 12-15 14:14 `Merge branch 'main' into agentsmd-lanes` (-)
 - 0ea7a8052 12-15 14:10 `Merge agent/dryrunref: Merge branch 'main' into dryrunref` (dryrunref)
 - 1a7c22705 12-15 14:08 `Merge branch 'main' into dryrunref` (-)
 - c33713e1e 12-15 14:06 `Merge agent/wirechecksize: ci: run test_checksize.sh from scripts.sh (TASK-74565)` (wirechecksize)
@@ -732,6 +734,4 @@
 - 2a2c834da 12-15 13:47 `Merge agent/backlogsize: backlogsize: exempt generated docs/BACKLOG.md from the 1 MB rule` (backlogsize)
 - 0f7aedd2e 12-15 13:39 `Merge branch 'main' into packlinux` (-)
 - 1039dc1e9 12-15 13:26 `Merge agent/laneopsdoc: laneopsdoc: lanes/ops/CLAUDE.md, the lane file for the ops lane lead` (laneopsdoc)
-- 6ec362b26 12-15 10:49 `Merge agent/msgrule: Merge branch 'main' into msgrule` (msgrule)
-- b562b0477 12-15 10:48 `Merge branch 'main' into msgrule` (-)
 <!-- statusgen:end -->
