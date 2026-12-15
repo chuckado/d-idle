@@ -1861,7 +1861,6 @@ internal/watch/apiadd_test.go  credit-runner  h264prod-go
 internal/watch/apiadd_test.go  credit-runner  watchapi2
 internal/watch/capture.go  credit-runner  uigo
 internal/watch/charactersapi.go  credit-runner  apisse
-internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/contract_test.go  credit-runner  apicontract
 internal/watch/contract_test.go  credit-runner  wirepin2
 internal/watch/contract_test.go  credit-runner  wirepin3
@@ -1936,8 +1935,6 @@ internal/watch/views.go  credit-runner  watchapi2
 internal/watch/views_test.go  credit-runner  apicontract
 internal/watch/watchapi2.go  credit-runner  watchapi2
 internal/watch/watchapi2_test.go  credit-runner  watchapi2
-internal/watch/web/characters.js  live-agent  setupupd
-internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/vault.js  credit-runner  w-tidy1
 internal/watch/web/vault.json  credit-runner  w-tidy1
@@ -2281,15 +2278,12 @@ tools/uishots/fixtures_glance.go  credit-runner  uifixture2
 tools/uishots/fixtures_loadout.go  credit-runner  uifixture2
 tools/uishots/fixtures_phone.go  credit-runner  uivaultart
 tools/uishots/fixtures_quests.go  credit-runner  uifixture2
-tools/uishots/fixtures_update.go  live-agent  setupupd
 tools/uishots/fixtures_vault.go  credit-runner  uifixture2
 tools/uishots/fixtures_vaulttabs.go  credit-runner  uifixture2
 tools/uishots/fixtures_vaulttabs_test.go  credit-runner  uivaultart
 tools/uishots/main.go  credit-runner  uifixture2
 tools/uishots/plancheck.py  credit-runner  planrespecgold
 tools/uishots/serve.go  credit-runner  uifixture2
-tools/uishots/serve.go  live-agent  setupupd
-tools/uishots/setupcheck.py  live-agent  setupupd
 tools/updatedrill-evidence.sh  credit-runner  evidmask
 tools/updatedrill-evidence.sh  credit-runner  g5tool2
 tools/updatedrill-evidence.sh  live-agent  g5tool
