@@ -229,7 +229,6 @@
 | potionq | queued | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
 | stall6111 | queued | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
 | prnext7 | queued | - | `docs/research/prnext7-vendor-refresh-scope-2026-12-11.md` | - |
-| ownercheck2 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
 | oraclenight | proposed | - | `docs/process/oracle-rerun-night-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
