@@ -699,8 +699,6 @@ internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/loop.go  credit-runner  wiredeliv
 internal/bot/loop.go  live-agent  engagefix
 internal/bot/mercact2hire_test.go  credit-runner  act2tests
-internal/bot/mercclaim.go  credit-runner  earned-rogue2
-internal/bot/mercclaim_test.go  credit-runner  earned-rogue2
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
 internal/bot/observe.go  credit-runner  andfix
@@ -716,12 +714,10 @@ internal/bot/plan_farmband_test.go  credit-runner  w-barb019d
 internal/bot/plan_gate.go  credit-runner  act2rerun
 internal/bot/plan_gate_test.go  credit-runner  act2rerun
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
-internal/bot/playeraction.go  credit-runner  earned-rogue2
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard_goal_test.go  credit-runner  act2fix3
 internal/bot/resource.go  credit-runner  beltrefill
-internal/bot/resource.go  credit-runner  earned-rogue2
 internal/bot/respec.go  credit-runner  planrespecgold
 internal/bot/respec.go  credit-runner  respecdriver
 internal/bot/respec_test.go  credit-runner  planrespecgold
@@ -733,13 +729,11 @@ internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/roadprobe.go  credit-runner  probes
 internal/bot/roadprobe_test.go  credit-runner  probes
-internal/bot/rogueerrand_test.go  credit-runner  earned-rogue2
 internal/bot/routeguard.go  credit-runner  andfix
 internal/bot/routeguard.go  credit-runner  beltrefill
 internal/bot/routeguard.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
-internal/bot/runner.go  credit-runner  earned-rogue2
 internal/bot/runner.go  credit-runner  navstall
 internal/bot/runner.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  stage2
@@ -894,7 +888,6 @@ internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_merc.go  credit-runner  andystage
-internal/env/tuning_merc.go  credit-runner  earned-rogue2
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_nav.go  credit-runner  navexec
