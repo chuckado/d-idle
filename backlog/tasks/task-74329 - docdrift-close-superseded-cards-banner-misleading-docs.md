@@ -1,10 +1,11 @@
 ---
 id: TASK-74329
 title: 'docdrift: close superseded cards, banner misleading docs'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T17:03:00Z'
+updated_date: '2026-12-15T21:19:00Z'
 labels:
   - docs
   - chore

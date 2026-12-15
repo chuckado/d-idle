@@ -151,20 +151,8 @@ backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/  credit-runner  verifysweep2
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
-backlog/tasks/task-2006 - spissues-read-the-kolbot-soloplay-issue-tracker-for-leveling-stalls-a.md  credit-runner  docdrift
-backlog/tasks/task-2007 - kooloroutes-read-koolo-leveling-routes-and-paladin-leveling-go-d2r-go.md  credit-runner  docdrift
-backlog/tasks/task-2008 - phrozenkb-read-phrozen-keep-knowledge-base-for-monster-ai-hit-recovery.md  credit-runner  docdrift
-backlog/tasks/task-2009 - codexchecks-read-the-d2-114d-codex-behaviour-check-corpus-and-trace-reco.md  credit-runner  docdrift
-backlog/tasks/task-2023 - dangerscore-expected-damage-danger-score.md  credit-runner  docdrift
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-25738 - setupfail-Fable-review-of-setup-caused-run-failures-register-causes-first-cards.md  credit-runner  docdrift2
-backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  docdrift
-backlog/tasks/task-26210 - andypoison-Andariel-poison-numbers-in-the-Necromancer-SME-file.md  credit-runner  docdrift
-backlog/tasks/task-26413 - stat35-by-time-of-day-item-stats-worded-instead-of-Unknown-property.md  credit-runner  docdrift
-backlog/tasks/task-26414 - act2off-Act-2-offline-validation-run-Paladin-and-Sorceress-results-and-live-checklist.md  credit-runner  docdrift
-backlog/tasks/task-26600 - cardtriage-triage-of-the-proposed-backlog-cards.md  credit-runner  docdrift
-backlog/tasks/task-26750 - promote-didle-rc-to-stable-checklist.md  credit-runner  docdrift
-backlog/tasks/task-27361 - soakh4-h4-clvl-floor-of-the-stand-in-soak-is-record-only-plus-the-run-E-launcher.md  credit-runner  docdrift
 backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md  pro-runner  gatelaunch
 backlog/tasks/task-27610 - neocheck-0.1.6-Neo-install-and-check-list.md  credit-runner  docdrift2
 backlog/tasks/task-27700 - sandboxroll-plan-to-roll-the-sandbox-containers-to-didle-line-20261209.md  credit-runner  docdrift2
@@ -469,7 +457,6 @@ docs/contracts/watch-api/vq.md  credit-runner  h264prod-go
 docs/contracts/watch-api/vq.md  credit-runner  tokenfix
 docs/contracts/watch-api/vq.md  credit-runner  watchapi2
 docs/decisions.md  credit-runner  decisions-apply
-docs/epics/epic-act1.md  credit-runner  docdrift
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -589,7 +576,6 @@ docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/probes/palskills-2026-12.md  live-agent  palskills
 docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
-docs/probes/quest-drill-matrix-2026-11-23.md  credit-runner  docdrift
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/road-guard-catacombs-2026-12-11.md  credit-runner  roadguard
