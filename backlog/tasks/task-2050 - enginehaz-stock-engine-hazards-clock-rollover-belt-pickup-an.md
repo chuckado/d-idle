@@ -1,11 +1,13 @@
 ---
 id: TASK-2050
-title: 'enginehaz: stock engine hazards (clock rollover, belt pickup and drink in one tick) for oracle runs'
-status: To Do
+title: >-
+  enginehaz: stock engine hazards (clock rollover, belt pickup and drink in one
+  tick) for oracle runs
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-15T21:19:00Z'
 labels:
   - ops
   - research
