@@ -22,6 +22,7 @@ owns:
   - "tools/ui-ci-check_test.sh"
 exclusive: []
 contracts: []
+result: "merged, not verified on a real build (fake bundle dirs only)"
 ---
 
 ## Description
@@ -32,6 +33,6 @@ Why: owner decision 2026-12-14 (delegated): characters' third_party/Wikipedia/ha
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/ui-ci-check.sh (given a built app or bundle dir) fails when a file named *hangul* or a CC BY-SA text is present in flutter_assets, and passes on a bundle without them; covered by tools/ui-ci-check_test.sh with a fake bundle dir
-- [ ] #2 bash tools/ui-ci-check_test.sh passes; nothing that is not offline is run
+- [x] #1 tools/ui-ci-check.sh (given a built app or bundle dir) fails when a file named *hangul* or a CC BY-SA text is present in flutter_assets, and passes on a bundle without them; covered by tools/ui-ci-check_test.sh with a fake bundle dir
+- [x] #2 bash tools/ui-ci-check_test.sh passes; nothing that is not offline is run
 <!-- AC:END -->
