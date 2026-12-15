@@ -567,7 +567,6 @@ docs/research/data/flutter-tripwire/scale.json  credit-runner  tripprobe
 docs/research/data/flutter-tripwire/win_1000x640_2x.png  credit-runner  tripprobe
 docs/research/data/flutter-tripwire/win_1280x800_2x.png  credit-runner  tripprobe
 docs/research/data/h264-app  credit-runner  h264prod-app
-docs/research/data/video-cpu/  credit-runner  uivideocpu
 docs/research/data/video-spike  credit-runner  vspike
 docs/research/decisions-draft-2026-12-14.md  credit-runner  decisions-apply
 docs/research/decisions-draft-2026-12-14.md  credit-runner  decisions-draft
@@ -619,7 +618,6 @@ docs/research/ui-all-platforms-scope-2026-12-14.md  credit-runner  uiscope
 docs/research/ui-in-0.1.10-packaging-plan-2026-12-14.md  credit-runner  ui110plan
 docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
 docs/research/upstream-next.md  credit-runner  upstream-next
-docs/research/video-cpu-2026-12-13.md  credit-runner  uivideocpu
 docs/research/video-transport-spike-2026-12-13.md  credit-runner  vspike
 docs/research/windows-libmpv-licence-2026-12-14.md  credit-runner  wimpv
 docs/respec-driver.md  credit-runner  planrespecgold
@@ -1405,7 +1403,6 @@ ui/lib/panels/vault.dart  credit-runner  vaultdetail
 ui/lib/panels/vault.dart  credit-runner  vaultglow
 ui/lib/panels/video_panel.dart  credit-runner  h264prod-app
 ui/lib/panels/video_panel.dart  credit-runner  livegame
-ui/lib/panels/video_panel.dart  credit-runner  uivideocpu
 ui/lib/panels/video_parts.dart  credit-runner  h264prod-app
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
@@ -1413,7 +1410,6 @@ ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/media_kit_backend.dart  credit-runner  h264prod-app
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/video_model.dart  credit-runner  livegame
-ui/lib/state/video_model.dart  credit-runner  uivideocpu
 ui/lib/state/video_source.dart  credit-runner  h264prod-app
 ui/linux  credit-runner  uilinux2
 ui/macos/  credit-runner  uirc
@@ -1468,7 +1464,6 @@ ui/test/vault_detail_pane_test.dart  credit-runner  vaultdetail
 ui/test/vault_golden_test.dart  credit-runner  fwvault
 ui/test/vault_tip_glow_test.dart  credit-runner  vaultglow
 ui/test/video_panel_test.dart  credit-runner  livegame
-ui/test/video_panel_test.dart  credit-runner  uivideocpu
 ui/test/video_source_test.dart  credit-runner  h264prod-app
 ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  uiwindow
