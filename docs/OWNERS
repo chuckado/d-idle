@@ -1028,7 +1028,6 @@ release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
 release/macos/ffmpeg.manifest  credit-runner  ui110e
 release/release.json  credit-runner  rel017main
-release/ui-pins.json  credit-runner  ui110-pins
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
@@ -1184,9 +1183,7 @@ tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
 tools/ui-ci-check.sh  credit-runner  hangulcheck
-tools/ui-ci-check.sh  credit-runner  ui110-pins
 tools/ui-ci-check_test.sh  credit-runner  hangulcheck
-tools/ui-ci-check_test.sh  credit-runner  ui110-pins
 tools/uishots/fixtures_builds.go  credit-runner  planrespecgold
 tools/uishots/plancheck.py  credit-runner  planrespecgold
 tools/updatedrill-evidence.sh  live-agent  g5tool

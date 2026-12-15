@@ -294,7 +294,6 @@
 | lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
 | agentsmd-lanes | proposed | - | `AGENTS.md` | - |
 | ui110-launcher | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/openwait.go`<br>`docs/standalone-quickstart.md` | - |
-| ui110-pins | proposed | - | `release/ui-pins.json`<br>`tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
 | ui110d | in-progress | - | `docs/research/mac-ffmpeg-pin-options-2026-12-14.md` | - |
 | ui110e | proposed | - | `release/macos/ffmpeg.manifest`<br>`tools/ffmpeg-pin-check.sh`<br>`tools/ffmpeg-pin-check_test.sh`<br>`docs/research/mac-ffmpeg-ci-step-2026-12-14.md` | - |
 | lanemsg | proposed | - | `lanes/MESSAGING.md` | - |
