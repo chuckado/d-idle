@@ -1809,7 +1809,6 @@ ui/lib/data/hmac.dart  credit-runner  tokenfix
 ui/lib/data/models.dart  credit-runner  flhealth
 ui/lib/data/models.dart  credit-runner  uicontract16
 ui/lib/data/token.dart  credit-runner  tokenfix
-ui/lib/data/token.dart  credit-runner  uiports
 ui/lib/data/token.dart  credit-runner  uirc
 ui/lib/effects/glow.dart  credit-runner  fwvault
 ui/lib/live/action_api.dart  credit-runner  flactions
@@ -1817,8 +1816,6 @@ ui/lib/live/action_api.dart  credit-runner  uiact
 ui/lib/live/action_api.dart  credit-runner  uiqafix
 ui/lib/live/live_api.dart  credit-runner  flactions
 ui/lib/live/live_api.dart  credit-runner  uiact
-ui/lib/live/live_api.dart  credit-runner  uiports
-ui/lib/live/live_main.dart  credit-runner  uiports
 ui/lib/live/live_view_model.dart  credit-runner  flactions
 ui/lib/live/live_view_model.dart  credit-runner  uifixes
 ui/lib/live_view/  credit-runner  livegame
@@ -2028,7 +2025,6 @@ ui/test/journal_test.dart  credit-runner  fljournal
 ui/test/licenses_test.dart  credit-runner  uilicense
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_fps_test.dart  credit-runner  uivideopolicy
-ui/test/live_test.dart  credit-runner  uiports
 ui/test/live_test.dart  credit-runner  uiqafix
 ui/test/live_unlocks_golden_test.dart  credit-runner  uiunlocks
 ui/test/live_view_test.dart  credit-runner  livegame
@@ -2079,7 +2075,6 @@ ui/test/wire_support.dart  credit-runner  flalerts
 ui/test/wire_support.dart  credit-runner  fljournal
 ui/test/wire_support.dart  credit-runner  flpanels
 ui/test/wire_test.dart  credit-runner  flsettings
-ui/test/wire_test.dart  credit-runner  uiports
 ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  flgates2
 ui/tools  credit-runner  uiwindow
