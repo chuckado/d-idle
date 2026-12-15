@@ -440,6 +440,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f9feba865 12-15 16:54 `Merge agent/runnerlabels: Merge branch 'main' into runnerlabels` (runnerlabels)
+- d3d6f137d 12-15 16:53 `Merge branch 'main' into runnerlabels` (-)
 - b18cb457e 12-15 16:46 `Merge agent/ffpin: Merge branch 'main' into ffpin` (ffpin)
 - ec03b3ba0 12-15 16:44 `Merge branch 'main' into ffpin` (-)
 - ceb16aac3 12-15 15:15 `Merge agent/changelogprune: Merge branch 'main' into changelogprune` (changelogprune)
@@ -448,6 +450,4 @@
 - 9c70de9df 12-15 14:53 `Merge branch 'main' into archivefix` (-)
 - 6008e36fd 12-15 14:46 `Merge agent/cardstateev: Merge branch 'main' into cardstateev` (cardstateev)
 - b1b3904df 12-15 14:45 `Merge branch 'main' into cardstateev` (-)
-- 19d5cdb7c 12-15 14:45 `Merge agent/closepass: Merge branch 'main' into closepass` (closepass)
-- 4f79d135f 12-15 14:43 `Merge branch 'main' into closepass` (-)
 <!-- statusgen:end -->
