@@ -1,11 +1,11 @@
 ---
 id: TASK-74530
 title: 'boardd: record areadec-06, unblock the player-question cards'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:37:00Z'
-updated_date: '2026-12-15T04:38:00Z'
+updated_date: '2026-12-15T05:53:00Z'
 labels:
   - docs
   - chore
