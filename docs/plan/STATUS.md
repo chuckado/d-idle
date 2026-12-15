@@ -272,7 +272,6 @@
 | act2duriel | proposed | - | `docs/probes/act2-duriel-2026-12-13.md`<br>`internal/task/act2.go`<br>`internal/task/act2tomb_test.go`<br>`internal/bot/goal.go`<br>`internal/nav/walk.go`<br>`internal/nav/nearwho_test.go`<br>`internal/bot/waypoints_test.go` | - |
 | uigo3 | proposed | - | `cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | uiwindow | proposed | - | `docs/probes/ui-window-run-2026-12-13.md`<br>`docs/ui/window-rc`<br>`ui/tools`<br>`ui/lib/app.dart`<br>`ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`docs/ui-rc.md`<br>`ui/macos/Runner/MainFlutterWindow.swift` | - |
-| uitestkit | proposed | - | `docs/ui-test-howto.md`<br>`ui/tools/testkit.sh`<br>`ui/tools/testkit_proxy.py` | - |
 | flutterplugin | proposed | - | `docs/research/flutter-agent-tooling-2026-12-13.md` | - |
 | uimarionette | proposed | - | `ui/pubspec.yaml`<br>`ui/pubspec.lock`<br>`ui/lib/main_marionette.dart`<br>`ui/DEPENDENCIES.md`<br>`docs/research/marionette-trial-2026-12-13.md` | - |
 | dartmcp | proposed | - | `ui/tools/dartmcp-wrapper.sh`<br>`docs/research/dart-mcp-spike-2026-12-13.md` | - |
