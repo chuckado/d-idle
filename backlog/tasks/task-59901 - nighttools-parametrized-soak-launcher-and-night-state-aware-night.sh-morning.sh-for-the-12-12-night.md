@@ -16,6 +16,7 @@ card: "nighttools"
 branch: agent/nighttools
 lane: next
 verified: U
+evidence: "merged via queue #2922 (commit f3de004, 2026-12-11); not verified live"
 result: "Soak launcher parametrized (tools/linuxsoak-launch.sh), night.sh/morning.sh keyed to the night state, sheet rewritten for 00:00-08:30; tests and dry runs only, not verified live."
 owns:
   - "tools/linuxsoak-launch.sh"

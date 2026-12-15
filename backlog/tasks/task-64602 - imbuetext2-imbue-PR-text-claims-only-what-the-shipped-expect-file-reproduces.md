@@ -16,6 +16,7 @@ card: "imbuetext2"
 branch: agent/imbuetext2
 lane: next
 verified: U
+evidence: "merged via queue #2955 (commit 45ec173, 2026-12-11); not verified live"
 owns:
   - "docs/upstream/drafts/imbue-staff-mods.md"
 result: "Option (b): PR text claims only the 300 shipped expect lines; wider runs labelled local; night TODO to regenerate expect files. Docs only, not verified live."

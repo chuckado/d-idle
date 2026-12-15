@@ -17,6 +17,7 @@ result: "Audit doc written; docs only, nothing live. MercAlive is set on d2d on 
 branch: agent/mercalive
 lane: next
 verified: U
+evidence: "merged via queue #2962 (commit 62b501d, 2026-12-11); not verified live"
 owns:
   - "docs/probes/merc-alive-wiring-2026-12-11.md"
 exclusive: []

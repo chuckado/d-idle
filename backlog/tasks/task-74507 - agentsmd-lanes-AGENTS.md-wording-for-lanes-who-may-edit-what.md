@@ -20,6 +20,7 @@ card: "agentsmd-lanes"
 branch: agent/agentsmd-lanes
 lane: later
 verified: U
+evidence: "merged via queue #3347 (commit d4aec5c, 2026-12-15); not verified live"
 owns:
   - "AGENTS.md"
 exclusive: []

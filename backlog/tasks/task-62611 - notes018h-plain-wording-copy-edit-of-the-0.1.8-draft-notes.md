@@ -16,6 +16,7 @@ card: "notes018h"
 branch: agent/notes018h
 lane: next
 verified: U
+evidence: "merged via queue #2942 (commit 4fd6bce, 2026-12-11); not verified live"
 owns:
   - "docs/releases/0.1.8-draft.md"
 exclusive: []

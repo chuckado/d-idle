@@ -17,6 +17,7 @@ branch: agent/barbsme2
 lane: next
 result: "Docs only: ranked change list for the held Barbarian 0.1.9 branches (w-barb019, w-barb019b, w-barb019c). Advice, nothing run live."
 verified: U
+evidence: "merged via queue #2861 (commit 2e82a7c, 2026-12-11); not verified live"
 controls: "free: advice document, nothing measured"
 owns:
   - "docs/research/barb-data-sme-review-2026-12-10.md"

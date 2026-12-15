@@ -18,6 +18,7 @@ branch: agent/councilverify
 result: "PASS WITH CHANGES: oracle rebuilt from the game's own record factory, first-join, closer, carry test and superunique test gives the same 161 rows; 1029 three-player rows match the rule; fresh d2d build: before 241, after 0, mutants 35/57/204 (+ own 57/81). Change C1: count landed flails (Loot::put returns false on no room) before closing the flail round. Offline (emulator and d2d test on the worker host), not verified live"
 lane: next
 verified: U
+evidence: "merged via queue #2891 (commit 0657444, 2026-12-11); not verified live"
 owns:
   - "docs/probes/council-rounds-verification-2026-12-11.md"
   - "docs/probes/data/councilverify/"

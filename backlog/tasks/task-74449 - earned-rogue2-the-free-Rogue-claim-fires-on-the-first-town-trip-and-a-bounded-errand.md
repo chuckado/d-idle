@@ -16,6 +16,7 @@ card: "earned-rogue2"
 branch: agent/earned-rogue2
 lane: next
 verified: U
+evidence: "merged via queue #3256 (commit eeb2545, 2026-12-14); not verified live"
 owns:
   - "internal/bot/mercclaim.go"
   - "internal/bot/mercclaim_test.go"

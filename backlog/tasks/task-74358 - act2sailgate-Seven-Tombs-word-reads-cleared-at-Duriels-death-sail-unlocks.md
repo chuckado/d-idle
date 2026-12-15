@@ -16,6 +16,7 @@ card: "act2sailgate"
 branch: agent/act2sailgate
 lane: next
 verified: U
+evidence: "merged via queue #3156 (commit 599b045, 2026-12-13); not verified live"
 owns:
   - "cmd/d2bot/task.go"
   - "cmd/d2bot/task_test.go"

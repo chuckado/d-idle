@@ -16,6 +16,7 @@ no_milestone: "docs-only research"
 branch: agent/barracksdesign
 lane: next
 verified: U
+evidence: "merged via queue #2977 (commit 1a6c7fc, 2026-12-11); not verified live"
 owns:
   - "docs/research/barracks-and-waypoints-design-2026-12-11.md"
 exclusive: []

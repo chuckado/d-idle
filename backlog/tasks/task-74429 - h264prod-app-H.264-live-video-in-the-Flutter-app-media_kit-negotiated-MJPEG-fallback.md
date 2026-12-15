@@ -16,6 +16,7 @@ no_milestone: "owner decision 2026-12-13: productionise before the RC"
 branch: agent/h264prod-app
 lane: next
 verified: U
+evidence: "merged via queue #3238 (commit 441f019, 2026-12-14); verified live"
 owns:
   - "ui/pubspec.yaml"
   - "ui/pubspec.lock"

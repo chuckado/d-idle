@@ -16,6 +16,7 @@ no_milestone: "one-off docs update"
 branch: agent/dayreport
 lane: next
 verified: U
+evidence: "merged via queue #2986 (commit 318a2af, 2026-12-11); not verified live"
 result: "docs only; one-page owner day report built from the coordinator log, main history and the PR list; nothing run live"
 owns:
   - "docs/process/day-report-2026-12-11.md"

@@ -16,6 +16,7 @@ card: "brgate"
 branch: agent/brgate
 lane: next
 verified: U
+evidence: "merged via queue #3121 (commit 0033594, 2026-12-12); not verified live"
 owns:
   - "internal/task/gate.go"
   - "internal/task/gate_test.go"

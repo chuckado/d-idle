@@ -16,6 +16,7 @@ card: "uirc2"
 branch: agent/uirc2
 lane: next
 verified: U
+evidence: "merged via queue #3218 (commit 296c253, 2026-12-13); not verified live"
 owns:
   - "docs/ui-rc.md"
   - "THIRD_PARTY.md"

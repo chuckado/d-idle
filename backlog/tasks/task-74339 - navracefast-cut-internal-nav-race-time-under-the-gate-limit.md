@@ -16,6 +16,7 @@ no_milestone: "test speedup, no behaviour change"
 branch: agent/navracefast
 lane: next
 verified: U
+evidence: "merged via queue #3136 (commit 7c56755, 2026-12-12); not verified live"
 result: "Not live. Under -race the five slowest crossing tests run the first seed (or one pair per regression group); normal build unchanged. Package -race on a loaded worker host (load 31): 651 s before, 453 s after. Mutation ExitTo returns nil fails all five."
 owns:
   - "internal/nav/transition_acts_test.go"

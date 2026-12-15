@@ -16,6 +16,7 @@ no_milestone: "night readiness check"
 branch: agent/nightready
 lane: next
 verified: U
+evidence: "merged via queue #2752 (commit a39d4ec, 2026-12-10); not verified live"
 owns:
   - "docs/probes/night-readiness-2026-12-10.md"
 exclusive: []

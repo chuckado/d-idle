@@ -16,6 +16,7 @@ card: "roamloop"
 branch: agent/roamloop
 lane: next
 verified: U
+evidence: "merged via queue #2938 (commit 9fa36a5, 2026-12-11); not verified live"
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/loop.go"

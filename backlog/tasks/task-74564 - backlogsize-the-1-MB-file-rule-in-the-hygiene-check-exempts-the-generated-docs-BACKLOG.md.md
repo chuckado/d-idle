@@ -17,6 +17,7 @@ no_milestone: "blocks every merge: main docs/BACKLOG.md is 1048480 bytes, limit 
 branch: agent/backlogsize
 lane: now
 verified: U
+evidence: "merged via queue #3344 (commit 2a2c834, 2026-12-15); not verified live"
 result: "check.sh exempts only docs/BACKLOG.md via size_exempt(); test_checksize.sh proves it. Not verified live: no real >1 MB merge exercised. test_checksize.sh is not wired into tools/ci/scripts.sh (not in owns)."
 owns:
   - "tools/ci/check.sh"

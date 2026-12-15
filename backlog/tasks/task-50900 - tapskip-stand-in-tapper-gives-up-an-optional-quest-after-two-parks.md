@@ -16,6 +16,7 @@ card: "tapskip"
 branch: agent/w-tapskip
 lane: next
 verified: U
+evidence: "merged via queue #2837 (commit 93408ca, 2026-12-11); not verified live"
 result: "Harness only (cmd/d2scenario). Tapper gives up a kind-optional quest (data/questboard) after 2 Stop parks, logs tap: skipped optional quest NAME after N parks; required quests keep the 8-stop limit. TestTapperGivesUpAnOptionalQuestAfterTwoParks FAILS on the old tapper (after the second park the optional quest must stay untapped: start malus); TestTapperKeepsRetryingARequiredQuestToTheLimit is a regression guard and passes on both. Rearm and parked-head tests moved to required quests. Not verified live."
 owns:
   - "cmd/d2scenario/tap.go"

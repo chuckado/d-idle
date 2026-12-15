@@ -16,6 +16,7 @@ card: "potionq"
 branch: agent/potionq
 lane: next
 verified: U
+evidence: "merged via queue #2983 (commit 396fc73, 2026-12-11); not verified live"
 owns:
   - "docs/probes/potion-open-questions-2026-12-11.md"
 exclusive: []

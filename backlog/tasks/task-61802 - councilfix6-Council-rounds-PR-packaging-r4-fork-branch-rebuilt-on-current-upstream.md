@@ -16,6 +16,7 @@ no_milestone: "upstream PR candidate packaging"
 branch: agent/councilfix6
 lane: next
 verified: U
+evidence: "merged via queue #2935 (commit 47799fa, 2026-12-11); not verified live"
 result: "fork didle/council-rounds-pr4 tip 6f4926c36 (private remote), base fb5e7f041, commits test/oracle/fix; test_council_rounds 211 rows 0 mismatches at the tip, 353 on the parent; pr_guard clean; oracle script not re-run; offline, not verified live"
 owns:
   - "docs/upstream/drafts/council-rounds.md"

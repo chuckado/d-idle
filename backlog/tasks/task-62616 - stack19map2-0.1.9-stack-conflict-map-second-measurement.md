@@ -16,6 +16,7 @@ no_milestone: "docs only"
 branch: agent/stack19map2
 lane: next
 verified: U
+evidence: "merged via queue #2948 (commit 60e35a1, 2026-12-11); not verified live"
 result: "Second read-only merge-tree and apply-check measurement on main 5a91c7853: same 4 conflicts, none new, none resolved; not verified live."
 owns:
   - "docs/process/stack-0.1.9-conflict-map-2026-12-11b.md"

@@ -16,6 +16,7 @@ card: "softarm"
 branch: agent/softarm
 lane: next
 verified: U
+evidence: "merged via queue #3073 (commit 8e513f9, 2026-12-12); not verified live"
 owns:
   - "docs/research/softened-arm-experiment-2026-12-12.md"
 exclusive: []

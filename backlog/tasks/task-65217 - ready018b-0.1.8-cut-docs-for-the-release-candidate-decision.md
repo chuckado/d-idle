@@ -16,6 +16,7 @@ no_milestone: "one-off docs update"
 branch: agent/ready018b
 lane: next
 verified: U
+evidence: "merged via queue #2975 (commit 2ede1a6, 2026-12-11); not verified live"
 result: "docs only; 0.1.8 cut as rc, rc command list, pre-cut merge list; nothing run live"
 owns:
   - "docs/process/cut-0.1.8-readiness-2026-12-11.md"

@@ -16,6 +16,7 @@ no_milestone: "owner follow-up to the slintmac and fluttermac spikes, console un
 branch: agent/macrerun
 lane: next
 verified: U
+evidence: "merged via queue #2843 (commit fe7a916, 2026-12-11); not verified live"
 owns:
   - "experiments/slint-mac/**"
   - "experiments/flutter-mac/**"

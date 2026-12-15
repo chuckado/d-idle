@@ -19,6 +19,7 @@ card: "lanemanifest"
 branch: agent/lanemanifest
 lane: next
 verified: U
+evidence: "merged via queue #3271 (commit 69b4b25, 2026-12-14); not verified live"
 owns:
   - "tools/lanes/"
   - "tools/ci/check.sh"

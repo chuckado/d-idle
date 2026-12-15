@@ -16,6 +16,7 @@ no_milestone: "CI flake fix"
 branch: agent/cleanupfix
 lane: next
 verified: U
+evidence: "merged via queue #3005 (commit 8f172f1, 2026-12-11); not verified live"
 result: "ladderRig.Wait now joins the session recorder, Pacts and ETHER loops; funwire, hallwire, proposewire and the currency rig create dirs first and stop plus Wait after. TestRigWaitJoinsEtherLoop fails without the join. Pacts and session loops joined by the same pattern, no own proof (2 s tick). Not verified live."
 owns:
   - "cmd/d2bot/"

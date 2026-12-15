@@ -16,6 +16,7 @@ no_milestone: "research picture set for the native UI decision"
 branch: agent/uipics
 lane: next
 verified: U
+evidence: "merged via queue #2794 (commit f5fdd1b, 2026-12-11); not verified live"
 owns:
   - "docs/research/ui-side-by-side-2026-12-10.md"
   - "docs/research/data/ui-sidebyside-live.png"

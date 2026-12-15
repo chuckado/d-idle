@@ -16,6 +16,7 @@ no_milestone: "test-only review support"
 branch: agent/extractsec
 lane: next
 verified: U
+evidence: "merged via queue #3029 (commit 875d003, 2026-12-12); not verified live"
 owns:
   - "internal/didleupdate/extract_links_adv_test.go"
 exclusive: []

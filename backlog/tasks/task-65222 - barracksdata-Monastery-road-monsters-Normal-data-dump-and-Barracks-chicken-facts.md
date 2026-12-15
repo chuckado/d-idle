@@ -16,6 +16,7 @@ no_milestone: "docs-only research"
 branch: agent/barracksdata
 lane: next
 verified: U
+evidence: "merged via queue #2982 (commit 501ba21, 2026-12-11); not verified live"
 owns:
   - "docs/sme/monastery-road-monsters-normal-2026-12-11.md"
 exclusive: []

@@ -16,6 +16,7 @@ no_milestone: "UI polish after the 2026-12-13 window run"
 branch: agent/uivault
 lane: next
 verified: U
+evidence: "merged via queue #3205 (commit ab3347c, 2026-12-13); not verified live"
 result: "Squares: fixture viewer serves art only with a Referer fx variant and fixture rows carry no art or tabs (docs/ui-vault.md); app auth and key rule are fine. Vault now draws tab grid with footprints, art, no-art look, miss retry. Verified on the lab Mac in tests and goldens (not live, no real bot)."
 owns:
   - "ui/lib/panels/vault.dart"

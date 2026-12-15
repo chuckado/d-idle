@@ -16,6 +16,7 @@ card: "act2m4"
 branch: agent/act2m4
 lane: next
 verified: U
+evidence: "merged via queue #2694 (commit 68f6642, 2026-12-10); not verified live"
 owns:
   - "docs/probes/act2-earned-m4-2026-12-10.md"
 exclusive: []

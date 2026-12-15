@@ -16,6 +16,7 @@ card: "lifegate"
 branch: "agent/lifegate"
 lane: next
 verified: U
+evidence: "merged via queue #2953 (commit dadaf9e, 2026-12-11); not verified live"
 owns:
   - "docs/research/band-life-gate-prior-art-2026-12-11.md"
 exclusive: []

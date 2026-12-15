@@ -17,6 +17,7 @@ branch: agent/cfgscope
 result: "docs/research/config-scope-2026-12-10.md: verdict reshaped. Do not widen the config hash (covers 96 of 247 embedded data files and no Go; half the cited misses are Go only); add a separate shipped-closure digest (TASK-32632 shipdigest) and one tested precedence table (TASK-32633 cfgorder); gate-owner registry is an inventory, knob deletion deferred. Found: the app hash depends on the caller environment (D2BOT_RUN). Docs and cards only, nothing verified live, no behaviour change."
 lane: now
 verified: U
+evidence: "merged via queue #2708 (commit 6632118, 2026-12-10); verified live"
 owns:
   - "docs/research/config-scope-2026-12-10.md"
   - "backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md"

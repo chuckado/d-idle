@@ -16,6 +16,7 @@ card: "leanloop"
 branch: agent/leanloop
 lane: next
 verified: U
+evidence: "merged via queue #2928 (commit a0bce2c, 2026-12-11); not verified live"
 owns:
   - "internal/bot/resource.go"
   - "internal/bot/povertyfarm.go"

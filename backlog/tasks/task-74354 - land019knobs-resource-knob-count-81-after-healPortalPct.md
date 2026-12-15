@@ -16,6 +16,7 @@ no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
 branch: agent/land019-p6
 lane: next
 verified: U
+evidence: "merged via queue #3160 (commit 2ca3afb, 2026-12-13); not verified live"
 owns:
   - "cmd/d2bot/resource_test.go"
 exclusive: []

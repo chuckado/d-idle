@@ -16,6 +16,7 @@ no_milestone: "docs-only night sheet"
 branch: agent/palnight
 lane: next
 verified: U
+evidence: "merged via queue #3056 (commit d05220e, 2026-12-12); not verified live"
 result: "Docs only, not run live. Sheet with drain line (ANDY_NEED_PAL=500 not 510, found by dry run), 4-slot proposal (6 cannot stay under load 6), readouts, outcomes."
 owns:
   - "docs/process/night-paladin-sheet-2026-12-12.md"

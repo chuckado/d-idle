@@ -17,6 +17,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, paralle
 branch: agent/uishell
 lane: next
 verified: U
+evidence: "merged via queue #3047 (commit e5cb6c1, 2026-12-12); not verified live"
 owns:
   - "ui/lib/app.dart"
   - "ui/lib/panels/shell.dart"

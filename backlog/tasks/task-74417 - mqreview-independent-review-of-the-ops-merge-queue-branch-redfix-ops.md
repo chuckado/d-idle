@@ -16,6 +16,7 @@ no_milestone: "one-off review document of an ops-repo branch"
 branch: agent/mqreview
 lane: next
 verified: U
+evidence: "merged via queue #3227 (commit ed1ef09, 2026-12-14); verified live"
 owns:
   - "docs/research/merge-queue-review-2026-12-13.md"
 exclusive: []

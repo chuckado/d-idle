@@ -16,6 +16,7 @@ no_milestone: "owner decided Flutter 2026-12-10; native UI week one"
 branch: agent/uihealth
 lane: next
 verified: U
+evidence: "merged via queue #3125 (commit 7988cda, 2026-12-12); not verified live"
 result: "Live health strip (five lights from /api/glance health.*; resists, defense, damage from /api/hero stats when present); 5 widget tests; mac.sh check exit 0 (163 tests, format 0 changed, No issues found); 7 goldens regenerated on the Mac. Not run against the live bot."
 owns:
   - "ui/lib/panels/health_strip.dart"

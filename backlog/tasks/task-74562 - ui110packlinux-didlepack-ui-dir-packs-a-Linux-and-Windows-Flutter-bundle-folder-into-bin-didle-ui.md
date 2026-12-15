@@ -17,6 +17,7 @@ no_milestone: "0.1.10 UI in the downloads (owner decision 2026-12-14), plan card
 branch: agent/packlinux
 lane: now
 verified: U
+evidence: "merged via queue #3342 (commit d45846a, 2026-12-15); not verified live"
 result: "merged, not verified live; no real UI build was packed. Fake Flutter folders only: linux tar and windows zip pack and extract through the updater extractor, exec bit kept, symlink and missing-binary refusals."
 owns:
   - "cmd/didlepack/"

@@ -16,6 +16,7 @@ card: "reportutc"
 branch: agent/reportutc
 lane: next
 verified: U
+evidence: "merged via queue #3065 (commit 86c4394, 2026-12-12); not verified live"
 owns:
   - "tools/darklaunch/report.py"
   - "tools/darklaunch/test_check.py"

@@ -16,6 +16,7 @@ no_milestone: "docs-only analysis of the 2026-12-10 recert drain"
 branch: agent/timebudget
 lane: next
 verified: U
+evidence: "merged via queue #3006 (commit e6b5f9c, 2026-12-11); not verified live"
 owns:
   - "docs/probes/recert-time-budget-2026-12-11.md"
 exclusive: []

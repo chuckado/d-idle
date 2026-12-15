@@ -16,6 +16,7 @@ no_milestone: "ui RC track"
 branch: agent/uiact
 lane: next
 verified: U
+evidence: "merged via queue #3182 (commit 2ca79be, 2026-12-13); not verified live"
 owns:
   - "ui/lib/panels/orders.dart"
   - "ui/lib/panels/quests.dart"

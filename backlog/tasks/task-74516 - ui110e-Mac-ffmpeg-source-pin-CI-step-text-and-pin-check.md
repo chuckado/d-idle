@@ -16,6 +16,7 @@ no_milestone: "ui 0.1.10 packaging side task"
 branch: agent/ui110e
 lane: next
 verified: U
+evidence: "merged via queue #3292 (commit 0801bdd, 2026-12-15); not verified live"
 owns:
   - "release/macos/ffmpeg.manifest"
   - "tools/ffmpeg-pin-check.sh"

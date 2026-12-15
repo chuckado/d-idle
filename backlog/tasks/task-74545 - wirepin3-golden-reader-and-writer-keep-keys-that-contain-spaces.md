@@ -17,6 +17,7 @@ card: "wirepin3"
 branch: agent/wirepin3
 lane: next
 verified: U
+evidence: "merged via queue #3326 (commit e40019d, 2026-12-15); not verified live"
 owns:
   - "internal/watch/contract_test.go"
   - "internal/watch/testdata/contract/"

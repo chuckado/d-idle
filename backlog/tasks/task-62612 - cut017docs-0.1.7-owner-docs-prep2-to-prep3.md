@@ -17,6 +17,7 @@ no_milestone: "docs-only cut 0.1.7 owner checklist fix"
 branch: agent/prep3docs
 lane: next
 verified: U
+evidence: "merged via queue #2944 (commit 6b5a6a1, 2026-12-11); not verified live"
 owns:
   - "docs/process/cut-0.1.7-final-steps-2026-12-11.md"
   - "docs/process/cut-0.1.7-waivers-2026-12-11.md"

@@ -16,6 +16,7 @@ no_milestone: "follow-up of decomp63"
 branch: agent/radfix
 lane: next
 verified: U
+evidence: "merged via queue #2915 (commit 15334a0, 2026-12-11); not verified live"
 owns:
   - "internal/boss/act2.go"
   - "internal/quest/act2.go"

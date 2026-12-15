@@ -16,6 +16,7 @@ card: "drillsteps"
 branch: agent/drillsteps
 lane: next
 verified: U
+evidence: "merged via queue #2858 (commit 92a1d85, 2026-12-11); not verified live"
 result: "Owner steps for installing 0.1.5 on the Neo, throwaway-data path recommended; docs only, not verified on a Neo."
 owns:
   - "docs/process/update-drill-neo-install-steps-2026-12-10.md"

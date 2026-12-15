@@ -16,6 +16,7 @@ card: "workerplan"
 branch: "agent/workerplan"
 lane: next
 verified: U
+evidence: "merged via queue #2929 (commit fafaceb, 2026-12-11); not verified live"
 owns:
   - "docs/process/worker-restart-plan-2026-12-11.md"
 exclusive: []

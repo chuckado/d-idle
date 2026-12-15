@@ -16,6 +16,7 @@ no_milestone: "tooling follow-up"
 branch: agent/soakfreeze
 lane: next
 verified: U
+evidence: "merged via queue #2939 (commit 288e888, 2026-12-11); not verified live"
 owns:
   - "tools/soakvclock.sh"
   - "tools/soakvclock_test.sh"

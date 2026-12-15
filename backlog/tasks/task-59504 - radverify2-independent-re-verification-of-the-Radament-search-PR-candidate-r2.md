@@ -17,6 +17,7 @@ no_milestone: "docs-only verification"
 branch: agent/radverify2
 lane: next
 verified: U
+evidence: "merged via queue #2920 (commit 0c310f5, 2026-12-11); not verified live"
 owns:
   - "docs/probes/radament-search-reverification-2026-12-11.md"
 exclusive: []

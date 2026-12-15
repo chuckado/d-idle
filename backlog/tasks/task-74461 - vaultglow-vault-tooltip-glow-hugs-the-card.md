@@ -16,6 +16,7 @@ no_milestone: "small UI bug fix"
 branch: agent/vaultglow
 lane: next
 verified: U
+evidence: "merged via queue #3279 (commit 6f5f2e3, 2026-12-15); not verified live"
 owns:
   - "ui/lib/panels/vault.dart"
   - "ui/test/vault_tip_glow_test.dart"

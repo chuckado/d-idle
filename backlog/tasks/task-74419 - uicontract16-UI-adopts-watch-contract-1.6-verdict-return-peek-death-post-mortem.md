@@ -16,6 +16,7 @@ no_milestone: "follow-up to the watch contract 1.6 card"
 branch: agent/uicontract16
 lane: next
 verified: U
+evidence: "merged via queue #3222 (commit b89d713, 2026-12-14); not verified live"
 result: "Contract 1.6 adopted: client 1.6, server verdict with 1.5 fallback, return peek, deathRecords post-mortem in Away. mac.sh check green (format, analyze, 372 tests); no live bot run."
 owns:
   - "ui/lib/data/client.dart"

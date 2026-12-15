@@ -16,6 +16,7 @@ card: "den-of-evil-arm"
 branch: agent/denarm
 lane: next
 verified: U
+evidence: "merged via queue #3069 (commit aab7736, 2026-12-12); not verified live"
 owns:
   - "docs/probes/den-of-evil-arm-2026-12-12.md"
 exclusive: []

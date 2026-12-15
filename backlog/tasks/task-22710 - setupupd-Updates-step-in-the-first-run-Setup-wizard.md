@@ -17,6 +17,7 @@ branch: agent/setupupd
 lane: next
 wireframe: n/a
 verified: U
+evidence: "merged via queue #2520 (commit b877a74, 2026-12-08); not verified live"
 result: "Setup wizard has a sixth step 'Updates' before softcore/hardcore: plain words (GitHub sees address and version, off by default, checks once a day, skip keeps it off), an unchecked switch 'Check for updates when d.idle starts' (same server state as Settings: GET /api/update/settings, POST /api/update/setting) and a Check now button. Update client and defaults untouched. Node DOM-stub test, uishots fixtures and setupcheck extended. go test ./internal/watch and tools/uishots pass; pagechecks.sh passes (setupcheck both classes, 390 and 1280 px); not viewed by a person."
 owns:
   - "internal/watch/web/characters.js"

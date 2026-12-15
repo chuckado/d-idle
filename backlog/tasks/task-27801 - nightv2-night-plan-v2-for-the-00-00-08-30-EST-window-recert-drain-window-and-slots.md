@@ -16,6 +16,7 @@ no_milestone: "owner decision 2026-12-10: new night window"
 branch: agent/nightv2
 lane: next
 verified: U
+evidence: "merged via queue #2674 (commit c99cbbe, 2026-12-10); not verified live"
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/bossarena.sh"

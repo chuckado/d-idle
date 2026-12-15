@@ -16,6 +16,7 @@ no_milestone: "owner cap fix for 0.1.9"
 branch: agent/land019-p2
 lane: later
 verified: U
+evidence: "merged via queue #3152 (commit 2785bcf, 2026-12-13); not verified live"
 result: "buildfile.Expand defers a point above the game.exe cap (plandata.SkillCapClvl, also used by the B8 lint) to the first legal level, no pull-forward, honours after-gates and prerequisites. Druid fire guide and poison nova goal-file row equality un-skipped (old Expand failed both: rows differ from the goal file expansion); their tables re-tagged/reordered inside rows only (cumulative skill levels identical). effcfg --app a8b1369c3e0e -> 9ccf1f068457 (table rows feed the hash). Frenzy goal-file check and the agency round trip skip tables the lint still finds above the cap. Not verified live. HELD for 0.1.9."
 owns:
   - "internal/buildfile/"

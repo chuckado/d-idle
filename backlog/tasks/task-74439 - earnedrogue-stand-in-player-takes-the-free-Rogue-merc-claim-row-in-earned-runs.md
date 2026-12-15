@@ -16,6 +16,7 @@ card: "earnedrogue"
 branch: agent/earned-rogue
 lane: next
 verified: U
+evidence: "merged via queue #3248 (commit 8f35972, 2026-12-14); not verified live"
 owns:
   - "cmd/d2scenario/tapmerc.go"
   - "cmd/d2scenario/tap.go"

@@ -18,6 +18,7 @@ branch: agent/councilfix
 result: "C1-C5 applied on fork branch didle/council-rounds-pr2 (landed flails close the flail round; dead Death fields dropped; text fixes in the draft). d2d test_council_rounds on 211 rows (161 original + 47 cursor-flail + 3 noland rows from the reviewer's oracle, re-run here): parent 353 mismatching deaths, earlier revision 9, now 0. Offline (emulator and d2d test on the worker host), not verified live; re-verification requested"
 lane: next
 verified: U
+evidence: "merged via queue #2898 (commit c48a918, 2026-12-11); not verified live"
 owns:
   - "docs/upstream/drafts/council-rounds.md"
   - "docs/research/prnext3-council-rounds-2026-12-11.md"

@@ -16,6 +16,7 @@ card: "flutterplugin"
 branch: agent/flutterplugin
 lane: next
 verified: U
+evidence: "merged via queue #3208 (commit dd0f861, 2026-12-13); not verified live"
 owns:
   - "docs/research/flutter-agent-tooling-2026-12-13.md"
 exclusive: []

@@ -17,6 +17,7 @@ branch: agent/uimarionette
 result: "marionette_flutter 1.0.0 dev dep + debug entrypoint, absent from release (V); MCP server user-scope over ssh stdio to the lab Mac (V); works on custom-painted UI via keys and text, not vault-place keys (V). Verified live on the lab Mac fixture app; docs/research/marionette-trial-2026-12-13.md"
 lane: next
 verified: U
+evidence: "merged via queue #3209 (commit fa938fa, 2026-12-13); verified live"
 owns:
   - "ui/pubspec.yaml"
   - "ui/pubspec.lock"

@@ -16,6 +16,7 @@ no_milestone: "owner decision 2026-12-11"
 branch: agent/quiet-pub
 lane: next
 verified: U
+evidence: "merged via queue #2981 (commit af6ba0a, 2026-12-11); not verified live"
 owns:
   - "tools/gaming-mode"
   - "tools/gaming-mode_test.sh"

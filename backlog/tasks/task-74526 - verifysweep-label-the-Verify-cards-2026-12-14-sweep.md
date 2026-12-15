@@ -17,6 +17,7 @@ no_milestone: "board sweep"
 branch: agent/verifysweep
 lane: next
 verified: U
+evidence: "merged via queue #3307 (commit 17bc1db, 2026-12-15); not verified live"
 result: "Applied verify_sweep.py: 50 cards labelled unverified-live, 196 merged-not-verified; 138 docs cards (class c) and 52 verified-live (class b) untouched. Offline, not verified live."
 owns:
   - "backlog/tasks/"

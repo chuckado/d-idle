@@ -16,6 +16,7 @@ card: "finalsteps"
 branch: agent/finalsteps
 lane: next
 verified: U
+evidence: "merged via queue #2910 (commit 283616d, 2026-12-11); not verified live"
 owns:
   - "docs/process/cut-0.1.7-final-steps-2026-12-11.md"
 exclusive: []

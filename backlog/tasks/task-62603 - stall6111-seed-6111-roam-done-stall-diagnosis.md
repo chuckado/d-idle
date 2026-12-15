@@ -16,6 +16,7 @@ card: "stall6111"
 branch: agent/stall6111
 lane: next
 verified: U
+evidence: "merged via queue #2976 (commit c0ac889, 2026-12-11); not verified live"
 result: "Diagnosis doc: bot no-sleep loop (stale farm.pending under recovery, UNVERIFIED in detail), not harness; offline repro and fix proposed; not verified live."
 owns:
   - "docs/probes/seed-6111-roam-done-stall-2026-12-11.md"

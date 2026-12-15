@@ -16,6 +16,7 @@ no_milestone: "follows apiadd (TASK-55901)"
 branch: agent/w-apiadd2
 lane: next
 verified: U
+evidence: "merged via queue #2908 (commit 4c485bb, 2026-12-11); not verified live"
 result: "Additive only, contract 1.2: SSE topics vault, quests, alerts (probes), /api/log seq and since, engine block on /api/characters and /api/config, item-choice words in /api/quests words, shape goldens, docs/watch-api.md (query, kinds, codes, formatting) with code-walk tests. A9 skipped (owner-visible). Offline only, not verified live. Red on origin/main at RUNTIME (the new tests compile there, run in a throwaway worktree): TestSSEAlertsTopic, TestSSEVaultTopic, TestSSEQuestsTopic (no change event named the alerts/vault/quests topic), TestLogRowsCarryASeqCursor (no seq on the log), TestQuestChoiceWordsMatchThePage (strip head empty, words.choices null), TestDocNeedsKinds, TestDocRefusalCodes, TestDocVaultQueryParams (no docs/watch-api.md), TestGoldenViews (config differs: contract 1.2) and TestCharactersGoldens list-switching (engine block). Green on base by design: shape goldens, engine-absent check."
 owns:
   - "internal/watch"

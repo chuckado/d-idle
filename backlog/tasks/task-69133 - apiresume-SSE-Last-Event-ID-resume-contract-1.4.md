@@ -17,6 +17,7 @@ result: "SSE honours Last-Event-ID or ?since= (replay, resumed or gap flag on he
 branch: agent/apiresume
 lane: next
 verified: U
+evidence: "merged via queue #3045 (commit cea17a3, 2026-12-12); not verified live"
 owns:
   - "internal/watch/hub.go"
   - "internal/watch/http_view.go"

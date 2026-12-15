@@ -16,6 +16,7 @@ card: "paladinplan"
 branch: agent/paladinplan
 lane: next
 verified: U
+evidence: "merged via queue #2969 (commit 60207b2, 2026-12-11); not verified live"
 owns:
   - "docs/process/paladin-recert-plan-2026-12-11.md"
 exclusive: []

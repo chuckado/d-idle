@@ -16,6 +16,7 @@ card: "arrivalcrowd"
 no_milestone: "neo incident follow-up"
 lane: next
 verified: U
+evidence: "merged via queue #3095 (commit 4f39c50, 2026-12-12); not verified live"
 owns:
   - "docs/research/arrivalcrowd-2026-12-05.md"
 exclusive: []

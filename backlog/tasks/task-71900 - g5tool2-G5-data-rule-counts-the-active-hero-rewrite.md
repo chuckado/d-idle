@@ -16,6 +16,7 @@ no_milestone: "owner-approved gate tool fix"
 branch: agent/g5tool
 lane: next
 verified: U
+evidence: "merged via queue #3054 (commit 3f03cf1, 2026-12-12); not verified live"
 result: "New data rule in tools/updatedrill-evidence.sh with tests (bash tools/updatedrill-evidence_test.sh passes); run on the saved Neo paste gives GATE G5: MET. Offline only, not verified live."
 owns:
   - "tools/updatedrill-evidence.sh"

@@ -16,6 +16,7 @@ no_milestone: "follow-up of buildlint, decomp71 finding"
 branch: agent/buildlint8
 lane: next
 verified: U
+evidence: "merged via queue #2744 (commit 976785b, 2026-12-10); not verified live"
 result: "B8, B9, B10 added, B5 hardened; findings allowlisted; offline, not live"
 owns:
   - "internal/buildlint/"

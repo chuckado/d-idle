@@ -17,6 +17,7 @@ no_milestone: "ops lane chore"
 branch: agent/wirechecksize
 lane: next
 verified: U
+evidence: "merged via queue #3345 (commit c33713e, 2026-12-15); not verified live"
 owns:
   - "tools/ci/scripts.sh"
   - "tools/ci/test_checksize.sh"

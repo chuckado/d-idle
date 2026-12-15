@@ -16,6 +16,7 @@ card: "apifields"
 branch: agent/apifields
 lane: next
 verified: U
+evidence: "merged via queue #3090 (commit 68b2529, 2026-12-12); not verified live"
 result: "GET /api/update/status gains channel (stable or rc, bundle updater), contract 1.5, additive. dataDir deliberately NOT exposed (home path on a LAN endpoint). Offline tests only, not verified live."
 owns:
   - "internal/selfupdate/engine.go"
