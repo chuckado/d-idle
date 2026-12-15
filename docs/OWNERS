@@ -353,7 +353,6 @@ docs/liveruns-checks.md  pro-runner  durielhp
 docs/merc-revive.md  credit-runner  mercplayer
 docs/merc-wire.md  credit-runner  mercplayer
 docs/nav-transitions.md  credit-runner  navexec
-docs/plan/data/build-necromancer_summoner_normal30.json  credit-runner  necrotag
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
@@ -883,7 +882,6 @@ internal/plandata/actgates.go  credit-runner  w-barb019d
 internal/plandata/actgates.json  credit-runner  w-barb019d
 internal/plandata/actgates_test.go  credit-runner  w-barb019d
 internal/plandata/build-barbarian_melee_normal30.json  credit-runner  w-barb019d
-internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  necrotag
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/plandata/farmband.go  credit-runner  past30b
 internal/plandata/farmband.json  credit-runner  past30b

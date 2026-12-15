@@ -300,7 +300,6 @@
 | mercfeed | proposed | - | `docs/probes/andariel-merc-feed-2026-12.md` | - |
 | stageportalfix | proposed | - | `cmd/d2bot/bossstage.go`<br>`cmd/d2bot/bossstage_test.go`<br>`cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/boss.go`<br>`internal/boss/types.go`<br>`internal/boss/encounter.go`<br>`internal/town/chores.go`<br>`internal/town/shop.go`<br>`internal/boss/stagecasts_test.go`<br>`internal/town/stagescroll_test.go`<br>`cmd/d2drill/portal_copy.go` | - |
 | mercfeedfix | proposed | - | `internal/combat/mercfield.go`<br>`internal/combat/mercfield_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/d2dcombat/rig_test.go` | - |
-| necrotag | proposed | - | `internal/plandata/build-necromancer_summoner_normal30.json`<br>`docs/plan/data/build-necromancer_summoner_normal30.json` | - |
 | hangulcheck | proposed | - | `tools/ui-ci-check.sh`<br>`tools/ui-ci-check_test.sh` | - |
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinship | proposed | - | `release/gates.json` | - |
