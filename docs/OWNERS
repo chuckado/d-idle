@@ -1020,10 +1020,7 @@ tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
 tools/ci/  credit-runner  dlv-cleanup
-tools/ci/check.sh  credit-runner  areascheck
 tools/ci/check.sh  credit-runner  backlogsize
-tools/ci/scripts.sh  credit-runner  lanelinktest
-tools/ci/test_areascheck.sh  credit-runner  areascheck
 tools/ci/test_checksize.sh  credit-runner  backlogsize
 tools/ci/ui-gates.sh  credit-runner  uigates
 tools/d2dslot.sh  live-agent  maclab
