@@ -1,10 +1,11 @@
 ---
 id: TASK-62606
 title: 'soakfreeze: virtual-clock freeze check in the Linux soak sampler'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:09:00Z'
+updated_date: '2026-12-15T21:01:00Z'
 labels:
   - ops
   - chore

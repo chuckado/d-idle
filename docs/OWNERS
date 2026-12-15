@@ -1770,9 +1770,7 @@ tools/lib/portable.sh  credit-runner  portable
 tools/lib/portable.sh  credit-runner  portable2
 tools/lib/portable_test.sh  credit-runner  portable
 tools/lib/portable_test.sh  credit-runner  portable2
-tools/linuxsoak-gate-evidence.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
-tools/linuxsoak-gate-evidence_test.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/linuxsoak-launch.sh  credit-runner  portable
 tools/linuxsoak-launch.sh  credit-runner  portable2
@@ -1794,7 +1792,6 @@ tools/macsoak-gate-evidence.sh  pro-runner  g3prep
 tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
 tools/macsoak.sh  credit-runner  earnedrogue
 tools/macsoak.sh  credit-runner  macdeploy
-tools/macsoak.sh  credit-runner  soakfreeze
 tools/macsoak.sh  credit-runner  soakmerc
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak_test.sh  credit-runner  soakmerc
@@ -1939,8 +1936,6 @@ tools/provingground/scenarios/tiers.json  live-agent  slgear
 tools/provingground/stallwatch.sh  credit-runner  portable
 tools/provingground/stallwatch_test.sh  credit-runner  portable
 tools/provingground/testdata/rowmetrics  credit-runner  rowmetrics
-tools/soakvclock.sh  credit-runner  soakfreeze
-tools/soakvclock_test.sh  credit-runner  soakfreeze
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
