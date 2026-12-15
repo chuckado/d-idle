@@ -1,10 +1,11 @@
 ---
 id: TASK-74528
 title: 'closec: close Verify sweep class-c research cards'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:10:00Z'
+updated_date: '2026-12-15T04:25:00Z'
 labels:
   - ops
   - chore
