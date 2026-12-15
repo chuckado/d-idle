@@ -23,7 +23,7 @@ owns:
   - "internal/plandata/"
 exclusive: []
 contracts: []
-result: "dropped the Leap Attack move row from the default barbarian profile (smaller than a -v2 table, no freshBuild wiring, Freeze holds a second weapon; the frenzy and whirlwind builds keep their rows); box 2 waits for the test patch (tests outside owns); merged, not verified live"
+result: "dropped the Leap Attack move row from the default barbarian profile (smaller than a -v2 table, no freshBuild wiring, Freeze holds a second weapon; the frenzy and whirlwind builds keep their rows); merged, not verified live"
 ---
 
 ## Description
@@ -35,5 +35,5 @@ Why: research T3b (docs/research/default-tables-five-classes-2026-12.md). The se
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 the Barbarian profile has no move row for a skill the table never buys (buy Leap Attack in a -v2 table, or drop the row; say which and why)
-- [ ] #2 tablecover test passes
+- [x] #2 tablecover test passes
 <!-- AC:END -->
