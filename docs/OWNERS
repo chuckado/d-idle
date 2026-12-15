@@ -1005,7 +1005,6 @@ internal/boss/act2.go  pro-runner  durielhp
 internal/boss/act2_test.go  pro-runner  durielhp
 internal/boss/act3.go  credit-runner  w-act3
 internal/boss/act3_test.go  credit-runner  w-act3
-internal/boss/act45.go  credit-runner  wstairs
 internal/boss/anchorwalk_test.go  credit-runner  act2fixes
 internal/boss/anchorwalk_test.go  credit-runner  act2summoner
 internal/boss/boss_test.go  credit-runner  earnedreflex
@@ -1030,8 +1029,6 @@ internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  earnedreflex
 internal/boss/run.go  credit-runner  townbuycure
 internal/boss/stagecasts_test.go  credit-runner  stageportalfix
-internal/boss/summit.go  credit-runner  wstairs
-internal/boss/summit_test.go  credit-runner  wstairs
 internal/boss/types.go  credit-runner  stageportalfix
 internal/boss/wire_test.go  credit-runner  earnedreflex
 internal/boss/yield_test.go  credit-runner  andfix
