@@ -1,11 +1,13 @@
 ---
 id: TASK-1731
-title: 'monfid2: static fidelity audit of every Act 2 monster class (Normal) against game.exe'
-status: To Do
+title: >-
+  monfid2: static fidelity audit of every Act 2 monster class (Normal) against
+  game.exe
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:30:00Z'
-updated_date: '2026-12-04T19:30:00Z'
+updated_date: '2026-12-15T21:18:00Z'
 labels:
   - d2d
   - research
