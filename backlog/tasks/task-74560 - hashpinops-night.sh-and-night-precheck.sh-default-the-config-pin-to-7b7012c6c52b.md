@@ -24,6 +24,8 @@ owns:
   - "tools/night-precheck_test.sh"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "the 3 night_test drain cases fail only while a live andyrecert drain is registered on this box; re-run when it ends"
 result: "text/config only, nothing verified live; NIGHT_CFG and PC_CFG defaults set to 7b7012c6c52b (effcfg printed 7b7012c6c52b); the pin and precheck-config cases pass, the 3 night_test drain cases (drain stale, tree clean, tree dirty) fail here only because a live andyrecert drain is registered on this box; re-run when it ends. AC #1 left unticked until that re-run passes."
 ---
 
