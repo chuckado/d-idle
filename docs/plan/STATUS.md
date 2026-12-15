@@ -251,7 +251,6 @@
 | potionA | proposed | - | `internal/resource/town.go`<br>`internal/resource/tuning.go`<br>`internal/resource/policy_test.go`<br>`internal/env/tuning_resource.go`<br>`docs/knobs.md`<br>`docs/resource.md` | - |
 | uiquests | proposed | - | `ui/lib/panels/quests.dart`<br>`ui/test/quests_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_test.dart` | - |
 | uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
-| softarm | proposed | - | `docs/research/softened-arm-experiment-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
