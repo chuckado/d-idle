@@ -1,10 +1,11 @@
 ---
 id: TASK-74396
 title: 'uiprinc: audit the d.idle app against the UI principles proposal'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T20:52:00Z'
+updated_date: '2026-12-15T21:26:00Z'
 labels:
   - docs
   - research
