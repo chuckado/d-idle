@@ -2211,7 +2211,9 @@ tools/soakvclock_test.sh  credit-runner  soakfreeze
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
+tools/ui-ci-check.sh  credit-runner  hangulcheck
 tools/ui-ci-check.sh  credit-runner  ui110-pins
+tools/ui-ci-check_test.sh  credit-runner  hangulcheck
 tools/ui-ci-check_test.sh  credit-runner  ui110-pins
 tools/uishots/  credit-runner  uifixture
 tools/uishots/fixtures_actions.go  credit-runner  uifixture2
