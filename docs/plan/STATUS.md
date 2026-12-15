@@ -644,7 +644,6 @@
 | boardd | proposed | - | `backlog/tasks/` | - |
 | uiworkflow2 | proposed | - | `.github/workflows/didle-release.yml` | - |
 | nightprep | proposed | - | `tools/night.sh`<br>`tools/night_test.sh` | - |
-| actionlint | proposed | - | `tools/ci/check.sh`<br>`tools/ci/actionlint.sh`<br>`tools/ci/test_actionlint.sh`<br>`tools/ci/scripts.sh` | - |
 | boardf | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -703,6 +702,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 35451383d 12-15 00:13 `Merge agent/wirepin2work: Merge branch 'main' into wirepin2work` (wirepin2work)
+- f40998941 12-15 00:11 `Merge branch 'main' into wirepin2work` (-)
 - d554d8ec1 12-15 00:07 `Merge agent/nightprep: Merge branch 'main' into nightprep` (nightprep)
 - d14d88601 12-15 00:07 `Merge agent/actionlint: Merge branch 'main' into actionlint` (actionlint)
 - 31f3ee102 12-15 00:05 `Merge branch 'main' into nightprep` (-)
@@ -711,6 +712,4 @@
 - 1b554df4c 12-15 00:03 `Merge branch 'main' into board-20261215b` (-)
 - 7b51eb5bc 12-14 23:59 `Merge agent/areavault-ci: Merge branch 'main' into areavault-ci` (areavault-ci)
 - 6345de454 12-14 23:58 `Merge branch 'main' into areavault-ci` (-)
-- 566dbc717 12-14 23:56 `Merge agent/areavault-pilot: Merge branch 'main' into areavault-pilot` (areavault-pilot)
-- f64392c5b 12-14 23:56 `Merge agent/tables5: Merge branch 'main' into tables5` (tables5)
 <!-- statusgen:end -->
