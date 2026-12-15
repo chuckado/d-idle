@@ -949,7 +949,6 @@ docs/watch-api.md  credit-runner  apiadd2
 docs/watch-api.md  credit-runner  apifields
 docs/watch-api.md  credit-runner  decisions-apply
 docs/watch-api.md  credit-runner  land019docs
-docs/watch.md  credit-runner  apiadd
 docs/watch.md  credit-runner  apiadd2
 docs/watch.md  credit-runner  apifields
 docs/watch.md  credit-runner  apiresume
@@ -1642,7 +1641,6 @@ internal/town/town_test.go  live-agent  barbsmelevers
 internal/viewport/stream.go  credit-runner  flakefix2
 internal/viewport/viewport_test.go  credit-runner  flakefix2
 internal/viewport/viewport_test.go  credit-runner  timingwave2
-internal/watch  credit-runner  apiadd
 internal/watch  credit-runner  apiadd2
 internal/watch/apiadd_test.go  credit-runner  apifields
 internal/watch/apiadd_test.go  credit-runner  apiresume

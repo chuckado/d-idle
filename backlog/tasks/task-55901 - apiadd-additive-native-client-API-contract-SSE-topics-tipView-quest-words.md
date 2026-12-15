@@ -1,10 +1,13 @@
 ---
 id: TASK-55901
-title: 'apiadd: additive native-client API (contract, SSE topics, tipView, quest words)'
-status: Proposed
+title: >-
+  apiadd: additive native-client API (contract, SSE topics, tipView, quest
+  words)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T05:19:00Z'
+updated_date: '2026-12-15T20:56:00Z'
 labels:
   - bot
   - feature
