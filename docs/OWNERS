@@ -1769,7 +1769,6 @@ ui/lib/app.dart  credit-runner  flgates2
 ui/lib/app.dart  credit-runner  fljournal
 ui/lib/app.dart  credit-runner  flpanels
 ui/lib/app.dart  credit-runner  flprogress
-ui/lib/app.dart  credit-runner  flsettings
 ui/lib/app.dart  credit-runner  flvideo
 ui/lib/app.dart  credit-runner  h264prod-app
 ui/lib/app.dart  credit-runner  tokenfix
@@ -1851,7 +1850,6 @@ ui/lib/panels/quests.dart  credit-runner  uipolish2
 ui/lib/panels/section_bits.dart  credit-runner  flpanels
 ui/lib/panels/section_bits.dart  credit-runner  uipolish3
 ui/lib/panels/settings.dart  credit-runner  flactions
-ui/lib/panels/settings.dart  credit-runner  flsettings
 ui/lib/panels/settings.dart  credit-runner  uiact
 ui/lib/panels/settings.dart  credit-runner  uinotice
 ui/lib/panels/shell.dart  credit-runner  flalerts
@@ -2024,13 +2022,11 @@ ui/test/quests_choice_test.dart  credit-runner  uipolish2
 ui/test/quests_test.dart  credit-runner  flactions
 ui/test/rc_test.dart  credit-runner  uirc
 ui/test/settings_test.dart  credit-runner  flactions
-ui/test/settings_test.dart  credit-runner  flsettings
 ui/test/settings_test.dart  credit-runner  uiact
 ui/test/settings_test.dart  credit-runner  uinotice
 ui/test/shell_test.dart  credit-runner  flalerts
 ui/test/shell_test.dart  credit-runner  fljournal
 ui/test/shell_test.dart  credit-runner  flpanels
-ui/test/shell_test.dart  credit-runner  flsettings
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/token_handshake_test.dart  credit-runner  tokenfix
 ui/test/tripwire_test.dart  credit-runner  uitrip
@@ -2056,7 +2052,6 @@ ui/test/video_words_test.dart  credit-runner  uiqafix
 ui/test/wire_support.dart  credit-runner  flalerts
 ui/test/wire_support.dart  credit-runner  fljournal
 ui/test/wire_support.dart  credit-runner  flpanels
-ui/test/wire_test.dart  credit-runner  flsettings
 ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  flgates2
 ui/tools  credit-runner  uiwindow

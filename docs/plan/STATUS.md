@@ -259,7 +259,6 @@
 | rel017main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.7.md`<br>`docs/probes/waiver-G1-0.1.7-2026-12-11.md`<br>`docs/probes/waiver-G2-0.1.7-2026-12-11.md`<br>`docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md`<br>`docs/probes/update-drill-real-2026-12-11-macos.md` | - |
 | soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
-| flsettings | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_test.dart` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | pinwire | proposed | - | `internal/combat/fight.go`<br>`internal/combat/pinfight_test.go` | - |
 | timingwave2 | proposed | - | `internal/watch/vaultapi_test.go`<br>`internal/nav/fixemptyplan_test.go`<br>`internal/viewport/viewport_test.go`<br>`cmd/d2bot/bus_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/etherwire_test.go` | - |
