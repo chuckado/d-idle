@@ -1,10 +1,13 @@
 ---
 id: TASK-74416
-title: 'watchapi2: glance verdict, return/automation/unlocks topics, return since, death records (contract 1.6)'
-status: Proposed
+title: >-
+  watchapi2: glance verdict, return/automation/unlocks topics, return since,
+  death records (contract 1.6)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:42:00Z'
+updated_date: '2026-12-15T22:29:00Z'
 labels:
   - watch
   - feature
