@@ -17,6 +17,7 @@ no_milestone: "owner rule 2026-12-15"
 branch: agent/msgrule
 lane: next
 verified: U
+result: "Text only: lanes/MESSAGING.md now has the coordinator answer-every-report rule, the follow-up rule and the nudge line. Nothing to verify live."
 owns:
   - "lanes/MESSAGING.md"
 exclusive: []
@@ -31,5 +32,5 @@ Why: owner 2026-12-15: the coordinator must always respond to the lane session; 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lanes/MESSAGING.md says the coordinator answers EVERY lane report by message in the same turn it acts (what it did, queue id, tip checked, what merged since, answers to open questions), sends a short follow-up when the queued branch merges or fails, and that a lead can rely on that instead of polling the queue
+- [x] #1 lanes/MESSAGING.md says the coordinator answers EVERY lane report by message in the same turn it acts (what it did, queue id, tip checked, what merged since, answers to open questions), sends a short follow-up when the queued branch merges or fails, and that a lead can rely on that instead of polling the queue
 <!-- AC:END -->
