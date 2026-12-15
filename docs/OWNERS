@@ -133,7 +133,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-mac-bundle.yml  credit-runner  updharden
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
-AGENTS.md  credit-runner  agentsadr38
 AGENTS.md  credit-runner  agentsmd-lanes
 AGENTS.md  credit-runner  decisions-apply
 AGENTS.md  credit-runner  sessioncap1

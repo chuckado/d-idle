@@ -1,10 +1,11 @@
 ---
 id: TASK-74322
 title: 'agentsadr38: AGENTS.md pointer to ADR 0038'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T16:29:00Z'
+updated_date: '2026-12-15T21:19:00Z'
 labels:
   - docs
   - chore
