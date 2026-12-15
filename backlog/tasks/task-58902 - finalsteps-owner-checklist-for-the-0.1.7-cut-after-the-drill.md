@@ -1,10 +1,11 @@
 ---
 id: TASK-58902
 title: 'finalsteps: owner checklist for the 0.1.7 cut after the drill'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:04:00Z'
+updated_date: '2026-12-15T20:57:00Z'
 labels:
   - docs
   - chore
