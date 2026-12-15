@@ -280,7 +280,6 @@
 | rcfinal | proposed | - | `docs/probes/ui-rc-final-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | rcpair | proposed | - | `docs/probes/ui-rc-pair-2026-12-14.md`<br>`docs/ui/window-final/` | `instance:i4` |
 | earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
-| uiscope | proposed | - | `docs/research/ui-all-platforms-scope-2026-12-14.md` | - |
 | andfix | proposed | - | `internal/bot/andarielfloor.go`<br>`internal/bot/andplan_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/task.go`<br>`internal/bot/routeguard.go`<br>`internal/env/tuning_boss.go`<br>`internal/plandata/actgates.go`<br>`internal/task/world.go`<br>`internal/task/gate.go`<br>`internal/task/gate_test.go`<br>`data/darklaunch/boss.andarielGateFromPlan.json`<br>`internal/boss/encounter.go`<br>`release/gates.json`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`internal/bot/goal.go`<br>`internal/boss/encounters.json`<br>`internal/bot/observe.go`<br>`internal/bot/tripcap.go`<br>`internal/env/tuning_town.go`<br>`data/darklaunch/town.tripMaxPerHour.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go`<br>`internal/boss/encounter_test.go`<br>`internal/env/tuning_route.go`<br>`internal/task/route.go`<br>`data/darklaunch/route.catacombsMinHealing.json` | - |
 | uilinux | proposed | - | `docs/ui-linux-build.md` | - |
 | uilaunch | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/libcheck.go`<br>`cmd/didlebundle/main.go` | - |
