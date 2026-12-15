@@ -1119,20 +1119,11 @@ class _DetailPaneState extends State<_DetailPane> {
           Positioned(
             top: 4,
             right: 4,
-            child: GestureDetector(
+            child: PanelButton(
+              'X',
+              widget.onClose,
               key: const ValueKey('vault-detail-close'),
-              behavior: HitTestBehavior.opaque,
-              onTap: widget.onClose,
-              child: Padding(
-                padding: const EdgeInsets.all(6),
-                child: Text(
-                  'X',
-                  style: TextStyle(
-                    color: t.color('textDim'),
-                    fontSize: t.type('body'),
-                  ),
-                ),
-              ),
+              semanticLabel: 'Close details',
             ),
           ),
         ],
