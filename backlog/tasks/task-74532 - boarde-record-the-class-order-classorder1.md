@@ -1,11 +1,11 @@
 ---
 id: TASK-74532
 title: 'boarde: record the class order (classorder1)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:45:00Z'
-updated_date: '2026-12-15T04:46:00Z'
+updated_date: '2026-12-15T05:01:00Z'
 labels:
   - docs
   - chore
