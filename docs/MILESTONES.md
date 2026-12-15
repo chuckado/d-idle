@@ -60,7 +60,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-8 Fork and upstream sync | 18 | 16 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-13 | 0 | TASK-74376 tyraellinux |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 118 | 21 | 0 | 10 | 0 | 10 | 74% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
-| m-23 Lab ops and tooling | 67 | 36 | 2 | 0 | 16 | 0 | 13 | 54% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |
+| m-23 Lab ops and tooling | 67 | 37 | 2 | 0 | 16 | 0 | 12 | 55% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |
 | m-24 Research and reviews | 94 | 77 | 2 | 0 | 12 | 0 | 2 | 82% | 2026-12-12 | 5 | TASK-50100 brokehero, TASK-45800 g5tool, TASK-1512 didlestatus |
 | m-25 Fidelity gates | 32 | 22 | 0 | 0 | 1 | 0 | 2 | 69% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
