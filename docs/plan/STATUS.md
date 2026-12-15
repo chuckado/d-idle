@@ -449,7 +449,6 @@
 | evidmask | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | reportutc | proposed | - | `tools/darklaunch/report.py`<br>`tools/darklaunch/test_check.py` | - |
 | recert19 | proposed | - | `docs/process/recert-plan-0.1.9-2026-12-12.md` | - |
-| den-of-evil-arm | proposed | - | `docs/probes/den-of-evil-arm-2026-12-12.md` | - |
 | uiquests | proposed | - | `ui/lib/panels/quests.dart`<br>`ui/test/quests_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_test.dart` | - |
 | uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
 | softarm | proposed | - | `docs/research/softened-arm-experiment-2026-12-12.md` | - |
