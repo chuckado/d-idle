@@ -312,7 +312,6 @@ cmd/d2dview/fps_test.go  credit-runner  uigo
 cmd/d2dview/frames.go  credit-runner  uigo
 cmd/d2dview/main.go  credit-runner  tokenfix
 cmd/d2dview/pacing_test.go  credit-runner  cleanupmed
-cmd/d2dview/pacing_test.go  credit-runner  flakes
 cmd/d2dview/pacing_test.go  credit-runner  flakes2
 cmd/d2dview/pacing_test.go  credit-runner  uigo
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
@@ -1282,7 +1281,6 @@ internal/d2dworld/world.go  credit-runner  navbot
 internal/d2dworld/world.go  credit-runner  navsweep
 internal/d2map/static.go  credit-runner  navbot
 internal/d2map/tracker.go  credit-runner  navbot
-internal/dbusmini/sni/sni_test.go  credit-runner  flakes
 internal/dbusmini/sni/sni_test.go  credit-runner  flakes2
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
