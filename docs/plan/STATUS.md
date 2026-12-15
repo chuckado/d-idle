@@ -299,7 +299,6 @@
 | mercfeed | proposed | - | `docs/probes/andariel-merc-feed-2026-12.md` | - |
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
-| dryrunref | proposed | - | `docs/research/dryrun-ref-workflow-patch-2026-12-15.md` | - |
 | dryrunfix | proposed | - | `docs/research/dryrun-1-findings-2026-12-15.md` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
