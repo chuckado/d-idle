@@ -788,7 +788,6 @@ docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
 docs/research/boss1-trace.md  credit-runner  decomp57
 docs/research/chicken-arm-experiment-2026-12-12.md  credit-runner  chickenarm
-docs/research/class-fallback-audit-2026-12-10.md  credit-runner  nofallback
 docs/research/dart-mcp-spike-2026-12-13.md  credit-runner  dartmcp
 docs/research/data/bake-flutter  credit-runner  flgates2
 docs/research/data/bake-flutter/  credit-runner  uifixture
@@ -1100,17 +1099,14 @@ internal/bot/packbuffer_test.go  credit-runner  beltrefill
 internal/bot/plan.go  credit-runner  act2fixes
 internal/bot/plan.go  credit-runner  act2sancgate
 internal/bot/plan.go  credit-runner  farmgates
-internal/bot/plan.go  credit-runner  nofallback
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/plan_farmband.go  credit-runner  act2rerun
 internal/bot/plan_farmband.go  credit-runner  act2sancgate
 internal/bot/plan_farmband.go  credit-runner  bandfix
 internal/bot/plan_farmband.go  credit-runner  farmgates
-internal/bot/plan_farmband.go  credit-runner  nofallback
 internal/bot/plan_farmband.go  credit-runner  past30b
 internal/bot/plan_farmband_late_test.go  credit-runner  bandfix
 internal/bot/plan_farmband_nm_test.go  credit-runner  past30b
-internal/bot/plan_farmband_test.go  credit-runner  nofallback
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019c
 internal/bot/plan_farmband_test.go  credit-runner  w-barb019d
