@@ -1,10 +1,11 @@
 ---
 id: TASK-74462
 title: 'vaultdetail: vault click opens a read-only detail pane'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T18:22:00Z'
+updated_date: '2026-12-15T22:36:00Z'
 labels:
   - watch
   - feature

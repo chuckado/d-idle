@@ -1227,8 +1227,6 @@ ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uinotice
 ui/lib/panels/vault.dart  credit-runner  fwvault
-ui/lib/panels/vault.dart  credit-runner  vaultdetail
-ui/lib/panels/vault.dart  credit-runner  vaultglow
 ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
@@ -1271,9 +1269,7 @@ ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  uinotice
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/tripwire_test.dart  credit-runner  uitrip
-ui/test/vault_detail_pane_test.dart  credit-runner  vaultdetail
 ui/test/vault_golden_test.dart  credit-runner  fwvault
-ui/test/vault_tip_glow_test.dart  credit-runner  vaultglow
 ui/test/video_panel_test.dart  credit-runner  livegame
 ui/third_party/volume_controller  credit-runner  uialsa
 ui/tools  credit-runner  uiwindow
