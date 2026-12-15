@@ -1,7 +1,7 @@
 ---
 id: TASK-74333
 title: 'act2nav: offline plan rows for every Act 2 destination (corpus sample, walk and teleport)'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-12T18:34:00Z'
@@ -22,7 +22,7 @@ owns:
   - "internal/nav/act2plan_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-13 17:44'
+updated_date: '2026-12-14 20:11'
 ---
 
 ## Description

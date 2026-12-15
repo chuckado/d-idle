@@ -1,0 +1,11 @@
+.available.needs_image:bool
+.available.notes:string
+.available.size:number
+.available.version:string
+.available:object
+.check_enabled:bool
+.last_check:string
+.progress:number
+.running:string
+.state:string
+:object

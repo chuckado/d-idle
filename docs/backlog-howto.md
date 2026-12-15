@@ -78,6 +78,7 @@ User go 2026-11-07. The label set is CLOSED: `backlog/config.yml` lists it and `
 | Kind | `feature`, `bug`, `probe`, `oracle`, `drill`, `research`, `chore`, `readonly`, `d2d-measure`, `model-check`, `upstream-pr`, `bot-fix` | exactly one per card |
 | Track | `fidelity`, `gate`, `tester`, `onboarding`, `metacurrency`, `ladder` | at least one when it applies |
 | Tier / gate | `T0`..`T5` (at most one), `G-A`..`G-G` (the Gate A..G groups, exactly as used) | when it applies |
+| Code lane | `lane-ui`, `lane-api`, `lane-bot`, `lane-core`, `lane-lab`, `lane-ship`, `lane-ops` | at most one per card, optional; see "Code lanes" below |
 | Modifier | `soak` (needs a soak slot), `parked` (kept, not ranked; also status Deferred), `dark` (mirrors an open dark-launch ledger row, or a ship: dark card whose knob is open), `by-design` (a by_design ledger row) | when it applies; `dark` and `by-design` are set by `tools/backlog/darkcards.py sync`, not by hand |
 
 Mapping of the retired labels: `bot-defect` is kind `bug` (or `bot-fix` for a bot change that answers a d2d deviation) with component `bot`; `upstream` is kind `upstream-pr` with component `d2d`; `drills` is kind `drill`; `tooling` is component `ops`; `decisions` is component `docs`; `watch` stays as a component; `tester`, `onboarding`, `gate` stay as tracks. Component by `owns:` paths: internal/ and cmd/ is `bot` (cmd/d2dsetup, deploy/, the image is `container`; internal/watch is `watch`; fork work is `d2d`), tools/ and ops is `ops`, docs only is `docs`. A fidelity card is `d2d` for oracle, probe, upstream and measure work on the engine, `bot` for tooling and policy work in internal/. `docs/cards.md` shows the tier, else the first label (the component), in its goal column.
@@ -292,6 +293,28 @@ MCP does nothing the CLI cannot do (same code, same file edits, same churn) and 
 - It APPENDS a `<!-- BACKLOG.MD GUIDELINES START -->` block (about 24 lines) to the existing `AGENTS.md` and `CLAUDE.md` and creates `GEMINI.md` and `.github/copilot-instructions.md` (the same short block, 1.2 KB). It leaves `backlog/config.yml` untouched in an existing project. `cursor` writes AGENTS.md. `--integration-mode mcp` cannot be combined with `--agent-instructions` (init refuses) and writes nothing in that case.
 - The block tells agents to run `backlog instructions overview` at the start and to "not edit task markdown files directly, use the CLI". That clashes with us: our custom keys (`card`, `owns`, ...) can only be set by hand, and CLAUDE.md here is the one line `@AGENTS.md`, so the generated copy in CLAUDE.md would be duplicated text. Decision: do NOT run `init` with instruction files here (keep `--agent-instructions none`, as the config requirements say) and use the one block in AGENTS.md ("Backlog.md for agents") instead.
 - The ops repo `claude/agents/*.md`: d2-worker, d2-live, d2-general and d2-decomp carry the line "your job is the Backlog.md task the brief names, `backlog/tasks/<id>.md` (keys `owns:` ..)" (d2-decomp in "Conventions" and in the boilerplate); d2-merger checks the tasks; spec-sme and grill only mention tasks. None tells agents HOW to edit tasks beyond that line, so the update is one added sentence at the end of that line in the four agents: "Task how-to: the 'Backlog.md for agents' block in AGENTS.md." (not edited in this job).
+
+## Code lanes
+
+> status: PROPOSED with the lane split ([research/lanes-proposal-2026-12-14.md](research/lanes-proposal-2026-12-14.md)); the labels exist so cards can be tagged for review. Nothing requires one yet. Lane names and count are open questions for the owner.
+
+A code lane says WHICH session does a card (the part of the tree it works in). It is a label, so the board and the CLI filter on it: `backlog task list -l lane-ui -s "To Do" --ready --plain` is how a lane pulls its own ready cards. Set it with `new_task.py -l lane-ui` or `backlog task edit <n> --add-label lane-ui`.
+
+| Label | Paths (draft; the list is `docs/research/lane-drafts/lanes-draft.tsv`) |
+|---|---|
+| `lane-ui` | the Flutter client `ui/` and its docs |
+| `lane-api` | `internal/watch`, `internal/api`, `internal/server`: the HTTP and SSE layer, the web screen it serves, the wire contract |
+| `lane-bot` | play logic (`internal/bot`, combat, nav, town, quests, loot, plan data, knob files), `cmd/d2bot` |
+| `lane-core` | reading and driving the game and the shared kernel (`internal/mem`, `d2`, `data`, `input`, `d2dctl`, `goals`, ...) |
+| `lane-lab` | Proving Ground, drills, soaks, probes |
+| `lane-ship` | launcher, updater, bundles, containers, release |
+| `lane-ops` | process tooling, CI, the backlog tools |
+
+Rules (`tools/backlog/check.py`, tests in `test_check.py`): the label is in the closed set and a card carries at most one, because one lane does a card; a job that needs two lanes is two cards linked with `dependencies:` (`new_task.py --after`). It is optional: an untagged card is worked as before.
+
+Not the planning lane. The `lane:` front matter key below (`now`, `next`, `later`, ...) says WHEN a card is worked and keeps its meaning. Say "code lane" and "planning lane" in prose; never write a code lane into the `lane:` key (`check.py` fails it).
+
+The component label stays required and is not replaced: it is the area a card is filed under on the board (six values, user go 2026-11-07); the code lane is who works it.
 
 ## Planning lanes
 

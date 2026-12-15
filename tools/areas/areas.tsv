@@ -1,0 +1,165 @@
+# Area manifest: the second level under the lanes (docs/research/areas-proposal-2026-12-14.md).
+# Format: <path prefix><TAB><lane>/<area>. The LONGEST prefix wins; a prefix may end inside a file name
+# (cmd/d2bot/vault claims cmd/d2bot/vault*.go). The lane half must agree with the lane manifest
+# (tools/areas/areas_test.py checks it). A path no line claims is "<lane>/-": in the lane, in no area yet.
+# Numbers: python3 -I tools/areas/areagraph.py map
+#
+# --- bot/vault: the item vault (PILOT area) ---
+internal/vault/	bot/vault
+internal/vaultkeep/	bot/vault
+internal/vaultcube/	bot/vault
+internal/vaultplace/	bot/vault
+internal/vaulttabs/	bot/vault
+internal/charms/	bot/vault
+internal/ether/	bot/vault
+internal/bulkid/	bot/vault
+internal/advisor/	bot/vault
+internal/cuberecipes/	bot/vault
+data/vault/	bot/vault
+data/bulkid/	bot/vault
+# its files inside packages of other areas (wiring in the composition root, the deposit rules in loot)
+cmd/d2bot/vault	bot/vault
+cmd/d2bot/advisewire	bot/vault
+cmd/d2bot/bulkidwire	bot/vault
+cmd/d2bot/cubewire	bot/vault
+cmd/d2bot/etherwire	bot/vault
+cmd/d2bot/recipewire	bot/vault
+cmd/d2bot/shopwire	bot/vault
+cmd/d2bot/opsvault	bot/vault
+internal/bot/vaultkeep	bot/vault
+internal/loot/vault	bot/vault
+internal/lootrules/vault	bot/vault
+internal/town/bulkid	bot/vault
+internal/env/tuning_vault.go	bot/vault
+# the same slice in the other lanes (same area name, the lane's own rules apply)
+internal/watch/vault	api/vault
+internal/watch/etherapi	api/vault
+internal/watch/advisorsection	api/vault
+internal/watch/testdata/contract/vault	api/vault
+tools/uishots/fixtures_vault	api/vault
+internal/d2dctl/vault_	core/vault
+internal/scenario/vault	lab/vault
+cmd/d2scenario/vaultfacts	lab/vault
+ui/lib/panels/vault	ui/vault
+ui/test/vault	ui/vault
+ui/test/fixtures/vault	ui/vault
+ui/test/goldens/macos/vault	ui/vault
+#
+# --- bot/quests: quest board, task engine, NPC talk, operator orders ---
+internal/questboard/	bot/quests
+internal/questspec/	bot/quests
+internal/task/	bot/quests
+internal/talk/	bot/quests
+internal/ops/	bot/quests
+data/questboard/	bot/quests
+data/quests/	bot/quests
+data/questspec/	bot/quests
+#
+# --- bot/combat: fighting, skills, survival ---
+internal/combat/	bot/combat
+internal/delivery/	bot/combat
+internal/loadout/	bot/combat
+internal/loadoutwords/	bot/combat
+internal/agency/	bot/combat
+internal/hotkeymap/	bot/combat
+internal/power/	bot/combat
+internal/danger/	bot/combat
+internal/survival/	bot/combat
+internal/boss/	bot/combat
+internal/resource/	bot/combat
+data/capabilities/	bot/combat
+data/loadout/	bot/combat
+tools/levelsim/	bot/combat
+tools/capgen/	bot/combat
+#
+# --- bot/nav: pathing and map knowledge ---
+internal/nav/	bot/nav
+internal/d2dworld/	bot/nav
+cmd/navledger/	bot/nav
+cmd/navtable/	bot/nav
+cmd/navtemplate/	bot/nav
+cmd/navinfer/	bot/nav
+#
+# --- bot/town: town trips, vendors, loot, gear, mercenary, leveling purchases ---
+internal/town/	bot/town
+internal/loot/	bot/town
+internal/lootrules/	bot/town
+internal/d2dloot/	bot/town
+internal/d2dtown/	bot/town
+internal/merc/	bot/town
+internal/d2dmerc/	bot/town
+internal/gear/	bot/town
+internal/gearscore/	bot/town
+internal/invdesk/	bot/town
+internal/itemreq/	bot/town
+internal/leveler/	bot/town
+internal/buildfile/	bot/town
+internal/tidy/	bot/town
+internal/cubejobs/	bot/town
+internal/appetite/	bot/town
+internal/supply/	bot/town
+internal/repair/	bot/town
+data/questitems/	bot/town
+data/gearTiers/	bot/town
+#
+# --- bot/plan: build and plan tables, points, unlocks, campaign order ---
+internal/plandata/	bot/plan
+internal/points/	bot/plan
+internal/skilltree/	bot/plan
+internal/buildlint/	bot/plan
+internal/levelplan/	bot/plan
+internal/campaign/	bot/plan
+internal/unlock/	bot/plan
+internal/reach/	bot/plan
+cmd/reachcheck/	bot/plan
+internal/d2/classtraits	bot/plan
+data/campaign/	bot/plan
+data/unlocks/	bot/plan
+cmd/buildlint/	bot/plan
+tools/plandatasync/	bot/plan
+#
+# --- bot/loop: the run loop, its arbiter and decision record, the composition root ---
+internal/bot/	bot/loop
+internal/arbiter/	bot/loop
+internal/decide/	bot/loop
+internal/ladder/	bot/loop
+internal/diffready/	bot/loop
+internal/readiness/	bot/loop
+internal/modevars/	bot/loop
+internal/goldfarm/	bot/loop
+internal/d2denv/	bot/loop
+internal/d2dcombat/	bot/loop
+internal/admit/	bot/loop
+internal/journal/	bot/loop
+internal/attempt/	bot/loop
+internal/tracedetect/	bot/loop
+internal/automation/	bot/loop
+internal/pact/	bot/loop
+internal/playcap/	bot/loop
+internal/goals/sim/	bot/loop
+# knob files: bot data inside the core package internal/env (exact files, as in the lane manifest)
+internal/env/tuning.go	bot/loop
+internal/env/tuning_boss.go	bot/combat
+internal/env/tuning_combat.go	bot/combat
+internal/env/tuning_resource.go	bot/combat
+internal/env/tuning_nav.go	bot/nav
+internal/env/tuning_route.go	bot/nav
+internal/env/tuning_town.go	bot/town
+internal/env/tuning_loot.go	bot/town
+internal/env/tuning_merc.go	bot/town
+internal/env/tuning_items.go	bot/town
+internal/env/tuning_identify.go	bot/town
+internal/env/tuning_invdesk.go	bot/town
+internal/env/tuning_leveler.go	bot/town
+internal/env/tuning_quests.go	bot/quests
+internal/env/tuning_bot.go	bot/loop
+internal/env/tuning_ladder.go	bot/loop
+internal/env/tuning_respec.go	bot/loop
+internal/env/tuning_senses.go	bot/loop
+data/modevars/	bot/loop
+data/pacts/	bot/loop
+data/playcap/	bot/loop
+cmd/d2bot/	bot/loop
+cmd/d2arbiter/	bot/loop
+cmd/d2why/	bot/loop
+tools/knobdump/	bot/loop

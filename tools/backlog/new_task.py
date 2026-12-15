@@ -8,7 +8,7 @@ the new file, then runs check.py. Stdlib only; run from the repo root.
   python3 -I tools/backlog/new_task.py "fixx: what" --card fixx --owns docs/fixx.md \
       --component bot --kind bug \
       [--owns more] [--exclusive instance:i2] [--contracts docs/contracts/x.md] \
-      [-l T0|tester|d2d-skills|..] [-s Proposed] [--priority medium] [--assignee credit-runner] \
+      [-l T0|tester|d2d-skills|lane-ui|..] [-s Proposed] [--priority medium] [--assignee credit-runner] \
       (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-5] [--verify live] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
       [--branch agent/x]
 
@@ -201,7 +201,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     ap.add_argument("--contracts", action="append", default=[])
     ap.add_argument("--component", required=True, choices=sorted(scheme.COMPONENTS))
     ap.add_argument("--kind", required=True, choices=sorted(scheme.KINDS))
-    ap.add_argument("-l", "--label", action="append", default=[], help="extra labels: d2d-* area, track, tier, soak, parked")
+    ap.add_argument("-l", "--label", action="append", default=[], help="extra labels: d2d-* area, track, tier, soak, parked, code lane (lane-ui, lane-api, ..: docs/backlog-howto.md, Code lanes)")
     ap.add_argument("-s", "--status", default="Proposed")
     ap.add_argument("--priority", default="medium", choices=sorted(scheme.PRIORITIES))
     ap.add_argument("--assignee", default="credit-runner", choices=sorted(scheme.ASSIGNEES))

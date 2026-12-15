@@ -127,13 +127,16 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/app-release.yml  credit-runner  relreviewer
+.github/workflows/ci.yml  credit-runner  areavault-ci
 .github/workflows/ci.yml  credit-runner  ciwinfix
+.github/workflows/ci.yml  credit-runner  uici-required
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
 .github/workflows/didle-mac-bundle.yml  credit-runner  updharden
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  credit-runner  relreviewer
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 AGENTS.md  credit-runner  agentsadr38
+AGENTS.md  credit-runner  agentsmd-lanes
 AGENTS.md  credit-runner  decisions-apply
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
@@ -513,6 +516,8 @@ docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
 docs/backlog-howto.md  credit-runner  fixeskey
 docs/cheats.md  credit-runner  labstat
+docs/ci.md  credit-runner  areavault-ci
+docs/ci.md  credit-runner  uici-required
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
@@ -608,6 +613,7 @@ docs/probes/act2-town-waypoints-2026-12-13.md  credit-runner  act2town
 docs/probes/act2-tyrael-linux-2026-12-13.md  credit-runner  tyraellinux
 docs/probes/andyrecert-runbook.md  credit-runner  nightv2
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
+docs/probes/area-pilot-vault-2026-12-14.md  credit-runner  areavault-pilot
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
 docs/probes/baal-unlock-synthetic-2026-12-10.md  credit-runner  g7synth
@@ -647,6 +653,7 @@ docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify2
 docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/labstat-2026-12-13.md  credit-runner  labstat
+docs/probes/lane-pilot-ui.md  live-agent  uipilot
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/m4-act2-andariel-stall-2026-12-10.md  credit-runner  andystall
@@ -728,6 +735,7 @@ docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/cleanup-order-audit-2026-12-11.md  credit-runner  cleanupaudit
 docs/process/coordinator-handoff-2026-12-11.md  credit-runner  handoff2
+docs/process/coordinator-runbook.md  credit-runner  coordrunbook
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  63900
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  finalsteps
@@ -754,7 +762,9 @@ docs/process/g1-evidence-options-2026-12-11.md  credit-runner  65900
 docs/process/handoff-2026-12-12.md  credit-runner  69500
 docs/process/handoff-2026-12-12.md  credit-runner  71700
 docs/process/handoff-2026-12-12.md  credit-runner  handoff3
+docs/process/lab-lane.md  credit-runner  lanelab
 docs/process/labdriver-migration.md  credit-runner  labdriver2
+docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/long-rows-switch-2026-12-11.md  credit-runner  longrows
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
@@ -822,6 +832,8 @@ docs/research/act2-combined-review-2026-12-13.md  credit-runner  act2review
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
+docs/research/areas-proposal-2026-12-14.md  user  areadec-06
+docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/bake-off-flutter-2026-12-10.md  credit-runner  bake-flutter
 docs/research/bake-off-gio-2026-12-10.md  credit-runner  bakegio
 docs/research/band-life-gate-prior-art-2026-12-11.md  credit-runner  lifegate
@@ -928,6 +940,7 @@ docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
 docs/research/h264-app-2026-12-13.md  credit-runner  h264prod-app
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264prod-go
 docs/research/h264-prototype-2026-12-13.md  credit-runner  h264proto
+docs/research/lane-drafts/lanes-draft.tsv  credit-runner  areavault-knobs
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
 docs/research/levelplan-four-classes-sme-2026-12-11.md  credit-runner  lp4sme
@@ -1482,6 +1495,7 @@ internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  act2arrivalknob
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_leveler.go  live-agent  slgear
+internal/env/tuning_loot.go  credit-runner  areavault-knobs
 internal/env/tuning_loot.go  credit-runner  tidy019
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  earned-rogue2
@@ -1505,6 +1519,8 @@ internal/env/tuning_route.go  credit-runner  w-mercprice
 internal/env/tuning_town.go  credit-runner  andfix
 internal/env/tuning_town.go  credit-runner  earned-potions
 internal/env/tuning_town.go  live-agent  barbsmelevers
+internal/env/tuning_vault.go  credit-runner  areavault-knobs
+internal/env/tuning_vault_test.go  credit-runner  areavault-knobs
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/gear  credit-runner  w-barb019
 internal/gear  credit-runner  w-barb019c
@@ -1548,6 +1564,7 @@ internal/merc/logs.go  credit-runner  w-mercprice
 internal/merc/logs_test.go  credit-runner  andystage
 internal/merc/logs_test.go  credit-runner  w-mercprice
 internal/nav/  credit-runner  navexec
+internal/nav/act2plan_test.go  credit-runner  act2nav
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
 internal/nav/coverage_test.go  credit-runner  navracefast
@@ -1850,6 +1867,13 @@ internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/vault.js  credit-runner  w-tidy1
 internal/watch/web/vault.json  credit-runner  w-tidy1
+lanes/  credit-runner  laneui-claude
+lanes/api/  credit-runner  lane2-api
+lanes/bot/  credit-runner  lane3-bot
+lanes/bot/vault/CLAUDE.md  credit-runner  areavault-file
+lanes/coordinator/  credit-runner  coordrunbook
+lanes/core/  credit-runner  lane3-bot
+lanes/lab/  credit-runner  lanelab
 release/features.json  credit-runner  decisions-apply
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  andfix
@@ -1866,6 +1890,10 @@ release/release.json  credit-runner  rel019
 tools/agentreap.sh  live-agent  maclab
 tools/agentrun.sh  credit-runner  portable
 tools/agentrun_test.sh  credit-runner  portable
+tools/areas/areafile_test.go  credit-runner  areavault-file
+tools/areas/areas.tsv  credit-runner  areavault-knobs
+tools/areas/ci.sh  credit-runner  areavault-ci
+tools/areas/ci_test.go  credit-runner  areavault-ci
 tools/backlog/check.py  credit-runner  fixeskey
 tools/backlog/new_task.py  credit-runner  fixeskey
 tools/backlog/test_check.py  credit-runner  fixeskey
@@ -1876,6 +1904,7 @@ tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  redfix
 tools/ci/check.sh  credit-runner  rowmetrics
+tools/ci/check.sh  credit-runner  uiwirecheck
 tools/ci/docs_hygiene.py  credit-runner  utcdate
 tools/ci/ownscheck.py  credit-runner  utcdate
 tools/ci/test_windows_check.py  credit-runner  redfix
@@ -1946,6 +1975,8 @@ tools/gaming-mode  credit-runner  quietpub
 tools/gaming-mode_test.sh  credit-runner  quietpub
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
+tools/lanes/imports-allow.txt  credit-runner  laneimports
+tools/lanes/imports_test.go  credit-runner  laneimports
 tools/lib/portable.sh  credit-runner  portable
 tools/lib/portable.sh  credit-runner  portable2
 tools/lib/portable_test.sh  credit-runner  portable
@@ -2173,8 +2204,10 @@ tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uifeed
 ui/  credit-runner  uisdk
+ui/CLAUDE.md  credit-runner  laneui-claude
 ui/DEPENDENCIES.md  credit-runner  h264prod-app
 ui/DEPENDENCIES.md  credit-runner  uideps
+ui/DEPENDENCIES.md  credit-runner  uidepsfix
 ui/DEPENDENCIES.md  credit-runner  uifixes
 ui/DEPENDENCIES.md  credit-runner  uimarionette
 ui/DEPENDENCIES.md  credit-runner  uirc2
@@ -2189,6 +2222,7 @@ ui/lib/app.dart  credit-runner  flactions
 ui/lib/app.dart  credit-runner  flalerts
 ui/lib/app.dart  credit-runner  flgates2
 ui/lib/app.dart  credit-runner  fljournal
+ui/lib/app.dart  credit-runner  flpanels
 ui/lib/app.dart  credit-runner  flprogress
 ui/lib/app.dart  credit-runner  flsettings
 ui/lib/app.dart  credit-runner  flvideo
@@ -2211,6 +2245,7 @@ ui/lib/data/client.dart  credit-runner  uiqafix
 ui/lib/data/client.dart  credit-runner  uiqueryfix
 ui/lib/data/connection.dart  credit-runner  uirc
 ui/lib/data/hmac.dart  credit-runner  tokenfix
+ui/lib/data/models.dart  credit-runner  flhealth
 ui/lib/data/models.dart  credit-runner  uicontract16
 ui/lib/data/token.dart  credit-runner  tokenfix
 ui/lib/data/token.dart  credit-runner  uiports
@@ -2244,12 +2279,15 @@ ui/lib/panels/alerts.dart  credit-runner  flalerts
 ui/lib/panels/alerts.dart  credit-runner  uihero
 ui/lib/panels/away.dart  credit-runner  uicontract16
 ui/lib/panels/away.dart  credit-runner  uipanels2
+ui/lib/panels/characters.dart  credit-runner  flpanels
 ui/lib/panels/characters.dart  credit-runner  uihero
 ui/lib/panels/h264_panel.dart  credit-runner  h264prod-app
+ui/lib/panels/health_strip.dart  credit-runner  flhealth
 ui/lib/panels/health_strip.dart  credit-runner  uihero
 ui/lib/panels/health_strip.dart  credit-runner  uiqafix
 ui/lib/panels/hero_panel.dart  credit-runner  uiart
 ui/lib/panels/hero_panel.dart  credit-runner  uifixes
+ui/lib/panels/hero_section.dart  credit-runner  flpanels
 ui/lib/panels/hero_section.dart  credit-runner  uihero
 ui/lib/panels/hero_section.dart  credit-runner  uipolish2
 ui/lib/panels/hero_section.dart  credit-runner  uipolish3
@@ -2257,6 +2295,7 @@ ui/lib/panels/journal.dart  credit-runner  fljournal
 ui/lib/panels/journal.dart  credit-runner  uihero
 ui/lib/panels/licenses.dart  credit-runner  uilicense
 ui/lib/panels/live.dart  credit-runner  flactions
+ui/lib/panels/live.dart  credit-runner  flhealth
 ui/lib/panels/live.dart  credit-runner  flprogress
 ui/lib/panels/live.dart  credit-runner  flvideo
 ui/lib/panels/live.dart  credit-runner  livegame
@@ -2266,6 +2305,7 @@ ui/lib/panels/live.dart  credit-runner  uipanels2
 ui/lib/panels/live.dart  credit-runner  uipolish3
 ui/lib/panels/live.dart  credit-runner  uiqafix
 ui/lib/panels/live.dart  credit-runner  uiunlocks
+ui/lib/panels/orders.dart  credit-runner  flpanels
 ui/lib/panels/orders.dart  credit-runner  uiact
 ui/lib/panels/orders.dart  credit-runner  uipolish3
 ui/lib/panels/progress_panel.dart  credit-runner  flprogress
@@ -2276,6 +2316,7 @@ ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/quests.dart  credit-runner  uiact
 ui/lib/panels/quests.dart  credit-runner  uipolish2
 ui/lib/panels/quests.dart  credit-runner  uiquests
+ui/lib/panels/section_bits.dart  credit-runner  flpanels
 ui/lib/panels/section_bits.dart  credit-runner  uipolish3
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  flsettings
@@ -2283,6 +2324,7 @@ ui/lib/panels/settings.dart  credit-runner  uiact
 ui/lib/panels/shell.dart  credit-runner  flalerts
 ui/lib/panels/shell.dart  credit-runner  flgates2
 ui/lib/panels/shell.dart  credit-runner  fljournal
+ui/lib/panels/shell.dart  credit-runner  flpanels
 ui/lib/panels/shell.dart  credit-runner  uipolish2
 ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/unlocks.dart  credit-runner  uipanels2
@@ -2312,16 +2354,19 @@ ui/lib/state/alerts_model.dart  credit-runner  flalerts
 ui/lib/state/alerts_model.dart  credit-runner  uihero
 ui/lib/state/away_model.dart  credit-runner  uicontract16
 ui/lib/state/away_model.dart  credit-runner  uipanels2
+ui/lib/state/health_model.dart  credit-runner  flhealth
 ui/lib/state/health_model.dart  credit-runner  uihero
 ui/lib/state/journal_model.dart  credit-runner  fljournal
 ui/lib/state/journal_model.dart  credit-runner  uihero
 ui/lib/state/live_model.dart  credit-runner  uifixes
 ui/lib/state/media_kit_backend.dart  credit-runner  h264prod-app
+ui/lib/state/panel_models.dart  credit-runner  flpanels
 ui/lib/state/panel_models.dart  credit-runner  uiact
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/pause_model.dart  credit-runner  uiact
 ui/lib/state/progress_model.dart  credit-runner  flprogress
 ui/lib/state/progress_model.dart  credit-runner  uihero
+ui/lib/state/read_model.dart  credit-runner  flpanels
 ui/lib/state/scoped_loader.dart  credit-runner  uicontract16
 ui/lib/state/scoped_loader.dart  credit-runner  uipanels2
 ui/lib/state/unlocks_model.dart  credit-runner  uicontract16
@@ -2371,8 +2416,13 @@ ui/test/client_test.dart  credit-runner  uicontract16
 ui/test/client_test.dart  credit-runner  uiqafix
 ui/test/effects_budget_test.dart  credit-runner  uishell
 ui/test/fixtures/  credit-runner  uiclient
+ui/test/fixtures/*_real.json  credit-runner  flpanels
+ui/test/fixtures/characters.json  credit-runner  flpanels
+ui/test/fixtures/codex.json  credit-runner  flpanels
+ui/test/fixtures/commands.json  credit-runner  flpanels
 ui/test/fixtures/history.json  credit-runner  flprogress
 ui/test/fixtures/journal.json  credit-runner  fljournal
+ui/test/fixtures/loadout.json  credit-runner  flpanels
 ui/test/fixtures/log_now.json  credit-runner  uilive
 ui/test/fixtures/points.json  credit-runner  flprogress
 ui/test/fixtures/quests_running.json  credit-runner  uilive
@@ -2382,6 +2432,7 @@ ui/test/fixtures/vault_item_tipview.json  credit-runner  fwvault
 ui/test/fixtures/vault_tabs.json  credit-runner  uivaultart
 ui/test/goldens/  credit-runner  flactions
 ui/test/goldens/linux/vault_  credit-runner  fwvault
+ui/test/goldens/macos  credit-runner  flhealth
 ui/test/goldens/macos  credit-runner  flvideo
 ui/test/goldens/macos  credit-runner  uihero
 ui/test/goldens/macos  credit-runner  uivaultart
@@ -2400,6 +2451,7 @@ ui/test/goldens/macos/live_unlocks_800.png  credit-runner  uiunlocks
 ui/test/goldens/macos/progress_panel.png  credit-runner  flprogress
 ui/test/goldens/macos/shell_*.png  credit-runner  flalerts
 ui/test/goldens/macos/shell_*.png  credit-runner  fljournal
+ui/test/goldens/macos/shell_*.png  credit-runner  flpanels
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uipolish2
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uiqafix
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uishell
@@ -2420,6 +2472,7 @@ ui/test/goldens/macos/vault_error.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_grid.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_loading.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
+ui/test/health_strip_test.dart  credit-runner  flhealth
 ui/test/health_strip_test.dart  credit-runner  uihero
 ui/test/hero_data_test.dart  credit-runner  uihero
 ui/test/hero_panel_golden_test.dart  credit-runner  uishell
@@ -2438,6 +2491,7 @@ ui/test/live_unlocks_golden_test.dart  credit-runner  uiunlocks
 ui/test/live_view_test.dart  credit-runner  livegame
 ui/test/live_view_test.dart  credit-runner  uivideopolicy
 ui/test/orders_actions_test.dart  credit-runner  uiact
+ui/test/panels_test.dart  credit-runner  flpanels
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
 ui/test/probe_text_test.dart  credit-runner  tripprobe
 ui/test/progress_golden_test.dart  credit-runner  flprogress
@@ -2455,6 +2509,7 @@ ui/test/settings_test.dart  credit-runner  uiact
 ui/test/shell_golden_test.dart  credit-runner  uishell
 ui/test/shell_test.dart  credit-runner  flalerts
 ui/test/shell_test.dart  credit-runner  fljournal
+ui/test/shell_test.dart  credit-runner  flpanels
 ui/test/shell_test.dart  credit-runner  flsettings
 ui/test/shell_test.dart  credit-runner  uiquests
 ui/test/shell_test.dart  credit-runner  uishell
@@ -2480,6 +2535,7 @@ ui/test/video_words_test.dart  credit-runner  uipolish3
 ui/test/video_words_test.dart  credit-runner  uiqafix
 ui/test/wire_support.dart  credit-runner  flalerts
 ui/test/wire_support.dart  credit-runner  fljournal
+ui/test/wire_support.dart  credit-runner  flpanels
 ui/test/wire_support.dart  credit-runner  uiquests
 ui/test/wire_test.dart  credit-runner  flsettings
 ui/test/wire_test.dart  credit-runner  uiports
@@ -2503,9 +2559,11 @@ ui/tools/test_replay.py  credit-runner  uifixture2
 ui/tools/test_replay.py  credit-runner  uifixture3
 ui/tools/test_testkit.py  credit-runner  uisec2
 ui/tools/test_verify_pubcache.py  credit-runner  uipubclean
+ui/tools/test_wirecheck.py  credit-runner  uiwirecheck
 ui/tools/testkit.sh  credit-runner  uisec2
 ui/tools/testkit.sh  credit-runner  uitestkit
 ui/tools/testkit_proxy.py  credit-runner  uisec2
 ui/tools/testkit_proxy.py  credit-runner  uitestkit
 ui/tools/verify_pubcache.py  credit-runner  uipubclean
+ui/tools/wirecheck.py  credit-runner  uiwirecheck
 # END GENERATED OWNERS

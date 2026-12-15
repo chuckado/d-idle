@@ -1,0 +1,4 @@
+.can_freeze:bool
+.schema:string
+.state:string
+:object

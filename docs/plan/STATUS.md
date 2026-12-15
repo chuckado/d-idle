@@ -486,13 +486,13 @@
 | cardclose3 | proposed | - | `backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md`<br>`backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md`<br>`backlog/tasks/task-1878 - bossimmune-Act-2-bot-finding.md` | - |
 | flalerts | proposed | - | `ui/lib/panels/alerts.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/alerts_test.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
 | rel018main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.8.md`<br>`docs/probes/waiver-G1-0.1.8-2026-12-12.md` | - |
-| flhealth | queued | - | `ui/lib/panels/health_strip.dart`<br>`ui/lib/state/health_model.dart`<br>`ui/test/health_strip_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/data/models.dart`<br>`ui/test/goldens/macos` | - |
+| flhealth | proposed | - | `ui/lib/panels/health_strip.dart`<br>`ui/lib/state/health_model.dart`<br>`ui/test/health_strip_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/data/models.dart`<br>`ui/test/goldens/macos` | - |
 | brgate | proposed | - | `internal/task/gate.go`<br>`internal/task/gate_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`internal/bot/broke_test.go` | - |
 | docdrift | in-progress | - | `docs/epics/epic-act1.md`<br>`docs/probes/quest-drill-matrix-2026-11-23.md`<br>`backlog/tasks/task-2006 - spissues-read-the-kolbot-soloplay-issue-tracker-for-leveling-stalls-a.md`<br>`backlog/tasks/task-2007 - kooloroutes-read-koolo-leveling-routes-and-paladin-leveling-go-d2r-go.md`<br>`backlog/tasks/task-2008 - phrozenkb-read-phrozen-keep-knowledge-base-for-monster-ai-hit-recovery.md`<br>`backlog/tasks/task-2009 - codexchecks-read-the-d2-114d-codex-behaviour-check-corpus-and-trace-reco.md`<br>`backlog/tasks/task-2023 - dangerscore-expected-damage-danger-score.md`<br>`backlog/tasks/task-26413 - stat35-by-time-of-day-item-stats-worded-instead-of-Unknown-property.md`<br>`backlog/tasks/task-26414 - act2off-Act-2-offline-validation-run-Paladin-and-Sorceress-results-and-live-checklist.md`<br>`backlog/tasks/task-26600 - cardtriage-triage-of-the-proposed-backlog-cards.md`<br>`backlog/tasks/task-26750 - promote-didle-rc-to-stable-checklist.md`<br>`backlog/tasks/task-26210 - andypoison-Andariel-poison-numbers-in-the-Necromancer-SME-file.md`<br>`backlog/tasks/task-27361 - soakh4-h4-clvl-floor-of-the-stand-in-soak-is-record-only-plus-the-run-E-launcher.md`<br>`backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md` | - |
 | smithbudget | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/bot/task.go`<br>`internal/bot/questboard.go`<br>`internal/bot/runner.go`<br>`internal/bot/smithbudget_test.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_test.go` | - |
 | wpsteps | in-progress | - | `internal/task/act1.go`<br>`internal/task/world.go`<br>`internal/task/cloisterwp_test.go`<br>`internal/task/testdata/plans/act1.txt` | - |
 | act2entry | proposed | - | `internal/splits/splits.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/test-characters.md`<br>`docs/probes/act2-entry-2026-12-12.md`<br>`data/seeds/heldout.d/act2entry.json` | - |
-| act2nav | queued | - | `internal/nav/act2plan_test.go` | - |
+| act2nav | proposed | - | `internal/nav/act2plan_test.go` | - |
 | splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
 | act2promote | proposed | - | `docs/probes/test-characters.md` | - |
 | fljournal | in-progress | - | `ui/lib/panels/journal.dart`<br>`ui/lib/state/journal_model.dart`<br>`ui/test/journal_test.dart`<br>`ui/test/fixtures/journal.json`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
@@ -502,7 +502,7 @@
 | uiqueryfix | proposed | - | `ui/lib/data/client.dart`<br>`ui/test/api_client_test.dart` | - |
 | flvideo | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/state/video_model.dart`<br>`ui/test/video_panel_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/macos` | - |
 | docdrift2 | proposed | - | `backlog/tasks/task-25738 - setupfail-Fable-review-of-setup-caused-run-failures-register-causes-first-cards.md`<br>`backlog/tasks/task-27610 - neocheck-0.1.6-Neo-install-and-check-list.md`<br>`backlog/tasks/task-27700 - sandboxroll-plan-to-roll-the-sandbox-containers-to-didle-line-20261209.md`<br>`backlog/tasks/task-27720 - hcscope-hardcore-variables-scope.md`<br>`backlog/tasks/task-27963 - storagesurvey-lab-host-storage-survey-and-safe-cleanup.md`<br>`backlog/tasks/task-27964 - storagesurvey2-cold-disk-moves-log.md`<br>`backlog/tasks/task-27975 - gateplan-evidence-plan-for-every-open-0.1.6-release-gate.md`<br>`backlog/tasks/task-29010 - storagesurvey3-pass-2-of-the-cold-disk-moves.md`<br>`backlog/tasks/task-31290 - decomp61b-independent-verification-of-the-Fire-Hit-to-hit-PR-candidate.md`<br>`backlog/tasks/task-33651 - nightpre-night-pre-flight-rehearsal-2026-12-10.md`<br>`backlog/tasks/task-34150 - glossprop-glossary-term-proposals-from-the-2026-12-10-docs.md`<br>`backlog/tasks/task-35100 - cutrehearse-0-1-7-cut-rehearsal.md`<br>`backlog/tasks/task-36770 - decomp70-Act-5-end-to-end-for-earned-runs-game-vs-d2d-vs-bot.md`<br>`backlog/tasks/task-43501 - heldint-held-Group-1-integration-check.md`<br>`backlog/tasks/task-43701 - clvl30-who-spends-points-past-clvl-30-and-the-minimal-continuation.md`<br>`backlog/tasks/task-44200 - runegap-Mac-run-E-sampling-gap-2026-12-10.md`<br>`backlog/tasks/task-45400 - parkfind-park-findings-hint-truncation-and-chores-while-parked.md`<br>`backlog/tasks/task-46301 - navstuck-M4-seed-2800-nav-stuck-analysis.md`<br>`backlog/tasks/task-47000 - nextprs-next-upstream-PR-candidates-after-Fire-Hit.md`<br>`backlog/tasks/task-47400 - barbstall-Neo-Barbarian-stall-after-Den-of-Evil-from-the-code.md`<br>`backlog/tasks/task-47600 - barbplan-Barbarian-level-plan-proposal.md`<br>`backlog/tasks/task-48100 - lpprogram-level-plan-for-every-class-program-spec.md`<br>`backlog/tasks/task-48800 - apiinv-native-client-API-inventory-and-v1-contract-proposal.md`<br>`backlog/tasks/task-48801 - gearschema-gear-tables-schema-2-re-extraction-note.md`<br>`backlog/tasks/task-50200 - standin-earned-run-player-stand-in-design.md`<br>`backlog/tasks/task-50700 - baalverify-independent-verification-of-the-Baal-kill-credit-upstream-PR.md`<br>`backlog/tasks/task-50902 - mergereh-rehearsal-of-the-held-0.1.8-merges.md`<br>`backlog/tasks/task-52602 - briefv2-owner-brief-v2-for-the-0.1.7-cut.md`<br>`backlog/tasks/task-52603 - cut019plan-0.1.9-stack-plan-merge-rehearsal-and-evidence-plan.md`<br>`backlog/tasks/task-53100 - runfabort-Mac-soak-run-F-abort-diagnosis-and-run-G-plan.md` | - |
-| flpanels | queued | - | `ui/lib/state/read_model.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/characters.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/test/panels_test.dart`<br>`ui/test/fixtures/loadout.json`<br>`ui/test/fixtures/codex.json`<br>`ui/test/fixtures/characters.json`<br>`ui/test/fixtures/commands.json`<br>`ui/test/fixtures/*_real.json`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
+| flpanels | proposed | - | `ui/lib/state/read_model.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/characters.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/test/panels_test.dart`<br>`ui/test/fixtures/loadout.json`<br>`ui/test/fixtures/codex.json`<br>`ui/test/fixtures/characters.json`<br>`ui/test/fixtures/commands.json`<br>`ui/test/fixtures/*_real.json`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
 | flgates2 | proposed | - | `ui/tools`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/initial_section_test.dart`<br>`docs/research/data/bake-flutter` | - |
 | flprogress | proposed | - | `ui/lib/panels/progress_panel.dart`<br>`ui/lib/state/progress_model.dart`<br>`ui/test/progress_test.dart`<br>`ui/test/progress_golden_test.dart`<br>`ui/test/fixtures/history.json`<br>`ui/test/fixtures/points.json`<br>`ui/lib/panels/live.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/macos/progress_panel.png` | - |
 | flactions | proposed | - | `ui/lib/live/action_api.dart`<br>`ui/lib/state/pause_model.dart`<br>`ui/test/actions_test.dart`<br>`ui/lib/panels/quests.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/app.dart`<br>`ui/test/quests_test.dart`<br>`ui/test/settings_test.dart`<br>`ui/test/goldens/` | - |
@@ -609,7 +609,25 @@
 | uilinux | proposed | - | `docs/ui-linux-build.md` | - |
 | uilaunch | proposed | - | `cmd/didlebundle/uiapp.go`<br>`cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/libcheck.go`<br>`cmd/didlebundle/main.go` | - |
 | wimpv | proposed | - | `docs/research/windows-libmpv-licence-2026-12-14.md` | - |
+| uidepsfix | proposed | - | `ui/DEPENDENCIES.md` | - |
+| laneui-claude | proposed | - | `lanes/`<br>`ui/CLAUDE.md` | - |
+| uiwirecheck | proposed | - | `ui/tools/wirecheck.py`<br>`ui/tools/test_wirecheck.py`<br>`tools/ci/check.sh` | - |
+| coordrunbook | proposed | - | `docs/process/coordinator-runbook.md`<br>`lanes/coordinator/` | - |
+| uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
+| laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
+| lane2-api | proposed | - | `lanes/api/` | - |
+| lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
+| laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
+| areavault-knobs | in-progress | - | `internal/env/tuning_vault.go`<br>`internal/env/tuning_vault_test.go`<br>`internal/env/tuning_loot.go`<br>`tools/areas/areas.tsv`<br>`docs/research/lane-drafts/lanes-draft.tsv` | - |
+| areavault-file | in-progress | - | `lanes/bot/vault/CLAUDE.md`<br>`tools/areas/areafile_test.go` | - |
+| areavault-ci | in-progress | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
+| areavault-pilot | in-progress | - | `docs/probes/area-pilot-vault-2026-12-14.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
+| areadec-06 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
+| areadec-07 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
+| uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
+| lanelab | proposed | - | `lanes/lab/`<br>`docs/process/lab-lane.md` | - |
+| agentsmd-lanes | proposed | - | `AGENTS.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -668,14 +686,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 5143b5225 12-14 12:25 `Merge agent/andfix: Merge branch 'main' into andfix` (andfix)
-- 0061afa9e 12-14 12:23 `Merge branch 'main' into andfix` (-)
-- ea27c263a 12-14 12:22 `Merge agent/wimpv: Merge branch 'main' into wimpv` (wimpv)
-- a27f90f38 12-14 12:22 `Merge agent/uilinux: Merge branch 'main' into uilinux` (uilinux)
-- 4421f10f1 12-14 12:20 `Merge branch 'main' into wimpv` (-)
-- 802410843 12-14 12:20 `Merge branch 'main' into uilinux` (-)
-- 5d8ff80a4 12-14 12:18 `Merge agent/uilaunch: uilaunch: launcher starts the Flutter folder bundle bin/didle-ui/ on linux and windows` (uilaunch)
-- bd151526b 12-14 11:28 `Merge agent/andlog: Merge branch 'main' into andlog` (andlog)
-- 0ec390c5c 12-14 11:26 `Merge branch 'main' into andlog` (-)
-- c3cd70711 12-14 11:21 `Merge agent/uiscope: Merge branch 'main' into uiscope` (uiscope)
+- 9e69f27b8 12-14 19:56 `Merge agent/areavault-knobs: areavault-knobs: the 15 vault knob registrations move to internal/env/tuning_vault.go (order, keys and values unchanged; effcfg hashes and knob dump identical)` (areavault-knobs)
+- bf2421518 12-14 19:26 `Merge agent/areavault-rules: areavault-rules: import rules for the closed area bot/vault with a shrinking allow list (8 edges today)` (areavault-rules)
+- 79e484559 12-14 18:56 `Merge agent/areamap: areamap: area map under the lanes (symref, areagraph, area manifest and its checks, area.py), the areas proposal, cards and decisions areadec-01..07` (areamap)
+- 2f6bb10a8 12-14 18:31 `Merge agent/wirepin: wirepin: shape goldens for every endpoint botsample.sh reads, plus a ratchet on the script's path list` (wirepin)
+- ef7368c3c 12-14 18:02 `Merge agent/uici: uici: card partial (boxes 1-2 need a GitHub run)` (uici)
+- 6fe055043 12-14 17:29 `Merge agent/lanelink: lanelink: ops.sh link --lane writes the lane import into CLAUDE.local.md` (lanelink)
+- 7b66abaff 12-14 17:06 `Merge agent/lanesfile: Merge remote-tracking branch 'origin/main' into agent/lanesfile` (lanesfile)
+- 8e23dfbe7 12-14 17:02 `Merge remote-tracking branch 'origin/main' into agent/lanesfile` (-)
+- 69b4b2507 12-14 16:59 `Merge agent/lanemanifest: lanemanifest: enforced lane manifest, check.py with tests, wired into check.sh` (lanemanifest)
+- 0f42c01dd 12-14 15:41 `Merge agent/lanedec2: lanedec2: the card owns the three new card files` (lanedec2)
 <!-- statusgen:end -->
