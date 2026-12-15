@@ -1,10 +1,11 @@
 ---
 id: TASK-55500
 title: 'cut018plan: 0.1.8 cut plan (branches, gates, nights, commands, risks)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T04:40:00Z'
+updated_date: '2026-12-15T20:51:00Z'
 labels:
   - docs
   - research
