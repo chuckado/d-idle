@@ -1,10 +1,11 @@
 ---
 id: TASK-74411
 title: 'uitestkit4: final owner test dmg 0.1.8 at uipolish3'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:33:00Z'
+updated_date: '2026-12-15T22:29:00Z'
 labels:
   - docs
   - chore

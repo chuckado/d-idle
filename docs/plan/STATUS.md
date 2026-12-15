@@ -274,7 +274,6 @@
 | uiwindow | proposed | - | `docs/probes/ui-window-run-2026-12-13.md`<br>`docs/ui/window-rc`<br>`ui/tools`<br>`ui/lib/app.dart`<br>`ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`docs/ui-rc.md`<br>`ui/macos/Runner/MainFlutterWindow.swift` | - |
 | act2integ | proposed | - | `docs/probes/act2-integration-2026-12-13.md` | - |
 | uiqa | proposed | - | `docs/probes/ui-qa-marionette-2026-12-13.md` | - |
-| uitestkit4 | proposed | - | `docs/ui-test-howto.md`<br>`docs/ui/window-rc3` | - |
 | uirc2 | proposed | - | `docs/ui-rc.md`<br>`THIRD_PARTY.md`<br>`ui/DEPENDENCIES.md` | - |
 | uifixture2 | in-progress | - | `tools/uishots/main.go`<br>`tools/uishots/serve.go`<br>`tools/uishots/fixtures_actions.go`<br>`tools/uishots/fixtures_actions_test.go`<br>`tools/uishots/fixtures_vault.go`<br>`tools/uishots/fixtures_vaulttabs.go`<br>`tools/uishots/fixtures_glance.go`<br>`tools/uishots/fixtures_chars.go`<br>`tools/uishots/fixtures_loadout.go`<br>`tools/uishots/fixtures_quests.go`<br>`ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | uilicense | proposed | - | `ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/licenses.dart`<br>`ui/test/licenses_test.dart` | - |
