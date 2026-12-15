@@ -24,6 +24,7 @@ owns:
   - "docs/standalone-quickstart.md"
 exclusive: []
 contracts: []
+result: "Launcher opens the window by default; Linux display check, 3 s liveness fallback (fake clock), DIDLE_UI=app|browser|auto knob with DIDLE_NO_UI alias; offline tests only, not verified live."
 ---
 
 ## Description
