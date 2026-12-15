@@ -261,7 +261,6 @@
 | flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
 | relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | pinwire | proposed | - | `internal/combat/fight.go`<br>`internal/combat/pinfight_test.go` | - |
-| flalerts | proposed | - | `ui/lib/panels/alerts.dart`<br>`ui/lib/state/alerts_model.dart`<br>`ui/test/alerts_test.dart`<br>`ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/wire_support.dart`<br>`ui/test/goldens/macos/shell_*.png` | - |
 | rel018main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.8.md`<br>`docs/probes/waiver-G1-0.1.8-2026-12-12.md` | - |
 | flhealth | proposed | - | `ui/lib/panels/health_strip.dart`<br>`ui/lib/state/health_model.dart`<br>`ui/test/health_strip_test.dart`<br>`ui/lib/panels/live.dart`<br>`ui/lib/data/models.dart`<br>`ui/test/goldens/macos` | - |
 | brgate | proposed | - | `internal/task/gate.go`<br>`internal/task/gate_test.go`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md`<br>`internal/bot/broke_test.go` | - |

@@ -1753,7 +1753,6 @@ ui/assets/tokens.json  credit-runner  uipolish2
 ui/assets/tokens.json  credit-runner  uipolish3
 ui/lib/  credit-runner  uireal
 ui/lib/app.dart  credit-runner  flactions
-ui/lib/app.dart  credit-runner  flalerts
 ui/lib/app.dart  credit-runner  flgates2
 ui/lib/app.dart  credit-runner  fljournal
 ui/lib/app.dart  credit-runner  flpanels
@@ -1798,7 +1797,6 @@ ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
 ui/lib/main_marionette.dart  credit-runner  uimarionette
 ui/lib/panels/  credit-runner  uifocus
-ui/lib/panels/alerts.dart  credit-runner  flalerts
 ui/lib/panels/alerts.dart  credit-runner  uihero
 ui/lib/panels/away.dart  credit-runner  uicontract16
 ui/lib/panels/away.dart  credit-runner  uipanels2
@@ -1841,7 +1839,6 @@ ui/lib/panels/section_bits.dart  credit-runner  uipolish3
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uiact
 ui/lib/panels/settings.dart  credit-runner  uinotice
-ui/lib/panels/shell.dart  credit-runner  flalerts
 ui/lib/panels/shell.dart  credit-runner  flgates2
 ui/lib/panels/shell.dart  credit-runner  fljournal
 ui/lib/panels/shell.dart  credit-runner  flpanels
@@ -1871,7 +1868,6 @@ ui/lib/panels/whyline.dart  credit-runner  uipanels2
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/shot.dart  credit-runner  uiwindow
-ui/lib/state/alerts_model.dart  credit-runner  flalerts
 ui/lib/state/alerts_model.dart  credit-runner  uihero
 ui/lib/state/away_model.dart  credit-runner  uicontract16
 ui/lib/state/away_model.dart  credit-runner  uipanels2
@@ -1929,7 +1925,6 @@ ui/test/  credit-runner  uireal
 ui/test/a11y_test.dart  credit-runner  uifocus
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/actions_test.dart  credit-runner  uiact
-ui/test/alerts_test.dart  credit-runner  flalerts
 ui/test/answer_base_test.dart  credit-runner  uiact
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uicontract16
@@ -1967,7 +1962,6 @@ ui/test/goldens/macos/live_noquests.png  credit-runner  uiqafix
 ui/test/goldens/macos/live_unlocks_1280.png  credit-runner  uiunlocks
 ui/test/goldens/macos/live_unlocks_800.png  credit-runner  uiunlocks
 ui/test/goldens/macos/progress_panel.png  credit-runner  flprogress
-ui/test/goldens/macos/shell_*.png  credit-runner  flalerts
 ui/test/goldens/macos/shell_*.png  credit-runner  fljournal
 ui/test/goldens/macos/shell_*.png  credit-runner  flpanels
 ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uipolish2
@@ -2013,7 +2007,6 @@ ui/test/rc_test.dart  credit-runner  uirc
 ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  uiact
 ui/test/settings_test.dart  credit-runner  uinotice
-ui/test/shell_test.dart  credit-runner  flalerts
 ui/test/shell_test.dart  credit-runner  fljournal
 ui/test/shell_test.dart  credit-runner  flpanels
 ui/test/sse_test.dart  credit-runner  uiclient
@@ -2038,7 +2031,6 @@ ui/test/video_panel_test.dart  credit-runner  uivideopolicy
 ui/test/video_source_test.dart  credit-runner  h264prod-app
 ui/test/video_words_test.dart  credit-runner  uipolish3
 ui/test/video_words_test.dart  credit-runner  uiqafix
-ui/test/wire_support.dart  credit-runner  flalerts
 ui/test/wire_support.dart  credit-runner  fljournal
 ui/test/wire_support.dart  credit-runner  flpanels
 ui/third_party/volume_controller  credit-runner  uialsa
