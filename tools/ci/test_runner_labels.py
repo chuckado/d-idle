@@ -1,0 +1,86 @@
+import io
+import os
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import runner_labels  # noqa: E402
+
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+
+CLEAN = "name: x\non: [push]\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n"
+REL = "name: r\njobs:\n  build:\n    runs-on: ubuntu-latest\n  ui-mac:\n    runs-on: [self-hosted, macOS, ARM64, labmac]\n  later:\n    runs-on: macos-15\n"
+
+
+class T(unittest.TestCase):
+    def run_tree(self, files):
+        with tempfile.TemporaryDirectory() as d:
+            wf = os.path.join(d, ".github", "workflows")
+            os.makedirs(wf)
+            for k, v in files.items():
+                with open(os.path.join(wf, k), "w") as f:
+                    f.write(v)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = runner_labels.main(["--root", d])
+            return rc, buf.getvalue()
+
+    def test_clean(self):
+        rc, out = self.run_tree({"ci.yml": CLEAN})
+        self.assertEqual(rc, 0)
+        self.assertTrue(out.startswith("ok"))
+
+    def test_labmac_in_ci(self):
+        rc, out = self.run_tree({"ci.yml": CLEAN.replace("ubuntu-latest", "[self-hosted, labmac]")})
+        self.assertEqual(rc, 1)
+        self.assertIn("ci.yml:5:", out)
+
+    def test_labmac_in_matrix(self):
+        y = "jobs:\n  a:\n    strategy:\n      matrix:\n        os: [ubuntu-latest, 'LabMac']\n    runs-on: ${{ matrix.os }}\n"
+        rc, out = self.run_tree({"desktop-app.yml": y})
+        self.assertEqual(rc, 1)
+        self.assertIn("desktop-app.yml:5:", out)
+
+    def test_self_hosted_in_desktop_app(self):
+        rc, _ = self.run_tree({"desktop-app.yml": "jobs:\n  a:\n    runs-on: self-hosted\n"})
+        self.assertEqual(rc, 1)
+
+    def test_labmac_other_release_job(self):
+        rc, out = self.run_tree({"didle-release.yml": REL.replace("macos-15", "labmac")})
+        self.assertEqual(rc, 1)
+        self.assertIn("job later", out)
+        self.assertNotIn(":6:", out)
+
+    def test_only_ui_mac_passes(self):
+        rc, _ = self.run_tree({"didle-release.yml": REL, "ci.yml": CLEAN})
+        self.assertEqual(rc, 0)
+
+    def test_comment_ignored(self):
+        rc, _ = self.run_tree({"ci.yml": "# labmac self-hosted\n" + CLEAN.replace("echo hi", "echo hi # labmac")})
+        self.assertEqual(rc, 0)
+
+    def test_quoted_hash_not_comment(self):
+        rc, _ = self.run_tree({"ci.yml": CLEAN.replace("echo hi", "echo '#' labmac")})
+        self.assertEqual(rc, 1)
+
+    def test_expression_in_runs_on(self):
+        rc, out = self.run_tree({"ci.yml": CLEAN.replace("ubuntu-latest", "${{ inputs.runner }}")})
+        self.assertEqual(rc, 1)
+        self.assertIn("runs-on expression", out)
+
+    def test_matrix_os_ok(self):
+        rc, _ = self.run_tree({"ci.yml": CLEAN.replace("ubuntu-latest", "${{ matrix.os }}")})
+        self.assertEqual(rc, 0)
+
+    def test_real_workflows(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = runner_labels.main(["--root", REPO])
+        self.assertEqual(rc, 0, buf.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
