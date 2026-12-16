@@ -297,7 +297,7 @@
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
-| deathlog | queued | - | `internal/bot/observe.go` | - |
+| deathlog | queued | - | `internal/bot/observe.go`<br>`internal/bot/autopsy.go`<br>`internal/bot/autopsy_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -355,6 +355,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 30bb22712 12-16 11:36 `Merge agent/deathlog: Merge branch 'main' into deathlog` (deathlog)
+- 8dab394b3 12-16 11:34 `Merge branch 'main' into deathlog` (-)
 - 065c4c704 12-16 11:27 `Merge agent/board-20261216d: Merge branch 'main' into board-20261216d` (board-20261216d)
 - a402b1df5 12-16 11:25 `Merge branch 'main' into board-20261216d` (-)
 - 42fd60fe7 12-16 11:10 `Merge agent/board-20261216c: Merge branch 'main' into board-20261216c` (board-20261216c)
@@ -363,6 +365,4 @@
 - 74f563c70 12-16 10:57 `Merge agent/stageretreat: Merge branch 'main' into stageretreat` (stageretreat)
 - bf268842c 12-16 10:54 `Merge branch 'main' into gatekitwait` (-)
 - dde100ca7 12-16 10:54 `Merge branch 'main' into stageretreat` (-)
-- bba8666a5 12-16 10:43 `Merge agent/board-20261216b: Merge branch 'main' into board-20261216b` (board-20261216b)
-- fed5577ab 12-16 10:42 `Merge branch 'main' into board-20261216b` (-)
 <!-- statusgen:end -->
