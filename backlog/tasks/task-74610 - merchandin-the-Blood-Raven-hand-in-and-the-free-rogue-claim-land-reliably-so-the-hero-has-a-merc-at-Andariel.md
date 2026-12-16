@@ -1,10 +1,13 @@
 ---
 id: TASK-74610
-title: 'merchandin: the Blood Raven hand-in and the free rogue claim land reliably so the hero has a merc at Andariel'
-status: To Do
+title: >-
+  merchandin: the Blood Raven hand-in and the free rogue claim land reliably so
+  the hero has a merc at Andariel
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:14:00Z'
+updated_date: '2026-12-16T17:14:00Z'
 labels:
   - bot
   - bot-fix

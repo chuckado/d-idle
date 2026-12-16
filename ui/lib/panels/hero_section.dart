@@ -6,6 +6,7 @@ import '../state/live_model.dart';
 import '../state/panel_models.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
+import 'whyline.dart' show Disclosure;
 
 class HeroSection extends StatelessWidget {
   const HeroSection({
@@ -92,60 +93,101 @@ class HeroSection extends StatelessWidget {
 class _Loadout extends StatelessWidget {
   const _Loadout({required this.v});
   final LoadoutView v;
+
+  /// Lines the page shows elsewhere (the mercenary bar, the gear) or that repeat the refusal above.
+  static bool _skip(String s) =>
+      s.startsWith('Mercenary:') || s.startsWith('Gear:');
+
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      if (v.ceiling.isNotEmpty) Note(v.ceiling),
-      if (v.problem.isNotEmpty) Note(v.problem),
-      CardBox(
-        label: 'How the hero fights',
-        children: [
-          if (v.summary.isEmpty)
-            const Line('No fighting summary yet.', dim: true),
-          for (final s in v.summary) Line(s),
-        ],
-      ),
-      if (v.slots.isNotEmpty)
+  Widget build(BuildContext context) {
+    // One refusal or ceiling line, never both; the bot words them alike.
+    final note = v.problem.isNotEmpty ? v.problem : v.ceiling;
+    final sum = [
+      for (final s in v.summary)
+        if (!_skip(s) && s != note) s,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (note.isNotEmpty) Line(note, dim: true, small: true),
         CardBox(
-          label: 'Skill order',
+          label: 'How the hero fights',
           children: [
-            for (var i = 0; i < v.slots.length; i++)
-              Line(
-                '${i + 1}. ${v.slots[i].skill}'
-                '${v.slots[i].label.isEmpty ? '' : ' (${v.slots[i].label})'}'
-                '${v.slots[i].state == 'usable' ? '' : ', not learned yet'}',
-                dim: v.slots[i].state != 'usable',
+            if (sum.isEmpty) const Line('No fighting summary yet.', dim: true),
+            for (final s in sum.take(2)) Line(s),
+            if (sum.length > 2)
+              Disclosure(
+                label: 'More (${sum.length - 2})',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final s in sum.skip(2))
+                      Line(s, dim: true, small: true),
+                  ],
+                ),
               ),
           ],
         ),
-    ],
-  );
+        if (v.slots.isNotEmpty)
+          CardBox(
+            label: 'Skill order',
+            children: [
+              for (var i = 0; i < v.slots.length; i++)
+                Line(
+                  '${i + 1}. ${v.slots[i].skill}'
+                  '${v.slots[i].label.isEmpty ? '' : ' (${v.slots[i].label})'}'
+                  '${v.slots[i].state == 'usable' ? '' : ', not learned yet'}',
+                  dim: v.slots[i].state != 'usable',
+                ),
+            ],
+          ),
+      ],
+    );
+  }
 }
 
 class _Codex extends StatelessWidget {
   const _Codex({required this.v});
   final CodexView v;
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Line('${v.filled} of ${v.total} Act 1 entries'),
-      if (v.recent.isEmpty)
-        const Note('Nothing met yet. The bot fills the Codex as it plays.')
-      else
-        for (final e in v.recent)
+  Widget build(BuildContext context) {
+    final tips = [
+      for (final e in v.recent)
+        if (e.tip.isNotEmpty) e,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Line('${v.filled} of ${v.total} Act 1 entries'),
+        if (v.recent.isEmpty)
+          const Line('Nothing met yet.', dim: true, small: true)
+        else
           CardBox(
-            label: 'Codex entry ${e.title}',
+            label: 'Codex entries',
             children: [
-              Line(e.title),
-              if (e.label.isNotEmpty)
-                Line('${e.label} (${e.source})', dim: true, small: true),
-              if (e.tip.isNotEmpty) Line(e.tip, dim: true, small: true),
+              // The decision word is the bot's; "(default)" says nothing the word does not.
+              for (final e in v.recent)
+                Line(
+                  e.label.isEmpty
+                      ? e.title
+                      : '${e.title}: ${e.label}${e.source == 'default' || e.source.isEmpty ? '' : ' (${e.source})'}',
+                ),
+              if (tips.isNotEmpty)
+                Disclosure(
+                  label: 'Tips (${tips.length})',
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final e in tips)
+                        Line('${e.title}: ${e.tip}', dim: true, small: true),
+                    ],
+                  ),
+                ),
             ],
           ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 String _pct(Object? v) =>
@@ -167,7 +209,6 @@ class HeroSheet extends StatelessWidget {
     final attrs = _m(stats?['attrs']);
     final res = _m(stats?['resists']);
     final dmg = _m(stats?['damage']);
-    final rd = _m(stats?['readiness']);
     final why = _m(raw['why']);
     final goal = _m(raw['goal']);
     final ex = _m(raw['explored']);
@@ -178,34 +219,62 @@ class HeroSheet extends StatelessWidget {
       _s(raw['name']),
       [
         if (_s(raw['class']).isNotEmpty) _s(raw['class']),
-        if (raw['level'] is num) 'level ${n(raw['level'])}',
+        if (raw['level'] is num) 'Level ${n(raw['level'])}',
         if (_s(raw['difficulty']).isNotEmpty) _s(raw['difficulty']),
-      ].join(', '),
+      ].join('   '),
     ].where((x) => x.isNotEmpty).toList();
-    final xp = [
-      if (raw['xpPct'] is num) '${_pct(raw['xpPct'])} to the next level',
-      raw['xpPerHour'] is num
-          ? '${(raw['xpPerHour'] as num).round()} experience per hour'
-          : 'experience rate building up',
-    ].join(', ');
     final left = goal?['leftMin'];
+    final rate = raw['xpPerHour'];
+    // The game's character screen order: Experience, Next Level, the four attributes, Defense, Damage, Life, Mana, the
+    // resistances, then Gold. A value the bot has not read is left out; a real 0 is shown.
+    String? v(Object? x) => x is num ? '${x.toInt()}' : null;
+    final cells = <(String, String)>[
+      for (final c in <(String, String?)>[
+        ('Experience', v(raw['xp'])),
+        ('Next Level', v(raw['xpNext'])),
+        ('Strength', v(attrs?['str'])),
+        ('Dexterity', v(attrs?['dex'])),
+        ('Vitality', v(attrs?['vit'])),
+        ('Energy', v(attrs?['energy'])),
+        ('Defense', v(stats?['defense'])),
+        (
+          'Damage',
+          dmg?['min'] is num && dmg?['max'] is num
+              ? '${n(dmg!['min'])}-${n(dmg['max'])}'
+              : null,
+        ),
+        (
+          'Life',
+          raw['life'] is num ? '${n(raw['life'])}/${n(raw['maxLife'])}' : null,
+        ),
+        (
+          'Mana',
+          raw['mana'] is num ? '${n(raw['mana'])}/${n(raw['maxMana'])}' : null,
+        ),
+        ('Fire', v(res?['fire'])),
+        ('Cold', v(res?['cold'])),
+        ('Lightning', v(res?['light'])),
+        ('Poison', v(res?['poison'])),
+        ('Gold', v(raw['gold'])),
+        ('Stash', v(raw['stashGold'])),
+      ])
+        if (c.$2 != null) (c.$1, c.$2!),
+    ];
+    final whyLines = [
+      for (final k in const ['now', 'change', 'next'])
+        if (_s(why?[k]).isNotEmpty) _s(why![k]),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CardBox(
           label: 'Hero ${who.join(', ')}',
           children: [
-            if (who.isNotEmpty) Line(who.join('  -  ')),
+            for (final w in who) Line(w),
             if (_s(raw['area']).isNotEmpty) Line(_s(raw['area']), dim: true),
-            Line(xp, dim: true, small: true),
-            Line(
-              raw['gold'] is num
-                  ? 'Gold ${n(raw['gold'])}'
-                        '${raw['stashGold'] is num ? ', stash ${n(raw['stashGold'])}' : ''}'
-                  : 'Gold not read yet',
-              dim: true,
-              small: true,
-            ),
+            if (cells.isNotEmpty) StatGrid(cells),
+            if (rate is num)
+              Line('${rate.round()} xp/h', dim: true, small: true),
           ],
         ),
         CardBox(
@@ -216,65 +285,29 @@ class HeroSheet extends StatelessWidget {
                   ? _s(raw['stateLabel'])
                   : _s(raw['activity']),
             ),
-            if (_s(why?['now']).isNotEmpty) Line(_s(why!['now']), dim: true),
-            if (_s(why?['change']).isNotEmpty)
-              Line(_s(why!['change']), dim: true, small: true),
-            if (_s(why?['next']).isNotEmpty)
-              Line(_s(why!['next']), dim: true, small: true),
             if (goal != null)
               Line(
-                'Order: ${_s(goal['text'])}'
-                '${goal['pct'] is num ? ', ${_pct(goal['pct'])} of the time gone' : ''}'
-                '${left is num ? ', $left min left' : ''}'
-                ', ${n(goal['kills'])} kills',
+                'Order: ${_s(goal['text'])} (${[if (goal['pct'] is num) _pct(goal['pct']), if (left is num) '$left min left', '${n(goal['kills'])} kills'].join(', ')})',
                 small: true,
               ),
             if (queue.isNotEmpty)
-              Line('Next orders: ${queue.join(', ')}', dim: true, small: true),
+              Line('Next: ${queue.join(', ')}', dim: true, small: true),
             if (ex != null)
               Line(
-                'Explored ${n(ex['visited'])} of ${n(ex['total'])} '
-                '(${n(ex['pct'])}%, moves on at ${n(ex['threshold'])}%)',
+                'Explored ${n(ex['visited'])} of ${n(ex['total'])} (${n(ex['pct'])}%)',
                 dim: true,
                 small: true,
               ),
-          ],
-        ),
-        CardBox(
-          label: 'Defences and attributes',
-          children: [
-            if (stats == null)
-              const Line('Not read from the game yet.', dim: true)
-            else ...[
-              if (attrs != null)
-                Line(
-                  'Str ${n(attrs['str'])}   Dex ${n(attrs['dex'])}   '
-                  'Vit ${n(attrs['vit'])}   Energy ${n(attrs['energy'])}',
+            if (whyLines.isNotEmpty)
+              Disclosure(
+                label: 'Why',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final w in whyLines) Line(w, dim: true, small: true),
+                  ],
                 ),
-              if (res != null)
-                Line(
-                  'Resist fire ${n(res['fire'])}  cold ${n(res['cold'])}  '
-                  'lightning ${n(res['light'])}  poison ${n(res['poison'])}',
-                ),
-              if (stats['defense'] is num || dmg != null)
-                Line(
-                  [
-                    if (stats['defense'] is num)
-                      'Defense ${n(stats['defense'])}',
-                    if (dmg != null) 'Damage ${n(dmg['min'])}-${n(dmg['max'])}',
-                  ].join('   '),
-                  dim: true,
-                  small: true,
-                ),
-              if (rd != null)
-                Line(
-                  'Readiness ${_s(rd['light'])}'
-                  '${_s(rd['area']).isEmpty ? '' : ' in ${_s(rd['area'])}'}'
-                  '${_s(rd['reason']).isEmpty ? '' : ': ${_s(rd['reason'])}'}',
-                  dim: true,
-                  small: true,
-                ),
-            ],
+              ),
           ],
         ),
         if (plan != null)
@@ -282,16 +315,28 @@ class HeroSheet extends StatelessWidget {
             label: 'Build ${_s(plan['name'])}',
             children: [
               Line(_s(plan['name'])),
-              if (_s(plan['style']).isNotEmpty)
-                Line(_s(plan['style']), dim: true, small: true),
-              for (final y
-                  in (_m(plan['facts'])?['youWillSee'] as List?) ?? const [])
-                if (y is Map && y['text'] is String)
-                  Line(
-                    'Level ${n(y['clvl'])}: ${y['text']}',
-                    dim: true,
-                    small: true,
+              if (_s(plan['style']).isNotEmpty ||
+                  ((_m(plan['facts'])?['youWillSee'] as List?) ?? const [])
+                      .isNotEmpty)
+                Disclosure(
+                  label: 'About this build',
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (_s(plan['style']).isNotEmpty)
+                        Line(_s(plan['style']), dim: true, small: true),
+                      for (final y
+                          in (_m(plan['facts'])?['youWillSee'] as List?) ??
+                              const [])
+                        if (y is Map && y['text'] is String)
+                          Line(
+                            'Level ${n(y['clvl'])}: ${y['text']}',
+                            dim: true,
+                            small: true,
+                          ),
+                    ],
                   ),
+                ),
             ],
           ),
       ],

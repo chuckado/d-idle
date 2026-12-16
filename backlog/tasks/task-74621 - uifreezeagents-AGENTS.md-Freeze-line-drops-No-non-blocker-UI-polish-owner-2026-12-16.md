@@ -1,7 +1,7 @@
 ---
 id: TASK-74621
 title: 'uifreezeagents: AGENTS.md Freeze line drops ''No non-blocker UI polish'' (owner 2026-12-16)'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:46:00Z'
@@ -22,6 +22,7 @@ owns:
   - "AGENTS.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 17:20'
 result: "one clause of the Freeze paragraph in AGENTS.md changed; docs only; not verified live"
 evidence: "git diff --stat: AGENTS.md 1 insertion, 1 deletion (line 84 only); go run ./cmd/leakcheck -mode fail; tools/preflight-local.sh"
 ---
