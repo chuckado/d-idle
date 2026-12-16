@@ -1,10 +1,13 @@
 ---
 id: TASK-74598
-title: 'portalprobe: why seed 6101 logged 4484 ''no town portal scroll or tome'' lines and a walk-home storm, and the smallest fix'
-status: Proposed
+title: >-
+  portalprobe: why seed 6101 logged 4484 'no town portal scroll or tome' lines
+  and a walk-home storm, and the smallest fix
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T06:24:00Z'
+updated_date: '2026-12-16T06:41:00Z'
 labels:
   - bot
   - probe
