@@ -362,7 +362,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ec57a5c1a 12-16 16:21 `Merge agent/uiresp9: Merge branch 'main' into uiresp9` (uiresp9)
 - 92ab4b8b4 12-16 16:21 `Merge agent/uiskilltabs: Merge branch 'main' into uiskilltabs` (uiskilltabs)
+- 9e8419130 12-16 16:20 `Merge branch 'main' into uiresp9` (-)
 - 6fa273da2 12-16 16:19 `Merge branch 'main' into uiskilltabs` (-)
 - be240e229 12-16 16:18 `Merge agent/board-20261216w: Merge branch 'main' into board-20261216w` (board-20261216w)
 - 641876fd1 12-16 16:18 `Merge agent/panelcapture: Merge branch 'main' into panelcapture` (panelcapture)
@@ -370,6 +372,4 @@
 - 8c2b13a5c 12-16 16:17 `Merge branch 'main' into panelcapture` (-)
 - 166817271 12-16 15:58 `Merge agent/skillswirenames: Merge branch 'main' into skillswirenames` (skillswirenames)
 - 5deebad4b 12-16 15:58 `Merge agent/uiresp8: Merge branch 'main' into uiresp8` (uiresp8)
-- 4a235d66f 12-16 15:58 `Merge agent/uiresp6: Merge branch 'main' into uiresp6` (uiresp6)
-- 75237d316 12-16 15:55 `Merge branch 'main' into skillswirenames` (-)
 <!-- statusgen:end -->
