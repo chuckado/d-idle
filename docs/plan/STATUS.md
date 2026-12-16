@@ -288,7 +288,6 @@
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
 | areadec-07 | proposed | - | `docs/research/areas-proposal-2026-12-14.md` | - |
 | uici-required | proposed | - | `.github/workflows/ci.yml`<br>`docs/ci.md` | - |
-| wirepin2 | proposed | - | `internal/watch/testdata/contract/`<br>`internal/watch/contract_test.go` | - |
 | goldenslinux | proposed | - | `ui/test/goldens/linux`<br>`ui/test/golden_guard.dart` | - |
 | necrodefault | proposed | - | `internal/plandata/` | - |
 | andyrecert2 | proposed | - | `docs/probes/earned-andariel-recert-2026-12-15.md` | - |
@@ -299,6 +298,7 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | board20261216 | in-progress | - | `backlog/tasks` | - |
+| board20261216c | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -356,6 +356,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 42fd60fe7 12-16 11:10 `Merge agent/board-20261216c: Merge branch 'main' into board-20261216c` (board-20261216c)
+- b4fdbadf2 12-16 11:08 `Merge branch 'main' into board-20261216c` (-)
 - 09bc8a2eb 12-16 10:57 `Merge agent/gatekitwait: Merge branch 'main' into gatekitwait` (gatekitwait)
 - 74f563c70 12-16 10:57 `Merge agent/stageretreat: Merge branch 'main' into stageretreat` (stageretreat)
 - bf268842c 12-16 10:54 `Merge branch 'main' into gatekitwait` (-)
@@ -364,6 +366,4 @@
 - fed5577ab 12-16 10:42 `Merge branch 'main' into board-20261216b` (-)
 - 6542dbd00 12-16 10:40 `Merge agent/board-20261216: Merge branch 'main' into board-20261216` (board-20261216)
 - 33c75d2b6 12-16 10:39 `Merge branch 'main' into board-20261216` (-)
-- 751f761a7 12-16 10:24 `Merge agent/laneapidoc: Merge branch 'main' into laneapidoc` (laneapidoc)
-- e018de3c6 12-16 10:23 `Merge branch 'main' into laneapidoc` (-)
 <!-- statusgen:end -->
