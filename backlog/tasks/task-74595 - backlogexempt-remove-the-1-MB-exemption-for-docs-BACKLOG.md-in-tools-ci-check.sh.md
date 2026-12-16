@@ -1,10 +1,13 @@
 ---
 id: TASK-74595
-title: 'backlogexempt: remove the 1 MB exemption for docs/BACKLOG.md in tools/ci/check.sh'
-status: Proposed
+title: >-
+  backlogexempt: remove the 1 MB exemption for docs/BACKLOG.md in
+  tools/ci/check.sh
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:06:00Z'
+updated_date: '2026-12-16T05:43:00Z'
 labels:
   - ops
   - chore
