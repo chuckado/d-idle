@@ -21,6 +21,8 @@ owns:
   - "docs/probes/levelwall-2026-12-16.md"
 exclusive: []
 contracts: []
+result: "research doc written from the run logs; offline analysis only, no live run (not verified live; reads existing earned run logs)"
+evidence: "python over five bot.log files read on the worker host; sampled minutes by area vs area summary XP closes to within 2 percent of the 68,900 XP per level; docs/probes/levelwall-2026-12-16.md"
 ---
 
 ## Description
@@ -31,5 +33,5 @@ Consumer: a zone-choice data card to be filed from this doc. Why: Source: docs/p
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 doc gives xp per game minute by zone at clvl 17 and 18 from the run dirs and areaxp data, tags V/U, and a zone-choice recommendation
+- [x] #1 doc gives xp per game minute by zone at clvl 17 and 18 from the run dirs and areaxp data, tags V/U, and a zone-choice recommendation
 <!-- AC:END -->

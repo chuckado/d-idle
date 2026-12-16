@@ -86,7 +86,11 @@ type Autopsy struct {
 	Mode       string         `json:"mode,omitempty"`       // moving (a walk) or fighting (a clear/kill), from the last bot state
 	MercState  string         `json:"mercState,omitempty"`  // none (no unit listed), alive or dead
 	RouteGuard string         `json:"routeGuard,omitempty"` // the route guard verdict line at the time
-	Summary    string         `json:"summary"`
+	// Added for DEATHLOG (TASK-74611): life percent a fixed time before the death, from the 1 s trail; -1 when the trail does not reach back that far.
+	Life10s int    `json:"life10s"`
+	Life5s  int    `json:"life5s"`
+	Life1s  int    `json:"life1s"`
+	Summary string `json:"summary"`
 }
 
 // NearHostile is one monster of the nearest-five list: class id, name and distance in subtiles (max of dx, dy).
@@ -183,6 +187,16 @@ func (r *Runner) kitOf(s *d2.Snapshot) Kit {
 	return k
 }
 
+// lifeBefore is the life percent of the newest trail sample at least secs seconds before now, or -1 when none is that old.
+func lifeBefore(trail []trailStamp, now time.Time, secs int) int {
+	for i := len(trail) - 1; i >= 0; i-- {
+		if now.Sub(trail[i].at) >= time.Duration(secs)*time.Second {
+			return trail[i].life
+		}
+	}
+	return -1
+}
+
 // buildAutopsy assembles the post-mortem from the trail and the last living snapshot. Called with obMu held.
 func (r *Runner) buildAutopsy(p *d2.Player, a aliveInfo, now time.Time) *Autopsy {
 	o := &r.ob
@@ -224,6 +238,7 @@ func (r *Runner) buildAutopsy(p *d2.Player, a aliveInfo, now time.Time) *Autopsy
 	}
 	au.PotionsDrunk60s = au.PotionsDrunk
 	r.fillRouteFacts(au, a, now)
+	au.Life10s, au.Life5s, au.Life1s = lifeBefore(o.trail, now, 10), lifeBefore(o.trail, now, 5), lifeBefore(o.trail, now, 1)
 	au.Bug = au.BeltHP >= 1 && au.PotionsDrunk60s == 0
 	// damage per 5 s window, oldest first
 	for lo := 0; lo < len(o.trail); {

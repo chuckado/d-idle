@@ -139,8 +139,7 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks  credit-runner  board20261216
-backlog/tasks  credit-runner  board20261216d
+backlog/tasks  credit-runner  board20261216e
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -643,6 +642,8 @@ internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard_goal_test.go  credit-runner  act2fix3
+internal/bot/recoveryxp.go  credit-runner  zonepick
+internal/bot/recoveryxp_test.go  credit-runner  zonepick
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/respec.go  credit-runner  planrespecgold
 internal/bot/respec.go  credit-runner  respecdriver

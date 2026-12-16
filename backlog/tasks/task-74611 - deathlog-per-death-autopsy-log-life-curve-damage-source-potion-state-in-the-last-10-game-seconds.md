@@ -1,7 +1,7 @@
 ---
 id: TASK-74611
 title: 'deathlog: per-death autopsy log (life curve, damage source, potion state in the last 10 game seconds)'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:15:00Z'
@@ -19,8 +19,13 @@ lane: next
 verified: U
 owns:
   - "internal/bot/observe.go"
+  - "internal/bot/autopsy.go"
+  - "internal/bot/autopsy_test.go"
 exclusive: []
+result: "merged, not verified live"
+evidence: "owns widened to autopsy.go and autopsy_test.go (Autopsy fields, helper, test); go vet + go test -p 1 -run Autopsy|Death ./internal/bot ok; TestAutopsyLifeBeforeDeath on Sorceress and Paladin"
 contracts: []
+updated_date: '2026-12-16 16:33'
 ---
 
 ## Description
@@ -31,6 +36,6 @@ Why: Source: docs/probes/earned-andariel-treatment-2026-12-16.md. Goal: Act 1 re
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 each 'character died' autopsy line carries life percent at -10 s, -5 s, -1 s, the last damage source if known, potions drunk and the belt state
-- [ ] #2 test on two builds; no behaviour change; result says merged, not verified live
+- [x] #1 each 'character died' autopsy line carries life percent at -10 s, -5 s, -1 s, the last damage source if known, potions drunk and the belt state
+- [x] #2 test on two builds; no behaviour change; result says merged, not verified live
 <!-- AC:END -->
