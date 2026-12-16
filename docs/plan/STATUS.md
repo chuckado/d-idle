@@ -360,14 +360,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a6f04c4d0 12-16 12:39 `Merge agent/uicharsui: Merge branch 'main' into uicharsui` (uicharsui)
+- e3ce273a5 12-16 12:37 `Merge branch 'main' into uicharsui` (-)
 - 019ebf09e 12-16 12:37 `Merge agent/attach404: Merge branch 'main' into attach404` (attach404)
 - 225ddcb8c 12-16 12:35 `Merge branch 'main' into attach404` (-)
 - b982b0612 12-16 12:32 `Merge agent/board-20261216j: Merge branch 'main' into board-20261216j` (board-20261216j)
 - ea55561c2 12-16 12:32 `Merge agent/board-20261216i: Merge branch 'main' into board-20261216i` (board-20261216i)
 - 044c4892a 12-16 12:29 `Merge branch 'main' into board-20261216j` (-)
 - 19c720d1e 12-16 12:29 `Merge branch 'main' into board-20261216i` (-)
+- 520db91d0 12-16 12:27 `Merge origin/main into agent/uicharsui` (-)
 - 3285fbd1d 12-16 12:24 `Merge agent/uicharsfix: Merge branch 'main' into uicharsfix` (uicharsfix)
-- ba083e553 12-16 12:23 `Merge agent/uiresp: Merge branch 'main' into uiresp` (uiresp)
-- 6411311a1 12-16 12:23 `Merge agent/uifreezeagents: Merge branch 'main' into uifreezeagents` (uifreezeagents)
-- 7bfe95438 12-16 12:20 `Merge branch 'main' into uicharsfix` (-)
 <!-- statusgen:end -->
