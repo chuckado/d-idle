@@ -1,10 +1,13 @@
 ---
 id: TASK-74603
-title: 'stageretreat: log why the hero is low before the first hit and stop retreating from a nearly dead Andariel'
-status: To Do
+title: >-
+  stageretreat: log why the hero is low before the first hit and stop retreating
+  from a nearly dead Andariel
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:27:00Z'
+updated_date: '2026-12-16T16:20:00Z'
 labels:
   - bot
   - bot-fix
