@@ -356,6 +356,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 11a5feaec 12-15 20:16 `Merge agent/shellcheckpf: Merge branch 'main' into shellcheckpf` (shellcheckpf)
+- 6be5697ba 12-15 20:15 `Merge branch 'main' into shellcheckpf` (-)
+- 408b2536c 12-15 20:06 `Merge remote-tracking branch 'origin/main' into agent/shellcheckpf` (-)
 - d19e8ca7b 12-15 19:55 `Merge agent/runnerredfix: runnerredfix: card verified: offline` (runnerredfix)
 - 7a79c0640 12-15 18:54 `Merge agent/runnerharden: Merge branch 'main' into runnerharden` (runnerharden)
 - 7253f9efb 12-15 18:53 `Merge branch 'main' into runnerharden` (-)
@@ -363,7 +366,4 @@
 - 8e66f27b6 12-15 18:51 `Merge branch 'main' into uipackneeds` (-)
 - 9f4e5679d 12-15 18:04 `Merge agent/runnerscripts: Merge branch 'main' into runnerscripts` (runnerscripts)
 - a4dabeec6 12-15 18:02 `Merge branch 'main' into runnerscripts` (-)
-- 59120e54e 12-15 18:02 `Merge agent/uipackwire: Merge branch 'main' into uipackwire` (uipackwire)
-- d8ef44479 12-15 18:01 `Merge branch 'main' into uipackwire` (-)
-- fd7a9e0f0 12-15 17:31 `Merge remote-tracking branch 'origin/main' into agent/uipackwire` (-)
 <!-- statusgen:end -->
