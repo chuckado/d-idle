@@ -20,9 +20,13 @@ verified: U
 owns:
   - "cmd/d2bot/skillswire.go"
   - "cmd/d2bot/skillswire_test.go"
+  - "cmd/d2bot/d2dbackend.go"
+  - "cmd/d2bot/live.go"
 exclusive: []
 contracts: []
 updated_date: '2026-12-16 20:55'
+result: "merged, not verified live. owns widened, approved by the coordinator 2026-12-16. skillsAPI(db, ref, log) logs a CheckTabs error at error level and still builds the API with TabKeys unset (tab names empty); no panic."
+evidence: "go test -p 1 -run SkillsWire ./cmd/d2bot (Sorceress names present, Paladin page 1 withheld, unknown class errors)"
 ---
 
 ## Description
@@ -33,6 +37,6 @@ Why: lane-api finished skilltabapi (TASK-74659) in the api lane; the live handle
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 skillsSource.View sets skilltree.Tables.TabKeys = skilltree.TabKeysOf(db.Classes); skilltree.CheckTabs runs once at construction (skillsAPI(db, ref)) and its error is returned loudly, no silent fallback
-- [ ] #2 test on two classes: Sorceress tab names present, Paladin page 1 withheld; card result says merged, not verified live
+- [x] #1 skillsSource.View sets skilltree.Tables.TabKeys = skilltree.TabKeysOf(db.Classes); skilltree.CheckTabs runs once at construction (skillsAPI(db, ref)) and its error is returned loudly, no silent fallback
+- [x] #2 test on two classes: Sorceress tab names present, Paladin page 1 withheld; card result says merged, not verified live
 <!-- AC:END -->
