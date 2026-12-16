@@ -102,6 +102,20 @@ for _ in $(seq 100); do kill -0 "$lp" 2>/dev/null || break; sleep 0.2; done
 kill -0 "$lp" 2>/dev/null && fail "loop ignored the stop flag"
 "$HERE/../agentreap.sh" lanesup-demo-claude >/dev/null 2>&1
 
+# reset: refuses while the loop runs, clears counter and stale state, logs a handoff line; STOPPED text names it
+grep -q 'supervise.sh reset demo' "$T/tick/lane-demo-handoff.md" || fail "STOPPED line does not mention reset"
+echo 1 >"$T/state/demo.launches"; : >"$T/state/demo.stop"; echo 99999999 >"$T/state/demo.pid"
+run reset demo; [ "$RC" = 0 ] || fail "reset rc $RC: $OUT"
+[ ! -e "$T/state/demo.launches" ] && [ ! -e "$T/state/demo.stop" ] && [ ! -e "$T/state/demo.pid" ] || fail "reset left state"
+grep -q 'reset: launch counter' "$T/tick/lane-demo-handoff.md" || fail "reset not in handoff"
+: >"$T/claude-sleeps"; "$S" run demo >/dev/null 2>&1 & rp=$!
+for _ in $(seq 50); do [ -s "$T/state/demo.pid" ] && break; sleep 0.2; done
+run reset demo; [ "$RC" = 1 ] || fail "reset while running rc $RC"
+: >"$T/state/demo.stop"
+for _ in $(seq 100); do kill -0 "$rp" 2>/dev/null || break; sleep 0.2; done
+rm -f "$T/claude-sleeps"
+"$HERE/../agentreap.sh" lanesup-demo-claude >/dev/null 2>&1
+
 # --- pty: the loop must hand claude a terminal as stdin (a plain `&` gives /dev/null; 2026-12-16 trial failure)
 if command -v script >/dev/null 2>&1; then
 	rm -f "$T/claude.tty" "$T/claude.log" "$T/state/demo.launches" "$T/state/demo.stop"; unset -v LANESUP_MAX_SECS
