@@ -14,6 +14,12 @@ A lane session (`claude -n lane-<lane>`) or the coordinator session runs interac
 | Restart request | `touch ~/.cache/tick/<lane>.restart` (the session or the owner) |
 | State | `$LANESUP_STATE_DIR` (default `~/.cache/tick/lanesup`): pid, workspace and pane ids, launch times, stop flag |
 
+## Where the loop lives
+- `supervise.sh run <lane>` is the respawn loop, in the foreground: it relaunches `claude -n lane-<lane>` in the lane worktree, enforces the rate limit and writes the handoff lines. It is the terminal program of the session's home.
+- App mode (preferred; `LANESUP_APP_BIN` names the terminal-workspace app binary, a host value in the environment or `local.env`; the app runs on the same machine as the lane sessions): `start` runs `<app> do space.new` with name `lane-<lane>` (coordinator: `coordinator`), folder the lane worktree, tab `1`, argv `env NAME=value ... bash supervise.sh run <lane>`, `focus:false`. The owner's lane sidebar reads status from the app's terminals, so the session must live there. When the space already exists (found with the read-only `<app> ls`) and no loop runs, `start` adds a terminal with `tab.new` to the same space; `stop` closes it with `space.close` (confirmed). Spaces named `lane-<x>` nest under `d.idle` (owner statement, U for the script).
+- Multiplexer mode (`LANESUP_MUX_BIN`, hosts without the app): a detached workspace as below. In app mode there is no pane to type `/exit` into, so a time cap, restart request or stop ends claude with TERM through `tools/agentreap.sh` right away (the 5 s KILL wait applies).
+- Both are parameters; the offline test fakes both binaries.
+
 ## Design decisions (lane lead defaults, the coordinator can overrule)
 1. The supervisor owns the clock. The loop ends the session at `LANESUP_MAX_SECS` (default 82800, 23 h, below the 24 h hard stop) or on a restart request: it types `/exit` into the pane through the multiplexer, waits `LANESUP_GRACE_SECS` (60), then stops the process group with `tools/agentreap.sh lanesup-<lane>-claude` and relaunches. A session that exits by itself (turn cap, crash) is relaunched the same way. The turn cap needs no detection: the existing hook warns at 300 turns or 6 h and the session writes its handoff; the cap ends the process and the loop relaunches.
 2. Rate limit: at most `LANESUP_MAX_RESTARTS` (3) restarts per rolling hour. The next one is refused, the loop stops, and the reason is written to the handoff. Every launch appends one dated line `supervisor(<lane>): ...` to the handoff.
@@ -45,6 +51,16 @@ labctl add --id <host>-lane-supervisor-ops --host <host> --kind cmd --owner dev-
 ```
 Flags taken from `labctl add --help` (-id -host -kind -owner -name -note -start-cmd -stop-cmd -status-cmd -project -protected); run from the project checkout so the commands resolve, or use absolute paths. `<host>` is the worker host's lab name.
 
+## Owner checklist before closing the card (ready to run; none of it was run by the agent)
+1. `LANESUP_APP_BIN=<app> tools/lanes/supervise.sh start --dry-run ops`: read the plan. Then `tools/lanes/supervise.sh start ops`.
+2. `<app> ls` shows a space `lane-ops` whose terminal is recognised as claude-code (U: the terminal runs the loop, claude is its child).
+3. The row nests under `d.idle` (U: nesting is by name per the owner).
+4. The Lanes tab shows live status and the last report for lane-ops (U: whether claude status reports reach the app from a child of the loop is untested).
+5. Force a restart: `tools/lanes/supervise.sh restart ops`. After the loop acts (within `LANESUP_POLL_SECS`), `<app> ls` shows the same space and the same terminal, with a fresh claude; the handoff gained a `restart (restart file)` line.
+6. `tools/lanes/supervise.sh stop ops` closes the space; `status` says not running.
+Also U: interactive claude under `agentrun.sh` (setsid) has no controlling terminal; if the TUI misbehaves, the fix is to drop the setsid wrapper for the claude child.
+
 ## What is verified and what is not
-- V (offline test, `bash tools/lanes/supervise_test.sh`): argument and name checks, `--dry-run` changes nothing, start calls the multiplexer with the lane dir and label, the respawn loop relaunches, the rate limit stops after 4 launches and writes the reason, the restart file and the time cap trigger `/exit`, reap and relaunch, claude is run in the lane dir with `CLAUDE_ARGS` and the boot prompt, status is read-only, stop ends the loop.
+- V (offline test, `bash tools/lanes/supervise_test.sh`; app mode against a fake app: space.new arguments, tab.new reuse, space.close; no multiplexer call in app mode): argument and name checks, `--dry-run` changes nothing, start calls the multiplexer with the lane dir and label, the respawn loop relaunches, the rate limit stops after 4 launches and writes the reason, the restart file and the time cap trigger `/exit`, reap and relaunch, claude is run in the lane dir with `CLAUDE_ARGS` and the boot prompt, status is read-only, stop ends the loop.
+- V (read-only, 2026-12-16): the app answers `--help`, `commands` (space.new, tab.new, space.close, terminal.send_key exist with the argument names used) and `ls` (spaces with id, name, folder, tabs). NOT run: space.new, tab.new, space.close, a forced restart, a real claude session (all U, owner checklist above).
 - U: the real output of `workspace create` (the script reads `workspace_id` and `pane_id` from JSON, then falls back to `pane list --workspace`); that `pane run`, `pane send-text` and `pane send-keys <pane> Enter` behave as assumed; that the multiplexer server starts on demand (the box showed `server: not running`); that interactive claude works under `agentrun.sh` (setsid) inside the pane; that `/exit` ends a real session; that `claude -n NAME "<prompt>"` takes the boot prompt as its first message. The first real start should be watched by the owner.

@@ -42,7 +42,7 @@ echo "$OUT" | grep -q 'dangerously' && fail "script set a permission mode"
 # start: multiplexer workspace created at the lane dir, loop command sent to the pane
 run start demo; [ "$RC" = 0 ] || fail "start rc $RC: $OUT"
 grep -q "workspace create --cwd $T/wt/lane-demo --label lane-demo" "$T/mux.log" || fail "workspace create call"
-grep -q 'pane run p1 .*_loop demo' "$T/mux.log" || fail "pane run call"
+grep -q 'pane run p1 .*run demo' "$T/mux.log" || fail "pane run call"
 [ "$(cat "$T/state/demo.pane")" = p1 ] || fail "pane id not recorded"
 grep -q 'lane-demo-handoff.md' "$T/state/demo.boot.txt" || fail "boot prompt lacks handoff"
 grep -q 'start /loop' "$T/state/demo.boot.txt" || fail "boot prompt lacks /loop"
@@ -53,7 +53,7 @@ grep -q 'start /loop' "$T/state/demo.boot.txt" || fail "boot prompt lacks /loop"
 # loop: fake claude exits at once; relaunched; stops after the rate limit (1 start + 3 restarts), reason in handoff
 rm -f "$T/claude.log"
 export LANESUP_MAX_RESTARTS=3
-"$S" _loop demo >/dev/null 2>&1; rc=$?
+"$S" run demo >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] || fail "loop rc $rc"
 [ "$(wc -l <"$T/claude.log")" = 4 ] || fail "expected 4 launches, got $(wc -l <"$T/claude.log")"
 grep -q "^$T/wt/lane-demo|-n lane-demo --flag-a --flag-b You were started" "$T/claude.log" || fail "claude argv/cwd: $(head -1 "$T/claude.log")"
@@ -64,7 +64,7 @@ grep -q 'STOPPED: 4 launches in the last hour' "$H" || fail "no rate-limit line"
 
 # restart request file ends a running claude and relaunches (fresh process)
 : >"$T/claude-sleeps"; rm -f "$T/claude.log" "$T/state/demo.launches"
-"$S" _loop demo >/dev/null 2>&1 &
+"$S" run demo >/dev/null 2>&1 &
 lp=$!
 for _ in $(seq 50); do [ -s "$T/claude.log" ] && break; sleep 0.2; done
 [ -s "$T/claude.log" ] || fail "claude not launched"
@@ -90,7 +90,7 @@ run status demo; echo "$OUT" | grep -q 'not running' || fail "still running afte
 
 # time cap: MAX_SECS=1 triggers a graceful exit and relaunch
 rm -f "$T/claude.log" "$T/state/demo.launches" "$T/state/demo.stop"
-LANESUP_MAX_SECS=1 "$S" _loop demo >/dev/null 2>&1 &
+LANESUP_MAX_SECS=1 "$S" run demo >/dev/null 2>&1 &
 lp=$!
 for _ in $(seq 100); do [ "$(cat "$T/claude.log" 2>/dev/null | wc -l)" -ge 2 ] && break; sleep 0.2; done
 [ "$(wc -l <"$T/claude.log")" -ge 2 ] || fail "no relaunch at time cap"
@@ -99,5 +99,33 @@ grep -q 'time cap 1s' "$H" || fail "handoff lacks time cap reason"
 for _ in $(seq 100); do kill -0 "$lp" 2>/dev/null || break; sleep 0.2; done
 kill -0 "$lp" 2>/dev/null && fail "loop ignored the stop flag"
 "$HERE/../agentreap.sh" lanesup-demo-claude >/dev/null 2>&1
+
+# --- app mode: space.new with the run loop as the terminal program; reuse via tab.new; stop closes the space
+cat >"$T/bin/app" <<F
+#!/usr/bin/env bash
+echo "\$*" >>"$T/app.log"
+if [ "\$1" = ls ]; then
+	if [ -e "$T/app-space" ]; then printf '{"spaces":[{\n  "id": "sp123",\n  "name": "lane-demo"\n}]}\n'; else echo '{"spaces":[]}'; fi
+fi
+if [ "\$1 \$2" = "do space.new" ]; then : >"$T/app-space"; fi
+F
+chmod +x "$T/bin/app"
+export LANESUP_APP_BIN=$T/bin/app
+rm -rf "$T/state"; : >"$T/mux.log"
+run start --dry-run demo; [ "$RC" = 0 ] || fail "app dry run rc $RC"
+echo "$OUT" | grep -q 'space.new' || fail "app plan: $OUT"
+[ ! -e "$T/app.log" ] || fail "app dry run called the app"
+run start demo; [ "$RC" = 0 ] || fail "app start rc $RC: $OUT"
+grep -q '^do space.new {"name":"lane-demo","folder":"'"$T"'/wt/lane-demo","tab":"1","argv":\["env",.*"bash","'"$S"'","run","demo"\],"focus":false}' "$T/app.log" || fail "space.new call: $(cat "$T/app.log")"
+grep -q '"CLAUDE_ARGS=--flag-a --flag-b"' "$T/app.log" || fail "argv lacks CLAUDE_ARGS"
+[ ! -s "$T/mux.log" ] || fail "app mode used the multiplexer"
+[ "$(cat "$T/state/demo.ws")" = sp123 ] || fail "space id not recorded"
+# space exists, loop not running (simulated): start adds a terminal to the same space
+run start demo; [ "$RC" = 0 ] || fail "app restart-start rc $RC"
+grep -q 'do tab.new {"space":"sp123"' "$T/app.log" || fail "no tab.new reuse: $(cat "$T/app.log")"
+grep -c 'do space.new' "$T/app.log" | grep -qx 1 || fail "second space created"
+run stop demo; [ "$RC" = 0 ] || fail "app stop rc $RC: $OUT"
+grep -q 'do space.close {"id":"sp123","confirmed":true}' "$T/app.log" || fail "no space.close"
+unset LANESUP_APP_BIN
 
 echo "supervise_test: ok"

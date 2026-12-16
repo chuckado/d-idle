@@ -3,14 +3,18 @@
 #   tools/lanes/supervise.sh start|restart [--dry-run] <lane|coordinator>
 #   tools/lanes/supervise.sh stop <lane|coordinator>
 #   tools/lanes/supervise.sh status [<lane|coordinator>]       read-only
+#   tools/lanes/supervise.sh run <lane|coordinator>            the respawn loop itself, FOREGROUND (what start launches)
+# start has two hosts for the loop. App mode (LANESUP_APP_BIN set): a space named lane-<lane> (coordinator: `coordinator`) in the
+# owner's terminal-workspace app, the loop as its terminal program, so the app's lane sidebar sees the session. Multiplexer mode
+# (LANESUP_MUX_BIN set, hosts without the app): a detached workspace. Both binaries are host values (environment or local.env).
 # Each session is an interactive `claude -n <session>` in a detached multiplexer workspace, started at its worktree root and kept
-# alive by a respawn loop (internal mode `_loop`). The loop owns the clock: at LANESUP_MAX_SECS (default 23 h, below the 24 h
+# alive by a respawn loop (internal mode `run`). The loop owns the clock: at LANESUP_MAX_SECS (default 23 h, below the 24 h
 # hard stop) or on a restart request file it sends /exit through the multiplexer, waits, stops the group with tools/agentreap.sh and
 # relaunches. At most LANESUP_MAX_RESTARTS restarts per rolling hour, then the loop stops and writes the reason to the handoff.
 # Restart means a fresh claude process; the handoff file is the continuity. This script never sets a permission mode:
 # the owner passes flags in CLAUDE_ARGS (whitespace separated). It never uses pkill, killall or kill on foreign pids.
 # Environment (all optional): LANESUP_WT_BASE, LANESUP_COORD_DIR, LANESUP_TICK_DIR, LANESUP_STATE_DIR, CLAUDE_BIN, CLAUDE_ARGS,
-# LANESUP_MUX_BIN, LANESUP_MAX_SECS, LANESUP_GRACE_SECS, LANESUP_POLL_SECS, LANESUP_MAX_RESTARTS, LANESUP_COORD_SESSION.
+# LANESUP_APP_BIN, LANESUP_MUX_BIN, LANESUP_MAX_SECS, LANESUP_GRACE_SECS, LANESUP_POLL_SECS, LANESUP_MAX_RESTARTS, LANESUP_COORD_SESSION.
 # Exit: 0 ok, 1 error or refusal, 2 usage.
 set -uo pipefail
 
@@ -28,7 +32,7 @@ TICK=${LANESUP_TICK_DIR:-$HOME/.cache/tick}
 STATE=${LANESUP_STATE_DIR:-$TICK/lanesup}
 CLAUDE_BIN=${CLAUDE_BIN:-claude}
 MUX=${LANESUP_MUX_BIN:-}
-[ -n "$MUX" ] || { echo "supervise: set LANESUP_MUX_BIN (environment or local.env) to the terminal multiplexer binary" >&2; exit 1; }
+APP=${LANESUP_APP_BIN:-}
 AGENTRUN=${LANESUP_AGENTRUN:-$ROOT/tools/agentrun.sh}
 AGENTREAP=${LANESUP_AGENTREAP:-$ROOT/tools/agentreap.sh}
 MAX_SECS=${LANESUP_MAX_SECS:-82800}
@@ -58,7 +62,7 @@ set_target() { # NAME: sets NAME DIR SESSION HANDOFF AGENT and the state file pa
 }
 loop_alive() { # pid file holds a live process whose command line is our loop
 	local p; p=$(cat "$PIDF" 2>/dev/null) || return 1
-	[ -n "$p" ] && kill -0 "$p" 2>/dev/null && tr '\0' ' ' <"/proc/$p/cmdline" 2>/dev/null | grep -q '_loop'
+	[ -n "$p" ] && kill -0 "$p" 2>/dev/null && tr '\0' ' ' <"/proc/$p/cmdline" 2>/dev/null | grep -q 'supervise.sh run'
 }
 note_handoff() { # one dated line appended to the handoff
 	mkdir -p "$TICK"
@@ -81,7 +85,7 @@ P
 json_field() { sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p" | head -1; }
 mux_send() { # TEXT: type TEXT and Enter into the session pane (best effort)
 	local pane; pane=$(cat "$PANEF" 2>/dev/null) || return 1
-	[ -n "$pane" ] || return 1
+	[ -n "$pane" ] && [ -n "$MUX" ] || return 1
 	"$MUX" pane send-text "$pane" "$1" >/dev/null 2>&1 && "$MUX" pane send-keys "$pane" Enter >/dev/null 2>&1
 }
 
@@ -94,8 +98,9 @@ launches_recent() { # prune to the last hour, print how many remain
 }
 end_claude() { # PID: ask for /exit, wait GRACE, then stop the registered group
 	local i=0
-	mux_send /exit || true
-	while kill -0 "$1" 2>/dev/null && [ "$i" -lt "$GRACE" ]; do sleep 1; i=$((i + 1)); done
+	if mux_send /exit; then # no pane to type into in app mode: the group gets TERM from agentreap right away
+		while kill -0 "$1" 2>/dev/null && [ "$i" -lt "$GRACE" ]; do sleep 1; i=$((i + 1)); done
+	fi
 	if kill -0 "$1" 2>/dev/null; then "$AGENTREAP" "$AGENT-claude" >/dev/null 2>&1; fi
 }
 run_loop() {
@@ -139,19 +144,38 @@ pass_env() { # NAME=value words for the pane command, only variables that are se
 		[ -z "${!v:-}" ] || printf '%s=%q ' "$v" "${!v}"
 	done
 }
+json_str() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+app_argv() { # JSON array: env NAME=value ... bash SELF run NAME (the app has no env parameter, so the values travel in argv)
+	local v out='["env"' x
+	for v in LANESUP_WT_BASE LANESUP_COORD_DIR LANESUP_COORD_SESSION LANESUP_TICK_DIR LANESUP_STATE_DIR CLAUDE_BIN CLAUDE_ARGS \
+		LANESUP_MAX_SECS LANESUP_GRACE_SECS LANESUP_POLL_SECS LANESUP_MAX_RESTARTS LANESUP_AGENTRUN LANESUP_AGENTREAP D2D_PROCS_DIR; do
+		[ -z "${!v:-}" ] || { x="$v=${!v}"; case $x in *$'\n'*) die "$v holds a newline" ;; esac; out="$out,\"$(json_str "$x")\""; }
+	done
+	printf '%s,"bash","%s","run","%s"]' "$out" "$(json_str "$SELF")" "$NAME"
+}
+app_space_id() { # id of the space named $SESSION (read-only `ls`), empty when none
+	"$APP" ls 2>/dev/null | grep -B1 "\"name\": \"$APP_SPACE\"" | json_field id
+}
 cmd_start() {
-	local dry=$1 loopcmd ws pane out
+	local dry=$1 loopcmd ws pane out sid
+	APP_SPACE=$SESSION; [ "$NAME" != coordinator ] || APP_SPACE=coordinator
+	[ -n "$APP" ] || [ -n "$MUX" ] || die "set LANESUP_APP_BIN (the terminal-workspace app) or LANESUP_MUX_BIN (a multiplexer) in the environment or local.env"
 	[ -d "$DIR" ] || die "no worktree at $DIR (create it first, see the doc)"
 	if loop_alive; then say "$NAME already running (pid $(cat "$PIDF"))"; return 0; fi
-	loopcmd="env $(pass_env)$AGENTRUN $AGENT -- bash $SELF _loop $NAME"
+	loopcmd="env $(pass_env)$AGENTRUN $AGENT -- bash $SELF run $NAME"
 	if [ "$dry" -eq 1 ]; then
 		say "plan for $NAME (dry run, nothing changed)"
 		echo "  dir:       $DIR"
 		echo "  session:   claude -n $SESSION ${CLAUDE_ARGS:-}"
 		echo "  handoff:   $HANDOFF"
-		echo "  multiplexer: $MUX workspace create --cwd $DIR --label $SESSION --no-focus"
-		echo "  multiplexer: $MUX pane run <pane> <loop command>"
-		echo "  loop:      $loopcmd"
+		if [ -n "$APP" ]; then
+			echo "  app:       $APP do space.new {name:$APP_SPACE, folder:$DIR, tab:1, argv:<run loop>, focus:false} (reuse: tab.new when the space exists)"
+			echo "  argv:      $(app_argv)"
+		else
+			echo "  multiplexer: $MUX workspace create --cwd $DIR --label $SESSION --no-focus"
+			echo "  multiplexer: $MUX pane run <pane> <loop command>"
+			echo "  loop:      $loopcmd"
+		fi
 		echo "  limits:    time cap ${MAX_SECS}s, grace ${GRACE}s, at most $MAX_RESTARTS restarts per hour"
 		echo "  boot prompt:"; boot_prompt | sed 's/^/    /'
 		return 0
@@ -159,6 +183,18 @@ cmd_start() {
 	mkdir -p "$STATE" "$TICK"
 	rm -f "$STOPF"
 	boot_prompt >"$BOOTF"
+	if [ -n "$APP" ]; then
+		sid=$(app_space_id)
+		if [ -z "$sid" ]; then
+			"$APP" "do" space.new "{\"name\":\"$(json_str "$APP_SPACE")\",\"folder\":\"$(json_str "$DIR")\",\"tab\":\"1\",\"argv\":$(app_argv),\"focus\":false}" >/dev/null 2>&1 || die "space.new failed"
+			sid=$(app_space_id)
+		else
+			"$APP" "do" tab.new "{\"space\":\"$sid\",\"folder\":\"$(json_str "$DIR")\",\"argv\":$(app_argv),\"focus\":false}" >/dev/null 2>&1 || die "tab.new failed"
+		fi
+		echo "${sid:-unknown}" >"$WSF"; rm -f "$PANEF"
+		say "started $NAME in app space $APP_SPACE (${sid:-id not read})"
+		return 0
+	fi
 	out=$("$MUX" workspace create --cwd "$DIR" --label "$SESSION" --no-focus 2>&1) || die "workspace create failed: $out"
 	ws=$(printf '%s' "$out" | json_field workspace_id)
 	pane=$(printf '%s' "$out" | json_field pane_id)
@@ -175,7 +211,8 @@ cmd_stop() {
 	while loop_alive && [ "$i" -lt "$limit" ]; do sleep 1; i=$((i + 1)); done
 	"$AGENTREAP" "$AGENT-claude" >/dev/null 2>&1
 	"$AGENTREAP" "$AGENT" >/dev/null 2>&1
-	[ ! -s "$WSF" ] || "$MUX" workspace close "$(cat "$WSF")" >/dev/null 2>&1 || true
+	if [ -s "$WSF" ] && [ -n "$APP" ]; then "$APP" "do" space.close "{\"id\":\"$(cat "$WSF")\",\"confirmed\":true}" >/dev/null 2>&1 || true
+	elif [ -s "$WSF" ] && [ -n "$MUX" ]; then "$MUX" workspace close "$(cat "$WSF")" >/dev/null 2>&1 || true; fi
 	rm -f "$PIDF" "$WSF" "$PANEF" "$RESTARTF"
 	say "stopped $NAME"
 }
@@ -198,7 +235,7 @@ status) [ ${#targets[@]} -le 1 ] || usage
 		for f in "$STATE"/*.pid; do [ -e "$f" ] || continue; found=1; n=$(basename "$f" .pid); set_target "$n"; cmd_status; done
 		[ "$found" -eq 1 ] || say "no supervised sessions recorded"
 	else set_target "${targets[0]}"; cmd_status; fi ;;
-start|stop|restart|_loop)
+start|stop|restart|run)
 	[ ${#targets[@]} -eq 1 ] || usage
 	set_target "${targets[0]}"
 	case $cmd in
@@ -208,7 +245,7 @@ start|stop|restart|_loop)
 		if [ "$dry" -eq 1 ]; then say "would: touch $RESTARTF (running loop restarts the session), or start it when not running"; exit 0; fi
 		if loop_alive; then mkdir -p "$TICK"; : >"$RESTARTF"; say "restart requested for $NAME (the loop acts within ${POLL}s)"
 		else cmd_start 0; fi ;;
-	_loop) run_loop ;;
+	run) run_loop ;;
 	esac ;;
 *) usage ;;
 esac
