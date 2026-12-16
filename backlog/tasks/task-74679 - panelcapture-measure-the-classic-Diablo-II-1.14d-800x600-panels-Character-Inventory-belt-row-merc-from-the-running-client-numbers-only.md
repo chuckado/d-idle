@@ -1,7 +1,7 @@
 ---
 id: TASK-74679
 title: 'panelcapture: measure the classic Diablo II 1.14d 800x600 panels (Character, Inventory, belt row, merc) from the running client; numbers only'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:32:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/probes/panelcapture-2026-12-16.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 21:15'
 ---
 
 ## Description
