@@ -641,6 +641,8 @@ internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/questboard_goal_test.go  credit-runner  act2fix3
+internal/bot/recoveryxp.go  credit-runner  zonepick
+internal/bot/recoveryxp_test.go  credit-runner  zonepick
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/respec.go  credit-runner  planrespecgold
 internal/bot/respec.go  credit-runner  respecdriver

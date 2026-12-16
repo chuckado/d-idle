@@ -1,10 +1,13 @@
 ---
 id: TASK-74612
-title: 'levelwall: why clvl 17 to 18 takes 500 to 1500 game minutes, xp per minute by zone (research)'
-status: To Do
+title: >-
+  levelwall: why clvl 17 to 18 takes 500 to 1500 game minutes, xp per minute by
+  zone (research)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:15:00Z'
+updated_date: '2026-12-16T17:02:00Z'
 labels:
   - docs
   - research
@@ -21,6 +24,8 @@ owns:
   - "docs/probes/levelwall-2026-12-16.md"
 exclusive: []
 contracts: []
+result: "research doc written from the run logs; offline analysis only, no live run (not verified live; reads existing earned run logs)"
+evidence: "python over five bot.log files read on the worker host; sampled minutes by area vs area summary XP closes to within 2 percent of the 68,900 XP per level; docs/probes/levelwall-2026-12-16.md"
 ---
 
 ## Description
@@ -31,5 +36,5 @@ Consumer: a zone-choice data card to be filed from this doc. Why: Source: docs/p
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 doc gives xp per game minute by zone at clvl 17 and 18 from the run dirs and areaxp data, tags V/U, and a zone-choice recommendation
+- [x] #1 doc gives xp per game minute by zone at clvl 17 and 18 from the run dirs and areaxp data, tags V/U, and a zone-choice recommendation
 <!-- AC:END -->
