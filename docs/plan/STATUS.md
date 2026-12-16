@@ -300,7 +300,7 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | skilltabnames | queued | - | `internal/skilltree/skilltree.go`<br>`internal/skilltree/skilltree_test.go`<br>`docs/skilltrees.md` | - |
-| uiresp3 | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart` | - |
+| uiresp3 | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test/uiresp3_widths_test.dart`<br>`ui/test/goldens/linux/hero_panel.png`<br>`ui/test/goldens/macos/hero_panel.png`<br>`ui/test/goldens/linux/shell_wide_1600.png`<br>`ui/test/goldens/macos/shell_wide_1600.png` | - |
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json` | - |
 | uiresp5 | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
 | uiresp6 | proposed | - | `ui/lib/layout/panel_zoom.dart` | - |
@@ -366,7 +366,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c1765eed6 12-16 15:18 `Merge agent/uiresp3: Merge branch 'main' into uiresp3` (uiresp3)
 - 546e39a58 12-16 15:18 `Merge agent/skilltabnames: Merge branch 'main' into skilltabnames` (skilltabnames)
+- 0a774d2af 12-16 15:16 `Merge branch 'main' into uiresp3` (-)
 - 0c5c88525 12-16 15:16 `Merge branch 'main' into skilltabnames` (-)
 - 64d76c88b 12-16 15:16 `Merge agent/board-20261216s: Merge branch 'main' into board-20261216s` (board-20261216s)
 - 751b34d9d 12-16 15:14 `Merge branch 'main' into board-20261216s` (-)
@@ -374,6 +376,4 @@
 - 99ce32213 12-16 15:06 `Merge branch 'main' into uireplayskills` (-)
 - 849d7ebfd 12-16 14:56 `Merge agent/uishotsskills: Merge branch 'main' into uishotsskills` (uishotsskills)
 - eea4c9247 12-16 14:56 `Merge agent/uiresp2: Merge branch 'main' into uiresp2` (uiresp2)
-- f976ebc6b 12-16 14:54 `Merge branch 'main' into uishotsskills` (-)
-- 621d390ea 12-16 14:54 `Merge branch 'main' into uiresp2` (-)
 <!-- statusgen:end -->

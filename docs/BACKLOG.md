@@ -2085,6 +2085,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - uireplayskills: replay.py serves GET /api/skills like uishots (TASK-74657, merged 2026-12-16, acceptance 1 of 1): replay.py serves GET /api/skills (3 trees, class by --class like the viewer); not verified live (offline replay server) <!--sg:agent/uireplayskills-->
 - board20261216s: put skilltabsrc on the board (TASK-74676, merged 2026-12-16, acceptance 1 of 1): skilltabsrc (lane-bot, research) on the board; board work, not verified live <!--sg:agent/board-20261216s-->
 - skilltabnames: the skill trees carry the class''s own tab names (TASK-74658, merged 2026-12-16, acceptance 3 of 3): merged, not verified live. skilltree.Tree.Name (omitempty) from charstats StrSkillTab[page-1] through data.DB.Text minus the '+%d to ' prefix; mapping V on the real 1.14d tables for all 7 classes. ... <!--sg:agent/skilltabnames-->
+- uiresp3: Live and Hero reflow and caps (TASK-74664, merged 2026-12-16, acceptance 1 of 1): merged, not verified live. Live and Hero are centered (Padding) and capped by contentCap(WindowClass, cards); the fixed 460 is gone (460 stays only as the width under an unbounded parent). <!--sg:agent/uiresp3-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
