@@ -302,6 +302,8 @@
 | artkeyshero | in-progress | - | `internal/art` | - |
 | uiarthero | proposed | - | `ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
 | board20261216z | in-progress | - | `backlog/tasks` | - |
+| uirespsections | proposed | - | `ui/lib/panels/quests.dart`<br>`ui/lib/panels/journal.dart`<br>`ui/lib/panels/characters.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/test` | - |
+| board20261217a | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -359,6 +361,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 39beb371c 12-16 17:45 `Merge agent/board-20261217a: Merge branch 'main' into board-20261217a` (board-20261217a)
+- 64ddf162d 12-16 17:44 `Merge branch 'main' into board-20261217a` (-)
 - 52eda85ca 12-16 17:36 `Merge agent/artkeyshero: Merge branch 'main' into artkeyshero` (artkeyshero)
 - 100c9c9a4 12-16 17:35 `Merge branch 'main' into artkeyshero` (-)
 - fdc6a12c7 12-16 17:35 `Merge agent/uirespbuilds: Merge branch 'main' into uirespbuilds` (uirespbuilds)
@@ -367,6 +371,4 @@
 - b2a825a2b 12-16 17:21 `Merge agent/uishotwait: Merge branch 'main' into uishotwait` (uishotwait)
 - 5d4e73477 12-16 17:20 `Merge branch 'main' into uiartguard` (-)
 - 57959de39 12-16 17:19 `Merge branch 'main' into uishotwait` (-)
-- 7db7e843f 12-16 17:19 `Merge agent/board-20261216z: Merge branch 'main' into board-20261216z` (board-20261216z)
-- f995a593c 12-16 17:18 `Merge branch 'main' into board-20261216z` (-)
 <!-- statusgen:end -->
