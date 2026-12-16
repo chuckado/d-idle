@@ -208,6 +208,17 @@ class T(unittest.TestCase):
         self.assertEqual(c.call("GET", "/api/characters/rules")[0], 200)
         self.assertEqual(c.call("GET", "/api/plans?class=Paladin")[1]["plans"][0]["id"], "paladin_hammerdin")
 
+    def test_skills(self):
+        c, _, _ = self.up("")
+        code, v = c.call("GET", "/api/skills")
+        self.assertEqual((code, v["schema"], v["class"], v["level"], v["unspent"], v["spent"]), (200, "watch.skills/1", "Sorceress", 18, 2, 10))
+        self.assertEqual([t["tab"] for t in v["trees"]], [1, 2, 3])
+        self.assertEqual([n["name"] for n in v["trees"][1]["nodes"][:3]], ["Frozen Armor", "Ice Bolt", "Glacial Spike"])
+        self.assertEqual(replay.skills_view("paladin")["trees"][1]["nodes"][2]["name"], "Blessed Hammer")
+        self.assertEqual(replay.skills_view("Nope")["class"], "Paladin")  # unknown -> Paladin, like the viewer
+        self.assertNotIn("@", json.dumps(replay.skills_view("paladin")))
+        self.assertEqual(self.up("ok")[0].call("GET", "/api/skills")[0], 200)
+
     def test_build_ok(self):
         c, _, _ = self.up("ok")
         v = c.call("GET", "/api/hero/build")[1]
