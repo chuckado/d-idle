@@ -14,6 +14,7 @@ bash tools/didle-release-files_test.sh || { echo "FAIL: didle-release-files_test
 bash tools/didle-release-meta_test.sh || { echo "FAIL: didle-release-meta_test.sh"; fail=1; }
 bash tools/ci/test_actionlint.sh || { echo "FAIL: test_actionlint.sh"; fail=1; }
 bash tools/ci/test_checksize.sh || { echo "FAIL: test_checksize.sh"; fail=1; }
+bash tools/ci/shellcheck-ensure_test.sh || { echo "FAIL: shellcheck-ensure_test.sh"; fail=1; }
 bash tools/ops-link-test.sh || { echo "FAIL: ops-link-test.sh"; fail=1; }
 bash tools/lab-mac-runner-setup_test.sh || { echo "FAIL: lab-mac-runner-setup_test.sh"; fail=1; }
 bash tools/lab-mac-runner-remove_test.sh || { echo "FAIL: lab-mac-runner-remove_test.sh"; fail=1; }
