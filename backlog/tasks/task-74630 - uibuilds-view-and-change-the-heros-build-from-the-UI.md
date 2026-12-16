@@ -19,6 +19,7 @@ verified: U
 owns:
   - "ui/lib/panels/builds.dart"
   - "ui/lib/state/panel_models.dart"
+  - "ui/lib/panels/shell.dart"
   - "ui/lib/data"
   - "ui/test"
 exclusive: []

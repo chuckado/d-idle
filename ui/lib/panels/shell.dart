@@ -19,6 +19,7 @@ const sections = [
   Section('alerts', 'Alerts', 'A'),
   Section('journal', 'Journal', 'J'),
   Section('hero', 'Hero', 'H'),
+  Section('builds', 'Builds', 'B'),
   Section('characters', 'Characters', 'C'),
   Section('orders', 'Orders', 'O'),
   Section('settings', 'Settings', 'S'),

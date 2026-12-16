@@ -1,0 +1,5 @@
+{"_card":"uibuilds","schema":"didle.plans/1","class":"Paladin","default":"paladin-hammerdin",
+ "plans":[
+  {"id":"paladin-hammerdin","name":"Paladin Hammerdin","shortName":"Hammerdin","class":"Paladin","group":"vetted","default":true,"identity":"Blessed Hammer with Concentration.","facts":{"sentence":"A hammer thrower that fights in melee range."}},
+  {"id":"paladin-smiter","name":"Paladin Smiter","shortName":"Smiter","class":"Paladin","group":"vetted","identity":"Zeal and Fanaticism.","facts":{"sentence":"A close fighter with one big shield."}}],
+ "community":[{"id":"pal_order_x","buildId":"paladin-hammerdin","name":"Hammer, fast start","description":"A community skill order.","group":"community"}]}

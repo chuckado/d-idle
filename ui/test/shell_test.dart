@@ -38,7 +38,7 @@ Future<void> pumpShell(WidgetTester tester, Size size) async {
 
 void main() {
   testWidgets(
-    'sidebar shows Live, Vault, Quests, Alerts, Journal, Hero, Characters, Orders, Settings',
+    'sidebar shows Live, Vault, Quests, Alerts, Journal, Hero, Builds, Characters, Orders, Settings',
     (tester) async {
       await pumpShell(tester, const Size(1280, 800));
       for (final l in [
@@ -48,6 +48,7 @@ void main() {
         'Alerts',
         'Journal',
         'Hero',
+        'Builds',
         'Characters',
         'Orders',
         'Settings',
@@ -79,6 +80,11 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(HeroSection), findsOneWidget);
+    await tester.sendKeyEvent(
+      LogicalKeyboardKey.arrowDown,
+    ); // Builds: panel content comes with the app.dart patch (card uibuilds)
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(HeroSection), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(CharactersPanel), findsOneWidget);
