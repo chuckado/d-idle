@@ -17,6 +17,8 @@ no_milestone: "dry run 11 finding (run 49703364779), 0.1.10 UI in the downloads"
 branch: agent/machorpath2
 lane: now
 verified: U
+result: "resolveRpath also tries the LC_RPATH entries of the enclosing app main executable(s), cached per app; synthetic-bundle tests pass; not verified on the real Mac app (dry run 12 will show)"
+evidence: "go test -count=1 ./release/machocheck; GOOS=windows go vet; not verified on the real Mac app"
 owns:
   - "release/machocheck/main.go"
   - "release/machocheck/main_test.go"
@@ -32,6 +34,6 @@ Why: dry run 11 job mac: with machorpath (#3367) and machofat (#3368) the app bi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 release/machocheck/main.go: for a binary inside an *.app bundle, resolveRpath also tries the LC_RPATH entries of the app's main executable (read the Mach-O files in Contents/MacOS of the nearest enclosing .app: the one executable; if several, all of them), expanding @executable_path as that Contents/MacOS directory and @loader_path relative to the MAIN EXECUTABLE for those entries; the target still must be a regular file inside the bundle root after symlink resolution; no main executable or no rpath there: still a problem with the reason; the file's own rpaths are tried first
-- [ ] #2 tests in release/machocheck/main_test.go: framework without LC_RPATH importing a sibling framework present in the bundle with the app executable carrying @executable_path/../Frameworks (ok); same with the sibling missing (problem); the main executable's rpath resolving outside the bundle (problem); a framework NOT inside an app (a bare tree) keeps the old behaviour (problem 'no LC_RPATH'); the framework's own failing rpath plus a working main-executable rpath (ok); existing tests incl. machorpath's TestRpath and machofat's TestFat still pass; go test -count=1 ./release/machocheck and GOOS=windows go vet ./release/machocheck pass
+- [x] #1 release/machocheck/main.go: for a binary inside an *.app bundle, resolveRpath also tries the LC_RPATH entries of the app's main executable (read the Mach-O files in Contents/MacOS of the nearest enclosing .app: the one executable; if several, all of them), expanding @executable_path as that Contents/MacOS directory and @loader_path relative to the MAIN EXECUTABLE for those entries; the target still must be a regular file inside the bundle root after symlink resolution; no main executable or no rpath there: still a problem with the reason; the file's own rpaths are tried first
+- [x] #2 tests in release/machocheck/main_test.go: framework without LC_RPATH importing a sibling framework present in the bundle with the app executable carrying @executable_path/../Frameworks (ok); same with the sibling missing (problem); the main executable's rpath resolving outside the bundle (problem); a framework NOT inside an app (a bare tree) keeps the old behaviour (problem 'no LC_RPATH'); the framework's own failing rpath plus a working main-executable rpath (ok); existing tests incl. machorpath's TestRpath and machofat's TestFat still pass; go test -count=1 ./release/machocheck and GOOS=windows go vet ./release/machocheck pass
 <!-- AC:END -->

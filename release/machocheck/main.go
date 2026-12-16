@@ -151,13 +151,16 @@ func checkMacho(f *macho.File, p, root string, limit uint32) (problems []string,
 // resolveRpath resolves an @rpath/<x> import through the LC_RPATH entries of f (the binary at p) and accepts it only
 // when a candidate is a regular file that, after symlink resolution, lies inside root. The reason names why not.
 func resolveRpath(f *macho.File, p, root, lib string) (bool, string) {
-	var rpaths []string
-	for _, l := range f.Loads {
-		if r, ok := l.(*macho.Rpath); ok {
-			rpaths = append(rpaths, r.Path)
-		}
+	own := rpathsOf(f)
+	app, inApp := enclosingApp(p)
+	var mainRp []string
+	if inApp {
+		mainRp = mainRpaths(app)
 	}
-	if len(rpaths) == 0 {
+	if len(own) == 0 && len(mainRp) == 0 {
+		if inApp {
+			return false, "no LC_RPATH, main executable has no matching rpath"
+		}
 		return false, "no LC_RPATH"
 	}
 	rootReal, err := filepath.EvalSymlinks(root)
@@ -170,41 +173,110 @@ func resolveRpath(f *macho.File, p, root, lib string) (bool, string) {
 	rest := strings.TrimPrefix(lib, "@rpath/")
 	execDir, execOK := executableDir(f, p)
 	found, outside := false, false
-	for _, rp := range rpaths {
-		var base string
-		switch {
-		case strings.HasPrefix(rp, "@loader_path/") || rp == "@loader_path":
-			base = filepath.Join(filepath.Dir(p), strings.TrimPrefix(rp, "@loader_path"))
-		case strings.HasPrefix(rp, "@executable_path/") || rp == "@executable_path":
-			if !execOK {
+	try := func(rpaths []string, loaderDir, execDir string, execOK bool) bool {
+		for _, rp := range rpaths {
+			var base string
+			switch {
+			case strings.HasPrefix(rp, "@loader_path/") || rp == "@loader_path":
+				base = filepath.Join(loaderDir, strings.TrimPrefix(rp, "@loader_path"))
+			case strings.HasPrefix(rp, "@executable_path/") || rp == "@executable_path":
+				if !execOK {
+					continue
+				}
+				base = filepath.Join(execDir, strings.TrimPrefix(rp, "@executable_path"))
+			case filepath.IsAbs(rp):
+				base = rp
+			default: // @rpath or anything else is never expanded again
 				continue
 			}
-			base = filepath.Join(execDir, strings.TrimPrefix(rp, "@executable_path"))
-		case filepath.IsAbs(rp):
-			base = rp
-		default: // @rpath or anything else is never expanded again
-			continue
+			real, err := filepath.EvalSymlinks(filepath.Join(base, rest))
+			if err != nil {
+				continue
+			}
+			if st, err := os.Stat(real); err != nil || !st.Mode().IsRegular() {
+				continue
+			}
+			found = true
+			if rel, err := filepath.Rel(rootReal, real); err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+				return true
+			}
+			outside = true
 		}
-		real, err := filepath.EvalSymlinks(filepath.Join(base, rest))
-		if err != nil {
-			continue
-		}
-		if st, err := os.Stat(real); err != nil || !st.Mode().IsRegular() {
-			continue
-		}
-		found = true
-		if rel, err := filepath.Rel(rootReal, real); err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+		return false
+	}
+	if try(own, filepath.Dir(p), execDir, execOK) {
+		return true, ""
+	}
+	// dyld also searches the LC_RPATH entries of the images that loaded this one, up to the main executable; the load
+	// chain is unknown from a file alone, so the main executable of the enclosing app stands in for it.
+	if inApp {
+		macos := filepath.Join(app, "Contents", "MacOS")
+		if try(mainRp, macos, macos, true) {
 			return true, ""
 		}
-		outside = true
 	}
 	if outside {
 		return false, "resolves outside the bundle"
 	}
 	if !found {
+		if inApp && len(mainRp) == 0 {
+			return false, "not found through any LC_RPATH, main executable has no matching rpath"
+		}
 		return false, "not found through any LC_RPATH"
 	}
 	return false, ""
+}
+
+func rpathsOf(f *macho.File) []string {
+	var rp []string
+	for _, l := range f.Loads {
+		if r, ok := l.(*macho.Rpath); ok {
+			rp = append(rp, r.Path)
+		}
+	}
+	return rp
+}
+
+// enclosingApp returns the nearest *.app directory above p.
+func enclosingApp(p string) (string, bool) {
+	for d := filepath.Dir(p); ; d = filepath.Dir(d) {
+		if strings.HasSuffix(d, ".app") {
+			return d, true
+		}
+		if parent := filepath.Dir(d); parent == d {
+			return "", false
+		}
+	}
+}
+
+var mainRpathCache = map[string][]string{}
+
+// mainRpaths lists the LC_RPATH entries of the Mach-O files directly in app/Contents/MacOS, cached per app.
+func mainRpaths(app string) []string {
+	if rp, ok := mainRpathCache[app]; ok {
+		return rp
+	}
+	var rp []string
+	ents, _ := os.ReadDir(filepath.Join(app, "Contents", "MacOS"))
+	for _, e := range ents {
+		path := filepath.Join(app, "Contents", "MacOS", e.Name())
+		if st, err := os.Stat(path); err != nil || !st.Mode().IsRegular() {
+			continue
+		}
+		if f, err := macho.Open(path); err == nil {
+			rp = append(rp, rpathsOf(f)...)
+			f.Close()
+		} else if ff, err := macho.OpenFat(path); err == nil {
+			for _, a := range ff.Arches {
+				if a.File != nil {
+					rp = append(rp, rpathsOf(a.File)...)
+				}
+			}
+			ff.Close()
+		}
+	}
+	mainRpathCache[app] = rp
+	return rp
 }
 
 // executableDir is the directory @executable_path stands for. A file alone cannot say which executable loads it, so
