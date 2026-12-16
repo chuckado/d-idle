@@ -303,7 +303,6 @@
 | uibuildsload | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
 | uiscrollcompact | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
 | board20261216w | in-progress | - | `backlog/tasks` | - |
-| deathsum | proposed | - | `docs/probes/deathsum-2026-12-16.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
