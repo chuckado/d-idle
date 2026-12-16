@@ -211,11 +211,11 @@ func wordProblems(words *Words, caps *Caps, i int, s Slot) []Problem {
 		d, ok := words.Word(w.Word)
 		switch {
 		case !ok:
-			ps = append(ps, Problem{CodeWordUnknown, i, fmt.Sprintf("the word %q is not in the word table", w.Word)})
+			ps = append(ps, Problem{CodeWordUnknown, i, fmt.Sprintf("unknown word %q", w.Word)})
 		case purpose != "" && !d.AppliesTo(purpose):
-			ps = append(ps, Problem{CodeWordNotForUse, i, fmt.Sprintf("the word %q cannot narrow %q (a %s slot)", w.Word, s.Skill, purpose)})
+			ps = append(ps, Problem{CodeWordNotForUse, i, fmt.Sprintf("%q cannot narrow %q (%s slot)", w.Word, s.Skill, purpose)})
 		case w.N != 0 && (d.N == nil || !slices.Contains(d.N.Choices, w.N)):
-			ps = append(ps, Problem{CodeWordNumber, i, fmt.Sprintf("the word %q has no number %d", w.Word, w.N)})
+			ps = append(ps, Problem{CodeWordNumber, i, fmt.Sprintf("%q has no number %d", w.Word, w.N)})
 		}
 	}
 	return ps
@@ -231,7 +231,7 @@ func CheckLocked(f *File, usable func(word string) bool) error {
 		}
 		for _, w := range s.When {
 			if usable == nil || !usable(w.Word) {
-				ps = append(ps, Problem{CodeWordLocked, i, fmt.Sprintf("the word %q is not yours to use on %q yet", w.Word, s.Skill)})
+				ps = append(ps, Problem{CodeWordLocked, i, fmt.Sprintf("%q is not yours yet on %q", w.Word, s.Skill)})
 			}
 		}
 	}
@@ -301,7 +301,7 @@ func CheckAmounts(words *Words, f *File) error {
 		}
 		for _, w := range s.When {
 			if d, ok := words.Word(w.Word); ok && w.N != 0 && (d.N == nil || w.N != d.N.Default) {
-				ps = append(ps, Problem{CodeAmountLocked, i, fmt.Sprintf("choosing the amount of %q is not yours yet", w.Word)})
+				ps = append(ps, Problem{CodeAmountLocked, i, fmt.Sprintf("the amount of %q is not yours yet", w.Word)})
 			}
 		}
 	}

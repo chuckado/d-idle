@@ -85,6 +85,9 @@ type loadoutAuto struct {
 // wireLoadout gives the Fighter its loadout provider and returns the wire (the API desk). nil without a fighter or a
 // state dir, or when the capability table does not load (one warning): the hero then plays its profile, as before.
 func wireLoadout(dir string, hero func() string, f *combat.Fighter, ref *runnerRef, db *data.DB, log *slog.Logger) *loadoutWire {
+	if db != nil {
+		mercKindDB.Store(db)
+	}
 	if f == nil || dir == "" {
 		return nil
 	}
