@@ -3,11 +3,11 @@ id: TASK-74579
 title: >-
   runnerscripts: setup, arm and remove scripts for the labmac runner, with
   offline tests
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T22:18:00Z'
-updated_date: '2026-12-15T22:30:00Z'
+updated_date: '2026-12-16T01:12:00Z'
 labels:
   - ops
   - feature

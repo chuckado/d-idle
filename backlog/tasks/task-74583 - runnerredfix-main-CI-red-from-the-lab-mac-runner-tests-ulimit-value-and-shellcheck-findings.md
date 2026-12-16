@@ -1,10 +1,13 @@
 ---
 id: TASK-74583
-title: 'runnerredfix: main CI red from the lab-mac-runner tests (ulimit value and shellcheck findings)'
-status: To Do
+title: >-
+  runnerredfix: main CI red from the lab-mac-runner tests (ulimit value and
+  shellcheck findings)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T00:44:00Z'
+updated_date: '2026-12-16T01:13:00Z'
 labels:
   - ops
   - bug

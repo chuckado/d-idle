@@ -1,10 +1,13 @@
 ---
 id: TASK-74582
-title: 'uipackneeds: patch text so build and mac only wait for the UI jobs when DIDLE_UI_PACK is true'
-status: Proposed
+title: >-
+  uipackneeds: patch text so build and mac only wait for the UI jobs when
+  DIDLE_UI_PACK is true
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T23:14:00Z'
+updated_date: '2026-12-16T01:12:00Z'
 labels:
   - docs
   - research
