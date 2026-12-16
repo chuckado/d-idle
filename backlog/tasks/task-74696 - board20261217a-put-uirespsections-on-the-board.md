@@ -1,10 +1,11 @@
 ---
 id: TASK-74696
 title: 'board20261217a: put uirespsections on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:31:00Z'
+updated_date: '2026-12-16T23:27:00Z'
 labels:
   - docs
   - chore
