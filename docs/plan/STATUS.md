@@ -299,7 +299,7 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| artkeyshero | proposed | - | `internal/art` | - |
+| artkeyshero | in-progress | - | `internal/art` | - |
 | uiarthero | proposed | - | `ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
 | uirespbuilds | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/test` | - |
 | board20261216z | in-progress | - | `backlog/tasks` | - |
@@ -360,6 +360,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 52eda85ca 12-16 17:36 `Merge agent/artkeyshero: Merge branch 'main' into artkeyshero` (artkeyshero)
+- 100c9c9a4 12-16 17:35 `Merge branch 'main' into artkeyshero` (-)
 - fdc6a12c7 12-16 17:35 `Merge agent/uirespbuilds: Merge branch 'main' into uirespbuilds` (uirespbuilds)
 - 26ee63b02 12-16 17:34 `Merge branch 'main' into uirespbuilds` (-)
 - 368b338f0 12-16 17:21 `Merge agent/uiartguard: Merge branch 'main' into uiartguard` (uiartguard)
@@ -368,6 +370,4 @@
 - 57959de39 12-16 17:19 `Merge branch 'main' into uishotwait` (-)
 - 7db7e843f 12-16 17:19 `Merge agent/board-20261216z: Merge branch 'main' into board-20261216z` (board-20261216z)
 - f995a593c 12-16 17:18 `Merge branch 'main' into board-20261216z` (-)
-- e33e1ddec 12-16 17:08 `Merge agent/escapelog: Merge branch 'main' into escapelog` (escapelog)
-- c1c9b361a 12-16 17:05 `Merge branch 'main' into escapelog` (-)
 <!-- statusgen:end -->
