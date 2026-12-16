@@ -1,10 +1,11 @@
 ---
 id: TASK-74609
 title: 'board20261216c: close wirepin2 and wirecheckspace (done by wirelines)'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:58:00Z'
+updated_date: '2026-12-16T16:24:00Z'
 labels:
   - docs
   - chore
