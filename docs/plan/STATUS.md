@@ -299,9 +299,6 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| escapelog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go`<br>`internal/combat/castguard_test.go`<br>`internal/bot/autopsy.go`<br>`internal/bot/autopsy_test.go`<br>`internal/bot/observe.go`<br>`internal/combat/fighter.go`<br>`internal/combat/reflex.go`<br>`internal/combat/escapelog.go`<br>`cmd/d2bot/adapters.go` | - |
-| uishotwait | queued | - | `ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`ui/tools/shotmatrix.sh`<br>`docs/ui-test-howto.md`<br>`ui/test` | - |
-| uiartguard | queued | - | `ui/test/art_guard_test.dart` | - |
 | artkeyshero | proposed | - | `internal/art` | - |
 | uiarthero | proposed | - | `ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
 | uirespbuilds | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/test` | - |
@@ -363,6 +360,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fdc6a12c7 12-16 17:35 `Merge agent/uirespbuilds: Merge branch 'main' into uirespbuilds` (uirespbuilds)
+- 26ee63b02 12-16 17:34 `Merge branch 'main' into uirespbuilds` (-)
 - 368b338f0 12-16 17:21 `Merge agent/uiartguard: Merge branch 'main' into uiartguard` (uiartguard)
 - b2a825a2b 12-16 17:21 `Merge agent/uishotwait: Merge branch 'main' into uishotwait` (uishotwait)
 - 5d4e73477 12-16 17:20 `Merge branch 'main' into uiartguard` (-)
@@ -371,6 +370,4 @@
 - f995a593c 12-16 17:18 `Merge branch 'main' into board-20261216z` (-)
 - e33e1ddec 12-16 17:08 `Merge agent/escapelog: Merge branch 'main' into escapelog` (escapelog)
 - c1c9b361a 12-16 17:05 `Merge branch 'main' into escapelog` (-)
-- a362c3894 12-16 17:00 `Merge agent/board-20261216y: Merge branch 'main' into board-20261216y` (board-20261216y)
-- 0bdf95626 12-16 16:59 `Merge branch 'main' into board-20261216y` (-)
 <!-- statusgen:end -->
