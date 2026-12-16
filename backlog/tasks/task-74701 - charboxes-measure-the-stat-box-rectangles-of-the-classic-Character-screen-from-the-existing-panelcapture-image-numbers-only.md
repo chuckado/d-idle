@@ -1,10 +1,13 @@
 ---
 id: TASK-74701
-title: 'charboxes: measure the stat box rectangles of the classic Character screen from the existing panelcapture image (numbers only)'
-status: To Do
+title: >-
+  charboxes: measure the stat box rectangles of the classic Character screen
+  from the existing panelcapture image (numbers only)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:16:00Z'
+updated_date: '2026-12-16T23:41:00Z'
 labels:
   - docs
   - research

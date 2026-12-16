@@ -139,7 +139,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks  credit-runner  board20261217e
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -1151,7 +1150,6 @@ ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
 ui/lib/panels/hero_section.dart  credit-runner  uiarthero2
 ui/lib/panels/hero_section.dart  credit-runner  uiarthero3
-ui/lib/panels/hero_section.dart  credit-runner  uiarthero3a
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
 ui/lib/panels/quests.dart  credit-runner  flactions
@@ -1170,7 +1168,6 @@ ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uiarthero2
 ui/test  credit-runner  uiarthero3
-ui/test  credit-runner  uiarthero3a
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uiqueryfix
