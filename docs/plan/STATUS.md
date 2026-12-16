@@ -299,7 +299,6 @@
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
-| rel0110 | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.10.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

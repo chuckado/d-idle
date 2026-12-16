@@ -1,10 +1,11 @@
 ---
 id: TASK-74589
 title: 'rel0110: prepare the 0.1.10 release candidate files (UI in the downloads)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T03:18:00Z'
+updated_date: '2026-12-16T03:40:00Z'
 labels:
   - ops
   - chore
