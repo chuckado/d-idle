@@ -1146,7 +1146,6 @@ ui/lib/data/connection.dart  credit-runner  uirc
 ui/lib/data/token.dart  credit-runner  uirc
 ui/lib/effects/glow.dart  credit-runner  fwvault
 ui/lib/layout/panel_zoom.dart  credit-runner  uiresp6
-ui/lib/layout/window_class.dart  credit-runner  uiresp2
 ui/lib/live/action_api.dart  credit-runner  flactions
 ui/lib/live/live_api.dart  credit-runner  flactions
 ui/lib/live/live_view_model.dart  credit-runner  flactions
@@ -1161,7 +1160,6 @@ ui/lib/panels/live.dart  credit-runner  uiresp3
 ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uinotice
-ui/lib/panels/shell.dart  credit-runner  uiresp2
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uiresp4
 ui/lib/panels/video_panel.dart  credit-runner  livegame
@@ -1172,7 +1170,6 @@ ui/lib/settings  credit-runner  uiresp7
 ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/video_model.dart  credit-runner  livegame
-ui/lib/theme/tokens.json  credit-runner  uiresp2
 ui/lib/theme/tokens.json  credit-runner  uiresp4
 ui/lib/theme/tokens.json  credit-runner  uiresp7
 ui/linux/runner  credit-runner  uiresp8

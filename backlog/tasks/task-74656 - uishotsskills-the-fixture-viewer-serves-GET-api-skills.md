@@ -1,7 +1,7 @@
 ---
 id: TASK-74656
 title: 'uishotsskills: the fixture viewer serves GET /api/skills'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:34:00Z'
@@ -21,6 +21,7 @@ owns:
   - "tools/uishots"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 19:50'
 ---
 
 ## Description
