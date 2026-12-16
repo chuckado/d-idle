@@ -1,10 +1,11 @@
 ---
 id: TASK-74635
 title: 'board20261216h: put uigamelook and uiartsrc on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:01:00Z'
+updated_date: '2026-12-16T17:25:00Z'
 labels:
   - docs
   - chore
