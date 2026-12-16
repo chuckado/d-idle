@@ -299,6 +299,7 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
+| escapelog | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go`<br>`internal/combat/castguard_test.go`<br>`internal/bot/autopsy.go`<br>`internal/bot/autopsy_test.go`<br>`internal/bot/observe.go`<br>`internal/combat/fighter.go`<br>`internal/combat/reflex.go`<br>`internal/combat/escapelog.go`<br>`cmd/d2bot/adapters.go` | - |
 | uishotwait | proposed | - | `ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`ui/tools/shotmatrix.sh`<br>`docs/ui-test-howto.md`<br>`ui/test` | - |
 | uiartguard | proposed | - | `ui/test/art_guard_test.dart` | - |
 | artkeyshero | proposed | - | `internal/art` | - |
@@ -361,14 +362,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e33e1ddec 12-16 17:08 `Merge agent/escapelog: Merge branch 'main' into escapelog` (escapelog)
+- c1c9b361a 12-16 17:05 `Merge branch 'main' into escapelog` (-)
 - a362c3894 12-16 17:00 `Merge agent/board-20261216y: Merge branch 'main' into board-20261216y` (board-20261216y)
 - 0bdf95626 12-16 16:59 `Merge branch 'main' into board-20261216y` (-)
 - 371f8a071 12-16 16:52 `Merge agent/uiscrollcompact: Merge branch 'main' into uiscrollcompact` (uiscrollcompact)
 - e007c0f3d 12-16 16:50 `Merge branch 'main' into uiscrollcompact` (-)
 - cabe0bba3 12-16 16:50 `Merge agent/uiartsrc: Merge branch 'main' into uiartsrc` (uiartsrc)
 - d9a106dc9 12-16 16:49 `Merge branch 'main' into uiartsrc` (-)
+- 11b651b8c 12-16 16:36 `Merge branch 'main' into escapelog` (-)
 - 48e25f3fc 12-16 16:36 `Merge agent/board-20261216x: Merge branch 'main' into board-20261216x` (board-20261216x)
-- 6ca3ef783 12-16 16:34 `Merge branch 'main' into board-20261216x` (-)
-- 64b05ec3f 12-16 16:33 `Merge agent/uibuildsload: Merge branch 'main' into uibuildsload` (uibuildsload)
-- 62b1db551 12-16 16:31 `Merge branch 'main' into uibuildsload` (-)
 <!-- statusgen:end -->
