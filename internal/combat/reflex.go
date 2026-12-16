@@ -30,6 +30,7 @@ func (f *Fighter) noteDrunk(k PotionKind, tier int, class d2.Class) {
 	defer f.dmu.Unlock()
 	now := f.now()
 	f.lastDrink[k] = now
+	f.noteDrinkTier(k, tier, now)
 	if k == PotionHealing {
 		f.heal = f.heal.drink(now, tier, class)
 	}
