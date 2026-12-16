@@ -167,3 +167,39 @@ func TestPlayerReviveCancelPostponeAndNoCooldownForGold(t *testing.T) {
 		t.Errorf("cooldown after a gold refusal: %v", err)
 	}
 }
+
+func TestPlayerViewCarriesNameLevelLifePctAndKind(t *testing.T) {
+	p, _ := newPR()
+	for _, k := range []struct {
+		name, kind string
+		class      int
+	}{{"Greiz", "Rogue Scout", ClassRogue}, {"Pratham", "Desert Mercenary", ClassDesert}, {"Kaelan", "Iron Wolf", ClassIronWolf}} {
+		for state, st := range map[string]MercState{
+			"alive": {Known: true, Owned: true, Alive: true, Level: 12, Class: k.class, LifePct: 75},
+			"dead":  {Known: true, Owned: true, Level: 12, Class: k.class},
+		} {
+			in := reviveInputs("Sorceress", 10, 9999)
+			in.State, in.Name, in.Kind = st, k.name, k.kind
+			v := p.View(in)
+			if v.State != state || v.Name != k.name || v.Kind != k.kind || v.Level != 12 || v.LifePct == nil {
+				t.Fatalf("%d %s: %+v", k.class, state, v)
+			}
+			if want := map[string]int{"alive": 75, "dead": 0}[state]; *v.LifePct != want {
+				t.Errorf("%s lifePct %d want %d", state, *v.LifePct, want)
+			}
+			if state == "dead" && *v.LifePct != 0 {
+				t.Errorf("dead merc must carry lifePct 0: %d", *v.LifePct)
+			}
+		}
+		in := reviveInputs("Sorceress", 10, 9999) // alive reading 0: unread, absent
+		in.State = MercState{Known: true, Owned: true, Alive: true, Level: 12, Class: k.class}
+		if v := p.View(in); v.LifePct != nil {
+			t.Errorf("unread life sent: %d", *v.LifePct)
+		}
+	}
+	in := reviveInputs("Sorceress", 10, 9999)
+	in.State, in.Name, in.Kind = MercState{Known: true, LifePct: 50}, "Ghost", "Rogue Scout"
+	if v := p.View(in); v.Name != "" || v.Kind != "" || v.Level != 0 || v.LifePct != nil {
+		t.Errorf("none carries fields: %+v", v)
+	}
+}

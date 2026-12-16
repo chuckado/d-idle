@@ -51,8 +51,16 @@ type PlayerRequest struct {
 
 // PlayerView is the reply of GET /api/merc.
 type PlayerView struct {
-	Schema  string         `json:"schema"`
-	State   string         `json:"state"` // alive, dead or none (no merc hired, or not read yet)
+	Schema string `json:"schema"`
+	State  string `json:"state"` // alive, dead or none (no merc hired, or not read yet)
+	// Name, Level, LifePct and Kind are Go fields only (card mercfieldsbot; json "-": wire exposure is TASK-74644); each is left out when not read, and all are
+	// left out when State is none. Name is the unit's own name (U live: may be empty). Kind is the hireling type the
+	// loadout line shows (Rogue Scout, Desert Mercenary, Iron Wolf). LifePct is a pointer so that 0 for a dead merc
+	// (sent as 0) differs from unread (absent): an alive merc reading 0 is taken as unread (U: absent stat reads 0).
+	Name    string         `json:"-"`
+	Level   int            `json:"-"`
+	LifePct *int           `json:"-"`
+	Kind    string         `json:"-"`
 	Price   int            `json:"price"`
 	Gold    int            `json:"gold"`
 	Need    int            `json:"need"` // the policy's bar: price x the revive multiple plus the revive reserve
@@ -88,6 +96,8 @@ type Inputs struct {
 	State MercState
 	Ctx   Ctx
 	Quote int // the real revive quote when one was read, else 0 (the formula estimate)
+	// Name and Kind are shown on the view as read; "" means not read.
+	Name, Kind string
 }
 
 // verdict says whether a revive could start now and, when not, the reason for the button.
@@ -132,6 +142,12 @@ func stateWord(s MercState) string {
 func (p *PlayerRevive) View(in Inputs) PlayerView {
 	ok, price, need, why := verdict(in)
 	v := PlayerView{Schema: ViewSchema, State: stateWord(in.State), Price: price, Gold: in.Ctx.Gold, Need: need}
+	if v.State != "none" {
+		v.Name, v.Kind, v.Level = in.Name, in.Kind, max(in.State.Level, 0)
+		if pct := min(max(in.State.LifePct, 0), 100); !in.State.Alive || pct > 0 {
+			v.LifePct = &pct
+		}
+	}
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.req != nil {
