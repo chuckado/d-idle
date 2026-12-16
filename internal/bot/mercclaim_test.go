@@ -2,9 +2,11 @@ package bot
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 	"strings"
 	"testing"
+	"time"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/task"
@@ -225,5 +227,58 @@ func TestRogueClaimGateIsNamedAndKnownMercClearsTheOrder(t *testing.T) {
 				t.Error("the claim order stays set after a merc became known")
 			}
 		})
+	}
+}
+
+// A hero without a merc whose board no longer offers Blood Raven walks to her itself (seed 6104 of the 2026-12-16
+// Andariel arm: dropped as optional after two parks, clvl 18 with no merc), for every class, once per backoff.
+func TestMercDebtStepKillsBloodRaven(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, tc := range []struct {
+			name  string
+			stage task.Stage
+			diff  d2.Difficulty
+			known bool
+			live  bool
+			level int
+			want  int
+		}{
+			{"owed", task.StageStarted, 0, false, true, 12, 1},
+			{"too low", task.StageStarted, 0, false, true, 3, 0},
+			{"already cleared", task.StageCleared, 0, false, true, 12, 0},
+			{"merc known", task.StageStarted, 0, true, true, 12, 0},
+			{"nightmare", task.StageStarted, 1, false, true, 12, 0},
+			{"word unreadable", task.StageStarted, 0, false, false, 12, 0},
+		} {
+			t.Run(class.String()+"/"+tc.name, func(t *testing.T) {
+				q := &fakeQuests{}
+				q.set(task.QBurial, task.QuestState{Stage: tc.stage, Ev: task.EvMemory})
+				g := newRig(t)
+				runs, lvl := 0, tc.level
+				g.r.loop.brWorldFn = func(context.Context) (task.World, error) { return brWorld(lvl), nil }
+				g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: tc.live, Boss: func(context.Context, string) error { runs++; return errors.New("boss run ended") }}
+				g.w.set(func(w *world) { w.class, w.diff, w.area, w.level = class, tc.diff, areaBurialGround, tc.level })
+				g.r.merc.known = tc.known
+				s, _ := g.w.snapshot()
+				g.r.obMu.Lock()
+				g.r.ob.lastSnap = s
+				g.r.obMu.Unlock()
+				acts := taskActs{r: g.r}
+				done, err := acts.mercDebtStep(t.Context(), s)
+				if done != (tc.want == 1) || (err != nil) != (tc.want == 1) || runs != tc.want {
+					t.Fatalf("done %v err %v runs %d, want %d", done, err, runs, tc.want)
+				}
+				if tc.want == 1 {
+					if done, _ := acts.mercDebtStep(t.Context(), s); done || runs != 1 {
+						t.Fatalf("retried inside the backoff: %d", runs)
+					}
+					g.clock.Sleep(claimBackoff + time.Second)
+					lvl += 2 // a failed attempt waits for a level
+					if done, _ := acts.mercDebtStep(t.Context(), s); !done || runs != 2 {
+						t.Fatalf("no retry after the backoff: %d", runs)
+					}
+				}
+			})
+		}
 	}
 }
