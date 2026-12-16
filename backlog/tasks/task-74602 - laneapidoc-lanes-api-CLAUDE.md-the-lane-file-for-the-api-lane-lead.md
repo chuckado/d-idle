@@ -20,6 +20,8 @@ owns:
   - "lanes/api/CLAUDE.md"
 exclusive: []
 contracts: []
+result: "docs only; lanes/api/CLAUDE.md written (38 lines), not verified live (no live step)"
+evidence: "lanes/check-size.sh ok; tools/ops.sh link --lane api ok; tools/preflight-local.sh clean"
 ---
 
 ## Description
@@ -30,6 +32,6 @@ Why: the owner decided on 2026-12-16 to migrate fully to lane-based development;
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lanes/api/CLAUDE.md exists, at most 80 lines (lanes/check-size.sh), same shape as lanes/bot/CLAUDE.md: owns, cards, wire-contract rules, gates, handoff to ui lane through cards, handoff file
-- [ ] #2 tools/ops.sh link --lane api accepts it and tools/preflight-local.sh is clean
+- [x] #1 lanes/api/CLAUDE.md exists, at most 80 lines (lanes/check-size.sh), same shape as lanes/bot/CLAUDE.md: owns, cards, wire-contract rules, gates, handoff to ui lane through cards, handoff file
+- [x] #2 tools/ops.sh link --lane api accepts it and tools/preflight-local.sh is clean
 <!-- AC:END -->
