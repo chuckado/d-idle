@@ -1,7 +1,7 @@
 ---
 id: TASK-74639
 title: 'uimercwords: shorten the mercenary lines on the Hero panel'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:11:00Z'
@@ -24,6 +24,7 @@ owns:
   - "ui/test/merc_bar_test.dart"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 17:49'
 ---
 
 ## Description

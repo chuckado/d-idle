@@ -298,9 +298,7 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
-| uifreezeagents | queued | - | `AGENTS.md` | - |
-| uiwords | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/progress_panel.dart`<br>`ui/lib/panels/whyline.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/test/`<br>`ui/.gitignore` | - |
-| uicharsfix | in-progress | - | `backlog/tasks` | - |
+| uimercwords | queued | - | `ui/lib/panels/merc_bar.dart`<br>`ui/test/merc_bar_test.dart` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

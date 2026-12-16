@@ -1,10 +1,11 @@
 ---
 id: TASK-74622
 title: 'attach404: find why --attach bots answer 404 on /api/vault and /api/characters'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:47:00Z'
+updated_date: '2026-12-16T17:50:00Z'
 labels:
   - watch
   - research
