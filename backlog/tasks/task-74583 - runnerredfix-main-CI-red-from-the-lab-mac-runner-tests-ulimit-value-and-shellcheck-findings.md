@@ -17,7 +17,7 @@ no_milestone: "main red"
 branch: agent/runnerredfix
 lane: next
 fixes: main-red
-verified: U
+verified: offline
 owns:
   - "tools/lab-mac-runner-setup.sh"
   - "tools/lab-mac-runner-setup_test.sh"
