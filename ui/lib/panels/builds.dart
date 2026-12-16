@@ -4,6 +4,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/client.dart';
+import '../layout/window_class.dart';
 import '../state/panel_models.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
@@ -41,51 +42,78 @@ class _BuildsPanelState extends State<BuildsPanel> {
     super.dispose();
   }
 
+  /// Centred and capped by the window class like Live and Hero (card uirespbuilds). SectionPage's own 760 px limit made
+  /// the column a left-aligned strip in wide windows; the shell already caps its content, so this only matters outside
+  /// the shell. A bare host with unbounded width keeps the old 760 px column.
+  Widget _framed(Widget Function(double maxWidth) page) => LayoutBuilder(
+    builder: (c, box) {
+      if (!box.maxWidth.isFinite) return page(760);
+      final cap =
+          contentCap(WindowClassScope.of(c), ContentKind.cards) ??
+          double.infinity;
+      final width = box.maxWidth < cap ? box.maxWidth : cap;
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: (box.maxWidth - width) / 2),
+        child: SizedBox(width: width, child: page(width)),
+      );
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final desk = _desk;
     if (desk == null) {
-      return const SectionPage(
-        title: 'Builds',
-        children: [Note('Builds unavailable')],
+      return _framed(
+        (w) => SectionPage(
+          title: 'Builds',
+          maxWidth: w,
+          children: const [Note('Builds unavailable')],
+        ),
       );
     }
     return ListenableBuilder(
       listenable: desk,
       builder: (c, _) {
         final v = desk.view;
-        return SectionPage(
-          title: 'Builds',
-          children: [
-            if (v == null)
-              Note(desk.failed ? 'Builds unavailable' : 'Loading builds...')
-            else ...[
-              _Current(v: v),
-              _HeroSkills(desk: desk),
-              if (v.skills.isNotEmpty || v.unspentSkill > 0) _Skills(v: v),
-              const Heading('Plans'),
-              if (v.locked && !v.isDefault && v.sw != null && v.sw!.legal)
-                Note(v.sw!.sentence)
-              else if (v.locked &&
-                  !v.isDefault &&
-                  v.sw != null &&
-                  v.sw!.why.isNotEmpty)
-                Note(v.sw!.why),
-              if (v.plans.isEmpty && v.community.isEmpty)
-                const Note('No plans for this class.')
+        return _framed(
+          (w) => SectionPage(
+            title: 'Builds',
+            maxWidth: w,
+            children: [
+              if (v == null)
+                Note(desk.failed ? 'Builds unavailable' : 'Loading builds...')
               else ...[
-                for (final p in v.plans)
-                  _PlanCard(key: ValueKey('plan-${p.id}'), p: p, desk: desk),
-                if (v.community.isNotEmpty) ...[
-                  const Heading('Community orders'),
-                  for (final p in v.community)
+                _Current(v: v),
+                _HeroSkills(desk: desk),
+                if (v.skills.isNotEmpty || v.unspentSkill > 0) _Skills(v: v),
+                const Heading('Plans'),
+                if (v.locked && !v.isDefault && v.sw != null && v.sw!.legal)
+                  Note(v.sw!.sentence)
+                else if (v.locked &&
+                    !v.isDefault &&
+                    v.sw != null &&
+                    v.sw!.why.isNotEmpty)
+                  Note(v.sw!.why),
+                if (v.plans.isEmpty && v.community.isEmpty)
+                  const Note('No plans for this class.')
+                else ...[
+                  for (final p in v.plans)
                     _PlanCard(key: ValueKey('plan-${p.id}'), p: p, desk: desk),
+                  if (v.community.isNotEmpty) ...[
+                    const Heading('Community orders'),
+                    for (final p in v.community)
+                      _PlanCard(
+                        key: ValueKey('plan-${p.id}'),
+                        p: p,
+                        desk: desk,
+                      ),
+                  ],
                 ],
               ],
+              if (desk.note.isNotEmpty)
+                Semantics(liveRegion: true, child: Note(desk.note)),
             ],
-            if (desk.note.isNotEmpty)
-              Semantics(liveRegion: true, child: Note(desk.note)),
-          ],
+          ),
         );
       },
     );
