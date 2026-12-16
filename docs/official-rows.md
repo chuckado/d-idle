@@ -18,5 +18,7 @@ A certification is the runner's verdict on a committed row at a commit on main. 
 ## Result fields
 `results.json` rows carry `status`, `cause`, and `official`: `label`, `why`, `verdict`, `seed_spent`, `seed_register`, `code_commit`, `code_on_main`, `bot_sha256`, `bot_commit`, `d2d_sha256`, `engine_commit`, `game_data`, `row_sha256`, `kit` (tier plus hash), `load_start`, `load_end`, `speedup` (virtual seconds per wall second), `parallel`, `stopped_on`, `entry {clvl, gold_before, gold_after, merc, tier}`.
 
+**`official.label` is blank by design for a row that is not `official.*`** (card runlabelblank, `finishOfficial` in `cmd/d2scenario/official.go`). Such a row (for example a `stop_on` row) never ran the official gate, so its label axis is empty (`scenario.OfficialAxis`) and no OFFICIAL, DRYRUN or EXPLORATORY label is written. Its real label is the ledger `run_label`; `label_basis` holds the facts behind it. For these rows `official.code_on_main` is copied from `label_basis` (not left false) and `official.why` reads "not an official row: the run label is the ledger run_label" unless already set. Tag V (read from the code and its commit eafe548ab).
+
 ## Witness (finding 9)
 A row may carry `witness: {commit|arm, note}`: the known-bad commit or arm it was seen RED on. `d2scenario witness [-list]` reports the rows without one; report-only, no CI failure yet.
