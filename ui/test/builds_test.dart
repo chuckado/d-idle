@@ -30,14 +30,20 @@ Future<(FakeActions, BuildsDesk, List<String>)> rig(
   WidgetTester tester, {
   String build = 'builds_build',
   Map<String, dynamic>? points,
+  String? skills = 'skills',
+  double width = 900,
 }) async {
-  tester.view.physicalSize = const Size(900, 2600);
+  tester.view.physicalSize = Size(width, 2600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final a = FakeActions();
   final reads = <String>[];
   final desk = BuildsDesk(a, (path) async {
     reads.add(path);
+    if (path == '/api/skills') {
+      if (skills == null) throw StateError('503');
+      return fixture(skills);
+    }
     if (path == '/api/hero/points') return points ?? fixture('points_real');
     if (path == '/api/hero/build') return fixture(build);
     if (path.startsWith('/api/hero/build?detail=')) {
@@ -65,6 +71,57 @@ Finder btn(String label) => find.byWidgetPredicate(
 );
 
 void main() {
+  testWidgets(
+    'skills: three trees, points per skill, zero dimmed, plan labelled',
+    (tester) async {
+      await rig(tester);
+      expect(find.text('Skills, 2 points left'), findsOneWidget);
+      expect(find.text('Plan:'), findsOneWidget);
+      // rows sorted by row then column
+      expect(
+        tester.getTopLeft(find.byKey(const ValueKey('skill-Sacrifice'))).dy <
+            tester.getTopLeft(find.byKey(const ValueKey('skill-Smite'))).dy,
+        isTrue,
+      );
+      expect(find.text('7+2'), findsOneWidget);
+      expect(find.text('Might'), findsWidgets);
+      expect(find.byKey(const ValueKey('skill-Prayer')), findsOneWidget);
+      Text label(String n) => tester.widget<Text>(
+        find.descendant(
+          of: find.byKey(ValueKey('skill-$n')),
+          matching: find.text(n),
+        ),
+      );
+      final dim = label('Sacrifice');
+      final lit = label('Smite');
+      expect(dim.style!.color, isNot(lit.style!.color));
+    },
+  );
+
+  testWidgets('skills: one tree at a time on a narrow window', (tester) async {
+    await rig(tester, width: 500);
+    expect(find.byKey(const ValueKey('skill-Holy Bolt')), findsOneWidget);
+    expect(find.byKey(const ValueKey('skill-Prayer')), findsNothing);
+    await tester.tap(btn('Tree 3'));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('skill-Prayer')), findsOneWidget);
+    expect(find.byKey(const ValueKey('skill-Holy Bolt')), findsNothing);
+  });
+
+  testWidgets('skills: empty view and error keep the section working', (
+    tester,
+  ) async {
+    await rig(tester, skills: 'skills_empty');
+    expect(find.text('No skills yet'), findsOneWidget);
+    expect(find.text('Paladin Smiter'), findsOneWidget);
+  });
+
+  testWidgets('skills: 404 or 503 shows one line', (tester) async {
+    await rig(tester, skills: null);
+    expect(find.text('Skills unavailable'), findsOneWidget);
+    expect(find.text('Paladin Smiter'), findsOneWidget);
+  });
+
   testWidgets('shows the plan, the skills and the catalogue of the class', (
     tester,
   ) async {
@@ -75,7 +132,7 @@ void main() {
     expect(find.text('Paladin Smiter'), findsOneWidget);
     expect(find.text('Hammer, fast start'), findsOneWidget);
     expect(find.text('On plan'), findsOneWidget);
-    expect(find.text('Might'), findsOneWidget);
+    expect(find.text('Might'), findsWidgets);
     // the free Akara line is shown before any press
     expect(find.text('This spends your free respec at Akara.'), findsOneWidget);
     // the current plan has no Change button; the others do
