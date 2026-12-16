@@ -1,11 +1,11 @@
 ---
 id: TASK-74505
 title: 'lanelab: lab lane entry: lead session, no workers, results outside the repo'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:31:00Z'
-updated_date: '2026-12-16T15:07:00Z'
+updated_date: '2026-12-16T15:33:00Z'
 labels:
   - docs
   - chore
