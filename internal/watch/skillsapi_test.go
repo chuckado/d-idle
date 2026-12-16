@@ -24,8 +24,18 @@ func skillsFixture(class, name string, lvl, unspent int) skilltree.View {
 		{ID: 98, Key: "Smite", Name: "Smite", Class: "pal", Page: 1, Row: 2, Column: 2, ReqLevel: 6, MaxLevel: 20, ReqSkills: [3]string{"Sacrifice"}},
 	}
 	pts := map[string]map[int]skilltree.Points{"sor": {36: {Base: 3, Bonus: 1}}, "pal": {97: {Base: 2}}}
-	tx := func(k string) string { return map[string]string{"s36": "fake short", "l36": "fake long"}[k] }
-	return skilltree.Build(skilltree.Tables{Skills: sk, Text: tx},
+	tx := func(k string) string {
+		return map[string]string{"s36": "fake short", "l36": "fake long", "tabF": "+%d to Fire Skills", "tabC": "+%d to Cold Skills", "tabO": "+%d to Offensive Auras"}[k]
+	}
+	// The same path as cmd/d2bot: keys from charstats, then the check that the withheld rows name known classes.
+	keys := skilltree.TabKeysOf([]*data.CharClass{
+		{Code: "sor", StrSkillTab: [3]string{"tabF", "", "tabC"}},
+		{Code: "pal", StrSkillTab: [3]string{"tabO", "tabO", ""}},
+	})
+	if err := skilltree.CheckTabs(keys); err != nil {
+		panic(err)
+	}
+	return skilltree.Build(skilltree.Tables{Skills: sk, Text: tx, TabKeys: keys},
 		skilltree.Hero{ClassCode: class, ClassName: name, Level: lvl, Unspent: unspent, Points: pts[class]}, nil)
 }
 
