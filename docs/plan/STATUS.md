@@ -300,7 +300,6 @@
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
-| portalsupply2 | proposed | - | `internal/resource/town.go`<br>`internal/resource/town_test.go`<br>`internal/town/trip.go`<br>`internal/town/backtofield_test.go`<br>`internal/resource/policy_test.go`<br>`internal/town/beltfix3_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

@@ -899,10 +899,7 @@ internal/resource/gear_test.go  credit-runner  gatekn2
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
 internal/resource/policy_test.go  credit-runner  beltrefill
-internal/resource/policy_test.go  credit-runner  portalsupply2
 internal/resource/town.go  credit-runner  beltrefill
-internal/resource/town.go  credit-runner  portalsupply2
-internal/resource/town_test.go  credit-runner  portalsupply2
 internal/resource/tuning.go  credit-runner  beltrefill
 internal/resource/tuning.go  credit-runner  gatekn2
 internal/resource/types.go  credit-runner  beltrefill
@@ -937,8 +934,6 @@ internal/task/act3.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  w-act3
 internal/task/openandtake_test.go  live-agent  act2chain
 internal/town/acts.go  credit-runner  townnpcpreset
-internal/town/backtofield_test.go  credit-runner  portalsupply2
-internal/town/beltfix3_test.go  credit-runner  portalsupply2
 internal/town/choice.go  credit-runner  act2fix3
 internal/town/choice_test.go  credit-runner  act2fix3
 internal/town/chores.go  credit-runner  beltrefill
@@ -956,7 +951,6 @@ internal/town/shop.go  live-agent  barbsmelevers
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
-internal/town/trip.go  credit-runner  portalsupply2
 internal/watch/contract_test.go  credit-runner  wirepin2
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/mercapi.go  credit-runner  mercplayer

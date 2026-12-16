@@ -1,10 +1,13 @@
 ---
 id: TASK-74599
-title: 'portalsupply2: never return to an area with no walk home when no scroll is held (chainHome 33-36)'
-status: Proposed
+title: >-
+  portalsupply2: never return to an area with no walk home when no scroll is
+  held (chainHome 33-36)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T06:33:00Z'
+updated_date: '2026-12-16T07:36:00Z'
 labels:
   - bot
   - bot-fix
