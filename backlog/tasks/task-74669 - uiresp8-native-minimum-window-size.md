@@ -1,7 +1,7 @@
 ---
 id: TASK-74669
 title: 'uiresp8: native minimum window size'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:01:00Z'
@@ -26,6 +26,7 @@ evidence: "ui/tools/mac.sh sync && ui/tools/mac.sh build: Built didle_ui.app (Re
 partial: true
 partial_reason: "compiled only, no window run; uiresp9 matrix checks the minimum live"
 contracts: []
+updated_date: '2026-12-16 20:55'
 ---
 
 ## Description

@@ -1,10 +1,11 @@
 ---
 id: TASK-74681
 title: 'board20261216v: close uivaultgold as covered by uiresp4'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:37:00Z'
+updated_date: '2026-12-16T20:55:00Z'
 labels:
   - docs
   - chore

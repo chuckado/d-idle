@@ -1,7 +1,7 @@
 ---
 id: TASK-74667
 title: 'uiresp6: game-like panel zoom (Hero loadout, belt, merc)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:01:00Z'
@@ -22,6 +22,7 @@ owns:
   - "ui/lib/layout/panel_zoom.dart"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 20:55'
 ---
 
 ## Description

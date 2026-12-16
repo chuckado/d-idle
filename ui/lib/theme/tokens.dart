@@ -13,6 +13,10 @@ class Tokens {
         for (final g in const ['space', 'radius', 'type', 'motionMs', 'size'])
           for (final e in (j[g] as Map).entries)
             '$g.${e.key}': (e.value as num).toDouble(),
+      },
+      _compact = {
+        for (final e in ((j['spaceCompact'] ?? j['space']) as Map).entries)
+          'space.${e.key}': (e.value as num).toDouble(),
       };
 
   factory Tokens.parse(String s) =>
@@ -20,6 +24,15 @@ class Tokens {
 
   final Map<String, Color> _color;
   final Map<String, double> _num;
+  final Map<String, double> _compact;
+
+  /// The same tokens with the tighter space set (`spaceCompact`; uiresp7). Cached so TokenScope sees a stable object.
+  late final Tokens compact = Tokens._withSpace(this);
+
+  Tokens._withSpace(Tokens o)
+    : _color = o._color,
+      _num = {...o._num, ...o._compact},
+      _compact = o._compact;
 
   static Color _parse(String hex) {
     final h = hex.substring(1);

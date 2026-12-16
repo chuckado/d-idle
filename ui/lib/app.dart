@@ -40,6 +40,8 @@ import 'state/unlocks_model.dart';
 import 'state/why_model.dart';
 import 'state/video_model.dart';
 import 'state/video_source.dart';
+import 'layout/responsive_scope.dart';
+import 'theme/density.dart';
 import 'theme/tokens.dart';
 import 'theme/typography.dart';
 
@@ -307,6 +309,11 @@ class DidleApp extends StatefulWidget {
 }
 
 class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
+  // The user's spacing choice (card uiresp7); the file path comes from prefsFilePath(Platform.environment).
+  late final DensityPref _density = DensityPref(
+    path: prefsFilePath(Platform.environment),
+  );
+
   late final EffectsBudget _budget =
       widget.budget ??
       EffectsBudget(policy: EffectsPolicy.fromEnv(Platform.environment));
@@ -345,6 +352,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     if (widget.ownsServices) widget.services.dispose();
     if (widget.budget == null) _budget.dispose();
+    _density.dispose();
     super.dispose();
   }
 
@@ -368,46 +376,50 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
         builder: (c, child) =>
             EffectsScope(budget: _budget, child: child ?? const SizedBox()),
         home: Builder(
-          builder: (c) => Shell(
-            initial: widget.initialSection,
-            forceCollapsed: widget.collapsed,
-            banner: LinkBanner(session: sv.session),
-            content: (c, section) => switch (section) {
-              'live' => _scrolls(
-                LivePanel(
-                  vm: sv.liveVm,
-                  pause: sv.pause,
-                  video: _video,
-                  progress: _progress,
-                  whyline: sv.why == null
-                      ? null
-                      : (n, w) => WhyPanel(model: sv.why!, needs: n, worst: w),
-                  away: sv.away == null ? null : AwayPanel(model: sv.away!),
-                  unlocks: sv.unlocks == null
-                      ? null
-                      : UnlocksPanel(model: sv.unlocks!),
-                ),
-              ),
-              'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
-              'settings' => Column(
-                children: [
-                  Expanded(
-                    child: SettingsPanel(client: sv.api, session: sv.session),
+          builder: (c) => ResponsiveScope(
+            pref: _density,
+            child: Shell(
+              initial: widget.initialSection,
+              forceCollapsed: widget.collapsed,
+              banner: LinkBanner(session: sv.session),
+              content: (c, section) => switch (section) {
+                'live' => _scrolls(
+                  LivePanel(
+                    vm: sv.liveVm,
+                    pause: sv.pause,
+                    video: _video,
+                    progress: _progress,
+                    whyline: sv.why == null
+                        ? null
+                        : (n, w) =>
+                              WhyPanel(model: sv.why!, needs: n, worst: w),
+                    away: sv.away == null ? null : AwayPanel(model: sv.away!),
+                    unlocks: sv.unlocks == null
+                        ? null
+                        : UnlocksPanel(model: sv.unlocks!),
                   ),
-                  AboutLine(sv.aboutLine),
-                ],
-              ),
-              'quests' => QuestsPanel(model: sv.quests),
-              'alerts' => AlertsPanel(model: sv.alerts),
-              'journal' => JournalPanel(model: sv.journal),
-              'hero' => _heroSection(sv),
-              'builds' => _scrolls(BuildsPanel(client: sv.api)),
-              'characters' => _scrolls(CharactersPanel(model: sv.characters)),
-              'orders' => _scrolls(OrdersPanel(model: sv.commands)),
-              _ => SectionStub(
-                title: sections.firstWhere((s) => s.id == section).label,
-              ),
-            },
+                ),
+                'vault' => SizedBox.expand(child: VaultPanel(model: sv.vault)),
+                'settings' => Column(
+                  children: [
+                    Expanded(
+                      child: SettingsPanel(client: sv.api, session: sv.session),
+                    ),
+                    AboutLine(sv.aboutLine),
+                  ],
+                ),
+                'quests' => QuestsPanel(model: sv.quests),
+                'alerts' => AlertsPanel(model: sv.alerts),
+                'journal' => JournalPanel(model: sv.journal),
+                'hero' => _heroSection(sv),
+                'builds' => _scrolls(BuildsPanel(client: sv.api)),
+                'characters' => _scrolls(CharactersPanel(model: sv.characters)),
+                'orders' => _scrolls(OrdersPanel(model: sv.commands)),
+                _ => SectionStub(
+                  title: sections.firstWhere((s) => s.id == section).label,
+                ),
+              },
+            ),
           ),
         ),
       ),
