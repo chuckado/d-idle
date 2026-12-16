@@ -1,10 +1,11 @@
 ---
 id: TASK-74659
 title: 'skilltabapi: pin the tab name in the /api/skills shape and goldens'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:35:00Z'
+updated_date: '2026-12-16T21:16:00Z'
 labels:
   - watch
   - chore

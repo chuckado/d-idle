@@ -1,10 +1,11 @@
 ---
 id: TASK-74645
 title: 'mercfieldsui: the Hero merc line reads name, level and lifePct'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:48:00Z'
+updated_date: '2026-12-16T21:15:00Z'
 labels:
   - watch
   - feature

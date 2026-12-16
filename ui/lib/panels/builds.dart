@@ -169,9 +169,9 @@ class _HeroSkillsState extends State<_HeroSkills> {
                 children: [
                   for (var i = 0; i < trees.length; i++)
                     PanelButton(
-                      'Tree ${i + 1}',
+                      trees[i].title(i),
                       i == tab ? null : () => setState(() => _tab = i),
-                      semanticLabel: 'Tree ${i + 1}',
+                      semanticLabel: trees[i].title(i),
                     ),
                 ],
               ),
@@ -192,9 +192,9 @@ class _TreeBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CardBox(
-      label: 'Tree ${i + 1}, ${tree.spent} points',
+      label: '${tree.title(i)}, ${tree.spent} points',
       children: [
-        Line('Tree ${i + 1}  ${tree.spent}', dim: true, small: true),
+        Line('${tree.title(i)}  ${tree.spent}', dim: true, small: true),
         for (final n in tree.nodes)
           Row(
             key: ValueKey('skill-${n.name}'),

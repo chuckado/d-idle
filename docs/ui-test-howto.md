@@ -40,7 +40,21 @@ Home/End, Enter/Space activate, Escape clears; the tooltip follows after 0.4 s.
 ## 6. Known gaps
 - Live video: policy from uivideopolicy; the fixture has no feed, so it reads "Connecting to the game video...".
 - Not notarized (section 2). No auto update.
-- Hero panel scrolling at 800 px height is untested on your screen; the fixture shows the Codex cut at the bottom edge.
+- Window-size matrix (2026-12-16, lab Mac mini, fixture viewer, own window, `ui/tools/shotmatrix.sh OUTDIR [WxH ...]`; it calls `mac.sh` only, fails closed on a locked console, refuses an OUTDIR inside the repo; images are never committed). Sections Live, Hero, Vault, Builds, each LOOKED at as a PNG (Live and Hero at every size; Vault and Builds at 560, 700, 900, 1000x800, 1800; the rest only by file size, not by eye). All 9 sizes were captured on main at dd3758f82, which already contains the uiresp8 change (native minimum 560x480, tip 69384a43e); on main without it the D2_SIZE test aid clamps to 800x560, so 560x480 and 700x560 exist only with that change, and the check of the minimum itself is live only once uiresp8 merges. Sizes: 560x480, 700x560, 900x600, 1000x640, 1000x800, 1280x800, 1300x800, 1600x900, 1800x1000 (the Mac screen clamps this to 1800x928).
+  Findings (observation only, nothing fixed here; U = my reading, not a measured gate):
+  | Size | Live | Hero | Vault | Builds |
+  |---|---|---|---|---|
+  | 560x480 (Compact, hamburger) | one column, no clipping sideways; the video box stops at about 80 % of the card width and is cut at the bottom (scrolls) | stats grid fits, Loadout cut at the bottom edge (scrolls) | 7 columns, grid centred, last row cut (scrolls) | fits, scrolls |
+  | 700x560 | as 560; video box about 76 % of the card width, left aligned, not filling | Loadout and Codex reached by scroll | 9 columns, centred, last row cut | fits, scrolls |
+  | 900x600 | icon rail only; video fills the card; bars and rows fit; card cut at the bottom (scrolls) | fits; Codex heading cut at the bottom (scrolls) | 10 columns, centred, 7 rows fully visible | see note below |
+  | 1000x640 | one column, Next unlock line, video fills width, cut at the bottom | not looked at | not looked at | see note below |
+  | 1000x800 | video 540 px high, fully inside; journal below the fold (scrolls) | the whole page fits, Codex included (3 rows); nothing cut | 10 columns, all 10 rows fit, centred | see note below |
+  | 1280x800, 1300x800 | two columns with the full sidebar; everything fits (1300: journal and quest card fully visible) | two columns, large empty area below (about half the height) | not looked at | see note below |
+  | 1600x900 | not looked at | not looked at | not looked at | see note below |
+  | 1800x928 | content column capped at about 1400 px, centred, margins left and right; the last journal row is cut by the card edge (the card is clipped, not scrolled in the shot) | not looked at | content column capped about 1400 px, 21 columns, large empty area below the grid | see note below |
+  Gap statement: 800 px height is no longer untested. At 1000x800 and 1280x800 Hero fits with nothing cut; the earlier "Codex cut at the bottom edge" was the fixture without its Codex data (the viewer binary on the Mac was old; the current one serves it). Content cut at the bottom in Live and Hero at 600 px height and below is scrolled, which the stills cannot prove (not tested by scrolling).
+  Builds note: at 760 px width and above the shot of Builds stays on "Loading builds..." (also with SHOT_DELAY_MS of 4 and 6 s, repeatable, byte-identical files); at 560 and 700 it renders the skill trees. Cause not found: it may be the shot harness, the fixture or the app, so Builds is not judged at 900 and above. Open for the ui lane.
+- Re-run: `mac.sh sync; mac.sh pub; mac.sh build` first (the fixture viewer binary on the Mac must be current: cross-build `tools/uishots` for darwin/arm64 into `$UI_MAC_DIR/bin/uishots`), then `UI_MAC_DIR=... UI_FAKE_PORT=... ui/tools/shotmatrix.sh ~/.cache/d2lab/shots`. Default sizes are the nine above; `SECTIONS="live hero"` narrows it.
 - Fixture quirks left: Live says "Level 6" next to "Level 7 to 8" (frozen sim hero against a recorded progress line), every journal row reads 00:30 (frozen clock), life 36/120 against "72%" in the why line. The Sorceress hero with Paladin loadout, the Characters list and the quest class are fixed for the app (section 8).
 
 ## 7. Reporting a bug

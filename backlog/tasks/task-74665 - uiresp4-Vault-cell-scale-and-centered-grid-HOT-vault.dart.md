@@ -1,10 +1,11 @@
 ---
 id: TASK-74665
 title: 'uiresp4: Vault cell scale and centered grid (HOT: vault.dart)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:00:00Z'
+updated_date: '2026-12-16T21:15:00Z'
 labels:
   - bot
   - feature

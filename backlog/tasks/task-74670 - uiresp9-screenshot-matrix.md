@@ -1,7 +1,7 @@
 ---
 id: TASK-74670
 title: 'uiresp9: screenshot matrix'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:01:00Z'
@@ -25,6 +25,11 @@ owns:
   - "docs/ui-test-howto.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 21:15'
+partial: true
+partial_reason: "Sizes 560x480 and 700x560 captured only with the unmerged uiresp8 change (merged main dd3758f82 in a throwaway copy); the minimum itself is live only once uiresp8 merges. Builds not judged at 760 px and wider (stays on Loading in the shot)."
+result: "ui/tools/shotmatrix.sh written and run on the lab Mac for 9 sizes x Live, Hero, Vault, Builds (36 PNG, outside the repo); findings table and the 800 px height gap statement in docs/ui-test-howto.md section 6. Not part of the gates."
+evidence: "bash -n ui/tools/shotmatrix.sh; UI_MAC_DIR=maclab/uiresp9m UI_FAKE_PORT=18963 ui/tools/shotmatrix.sh OUT 560x480 700x560 900x600 1000x640 1300x800 1600x900 1800x1000 1280x800 1000x800; mac.sh locked: console not locked"
 ---
 
 ## Description
@@ -35,5 +40,5 @@ Capture script plus doc. Source: docs/research/ui-responsive-layout-2026-12-16.m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Six window sizes captured on the Mac mini through ui/tools/mac.sh only, committed list in docs/ui-test-howto.md section 6; closes the 800 px height untested gap. Own window only
+- [x] #1 Six window sizes captured on the Mac mini through ui/tools/mac.sh only, committed list in docs/ui-test-howto.md section 6; closes the 800 px height untested gap. Own window only
 <!-- AC:END -->
