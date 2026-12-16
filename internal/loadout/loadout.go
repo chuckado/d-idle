@@ -137,30 +137,30 @@ func Validate(f *File, heroClass string, caps *Caps, lib *Library) error {
 		ps = append(ps, Problem{Code: code, Slot: slot, Text: fmt.Sprintf(format, a...)})
 	}
 	if f.Class == "" || f.Class != heroClass {
-		add(CodeClassMismatch, -1, "the file is for class %q, the hero is %q", f.Class, heroClass)
+		add(CodeClassMismatch, -1, "file is for %q, hero is %q", f.Class, heroClass)
 	}
 	switch {
 	case f.Follow == FollowOwn:
 	case f.Follow == FollowExample:
 		if lib == nil || lib.Example == nil {
-			add(CodeFollowUnknown, -1, "class %q has no example", heroClass)
+			add(CodeFollowUnknown, -1, "no example for %q", heroClass)
 		}
 	case f.Follow == FollowAuto:
 		if lib == nil || lib.Auto == nil {
-			add(CodeFollowUnknown, -1, "class %q has no Auto preset here", heroClass)
+			add(CodeFollowUnknown, -1, "no Auto preset for %q", heroClass)
 		}
 	case f.PresetID() != "":
 		if lib == nil || lib.Presets[f.PresetID()] == nil {
-			add(CodeFollowUnknown, -1, "class %q has no preset %q", heroClass, f.PresetID())
+			add(CodeFollowUnknown, -1, "no preset %q for %q", f.PresetID(), heroClass)
 		}
 	default:
-		add(CodeFollowUnknown, -1, "follow %q is not example, auto, preset:<id> or empty", f.Follow)
+		add(CodeFollowUnknown, -1, "follow %q is not example, auto or preset:<id>", f.Follow)
 	}
 	if f.Follow != FollowOwn && len(f.Slots) > 0 {
-		add(CodeFollowWithSlots, -1, "a file that follows %q carries no slots", f.Follow)
+		add(CodeFollowWithSlots, -1, "following %q takes no slots", f.Follow)
 	}
 	if len(f.Slots) > MaxSlots {
-		add(CodeTooManySlots, -1, "%d slots, at most %d", len(f.Slots), MaxSlots)
+		add(CodeTooManySlots, -1, "%d slots, most is %d", len(f.Slots), MaxSlots)
 	}
 	words, _ := ShippedWords() // a table that does not load leaves every word unknown
 	for i, s := range f.Slots {
@@ -168,9 +168,9 @@ func Validate(f *File, heroClass string, caps *Caps, lib *Library) error {
 		row, ok := caps.Row(s.Skill)
 		switch {
 		case !ok:
-			add(CodeSkillUnknown, i, "%q is not in the capability table", s.Skill)
+			add(CodeSkillUnknown, i, "%q is not a known skill", s.Skill)
 		case row.Class != "" && row.Class != heroClass:
-			add(CodeSkillOtherClass, i, "%q is a %s skill, the hero is %s", s.Skill, row.Class, heroClass)
+			add(CodeSkillOtherClass, i, "%q is a %s skill, not %s", s.Skill, row.Class, heroClass)
 		case row.Blocked:
 			add(CodeSkillBlocked, i, "%s: not supported yet", s.Skill) // no reason: the evidence is engineering, not a hint
 		default:

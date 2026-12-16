@@ -33,6 +33,30 @@ State: DONE, PARTLY or OPEN. Tag: V = verified (how), U = not verified.
 | 21 | Marionette QA pass | DONE V (found, then fixed) | ui-qa-marionette: 27 pass, 13 fail (P1 1, P2 4, P3 8), 9 not tested; the P1 and most P2/P3 were addressed by uiqafix and uipolish (merged). Not re-run after the fixes (U). Marionette is a debug-only entrypoint (`lib/main_marionette.dart`), not in the release |
 | 22 | Real bot, data sections and actions | PARTLY | Live bot on i4: all routes the app reads answered real data, pause/resume 200, SSE events (ui-real-bot, V by curl). The window against that bot was never run (console locked then): U. Fullscreen and keyboard in a real window U (ui-window-run section 4) |
 
+## Design principle: game look
+
+Owner decision 2026-12-16, relayed by the coordinator (the owner's words, quoted): "the hero panel should display very similar to how it displays in game"; "for most displays with an in-game counterpart" that look is the default; deviate only where our function needs it. The decision itself is recorded in docs/decisions.md by the coordinator, not by this card.
+
+Art rule (owner 2026-12-16): art and textures extractable from the game files MAY be used, but NEVER shipped in the repo. The app reads them at runtime from the user's own local game data into a local cache. No extracted art in the repo, in test fixtures or in goldens.
+
+Coordinator reading, NOT the owner's words (the owner has not said this): the same rule holds for release downloads, so nothing extracted is in them either; the app shows placeholders when the game data is missing; the extractor is code only.
+
+Surfaces with an in-game counterpart, and the card that follows each (slug, card id). "No card yet" means the board has none today.
+
+| Surface | Card that follows it |
+|---|---|
+| Hero / character screen | uiherofit (TASK-74623, fit at 800 px); art source: uiartsrc (TASK-74633, spike) |
+| Inventory and stash (paper doll, grid) | uiart (TASK-74378) and uivault (TASK-74398) cover Vault item art; the in-game inventory and stash look itself: no card yet |
+| Skills | uiskills (TASK-74649, real skills); game tab names: uiskilltabs (TASK-74660), with skilltabnames (TASK-74658) and skilltabapi (TASK-74659) |
+| Belt | no card yet |
+| Merc | uimercwords (TASK-74639) and mercfieldsui (TASK-74645) for the Hero merc lines; the in-game merc screen look: no card yet |
+| Quest log | uiquests (TASK-71918, read-only Quests section; not styled after the game) |
+| Waypoints | no card yet |
+| Automap | no card yet |
+| Life and mana orbs | no card yet |
+
+Related cards that touch the same surfaces: uichars (TASK-74626, characters), uibuilds (TASK-74630, build view), uiwords (TASK-74627, wording). Where a row says "no card yet", the coordinator files one; this card does not.
+
 ## 2. Wiring status of the hooks of the first draft
 
 All five hooks of the first draft are wired on main (V: grep of `ui/lib`): `LinkBanner` calls `adviceFor` (`app.dart:450`), `Session.errorKind` exists (`session.dart:53`), the About row takes `AboutInfo.load().line` (`main.dart:62`), the Live card uses the same advice (`live.dart:123`). The title bar version and a first-run full-page state were not checked (U).

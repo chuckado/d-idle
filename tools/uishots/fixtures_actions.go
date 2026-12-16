@@ -607,6 +607,9 @@ func newActionFx(hub *watch.Hub, next http.Handler) (http.Handler, error) {
 	for _, p := range watch.CharactersPostRoutes[1:] {
 		fx.mux.HandleFunc(p, func(w http.ResponseWriter, r *http.Request) { ca.PostHandler(ao(r), p).ServeHTTP(w, r) })
 	}
+	if err := mountFxBuild(fx, dir); err != nil {
+		return nil, err
+	}
 	fx.mux.Handle(watch.CharactersRulesRoute, ca.RulesHandler())
 	fx.mux.Handle(watch.PlansRoute, watch.NewSetupAPI().PlansHandler())
 	fx.mux.HandleFunc(watch.GlanceRoute, fx.glance)

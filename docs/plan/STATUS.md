@@ -298,13 +298,13 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
+| uigamelook | queued | - | `docs/ui-rc.md` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| mercfieldsbot | queued | - | `internal/merc/playerrevive.go`<br>`internal/merc/playerrevive_test.go`<br>`cmd/d2bot/mercplayer.go`<br>`docs/merc-revive.md` | - |
-| apiwordsbot | queued | - | `internal/loadout/caps.go`<br>`internal/loadout/tactics.json`<br>`internal/plandata/planfacts.go` | - |
+| mercfieldsapi | queued | - | `internal/watch/testdata/contract`<br>`docs/watch-api.md` | - |
 | board20261216m | in-progress | - | `backlog/tasks` | - |
-| uishotsbuild | queued | - | `tools/uishots` | - |
+| uireplaybuild | queued | - | `ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
-| board20261216o | in-progress | - | `backlog/tasks` | - |
+| uirespread | proposed | - | `docs/research/ui-responsive-layout-2026-12-16.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -362,14 +362,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- e32f15fe1 12-16 13:49 `Merge agent/board-20261216o: Merge branch 'main' into board-20261216o` (board-20261216o)
-- 105168c5c 12-16 13:49 `Merge agent/uiherofit: Merge branch 'main' into uiherofit` (uiherofit)
-- f70885e6d 12-16 13:47 `Merge branch 'main' into board-20261216o` (-)
-- d9bc44c70 12-16 13:47 `Merge branch 'main' into uiherofit` (-)
-- 08a1e5830 12-16 13:41 `Merge agent/apibuildcur: Merge branch 'main' into apibuildcur` (apibuildcur)
-- 41952f7a9 12-16 13:41 `Merge agent/uiskills: Merge branch 'main' into uiskills` (uiskills)
-- 8ecf014c1 12-16 13:38 `Merge branch 'main' into apibuildcur` (-)
-- adff284c6 12-16 13:38 `Merge branch 'main' into uiskills` (-)
-- afb10389d 12-16 13:38 `Merge agent/lanesupreset: lanesupreset: supervise.sh reset for a stuck rate limit` (lanesupreset)
-- 701b11acb 12-16 13:20 `Merge agent/lanesuptty: Merge branch 'main' into lanesuptty` (lanesuptty)
+- 6b0e49c16 12-16 14:07 `Merge agent/uirespread: Merge branch 'main' into uirespread` (uirespread)
+- f29b3d6c3 12-16 14:06 `Merge agent/uigamelook: Merge branch 'main' into uigamelook` (uigamelook)
+- 4dca1723b 12-16 14:04 `Merge branch 'main' into uirespread` (-)
+- a3c2320b9 12-16 14:04 `Merge branch 'main' into uigamelook` (-)
+- dd908bd1b 12-16 13:57 `Merge agent/mercfieldsbot: Merge branch 'main' into mercfieldsbot` (mercfieldsbot)
+- 40a9216e6 12-16 13:57 `Merge agent/apiwordsbot: Merge branch 'main' into apiwordsbot` (apiwordsbot)
+- 4d335e6a4 12-16 13:57 `Merge agent/uishotsbuild: Merge branch 'main' into uishotsbuild` (uishotsbuild)
+- 299c9dbb8 12-16 13:53 `Merge branch 'main' into mercfieldsbot` (-)
+- 6a47cbd3f 12-16 13:53 `Merge branch 'main' into apiwordsbot` (-)
+- 313c748c1 12-16 13:53 `Merge branch 'main' into uishotsbuild` (-)
 <!-- statusgen:end -->
