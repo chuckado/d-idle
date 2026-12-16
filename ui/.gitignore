@@ -5,3 +5,4 @@ macos/Flutter/ephemeral/
 linux/flutter/ephemeral/
 run/
 *.log
+test/failures/

@@ -35,7 +35,17 @@ class HealthStrip extends StatelessWidget {
       if (health.defense != null) 'Defense ${health.defense}',
       if (health.damage != null)
         'Damage ${health.damage!.$1}-${health.damage!.$2}',
-    ];
+    ].join('   ');
+    // The game's own labels and order (Fire, Cold, Lightning, Poison).
+    const names = {
+      'fire': 'Fire',
+      'cold': 'Cold',
+      'light': 'Lightning',
+      'poison': 'Poison',
+    };
+    final resLine = [
+      for (final e in r.entries) '${names[e.key] ?? e.key} ${e.value}',
+    ].join('  ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -76,7 +86,10 @@ class HealthStrip extends StatelessWidget {
               ),
           ],
         ),
-        for (final l in health.notes)
+        // The mercenary has its own line with the buttons; the light above is enough here.
+        for (final l in health.notes.where(
+          (n) => n.label.toLowerCase() != 'merc',
+        ))
           Padding(
             key: ValueKey('note-${l.label.toLowerCase()}'),
             padding: EdgeInsets.only(top: t.space('x1')),
@@ -107,28 +120,29 @@ class HealthStrip extends StatelessWidget {
             key: const ValueKey('intake'),
             padding: EdgeInsets.only(top: t.space('x1')),
             child: Text(
-              'Losing about ${health.lifeLostPerMin!.round()} life a minute',
+              'Life loss ${health.lifeLostPerMin!.round()}/min',
               style: dim,
             ),
           ),
-        if (r.isNotEmpty || extra.isNotEmpty) ...[
-          SizedBox(height: t.space('x2')),
-          Semantics(
-            container: true,
-            label:
-                'Resistances ${r.entries.map((e) => '${e.key} ${e.value} percent').join(', ')}. ${extra.join(', ')}',
-            child: ExcludeSemantics(
-              child: Text(
-                [
-                  if (r.isNotEmpty)
-                    'Res ${[for (final e in r.entries) '${e.key} ${e.value}'].join('  ')}',
-                  ...extra,
-                ].join('   '),
-                style: dim,
+        if (resLine.isNotEmpty)
+          Padding(
+            key: const ValueKey('resists'),
+            padding: EdgeInsets.only(top: t.space('x2')),
+            child: Semantics(
+              container: true,
+              label:
+                  'Resistances ${r.entries.map((e) => '${names[e.key] ?? e.key} ${e.value} percent').join(', ')}',
+              child: ExcludeSemantics(
+                child: Text('Resist $resLine', style: dim),
               ),
             ),
           ),
-        ],
+        if (extra.isNotEmpty)
+          Padding(
+            key: const ValueKey('defense-damage'),
+            padding: EdgeInsets.only(top: t.space('x1')),
+            child: Text(extra, style: dim),
+          ),
       ],
     );
   }

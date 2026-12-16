@@ -16,6 +16,9 @@ ordinal: 68875000
 card: "uiresp"
 lane: next
 verified: U
+branch: agent/uiresp
+result: "Research note written (docs/research/ui-responsive-layout-2026-12-16.md): size classes, reflow/scale/cap, game-UI section, card list. Docs only; not verified live (nothing run in app or game)."
+evidence: "WebFetch of Android, Flutter, Microsoft, MDN, Unity, Unreal, VS Code pages; tools/preflight-local.sh"
 owns:
   - "docs/research/ui-responsive-layout-2026-12-16.md"
 exclusive: []
@@ -30,6 +33,6 @@ Owner report 2026-12-16: the UI is not responsive when the window is resized or 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Research note covers at least: breakpoint and container-query layout, reflow versus scale, anchored HUD regions and safe areas, min/max content widths and max-width columns, density modes, DPI and text scaling, ultrawide and full-screen handling, with 10 or more named sources (apps and games, e.g. Diablo IV, Path of Exile, Steam, Flutter LayoutBuilder and adaptive guides, Material window size classes), each tagged by how it was read
-- [ ] #2 A recommendation for the d.idle Flutter UI: window size classes, what reflows, what scales, what is capped, how the Live video and Vault grid behave, and a card list (owns, order); no code
+- [x] #1 Research note covers at least: breakpoint and container-query layout, reflow versus scale, anchored HUD regions and safe areas, min/max content widths and max-width columns, density modes, DPI and text scaling, ultrawide and full-screen handling, with 10 or more named sources (apps and games, e.g. Diablo IV, Path of Exile, Steam, Flutter LayoutBuilder and adaptive guides, Material window size classes), each tagged by how it was read
+- [x] #2 A recommendation for the d.idle Flutter UI: window size classes, what reflows, what scales, what is capped, how the Live video and Vault grid behave, and a card list (owns, order); no code
 <!-- AC:END -->
