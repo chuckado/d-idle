@@ -94,3 +94,116 @@ func TestCheck(t *testing.T) {
 		t.Error("bad version accepted")
 	}
 }
+
+// machoAt writes an arm64 Mach-O of the given file type (2 exec, 6 dylib) at path with LC_RPATH entries and imports.
+func machoAt(t *testing.T, path string, ftype uint32, rpaths []string, libs ...string) {
+	t.Helper()
+	le := binary.LittleEndian
+	var cmds bytes.Buffer
+	cmd := func(c uint32, s string) {
+		sz := (12 + len(s) + 1 + 7) &^ 7
+		off := uint32(12)
+		if c == 0xc {
+			sz, off = (24+len(s)+1+7)&^7, 24
+		}
+		b := make([]byte, sz)
+		le.PutUint32(b[0:], c)
+		le.PutUint32(b[4:], uint32(sz))
+		le.PutUint32(b[8:], off)
+		copy(b[off:], s)
+		cmds.Write(b)
+	}
+	for _, r := range rpaths {
+		cmd(0x8000001c, r) // LC_RPATH
+	}
+	for _, l := range libs {
+		cmd(0xc, l)
+	}
+	b := make([]byte, 24)
+	le.PutUint32(b[0:], lcBuildVersion)
+	le.PutUint32(b[4:], 24)
+	le.PutUint32(b[8:], 1)
+	le.PutUint32(b[12:], 15<<16)
+	cmds.Write(b)
+	h := make([]byte, 32)
+	le.PutUint32(h[0:], 0xfeedfacf)
+	le.PutUint32(h[4:], arm64)
+	le.PutUint32(h[12:], ftype)
+	le.PutUint32(h[16:], uint32(len(rpaths)+len(libs)+1))
+	le.PutUint32(h[20:], uint32(cmds.Len()))
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, append(h, cmds.Bytes()...), 0o755); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestRpath(t *testing.T) {
+	const fw = "@rpath/F.framework/Versions/A/F"
+	// layout builds an app bundle at root/b with a framework binary and returns the app binary's path.
+	layout := func(t *testing.T) (root, app string) {
+		root = t.TempDir()
+		b := filepath.Join(root, "b", "x.app", "Contents")
+		app = filepath.Join(b, "MacOS", "x")
+		machoAt(t, filepath.Join(b, "Frameworks", "F.framework", "Versions", "A", "F"), 6, nil)
+		return filepath.Join(root, "b"), app
+	}
+	run := func(root, want string) {
+		t.Helper()
+		_, probs, err := check([]string{root}, "15.0", &bytes.Buffer{})
+		got := strings.Join(probs, "\n")
+		if err != nil || (want == "" && got != "") || (want != "" && !strings.Contains(got, want)) {
+			t.Errorf("probs %q err %v, want %q", got, err, want)
+		}
+	}
+	t.Run("ok", func(t *testing.T) {
+		root, app := layout(t)
+		machoAt(t, app, 2, []string{"@executable_path/../Frameworks"}, fw)
+		run(root, "")
+	})
+	t.Run("missing", func(t *testing.T) {
+		root, app := layout(t)
+		machoAt(t, app, 2, []string{"@executable_path/../Frameworks"}, "@rpath/G.framework/G")
+		run(root, "not found")
+	})
+	t.Run("outside", func(t *testing.T) {
+		root, app := layout(t)
+		out := t.TempDir()
+		machoAt(t, filepath.Join(out, "F.framework", "Versions", "A", "F"), 6, nil)
+		machoAt(t, app, 2, []string{out}, fw)
+		run(root, "outside the bundle")
+	})
+	t.Run("dotdot escape", func(t *testing.T) {
+		root, app := layout(t)
+		machoAt(t, filepath.Join(filepath.Dir(root), "F.framework", "Versions", "A", "F"), 6, nil)
+		machoAt(t, app, 2, []string{"@executable_path/../../../.."}, fw)
+		run(root, "outside the bundle")
+	})
+	t.Run("no rpath", func(t *testing.T) {
+		root, app := layout(t)
+		machoAt(t, app, 2, nil, fw)
+		run(root, "no LC_RPATH")
+	})
+	t.Run("loader_path", func(t *testing.T) {
+		root, app := layout(t)
+		machoAt(t, app, 2, []string{"@loader_path/../Frameworks"}, fw)
+		run(root, "")
+	})
+	t.Run("nested framework uses app MacOS for executable_path", func(t *testing.T) {
+		root, app := layout(t)
+		machoAt(t, app, 2, []string{"@executable_path/../Frameworks"}, fw)
+		machoAt(t, filepath.Join(root, "x.app", "Contents", "Frameworks", "G.framework", "G"), 6,
+			[]string{"@executable_path/../Frameworks"}, fw)
+		run(root, "")
+	})
+	t.Run("symlinked Versions/Current", func(t *testing.T) {
+		root, app := layout(t)
+		fwDir := filepath.Join(root, "x.app", "Contents", "Frameworks", "F.framework")
+		if err := os.Symlink("A", filepath.Join(fwDir, "Versions", "Current")); err != nil {
+			t.Skip("symlinks unavailable:", err)
+		}
+		machoAt(t, app, 2, []string{"@executable_path/../Frameworks"}, "@rpath/F.framework/Versions/Current/F")
+		run(root, "")
+	})
+}

@@ -22,6 +22,7 @@ owns:
   - "release/machocheck/main_test.go"
 exclusive: []
 contracts: []
+result: "merged-ready, not verified on the real Mac app (dry run 10 will show). machocheck resolves @rpath via the binary's LC_RPATH (@loader_path, @executable_path, absolute), accepts only a regular file inside the bundle root after symlink resolution; reasons: no LC_RPATH, not found, outside the bundle. @executable_path: the file's own dir for an executable, else Contents/MacOS of the nearest enclosing .app, else unresolved."
 ---
 
 ## Description
@@ -32,6 +33,6 @@ Why: dry run 9 job mac failed in 'Assemble, check and pack the macOS bundle': ma
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 release/machocheck/main.go resolves an @rpath/<x> import by trying each LC_RPATH of the binary (macho.Rpath loads; @executable_path/ and @loader_path/ expanded relative to the file, @rpath itself never expanded recursively) and accepts it only when the resolved file exists INSIDE the bundle root being checked (after symlink resolution, no path escaping the bundle); anything unresolved, outside the bundle, or with no LC_RPATH stays a problem with the old wording plus the reason
-- [ ] #2 tests in release/machocheck/main_test.go cover: app binary with @rpath to a framework present in the bundle (ok), missing framework file (problem), rpath pointing outside the bundle or via .. escape (problem), no LC_RPATH (problem), loader_path relative, a symlinked framework Versions/Current resolving inside; the existing 'rpath' negative case is kept but now means no resolvable rpath; go test -count=1 ./release/machocheck and GOOS=windows go vet ./release/machocheck pass
+- [x] #1 release/machocheck/main.go resolves an @rpath/<x> import by trying each LC_RPATH of the binary (macho.Rpath loads; @executable_path/ and @loader_path/ expanded relative to the file, @rpath itself never expanded recursively) and accepts it only when the resolved file exists INSIDE the bundle root being checked (after symlink resolution, no path escaping the bundle); anything unresolved, outside the bundle, or with no LC_RPATH stays a problem with the old wording plus the reason
+- [x] #2 tests in release/machocheck/main_test.go cover: app binary with @rpath to a framework present in the bundle (ok), missing framework file (problem), rpath pointing outside the bundle or via .. escape (problem), no LC_RPATH (problem), loader_path relative, a symlinked framework Versions/Current resolving inside; the existing 'rpath' negative case is kept but now means no resolvable rpath; go test -count=1 ./release/machocheck and GOOS=windows go vet ./release/machocheck pass
 <!-- AC:END -->

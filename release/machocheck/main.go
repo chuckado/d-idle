@@ -64,7 +64,7 @@ func check(roots []string, maxMinos string, log io.Writer) (int, []string, error
 			if err != nil || !d.Type().IsRegular() { // symlinks name files that are walked on their own
 				return err
 			}
-			ps, ok, err := checkFile(p, limit)
+			ps, ok, err := checkFile(p, root, limit)
 			if err != nil {
 				return err
 			}
@@ -82,7 +82,7 @@ func check(roots []string, maxMinos string, log io.Writer) (int, []string, error
 	return n, problems, nil
 }
 
-func checkFile(p string, limit uint32) (problems []string, isMacho bool, err error) {
+func checkFile(p, root string, limit uint32) (problems []string, isMacho bool, err error) {
 	f, err := macho.Open(p)
 	if err != nil {
 		var fe *macho.FormatError
@@ -108,8 +108,15 @@ func checkFile(p string, limit uint32) (problems []string, isMacho bool, err err
 		for _, pre := range allowed {
 			ok = ok || strings.HasPrefix(l, pre)
 		}
+		reason := ""
+		if !ok && strings.HasPrefix(l, "@rpath/") {
+			ok, reason = resolveRpath(f, p, root, l)
+		}
 		if !ok {
-			problems = append(problems, fmt.Sprintf("%s: links %s (not a system library, not inside the bundle)", p, l))
+			if reason != "" {
+				reason = ": " + reason
+			}
+			problems = append(problems, fmt.Sprintf("%s: links %s (not a system library, not inside the bundle%s)", p, l, reason))
 		}
 	}
 	if v, found := minos(f); !found {
@@ -118,6 +125,83 @@ func checkFile(p string, limit uint32) (problems []string, isMacho bool, err err
 		problems = append(problems, fmt.Sprintf("%s: needs macOS %s, newer than %s", p, fmtVersion(v), fmtVersion(limit)))
 	}
 	return problems, true, nil
+}
+
+// resolveRpath resolves an @rpath/<x> import through the LC_RPATH entries of f (the binary at p) and accepts it only
+// when a candidate is a regular file that, after symlink resolution, lies inside root. The reason names why not.
+func resolveRpath(f *macho.File, p, root, lib string) (bool, string) {
+	var rpaths []string
+	for _, l := range f.Loads {
+		if r, ok := l.(*macho.Rpath); ok {
+			rpaths = append(rpaths, r.Path)
+		}
+	}
+	if len(rpaths) == 0 {
+		return false, "no LC_RPATH"
+	}
+	rootReal, err := filepath.EvalSymlinks(root)
+	if err != nil {
+		return false, "bundle root unreadable"
+	}
+	if st, err := os.Stat(rootReal); err == nil && !st.IsDir() {
+		rootReal = filepath.Dir(rootReal)
+	}
+	rest := strings.TrimPrefix(lib, "@rpath/")
+	execDir, execOK := executableDir(f, p)
+	found, outside := false, false
+	for _, rp := range rpaths {
+		var base string
+		switch {
+		case strings.HasPrefix(rp, "@loader_path/") || rp == "@loader_path":
+			base = filepath.Join(filepath.Dir(p), strings.TrimPrefix(rp, "@loader_path"))
+		case strings.HasPrefix(rp, "@executable_path/") || rp == "@executable_path":
+			if !execOK {
+				continue
+			}
+			base = filepath.Join(execDir, strings.TrimPrefix(rp, "@executable_path"))
+		case filepath.IsAbs(rp):
+			base = rp
+		default: // @rpath or anything else is never expanded again
+			continue
+		}
+		real, err := filepath.EvalSymlinks(filepath.Join(base, rest))
+		if err != nil {
+			continue
+		}
+		if st, err := os.Stat(real); err != nil || !st.Mode().IsRegular() {
+			continue
+		}
+		found = true
+		if rel, err := filepath.Rel(rootReal, real); err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+			return true, ""
+		}
+		outside = true
+	}
+	if outside {
+		return false, "resolves outside the bundle"
+	}
+	if !found {
+		return false, "not found through any LC_RPATH"
+	}
+	return false, ""
+}
+
+// executableDir is the directory @executable_path stands for. A file alone cannot say which executable loads it, so
+// the choice is: the file's own directory when it is an executable (app binary in Contents/MacOS, or a plain tool);
+// for a library or framework binary the Contents/MacOS of the nearest enclosing *.app; otherwise unknown
+// (the @executable_path rpath is then skipped and the import stays a problem).
+func executableDir(f *macho.File, p string) (string, bool) {
+	if f.Type == macho.TypeExec {
+		return filepath.Dir(p), true
+	}
+	for d := filepath.Dir(p); ; d = filepath.Dir(d) {
+		if strings.HasSuffix(d, ".app") {
+			return filepath.Join(d, "Contents", "MacOS"), true
+		}
+		if parent := filepath.Dir(d); parent == d {
+			return "", false
+		}
+	}
 }
 
 // minos reads the minimum macOS version (packed x<<16|y<<8|z) from LC_BUILD_VERSION or the older LC_VERSION_MIN_MACOSX.
