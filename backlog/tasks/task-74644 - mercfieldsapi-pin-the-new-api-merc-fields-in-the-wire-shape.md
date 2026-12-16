@@ -24,6 +24,7 @@ owns:
   - "internal/watch/mercapi_test.go"
   - "internal/watch/testdata"
   - "docs/watch-api.md"
+  - "docs/merc-revive.md"
 exclusive: []
 contracts:
   - "docs/watch-api.md"
