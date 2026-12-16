@@ -2047,6 +2047,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - board20261216g: put the lane-ui cards (74622 to 74630) on the board (TASK-74631, merged 2026-12-16, acceptance 1 of 1): nine lane-ui cards (TASK-74622 to 74630) on the board; board work, not verified live <!--sg:agent/board-20261216g-->
 - board20261216h: put uigamelook and uiartsrc on the board (TASK-74635, merged 2026-12-16, acceptance 1 of 1): uigamelook (TASK-74632) and uiartsrc (TASK-74633) on the board; board work, not verified live <!--sg:agent/board-20261216h-->
 - uiwords: cut the wordiness of the Hero and Live sections (TASK-74627, merged 2026-12-16, acceptance 3 of 3): merged, not verified live. Hero page 39 -> 32 text rows (rendered, recorded real-bot replies), 7 explanation sentences gone or behind expand controls (Why, About this build, More, Tips) ... <!--sg:agent/uiwords-->
+- uifreezeagents: AGENTS.md Freeze line drops ''No non-blocker UI polish'' (owner 2026-12-16) (TASK-74621, merged 2026-12-16, acceptance 1 of 1): one clause of the Freeze paragraph in AGENTS.md changed; docs only; not verified live <!--sg:agent/uifreezeagents-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

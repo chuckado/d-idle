@@ -358,6 +358,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6411311a1 12-16 12:23 `Merge agent/uifreezeagents: Merge branch 'main' into uifreezeagents` (uifreezeagents)
+- b857df920 12-16 12:20 `Merge branch 'main' into uifreezeagents` (-)
 - aa408f47b 12-16 12:19 `Merge agent/uiwords: Merge branch 'main' into uiwords` (uiwords)
 - 5230b2f85 12-16 12:17 `Merge branch 'main' into uiwords` (-)
 - 80f219a44 12-16 12:16 `Merge agent/board-20261216h: Merge branch 'main' into board-20261216h` (board-20261216h)
@@ -366,6 +368,4 @@
 - a6915e537 12-16 12:05 `Merge agent/board-20261216f: Merge branch 'main' into board-20261216f` (board-20261216f)
 - 9b98494cc 12-16 12:03 `Merge branch 'main' into board-20261216g` (-)
 - 96356fa32 12-16 12:03 `Merge branch 'main' into board-20261216f` (-)
-- 33c0d2020 12-16 11:52 `Merge agent/lanesup: Merge branch 'main' into lanesup` (lanesup)
-- 20544d349 12-16 11:52 `Merge agent/merchandin: merchandin: own Blood Raven errand when the free Rogue is owed and the board dropped her` (merchandin)
 <!-- statusgen:end -->
