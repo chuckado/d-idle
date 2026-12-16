@@ -1134,7 +1134,6 @@ ui/  credit-runner  uislice
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
 ui/lib/app.dart  credit-runner  flactions
-ui/lib/app.dart  credit-runner  uiresp5
 ui/lib/app.dart  credit-runner  uiwindow
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
@@ -1160,7 +1159,6 @@ ui/lib/panels/settings.dart  credit-runner  uinotice
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uiresp4
 ui/lib/panels/video_panel.dart  credit-runner  livegame
-ui/lib/panels/video_panel.dart  credit-runner  uiresp5
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/settings  credit-runner  uiresp7

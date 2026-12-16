@@ -299,10 +299,9 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| skilltabnames | queued | - | `internal/skilltree/skilltree.go`<br>`internal/skilltree/skilltree_test.go`<br>`docs/skilltrees.md` | - |
 | uiresp3 | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test/uiresp3_widths_test.dart`<br>`ui/test/goldens/linux/hero_panel.png`<br>`ui/test/goldens/macos/hero_panel.png`<br>`ui/test/goldens/linux/shell_wide_1600.png`<br>`ui/test/goldens/macos/shell_wide_1600.png` | - |
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/uiresp4_vault_test.dart`<br>`ui/test/goldens/linux/vault_grid.png`<br>`ui/test/goldens/linux/vault_tabs_grid.png`<br>`ui/test/goldens/linux/vault_tooltip_rare.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_tabs_grid.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
-| uiresp5 | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
+| uiresp5 | queued | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
 | uiresp6 | proposed | - | `ui/lib/layout/panel_zoom.dart` | - |
 | uiresp7 | proposed | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
 | uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
