@@ -1,10 +1,13 @@
 ---
 id: TASK-74586
-title: 'machorpath: machocheck resolves @rpath links through the binary''s LC_RPATH and accepts them when the target is inside the bundle'
-status: Proposed
+title: >-
+  machorpath: machocheck resolves @rpath links through the binary's LC_RPATH and
+  accepts them when the target is inside the bundle
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T01:43:00Z'
+updated_date: '2026-12-16T02:19:00Z'
 labels:
   - ops
   - bug
