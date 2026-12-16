@@ -71,6 +71,14 @@ Finder btn(String label) => find.byWidgetPredicate(
 );
 
 void main() {
+  // uibuildsload: the matrix shot read "Loading builds..." at >= 760 px; the load does not depend on the width.
+  for (final w in [560.0, 700.0, 760.0, 900.0, 1300.0]) {
+    testWidgets('loaded state renders at width ${w.toInt()}', (tester) async {
+      await rig(tester, width: w);
+      expect(find.text('Loading builds...'), findsNothing);
+      expect(find.text('Plans'), findsOneWidget);
+    });
+  }
   testWidgets(
     'skills: three trees, points per skill, zero dimmed, plan labelled',
     (tester) async {
