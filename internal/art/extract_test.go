@@ -25,7 +25,7 @@ func TestKeys(t *testing.T) {
 			t.Errorf("missing %s", want)
 		}
 	}
-	if len(k) != 1+len(slotFiles)+2 {
+	if len(k) != 2+len(slotFiles)+2*len(classArt)+2 {
 		t.Errorf("%d keys", len(k))
 	}
 }
@@ -47,8 +47,9 @@ func TestExtractIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// synthetic install: slot-helm, slot-gloves, panel-inv, item-invtst, item-invexp exist; the other slots and invnone do not
-	wantMissing := len(slotFiles) - 2 + 1
+	// synthetic install: slot-helm, slot-gloves, panel-inv, panel-char, item-invtst, item-invexp and the class art of
+	// sor and pal exist; the other slots, the other five classes (two keys each) and invnone do not
+	wantMissing := len(slotFiles) - 2 + 1 + 2*(len(classArt)-2)
 	if p.State != StateReady || p.Total != len(keys) || p.Done != len(keys) || p.Missing != wantMissing || last != len(keys) {
 		t.Fatalf("%+v last %d want missing %d", p, last, wantMissing)
 	}
