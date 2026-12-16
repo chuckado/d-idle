@@ -1,10 +1,11 @@
 ---
 id: TASK-74705
 title: 'board20261217e: put uiarthero3a and uiarthero3 on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:18:00Z'
+updated_date: '2026-12-16T23:37:00Z'
 labels:
   - docs
   - chore
