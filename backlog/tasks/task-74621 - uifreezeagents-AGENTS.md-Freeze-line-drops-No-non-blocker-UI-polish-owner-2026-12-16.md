@@ -22,6 +22,8 @@ owns:
   - "AGENTS.md"
 exclusive: []
 contracts: []
+result: "one clause of the Freeze paragraph in AGENTS.md changed; docs only; not verified live"
+evidence: "git diff --stat: AGENTS.md 1 insertion, 1 deletion (line 84 only); go run ./cmd/leakcheck -mode fail; tools/preflight-local.sh"
 ---
 
 ## Description
@@ -32,5 +34,5 @@ Why: owner popup 2026-12-16 answered 'Lift fully' on the UI freeze clause; docs/
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 AGENTS.md Freeze section no longer says 'No non-blocker UI polish' and points to the docs/decisions.md 2026-12-16 line (ui lane may do polish and additive-wire work; bot wins ties; video/codec, Act 3-5 chains, third class, cheated Act 2 drills, verification-of-verification docs stay frozen)
+- [x] #1 AGENTS.md Freeze section no longer says 'No non-blocker UI polish' and points to the docs/decisions.md 2026-12-16 line (ui lane may do polish and additive-wire work; bot wins ties; video/codec, Act 3-5 chains, third class, cheated Act 2 drills, verification-of-verification docs stay frozen)
 <!-- AC:END -->
