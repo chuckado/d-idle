@@ -1,7 +1,7 @@
 ---
 id: TASK-74640
 title: 'apiwordsshort: one-line short forms of the long wire texts the UI shows'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:12:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/probes/api-words-short-2026-12-16.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 18:04'
 ---
 
 ## Description
