@@ -1,10 +1,13 @@
 ---
 id: TASK-74592
-title: 'runnertoday: lab-mac-runner.md section ''What actually runs today'' (quick runner path, start/stop/check/restart, incidents)'
-status: Proposed
+title: >-
+  runnertoday: lab-mac-runner.md section 'What actually runs today' (quick
+  runner path, start/stop/check/restart, incidents)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:06:00Z'
+updated_date: '2026-12-16T04:21:00Z'
 labels:
   - docs
   - chore
