@@ -341,6 +341,22 @@ var ErrPortalCancelled = errors.New("town: portal cast cancelled before the clic
 // ErrPortalStale: BackToField refused a standing town portal known to lead to another level than the wanted portal-only one.
 var ErrPortalStale = errors.New("town: standing portal leads elsewhere")
 
+// ErrNoWayHome: BackToField refused a return to a level the hero cannot leave again (no walk home, no waypoint on it) while
+// the pack holds no scroll and the tome no charge (card portalsupply2: seed 6101 stood 30 game minutes in the Cathedral).
+var ErrNoWayHome = errors.New("town: no way home from the target level and no scroll or tome charge")
+
+// noWayHome returns ErrNoWayHome when going to levelNo would strand the hero. A level with a waypoint passes: whether it is
+// activated is the caller's knowledge (Town has no quest read), so this guard errs on the side of going (U).
+func (t *Town) noWayHome(s *d2.Snapshot, levelNo int) error {
+	if resource.ChainHomeArea(levelNo) || t.TPCount(s) > 0 {
+		return nil
+	}
+	if lvl := t.e.Data.AreaByID(levelNo); lvl != nil && lvl.Waypoint != 255 && lvl.Waypoint != 0 && t.e.Tune.Nav.UseWaypoints {
+		return nil
+	}
+	return fmt.Errorf("%w: level %d", ErrNoWayHome, levelNo)
+}
+
 func (t *Town) wrongLevel(levelNo int) error {
 	if s, err := t.current(); err == nil && s.Player.Area != levelNo && !data.IsTown(s.Player.Area) {
 		return fmt.Errorf("%w: wanted %d, in %d", ErrWrongLevel, levelNo, s.Player.Area)
@@ -366,6 +382,9 @@ func (t *Town) BackToField(ctx context.Context, levelNo int) error {
 	// took the hero to the Dark Wood (Proving Ground cain.chain stamp 201758). Fail fast and leave the way in to the caller.
 	if data.PortalOnly(levelNo) && t.portalFrom != 0 && t.portalFrom != levelNo {
 		return fmt.Errorf("%w: level %d is entered only by its own portal, the standing town portal leads to %d", ErrPortalStale, levelNo, t.portalFrom)
+	}
+	if err := t.noWayHome(s, levelNo); err != nil {
+		return err
 	}
 	if wait := time.Duration(t.tune().PortalSettle)*time.Millisecond - t.e.Clock.Now().Sub(t.arrived); !t.arrived.IsZero() && wait > 0 {
 		t.e.Clock.Sleep(wait)

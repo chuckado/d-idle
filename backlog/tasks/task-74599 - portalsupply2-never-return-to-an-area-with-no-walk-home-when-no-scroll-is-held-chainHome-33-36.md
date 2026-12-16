@@ -24,6 +24,8 @@ owns:
   - "internal/town/backtofield_test.go"
 exclusive: []
 contracts: []
+result: "Code and tests written, tested offline only, NOT verified live; blocked at the gate: internal/resource/policy_test.go TestChainHomeIncludesTheTowerAndTheMonasteryRoute (not in owns) still expects 33-36 chain home (patch in the report); the new town tests need game tables (skip here, run on the worker host). Build-specific: none (area data table). Live proof: drill of the 6101 storm under the earned runner, not done."
+evidence: "go vet and GOOS=windows go vet of internal/resource and internal/town clean; internal/town tests skip without /tmp/d2mpq; resource test fails only on the old policy_test row"
 ---
 
 ## Description

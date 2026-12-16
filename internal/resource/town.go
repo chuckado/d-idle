@@ -31,7 +31,13 @@ var chainHome = map[int]bool{4: true, 5: true, 6: true, 9: true, 10: true, 17: t
 	11: true, 13: true, 14: true, 15: true, 18: true, 19: true, 20: true,
 	// the Forgotten Tower cellars, the Monastery road and the Catacombs down to level 3: the hero stood in cellar 2 of the Forgotten Tower with no scroll for
 	// 20 minutes ("no town portal available", V live 2026-11-25 02:40Z); the nav route graph walks them (V live: Andariel route)
-	21: true, 22: true, 23: true, 24: true, 25: true, 26: true, 27: true, 28: true, 29: true, 30: true, 31: true, 32: true, 33: true, 34: true, 35: true, 36: true}
+	21: true, 22: true, 23: true, 24: true, 25: true, 26: true, 27: true, 28: true, 29: true, 30: true, 31: true, 32: true}
+
+// Areas 33 to 36 are deliberately NOT in chainHome: their walk out ends at a door that opens only from the other
+// side. Cathedral (33): the way up to the Inner Cloister (32) is "door_far_side" (V: 4088 "from 33"
+// log lines and a 30 game-minute standoff, earned run seed 6101, docs/probes/portal-supply-2026-12-16.md). Catacombs 1 to 3
+// (34 to 36): the chain home goes up through the Cathedral, so the same door ends it (S: derived from the chain,
+// never run alone; U that a waypoint walk exists, Catacombs 2 has one). A hero here needs a scroll, a tome charge or an active waypoint (BackToField refuses otherwise).
 
 // NearTownArea reports whether a character without a scroll can still walk home from area (Input.NearTown).
 func NearTownArea(area int) bool { return walkableHome[area] }
