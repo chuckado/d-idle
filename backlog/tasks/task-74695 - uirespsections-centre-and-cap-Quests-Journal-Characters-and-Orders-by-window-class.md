@@ -1,10 +1,13 @@
 ---
 id: TASK-74695
-title: 'uirespsections: centre and cap Quests, Journal, Characters and Orders by window class'
-status: Proposed
+title: >-
+  uirespsections: centre and cap Quests, Journal, Characters and Orders by
+  window class
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:31:00Z'
+updated_date: '2026-12-16T23:12:00Z'
 labels:
   - bot
   - feature

@@ -1,7 +1,7 @@
 ---
 id: TASK-74697
 title: 'uiarthero2: the live Hero screen (HeroSection/HeroSheet) draws the game''s character frame and class art'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:45:00Z'
@@ -24,6 +24,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 23:12'
 ---
 
 ## Description
