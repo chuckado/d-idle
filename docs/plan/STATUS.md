@@ -298,8 +298,9 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
-| uimercwords | queued | - | `ui/lib/panels/merc_bar.dart`<br>`ui/test/merc_bar_test.dart` | - |
-| board20261216k | in-progress | - | `backlog/tasks` | - |
+| apiwordsshort | queued | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
+| board20261216m | in-progress | - | `backlog/tasks` | - |
+| board20261216n | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -357,14 +358,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 75735207d 12-16 13:15 `Merge agent/board-20261216n: Merge branch 'main' into board-20261216n` (board-20261216n)
+- cc1f2d011 12-16 13:15 `Merge agent/board-20261216m: Merge branch 'main' into board-20261216m` (board-20261216m)
+- 88c81d62e 12-16 13:13 `Merge branch 'main' into board-20261216n` (-)
+- 700afce88 12-16 13:13 `Merge branch 'main' into board-20261216m` (-)
+- 1e8caadbd 12-16 13:07 `Merge agent/apiwordsshort: Merge branch 'main' into apiwordsshort` (apiwordsshort)
+- 84f0592db 12-16 13:04 `Merge branch 'main' into apiwordsshort` (-)
+- 57f5a61f2 12-16 12:59 `Merge agent/uiicon: Merge branch 'main' into uiicon` (uiicon)
+- e94d0422a 12-16 12:57 `Merge branch 'main' into uiicon` (-)
 - 120486bd7 12-16 12:57 `Merge agent/board-20261216k: Merge branch 'main' into board-20261216k` (board-20261216k)
 - ff8157826 12-16 12:55 `Merge branch 'main' into board-20261216k` (-)
-- cfee1ab50 12-16 12:55 `Merge agent/uishotschar: Merge branch 'main' into uishotschar` (uishotschar)
-- c08ab3757 12-16 12:53 `Merge branch 'main' into uishotschar` (-)
-- 5767ad006 12-16 12:52 `Merge agent/uimercwords: Merge branch 'main' into uimercwords` (uimercwords)
-- 6162b8c56 12-16 12:51 `Merge branch 'main' into uimercwords` (-)
-- a6f04c4d0 12-16 12:39 `Merge agent/uicharsui: Merge branch 'main' into uicharsui` (uicharsui)
-- e3ce273a5 12-16 12:37 `Merge branch 'main' into uicharsui` (-)
-- 019ebf09e 12-16 12:37 `Merge agent/attach404: Merge branch 'main' into attach404` (attach404)
-- 225ddcb8c 12-16 12:35 `Merge branch 'main' into attach404` (-)
 <!-- statusgen:end -->
