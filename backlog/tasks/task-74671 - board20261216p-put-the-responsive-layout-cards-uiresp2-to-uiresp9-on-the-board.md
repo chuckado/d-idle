@@ -1,10 +1,13 @@
 ---
 id: TASK-74671
-title: 'board20261216p: put the responsive-layout cards uiresp2 to uiresp9 on the board'
-status: In Progress
+title: >-
+  board20261216p: put the responsive-layout cards uiresp2 to uiresp9 on the
+  board
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:02:00Z'
+updated_date: '2026-12-16T19:27:00Z'
 labels:
   - docs
   - chore
