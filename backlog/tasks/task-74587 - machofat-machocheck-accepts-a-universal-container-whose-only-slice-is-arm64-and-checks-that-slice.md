@@ -22,6 +22,7 @@ owns:
   - "release/machocheck/main_test.go"
 exclusive: []
 contracts: []
+evidence: "go test -count=1 ./release/machocheck (TestFat, 6 synthetic fat cases); go vet and GOOS=windows go vet clean"
 result: "machocheck checks the single arm64 slice of a fat container (cpu, imports with rpath, minos); 2+ slices or non-arm64 stay problems, naming the slices. Unit tests only, not verified on the real Mac app; dry run 11 will show."
 ---
 
