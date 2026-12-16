@@ -2,6 +2,7 @@
 // Pure function of the model; no animation, so an idle window costs no frames.
 import 'package:flutter/widgets.dart';
 
+import '../art/art_cache.dart' show ArtCache, ArtImage;
 import '../data/models.dart';
 import '../layout/window_class.dart';
 import '../state/live_model.dart';
@@ -10,8 +11,12 @@ import '../theme/typography.dart';
 import 'merc_bar.dart';
 
 class HeroPanel extends StatelessWidget {
-  const HeroPanel({super.key, required this.model, this.merc});
+  const HeroPanel({super.key, required this.model, this.merc, this.art});
   final LiveModel model;
+
+  /// Game art from the bot (panel-char frame, class art); null or a miss draws the placeholders. The shell wiring is the
+  /// shell card's (app.dart is a hot file).
+  final ArtCache? art;
 
   /// The mercenary line with the Claim and Revive buttons; null leaves it out.
   final MercModel? merc;
@@ -51,9 +56,40 @@ class HeroPanel extends StatelessWidget {
       style: style,
       child: Container(
         width: width,
-        padding: EdgeInsets.all(t.space('x4')),
         decoration: panel,
-        child: h == null ? _status(t) : _hero(t, h, g),
+        child: Stack(
+          children: [
+            // The character-panel picture is the backdrop: anchored at the top, kept in its 320x432 ratio, never stretched.
+            if (h != null && art != null)
+              Positioned.fill(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: heroFrameW,
+                      maxHeight: heroFrameH,
+                    ),
+                    child: AspectRatio(
+                      aspectRatio: heroFrameW / heroFrameH,
+                      child: Opacity(
+                        opacity: 0.55, // U: keeps the text readable over the real picture
+                        child: ArtImage(
+                          key: const ValueKey('hero-frame'),
+                          cache: art,
+                          artKey: 'panel-char',
+                          fallback: const SizedBox.shrink(),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            Padding(
+              padding: EdgeInsets.all(t.space('x4')),
+              child: h == null ? _status(t) : _hero(t, h, g),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -73,7 +109,12 @@ class HeroPanel extends StatelessWidget {
       children: [
         Row(
           children: [
-            _Portrait(letter: h.cls.isEmpty ? '?' : h.cls[0], t: t),
+            _Portrait(
+              letter: h.cls.isEmpty ? '?' : h.cls[0],
+              t: t,
+              art: art,
+              code: heroClassCode(h.cls),
+            ),
             SizedBox(width: t.space('x3')),
             Expanded(
               child: Column(
@@ -160,27 +201,62 @@ class HeroPanel extends StatelessWidget {
   }
 }
 
-/// Class badge: the class initial on a gold-ringed disc. The bot serves no class portrait (/watch/art keys are item, slot, skill
-/// and panel-inv only; V: internal/art/store.go ValidKey), so this is the finished look, not a stand-in.
+/// Size of the character-panel picture (V: dimensions measured on the worker host).
+const heroFrameW = 320.0, heroFrameH = 432.0;
+
+/// Art code of a class name (the same codes as the skill- keys), or '' for an unknown or empty class: no silent fallback
+/// to the Sorceress, the caller draws the placeholder.
+String heroClassCode(String cls) => switch (cls.trim().toLowerCase()) {
+  'amazon' => 'ama',
+  'sorceress' => 'sor',
+  'necromancer' => 'nec',
+  'paladin' => 'pal',
+  'barbarian' => 'bar',
+  'assassin' => 'ass',
+  'druid' => 'dru',
+  _ => '',
+};
+
+/// Header class picture: the class art (class-<code>, up to 118x198 px, fitted without stretching) when the bot has it,
+/// else the drawn badge, the class initial on a gold-ringed disc.
 class _Portrait extends StatelessWidget {
-  const _Portrait({required this.letter, required this.t});
-  final String letter;
+  const _Portrait({
+    required this.letter,
+    required this.t,
+    required this.art,
+    required this.code,
+  });
+  final String letter, code;
   final Tokens t;
+  final ArtCache? art;
   @override
-  Widget build(BuildContext context) => Container(
-    width: 56,
-    height: 56,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: t.color('inset'),
-      border: Border.all(color: t.color('gold'), width: 2),
-    ),
-    child: Text(
-      letter,
-      style: TextStyle(color: t.color('gold'), fontSize: t.type('display')),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final badge = Container(
+      width: 56,
+      height: 56,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: t.color('inset'),
+        border: Border.all(color: t.color('gold'), width: 2),
+      ),
+      child: Text(
+        letter,
+        style: TextStyle(color: t.color('gold'), fontSize: t.type('display')),
+      ),
+    );
+    if (art == null || code.isEmpty) return badge;
+    return SizedBox(
+      key: const ValueKey('hero-class-art'),
+      width: 64,
+      height: 108,
+      child: ArtImage(
+        cache: art,
+        artKey: 'class-$code',
+        fallback: Align(alignment: Alignment.topCenter, child: badge),
+      ),
+    );
+  }
 }
 
 class _Bar extends StatelessWidget {

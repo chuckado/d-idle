@@ -299,8 +299,6 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| artkeyshero | in-progress | - | `internal/art` | - |
-| uiarthero | proposed | - | `ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
 | board20261216z | in-progress | - | `backlog/tasks` | - |
 | uirespsections | proposed | - | `ui/lib/panels/quests.dart`<br>`ui/lib/panels/journal.dart`<br>`ui/lib/panels/characters.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/test` | - |
 | board20261217a | in-progress | - | `backlog/tasks` | - |
@@ -361,6 +359,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9304282d6 12-16 17:48 `Merge agent/uiarthero: Merge branch 'main' into uiarthero` (uiarthero)
+- bade2a0c0 12-16 17:47 `Merge branch 'main' into uiarthero` (-)
 - 39beb371c 12-16 17:45 `Merge agent/board-20261217a: Merge branch 'main' into board-20261217a` (board-20261217a)
 - 64ddf162d 12-16 17:44 `Merge branch 'main' into board-20261217a` (-)
 - 52eda85ca 12-16 17:36 `Merge agent/artkeyshero: Merge branch 'main' into artkeyshero` (artkeyshero)
@@ -369,6 +369,4 @@
 - 26ee63b02 12-16 17:34 `Merge branch 'main' into uirespbuilds` (-)
 - 368b338f0 12-16 17:21 `Merge agent/uiartguard: Merge branch 'main' into uiartguard` (uiartguard)
 - b2a825a2b 12-16 17:21 `Merge agent/uishotwait: Merge branch 'main' into uishotwait` (uishotwait)
-- 5d4e73477 12-16 17:20 `Merge branch 'main' into uiartguard` (-)
-- 57959de39 12-16 17:19 `Merge branch 'main' into uishotwait` (-)
 <!-- statusgen:end -->
