@@ -1135,6 +1135,7 @@ ui/  credit-runner  uislice
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
 ui/lib/app.dart  credit-runner  flactions
+ui/lib/app.dart  credit-runner  uiarthero2
 ui/lib/app.dart  credit-runner  uiwindow
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
@@ -1149,6 +1150,7 @@ ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
+ui/lib/panels/hero_section.dart  credit-runner  uiarthero2
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
 ui/lib/panels/quests.dart  credit-runner  flactions
@@ -1165,6 +1167,7 @@ ui/macos/  credit-runner  uirc
 ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uirc
+ui/test  credit-runner  uiarthero2
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uiqueryfix

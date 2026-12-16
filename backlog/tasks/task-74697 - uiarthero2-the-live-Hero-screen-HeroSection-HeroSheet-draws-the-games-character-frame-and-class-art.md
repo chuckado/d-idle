@@ -1,7 +1,7 @@
 ---
 id: TASK-74697
 title: 'uiarthero2: the live Hero screen (HeroSection/HeroSheet) draws the game''s character frame and class art'
-status: Queued
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:45:00Z'
@@ -24,7 +24,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 23:12'
+updated_date: '2026-12-16 23:27'
 partial: true
 partial_reason: "real-art look done on the lab Mac (text verdict in result): art loads, class art fine, panel-char backdrop overlaps the stat text at 0.55 so the layout needs a follow-up; classtab not used or seen; real window not part of the gates"
 result: "merged-ready, not verified live: the live Hero sheet (HeroSection/HeroSheet) draws panel-char behind the identity card and class-<code> beside it through the shared Services.art ArtCache, drawn badge placeholders on a miss or unknown class; art IS in the live tree of the real DidleApp (fake-source tests), real-art look (palette, 0.55 opacity readability, anchoring, classtab) stays U: lab-Mac run by the lead, AC #1 lab-Mac part not ticked REAL-ART LOOK on the lab Mac (2026-12-16, own window, release build of tip 3cb2fa061, a throwaway Paladin hero from a hidden bot serving /watch/art from the owner's install; shots taken at 1000x800 and 1300x800 under ~/.cache, deleted afterwards, nothing committed; text verdict only): class-pal art LOADS and draws beside the identity lines, colours plausible (dark steel, no wrong-palette tint seen); the panel-char backdrop LOADS but is drawn small (about the card height, roughly 150x210 px, top-centre of the card) and at 0.55 opacity it sits UNDER the stat columns: numbers and labels overlap the frame boxes (Next Level, Dexterity, Damage, Mana, Cold, Poison rows at 1000; also Level 1 / normal and the location line at 1300), so readability is poor; it does not read as the game character sheet. Verdict: the building block works and real art arrives; the layout needs a follow-up (put the frame picture beside or under the stats at a size/opacity that leaves text clear, or lay the stat text out on the frame boxes as the game does); classtab Menu0 not used so not seen; the class art anchoring (left of the lines, 64x108 box) looks right. Art IS visible in the app."
