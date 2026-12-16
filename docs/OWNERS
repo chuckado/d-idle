@@ -967,6 +967,8 @@ release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
+release/machocheck/main.go  credit-runner  machorpath2
+release/machocheck/main_test.go  credit-runner  machorpath2
 release/release.json  credit-runner  rel017main
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
