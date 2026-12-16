@@ -1092,7 +1092,8 @@ func (r *Runner) recordDeath(p *d2.Player, now time.Time) {
 	r.e.Log.Warn("character died", "area", rec.Area, "killer", rec.Killer, "x", rec.Pos.X, "y", rec.Pos.Y, "corpseValue", rec.CorpseValue,
 		"life", p.Life, "maxLife", p.MaxLife, "heal", a.kit.BeltHP+a.kit.PackHP, "beltMP", a.kit.BeltMP, "rejuv", a.kit.BeltRV, "tome", a.kit.TownPortals,
 		"life10s", rec.Autopsy.Life10s, "life5s", rec.Autopsy.Life5s, "life1s", rec.Autopsy.Life1s, "lastDamage", rec.Killer,
-		"potions60s", rec.Autopsy.PotionsDrunk60s, "beltHP", a.kit.BeltHP, "packHP", a.kit.PackHP)
+		"potions60s", rec.Autopsy.PotionsDrunk60s, "beltHP", a.kit.BeltHP, "packHP", a.kit.PackHP,
+		"lifeTrail10s", rec.Autopsy.LifeTrail10s, "potionTiers", rec.Autopsy.PotionTiers)
 	di := combat.DeathInfo{Area: rec.Area, Difficulty: p.Difficulty, CharLevel: p.Level, MonsterName: a.killerName, MonsterClass: rec.KillerClass,
 		Boss: a.killerBoss, Champion: a.killerChampion, MonsterLevel: a.killerLevel, Affixes: a.killerAffix}
 	if a.killer != nil {

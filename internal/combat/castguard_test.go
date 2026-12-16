@@ -125,3 +125,36 @@ func TestMonDmgPctSwitch(t *testing.T) {
 		}
 	}
 }
+
+// escapelog: the escape-blocked verdict names the guard and never changes what Decide returns, for two builds.
+func TestEscapeBlockedNamesGuardAndLeavesDecideAlone(t *testing.T) {
+	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		weak := guardMon(3)
+		// 3 adjacent with a damage term and mode 0: the count rule blocks the cast, a healing potion is ready
+		a, in := portalDecision(cls, 0, 200, guardTargets(3, weak, false))
+		if a != Chicken {
+			t.Fatalf("%v: setup: %v", cls, a)
+		}
+		before := Decide(in)
+		b, ok := EscapeBlocked(in, DrinkLife)
+		if !ok || b.Guard != "meleeCastGuard" || b.Wanted != TownPortal || b.Reason == "" {
+			t.Errorf("%v: got %+v ok=%v", cls, b, ok)
+		}
+		if Decide(in) != before {
+			t.Errorf("%v: Decide changed after the verdict", cls)
+		}
+		if _, ok := EscapeBlocked(in, TownPortal); ok {
+			t.Errorf("%v: an escape taken is not blocked", cls)
+		}
+		in.InFight = false
+		if _, ok := EscapeBlocked(in, DrinkLife); ok {
+			t.Errorf("%v: no fight, nothing to report", cls)
+		}
+		// at the chicken line with a ready rejuvenation the rule drinks it instead of leaving
+		in2 := SafetyInput{Life: 20, Max: 100, InFight: true, RejuvReady: true, Tune: env.DefaultCombatTuning()}
+		in2.Belt.Cols[0] = BeltColumn{PotionRejuv, 1, 2, false}
+		if b, ok := EscapeBlocked(in2, Decide(in2)); !ok || b.Guard != "potionFirst" {
+			t.Errorf("%v: chicken line: %+v ok=%v", cls, b, ok)
+		}
+	}
+}

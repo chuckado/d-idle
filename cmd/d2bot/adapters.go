@@ -109,6 +109,9 @@ func (a fighterAdapter) IgnoreFor(id uint32, d time.Duration) { a.f.IgnoreFor(id
 func (a fighterAdapter) PortalInFlight() bool                           { return a.f.PortalInFlight() }
 func (a fighterAdapter) RecentCasts(w time.Duration) (int, map[int]int) { return a.f.RecentCasts(w) }
 
+// RecentDrinks feeds the potion tiers of the died line (bot.fighterDiag, card escapelog).
+func (a fighterAdapter) RecentDrinks(w time.Duration) []combat.Drink { return a.f.RecentDrinks(w) }
+
 // SetPoverty hands the poverty verdict to combat's engage decision (bot.povertySetter); the wrapper hid it, so a
 // potion-less character never skipped the packs it cannot afford (docs/wiring.md).
 func (a fighterAdapter) SetPoverty(poor bool, maxPackDanger int) { a.f.SetPoverty(poor, maxPackDanger) }
