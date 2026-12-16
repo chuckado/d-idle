@@ -1,10 +1,15 @@
 package main
 
 import (
+	"fmt"
 	"net/http"
 	"net/url"
+	"strings"
+	"sync"
 	"time"
 
+	"d2lod-bot/internal/charsel"
+	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/watch"
 )
 
@@ -100,3 +105,176 @@ func charsFixture(w http.ResponseWriter, r *http.Request) {
 
 // charsRules is the real rules handler (the class table and the name rule of the backend).
 var charsRules = func() http.Handler { a := watch.NewCharactersAPI(); return a.RulesHandler() }()
+
+// ---- the stateful desk (-scenario ok / refuse; card uishotschar) ---------------------------------------------------------------------
+
+// fxCharsDesk is a small fake desk behind the real watch.CharactersAPI handlers: create, switch, delete (archive first) and
+// restore change the next GET. Names, classes and plans are checked with the bot's own rules (charsel.ValidName,
+// charsel.ClassByID, the plan catalogue); the refusal words are charsel's own (V: charsel/manager.go). A switch or create
+// takes effect at once (the real bot restarts the engine; the fixture has no engine to restart).
+type fxCharsDesk struct {
+	mu      sync.Mutex
+	heroes  []fxHero
+	deleted []charsel.ArchiveRef
+	active  string
+	seq     int
+}
+
+type fxHero struct {
+	Name, Class string
+	Level       int
+	Played      time.Time
+}
+
+const fxCharsMeasured = "a measured run never changes characters (D2BOT_RUN is set)"
+
+func newFxCharsDesk() *fxCharsDesk {
+	now := time.Now()
+	return &fxCharsDesk{active: "Holy", heroes: []fxHero{
+		{"Holy", "paladin", 24, now.Add(-5 * time.Minute)},
+		{"Zapp", "sorceress", 9, now.Add(-3 * time.Hour)},
+		{"Arrow", "amazon", 31, now.Add(-26 * time.Hour)},
+	}}
+}
+
+func (d *fxCharsDesk) find(name string) int {
+	for i, h := range d.heroes {
+		if strings.EqualFold(h.Name, name) {
+			return i
+		}
+	}
+	return -1
+}
+
+func (d *fxCharsDesk) List() (any, *charsel.Refusal) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	caps := map[string]any{"create": true, "switch": true, "delete": true, "restore": true}
+	if fxRefusing() {
+		caps = map[string]any{"create": false, "switch": false, "delete": false, "restore": false, "why": "a measured run is in progress (D2BOT_RUN)"}
+	}
+	chars := []any{}
+	for _, h := range d.heroes {
+		cn := h.Class
+		if c, err := charsel.ClassByID(h.Class); err == nil {
+			cn = c.Name
+		}
+		chars = append(chars, map[string]any{"name": h.Name, "class": h.Class, "className": cn, "level": h.Level, "hardcore": false,
+			"expansion": true, "lastPlayed": h.Played.UTC().Format(time.RFC3339), "active": h.Name == d.active, "archived": []any{}})
+	}
+	del := d.deleted
+	if del == nil {
+		del = []charsel.ArchiveRef{}
+	}
+	return map[string]any{"schema": charsel.ListSchema, "active": d.active, "caps": caps, "characters": chars, "deleted": del}, nil
+}
+
+func (d *fxCharsDesk) leave(action, from, to string, creating bool) any {
+	return charsel.Result{Schema: charsel.ResultSchema, Action: action, Name: to,
+		Switch: &charsel.SwitchView{From: from, To: to, Creating: creating, Since: time.Now().UTC().Format(time.RFC3339)}}
+}
+
+func (d *fxCharsDesk) Create(name, class, plan string, hardcore bool) (any, *charsel.Refusal) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if fxRefusing() {
+		return nil, &charsel.Refusal{Status: 409, Code: "measured_run", Error: fxCharsMeasured}
+	}
+	if hardcore {
+		return nil, &charsel.Refusal{Status: 409, Code: "hardcore_unbuilt", Error: "hardcore characters are not built yet"}
+	}
+	if err := charsel.ValidName(name); err != nil {
+		return nil, &charsel.Refusal{Status: 400, Code: "bad_name", Error: err.Error()}
+	}
+	cl, err := charsel.ClassByID(class)
+	if err != nil {
+		return nil, &charsel.Refusal{Status: 400, Code: "bad_class", Error: err.Error()}
+	}
+	if plan != "" {
+		cat, cerr := plandata.Catalog()
+		if cerr != nil {
+			return nil, &charsel.Refusal{Status: 500, Code: "plan_failed", Error: "the plan catalogue is not available"}
+		}
+		b, berr := cat.Build(plan)
+		if berr != nil {
+			return nil, &charsel.Refusal{Status: 400, Code: "bad_plan", Error: "there is no plan named " + plan}
+		}
+		if !strings.EqualFold(b.Class, cl.ID) {
+			return nil, &charsel.Refusal{Status: 400, Code: "bad_plan", Error: "the plan " + b.Name + " is for the " + b.Class + ", not the " + cl.Name}
+		}
+	}
+	if d.find(name) >= 0 {
+		return nil, &charsel.Refusal{Status: 409, Code: "exists", Error: "a character named " + name + " exists (names are not case sensitive)"}
+	}
+	from := d.active
+	d.heroes = append(d.heroes, fxHero{name, cl.ID, 1, time.Now()})
+	d.active = name
+	return d.leave("create", from, name, true), nil
+}
+
+func (d *fxCharsDesk) Switch(name string) (any, *charsel.Refusal) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if fxRefusing() {
+		return nil, &charsel.Refusal{Status: 409, Code: "measured_run", Error: fxCharsMeasured}
+	}
+	i := d.find(name)
+	if i < 0 {
+		return nil, &charsel.Refusal{Status: 404, Code: "not_found", Error: "no character named " + name}
+	}
+	h := d.heroes[i]
+	if h.Name == d.active {
+		return nil, &charsel.Refusal{Status: 409, Code: "already_active", Error: h.Name + " is already playing"}
+	}
+	from := d.active
+	d.heroes[i].Played, d.active = time.Now(), h.Name
+	return d.leave("switch", from, h.Name, false), nil
+}
+
+func (d *fxCharsDesk) Delete(name, confirm string) (any, *charsel.Refusal) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if fxRefusing() {
+		return nil, &charsel.Refusal{Status: 409, Code: "measured_run", Error: fxCharsMeasured}
+	}
+	if confirm != name {
+		return nil, &charsel.Refusal{Status: 400, Code: "confirm_mismatch", Error: "type the exact name of the character to delete it"}
+	}
+	i := d.find(name)
+	if i < 0 {
+		return nil, &charsel.Refusal{Status: 404, Code: "not_found", Error: "no character named " + name}
+	}
+	h := d.heroes[i]
+	if h.Name == d.active {
+		return nil, &charsel.Refusal{Status: 409, Code: "active", Error: h.Name + " is playing: switch to another character first"}
+	}
+	d.seq++
+	ref := charsel.ArchiveRef{ID: fmt.Sprintf("%s@%s%02d", h.Name, "20261216T120000Z"[:15], d.seq), Name: h.Name, Class: h.Class, Level: h.Level,
+		ArchivedAt: time.Now().UTC().Format(time.RFC3339)}
+	d.heroes = append(d.heroes[:i], d.heroes[i+1:]...)
+	d.deleted = append([]charsel.ArchiveRef{ref}, d.deleted...)
+	return charsel.Result{Schema: charsel.ResultSchema, Action: "delete", Name: h.Name, Archive: ref.ID}, nil
+}
+
+func (d *fxCharsDesk) Restore(archive string) (any, *charsel.Refusal) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if fxRefusing() {
+		return nil, &charsel.Refusal{Status: 409, Code: "measured_run", Error: fxCharsMeasured}
+	}
+	if strings.ContainsAny(archive, `/\`) || strings.HasPrefix(archive, ".") {
+		return nil, &charsel.Refusal{Status: 400, Code: "bad_archive", Error: "bad archive id"}
+	}
+	for i, a := range d.deleted {
+		if a.ID != archive {
+			continue
+		}
+		if d.find(a.Name) >= 0 {
+			return nil, &charsel.Refusal{Status: 409, Code: "exists", Error: "a character named " + a.Name + " exists; delete or rename it first"}
+		}
+		d.heroes = append(d.heroes, fxHero{a.Name, a.Class, a.Level, time.Now()})
+		d.deleted = append(d.deleted[:i], d.deleted[i+1:]...)
+		return charsel.Result{Schema: charsel.ResultSchema, Action: "restore", Name: a.Name, Archive: a.ID}, nil
+	}
+	return nil, &charsel.Refusal{Status: 404, Code: "not_found", Error: "no such archive"}
+}
