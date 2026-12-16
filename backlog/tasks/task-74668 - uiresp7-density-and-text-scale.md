@@ -1,10 +1,11 @@
 ---
 id: TASK-74668
 title: 'uiresp7: density and text scale'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:01:00Z'
+updated_date: '2026-12-16T21:16:00Z'
 labels:
   - bot
   - feature
@@ -32,7 +33,6 @@ owns:
   - "ui/test/goldens/macos/shell_narrow_1000.png"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 20:48'
 partial: true
 partial_reason: "no window run of the Settings Spacing row; density sets and the 1.0-1.5 text-scale clamp are opinion numbers (U, research s9); uiresp9 matrix"
 result: "merged, not verified live: density by class (auto tight at compact/medium, comfortable above), Settings Spacing override stored in a local ui-prefs file, text scaler clamp 1.0-1.5 (opinion, research s9), 1.5x test at 700/1000/1300; the Shell is wrapped in ResponsiveScope in app.dart (lead, hot file); prefs file path from prefsFilePath(Platform.environment); Spacing row choices and 1.0-1.5 clamp are opinion (U)"

@@ -299,14 +299,12 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/uiresp4_vault_test.dart`<br>`ui/test/goldens/linux/vault_grid.png`<br>`ui/test/goldens/linux/vault_tabs_grid.png`<br>`ui/test/goldens/linux/vault_tooltip_rare.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_tabs_grid.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
-| uiresp5 | queued | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart`<br>`ui/test/uiresp5_video_test.dart` | - |
-| uiresp6 | queued | - | `ui/lib/layout/panel_zoom.dart` | - |
-| uiresp7 | queued | - | `ui/assets/tokens.json`<br>`ui/lib/theme/tokens.dart`<br>`ui/lib/theme/density.dart`<br>`ui/lib/layout/responsive_scope.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/test/uiresp7_density_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/linux/live_unlocks_800.png`<br>`ui/test/goldens/linux/shell_narrow_1000.png`<br>`ui/test/goldens/macos/live_unlocks_800.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png` | - |
-| uiresp8 | queued | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
-| uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
-| skillswirenames | queued | - | `cmd/d2bot/skillswire.go`<br>`cmd/d2bot/skillswire_test.go` | - |
-| board20261216t | in-progress | - | `backlog/tasks` | - |
+| uiskilltabs | queued | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
+| uiresp9 | queued | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
+| panelcapture | queued | - | `docs/probes/panelcapture-2026-12-16.md`<br>`docs/probes/test-characters.md` | - |
+| uibuildsload | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
+| uiscrollcompact | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
+| board20261216w | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -364,14 +362,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- fa70c6a3b 12-16 15:51 `Merge agent/uiresp7: Merge branch 'main' into uiresp7` (uiresp7)
-- db9596469 12-16 15:51 `Merge agent/uiresp5: Merge branch 'main' into uiresp5` (uiresp5)
-- 46bf27654 12-16 15:48 `Merge branch 'main' into uiresp7` (-)
-- 7e7c4a9cf 12-16 15:48 `Merge branch 'main' into uiresp5` (-)
-- 2295ff61e 12-16 15:44 `Merge agent/board-20261216v: Merge branch 'main' into board-20261216v` (board-20261216v)
-- babe51287 12-16 15:42 `Merge branch 'main' into board-20261216v` (-)
-- b88f340d0 12-16 15:42 `Merge agent/board-20261216u: Merge branch 'main' into board-20261216u` (board-20261216u)
-- ad61151af 12-16 15:41 `Merge branch 'main' into board-20261216u` (-)
-- c6d4b27b3 12-16 15:40 `Merge agent/board-20261216t: Merge branch 'main' into board-20261216t` (board-20261216t)
-- bfb34c93c 12-16 15:39 `Merge branch 'main' into board-20261216t` (-)
+- be240e229 12-16 16:18 `Merge agent/board-20261216w: Merge branch 'main' into board-20261216w` (board-20261216w)
+- 641876fd1 12-16 16:18 `Merge agent/panelcapture: Merge branch 'main' into panelcapture` (panelcapture)
+- 1438b7335 12-16 16:17 `Merge branch 'main' into board-20261216w` (-)
+- 8c2b13a5c 12-16 16:17 `Merge branch 'main' into panelcapture` (-)
+- 166817271 12-16 15:58 `Merge agent/skillswirenames: Merge branch 'main' into skillswirenames` (skillswirenames)
+- 5deebad4b 12-16 15:58 `Merge agent/uiresp8: Merge branch 'main' into uiresp8` (uiresp8)
+- 4a235d66f 12-16 15:58 `Merge agent/uiresp6: Merge branch 'main' into uiresp6` (uiresp6)
+- 75237d316 12-16 15:55 `Merge branch 'main' into skillswirenames` (-)
+- dd3758f82 12-16 15:55 `Merge branch 'main' into uiresp8` (-)
+- 4125784aa 12-16 15:55 `Merge branch 'main' into uiresp6` (-)
 <!-- statusgen:end -->
