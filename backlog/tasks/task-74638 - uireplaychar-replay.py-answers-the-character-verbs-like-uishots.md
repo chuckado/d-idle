@@ -1,10 +1,11 @@
 ---
 id: TASK-74638
 title: 'uireplaychar: replay.py answers the character verbs like uishots'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:03:00Z'
+updated_date: '2026-12-16T18:47:00Z'
 labels:
   - watch
   - feature
