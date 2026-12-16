@@ -24,6 +24,8 @@ owns:
   - "ui/lib/app.dart"
 exclusive: []
 contracts: []
+result: "merged, not verified live: video box is height-first, capped at 2x the source width (800 default), Fullscreen route already works because Shell is the home route (app.dart unchanged); real window fullscreen not run"
+evidence: "flutter test uiresp5_video_test fullscreen_nav live_view video_panel video_source a11y shell tripwire_source window_class: all passed"
 ---
 
 ## Description
@@ -34,5 +36,5 @@ Hot files video_panel.dart and app.dart. Source: docs/research/ui-responsive-lay
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Height-first video sizing with 2x cap; Fullscreen button live; Shell under the Navigator. Both hot files go to ONE worker in this card, which runs alone
+- [x] #1 Height-first video sizing with 2x cap; Fullscreen button live; Shell under the Navigator. Both hot files go to ONE worker in this card, which runs alone
 <!-- AC:END -->
