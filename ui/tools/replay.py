@@ -8,7 +8,8 @@ POST verbs: without --scenario every POST answers 200 {"ok":true} (the Start ver
 UIREPLAY_SCENARIO) the verbs the app sends answer like the real handlers (internal/watch), statefully: merc revive, cancel and
 claim (GET /api/merc), orders with the 402 charter (approve pays it), Repair now, the automation switches (GET /api/automation),
 quests mode, auto, start, hand-in and pick, the vault verbs over the recorded vault items, and the Characters verbs (POST
-/api/characters create, /switch, /delete, /restore; the list GET /api/characters without a Referer is the stateful desk). `ok` makes them work and move
+/api/characters create, /switch, /delete, /restore; the list GET /api/characters without a Referer is the stateful desk), and the Build verbs
+(POST /api/hero/build choose, POST /api/respec; GET /api/hero/build[?detail=<card id>] without a Referer is the stateful desk). `ok` makes them work and move
 state, `refuse` answers each with the bot's refusal words. --merc none|dead|alive picks the mercenary at the start (default
 dead). GET /api/characters/rules and GET /api/plans?class=<class name> answer in every mode. Usage: replay.py FIXTURE_DIR PORT [--token T] [--scenario ok|refuse] [--merc none|dead|alive]"""
 import http.server, json, os, socketserver, sys, time, urllib.parse
@@ -235,6 +236,155 @@ class CharsDesk:
         return self.no(404, "not_found", "no such archive")
 
 
+# ---- the Build desk: GET /api/hero/build (+ ?detail=), POST /api/hero/build, POST /api/respec (mirrors tools/uishots/fixtures_build.go,
+# card uishotsbuild; words of internal/points and internal/watch/pointsapi.go). A Sorceress at level 14 in town, as the Go fixture serves it. ----
+B_SKILLS = ("Frozen Armor", "Ice Bolt", "Glacial Spike")
+B_PREVIEW = [{"clvl": c, "skills": [{"skill": B_SKILLS[k], "points": n}], "stats": {"vit": 5}} for c, k, n in ((2, 0, 1), (6, 2, 2), (14, 1, 1), (30, 0, 2))]
+B_LEVEL, B_GOLD, B_PRICE = 14, 1240, 2400  # price = 1000 + 100 * level (V respec params of the Go fixture)
+B_FREE = "This spends your free respec at Akara."
+B_USED = "Your free respec is used. The paid respec is not available yet, so nothing was spent."
+B_NOPLAN = "No plan is chosen yet: pick one, there is nothing to respec."
+B_RUNNING = "A respec is already running. Wait for it to finish."
+B_PLAN_END = "Plan: %s. The plan from level 30 is not supported yet, so points stop at the end of this table."
+# card id, name, identity, variants (table, label, why); V: read from GET /api/hero/build of the Go fixture
+B_CARDS = [
+    ("sorceress_blizzard", "Sorceress Blizzard", "Teleporting cold caster.",
+     [("sorceress_normal30", "Leveling to level 30", "The plan for the first thirty levels."),
+      ("primary-blizzard", "Blizzard plan, first version", "The original Blizzard point list.")]),
+    ("sorceress_fire", "Sorceress Fire Ball", "Fire caster, simple and strong early.",
+     [("sorceress_fire_normal30", "Leveling to level 30", "The plan for the first thirty levels.")]),
+    ("sorceress_lightning", "Sorceress Lightning", "Chain Lightning caster.",
+     [("fallback-lightning", "Lightning plan, original", "The first Lightning point list; older heroes still run it.")]),
+    ("sololeveling_sorceress", "Sorceress, SoloLeveling orders (experimental)", "Every Sorceress skill order of the SoloLeveling bot, kept as data.", [])]
+B_TABLES = [v[0] for c in B_CARDS for v in c[3]]
+B_SUMMARY = {"sorceress_fire": "Fire Bolt then Fire Ball is the simplest strong early caster. Fire immunes in Nightmare and Hell cut farming. Experimental in the bot today."}
+B_WORDS = {"build:sololeveling_sorceress": "Sorceress, SoloLeveling orders (experimental)", "build:sorceress_blizzard": "Sorceress Blizzard",
+           "build:sorceress_fire": "Sorceress Fire Ball", "build:sorceress_lightning": "Sorceress Lightning", "status:blocked": "Blocked",
+           "status:held": "Held point", "status:off_plan": "Off plan", "status:on_plan": "On plan", "status:paused": "Paused",
+           "table:fallback-lightning": "Lightning plan, original", "table:fallback-lightning-v2": "Lightning plan",
+           "table:fallback-lightning-v3": "Lightning plan, veteran rows (newer)", "table:primary-blizzard": "Blizzard plan, first version",
+           "table:sololeveling_sorceress_blizzballer": "Blizzard and Fire Ball order", "table:sololeveling_sorceress_blova": "Blizzard and Nova order",
+           "table:sololeveling_sorceress_cold": "Pure cold order", "table:sololeveling_sorceress_leveling": "Fire Ball leveling order",
+           "table:sololeveling_sorceress_meteorb": "Meteor and Fire Ball order", "table:sololeveling_sorceress_start": "Opening order, Charged Bolt and Nova",
+           "table:sorceress_blizzard_endgame90": "Full plan to level 90", "table:sorceress_fire_normal30": "Leveling to level 30",
+           "table:sorceress_normal30": "Leveling to level 30"}
+
+
+def card_of(table):
+    for c in B_CARDS:
+        for v in c[3]:
+            if v[0] == table:
+                return c, v
+    return None, None
+
+
+def variant_view(v, default):
+    return {"name": v[0], "label": v[1], "why": v[2], "tier": "supported", "default": default, "recommended": default}
+
+
+def build_detail(card_id):
+    c = next((c for c in B_CARDS if c[0] == card_id), None)
+    if not c:
+        return 404, {"ok": False, "code": "no_build", "error": 'catalog: no build "%s"' % card_id}
+    vs = [dict(variant_view(v, k == 0), preview=B_PREVIEW) for k, v in enumerate(c[3])]
+    # U: the summary of the cards other than Fire Ball is a stand-in; pros, cons and ratings are empty as in the Go fixture
+    return 200, {"id": c[0], "name": c[1], "class": "sorceress", "identity": c[2], "summary": B_SUMMARY.get(c[0], c[2]), "pros": [], "cons": [],
+                 "ratings": [], "tables": [v[0] for v in c[3]], "variants": vs}
+
+
+class BuildDesk:
+    """Stateful build picker. ok: no plan yet, a choose locks it (Auto-spend turns on), a confirmed respec stores the order and the next GET shows
+    it running (no engine, the plan does not change). refuse: the hero follows a locked plan with the free respec used. Same checks and words as
+    points.Desk.SetBuild / SwitchPlan."""
+
+    def __init__(self, scenario):
+        self.build, self.at, self.rev, self.running = "", 0, 0, False
+        self.used = scenario == "refuse"
+        if self.used:
+            self.build, self.at = "sorceress_normal30", 12
+
+    def switch(self):
+        """points.Desk.switchState: the legal flag, the spend, the sentence or the one reason why not."""
+        if not self.build:
+            return {"on": True, "legal": False, "why": B_NOPLAN}
+        if self.running:
+            return {"on": True, "legal": False, "why": B_RUNNING}
+        if self.used:
+            return {"on": True, "legal": False, "price": B_PRICE, "why": B_USED}
+        return {"on": True, "legal": True, "spend": "free", "sentence": B_FREE}
+
+    def view(self):
+        sw = self.switch()
+        note = sw.get("sentence") or sw["why"]
+        card, var = card_of(self.build)
+        state = {"locked": bool(self.build), "autoSpend": bool(self.build), "respecs": 0, "rev": self.rev, "planId": "", "planName": ""}
+        road = {"road": [], "status": {"code": "off_plan", "label": "Off plan", "reason": "The hero is not following a plan."},
+                "meter": {"done": 0, "row": 0, "total": 0, "level": B_LEVEL, "text": "No plan rows to follow."},
+                "handoff": {"who": "you", "label": "You spend your points; the bot waits."},
+                "autoSpend": {"on": False, "rev": self.rev, "label": "Let the bot spend my points", "text": "Off: points stay unspent until you place them."},
+                "gold": {"price": B_PRICE, "have": B_GOLD, "affordable": False, "button": "none", "text": "No plan is chosen, so there is nothing to respec."},
+                "waiting": "Points are waiting for you to place them. Turn on Auto-spend to let the bot do it."}
+        v = {"class": "Sorceress", "level": B_LEVEL, "autoAlloc": True, "state": state, "unspent": {"stat": 3, "skill": 1}, "spent": 0,
+             "builds": [{"name": t, "label": t, "class": "Sorceress", "tier": "supported", "preview": B_PREVIEW} for t in B_TABLES],
+             "cards": [{"id": c[0], "name": c[1], "class": "sorceress", "identity": c[2], "ratings": [],
+                        "variants": [variant_view(x, k == 0) for k, x in enumerate(c[3])]} for c in B_CARDS],
+             "respec": {"price": B_PRICE, "available": sw["legal"], "note": note, "switch": sw}, "road": road, "words": B_WORDS}
+        if card:
+            state.update(build=self.build, label=self.build, lockedAtLevel=self.at, planId=self.build, planName=card[1], tier="supported")
+            rows = [dict(clvl=r["clvl"], skills=["%s +%d" % (x["skill"], x["points"]) for x in r["skills"]], stats=["Vitality +5"],
+                         state="done" if r["clvl"] < B_LEVEL else "current" if r["clvl"] == B_LEVEL else "ahead") for r in B_PREVIEW]
+            for r in rows:
+                r["text"] = "Level %d: %s, %s" % (r["clvl"], ", ".join(r["skills"]), ", ".join(r["stats"]))
+            cur = next(r for r in rows if r["state"] == "current")
+            road.update(road=rows, plan=card[1], status={"code": "on_plan", "label": "On plan", "reason": "The bot is spending your points from the plan."},
+                        meter={"done": 2, "row": 3, "total": 4, "level": B_LEVEL, "text": "Level 14: 2 of 4 rows done."},
+                        handoff={"who": "bot", "label": "The bot spends your points."},
+                        next=dict(clvl=cur["clvl"], held=False, skills=cur["skills"], stats=cur["stats"],
+                                  text="Next point: %s, %s (level %d row)." % (", ".join(cur["skills"]), ", ".join(cur["stats"]), cur["clvl"])),
+                        gold=dict(road["gold"], button="ready" if sw["legal"] else "blocked", text="Changing plan means a respec. " + note))
+            road["autoSpend"].update(on=True, text="On: the bot places every point as it comes.")
+            road.pop("waiting")
+            v["plan"] = B_PLAN_END % card[1]
+        return v
+
+    @staticmethod
+    def no(status, code, reason, **more):
+        return status, dict({"ok": False, "code": code, "reason": reason}, **more)
+
+    def post_build(self, b):
+        name = b.get("build") if isinstance(b.get("build"), str) else ""
+        if not name.strip():
+            return 400, {"ok": False, "code": "body", "error": 'send {"build": "<name>"}'}
+        if not card_of(name)[0]:
+            return self.no(400, "unknown_build", 'no build named "%s"' % name)
+        if self.build:
+            if self.build == name:
+                return 200, {"ok": True, "already": True}
+            c, v = card_of(self.build)
+            return self.no(409, "locked", "this hero follows %s, %s since level %d; changing plan is a respec, order it with POST /api/respec" % (c[1], v[1], self.at))
+        self.build, self.at, self.rev = name, B_LEVEL, 1
+        return 200, {"ok": True, "tier": "supported"}
+
+    def post_respec(self, b):
+        name = b.get("build") if isinstance(b.get("build"), str) else ""
+        spend = b.get("spend") if isinstance(b.get("spend"), str) else ""
+        if not name.strip() or spend not in ("", "free", "gold"):
+            return 400, {"ok": False, "code": "body", "error": 'send {"build": "<name>", "confirm": true, "spend": "free" or "gold"}'}
+        if not card_of(name)[0]:
+            return self.no(400, "unknown_build", 'no build named "%s"' % name)
+        if self.build == name:
+            return 200, {"ok": True, "already": True}
+        sw = self.switch()
+        if not sw["legal"]:
+            return self.no(409, "not_now", sw["why"])
+        if spend and spend != sw["spend"]:
+            return self.no(409, "changed", "The cost changed since you looked. " + sw["sentence"], needsConfirm=True, spend=sw["spend"])
+        if b.get("confirm") is not True:
+            return self.no(409, "confirm", "%s Confirm to switch to %s." % (sw["sentence"], name), needsConfirm=True, tier="supported", spend=sw["spend"])
+        self.running, self.rev = True, self.rev + 1
+        return 200, {"ok": True, "tier": "supported", "spend": sw["spend"]}
+
+
 class Fx:
     """The state behind the POST verbs. handle() returns (status, body) for a POST or None when the path is not one of them."""
 
@@ -249,6 +399,7 @@ class Fx:
         self.quests = quests if quests is not None else {}
         self.mode = self.quests.get("mode", "train")
         self.chars = CharsDesk(scenario, now)
+        self.build = BuildDesk(scenario)
 
     def settle(self):
         if self.merc_req == "queued" and self.now() - self.merc_at >= MERC_DELAY:
@@ -304,6 +455,10 @@ class Fx:
             return self.post_switch(body)
         if path in BODY_FIELDS:
             return self.chars.post(path, body)
+        if path == "/api/hero/build":
+            return self.build.post_build(body)
+        if path == "/api/respec":
+            return self.build.post_respec(body)
         if path.startswith("/api/quests/"):
             return self.post_quest(path[len("/api/quests/"):].split("/"), body)
         if path.startswith("/api/vault/"):
@@ -510,6 +665,9 @@ def make_handler(D, PORT, TOKEN, fx):
                 return self.reply(*plans_view((q.get("class") or [""])[0]))
             if fx and route == "characters" and not self.headers.get("Referer"):  # a page (Referer) keeps its frozen ?chars= pictures
                 return self.reply(200, fx.chars.view())
+            if fx and route == "hero/build" and not self.headers.get("Referer"):  # a page (Referer) keeps its frozen picture
+                det = urllib.parse.parse_qs(self.path.partition("?")[2]).get("detail", [""])[0]
+                return self.reply(*(build_detail(det) if det else (200, fx.build.view())))
             if fx and route == "unlocks/next":
                 return self.reply(200, NEXT_UNLOCK)
             if fx and route == "merc":

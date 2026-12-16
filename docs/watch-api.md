@@ -119,6 +119,9 @@ empty strings when the hero has no plan or the app picked the class default for 
 other path is unchanged. V `TestBuildStatePlanID`; shape goldens `app-hero-build-<class>.shape` (`TestContractShapesHeroBuild`).
 The id comes from the stored choice (`state.build`), so no bot change is needed.
 
+## Mercenary view fields (card mercfieldsapi, additive)
+`GET /api/merc` (schema `watch.merc/1`) adds four optional fields after the existing ones, all omitted when `state` is `none` (V `internal/watch/mercapi_test.go` goldens `merc_view_fields_*`): `name` (string, the unit name; U live, may be empty), `level` (int, omitted when 0), `lifePct` (int 0 to 100; a dead merc sends 0, an unread or alive-reading-0 merc omits it) and `kind` (string: `Rogue`, `Desert Mercenary`, `Iron Wolf`; omitted when the item tables are absent). Existing paths do not move; the POST reply shapes are unchanged. Source of the values: `merc.PlayerView` (`internal/merc/playerrevive.go`), lifted by `mercViewWire` in `internal/watch/mercapi.go`.
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).

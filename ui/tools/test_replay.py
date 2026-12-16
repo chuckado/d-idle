@@ -208,6 +208,56 @@ class T(unittest.TestCase):
         self.assertEqual(c.call("GET", "/api/characters/rules")[0], 200)
         self.assertEqual(c.call("GET", "/api/plans?class=Paladin")[1]["plans"][0]["id"], "paladin_hammerdin")
 
+    def test_build_ok(self):
+        c, _, _ = self.up("ok")
+        v = c.call("GET", "/api/hero/build")[1]
+        self.assertEqual((v["class"], v["state"]["locked"], len(v["builds"]), len(v["cards"])), ("Sorceress", False, 4, 4))
+        self.assertEqual(v["respec"]["switch"]["why"], "No plan is chosen yet: pick one, there is nothing to respec.")
+        # a page (Referer) keeps the frozen answer (no recorded file: 404)
+        self.assertEqual(c.call("GET", "/api/hero/build", headers={"Referer": "http://x/p"})[0], 404)
+        code, r = c.call("POST", "/api/respec", {"build": "primary-blizzard", "confirm": True, "spend": "free"})
+        self.assertEqual((code, r["code"]), (409, "not_now"))
+        self.assertEqual(c.call("POST", "/api/hero/build", {})[1]["code"], "body")
+        self.assertEqual(c.call("POST", "/api/hero/build", {"build": "nope"})[1]["reason"], 'no build named "nope"')
+        self.assertEqual(c.call("POST", "/api/hero/build", {"build": "sorceress_normal30"}), (200, {"ok": True, "tier": "supported"}))
+        v = c.call("GET", "/api/hero/build")[1]
+        self.assertEqual((v["state"]["locked"], v["state"]["planName"], v["state"]["rev"], v["road"]["status"]["code"]), (True, "Sorceress Blizzard", 1, "on_plan"))
+        self.assertEqual((v["respec"]["switch"]["spend"], v["road"]["gold"]["button"]), ("free", "ready"))
+        self.assertEqual(c.call("POST", "/api/hero/build", {"build": "sorceress_normal30"})[1], {"ok": True, "already": True})
+        code, r = c.call("POST", "/api/hero/build", {"build": "primary-blizzard"})
+        self.assertEqual((code, r["code"]), (409, "locked"))
+        self.assertIn("follows Sorceress Blizzard, Leveling to level 30 since level 14", r["reason"])
+        code, r = c.call("POST", "/api/respec", {"build": "primary-blizzard", "confirm": False, "spend": "free"})
+        self.assertEqual((code, r["code"], r["needsConfirm"]), (409, "confirm", True))
+        self.assertEqual(c.call("POST", "/api/respec", {"build": "primary-blizzard", "confirm": True, "spend": "gold"})[1]["code"], "changed")
+        self.assertEqual(c.call("POST", "/api/respec", {"build": "primary-blizzard", "confirm": True, "spend": "x"})[1]["code"], "body")
+        self.assertEqual(c.call("POST", "/api/respec", {"build": "sorceress_normal30", "confirm": True})[1], {"ok": True, "already": True})
+        self.assertEqual(c.call("POST", "/api/respec", {"build": "primary-blizzard", "confirm": True, "spend": "free"}),
+                         (200, {"ok": True, "tier": "supported", "spend": "free"}))
+        v = c.call("GET", "/api/hero/build")[1]
+        self.assertEqual((v["respec"]["switch"]["legal"], v["respec"]["switch"]["why"]), (False, "A respec is already running. Wait for it to finish."))
+        code, r = c.call("POST", "/api/respec", {"build": "sorceress_fire_normal30", "confirm": True, "spend": "free"})
+        self.assertEqual((code, r["code"]), (409, "not_now"))
+        code, d = c.call("GET", "/api/hero/build?detail=sorceress_fire")
+        self.assertEqual((code, d["name"], d["variants"][0]["name"]), (200, "Sorceress Fire Ball", "sorceress_fire_normal30"))
+        self.assertEqual(c.call("GET", "/api/hero/build?detail=nope")[1]["code"], "no_build")
+
+    def test_build_refuse(self):
+        c, _, _ = self.up("refuse")
+        v = c.call("GET", "/api/hero/build")[1]
+        self.assertEqual((v["state"]["locked"], v["state"]["lockedAtLevel"], v["respec"]["switch"]["legal"]), (True, 12, False))
+        self.assertEqual(v["respec"]["switch"]["why"], "Your free respec is used. The paid respec is not available yet, so nothing was spent.")
+        code, r = c.call("POST", "/api/hero/build", {"build": "primary-blizzard"})
+        self.assertEqual((code, r["code"]), (409, "locked"))
+        self.assertIn("since level 12", r["reason"])
+        code, r = c.call("POST", "/api/respec", {"build": "primary-blizzard", "confirm": True, "spend": "free"})
+        self.assertEqual((code, r["code"], r["reason"]), (409, "not_now", v["respec"]["switch"]["why"]))
+        self.assertEqual(c.call("POST", "/api/hero/build", {"build": "sorceress_normal30"})[1], {"ok": True, "already": True})
+
+    def test_build_plain_fixture(self):
+        c, _, _ = self.up("")
+        self.assertEqual(c.call("GET", "/api/hero/build")[0], 404)
+
 
 if __name__ == "__main__":
     unittest.main()
