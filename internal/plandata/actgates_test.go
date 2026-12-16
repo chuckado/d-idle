@@ -209,3 +209,29 @@ func TestActGateBarbarianSMEReviewRow(t *testing.T) {
 		}
 	}
 }
+
+// Card gatekitwait: the wall relief comes from data for both builds, lowers potions and torso only, never the level.
+func TestActGateWallRelief(t *testing.T) {
+	for _, c := range []struct{ arch, class string }{{"melee", "paladin"}, {"caster", "sorceress"}} {
+		g, err := ActGateFor(GateAndariel, "normal", c.arch, c.class)
+		if err != nil || g.Wall.Minutes <= 0 {
+			t.Fatalf("%s: %v wall %+v", c.class, err, g.Wall)
+		}
+		h := ActHero{Level: 18, Potions: 3, Torso: false, RetreatOn: true}
+		if s := g.Short(h); len(s) != 2 {
+			t.Errorf("%s unrelieved: %v", c.class, s)
+		}
+		if s := g.Relieved().Short(h); len(s) != 0 {
+			t.Errorf("%s relieved: %v", c.class, s)
+		}
+		h.Level = 17
+		if s := g.Relieved().Short(h); len(s) != 1 || s[0].Code != "gate_level" {
+			t.Errorf("%s relief must not touch the level: %v", c.class, s)
+		}
+	}
+	var none ActGate
+	none.Potions = 6
+	if none.Relieved() != none {
+		t.Error("a row without a wall changes")
+	}
+}

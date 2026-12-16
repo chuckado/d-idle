@@ -7,9 +7,11 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/questboard"
 )
 
@@ -234,6 +236,58 @@ func TestActGateAndarielLevelDefaultIsEleven(t *testing.T) {
 			}
 			if want := clvl < 11; short != want {
 				t.Fatalf("clvl %d: gate_level short = %v, want %v: %+v", clvl, short, want, rd.Reasons)
+			}
+		})
+	}
+}
+
+// Card gatekitwait: after the data's wall minutes at the level gate with gold 0 the potion floor and the torso item relax;
+// before that, with gold, or short of level, they do not. A melee and a caster build.
+func TestActGateWallRelief(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			g, _, _ := smBoardRig(t, class, nil)
+			clk := newClock()
+			g.r.e.Clock = clk
+			rt := &boardRT{r: g.r}
+			name := strings.ToLower(class.String())
+			fam, err := questFamily(name)
+			if err != nil {
+				t.Fatal(err)
+			}
+			row, err := plandata.ActGateFor(plandata.GateAndariel, "normal", fam, name)
+			if err != nil {
+				t.Fatal(err)
+			}
+			snap := func(gold int) *d2.Snapshot { return &d2.Snapshot{Player: &d2.Player{Gold: gold}} }
+			short := []plandata.ActShort{{Code: "gate_potions"}, {Code: "gate_torso"}}
+			min := time.Duration(row.Wall.Minutes) * time.Minute
+			if rt.atWall("q", row, short, snap(0)) {
+				t.Fatal("relief at once")
+			}
+			clk.now = clk.now.Add(min - time.Minute)
+			if rt.atWall("q", row, short, snap(0)) {
+				t.Fatal("relief before N")
+			}
+			clk.now = clk.now.Add(time.Minute)
+			if !rt.atWall("q", row, short, snap(0)) {
+				t.Fatal("no relief after N")
+			}
+			// gold breaks the stand and restarts the count
+			if rt.atWall("q", row, short, snap(row.Wall.GoldBelow+1)) {
+				t.Fatal("relief with gold")
+			}
+			clk.now = clk.now.Add(min)
+			if rt.atWall("q", row, short, snap(0)) {
+				t.Fatal("count did not restart")
+			}
+			// a missing level never relaxes
+			lvl := append([]plandata.ActShort{{Code: "gate_level"}}, short...)
+			clk.now = clk.now.Add(2 * min)
+			rt.atWall("q", row, lvl, snap(0))
+			clk.now = clk.now.Add(2 * min)
+			if rt.atWall("q", row, lvl, snap(0)) {
+				t.Fatal("relief under the level")
 			}
 		})
 	}

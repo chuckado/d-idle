@@ -4,6 +4,7 @@
   "gates": {
     "andariel": {
       "normal": {
+        "wall": {"minutes": 120, "goldBelow": 100, "potions": 3, "torso": false},
         "archetypes": {
           "melee":    {"level": 15, "levelMerc": 14, "potions": 6, "torso": true, "minResist": 0},
           "caster":   {"level": 18, "levelMerc": 18, "potions": 6, "torso": true, "minResist": 0},
@@ -29,6 +30,7 @@
     "sorceress": "OWNER DECISION 2026-12-04 (card sorcfireball): 18 with or without a merc, for the default Fire Ball table (sorceress_normal30_atk); evidence docs/research/act1-leveling-curve-2026-12-04.md section 5 (clean kills 3 of 3 at clvl 18, 20, 22 and 2 of 3 at 16; CHEATED arena kit, mechanics only; merc value 17 untested, so 18 for both). Retreat stays off for the caster (inert, boss.retreat rules unchanged). Earlier: V docs/probes/sorceress-atk-arena-2026-12-03.md (branch andy2, now main): with the Fire Ball atk table the first level with clean kills in 3 of 3 seeds is 20 with a merc (arena merc on); the no-merc number 21 is I (one above, as the other rows), U: no no-merc cell was run. Retreat is inert for the caster, so the row does not require it. Before: caster 16/15 (default table sweep, 0 of 3 seeds at 16 and 18)",
     "necromancer": "PROVISIONAL, U (card necroandy, 2026-12-05): 18 is the hypothesis H1 of docs/research/necromancer-readiness-2026-12.md section 5 (a Teeth and Bone Spear hero with Clay Golem and Iron Maiden, merc on), NOT a measurement; it replaces the untested summoner archetype 15/14 for this class and stays provisional until the arena card necroarena (docs/probes/necromancer-compare-2026-12-05.md) measures it. potions, torso and minResist are the archetype values. No retreat requirement is written: the class row in internal/boss/encounters.json is off by default",
     "barbarian": "PROVISIONAL, U (0.1.9 Barbarian card, SME answer d): its own class row, clvl 16 and 15 with a merc (raised from 15/14 by the SME review 2026-12-10, S: life by table is 243 at 15 and 265 at 16 against the 260 the SME file wants), life at least 260, 6 potions, 3 antidotes and a melee weapon in both hands (so the main attack is not a plain swing); NOT a measurement (the arena runs of card barbarianfull killed 0 of 6 at clvl 14 and 2 of 8 at 18 with a shield kit that could not cast its main attack, docs/probes/barbarian-andariel-2026-12-05.md; the two-one-hander kit is unmeasured). Veteran wants Iron Skin, Vitality and two belt rows; Andariel poison is the usual killer. No retreat requirement is written",
+    "wall": "U (card gatekitwait, docs/probes/earned-andariel-treatment-2026-12-16.md proposal 5): seed 6100 stood at clvl 18 for 2000 game minutes with 3 of 6 potions, no body armour and gold 0 (VOID). After 120 game minutes with the level met, the rest unmet and gold under 100, the board reads 3 potions and no body-armour item instead; the level item never relaxes. 120 and 3 are guesses, not measurements. Applies to every row of the difficulty unless the row has its own wall",
     "retry": "the retry rule is the quest's autoRetry in data/questboard/act1.json, not here"
   }
 }
