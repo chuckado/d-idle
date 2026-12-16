@@ -967,11 +967,14 @@ release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
+release/macos/ffmpeg.manifest  credit-runner  ffmpegcomment
 release/release.json  credit-runner  rel017main
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/check.sh  credit-runner  backlogexempt
+tools/ci/test_checksize.sh  credit-runner  backlogexempt
 tools/ci/ui-gates.sh  credit-runner  uigates
 tools/d2dslot.sh  live-agent  maclab
 tools/darklaunch/check.py  credit-runner  darkext

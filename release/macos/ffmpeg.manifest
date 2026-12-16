@@ -34,5 +34,7 @@ expect_link_prefixes=/usr/lib/ /System/Library/Frameworks/
 # --- filled after the FIRST CI dry run, then committed (a later build must reproduce it or the pin is bumped on purpose).
 # macapp.sh refuses the placeholder outside --adhoc-test. This is the sha256 of the extracted, UNSIGNED ffmpeg binary; the CI step
 # compares before signing (codesign changes the bytes).
-# pinned from the first green CI build: didle-release dry run 2, GitHub run 49634849132, 2026-12-15 (one run; reproducibility across runs not yet checked)
+# pinned from the first green CI build: didle-release dry run 2, GitHub run 49634849132, 2026-12-15
+# (reproducible across 9 builds on different hosted runners, all the same sha256; runs 49634849132, 49673141318, 49681183562,
+# 49690864514, 49693877792, 49698942330, 49703364779, 49707544490, 49714446105; V from the job logs, reported by the coordinator)
 sha256=27fe5328a51d5826a6c946b9005154f1b989d3a6da0b21dd0c0c010eecc8e246
