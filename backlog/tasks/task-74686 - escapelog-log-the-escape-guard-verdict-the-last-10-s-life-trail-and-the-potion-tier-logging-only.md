@@ -27,6 +27,7 @@ owns:
   - "internal/combat/fighter.go"
   - "internal/combat/reflex.go"
   - "internal/combat/escapelog.go"
+  - "cmd/d2bot/adapters.go"
 exclusive: []
 contracts: []
 result: "merged, not verified live. Logging only: Decide and every threshold unchanged."
