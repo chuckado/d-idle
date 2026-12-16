@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../state/panel_models.dart';
+import '../layout/window_class.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
 
@@ -34,44 +35,53 @@ class _CharactersPanelState extends State<CharactersPanel> {
   @override
   Widget build(BuildContext context) {
     final desk = _desk;
-    return SectionPage(
-      title: 'Characters',
-      children: [
-        ModelBody<CharactersView>(
-          model: widget.model,
-          what: 'Characters',
-          builder: (v) => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (v.switching.isNotEmpty) Note(v.switching),
-              if (desk != null && !v.canSwitch && v.why.isNotEmpty) Note(v.why),
-              if (v.rows.isEmpty)
-                const Note('No characters yet.')
-              else
-                for (final r in v.rows)
-                  _Row(key: ValueKey('char-${r.name}'), r: r, v: v, desk: desk),
-              if (v.deleted.isNotEmpty) ...[
-                const Heading('Deleted Characters'),
-                for (final a in v.deleted)
-                  _Archived(
-                    key: ValueKey('arch-${a.id}'),
-                    a: a,
-                    v: v,
-                    desk: desk,
-                  ),
+    return _Capped(
+      child: (w) => SectionPage(
+        maxWidth: w,
+        title: 'Characters',
+        children: [
+          ModelBody<CharactersView>(
+            model: widget.model,
+            what: 'Characters',
+            builder: (v) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (v.switching.isNotEmpty) Note(v.switching),
+                if (desk != null && !v.canSwitch && v.why.isNotEmpty)
+                  Note(v.why),
+                if (v.rows.isEmpty)
+                  const Note('No characters yet.')
+                else
+                  for (final r in v.rows)
+                    _Row(
+                      key: ValueKey('char-${r.name}'),
+                      r: r,
+                      v: v,
+                      desk: desk,
+                    ),
+                if (v.deleted.isNotEmpty) ...[
+                  const Heading('Deleted Characters'),
+                  for (final a in v.deleted)
+                    _Archived(
+                      key: ValueKey('arch-${a.id}'),
+                      a: a,
+                      v: v,
+                      desk: desk,
+                    ),
+                ],
+                if (desk != null) _NewHero(v: v, desk: desk),
               ],
-              if (desk != null) _NewHero(v: v, desk: desk),
-            ],
+            ),
           ),
-        ),
-        if (desk != null)
-          ListenableBuilder(
-            listenable: desk,
-            builder: (c, _) => desk.note.isEmpty
-                ? const SizedBox.shrink()
-                : Semantics(liveRegion: true, child: Note(desk.note)),
-          ),
-      ],
+          if (desk != null)
+            ListenableBuilder(
+              listenable: desk,
+              builder: (c, _) => desk.note.isEmpty
+                  ? const SizedBox.shrink()
+                  : Semantics(liveRegion: true, child: Note(desk.note)),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -367,4 +377,25 @@ class _NewHeroState extends State<_NewHero> {
       },
     );
   }
+}
+
+/// Centred and capped by the window class (card uirespsections), like builds.dart. A bare host with unbounded width
+/// keeps the old 760 px column.
+class _Capped extends StatelessWidget {
+  const _Capped({required this.child});
+  final Widget Function(double maxWidth) child;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (c, box) {
+      if (!box.maxWidth.isFinite) return child(760);
+      final cap =
+          contentCap(WindowClassScope.of(c), ContentKind.cards) ??
+          double.infinity;
+      final width = box.maxWidth < cap ? box.maxWidth : cap;
+      return Align(
+        alignment: Alignment.topCenter,
+        child: SizedBox(width: width, child: child(width)),
+      );
+    },
+  );
 }

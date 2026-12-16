@@ -1,7 +1,7 @@
 ---
 id: TASK-74697
 title: 'uiarthero2: the live Hero screen (HeroSection/HeroSheet) draws the game''s character frame and class art'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:45:00Z'
@@ -24,6 +24,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 23:12'
 partial: true
 partial_reason: "code and fake-source tests done; the lab-Mac real-art run and text verdict (readability at 0.55, palette, classtab, anchoring) is the lead's, separately"
 result: "merged-ready, not verified live: the live Hero sheet (HeroSection/HeroSheet) draws panel-char behind the identity card and class-<code> beside it through the shared Services.art ArtCache, drawn badge placeholders on a miss or unknown class; art IS in the live tree of the real DidleApp (fake-source tests), real-art look (palette, 0.55 opacity readability, anchoring, classtab) stays U: lab-Mac run by the lead, AC #1 lab-Mac part not ticked"

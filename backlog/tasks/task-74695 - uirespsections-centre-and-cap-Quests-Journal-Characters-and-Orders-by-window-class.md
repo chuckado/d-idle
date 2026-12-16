@@ -1,10 +1,13 @@
 ---
 id: TASK-74695
-title: 'uirespsections: centre and cap Quests, Journal, Characters and Orders by window class'
-status: Proposed
+title: >-
+  uirespsections: centre and cap Quests, Journal, Characters and Orders by
+  window class
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:31:00Z'
+updated_date: '2026-12-16T23:12:00Z'
 labels:
   - bot
   - feature
@@ -26,6 +29,8 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Quests, Journal, Characters, Orders centred and capped per kind via a private _Capped (contentCap); Quests/Journal lost the fixed 760 box, Characters/Orders pass maxWidth to SectionPage."
+evidence: "flutter test test/uirespsections_test.dart (12 pass, all 12 fail without the fix); quests_*, journal_test, characters_actions_test, orders_actions_test, shell_test, art_guard_test, tripwire_source_test, uirespbuilds_test pass; flutter analyze clean"
 ---
 
 ## Description
@@ -36,5 +41,5 @@ From uirespbuilds (TASK-74693) survey, all four sit at the LEFT edge of the shel
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Quests, Journal, Characters and Orders are centred in the shell's content box and no wider than their own cap, using contentCap(WindowClassScope.of(c), ContentKind.<their kind>) the way builds.dart does after uirespbuilds; a widget test at 760, 1300 and 1800 per panel; Quests and Journal lose their fixed 760 ConstrainedBox (quests.dart:340, journal.dart:40) and Characters/Orders stop using the SectionPage default 760; no change in labels, order or terms; hot files untouched
+- [x] #1 Quests, Journal, Characters and Orders are centred in the shell's content box and no wider than their own cap, using contentCap(WindowClassScope.of(c), ContentKind.<their kind>) the way builds.dart does after uirespbuilds; a widget test at 760, 1300 and 1800 per panel; Quests and Journal lose their fixed 760 ConstrainedBox (quests.dart:340, journal.dart:40) and Characters/Orders stop using the SectionPage default 760; no change in labels, order or terms; hot files untouched
 <!-- AC:END -->
