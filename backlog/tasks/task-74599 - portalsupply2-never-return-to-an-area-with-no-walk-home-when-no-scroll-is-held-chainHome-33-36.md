@@ -18,7 +18,7 @@ branch: agent/portalsupply2
 lane: now
 verified: U
 partial: true
-partial_reason: "town sim tests skip without game tables (no copy of the game data on the worker host), so the BackToField guard tests have not run; run them where D2_MPQ_DIR is set"
+partial_reason: "internal/town/beltfix3_test.go (not in owns) still walks the chain from area 35; with that row changed to 22 and 32 the town package passes on the gate host; live proof not done"
 owns:
   - "internal/resource/town.go"
   - "internal/resource/town_test.go"

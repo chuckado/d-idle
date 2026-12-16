@@ -348,8 +348,11 @@ var ErrNoWayHome = errors.New("town: no way home from the target level and no sc
 // noWayHome returns ErrNoWayHome when going to levelNo would strand the hero. A level with a waypoint passes: whether it is
 // activated is the caller's knowledge (Town has no quest read), so this guard errs on the side of going (U).
 func (t *Town) noWayHome(s *d2.Snapshot, levelNo int) error {
-	if resource.ChainHomeArea(levelNo) || t.TPCount(s) > 0 {
-		return nil
+	if resource.ChainHomeArea(levelNo) || t.TPCount(s) > 0 || data.PortalOnly(levelNo) {
+		return nil // a portal-only level has no other way in; the quest step chose it
+	}
+	if _, ok := t.findPortal(s); !ok {
+		return nil // no standing portal: the way in is the waypoint or the level walk, not the stranding portal
 	}
 	if lvl := t.e.Data.AreaByID(levelNo); lvl != nil && lvl.Waypoint != 255 && lvl.Waypoint != 0 && t.e.Tune.Nav.UseWaypoints {
 		return nil
