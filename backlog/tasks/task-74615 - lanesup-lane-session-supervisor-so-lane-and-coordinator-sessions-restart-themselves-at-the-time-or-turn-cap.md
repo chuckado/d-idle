@@ -21,8 +21,11 @@ owns:
   - "tools/lanes/supervise.sh"
   - "tools/lanes/supervise_test.sh"
   - "docs/process/lane-supervisor.md"
+  - "tools/ci/scripts.sh"
 exclusive: []
 contracts: []
+result: "script, offline test with fake claude and fake multiplexer, doc; not run against a real claude or multiplexer session (see U list in the doc)"
+evidence: "bash tools/lanes/supervise_test.sh -> supervise_test: ok; shellcheck clean; leakcheck 0 hits; tools/preflight-local.sh"
 ---
 
 ## Description
@@ -33,7 +36,7 @@ Why: owner request 2026-12-16: he should not restart every lane session by hand 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/lanes/supervise.sh start|stop|status|restart <lane|coordinator>: each session runs interactive (so SendMessage works) inside a detached terminal multiplexer session on the worker host, in its lane worktree, with a boot prompt that reads ~/.cache/tick/<lane>-handoff.md and the board; a respawn loop relaunches it when it exits
-- [ ] #2 rate limit (at most 3 restarts per hour, then stop and write the reason to the handoff), every restart appended to the lane handoff, never pkill/killall, processes through tools/agentrun.sh, the coordinator boot prompt also recreates the tick and weekly crons
-- [ ] #3 shell test with a fake claude command; docs/process/lane-supervisor.md says how the owner starts it once, how to stop it, and registers the services with labctl
+- [x] #1 tools/lanes/supervise.sh start|stop|status|restart <lane|coordinator>: each session runs interactive (so SendMessage works) inside a detached terminal multiplexer session on the worker host, in its lane worktree, with a boot prompt that reads ~/.cache/tick/<lane>-handoff.md and the board; a respawn loop relaunches it when it exits
+- [x] #2 rate limit (at most 3 restarts per hour, then stop and write the reason to the handoff), every restart appended to the lane handoff, never pkill/killall, processes through tools/agentrun.sh, the coordinator boot prompt also recreates the tick and weekly crons
+- [x] #3 shell test with a fake claude command; docs/process/lane-supervisor.md says how the owner starts it once, how to stop it, and registers the services with labctl
 <!-- AC:END -->
