@@ -1,6 +1,6 @@
 ---
 id: TASK-74645
-title: 'mercfieldsui: the Hero merc line reads name, level, life and maxLife'
+title: 'mercfieldsui: the Hero merc line reads name, level and lifePct'
 status: To Do
 assignee:
   - credit-runner
@@ -24,16 +24,18 @@ owns:
   - "ui/test/merc_bar_test.dart"
 exclusive: []
 contracts: []
+result: "merged, not verified live: merc line shows name, Lv and Life percent from lifePct"
+evidence: "flutter test test/merc_bar_test.dart test/hero_lines_test.dart test/hero_panel_golden_test.dart green; wirecheck 0 UNPINNED"
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: follow-up of uimercwords (TASK-74639). Depends on mercfieldsbot and mercfieldsapi; build against a fixture under ui/test/fixtures marked with the api card id until they merge.
+Why: follow-up of uimercwords (TASK-74639). The merged API (mercfieldsapi, mercfieldsbot; V internal/watch/mercapi.go) sends on /api/merc: name (may be empty), level, lifePct (0-100, 0 for a dead merc) and kind (hireling type), each omitted when not read and all omitted when state is none. It does not send life/life_max.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 merc_bar.dart reads name, level, life and maxLife (also accepts the life_max spelling uimercwords parses today) and shows 'Rogue  Lv 12  Life 150/200'; the fallback line stays when absent
-- [ ] #2 Test with a fixture reply that carries the fields; ui/tools/wirecheck.py green
+- [x] #1 merc_bar.dart shows name (kind, then 'Mercenary', when empty), 'Lv N' and 'Life P%' from lifePct, e.g. 'Kashya  Lv 12  Life 75%'; the old life/life_max spelling still parses; absent fields are left out and the fallback line stays
+- [x] #2 Tests in merc_bar_test.dart cover the lifePct wire, the empty-name fallback and a dead 0 percent; ui/tools/wirecheck.py green
 <!-- AC:END -->

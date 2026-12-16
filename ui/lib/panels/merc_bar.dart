@@ -25,22 +25,30 @@ class MercView {
       level = (j['level'] as num?)?.toInt() ?? 0,
       life = (j['life'] as num?)?.toInt() ?? 0,
       lifeMax = (j['life_max'] as num?)?.toInt() ?? 0,
+      lifePct = (j['lifePct'] as num?)?.toInt().clamp(0, 100),
+      kind = j['kind'] as String? ?? '',
       request = ((j['request'] as Map?)?['state']) as String? ?? '',
       requestWhy = ((j['request'] as Map?)?['reason']) as String? ?? '';
-  final String state, action, label, reason, request, requestWhy, name;
+  final String state, action, label, reason, request, requestWhy, name, kind;
   final int price, gold, need, level, life, lifeMax;
+
+  /// Life 0-100 from the wire's lifePct; null when not read (0 is a dead merc).
+  final int? lifePct;
   final bool enabled;
 }
 
 extension MercLine on MercView {
-  /// The game's merc terms: name, level, life; a dead one carries a marker. Fields the wire lacks are left out (U: name,
-  /// level, life and life_max are optional additions to watch.merc/1).
+  /// The game's merc terms: name, level, life; a dead one carries a marker. Fields the wire lacks are left out (V internal/watch/mercapi.go:
+  /// name, level, lifePct and kind are optional; life/life_max is the older spelling).
   String get line {
     if (state == 'none') return 'No mercenary';
     final p = <String>[
-      name.isEmpty ? 'Mercenary' : name,
+      name.isNotEmpty ? name : (kind.isNotEmpty ? kind : 'Mercenary'),
       if (level > 0) 'Lv $level',
-      if (lifeMax > 0) 'Life $life/$lifeMax',
+      if (lifePct != null)
+        'Life $lifePct%'
+      else if (lifeMax > 0)
+        'Life $life/$lifeMax',
       if (state == 'dead') '[dead]',
     ];
     return p.join('  ');
