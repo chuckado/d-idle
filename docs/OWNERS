@@ -449,7 +449,6 @@ docs/probes/ui-window-run-2026-12-13.md  credit-runner  uiwindow
 docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md  pro-runner  gatelines
 docs/probes/update-drill-real-2026-12-11-macos.md  credit-runner  rel017main
 docs/probes/update-drill-standin-2026-12-10.md  pro-runner  gatelines
-docs/probes/waiver-G1-0.1.10-2026-12-15.md  credit-runner  rel0110b
 docs/probes/waiver-G1-0.1.7-2026-12-11.md  credit-runner  rel017main
 docs/probes/waiver-G2-0.1.7-2026-12-11.md  credit-runner  rel017main
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
@@ -470,7 +469,6 @@ docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  bosscap
 docs/questboard.md  credit-runner  mercplayer
-docs/releases/0.1.10.md  credit-runner  rel0110b
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/releases/0.1.7.md  credit-runner  rel017main
@@ -966,7 +964,6 @@ lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
 release/features.json  credit-runner  mercplayer
-release/gates.json  credit-runner  rel0110b
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch

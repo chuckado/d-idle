@@ -1,10 +1,13 @@
 ---
 id: TASK-74590
-title: 'rel0110b: the 0.1.10 earned-gate waiver (owner 2026-12-15) in the notes, the waiver doc and gates.json'
-status: Proposed
+title: >-
+  rel0110b: the 0.1.10 earned-gate waiver (owner 2026-12-15) in the notes, the
+  waiver doc and gates.json
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T03:46:00Z'
+updated_date: '2026-12-16T04:06:00Z'
 labels:
   - ops
   - chore

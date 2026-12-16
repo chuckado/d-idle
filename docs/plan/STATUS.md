@@ -299,7 +299,6 @@
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
-| rel0110b | proposed | - | `docs/probes/waiver-G1-0.1.10-2026-12-15.md`<br>`docs/releases/0.1.10.md`<br>`release/gates.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -357,6 +356,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a7857b94b 12-15 23:16 `Merge agent/runnertoday: Merge branch 'main' into runnertoday` (runnertoday)
+- 97c1a6e0f 12-15 23:15 `Merge branch 'main' into runnertoday` (-)
 - 797548cab 12-15 22:53 `Merge agent/rel0110b: rel0110b: 0.1.10 earned-gate waiver (owner 2026-12-15)` (rel0110b)
 - 975d02579 12-15 22:29 `Merge agent/rel0110: Merge branch 'main' into rel0110` (rel0110)
 - 00e7636a8 12-15 22:27 `Merge branch 'main' into rel0110` (-)
@@ -365,6 +366,4 @@
 - b773def37 12-15 21:25 `Merge branch 'main' into machofat` (-)
 - 9b45dead6 12-15 20:57 `Merge agent/machorpath: Merge branch 'main' into machorpath` (machorpath)
 - 49079063f 12-15 20:55 `Merge branch 'main' into machorpath` (-)
-- aab328eb0 12-15 20:46 `Merge agent/uiarm64: Merge branch 'main' into uiarm64` (uiarm64)
-- 0f248f81a 12-15 20:45 `Merge branch 'main' into uiarm64` (-)
 <!-- statusgen:end -->
