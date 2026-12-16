@@ -301,7 +301,6 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uishotsskills | queued | - | `tools/uishots` | - |
 | skilltabnames | queued | - | `internal/skilltree/skilltree.go`<br>`internal/skilltree/skilltree_test.go`<br>`docs/skilltrees.md` | - |
-| uiresp2 | queued | - | `ui/lib/panels/shell.dart`<br>`ui/lib/layout/window_class.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/window_class_test.dart`<br>`ui/test/goldens/linux/live_unlocks_1280.png`<br>`ui/test/goldens/linux/live_unlocks_800.png`<br>`ui/test/goldens/linux/shell_collapsed_1280.png`<br>`ui/test/goldens/linux/shell_narrow_1000.png`<br>`ui/test/goldens/macos/live_unlocks_1280.png`<br>`ui/test/goldens/macos/live_unlocks_800.png`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png` | - |
 | uiresp3 | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart` | - |
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json` | - |
 | uiresp5 | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |

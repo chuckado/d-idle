@@ -1,10 +1,11 @@
 ---
 id: TASK-74663
 title: 'uiresp2: window class, centering, caps (shell only)'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:59:00Z'
+updated_date: '2026-12-16T20:14:00Z'
 labels:
   - bot
   - feature
@@ -33,7 +34,6 @@ owns:
   - "ui/test/goldens/macos/shell_narrow_1000.png"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 19:50'
 result: "merged, not verified live (widget tests only). Class numbers are named constants in window_class.dart because ui/lib/theme/tokens.json does not exist; 4 linux goldens regenerated (shell_collapsed_1280, shell_narrow_1000, live_unlocks_1280/800), 4 macos goldens regenerated on the lab Mac (flutter test --update-goldens, headless, no window); vault_golden_test fails on the Mac independently of this card (Vault untouched)."
 evidence: "flutter test (full ui suite, all pass except macos-only goldens not run here); flutter analyze lib/layout lib/panels/shell.dart test/window_class_test.dart: no issues. owns widened, approved by the coordinator 2026-12-16"
 ---
