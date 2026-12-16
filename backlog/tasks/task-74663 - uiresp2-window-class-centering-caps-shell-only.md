@@ -24,6 +24,8 @@ owns:
   - "ui/lib/theme/tokens.json"
 exclusive: []
 contracts: []
+result: "merged, not verified live (widget tests only). Class numbers are named constants in window_class.dart because ui/lib/theme/tokens.json does not exist; 4 linux goldens regenerated (shell_collapsed_1280, shell_narrow_1000, live_unlocks_1280/800), macos goldens need the lab Mac."
+evidence: "flutter test (full ui suite, all pass except macos-only goldens not run here); flutter analyze lib/layout lib/panels/shell.dart test/window_class_test.dart: no issues"
 ---
 
 ## Description
@@ -34,5 +36,5 @@ Shell only. Source: docs/research/ui-responsive-layout-2026-12-16.md section 11 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 WindowClass provider; content Align(topCenter) with per-type cap; sidebar thresholds from the section 11 table; widget tests at 700/900/1300/1800 px
+- [x] #1 WindowClass provider; content Align(topCenter) with per-type cap; sidebar thresholds from the section 11 table; widget tests at 700/900/1300/1800 px
 <!-- AC:END -->
