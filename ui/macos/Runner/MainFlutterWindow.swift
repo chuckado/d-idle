@@ -7,7 +7,10 @@ class MainFlutterWindow: NSWindow {
     self.contentViewController = flutterViewController
     self.title = "d.idle"
     self.isRestorable = false
-    self.contentMinSize = NSSize(width: 800, height: 560)
+    // Minimum content size: 560 x 480, no maximum. ONE number shared with ui/linux/runner/my_application.cc
+    // (kMinWidth/kMinHeight); keep both in step. Source: docs/research/ui-responsive-layout-2026-12-16.md
+    // section 7 (Compact class note) and section 11 (card uiresp8). Tag U (opinion, to be tried at the uiresp9 matrix).
+    self.contentMinSize = NSSize(width: 560, height: 480)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
 
@@ -18,7 +21,7 @@ class MainFlutterWindow: NSWindow {
       var w = 1280.0, h = 800.0
       if let v = ProcessInfo.processInfo.environment["D2_SIZE"] {
         let p = v.split(separator: "x").compactMap { Double($0) }
-        if p.count == 2 { w = max(p[0], 800); h = max(p[1], 560) }
+        if p.count == 2 { w = max(p[0], 560); h = max(p[1], 480) }
       }
       let f = self.frameRect(forContentRect: NSRect(x: 0, y: 0, width: w, height: h))
       NSLog("d2 window before: \(self.frame) screen \(String(describing: self.screen?.visibleFrame)) minSize \(self.minSize) maxSize \(self.maxSize)")

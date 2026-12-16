@@ -1,6 +1,8 @@
 package main
 
 import (
+	"fmt"
+	"log/slog"
 	"strings"
 
 	"d2lod-bot/internal/art"
@@ -14,22 +16,52 @@ import (
 // snapshot. Read only; the allocation route stays a 501 stub.
 
 type skillsSource struct {
-	db  *data.DB
-	ref *runnerRef
+	db     *data.DB
+	ref    *runnerRef
+	noTabs bool // CheckTabs failed: leave TabKeys unset
 }
 
 // skillsAPI is what newFun mounts: nil without tables.
-func skillsAPI(db *data.DB, ref *runnerRef) *watch.SkillsAPI {
-	if db == nil || len(db.Skills) == 0 {
-		return nil
+// skillsAPI builds the API. A tab suppression naming a class the tables lack is logged at error level and the API
+// still comes up with every tab name empty (loud, not a crash); the rest of /api/skills works.
+func skillsAPI(db *data.DB, ref *runnerRef, log *slog.Logger) *watch.SkillsAPI {
+	a, err := skillsAPIChecked(db, ref)
+	if err != nil {
+		log.Error("skills api: tab names disabled", "err", err)
+		a, _ = skillsAPIWith(db, ref, true)
 	}
-	a := watch.NewSkillsAPI()
-	a.Bind(skillsSource{db, ref})
 	return a
 }
 
-func (s skillsSource) View() skilltree.View {
+func skillsAPIChecked(db *data.DB, ref *runnerRef) (*watch.SkillsAPI, error) {
+	if db == nil || len(db.Skills) == 0 {
+		return nil, nil
+	}
+	if err := skilltree.CheckTabs(skilltree.TabKeysOf(db.Classes)); err != nil {
+		return nil, fmt.Errorf("skills api: %w", err)
+	}
+	return skillsAPIWith(db, ref, false)
+}
+
+func skillsAPIWith(db *data.DB, ref *runnerRef, noTabs bool) (*watch.SkillsAPI, error) {
+	if db == nil || len(db.Skills) == 0 {
+		return nil, nil
+	}
+	a := watch.NewSkillsAPI()
+	a.Bind(skillsSource{db, ref, noTabs})
+	return a, nil
+}
+
+func (s skillsSource) tables() skilltree.Tables {
 	t := skilltree.Tables{Skills: s.db.Skills, Text: s.db.Text}
+	if !s.noTabs {
+		t.TabKeys = skilltree.TabKeysOf(s.db.Classes)
+	}
+	return t
+}
+
+func (s skillsSource) View() skilltree.View {
+	t := s.tables()
 	var snap *d2.Snapshot
 	if s.ref != nil {
 		if r := s.ref.p.Load(); r != nil {

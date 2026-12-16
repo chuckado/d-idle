@@ -1,7 +1,7 @@
 ---
 id: TASK-74660
 title: 'uiskilltabs: the Builds skill trees use the game''s tab names'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:35:00Z'
@@ -25,6 +25,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 21:15'
 result: "merged, not verified live: Builds skill trees show trees[].name as heading and tab label, Tree N only when empty"
 evidence: "flutter test test/builds_test.dart (11 pass), flutter analyze clean, python3 -I ui/tools/wirecheck.py green"
 ---

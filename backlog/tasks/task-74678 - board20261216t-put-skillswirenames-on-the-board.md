@@ -1,10 +1,11 @@
 ---
 id: TASK-74678
 title: 'board20261216t: put skillswirenames on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:30:00Z'
+updated_date: '2026-12-16T21:16:00Z'
 labels:
   - docs
   - chore
