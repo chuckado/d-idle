@@ -98,11 +98,23 @@ void main() {
     },
   );
 
+  testWidgets('skills: wide window headings use the game tab names', (
+    tester,
+  ) async {
+    await rig(tester);
+    expect(find.text('Combat Skills  8'), findsOneWidget);
+    expect(find.text('Offensive Auras  6'), findsOneWidget);
+    expect(find.text('Tree 3  0'), findsOneWidget);
+  });
+
   testWidgets('skills: one tree at a time on a narrow window', (tester) async {
     await rig(tester, width: 500);
     expect(find.byKey(const ValueKey('skill-Holy Bolt')), findsOneWidget);
     expect(find.byKey(const ValueKey('skill-Prayer')), findsNothing);
-    await tester.tap(btn('Tree 3'));
+    expect(btn('Combat Skills'), findsOneWidget);
+    expect(btn('Offensive Auras'), findsOneWidget);
+    expect(btn('Tree 1'), findsNothing);
+    await tester.tap(btn('Tree 3')); // tree 3 has no name in the fixture
     await tester.pump();
     expect(find.byKey(const ValueKey('skill-Prayer')), findsOneWidget);
     expect(find.byKey(const ValueKey('skill-Holy Bolt')), findsNothing);

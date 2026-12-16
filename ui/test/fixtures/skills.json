@@ -1,11 +1,11 @@
 {"_card":"uiskills","_note":"hand-written from the Go struct tags (skilltree.View, Tree, Node), not recorded","schema":"didle.skills/1","available":true,"class":"Paladin","level":17,"unspent":2,"spent":14,"allocate":false,
  "trees":[
-  {"tab":1,"spent":8,"w":300,"h":504,"nodes":[
+  {"tab":1,"name":"Combat Skills","spent":8,"w":300,"h":504,"nodes":[
    {"id":101,"name":"Smite","row":1,"col":3,"reqLevel":1,"maxLevel":20,"kind":"active","base":1,"level":1,"state":"learned","canAdd":true},
    {"id":100,"name":"Sacrifice","row":1,"col":1,"reqLevel":1,"maxLevel":20,"kind":"active","base":0,"level":0,"state":"learnable","canAdd":true},
    {"id":102,"name":"Holy Bolt","row":2,"col":2,"reqLevel":6,"maxLevel":20,"kind":"active","base":7,"bonus":2,"level":9,"state":"learned","canAdd":true},
    {"id":103,"name":"Fist of the Heavens","row":6,"col":2,"reqLevel":30,"maxLevel":20,"kind":"active","base":0,"level":0,"state":"locked","canAdd":false,"why":"needs character level 30"}]},
-  {"tab":2,"spent":6,"w":300,"h":504,"nodes":[
+  {"tab":2,"name":"Offensive Auras","spent":6,"w":300,"h":504,"nodes":[
    {"id":110,"name":"Might","row":1,"col":2,"reqLevel":1,"maxLevel":20,"kind":"aura","base":6,"level":6,"state":"learned","canAdd":true},
    {"id":111,"name":"Blessed Aim","row":2,"col":2,"reqLevel":6,"maxLevel":20,"kind":"aura","base":0,"level":0,"state":"locked","canAdd":false,"why":"needs Might"}]},
   {"tab":3,"spent":0,"w":300,"h":504,"nodes":[
