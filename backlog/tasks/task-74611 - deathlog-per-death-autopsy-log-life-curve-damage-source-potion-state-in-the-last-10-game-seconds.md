@@ -1,7 +1,7 @@
 ---
 id: TASK-74611
 title: 'deathlog: per-death autopsy log (life curve, damage source, potion state in the last 10 game seconds)'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:15:00Z'
@@ -21,6 +21,7 @@ owns:
   - "internal/bot/observe.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 16:33'
 ---
 
 ## Description
