@@ -21,11 +21,12 @@ owns:
   - "ui/lib/panels/builds.dart"
   - "ui/lib/state/panel_models.dart"
   - "ui/lib/panels/shell.dart"
+  - "ui/lib/app.dart"
   - "ui/lib/data"
   - "ui/test"
 exclusive: []
 contracts: []
-result: "Builds section in the sidebar (shell.dart) with the panel ui/lib/panels/builds.dart and BuildsDesk (panel_models.dart): current plan and status, plan skill list (points so far of total), plan catalogue of the hero class, Change with a yes/no ask; chosen plan = POST /api/respec (spend from the bot switch line), none = POST /api/hero/build; refusals verbatim. Widget tests ok and refuse against fixtures. Needs the app.dart one-line patch to show (not applied, hot file). Merged-not-verified-live: not run against a live bot."
+result: "Builds section in the sidebar (shell.dart) with the panel ui/lib/panels/builds.dart and BuildsDesk (panel_models.dart): current plan and status, plan skill list (points so far of total), plan catalogue of the hero class, Change with a yes/no ask; chosen plan = POST /api/respec (spend from the bot switch line), none = POST /api/hero/build; refusals verbatim. Widget tests ok and refuse against fixtures. app.dart gets the one-line entry (hot file, applied by the lane lead as integrator). Merged-not-verified-live: not run against a live bot."
 evidence: "flutter test test/builds_test.dart test/shell_test.dart + golden tests (linux and macOS regenerated); NOT verified live; wire gaps in the report"
 ---
 

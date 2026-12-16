@@ -10,6 +10,7 @@ import 'effects/budget.dart';
 import 'live/live_api.dart';
 import 'live/live_view_model.dart';
 import 'panels/alerts.dart';
+import 'panels/builds.dart';
 import 'panels/characters.dart';
 import 'panels/hero_section.dart';
 import 'panels/orders.dart';
@@ -400,6 +401,7 @@ class _DidleAppState extends State<DidleApp> with WidgetsBindingObserver {
               'alerts' => AlertsPanel(model: sv.alerts),
               'journal' => JournalPanel(model: sv.journal),
               'hero' => _heroSection(sv),
+              'builds' => _scrolls(BuildsPanel(client: sv.api)),
               'characters' => _scrolls(CharactersPanel(model: sv.characters)),
               'orders' => _scrolls(OrdersPanel(model: sv.commands)),
               _ => SectionStub(
