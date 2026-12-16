@@ -1,10 +1,11 @@
 ---
 id: TASK-74624
 title: 'uirow20: docs/ui-rc.md row 20 records the owner''s live-video confirmation'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:48:00Z'
+updated_date: '2026-12-16T19:27:00Z'
 labels:
   - docs
   - chore
