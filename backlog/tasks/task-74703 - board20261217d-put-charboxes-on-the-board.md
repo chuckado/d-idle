@@ -1,10 +1,11 @@
 ---
 id: TASK-74703
 title: 'board20261217d: put charboxes on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:16:00Z'
+updated_date: '2026-12-16T23:27:00Z'
 labels:
   - docs
   - chore
