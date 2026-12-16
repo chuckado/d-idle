@@ -1,10 +1,13 @@
 ---
 id: TASK-74647
-title: 'apiwordsbot: short one-line text for the loadout ceiling and problem, the plan facts youWillSee and the codex recent tip (bot-lane text behind the wire)'
-status: Queued
+title: >-
+  apiwordsbot: short one-line text for the loadout ceiling and problem, the plan
+  facts youWillSee and the codex recent tip (bot-lane text behind the wire)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:02:00Z'
+updated_date: '2026-12-16T19:16:00Z'
 labels:
   - bot
   - chore
@@ -33,7 +36,6 @@ owns:
   - "docs/probes/api-words-short-2026-12-16.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 18:47'
 result: "merged, not verified live"
 evidence: "go test -p 1 ./internal/plandata ./internal/loadout ./internal/decide ./internal/watch green; contract goldens unmoved. codex.recent[].tip is fed by internal/decide/firsts_act1.json (decide.First.Tip into the codex view in internal/watch/codex.go), so owns is widened to it, to the loadout Problem texts in loadout.go/words.go/exec.go, and to four api-lane text goldens that quote the old wording (wording only); the before/after table is in docs/probes/api-words-short-2026-12-16.md Cross-lane exception approved by the coordinator 2026-12-16, generated goldens, wording only (four internal/watch/testdata wording goldens)."
 ---
