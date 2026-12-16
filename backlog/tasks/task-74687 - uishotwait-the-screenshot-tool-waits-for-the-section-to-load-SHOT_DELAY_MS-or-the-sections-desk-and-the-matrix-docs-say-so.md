@@ -1,7 +1,7 @@
 ---
 id: TASK-74687
 title: 'uishotwait: the screenshot tool waits for the section to load (SHOT_DELAY_MS or the section''s desk) and the matrix docs say so'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:29:00Z'
@@ -25,6 +25,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 22:18'
 ---
 
 ## Description

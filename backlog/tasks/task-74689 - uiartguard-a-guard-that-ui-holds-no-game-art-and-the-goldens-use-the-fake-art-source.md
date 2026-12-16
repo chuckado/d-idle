@@ -1,7 +1,7 @@
 ---
 id: TASK-74689
 title: 'uiartguard: a guard that ui/ holds no game art and the goldens use the fake art source'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:41:00Z'
@@ -21,6 +21,7 @@ owns:
   - "ui/test/art_guard_test.dart"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 22:18'
 ---
 
 ## Description
