@@ -64,7 +64,7 @@ void main() {
     expect(find.text('Iron Wolf'), findsOneWidget);
     expect(dot(t, 'life'), tk.color('warn'));
     expect(dot(t, 'gear'), tk.color('good'));
-    expect(find.textContaining('light -8'), findsOneWidget);
+    expect(find.textContaining('Lightning -8'), findsOneWidget);
     expect(find.textContaining('Defense 214'), findsOneWidget);
   });
 
@@ -107,8 +107,9 @@ void main() {
       find.text('Supplies: healing 0 of 3, mana 0 of 1, portal yes'),
       findsOneWidget,
     );
-    expect(find.text('Merc: No mercenary is hired'), findsOneWidget);
-    expect(find.text('Losing about 95 life a minute'), findsOneWidget);
+    // The mercenary has its own bar; the strip does not say it twice.
+    expect(find.textContaining('No mercenary is hired'), findsNothing);
+    expect(find.text('Life loss 95/min'), findsOneWidget);
     expect(find.byKey(const ValueKey('ready-reason')), findsNothing);
   });
 }
