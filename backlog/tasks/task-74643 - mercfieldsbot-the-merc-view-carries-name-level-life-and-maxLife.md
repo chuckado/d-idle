@@ -1,7 +1,7 @@
 ---
 id: TASK-74643
 title: 'mercfieldsbot: the merc view carries name, level, life and maxLife'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:48:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/merc-revive.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 18:25'
 ---
 
 ## Description

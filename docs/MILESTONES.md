@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 1052 | 448 | 22 | 1 | 435 | 0 | 146 | 43% | 2026-12-16 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-14 Proving Ground and lab | 141 | 121 | 5 | 0 | 9 | 0 | 4 | 86% | 2026-12-16 | 14 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-16 Quests and navigation | 148 | 114 | 5 | 0 | 18 | 0 | 10 | 77% | 2026-12-16 | 14 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
-| m-19 Watch screen and UI | 186 | 140 | 0 | 1 | 18 | 0 | 27 | 75% | 2026-12-16 | 37 | TASK-74640 apiwordsshort, TASK-74626 uicharsui, TASK-74630 uibuilds |
+| m-19 Watch screen and UI | 186 | 140 | 1 | 1 | 18 | 0 | 26 | 75% | 2026-12-16 | 37 | TASK-74640 apiwordsshort, TASK-74643 mercfieldsbot, TASK-74626 uicharsui |
 | m-23 Lab ops and tooling | 69 | 40 | 2 | 0 | 17 | 0 | 10 | 58% | 2026-12-16 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-74654 lanesuptty |
 | m-6 Combat loadout | 64 | 35 | 2 | 0 | 9 | 0 | 18 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-10 Backlog and merge tooling | 101 | 72 | 3 | 0 | 18 | 0 | 8 | 71% | 2026-12-15 | 18 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74493 areavault-ci |
