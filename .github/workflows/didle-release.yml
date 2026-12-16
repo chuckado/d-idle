@@ -1008,6 +1008,10 @@ jobs:
           flutter config --no-analytics
           flutter --version
           bash tools/ui-ci-check.sh
+      # Flutter 3.50.3 builds x86_64+arm64 unless this setting is on (the build log says so); the bundle policy is arm64 only.
+      # The setting lives in the runner user's Flutter config, so it is set here on every run, not assumed.
+      - name: Flutter config, arm64 only
+        run: flutter config --enable-macos-arm64-only
       - name: flutter build macos --release
         working-directory: ui
         run: flutter build macos --release
@@ -1018,6 +1022,19 @@ jobs:
           test -d "$app/Contents/MacOS"
           echo "app=$app"
           echo "APP=$app" >> "$GITHUB_ENV"
+      # Fail here, not later in job mac (machocheck): every Mach-O of the app, frameworks and pods included, is arm64 only.
+      - name: Assert arm64 only
+        run: |
+          set -eu
+          n=0; bad=0
+          while IFS= read -r f; do
+            file -b "$f" | grep -q 'Mach-O' || continue
+            a=$(lipo -archs "$f")
+            n=$((n + 1))
+            [ "$a" = arm64 ] || { echo "not arm64 only: $f ($a)" >&2; bad=$((bad + 1)); }
+          done < <(find "$APP" -type f)
+          echo "arm64 check: $n Mach-O file(s), $bad not arm64 only"
+          [ "$n" -gt 1 ] && [ "$bad" = 0 ]
       # ditto keeps the framework symlinks; upload-artifact would flatten them, so the app travels as a zip.
       - name: Zip the app (symlinks kept)
         run: |
