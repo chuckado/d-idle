@@ -360,6 +360,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fdc6a12c7 12-16 17:35 `Merge agent/uirespbuilds: Merge branch 'main' into uirespbuilds` (uirespbuilds)
+- 26ee63b02 12-16 17:34 `Merge branch 'main' into uirespbuilds` (-)
 - 368b338f0 12-16 17:21 `Merge agent/uiartguard: Merge branch 'main' into uiartguard` (uiartguard)
 - b2a825a2b 12-16 17:21 `Merge agent/uishotwait: Merge branch 'main' into uishotwait` (uishotwait)
 - 5d4e73477 12-16 17:20 `Merge branch 'main' into uiartguard` (-)
@@ -368,6 +370,4 @@
 - f995a593c 12-16 17:18 `Merge branch 'main' into board-20261216z` (-)
 - e33e1ddec 12-16 17:08 `Merge agent/escapelog: Merge branch 'main' into escapelog` (escapelog)
 - c1c9b361a 12-16 17:05 `Merge branch 'main' into escapelog` (-)
-- a362c3894 12-16 17:00 `Merge agent/board-20261216y: Merge branch 'main' into board-20261216y` (board-20261216y)
-- 0bdf95626 12-16 16:59 `Merge branch 'main' into board-20261216y` (-)
 <!-- statusgen:end -->
