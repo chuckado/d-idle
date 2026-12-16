@@ -1459,6 +1459,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [cast-noeffect-2026-12-01.md](probes/cast-noeffect-2026-12-01.md): Cast expectation no_effect lines, 2026-12-01
 - [cellar3-gate-capture.md](probes/cellar3-gate-capture.md): Tower Cellar 3: the cut-off gate (card cellar3gate)
 - [cfgorder-placerwire-andariel-2026-12-10.md](probes/cfgorder-placerwire-andariel-2026-12-10.md): cfgorder and placerwire versus the rc on an Andariel run (2026-12-10)
+- [charboxes-2026-12-17.md](probes/charboxes-2026-12-17.md): Character screen boxes at 800x600 (2026-12-17)
 - [chores2-2026-11-21.md](probes/chores2-2026-11-21.md): chores2: restock to the route guard kit, stash pays (2026-11-21) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Setups of the scenario runs are...)
 - [classpacing.md](probes/classpacing.md): classpacing probe (status: see `docs/soaks/classpacing.md` (the result doc of TASK-147); scripts and per-minute data are in...)
 - [clone-sandbox-2026-11-28.md](probes/clone-sandbox-2026-11-28.md): Clone sandbox pal19, 2026-11-28 (a copy of the canary's played Paladin) (status: record (owner approval 2026-11-28). Tags: V = checked on the worker host today, S = an older doc, U =...)
