@@ -1,7 +1,7 @@
 ---
 id: TASK-74632
 title: 'uigamelook: record the owner''s game-look principle and art rule in docs/ui-rc.md'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:52:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/ui-rc.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 19:04'
 ---
 
 ## Description

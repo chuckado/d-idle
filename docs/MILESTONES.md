@@ -47,11 +47,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1053 | 448 | 23 | 1 | 435 | 0 | 146 | 43% | 2026-12-16 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 1053 | 448 | 22 | 1 | 436 | 0 | 146 | 43% | 2026-12-16 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-14 Proving Ground and lab | 141 | 121 | 5 | 0 | 9 | 0 | 4 | 86% | 2026-12-16 | 14 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-16 Quests and navigation | 148 | 114 | 5 | 0 | 18 | 0 | 10 | 77% | 2026-12-16 | 14 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
-| m-19 Watch screen and UI | 191 | 141 | 1 | 3 | 19 | 0 | 27 | 74% | 2026-12-16 | 40 | TASK-74640 apiwordsshort, TASK-74647 apiwordsbot, TASK-74643 mercfieldsbot |
-| m-23 Lab ops and tooling | 70 | 41 | 2 | 0 | 17 | 0 | 10 | 59% | 2026-12-16 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-74655 lanesupreset |
+| m-19 Watch screen and UI | 191 | 141 | 1 | 4 | 19 | 0 | 26 | 74% | 2026-12-16 | 33 | TASK-74632 uigamelook, TASK-74640 apiwordsshort, TASK-74647 apiwordsbot |
+| m-23 Lab ops and tooling | 70 | 42 | 2 | 0 | 17 | 0 | 9 | 60% | 2026-12-16 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |
 | m-6 Combat loadout | 64 | 35 | 2 | 0 | 9 | 0 | 18 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-10 Backlog and merge tooling | 101 | 72 | 3 | 0 | 18 | 0 | 8 | 71% | 2026-12-15 | 18 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74493 areavault-ci |
 | m-15 Town and economy | 70 | 52 | 0 | 0 | 7 | 0 | 7 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |

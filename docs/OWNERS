@@ -141,7 +141,6 @@ backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks  credit-runner  board20261216m
 backlog/tasks  credit-runner  board20261216n
-backlog/tasks  credit-runner  board20261216o
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -462,7 +461,6 @@ docs/process/dark-launch.md  credit-runner  darkext
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/effective-config.md  credit-runner  shipdigest
 docs/process/lane-queue-plan.md  credit-runner  laneq
-docs/process/lane-supervisor.md  credit-runner  lanesupreset
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -1024,8 +1022,6 @@ tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/lanes/supervise.sh  credit-runner  lanesupreset
-tools/lanes/supervise_test.sh  credit-runner  lanesupreset
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/mac  live-agent  maclab

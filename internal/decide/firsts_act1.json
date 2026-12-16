@@ -82,7 +82,7 @@
     "Fallen"
    ],
    "title": "Fallen",
-   "tip": "Fallen run when a Shaman or the leader dies; do not chase them into the dark.",
+   "tip": "They flee when a Shaman or the leader dies. Do not chase.",
    "tipTag": "S",
    "question": "First Fallen pack: they flee when their leader dies. Fight them in a corridor, not in the open?",
    "yes": "fight them at a chokepoint",
@@ -99,7 +99,7 @@
     "Carver Shaman"
    ],
    "title": "Fallen Shaman",
-   "tip": "Shamans resurrect the pack; they die first or the fight never ends.",
+   "tip": "Shamans raise the pack. Kill them first.",
    "tipTag": "S",
    "question": "First Fallen Shaman: they raise the dead pack. Kill shamans first?",
    "yes": "kill shamans first",
@@ -116,7 +116,7 @@
     "Spike Fiend"
    ],
    "title": "Quill Rats",
-   "tip": "Spikes chip a low-level hero; rush the rat or leave the line of fire.",
+   "tip": "Spikes hurt a low hero. Rush the rat or leave the line.",
    "tipTag": "U",
    "question": "Quill Rats spit spikes from range. Close in on them, or keep away from the volley?",
    "yes": "close in",
@@ -132,7 +132,7 @@
     "Corpsefire"
    ],
    "title": "Corpsefire",
-   "tip": "Fight him at the cave mouth and keep moving; standing in his fire costs potions.",
+   "tip": "Fight at the cave mouth and keep moving; his fire costs potions.",
    "tipTag": "S",
    "question": "Corpsefire: a unique in the Den, burns what stands near. Kite him instead of standing?",
    "yes": "kite him",
@@ -151,7 +151,7 @@
     "Bishibosh"
    ],
    "title": "Bishibosh",
-   "tip": "He runs with fast Fallen; fight where you can retreat, then go on to the waypoint.",
+   "tip": "Fast Fallen run with him. Fight where you can retreat.",
    "tipTag": "S",
    "question": "Bishibosh and his pack are fast. Fight in the open, or fall back to the road?",
    "yes": "fall back to the road",
@@ -167,7 +167,7 @@
     "Rakanishu"
    ],
    "title": "Rakanishu",
-   "tip": "Lightning enchanted: his hits chain; stay at range and keep the belt filled.",
+   "tip": "Lightning enchanted: hits chain. Stay at range, belt full.",
    "tipTag": "S",
    "question": "Rakanishu is lightning enchanted. Fight him now?",
    "yes": "fight him",
@@ -183,7 +183,7 @@
     "Blood Raven"
    ],
    "title": "Blood Raven",
-   "tip": "Her fire arrows and raised skeletons end careless level 6 heroes; level up in the Moor first.",
+   "tip": "Fire arrows and skeletons kill careless heroes. Level up first.",
    "tipTag": "S",
    "question": "Blood Raven sighted. Attempt her this trip (level 6; veterans wait for 8)?",
    "yes": "attempt her",
@@ -201,7 +201,7 @@
     "Burning Dead Archer"
    ],
    "title": "Dark Archers",
-   "tip": "Archers out-range most early casters; the corner is stronger than the open field.",
+   "tip": "Archers out-range early casters. Fight from a corner.",
    "tipTag": "U",
    "question": "First archers at range. Rush them, or break line of sight?",
    "yes": "rush them",
@@ -217,7 +217,7 @@
     "Treehead Woodfist"
    ],
    "title": "Treehead Woodfist",
-   "tip": "Killing him is not required for the scroll (S SME round 3).",
+   "tip": "Not required for the scroll (S SME round 3).",
    "tipTag": "S",
    "question": "Treehead Woodfist guards the Tree of Inifuss. Kill him for the loot?",
    "yes": "kill him",
@@ -233,7 +233,7 @@
     "Griswold"
    ],
    "title": "Griswold",
-   "tip": "His gear is the prize; he is tougher than anything before Tristram.",
+   "tip": "His gear is the prize; he is the hardest fight so far.",
    "tipTag": "U",
    "question": "Griswold in Tristram. Fight him now?",
    "yes": "fight him",
@@ -250,7 +250,7 @@
     "Countess"
    ],
    "title": "The Countess",
-   "tip": "She drops El to Tir runes; her dungeon is long and the supplies run out.",
+   "tip": "Drops El to Tir runes. Long dungeon; bring supplies.",
    "tipTag": "S",
    "question": "The Countess, last floor of the Forgotten Tower. Go in for runes?",
    "yes": "go in",
@@ -266,7 +266,7 @@
     "Andariel"
    ],
    "title": "Andariel",
-   "tip": "Poison is the killer: poison resistance and antidotes first.",
+   "tip": "Poison kills. Poison resistance and antidotes first.",
    "tipTag": "S",
    "question": "Andariel, Act 1 final. Attempt her now?",
    "yes": "attempt her",
@@ -282,7 +282,7 @@
     "Blood Moor"
    ],
    "title": "Blood Moor",
-   "tip": "The first field; the Den of Evil is the cave at its far side.",
+   "tip": "The first field. The Den of Evil is the cave at its far side.",
    "tipTag": "S"
   },
   {
@@ -292,7 +292,7 @@
     "Den of Evil"
    ],
    "title": "Den of Evil",
-   "tip": "Every monster dead earns a free skill point from Akara.",
+   "tip": "Clear it all for a free skill point from Akara.",
    "tipTag": "V",
    "question": "The Den of Evil, a cave with no waypoint. Clear it all for Akara's skill point?",
    "yes": "clear it all",
@@ -308,7 +308,7 @@
     "Cold Plains"
    ],
    "title": "Cold Plains",
-   "tip": "Light the waypoint before anything else.",
+   "tip": "Light the waypoint first.",
    "tipTag": "S",
    "question": "Cold Plains: the road to the Burial Grounds. Stay and farm, or press on?",
    "yes": "farm here",
@@ -324,7 +324,7 @@
     "Stony Field"
    ],
    "title": "Stony Field",
-   "tip": "The five Cairn Stones open the portal to Tristram once the scroll is deciphered.",
+   "tip": "Five Cairn Stones open the Tristram portal once the scroll is read.",
    "tipTag": "S",
    "question": "Stony Field: open, with the Cairn Stones. Look for them now?",
    "yes": "look for the stones",
@@ -340,7 +340,7 @@
     "Burial Grounds"
    ],
    "title": "Burial Grounds",
-   "tip": "Level 8 is the veteran line; the Rogue camp is beyond.",
+   "tip": "Level 8 is the veteran line. The Rogue camp is beyond.",
    "tipTag": "S",
    "question": "The Burial Grounds belong to Blood Raven. Enter before level 8?",
    "yes": "enter",
@@ -358,7 +358,7 @@
     "Cave"
    ],
    "title": "Cave",
-   "tip": "Corridors punish casters who wake two packs.",
+   "tip": "Tight corridors: do not wake two packs.",
    "tipTag": "S",
    "question": "A cave: tight corridors, two packs at once. Fight at the entrance?",
    "yes": "fight at the entrance",
@@ -400,7 +400,7 @@
     "Forgotten Tower"
    ],
    "title": "Forgotten Tower",
-   "tip": "Level 12 or more, with resistances, before the last floor.",
+   "tip": "Level 12 and resistances before the last floor.",
    "tipTag": "U",
    "question": "The Forgotten Tower: deep, with the Countess. Run it at this level?",
    "yes": "run it",
@@ -416,7 +416,7 @@
     "Cold Plains"
    ],
    "title": "Cold Plains waypoint",
-   "tip": "A lit waypoint is a shorter trip every time.",
+   "tip": "Lit waypoints make every trip shorter.",
    "tipTag": "S",
    "question": "Cold Plains waypoint lit: start trips here from now on?",
    "yes": "start trips here",
@@ -432,7 +432,7 @@
     "Stony Field"
    ],
    "title": "Stony Field waypoint",
-   "tip": "A lit waypoint is a shorter trip every time.",
+   "tip": "Lit waypoints make every trip shorter.",
    "tipTag": "S",
    "question": "Stony Field waypoint lit: start trips here from now on?",
    "yes": "start trips here",
@@ -448,7 +448,7 @@
     "Dark Wood"
    ],
    "title": "Dark Wood waypoint",
-   "tip": "A lit waypoint is a shorter trip every time.",
+   "tip": "Lit waypoints make every trip shorter.",
    "tipTag": "U",
    "question": "Dark Wood waypoint lit: start trips here from now on?",
    "yes": "start trips here",
@@ -464,7 +464,7 @@
     "Black Marsh"
    ],
    "title": "Black Marsh waypoint",
-   "tip": "A lit waypoint is a shorter trip every time.",
+   "tip": "Lit waypoints make every trip shorter.",
    "tipTag": "S",
    "question": "Black Marsh waypoint lit: start trips here from now on?",
    "yes": "start trips here",
@@ -480,7 +480,7 @@
     "Outer Cloister"
    ],
    "title": "Outer Cloister waypoint",
-   "tip": "A lit waypoint is a shorter trip every time.",
+   "tip": "Lit waypoints make every trip shorter.",
    "tipTag": "S",
    "question": "Outer Cloister waypoint lit: start trips here from now on?",
    "yes": "start trips here",
@@ -496,7 +496,7 @@
     "Jail Level 1"
    ],
    "title": "Jail Level 1 waypoint",
-   "tip": "A lit waypoint is a shorter trip every time.",
+   "tip": "Lit waypoints make every trip shorter.",
    "tipTag": "U",
    "question": "Jail waypoint lit: start trips here from now on?",
    "yes": "start trips here",
@@ -512,7 +512,7 @@
     "Inner Cloister"
    ],
    "title": "Inner Cloister waypoint",
-   "tip": "A lit waypoint is a shorter trip every time.",
+   "tip": "Lit waypoints make every trip shorter.",
    "tipTag": "U",
    "question": "Inner Cloister waypoint lit: start trips here from now on?",
    "yes": "start trips here",
@@ -528,7 +528,7 @@
     "Catacombs Level 2"
    ],
    "title": "Catacombs Level 2 waypoint",
-   "tip": "A lit waypoint is a shorter trip every time.",
+   "tip": "Lit waypoints make every trip shorter.",
    "tipTag": "U",
    "question": "Catacombs waypoint lit: start trips here from now on?",
    "yes": "start trips here",
@@ -560,7 +560,7 @@
     "rune"
    ],
    "title": "First rune",
-   "tip": "Runes are worth keeping for a recipe or a runeword.",
+   "tip": "Keep runes for a recipe or a runeword.",
    "tipTag": "S",
    "question": "First rune. Keep all runes?",
    "yes": "keep all runes",
@@ -576,7 +576,7 @@
     "unique"
    ],
    "title": "First unique",
-   "tip": "A unique is either good now or good in the stash; sell only the plainly useless.",
+   "tip": "Good now or good in the stash. Sell only the plainly useless.",
    "tipTag": "U",
    "question": "First unique item. Keep every unique?",
    "yes": "keep it",
@@ -592,7 +592,7 @@
     "set"
    ],
    "title": "First set item",
-   "tip": "A single set piece rarely beats a good rare, but the full set does.",
+   "tip": "One set piece rarely beats a good rare; the full set does.",
    "tipTag": "U",
    "question": "First set piece. Keep set items?",
    "yes": "keep it",
@@ -608,7 +608,7 @@
     "rare"
    ],
    "title": "First rare",
-   "tip": "Rares are rolled at identify; a scroll is cheap.",
+   "tip": "Rares are rolled at identify. A scroll is cheap.",
    "tipTag": "U",
    "question": "First rare item. Identify it right away?",
    "yes": "identify it",
@@ -634,7 +634,7 @@
     "Teleportation"
    ],
    "title": "Champion with notable mods",
-   "tip": "Extra Fast, Cursed and Lightning Enchanted decide most early deaths.",
+   "tip": "Extra Fast, Cursed and Lightning Enchanted cause most early deaths.",
    "tipTag": "U",
    "question": "This pack has dangerous mods. Fight it anyway?",
    "yes": "fight it",
@@ -650,7 +650,7 @@
     "*"
    ],
    "title": "First champion pack",
-   "tip": "Champions hit twice as hard and have more life; fight them with life to spare.",
+   "tip": "Champions hit hard and have more life. Fight with life to spare.",
    "tipTag": "S",
    "question": "First champion pack: fight it above 60 percent life?",
    "yes": "fight above 60 percent",
@@ -666,7 +666,7 @@
     "*"
    ],
    "title": "First death",
-   "tip": "A death is information: the Codex keeps the killer and the place.",
+   "tip": "The Codex keeps the killer and the place.",
    "tipTag": "U",
    "question": "First death. Avoid this killer until level 8?",
    "yes": "avoid it for now",
