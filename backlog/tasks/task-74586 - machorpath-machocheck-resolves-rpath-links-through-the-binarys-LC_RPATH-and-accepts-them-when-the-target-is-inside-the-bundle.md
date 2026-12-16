@@ -22,6 +22,7 @@ owns:
   - "release/machocheck/main_test.go"
 exclusive: []
 contracts: []
+evidence: "go test -count=1 ./release/machocheck (TestRpath, 8 cases); GOOS=windows go vet ./release/machocheck; gofmt clean; offline only"
 result: "merged-ready, not verified on the real Mac app (dry run 10 will show). machocheck resolves @rpath via the binary's LC_RPATH (@loader_path, @executable_path, absolute), accepts only a regular file inside the bundle root after symlink resolution; reasons: no LC_RPATH, not found, outside the bundle. @executable_path: the file's own dir for an executable, else Contents/MacOS of the nearest enclosing .app, else unresolved."
 ---
 
