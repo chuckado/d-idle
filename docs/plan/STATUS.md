@@ -358,14 +358,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ba083e553 12-16 12:23 `Merge agent/uiresp: Merge branch 'main' into uiresp` (uiresp)
 - 6411311a1 12-16 12:23 `Merge agent/uifreezeagents: Merge branch 'main' into uifreezeagents` (uifreezeagents)
+- 313a37a46 12-16 12:20 `Merge branch 'main' into uiresp` (-)
 - b857df920 12-16 12:20 `Merge branch 'main' into uifreezeagents` (-)
 - aa408f47b 12-16 12:19 `Merge agent/uiwords: Merge branch 'main' into uiwords` (uiwords)
 - 5230b2f85 12-16 12:17 `Merge branch 'main' into uiwords` (-)
 - 80f219a44 12-16 12:16 `Merge agent/board-20261216h: Merge branch 'main' into board-20261216h` (board-20261216h)
 - 202a7fdb1 12-16 12:15 `Merge branch 'main' into board-20261216h` (-)
+- d688d47e5 12-16 12:14 `Merge origin/main, keep branch card version` (-)
 - 1f10be8ee 12-16 12:05 `Merge agent/board-20261216g: Merge branch 'main' into board-20261216g` (board-20261216g)
-- a6915e537 12-16 12:05 `Merge agent/board-20261216f: Merge branch 'main' into board-20261216f` (board-20261216f)
-- 9b98494cc 12-16 12:03 `Merge branch 'main' into board-20261216g` (-)
-- 96356fa32 12-16 12:03 `Merge branch 'main' into board-20261216f` (-)
 <!-- statusgen:end -->
