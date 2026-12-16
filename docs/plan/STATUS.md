@@ -311,6 +311,7 @@
 | uiresp7 | proposed | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
 | uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
+| uigamedec | in-progress | - | `docs/decisions.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -368,6 +369,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bda98bc4c 12-16 14:38 `Merge agent/board-20261216q: Merge branch 'main' into board-20261216q` (board-20261216q)
+- baa9955a5 12-16 14:36 `Merge branch 'main' into board-20261216q` (-)
 - 277546d46 12-16 14:30 `Merge agent/uireplaybuild: Merge branch 'main' into uireplaybuild` (uireplaybuild)
 - 91b168c58 12-16 14:30 `Merge agent/mercfieldsapi: Merge branch 'main' into mercfieldsapi` (mercfieldsapi)
 - fa1f25697 12-16 14:28 `Merge branch 'main' into uireplaybuild` (-)
@@ -376,6 +379,4 @@
 - 031e71bb6 12-16 14:21 `Merge branch 'main' into mercfieldsapi` (-)
 - bb3a9aa08 12-16 14:18 `Merge agent/board-20261216p: Merge branch 'main' into board-20261216p` (board-20261216p)
 - fd00f8be0 12-16 14:18 `Merge agent/uirow20: Merge branch 'main' into uirow20` (uirow20)
-- cd0bb6ed8 12-16 14:16 `Merge branch 'main' into board-20261216p` (-)
-- 850e51327 12-16 14:16 `Merge branch 'main' into uirow20` (-)
 <!-- statusgen:end -->
