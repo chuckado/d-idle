@@ -3,6 +3,7 @@ package bot
 import (
 	"strings"
 	"sync"
+	"time"
 
 	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/d2"
@@ -42,7 +43,13 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 				rt.r.e.Log.Warn("act gate row missing: the board will not start the boss by itself", "quest", q.ID, "err", why)
 			}
 		} else {
-			for _, g := range row.Short(rt.actHero(s, q.Boss)) {
+			h := rt.actHero(s, q.Boss)
+			gs := row.Short(h)
+			if rt.atWall(q.ID, row, gs, s) {
+				row = row.Relieved()
+				gs = row.Short(h)
+			}
+			for _, g := range gs {
 				short = append(short, questboard.Reason{Code: g.Code, Text: g.Text})
 			}
 		}
@@ -67,6 +74,41 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 			rt.explain[k] = rd.WithShort(short)
 		}
 	}
+}
+
+// atWall reports that the hero has stood at the level gate, short of other items and out of gold, for the row's wall minutes
+// (data: plandata ActWall). The start of the stand is kept in gateSeen under "wall/<quest>" and cleared when any condition
+// breaks. Once true it stays true while the stand lasts, so the relieved row is what the board reads from then on.
+// Callers hold rt.mu.
+func (rt *boardRT) atWall(quest string, row plandata.ActGate, short []plandata.ActShort, s *d2.Snapshot) bool {
+	key := "wall/" + quest
+	gold, _ := releaseWake(s)
+	stuck := row.Wall.Minutes > 0 && len(short) > 0 && gold <= row.Wall.GoldBelow
+	for _, g := range short {
+		stuck = stuck && g.Code != "gate_level"
+	}
+	if !stuck {
+		delete(rt.gateSeen, key)
+		delete(rt.gateSeen, key+"/logged")
+		return false
+	}
+	now := rt.r.e.Clock.Now()
+	if rt.gateSeen == nil {
+		rt.gateSeen = map[string]string{}
+	}
+	since, err := time.Parse(time.RFC3339Nano, rt.gateSeen[key])
+	if err != nil {
+		rt.gateSeen[key] = now.Format(time.RFC3339Nano)
+		return false
+	}
+	if now.Sub(since) < time.Duration(row.Wall.Minutes)*time.Minute {
+		return false
+	}
+	if rt.gateSeen[key+"/logged"] == "" {
+		rt.gateSeen[key+"/logged"] = "1"
+		rt.r.e.Log.Info("act gate wall: lowering the potion floor and dropping the body-armour item", "quest", quest, "minutes", row.Wall.Minutes, "gold", gold, "potions", row.Wall.Potions)
+	}
+	return true
 }
 
 // gateOverWall lifts a margin wall on the chunks of an act boss quest whose act gate row the hero meets (knob

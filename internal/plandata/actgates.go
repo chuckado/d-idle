@@ -27,11 +27,35 @@ type ActGate struct {
 	NoRetreatLevelMerc int  `json:"noRetreatLevelMerc,omitempty"`
 	// Provisional marks a row whose level is a hypothesis (tag U), not a measurement: the arena card that measures it replaces the row.
 	Provisional bool `json:"provisional,omitempty"`
+	// Wall is the relief after the hero has stood at the level gate, short of kit and out of gold, for a while (filled from the
+	// difficulty's default wall when the row has none). Zero Minutes: no relief.
+	Wall ActWall `json:"wall,omitempty"`
+}
+
+// ActWall changes the gate, not the hero, after Minutes game minutes with the level met and the rest unmet while gold is
+// at most GoldBelow: the potion floor drops to Potions and the body-armour item is dropped when Torso is false. U: the values
+// are a first guess (docs/probes/earned-andariel-treatment-2026-12-16.md proposal 5).
+type ActWall struct {
+	Minutes   int  `json:"minutes"`
+	GoldBelow int  `json:"goldBelow"`
+	Potions   int  `json:"potions"`
+	Torso     bool `json:"torso"`
+}
+
+// Relieved returns the row with the wall relief applied; a row without a wall is returned unchanged.
+func (g ActGate) Relieved() ActGate {
+	if g.Wall.Minutes <= 0 {
+		return g
+	}
+	g.Potions = min(g.Potions, g.Wall.Potions)
+	g.Torso = g.Torso && g.Wall.Torso
+	return g
 }
 
 type actGateDiff struct {
 	Archetypes map[string]ActGate `json:"archetypes"`
 	Classes    map[string]ActGate `json:"classes"`
+	Wall       ActWall            `json:"wall"`
 }
 
 type actGateFile struct {
@@ -70,6 +94,9 @@ func actGateParse(b []byte, gate, diff, archetype, class string) (ActGate, error
 		return ActGate{}, fmt.Errorf("plandata: act gate %q has no row for difficulty %q", gate, diff)
 	}
 	if r, ok := d.Classes[strings.ToLower(class)]; ok {
+		if r.Wall.Minutes == 0 {
+			r.Wall = d.Wall
+		}
 		return r, r.check(gate, class)
 	}
 	r, ok := d.Archetypes[archetype]
@@ -81,6 +108,9 @@ func actGateParse(b []byte, gate, diff, archetype, class string) (ActGate, error
 		sort.Strings(names)
 		return ActGate{}, fmt.Errorf("plandata: act gate %q has no row for archetype %q (class %q; have %v)", gate, archetype, class, names)
 	}
+	if r.Wall.Minutes == 0 {
+		r.Wall = d.Wall
+	}
 	return r, r.check(gate, archetype)
 }
 
@@ -90,6 +120,9 @@ func (r ActGate) check(gate, who string) error {
 	}
 	if r.RequiresRetreat && (r.NoRetreatLevelMerc < r.LevelMerc || r.NoRetreatLevel < r.Level || r.NoRetreatLevelMerc > r.NoRetreatLevel) {
 		return fmt.Errorf("plandata: act gate %q row %q needs the retreat but has no consistent no-retreat levels: %+v", gate, who, r)
+	}
+	if w := r.Wall; w.Minutes < 0 || w.GoldBelow < 0 || w.Potions < 0 || w.Potions > r.Potions {
+		return fmt.Errorf("plandata: act gate %q row %q has an inconsistent wall: %+v", gate, who, w)
 	}
 	return nil
 }
