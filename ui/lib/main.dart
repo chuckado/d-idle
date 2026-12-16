@@ -96,7 +96,7 @@ Future<void> main(List<String> args) async {
   final force = int.tryParse(env['SHOT_FORCE_MS'] ?? '');
   if (out != null && out.isNotEmpty && force != null) {
     Future<void>.delayed(Duration(milliseconds: force), () async {
-      await shoot(out);
+      await shoot(out, settle: false);
       exit(0);
     });
   } else if (out != null && out.isNotEmpty) {
