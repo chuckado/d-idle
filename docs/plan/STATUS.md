@@ -303,6 +303,7 @@
 | board20261216m | in-progress | - | `backlog/tasks` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
 | lanesuptty | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
+| lanesupreset | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -360,6 +361,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- afb10389d 12-16 13:38 `Merge agent/lanesupreset: lanesupreset: supervise.sh reset for a stuck rate limit` (lanesupreset)
 - 701b11acb 12-16 13:20 `Merge agent/lanesuptty: Merge branch 'main' into lanesuptty` (lanesuptty)
 - 637a48fb5 12-16 13:20 `Merge agent/uireplaychar: Merge branch 'main' into uireplaychar` (uireplaychar)
 - 4689f6e17 12-16 13:20 `Merge agent/uibuilds: Merge branch 'main' into uibuilds` (uibuilds)
@@ -369,5 +371,4 @@
 - 75735207d 12-16 13:15 `Merge agent/board-20261216n: Merge branch 'main' into board-20261216n` (board-20261216n)
 - cc1f2d011 12-16 13:15 `Merge agent/board-20261216m: Merge branch 'main' into board-20261216m` (board-20261216m)
 - 88c81d62e 12-16 13:13 `Merge branch 'main' into board-20261216n` (-)
-- 700afce88 12-16 13:13 `Merge branch 'main' into board-20261216m` (-)
 <!-- statusgen:end -->
