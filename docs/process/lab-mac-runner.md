@@ -2,6 +2,8 @@
 
 > status: design decided (owner, 2026-12-15, all defaults); scripts built and tested offline (card runnerscripts, TASK-74579), hardened after an independent review (card runnerharden, TASK-74581), NOT run on the lab Mac. Deliverable 1 of 4; the others are the label check `tools/ci/runner_labels.py` (TASK-74574), the setup and remove scripts (section 6), and the YAML patch doc (TASK-74577).
 
+> What runs today is the quick runner, not the hardened scripts: see "What actually runs today" after the owner decisions.
+
 Tags. V: read by the author on 2026-12-15 in the cited page or file. U: not verified. Every statement about the lab Mac itself is U unless it cites a repo file: nobody has looked at the machine for this card. Sources are the links `[Sn]` (list at the end). Names: "the lab Mac" is the machine, `RUNNER_HOST` its ssh alias (a parameter, never written down), `ghrunner` the new runner user, "the lab account" the existing macOS account that the lab tooling (`tools/labmac.sh`, labrun) uses, "the head box" the machine the coordinator runs on.
 
 ## Decisions for the owner: DECIDED (owner, 2026-12-15, all defaults)
@@ -13,6 +15,29 @@ The owner chose the default of all five on 2026-12-15. The text below is kept as
 3. **Block the runner user from the LAN?** DECIDED: yes, a pf rule that drops traffic from the `ghrunner` uid to private address ranges, except the DNS resolver. Whether pf `user` matching works on the lab Mac's macOS is U; if the verification step fails, the fallback is to accept the risk and record it, not to move the Mac to another VLAN (that would break the lab).
 4. **Tighten the lab account's home to mode 0700?** DECIDED: yes (`install --tighten-lab-home LAB_USER`). New macOS users are in group `staff`; if the lab account's home is group-readable (U), `ghrunner` can read the lab's code, game data and anything not in a 0700 subfolder.
 5. **LaunchDaemon or LaunchAgent?** DECIDED: a root-owned LaunchDaemon that runs the job as `ghrunner` without a login session. The build is ad-hoc signed (`CODE_SIGN_IDENTITY = "-"` in `ui/macos/Runner.xcodeproj`, V), so it should need no keychain or GUI session (U until the first dry run). Fallback if `flutter build macos` fails headless: GitHub's own LaunchAgent (`svc.sh`) with auto-login of `ghrunner`, which costs a logged-in session on the console.
+
+## What actually runs today
+
+Reported by the coordinator on 2026-12-15, who did the setup; not VERIFIED LIVE by the author of this section (U). The 0.1.10 release `ui-mac` job ran on the lab Mac with a quick runner, not the hardened scripts (section 6): dry run 12 showed the UI is in the tars, and tag `didle-v0.1.10` run 49714446105 used it. The hardened scripts (`tools/lab-mac-runner-setup.sh`, `tools/lab-mac-runner-remove.sh`) remain the upgrade path, after a second independent review pass.
+
+What is set up (reported):
+- Standard user `ghrunner`; runner v2.339.0, archive sha256-pinned; label `labmac`.
+- CocoaPods 1.11.3 installed in that user's gem directory.
+- Started by hand with `PATH=~ghrunner/.gem/bin:/usr/bin:/bin:/usr/sbin:/sbin` and `GEM_HOME=~ghrunner/.gem`.
+- Persistent (not ephemeral). No pf rule, no JIT config. The lab account's home was tightened to 0700 (decision 4 above).
+
+What the quick path lacks against the threat model (section 2, designs in sections 3.1 and 3.5): it is not ephemeral and not armed on demand, so a registered runner waits between releases; it has no JIT config (3.9); it has no pf block of the LAN (3.5); and it is not a LaunchDaemon (3.4). Treat the lab Mac as exposed to anything that can target the `labmac` label until the hardened path replaces it.
+
+Start, stop, check, restart (all by hand, run as `ghrunner` from its runner directory; exact commands not captured here, U):
+- Start: in a subshell with `trap '' HUP`, run the runner's `run.sh` with the PATH and GEM_HOME above, output to a log file.
+- Stop: end that runner process by its own pid; no `pkill`.
+- Check: `gh api repos/<owner>/<repo>/actions/runners` should list the runner as `online` with label `labmac`.
+- After a lab Mac reboot the runner is gone; start it again by hand. A LaunchDaemon that does this is the separate card `runnerlaunchd` (proposal only).
+
+Incidents on 2026-12-15 (reported):
+1. `nohup` without a console fails on macOS. Use a subshell with `trap '' HUP`.
+2. `sysadminctl -home` does not create the home directory. Create it yourself.
+3. A 0700 lab-account home breaks `sudo -u ghrunner ...` run from inside it. `cd /` first.
 
 ## 1. Why only `ui-mac`
 
