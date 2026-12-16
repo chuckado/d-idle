@@ -1,10 +1,13 @@
 ---
 id: TASK-74685
-title: 'deathsum: what kills the Paladin before Andariel (death analysis doc from the new death fields)'
-status: Proposed
+title: >-
+  deathsum: what kills the Paladin before Andariel (death analysis doc from the
+  new death fields)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:12:00Z'
+updated_date: '2026-12-16T21:33:00Z'
 labels:
   - docs
   - research

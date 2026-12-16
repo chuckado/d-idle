@@ -303,7 +303,6 @@
 | uibuildsload | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
 | uiscrollcompact | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
 | board20261216w | in-progress | - | `backlog/tasks` | - |
-| deathsum | proposed | - | `docs/probes/deathsum-2026-12-16.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -361,6 +360,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 64b05ec3f 12-16 16:33 `Merge agent/uibuildsload: Merge branch 'main' into uibuildsload` (uibuildsload)
+- 62b1db551 12-16 16:31 `Merge branch 'main' into uibuildsload` (-)
 - 6fac7ec24 12-16 16:25 `Merge agent/deathsum: Merge branch 'main' into deathsum` (deathsum)
 - edfccd6f5 12-16 16:23 `Merge branch 'main' into deathsum` (-)
 - ec57a5c1a 12-16 16:21 `Merge agent/uiresp9: Merge branch 'main' into uiresp9` (uiresp9)
@@ -369,6 +370,4 @@
 - 6fa273da2 12-16 16:19 `Merge branch 'main' into uiskilltabs` (-)
 - be240e229 12-16 16:18 `Merge agent/board-20261216w: Merge branch 'main' into board-20261216w` (board-20261216w)
 - 641876fd1 12-16 16:18 `Merge agent/panelcapture: Merge branch 'main' into panelcapture` (panelcapture)
-- 1438b7335 12-16 16:17 `Merge branch 'main' into board-20261216w` (-)
-- 8c2b13a5c 12-16 16:17 `Merge branch 'main' into panelcapture` (-)
 <!-- statusgen:end -->
