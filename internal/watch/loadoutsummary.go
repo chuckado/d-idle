@@ -16,11 +16,6 @@ func withSummary(v LoadoutView) LoadoutView {
 }
 
 func loadoutSummary(v LoadoutView) []string {
-	class := strings.ToLower(strings.TrimSpace(v.Class))
-	who := "Your hero"
-	if class != "" {
-		who = "Your " + strings.ToUpper(class[:1]) + class[1:]
-	}
 	var cast, support, move, later []string
 	add := func(l []string, n string) []string {
 		for _, x := range l {
@@ -45,28 +40,28 @@ func loadoutSummary(v LoadoutView) []string {
 	}
 	var out []string
 	if len(cast) == 0 {
-		out = append(out, who+" fights with its plain attack.")
+		out = append(out, "Fights with its plain attack.")
 	} else {
-		out = append(out, who+" fights with "+joinWords(cast)+".")
+		out = append(out, "Fights with "+joinWords(cast)+".")
 	}
 	if len(support) > 0 {
-		out = append(out, "It keeps "+joinWords(support)+" running to help while it fights.")
+		out = append(out, "Auras: "+joinWords(support)+".")
 	}
 	if len(move) > 0 {
-		out = append(out, "To get around it uses "+joinWords(move)+".")
+		out = append(out, "Moves with "+joinWords(move)+".")
 	}
 	if len(later) > 0 {
-		out = append(out, "Not learned yet: "+joinWords(later)+". The list uses them as soon as the hero has them.")
+		out = append(out, "Not learned yet: "+joinWords(later)+".")
 	}
 	switch {
 	case v.Ceiling != "":
 		out = append(out, v.Ceiling)
 	case v.Follow == "" || v.Origin == "own":
-		out = append(out, "This is your own list.")
+		out = append(out, "Your own list.")
 	case v.Origin == "auto":
-		out = append(out, "The list picks itself as the hero learns skills.")
+		out = append(out, "The list follows new skills.")
 	default:
-		out = append(out, "This is the ready-made list for your class. Open Advanced to make it your own.")
+		out = append(out, "Ready-made list; Advanced makes it yours.")
 	}
 	if v.Survival != "" {
 		out = append(out, v.Survival)
