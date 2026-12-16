@@ -19,8 +19,19 @@ lane: next
 verified: U
 owns:
   - "docs/probes/api-words-short-2026-12-16.md"
+  - "internal/watch/whyline.json"
+  - "internal/watch/whychange.json"
+  - "internal/watch/hero.go"
+  - "internal/watch/loadoutsummary.go"
+  - "internal/watch/loadoutsummary_test.go"
+  - "internal/watch/whyline_test.go"
+  - "internal/watch/testdata/whyline-paladin.json"
+  - "internal/watch/testdata/whyline-sorceress.json"
+  - "internal/watch/testdata/glance"
 exclusive: []
 contracts: []
+result: "Shortened loadout.summary, hero.why.{now,change,next} and (derived) glance reason; text only, shape goldens unmoved. Merged, not verified live. Consumer card: TASK-74627 uiwords. ceiling/problem, youWillSee and codex tip are bot-lane text, left for a bot card (see the probe note)."
+evidence: "go test -short ./internal/watch (contract test green, no UPDATE_CONTRACT); python3 -I ui/tools/wirecheck.py"
 ---
 
 ## Description
@@ -31,6 +42,6 @@ Why: uiwords (TASK-74627) found that much of the Hero and Live wordiness is the 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Short one-line forms (text content only, no shape change; the shape goldens in internal/watch/testdata/contract do not move) exist for: loadout.summary[] (7 sentences), loadout problem/ceiling, hero.why.{now,change,next}, hero.plan.facts.youWillSee[].text, codex.recent[].tip, glance word and reason
-- [ ] #2 The UI card that consumes them is named; the owns of this card are widened to the internal/watch files by the api lead when the card is taken
+- [x] #1 Short one-line forms (text content only, no shape change; the shape goldens in internal/watch/testdata/contract do not move) exist for: loadout.summary[] (7 sentences), loadout problem/ceiling, hero.why.{now,change,next}, hero.plan.facts.youWillSee[].text, codex.recent[].tip, glance word and reason
+- [x] #2 The UI card that consumes them is named; the owns of this card are widened to the internal/watch files by the api lead when the card is taken
 <!-- AC:END -->

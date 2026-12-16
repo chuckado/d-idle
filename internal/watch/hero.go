@@ -271,9 +271,9 @@ func (h *Hub) heroWhy(v HeroView) HeroWhy {
 	case len(v.Queue) > 0:
 		w.Next = "Next: " + v.Queue[0] + "."
 	case v.Goal != nil && v.Goal.LeftMin != nil:
-		w.Next = fmt.Sprintf("After this order (about %d min left) the plan takes over again.", *v.Goal.LeftMin)
+		w.Next = fmt.Sprintf("Then the plan again (about %d min left).", *v.Goal.LeftMin)
 	case v.Goal == nil:
-		w.Next = "No order from you: the hero follows its own plan."
+		w.Next = "No order: following its plan."
 	}
 	return w
 }

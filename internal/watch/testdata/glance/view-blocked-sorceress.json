@@ -49,15 +49,15 @@
   "sentence": {
     "margin": "risky",
     "place": "Cold Plains",
-    "reason": "Fighting in Cold Plains, my life is 72%",
+    "reason": "Fighting in Cold Plains, life 72%",
     "tone": "warn",
     "uptime": "",
     "voice": "",
     "why": {
-      "change": "Life under my retreat line sends me to town; an order from you ends the fight sooner.",
+      "change": "Life under my line sends me to town; your order ends it.",
       "code": "fight",
-      "next": "No order from you: the hero follows its own plan.",
-      "now": "Fighting in Cold Plains, my life is 72%."
+      "next": "No order: following its plan.",
+      "now": "Fighting in Cold Plains, life 72%."
     },
     "word": "Waiting"
   },
