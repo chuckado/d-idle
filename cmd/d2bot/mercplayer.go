@@ -63,7 +63,11 @@ func (w *mercWire) playerInputs() (merc.Inputs, bool) {
 	w.mu.Lock()
 	quote := w.quoteFor(st.Level)
 	w.mu.Unlock()
-	return merc.Inputs{State: st, Ctx: c, Quote: quote}, true
+	in := merc.Inputs{State: st, Ctx: c, Quote: quote}
+	if u := d2.FindMerc(s); u.Present {
+		in.Name = u.Name // the same source as the loadout line; life stays unread (only a percent exists)
+	}
+	return in, true
 }
 
 // runPlayerRevive runs the queued request in town: the existing revive step decides and pays.

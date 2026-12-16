@@ -24,6 +24,8 @@ owns:
   - "docs/merc-revive.md"
 exclusive: []
 contracts: []
+result: "merged, not verified live. name and level are sent; life and maxLife are in the shape but never filled (only a percent is read, U)"
+evidence: "go vet + go test -p 1 ./internal/merc; go test -short ./cmd/d2bot on the worker host; owns not widened"
 ---
 
 ## Description
@@ -34,7 +36,7 @@ Why: the Flutter Hero panel (uimercwords, TASK-74639) shows one merc line 'Rogue
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 merc.PlayerView (GET /api/merc, schema watch.merc/1) gains the additive fields name, level, life and maxLife, filled from the hero and merc reading that playerInputs() already has (the same source as the loadout line 'Mercenary: Rogue Scout, level 9, dead'); absent or unread values are omitted (omitempty), the existing fields do not change
-- [ ] #2 Unit test with a fake reading for alive, dead and none; two classes of merc (Rogue and Desert Mercenary or Iron Wolf) so the name is not hard-coded
-- [ ] #3 docs/merc-revive.md lists the new fields
+- [x] #1 merc.PlayerView (GET /api/merc, schema watch.merc/1) gains the additive fields name, level, life and maxLife, filled from the hero and merc reading that playerInputs() already has (the same source as the loadout line 'Mercenary: Rogue Scout, level 9, dead'); absent or unread values are omitted (omitempty), the existing fields do not change
+- [x] #2 Unit test with a fake reading for alive, dead and none; two classes of merc (Rogue and Desert Mercenary or Iron Wolf) so the name is not hard-coded
+- [x] #3 docs/merc-revive.md lists the new fields
 <!-- AC:END -->

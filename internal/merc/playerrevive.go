@@ -51,8 +51,15 @@ type PlayerRequest struct {
 
 // PlayerView is the reply of GET /api/merc.
 type PlayerView struct {
-	Schema  string         `json:"schema"`
-	State   string         `json:"state"` // alive, dead or none (no merc hired, or not read yet)
+	Schema string `json:"schema"`
+	State  string `json:"state"` // alive, dead or none (no merc hired, or not read yet)
+	// Name, Level, Life and MaxLife are additive (card mercfieldsbot); each is left out when not read. Name is the unit's
+	// own name (U live: it may be empty, the page then shows the kind it already knows). Life and MaxLife stay out until a
+	// reading carries absolute life (U: today only a percent is read, MercState.LifePct).
+	Name    string         `json:"name,omitempty"`
+	Level   int            `json:"level,omitempty"`
+	Life    int            `json:"life,omitempty"`
+	MaxLife int            `json:"maxLife,omitempty"`
 	Price   int            `json:"price"`
 	Gold    int            `json:"gold"`
 	Need    int            `json:"need"` // the policy's bar: price x the revive multiple plus the revive reserve
@@ -88,6 +95,9 @@ type Inputs struct {
 	State MercState
 	Ctx   Ctx
 	Quote int // the real revive quote when one was read, else 0 (the formula estimate)
+	// Name, Life and MaxLife are shown on the view as read; 0 or "" means not read.
+	Name          string
+	Life, MaxLife int
 }
 
 // verdict says whether a revive could start now and, when not, the reason for the button.
@@ -132,6 +142,12 @@ func stateWord(s MercState) string {
 func (p *PlayerRevive) View(in Inputs) PlayerView {
 	ok, price, need, why := verdict(in)
 	v := PlayerView{Schema: ViewSchema, State: stateWord(in.State), Price: price, Gold: in.Ctx.Gold, Need: need}
+	if v.State != "none" {
+		v.Name, v.Level = in.Name, max(in.State.Level, 0)
+		if in.MaxLife > 0 && in.Life >= 0 && in.Life <= in.MaxLife {
+			v.Life, v.MaxLife = in.Life, in.MaxLife
+		}
+	}
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.req != nil {

@@ -1,6 +1,7 @@
 package merc
 
 import (
+	"encoding/json"
 	"errors"
 	"strconv"
 	"strings"
@@ -165,5 +166,37 @@ func TestPlayerReviveCancelPostponeAndNoCooldownForGold(t *testing.T) {
 	p.Finish(false, "gold", false) // gold is not a failure of the trip: no cooldown
 	if _, err := p.Request(in); err != nil {
 		t.Errorf("cooldown after a gold refusal: %v", err)
+	}
+}
+
+func TestPlayerViewCarriesNameLevelAndLife(t *testing.T) {
+	p, _ := newPR()
+	for _, k := range []struct {
+		name  string
+		class int
+	}{{"Greiz", ClassRogue}, {"Pratham", ClassDesert}, {"Kaelan", ClassIronWolf}} {
+		for state, st := range map[string]MercState{
+			"alive": {Known: true, Owned: true, Alive: true, Level: 12, Class: k.class},
+			"dead":  {Known: true, Owned: true, Level: 12, Class: k.class},
+		} {
+			in := reviveInputs("Sorceress", 10, 9999)
+			in.State, in.Name = st, k.name
+			in.Life, in.MaxLife = 150, 200
+			v := p.View(in)
+			if v.State != state || v.Name != k.name || v.Level != 12 || v.Life != 150 || v.MaxLife != 200 {
+				t.Errorf("%d %s: %+v", k.class, state, v)
+			}
+			in.Life, in.MaxLife = 0, 0 // not read: left out
+			if v = p.View(in); v.Life != 0 || v.MaxLife != 0 || v.Name != k.name {
+				t.Errorf("%d %s unread life: %+v", k.class, state, v)
+			}
+		}
+	}
+	in := reviveInputs("Sorceress", 10, 9999)
+	in.State, in.Name = MercState{Known: true}, "Ghost"
+	v := p.View(in)
+	b, _ := json.Marshal(v)
+	if v.Name != "" || v.Level != 0 || strings.Contains(string(b), `"name"`) || strings.Contains(string(b), `"life"`) {
+		t.Errorf("none: %s", b)
 	}
 }
