@@ -968,6 +968,7 @@ release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
+release/macos/ffmpeg.manifest  credit-runner  ffmpegcomment
 release/release.json  credit-runner  rel017main
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci

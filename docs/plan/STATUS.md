@@ -300,6 +300,7 @@
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | earnedtreat | proposed | - | `docs/probes/earned-andariel-treatment-2026-12-16.md` | - |
+| ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -357,6 +358,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3f0cc0113 12-15 23:35 `Merge agent/ffmpegcomment: Merge branch 'main' into ffmpegcomment` (ffmpegcomment)
+- 91992d9a0 12-15 23:33 `Merge branch 'main' into ffmpegcomment` (-)
 - 80c71ba49 12-15 23:33 `Merge agent/earnedtreat: Merge branch 'main' into earnedtreat` (earnedtreat)
 - d5cce77ad 12-15 23:32 `Merge branch 'main' into earnedtreat` (-)
 - a7857b94b 12-15 23:16 `Merge agent/runnertoday: Merge branch 'main' into runnertoday` (runnertoday)
@@ -365,6 +368,4 @@
 - 975d02579 12-15 22:29 `Merge agent/rel0110: Merge branch 'main' into rel0110` (rel0110)
 - 00e7636a8 12-15 22:27 `Merge branch 'main' into rel0110` (-)
 - 1f98fa265 12-15 21:59 `Merge agent/machorpath2: machorpath2: machocheck also resolves @rpath through the app main executable's rpaths` (machorpath2)
-- 6924b01e6 12-15 21:26 `Merge agent/machofat: Merge branch 'main' into machofat` (machofat)
-- b773def37 12-15 21:25 `Merge branch 'main' into machofat` (-)
 <!-- statusgen:end -->
