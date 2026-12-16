@@ -1,10 +1,13 @@
 ---
 id: TASK-74585
-title: 'uiarm64: the CI Mac UI build is arm64 only so machocheck accepts the app in the darwin bundle (patch text)'
-status: Proposed
+title: >-
+  uiarm64: the CI Mac UI build is arm64 only so machocheck accepts the app in
+  the darwin bundle (patch text)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T01:27:00Z'
+updated_date: '2026-12-16T01:52:00Z'
 labels:
   - docs
   - research
