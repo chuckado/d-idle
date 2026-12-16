@@ -26,6 +26,7 @@ owns:
   - "ui/lib/panels/whyline.dart"
   - "ui/lib/panels/section_bits.dart"
   - "ui/test/"
+  - "ui/.gitignore"
 exclusive: []
 contracts: []
 result: "merged, not verified live. Hero page 39 -> 32 text rows (rendered, recorded real-bot replies), 7 explanation sentences gone or behind expand controls (Why, About this build, More, Tips); Hero sheet follows the game's character screen (Experience, Next Level, Strength..Energy, Defense, Damage, Life, Mana, Fire/Cold/Lightning/Poison, Gold). Live: Since you left shows one headline, Merc note and Str line dropped from Live, Res/Progress/level lines shortened. Linux goldens regenerated for the 5 golden tests; macOS goldens need the lab Mac. Wire wording left for the api lane is in the report."
