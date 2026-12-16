@@ -1,0 +1,35 @@
+---
+id: TASK-74612
+title: 'levelwall: why clvl 17 to 18 takes 500 to 1500 game minutes, xp per minute by zone (research)'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-16T16:15:00Z'
+labels:
+  - docs
+  - research
+  - lane-bot
+milestone: m-16
+dependencies: []
+priority: medium
+ordinal: 68863000
+card: "levelwall"
+branch: agent/levelwall
+lane: next
+verified: U
+owns:
+  - "docs/probes/levelwall-2026-12-16.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Consumer: a zone-choice data card to be filed from this doc. Why: Source: docs/probes/earned-andariel-treatment-2026-12-16.md. Goal: Act 1 reads 8 of 10 earned Andariel kills per class on the shipping engine (decisions.md 2026-12-14 order of work). clvl 17 to 18 took 984, 685, 492, 1492 and 855 game minutes on five seeds; the 6100 VOID is partly this wall. Run dirs under the night-2026-12-16.run1 cache folder of the worker host.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 doc gives xp per game minute by zone at clvl 17 and 18 from the run dirs and areaxp data, tags V/U, and a zone-choice recommendation
+<!-- AC:END -->
