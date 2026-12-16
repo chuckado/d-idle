@@ -300,7 +300,7 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/uiresp4_vault_test.dart`<br>`ui/test/goldens/linux/vault_grid.png`<br>`ui/test/goldens/linux/vault_tabs_grid.png`<br>`ui/test/goldens/linux/vault_tooltip_rare.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_tabs_grid.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
-| uiresp5 | queued | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
+| uiresp5 | queued | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart`<br>`ui/test/uiresp5_video_test.dart` | - |
 | uiresp6 | proposed | - | `ui/lib/layout/panel_zoom.dart` | - |
 | uiresp7 | queued | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
 | uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
@@ -364,6 +364,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- db9596469 12-16 15:51 `Merge agent/uiresp5: Merge branch 'main' into uiresp5` (uiresp5)
+- 7e7c4a9cf 12-16 15:48 `Merge branch 'main' into uiresp5` (-)
 - 2295ff61e 12-16 15:44 `Merge agent/board-20261216v: Merge branch 'main' into board-20261216v` (board-20261216v)
 - babe51287 12-16 15:42 `Merge branch 'main' into board-20261216v` (-)
 - b88f340d0 12-16 15:42 `Merge agent/board-20261216u: Merge branch 'main' into board-20261216u` (board-20261216u)
@@ -372,6 +374,4 @@
 - bfb34c93c 12-16 15:39 `Merge branch 'main' into board-20261216t` (-)
 - 71d2f439a 12-16 15:33 `Merge agent/skilltabapi: Merge branch 'main' into skilltabapi` (skilltabapi)
 - 7edfec48e 12-16 15:31 `Merge branch 'main' into skilltabapi` (-)
-- 4d1d1f25f 12-16 15:31 `Merge agent/skilltabsrc: Merge branch 'main' into skilltabsrc` (skilltabsrc)
-- 4873e0656 12-16 15:29 `Merge branch 'main' into skilltabsrc` (-)
 <!-- statusgen:end -->
