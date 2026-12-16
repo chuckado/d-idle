@@ -1150,7 +1150,6 @@ ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
 ui/lib/panels/characters.dart  credit-runner  uirespsections
-ui/lib/panels/hero_panel.dart  credit-runner  uiarthero
 ui/lib/panels/journal.dart  credit-runner  uirespsections
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
@@ -1170,7 +1169,6 @@ ui/macos/  credit-runner  uirc
 ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uirc
-ui/test  credit-runner  uiarthero
 ui/test  credit-runner  uirespsections
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
