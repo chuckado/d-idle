@@ -105,22 +105,19 @@ void main() {
   ) async {
     await pump(t, ProgressView.from(fx('history'), fx('points')));
     expect(
-      find.text('Progress: 3100 experience, 1 level in the last 10 minutes'),
+      find.text('Last 10 min: +3100 experience, +1 level'),
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('sparkline')), findsOneWidget);
     expect(find.byType(CustomPaint), findsWidgets);
-    expect(
-      find.text(
-        'Str 38   Dex 25   Vit 30   Energy 22   To spend: 5 stat, 1 skill',
-      ),
-      findsOneWidget,
-    );
+    // The attributes live on the Hero page; here only the points to spend.
+    expect(find.text('Stat points 5   Skill points 1'), findsOneWidget);
+    expect(find.textContaining('Str '), findsNothing);
   });
 
   testWidgets('too little history says so and draws no line', (t) async {
     await pump(t, ProgressView.from({'samples': []}, null), hero: false);
-    expect(find.text('Progress: not enough history yet'), findsOneWidget);
+    expect(find.text('No history yet'), findsOneWidget);
     expect(find.byKey(const ValueKey('hero-stats')), findsNothing);
   });
 
@@ -131,10 +128,7 @@ void main() {
     l.hero = HeroStatus({...fx('hero'), 'xpPerHour': 77866.4});
     l.notifyListeners();
     await t.pump();
-    expect(
-      find.text('Progress: not enough history yet; 77866 experience per hour'),
-      findsOneWidget,
-    );
+    expect(find.text('No history yet   77866 xp/h'), findsOneWidget);
   });
 
   test('level progress: null stays null, hero fills the gaps', () {
@@ -172,18 +166,14 @@ void main() {
           },
         }, null),
       ),
-      'Level 17 to 18: 16% done, about 1 h 33 min to go. '
-      'experience rate building up. 0 gold per hour.',
+      'Next level 16%, 1 h 33 min left   0 gold/h',
     );
   });
 
   testWidgets('the level line shows next to the sparkline', (t) async {
     await pump(t, ProgressView.from(fx('history'), fx('points')));
     expect(
-      find.text(
-        'Level 7 to 8: 62% done, about 25 min to go. '
-        '12400 experience per hour. 2100 gold per hour.',
-      ),
+      find.text('Next level 62%, 25 min left   12400 xp/h   2100 gold/h'),
       findsOneWidget,
     );
   });

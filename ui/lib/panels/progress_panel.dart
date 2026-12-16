@@ -20,33 +20,28 @@ class ProgressPanel extends StatelessWidget {
     builder: (c, _) => _body(c),
   );
 
+  /// "Last 30 min: +1234 experience, +1 level".
   static String summary(ProgressView v) => !v.hasSeries
-      ? 'Progress: not enough history yet'
-      : 'Progress: ${v.gained} experience'
-            '${v.levelsGained > 0 ? ', ${v.levelsGained} level${v.levelsGained == 1 ? '' : 's'}' : ''}'
-            ' in the last ${v.spanMinutes.round()} minutes';
+      ? 'No history yet'
+      : 'Last ${v.spanMinutes.round()} min: +${v.gained} experience'
+            '${v.levelsGained > 0 ? ', +${v.levelsGained} level${v.levelsGained == 1 ? '' : 's'}' : ''}';
 
   static String _eta(int sec) {
     final m = (sec / 60).round();
     return m < 60 ? '$m min' : '${m ~/ 60} h ${m % 60} min';
   }
 
-  /// "Level 17 to 18: 16% done, about 1 h 33 min to go. 37138 experience per hour. 0 gold per hour." Unknown parts are
-  /// left out or said as "building up", never written as 0.
+  /// "Next level 16%, 1 h 33 min left   37138 xp/h   0 gold/h". Unknown parts are left out, never written as 0.
   static String levelLine(LevelProgress p, {bool rate = true}) {
-    final parts = <String>[
-      if (p.from != null && p.to != null)
-        'Level ${p.from} to ${p.to}${p.pct == null ? '' : ': ${p.pct!.toStringAsFixed(p.pct! < 10 ? 1 : 0)}% done'}'
-            '${p.etaSeconds == null ? '' : ', about ${_eta(p.etaSeconds!)} to go'}'
-      else if (p.pct != null)
-        'This level: ${p.pct!.toStringAsFixed(0)}% done',
-      if (rate)
-        p.xpPerHour == null
-            ? 'experience rate building up'
-            : '${p.xpPerHour!.round()} experience per hour',
-      if (p.goldPerHour != null) '${p.goldPerHour!.round()} gold per hour',
-    ];
-    return '${parts.join('. ')}.';
+    final next = [
+      if (p.pct != null) '${p.pct!.toStringAsFixed(p.pct! < 10 ? 1 : 0)}%',
+      if (p.etaSeconds != null) '${_eta(p.etaSeconds!)} left',
+    ].join(', ');
+    return [
+      if (next.isNotEmpty) 'Next level $next',
+      if (rate && p.xpPerHour != null) '${p.xpPerHour!.round()} xp/h',
+      if (p.goldPerHour != null) '${p.goldPerHour!.round()} gold/h',
+    ].join('   ');
   }
 
   Widget _body(BuildContext c) {
@@ -56,19 +51,17 @@ class ProgressPanel extends StatelessWidget {
     // No history yet (the senses lock, or a bot without the ring): the hero reply still carries experience per hour.
     final lp = LevelProgress.from(live.glance?.raw, live.hero?.raw);
     final perHour = lp.xpPerHour;
-    final attrs = (live.hero?.raw['stats'] as Map?)?['attrs'];
-    final a = attrs is Map ? attrs : null;
-    String n(String k) => a?[k] is num ? '${(a![k] as num).toInt()}' : '-';
     final line = v == null || v.hasSeries || perHour == null
         ? (v == null ? '' : summary(v))
-        : '${summary(v)}; ${perHour.round()} experience per hour';
+        : '${summary(v)}   ${perHour.round()} xp/h';
     // The rate already sits in the summary line when there is no history.
     final showRate = !(v != null && !v.hasSeries && perHour != null);
     final spend = v == null || (v.statPoints == null && v.skillPoints == null)
         ? ''
-        : 'To spend: ${v.statPoints ?? 0} stat, ${v.skillPoints ?? 0} skill';
-    final statsLine =
-        'Str ${n('str')}   Dex ${n('dex')}   Vit ${n('vit')}   Energy ${n('energy')}';
+        : [
+            if ((v.statPoints ?? 0) > 0) 'Stat points ${v.statPoints}',
+            if ((v.skillPoints ?? 0) > 0) 'Skill points ${v.skillPoints}',
+          ].join('   ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -76,7 +69,7 @@ class ProgressPanel extends StatelessWidget {
           Text(
             model.error.isEmpty
                 ? 'Loading progress...'
-                : 'Progress: not available',
+                : 'Progress unavailable',
             style: dim,
           )
         else ...[
@@ -108,7 +101,7 @@ class ProgressPanel extends StatelessWidget {
             ),
           ),
         ],
-        if (!lp.isEmpty && levelLine(lp, rate: showRate).length > 1) ...[
+        if (!lp.isEmpty && levelLine(lp, rate: showRate).isNotEmpty) ...[
           SizedBox(height: t.space('x2')),
           Semantics(
             container: true,
@@ -122,20 +115,13 @@ class ProgressPanel extends StatelessWidget {
             ),
           ),
         ],
-        if (a != null || spend.isNotEmpty) ...[
+        if (spend.isNotEmpty) ...[
           SizedBox(height: t.space('x2')),
           Semantics(
             container: true,
-            label: '$statsLine. $spend',
+            label: spend,
             child: ExcludeSemantics(
-              child: Text(
-                [
-                  if (a != null) statsLine,
-                  if (spend.isNotEmpty) spend,
-                ].join('   '),
-                key: const ValueKey('hero-stats'),
-                style: dim,
-              ),
+              child: Text(spend, key: const ValueKey('hero-stats'), style: dim),
             ),
           ),
         ],

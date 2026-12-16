@@ -170,9 +170,12 @@ void main() {
       ..seed(AwayView(away));
     await host(tester, AwayPanel(model: m));
     expect(find.textContaining('Died once'), findsOneWidget);
+    // One headline up front; the other two come with the timeline (card uiwords).
+    expect(find.text('Quest hand-in is ready'), findsNothing);
     expect(find.textContaining('Cold Plains: 40 kills'), findsNothing);
     await tester.tap(find.textContaining('Timeline'));
     await tester.pump();
+    expect(find.text('Quest hand-in is ready'), findsOneWidget);
     expect(
       find.textContaining(
         'Cold Plains: 40 kills, 1 drops, died: Mephisto fire',

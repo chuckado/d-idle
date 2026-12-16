@@ -121,6 +121,52 @@ class Line extends StatelessWidget {
   }
 }
 
+/// Label and value pairs in two columns, the way the game's character screen lists them: the label dim, the value plain.
+class StatGrid extends StatelessWidget {
+  const StatGrid(this.cells, {super.key});
+  final List<(String, String)> cells;
+  @override
+  Widget build(BuildContext context) {
+    final t = TokenScope.of(context);
+    Widget cell((String, String) c) => Expanded(
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              c.$1,
+              style: TextStyle(
+                color: t.color('textDim'),
+                fontSize: t.type('small'),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(right: t.space('x3')),
+            child: Text(
+              c.$2,
+              style: TextStyle(
+                color: t.color('text'),
+                fontSize: t.type('body'),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    return Column(
+      children: [
+        for (var i = 0; i < cells.length; i += 2)
+          Row(
+            children: [
+              cell(cells[i]),
+              if (i + 1 < cells.length) cell(cells[i + 1]) else const Spacer(),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
 /// The loading / error note of a model that has no data yet, else [build] of the data. [what] names the section ("Loadout").
 class ModelBody<T> extends StatelessWidget {
   const ModelBody({
