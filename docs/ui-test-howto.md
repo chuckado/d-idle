@@ -66,6 +66,12 @@ answer 404 or 405 on a plain fixture. Start the fixture with a scenario and they
   Wording that is not copied from the Go source is tagged U in the code.
 - The Unlocks panel reads `GET /api/automation` and `GET /api/unlocks/next`; both answer in every mode, scenario or not (On, Off and Locked rows with
   unlock condition and have-of-need, and the next-unlock teaser; a request with a Referer keeps the old 404). Under `ok` the switch POST flips what the GET serves.
+- Characters (card uireplaychar; mirrors `tools/uishots/fixtures_chars.go`): `GET /api/characters/rules` and `GET /api/plans?class=<class name>` answer in every
+  mode. Under a scenario `GET /api/characters` without a Referer is the stateful desk (Holy active, Zapp, Arrow) and `POST /api/characters` (create: `name`,
+  `class` id, optional `plan`), `/switch`, `/delete` (archives; `confirm` = the name) and `/restore` (`archive` id) change the next list; a request with a Referer
+  keeps the frozen `?chars=` picture. `ok` refuses only what the real desk refuses (`bad_name`, `bad_class`, `bad_plan`, `exists`, `hardcore_unbuilt`,
+  `not_found`, `already_active`, `active`, `confirm_mismatch`, `bad_archive`; 400 `body` for a field of another verb). `refuse`: caps all false and every verb
+  answers 409 `measured_run`. Wording copied from `internal/charsel`; the plan facts block is a short stand-in (U), the ids and names are the real ones.
 - No scenario: nothing else changes (pictures stay byte-identical). Only requests without a page query (the native app) get the stateful answers.
 - The app needs the answer address: `DIDLE_UI_ANSWER_ADDR` for the Go fixture behind a proxy; the replay server rewrites `answerPort` itself.
   The vault the app sees under a scenario is the `act` state (40 items on tabs); replay uses `vault_grid.json` when the recorded vault is empty.

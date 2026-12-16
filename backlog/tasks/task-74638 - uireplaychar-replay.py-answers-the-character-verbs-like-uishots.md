@@ -18,6 +18,8 @@ card: "uireplaychar"
 branch: agent/uireplaychar
 lane: next
 verified: U
+result: "replay.py answers the character verbs (rules, plans, create, switch, delete, restore; ok stateful, refuse 409 measured_run) like the Go fixture. Merged, not verified live (no app run against it)."
+evidence: "python3 -I -m unittest discover -s ui/tools -p test_replay.py (12 ok); python3 -I ui/tools/wirecheck.py (0 UNPINNED, 0 bad paths)"
 owns:
   - "ui/tools/replay.py"
   - "ui/tools/test_replay.py"
@@ -34,7 +36,7 @@ Why: the Characters section (card uicharsui, TASK-74626) needs fixtures that ans
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ui/tools/replay.py answers GET /api/characters/rules, GET /api/plans?class=, POST /api/characters, /switch, /delete, /restore under scenario ok and refuse like the Go fixture of TASK-74636, test in ui/tools/test_replay.py
-- [ ] #2 docs/ui-test-howto.md section 8 lists the character verbs
-- [ ] #3 python3 -I ui/tools/wirecheck.py stays green
+- [x] #1 ui/tools/replay.py answers GET /api/characters/rules, GET /api/plans?class=, POST /api/characters, /switch, /delete, /restore under scenario ok and refuse like the Go fixture of TASK-74636, test in ui/tools/test_replay.py
+- [x] #2 docs/ui-test-howto.md section 8 lists the character verbs
+- [x] #3 python3 -I ui/tools/wirecheck.py stays green
 <!-- AC:END -->

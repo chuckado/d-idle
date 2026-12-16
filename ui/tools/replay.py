@@ -7,10 +7,11 @@ wrong-token banner can be tried.
 POST verbs: without --scenario every POST answers 200 {"ok":true} (the Start verb). With --scenario ok|refuse (or env
 UIREPLAY_SCENARIO) the verbs the app sends answer like the real handlers (internal/watch), statefully: merc revive, cancel and
 claim (GET /api/merc), orders with the 402 charter (approve pays it), Repair now, the automation switches (GET /api/automation),
-quests mode, auto, start, hand-in and pick, and the vault verbs over the recorded vault items. `ok` makes them work and move
+quests mode, auto, start, hand-in and pick, the vault verbs over the recorded vault items, and the Characters verbs (POST
+/api/characters create, /switch, /delete, /restore; the list GET /api/characters without a Referer is the stateful desk). `ok` makes them work and move
 state, `refuse` answers each with the bot's refusal words. --merc none|dead|alive picks the mercenary at the start (default
-dead). Usage: replay.py FIXTURE_DIR PORT [--token T] [--scenario ok|refuse] [--merc none|dead|alive]"""
-import http.server, json, os, socketserver, sys, time
+dead). GET /api/characters/rules and GET /api/plans?class=<class name> answer in every mode. Usage: replay.py FIXTURE_DIR PORT [--token T] [--scenario ok|refuse] [--merc none|dead|alive]"""
+import http.server, json, os, socketserver, sys, time, urllib.parse
 
 FILES = {"config": "config_real", "hero": "hero_real", "glance": "glance_real", "uptime": "uptime_real", "quests": "quests_real",
          "alerts": "alerts_real", "vault": "vault_real", "journal": "journal_real", "characters": "characters_real",
@@ -37,6 +38,202 @@ def automation_rows(switch):
                              "have": h, "need": 3, "active": u and switch[i], "scope": "hero" if u else ""}
                             for i, t, x, u, c, h in AUTOMATIONS]}
 
+# ---- the Characters desk (mirrors tools/uishots/fixtures_chars.go, card uishotschar; rules and refusal words of internal/charsel) ----
+CLASSES = [("amazon", "Amazon"), ("sorceress", "Sorceress"), ("necromancer", "Necromancer"), ("paladin", "Paladin"),  # V charsel.Rules() golden
+           ("barbarian", "Barbarian"), ("druid", "Druid"), ("assassin", "Assassin")]
+RULES = {"schema": "watch.characters.rules/1", "classes": [{"id": i, "name": n} for i, n in CLASSES],
+         "name": {"min": 2, "max": 15, "separators": "-_", "foldCase": True}, "hardcore": False}
+CHARS_MEASURED = "a measured run never changes characters (D2BOT_RUN is set)"
+CHARS_WHY = "a measured run is in progress (D2BOT_RUN)"
+# class id -> vetted plans (id, name, shortName, identity, playStyle) and the community orders (id, buildId, name, description).
+# V: ids and words read from GET /api/plans of `go run ./tools/uishots serve` (the real handler); the facts block is a short stand-in (U).
+PLANS = {
+    "sorceress": ([("sorceress_blizzard", "Sorceress Blizzard", "Blizzard", "Teleporting cold caster.", "Builds toward ice storms from afar and teleporting between packs."),
+                   ("sorceress_fire", "Sorceress Fire Ball", "Fire Ball", "Fire caster, simple and strong early.", "Hurls balls of fire from a safe distance."),
+                   ("sorceress_lightning", "Sorceress Lightning", "Lightning", "Chain Lightning caster.", "Sends lightning through whole packs from range.")],
+                  [("sololeveling_sorceress_start", "sololeveling_sorceress", "Opening order, Charged Bolt and Nova", "Tested once: 0 of 8 boss kills at level 18. Weak with our attack rotation.")]),
+    "amazon": ([("amazon_bow", "Amazon Bow", "Bow", "Exploding Arrow then Multishot archer.", "Shoots arrows from a distance."),
+                ("amazon_javelin", "Amazon Javelin", "Javelin", "Poison Javelin and Lightning Fury thrower.", "Throws javelins from a short distance.")],
+               [("sololeveling_amazon_start", "sololeveling_amazon", "Opening order, Fire and Exploding Arrow", "Fire Arrow first, then Exploding Arrow. Unproven: not measured in a real run.")]),
+    "paladin": ([("paladin_hammerdin", "Paladin Hammerdin", "Hammerdin", "The magic-hammer Paladin.", "Fights up close with hammers that circle the hero."),
+                 ("paladin_zeal_start", "Paladin Zeal start", "Zeal start", "Melee Paladin that holds Zeal with cheap auras.", "Fights in melee and keeps swinging.")],
+                [("sololeveling_paladin_start", "sololeveling_paladin", "Opening order, Holy Fire and Zeal", "Tested once: 8 of 8 boss kills at level 18 with set-up gear. Direction only.")]),
+    "necromancer": ([("necromancer_summoner", "Necromancer Summoner", "Summoner", "Army caster with skeletons and mages.", "Lets raised skeletons and mages do the fighting."),
+                     ("necromancer_bone", "Necromancer Bone and Corpse Explosion", "Bone and Corpse Explosion", "Ranged bone caster.", "Throws bone spears and blows up corpses."),
+                     ("necromancer_poison_nova", "Necromancer Poison Nova", "Poison Nova", "Poison caster, no aim needed.", "Builds toward a spreading poison cloud around the hero.")],
+                    [("sololeveling_necromancer_start", "sololeveling_necromancer", "Opening order, Teeth then Bone Spear", "Tested once: 0 of 8 boss kills at level 18, like every necromancer plan tested.")]),
+    "barbarian": ([("barbarian_frenzy", "Barbarian Frenzy", "Frenzy", "Tanky melee fighter with Frenzy.", "Charges in and swings fast, taking hits."),
+                   ("barbarian_warcry", "Barbarian War Cry", "War Cry", "Endgame stun and area damage.", "Stuns nearby enemies and hits the whole area.")],
+                  [("sololeveling_barbarian_start", "sololeveling_barbarian", "Opening order, Double Swing and Bash", "Mace Mastery, Bash, Double Swing. Unproven: not measured in a real run.")]),
+    "druid": ([("druid_fire", "Druid Fire", "Fire", "Fissure, Firestorm and Molten Boulder.", "Calls fire up from the ground and rolls boulders."),
+               ("druid_tornado", "Druid Tornado", "Tornado", "Endgame tornado caster.", "Spins tornadoes through packs from range.")],
+              [("sololeveling_druid_start", "sololeveling_druid", "Opening order, Firestorm and Fissure", "Firestorm, Molten Boulder, Fissure. Unproven: not measured in a real run.")]),
+    "assassin": ([("assassin_traps", "Assassin Traps", "Traps", "Trap layer with Wake of Fire and sentries.", "Lays traps and lets them do the damage.")],
+                 [("sololeveling_assassin_start", "sololeveling_assassin", "Opening order, Fire Blast and Burst of Speed", "Fire Blast, Burst of Speed, Wake of Fire. Unproven: not measured in a real run.")]),
+}
+BODY_FIELDS = {"/api/characters": {"name", "class", "plan", "hardcore"}, "/api/characters/switch": {"name"},
+               "/api/characters/delete": {"name", "confirm"}, "/api/characters/restore": {"archive"}}
+
+
+def class_by_id(s):
+    """charsel.ClassByID: id or display name, any case; an unknown class is an error that names it (no fallback class)."""
+    for i, n in CLASSES:
+        if s.lower() in (i, n.lower()):
+            return i, n
+    return None
+
+
+def valid_name(n):
+    """charsel.ValidName: 2 to 15 ASCII letters, at most one - or _, never first or last. Returns the error words or None."""
+    if not 2 <= len(n) <= 15:
+        return "a character name has 2 to 15 characters"
+    sep = 0
+    for k, c in enumerate(n):
+        if c.isascii() and c.isalpha():
+            continue
+        if c in "-_":
+            sep += 1
+            if sep > 1 or k == 0 or k == len(n) - 1:
+                return "a name may hold one hyphen or underscore, not at its start or end"
+        else:
+            return "a character name holds letters, and one hyphen or underscore at most"
+    return None
+
+
+def plans_view(cls):
+    """GET /api/plans?class=: the shape of watch.PlansHandler. The facts block is a short stand-in (U), ids and words are the real ones."""
+    ci = class_by_id(cls)
+    if cls == "":
+        return 400, {"ok": False, "code": "class", "error": "send ?class=<class name>"}
+    if not ci:
+        return 400, {"ok": False, "code": "bad_class", "error": "there is no class named " + cls}
+    vetted, community = PLANS[ci[0]]
+
+    def facts(short, sentence, plays):
+        return {"shortName": short, "sentence": sentence, "playsLike": plays, "fromLevel": 1, "toLevel": 30, "respecs": [],
+                "youWillSee": [{"clvl": 12, "text": "Around level 12 the hero is " + plays[0].lower() + plays[1:]}], "proof": {"state": "untested", "text": ""}}
+    plans = [{"id": i, "name": n, "shortName": s, "class": ci[0], "group": "vetted", "default": k == 0, "identity": idt, "playStyle": ps, "proof": "",
+              "facts": facts(s, idt, ps)} for k, (i, n, s, idt, ps) in enumerate(vetted)]
+    orders = [{"id": i, "buildId": b, "name": n, "description": d, "group": "community",
+               "facts": facts("Community orders (experimental)", "A community skill order.", "A community skill order; how it plays depends on the order.")}
+              for i, b, n, d in community]
+    return 200, {"schema": "watch.setup.plans/1", "class": ci[0], "default": plans[0]["id"] if plans else "", "plans": plans, "community": orders}
+
+
+def rfc3339(t):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+
+
+class CharsDesk:
+    """The stateful Characters desk (-scenario ok / refuse). Same checks and words as the Go fixture; a switch or create takes
+    effect at once (there is no engine to restart). Under refuse every verb answers 409 measured_run first."""
+
+    def __init__(self, scenario, now=time.time):
+        self.refuse, self.now, self.seq = scenario == "refuse", now, 0
+        t = now()
+        self.heroes = [{"name": "Holy", "class": "paladin", "level": 24, "played": t - 300},
+                       {"name": "Zapp", "class": "sorceress", "level": 9, "played": t - 3 * 3600},
+                       {"name": "Arrow", "class": "amazon", "level": 31, "played": t - 26 * 3600}]
+        self.deleted, self.active = [], "Holy"
+
+    def find(self, name):
+        return next((k for k, h in enumerate(self.heroes) if h["name"].lower() == name.lower()), -1)
+
+    def view(self):
+        caps = {"create": True, "switch": True, "delete": True, "restore": True}
+        if self.refuse:
+            caps = {"create": False, "switch": False, "delete": False, "restore": False, "why": CHARS_WHY}
+        chars = [{"name": h["name"], "class": h["class"], "className": dict(CLASSES)[h["class"]], "level": h["level"], "hardcore": False,
+                  "expansion": True, "lastPlayed": rfc3339(h["played"]), "active": h["name"] == self.active, "archived": []} for h in self.heroes]
+        return {"schema": "watch.characters/1", "active": self.active, "caps": caps, "characters": chars, "deleted": self.deleted}
+
+    def result(self, action, name, archive="", frm=None, creating=False):
+        r = {"schema": "watch.characters.result/1", "action": action, "name": name}
+        if archive:
+            r["archive"] = archive
+        if frm is not None:
+            r["switch"] = dict({"from": frm, "to": name}, **({"creating": True} if creating else {}), since=rfc3339(self.now()))
+        return 200, r
+
+    @staticmethod
+    def no(status, code, error):
+        return status, {"ok": False, "code": code, "error": error}
+
+    def post(self, path, b):
+        if set(b) - BODY_FIELDS[path] - {"hardcore"} or (path != "/api/characters" and b.get("hardcore")):  # a field of another verb is a mistake
+            return self.no(400, "body", "unexpected field for this route")  # U: the words are the real handler's, the check is simplified
+        if self.refuse:
+            return self.no(409, "measured_run", CHARS_MEASURED)
+        s = lambda k: b.get(k) if isinstance(b.get(k), str) else ""
+        self.hardcore = bool(b.get("hardcore"))
+        return {"/api/characters": self.create, "/api/characters/switch": self.switch, "/api/characters/delete": self.delete,
+                "/api/characters/restore": self.restore}[path](s)
+
+    def create(self, s):
+        name, cls, plan = s("name"), s("class"), s("plan")
+        if self.hardcore:
+            return self.no(409, "hardcore_unbuilt", "hardcore characters are not built yet")
+        e = valid_name(name)
+        if e:
+            return self.no(400, "bad_name", e)
+        ci = class_by_id(cls)
+        if not ci:
+            return self.no(400, "bad_class", 'charsel: unknown class "%s"' % cls)
+        if plan:
+            owner = next((c for c, (v, _) in PLANS.items() for p in v if p[0] == plan), None)
+            if not owner:
+                return self.no(400, "bad_plan", "there is no plan named " + plan)
+            if owner != ci[0]:
+                pn = next(p[1] for p in PLANS[owner][0] if p[0] == plan)
+                return self.no(400, "bad_plan", "the plan %s is for the %s, not the %s" % (pn, owner, ci[1]))
+        if self.find(name) >= 0:
+            return self.no(409, "exists", "a character named %s exists (names are not case sensitive)" % name)
+        frm = self.active
+        self.heroes.append({"name": name, "class": ci[0], "level": 1, "played": self.now()})
+        self.active = name
+        return self.result("create", name, frm=frm, creating=True)
+
+    def switch(self, s):
+        k = self.find(s("name"))
+        if k < 0:
+            return self.no(404, "not_found", "no character named " + s("name"))
+        h = self.heroes[k]
+        if h["name"] == self.active:
+            return self.no(409, "already_active", h["name"] + " is already playing")
+        frm = self.active
+        h["played"], self.active = self.now(), h["name"]
+        return self.result("switch", h["name"], frm=frm)
+
+    def delete(self, s):
+        name = s("name")
+        if s("confirm") != name:
+            return self.no(400, "confirm_mismatch", "type the exact name of the character to delete it")
+        k = self.find(name)
+        if k < 0:
+            return self.no(404, "not_found", "no character named " + name)
+        h = self.heroes[k]
+        if h["name"] == self.active:
+            return self.no(409, "active", h["name"] + " is playing: switch to another character first")
+        self.seq += 1
+        ref = {"id": "%s@20261216T120000%02d" % (h["name"], self.seq), "name": h["name"], "class": h["class"], "level": h["level"], "archivedAt": rfc3339(self.now())}
+        del self.heroes[k]
+        self.deleted.insert(0, ref)
+        return self.result("delete", h["name"], archive=ref["id"])
+
+    def restore(self, s):
+        arch = s("archive")
+        if "/" in arch or "\\" in arch or arch.startswith("."):
+            return self.no(400, "bad_archive", "bad archive id")
+        for k, a in enumerate(self.deleted):
+            if a["id"] != arch:
+                continue
+            if self.find(a["name"]) >= 0:
+                return self.no(409, "exists", "a character named %s exists; delete or rename it first" % a["name"])
+            self.heroes.append({"name": a["name"], "class": a["class"], "level": a["level"], "played": self.now()})
+            del self.deleted[k]
+            return self.result("restore", a["name"], archive=a["id"])
+        return self.no(404, "not_found", "no such archive")
+
 
 class Fx:
     """The state behind the POST verbs. handle() returns (status, body) for a POST or None when the path is not one of them."""
@@ -51,6 +248,7 @@ class Fx:
         self.vault = vault or {"items": []}
         self.quests = quests if quests is not None else {}
         self.mode = self.quests.get("mode", "train")
+        self.chars = CharsDesk(scenario, now)
 
     def settle(self):
         if self.merc_req == "queued" and self.now() - self.merc_at >= MERC_DELAY:
@@ -104,6 +302,8 @@ class Fx:
             return self.no(409, "none", "no repair is requested")
         if path == "/api/automation/switch":
             return self.post_switch(body)
+        if path in BODY_FIELDS:
+            return self.chars.post(path, body)
         if path.startswith("/api/quests/"):
             return self.post_quest(path[len("/api/quests/"):].split("/"), body)
         if path.startswith("/api/vault/"):
@@ -303,6 +503,13 @@ def make_handler(D, PORT, TOKEN, fx):
                         self.wfile.flush()
                 except OSError:
                     return
+            if route == "characters/rules":
+                return self.reply(200, RULES)
+            if route == "plans":
+                q = urllib.parse.parse_qs(self.path.partition("?")[2])
+                return self.reply(*plans_view((q.get("class") or [""])[0]))
+            if fx and route == "characters" and not self.headers.get("Referer"):  # a page (Referer) keeps its frozen ?chars= pictures
+                return self.reply(200, fx.chars.view())
             if fx and route == "unlocks/next":
                 return self.reply(200, NEXT_UNLOCK)
             if fx and route == "merc":
