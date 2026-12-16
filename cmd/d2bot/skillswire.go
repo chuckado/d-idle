@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"strings"
 
 	"d2lod-bot/internal/art"
@@ -19,17 +20,34 @@ type skillsSource struct {
 }
 
 // skillsAPI is what newFun mounts: nil without tables.
+// A tab suppression naming a class the tables lack is a build or data bug and panics at startup (no silent fallback);
+// the callers have no error path, so skillsAPIChecked is the testable form.
 func skillsAPI(db *data.DB, ref *runnerRef) *watch.SkillsAPI {
-	if db == nil || len(db.Skills) == 0 {
-		return nil
+	a, err := skillsAPIChecked(db, ref)
+	if err != nil {
+		panic(err)
 	}
-	a := watch.NewSkillsAPI()
-	a.Bind(skillsSource{db, ref})
 	return a
 }
 
+func skillsAPIChecked(db *data.DB, ref *runnerRef) (*watch.SkillsAPI, error) {
+	if db == nil || len(db.Skills) == 0 {
+		return nil, nil
+	}
+	if err := skilltree.CheckTabs(skilltree.TabKeysOf(db.Classes)); err != nil {
+		return nil, fmt.Errorf("skills api: %w", err)
+	}
+	a := watch.NewSkillsAPI()
+	a.Bind(skillsSource{db, ref})
+	return a, nil
+}
+
+func (s skillsSource) tables() skilltree.Tables {
+	return skilltree.Tables{Skills: s.db.Skills, Text: s.db.Text, TabKeys: skilltree.TabKeysOf(s.db.Classes)}
+}
+
 func (s skillsSource) View() skilltree.View {
-	t := skilltree.Tables{Skills: s.db.Skills, Text: s.db.Text}
+	t := s.tables()
 	var snap *d2.Snapshot
 	if s.ref != nil {
 		if r := s.ref.p.Load(); r != nil {
