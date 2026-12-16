@@ -301,7 +301,7 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/uiresp4_vault_test.dart`<br>`ui/test/goldens/linux/vault_grid.png`<br>`ui/test/goldens/linux/vault_tabs_grid.png`<br>`ui/test/goldens/linux/vault_tooltip_rare.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_tabs_grid.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
 | uiresp5 | queued | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart`<br>`ui/test/uiresp5_video_test.dart` | - |
-| uiresp6 | queued | - | `ui/lib/layout/panel_zoom.dart` | - |
+| uiresp6 | queued | - | `ui/lib/layout/panel_zoom.dart`<br>`ui/test/panel_zoom_test.dart` | - |
 | uiresp7 | queued | - | `ui/assets/tokens.json`<br>`ui/lib/theme/tokens.dart`<br>`ui/lib/theme/density.dart`<br>`ui/lib/layout/responsive_scope.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/test/uiresp7_density_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/linux/live_unlocks_800.png`<br>`ui/test/goldens/linux/shell_narrow_1000.png`<br>`ui/test/goldens/macos/live_unlocks_800.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png` | - |
 | uiresp8 | queued | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
@@ -364,6 +364,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4a235d66f 12-16 15:58 `Merge agent/uiresp6: Merge branch 'main' into uiresp6` (uiresp6)
+- 4125784aa 12-16 15:55 `Merge branch 'main' into uiresp6` (-)
 - fa70c6a3b 12-16 15:51 `Merge agent/uiresp7: Merge branch 'main' into uiresp7` (uiresp7)
 - db9596469 12-16 15:51 `Merge agent/uiresp5: Merge branch 'main' into uiresp5` (uiresp5)
 - 46bf27654 12-16 15:48 `Merge branch 'main' into uiresp7` (-)
@@ -372,6 +374,4 @@
 - babe51287 12-16 15:42 `Merge branch 'main' into board-20261216v` (-)
 - b88f340d0 12-16 15:42 `Merge agent/board-20261216u: Merge branch 'main' into board-20261216u` (board-20261216u)
 - ad61151af 12-16 15:41 `Merge branch 'main' into board-20261216u` (-)
-- c6d4b27b3 12-16 15:40 `Merge agent/board-20261216t: Merge branch 'main' into board-20261216t` (board-20261216t)
-- bfb34c93c 12-16 15:39 `Merge branch 'main' into board-20261216t` (-)
 <!-- statusgen:end -->
