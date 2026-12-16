@@ -139,7 +139,7 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks  credit-runner  uicharsfix
+backlog/tasks  credit-runner  board20261216k
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -1121,7 +1121,6 @@ tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uisdk
 ui/  credit-runner  uislice
-ui/.gitignore  credit-runner  uiwords
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
 ui/lib/app.dart  credit-runner  flactions
@@ -1139,20 +1138,13 @@ ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
-ui/lib/panels/away.dart  credit-runner  uiwords
-ui/lib/panels/health_strip.dart  credit-runner  uiwords
-ui/lib/panels/hero_panel.dart  credit-runner  uiwords
-ui/lib/panels/hero_section.dart  credit-runner  uiwords
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
-ui/lib/panels/progress_panel.dart  credit-runner  uiwords
 ui/lib/panels/quests.dart  credit-runner  flactions
-ui/lib/panels/section_bits.dart  credit-runner  uiwords
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uinotice
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/video_panel.dart  credit-runner  livegame
-ui/lib/panels/whyline.dart  credit-runner  uiwords
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/shot.dart  credit-runner  uiwindow
@@ -1162,7 +1154,6 @@ ui/macos/  credit-runner  uirc
 ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uirc
-ui/test/  credit-runner  uiwords
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uiqueryfix
