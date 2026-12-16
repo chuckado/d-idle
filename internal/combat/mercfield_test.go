@@ -373,3 +373,69 @@ func TestGiveMercAntidotes(t *testing.T) {
 		})
 	}
 }
+
+// drinkSim is putSim whose own-drink Belt verb also removes the front potion of the column from the sim belt.
+type drinkSim struct{ *putSim }
+
+func (d *drinkSim) Belt(slot int, m bool) error {
+	_ = d.semSim.Belt(slot, m)
+	if m {
+		return nil
+	}
+	d.sim.mu.Lock()
+	defer d.sim.mu.Unlock()
+	for i, u := range d.sim.belt {
+		if u.Item.GX == slot {
+			d.sim.belt = append(d.sim.belt[:i], d.sim.belt[i+1:]...)
+			break
+		}
+	}
+	return nil
+}
+
+// Card mercantidote2: with no free belt column the smallest lesser-kind (mana) column is drunk empty and takes the antidote;
+// healing columns are never touched. Two builds (Sorceress, Paladin).
+func TestGiveMercAntidotesFreesColumn(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String()+" mana column freed", func(t *testing.T) {
+			h, buf := feedHarness(t, class)
+			ds := &drinkSim{&putSim{semSim: &semSim{sim: h.s}}}
+			h.f.e.In = ds
+			h.s.stock(itHP1, 0, 2)
+			h.s.stock(itHP1, 1, 2)
+			h.s.stock(itHP1, 2, 1)
+			h.s.stock(itMP1, 3, 2)
+			h.s.belt = append(h.s.belt, antidote(7, d2.ContInventory, 0))
+			if got := h.f.GiveMercAntidotes(1); got != 1 {
+				t.Fatalf("gave %d\n%s", got, buf)
+			}
+			if len(ds.puts) != 1 || ds.puts[0] != [2]int{7, 3} {
+				t.Errorf("puts %v, want id 7 into box 3", ds.puts)
+			}
+			want := []beltCall{{3, false}, {3, false}, {3, true}}
+			if len(ds.belts) != len(want) {
+				t.Fatalf("belts %v, want %v", ds.belts, want)
+			}
+			for i := range want {
+				if ds.belts[i] != want[i] {
+					t.Errorf("belts %v, want %v", ds.belts, want)
+				}
+			}
+			if !strings.Contains(buf.String(), "freeing belt column 4") {
+				t.Errorf("log:\n%s", buf)
+			}
+		})
+		t.Run(class.String()+" four healing columns", func(t *testing.T) {
+			h, buf := feedHarness(t, class)
+			ds := &drinkSim{&putSim{semSim: &semSim{sim: h.s}}}
+			h.f.e.In = ds
+			for c := 0; c < 4; c++ {
+				h.s.stock(itHP1, c, 2)
+			}
+			h.s.belt = append(h.s.belt, antidote(7, d2.ContInventory, 0))
+			if got := h.f.GiveMercAntidotes(1); got != 0 || len(ds.belts) != 0 || len(ds.puts) != 0 || !strings.Contains(buf.String(), "no belt column to free") {
+				t.Errorf("gave %d belts %v puts %v\n%s", got, ds.belts, ds.puts, buf)
+			}
+		})
+	}
+}
