@@ -147,3 +147,29 @@ func TestAutopsySummaryBugShowsFieldTime(t *testing.T) {
 		t.Fatal(s)
 	}
 }
+
+// DEATHLOG (TASK-74611): the life curve at -10 s, -5 s and -1 s comes from the trail, for two classes; a short trail reads -1.
+func TestAutopsyLifeBeforeDeath(t *testing.T) {
+	for _, cl := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		g := newRig(t)
+		g.r.cfg.DeathLogPath = filepath.Join(t.TempDir(), "deaths.json")
+		now := g.r.e.Clock.Now()
+		for i := 0; i < 12; i++ {
+			p := &d2.Player{Level: 12, Class: cl, Life: 100 - 8*i, MaxLife: 100, Area: 7}
+			g.r.obMu.Lock()
+			g.r.trackAlive(&d2.Snapshot{State: d2.StateInGame, Player: p}, now.Add(time.Duration(i)*time.Second))
+			g.r.obMu.Unlock()
+		}
+		g.r.obMu.Lock()
+		g.r.recordDeath(&d2.Player{Level: 12, Class: cl, MaxLife: 100, Area: 7}, now.Add(12*time.Second))
+		au := g.r.dlog.last().Autopsy
+		g.r.obMu.Unlock()
+		// samples at t=0..11 s hold life 100-8*t; death at t=12 s
+		if au.Life10s != 100-8*2 || au.Life5s != 100-8*7 || au.Life1s != 100-8*11 {
+			t.Errorf("%v: life10/5/1 = %d/%d/%d", cl, au.Life10s, au.Life5s, au.Life1s)
+		}
+	}
+	if got := lifeBefore(nil, time.Now(), 10); got != -1 {
+		t.Errorf("empty trail: %d", got)
+	}
+}
