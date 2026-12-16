@@ -305,7 +305,6 @@
 | board20261216m | in-progress | - | `backlog/tasks` | - |
 | uishotsbuild | queued | - | `tools/uishots`<br>`tools/uishots/fixtures_build.go`<br>`tools/uishots/fixtures_build_test.go` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
-| board20261216o | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

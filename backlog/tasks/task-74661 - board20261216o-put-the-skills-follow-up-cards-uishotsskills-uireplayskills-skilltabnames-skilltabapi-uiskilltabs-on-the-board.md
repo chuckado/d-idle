@@ -1,10 +1,13 @@
 ---
 id: TASK-74661
-title: 'board20261216o: put the skills follow-up cards (uishotsskills, uireplayskills, skilltabnames, skilltabapi, uiskilltabs) on the board'
-status: In Progress
+title: >-
+  board20261216o: put the skills follow-up cards (uishotsskills, uireplayskills,
+  skilltabnames, skilltabapi, uiskilltabs) on the board
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:36:00Z'
+updated_date: '2026-12-16T19:04:00Z'
 labels:
   - docs
   - chore
