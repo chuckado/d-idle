@@ -1,10 +1,11 @@
 ---
 id: TASK-74627
 title: 'uiwords: cut the wordiness of the Hero and Live sections'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:49:00Z'
+updated_date: '2026-12-16T17:49:00Z'
 labels:
   - watch
   - feature
