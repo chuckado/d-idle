@@ -357,7 +357,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 33c0d2020 12-16 11:52 `Merge agent/lanesup: Merge branch 'main' into lanesup` (lanesup)
 - 20544d349 12-16 11:52 `Merge agent/merchandin: merchandin: own Blood Raven errand when the free Rogue is owed and the board dropped her` (merchandin)
+- 417e32dc4 12-16 11:50 `Merge branch 'main' into lanesup` (-)
 - f4743a75a 12-16 11:48 `Merge agent/board-20261216e: Merge branch 'main' into board-20261216e` (board-20261216e)
 - 9b304f4d7 12-16 11:48 `Merge agent/levelwall: levelwall: tick card, fix picker counts` (levelwall)
 - c0a319067 12-16 11:46 `Merge branch 'main' into board-20261216e` (-)
@@ -365,6 +367,4 @@
 - 8dab394b3 12-16 11:34 `Merge branch 'main' into deathlog` (-)
 - 065c4c704 12-16 11:27 `Merge agent/board-20261216d: Merge branch 'main' into board-20261216d` (board-20261216d)
 - a402b1df5 12-16 11:25 `Merge branch 'main' into board-20261216d` (-)
-- 42fd60fe7 12-16 11:10 `Merge agent/board-20261216c: Merge branch 'main' into board-20261216c` (board-20261216c)
-- b4fdbadf2 12-16 11:08 `Merge branch 'main' into board-20261216c` (-)
 <!-- statusgen:end -->
