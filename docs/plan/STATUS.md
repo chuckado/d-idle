@@ -304,6 +304,8 @@
 | uiartguard | queued | - | `ui/test/art_guard_test.dart` | - |
 | artkeyshero | proposed | - | `internal/art` | - |
 | uiarthero | proposed | - | `ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
+| uirespbuilds | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/test` | - |
+| board20261216z | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -361,6 +363,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7db7e843f 12-16 17:19 `Merge agent/board-20261216z: Merge branch 'main' into board-20261216z` (board-20261216z)
+- f995a593c 12-16 17:18 `Merge branch 'main' into board-20261216z` (-)
 - e33e1ddec 12-16 17:08 `Merge agent/escapelog: Merge branch 'main' into escapelog` (escapelog)
 - c1c9b361a 12-16 17:05 `Merge branch 'main' into escapelog` (-)
 - a362c3894 12-16 17:00 `Merge agent/board-20261216y: Merge branch 'main' into board-20261216y` (board-20261216y)
@@ -369,6 +373,4 @@
 - e007c0f3d 12-16 16:50 `Merge branch 'main' into uiscrollcompact` (-)
 - cabe0bba3 12-16 16:50 `Merge agent/uiartsrc: Merge branch 'main' into uiartsrc` (uiartsrc)
 - d9a106dc9 12-16 16:49 `Merge branch 'main' into uiartsrc` (-)
-- 11b651b8c 12-16 16:36 `Merge branch 'main' into escapelog` (-)
-- 48e25f3fc 12-16 16:36 `Merge agent/board-20261216x: Merge branch 'main' into board-20261216x` (board-20261216x)
 <!-- statusgen:end -->
