@@ -63,4 +63,17 @@ d5=$tmp/venv5; printf '#!/bin/bash\nmkdir -p "%s/bin"\nprintf "#!/bin/bash\\nech
 run "$base" SHELLCHECK_ENSURE_DIR="$d5" SHELLCHECK_ENSURE_PIP="$tmp/wrongpip"
 [ -z "$out" ] && [ "$rc" = 0 ] && [[ $err == SKIPPED* ]] || fail "wrong version: out=[$out] rc=$rc err=[$err]"
 
+# 6. preflight: run_shell_tests puts only a shellcheck symlink on PATH, scoped to the test, never the venv's python
+PF=$here/../preflight-local.sh
+grep -qE '^[[:space:]]*export PATH' "$PF" && fail "preflight exports PATH"
+d6=$tmp/venv6; mkdir -p "$d6/bin"; printf '#!/bin/bash\necho venvpython\n' > "$d6/bin/python3"; chmod +x "$d6/bin/python3"; fake_sc "$d6/bin/shellcheck" "$BINVER"
+mkdir -p "$tmp/scbin6"; ln -s "$d6/bin/shellcheck" "$tmp/scbin6/shellcheck"
+printf '#!/bin/bash\ncommand -v shellcheck; command -v python3\n' > "$tmp/probe_test.sh"
+before=$(command -v python3)
+res=$(PATH="$d6/bin:$PATH"; PATH=${PATH#"$d6/bin:"}; shtests="$tmp/probe_test.sh" shout="$tmp/o6" scbin="$tmp/scbin6"
+	eval "$(sed -n '/^run_shell_tests()/,/^}/p' "$PF")"; run_shell_tests; cat "$tmp/o6"; command -v python3)
+[ "$(printf '%s\n' "$res" | sed -n 1p)" = "$tmp/scbin6/shellcheck" ] || fail "preflight: shellcheck not first on PATH in test: $res"
+[ "$(printf '%s\n' "$res" | sed -n 2p)" = "$before" ] || fail "preflight: python3 in test is not the system one: $res"
+[ "$(printf '%s\n' "$res" | sed -n 3p)" = "$before" ] || fail "preflight: python3 after step changed: $res"
+
 if [ "$fails" = 0 ]; then echo "shellcheck-ensure_test: ok"; else echo "shellcheck-ensure_test: $fails failure(s)"; exit 1; fi

@@ -97,7 +97,7 @@ shtests=$(
 run_shell_tests() {
 	local t rc=0
 	for t in $shtests; do
-		timeout 300 bash "$t" </dev/null >"$shout" 2>&1 && continue
+		PATH="$scbin:$PATH" timeout 300 bash "$t" </dev/null >"$shout" 2>&1 && continue
 		rc=1; echo "FAIL  $t (see below)"; grep -E '^In |SC[0-9]{4}' "$shout" | head -n 6; tail -n 3 "$shout"
 	done
 	return $rc
@@ -105,17 +105,17 @@ run_shell_tests() {
 if [ -z "$shtests" ]; then
 	ok "shell tests of changed scripts: no changed shell scripts with tests"
 else
-	shout=$(mktemp 2>/dev/null || echo /dev/null)
+	shout=$(mktemp 2>/dev/null || echo /dev/null) scbin=/nonexistent
 	sc=$(bash tools/ci/shellcheck-ensure.sh 2>"$shout.err" </dev/null) || sc=
 	skipline=$(grep -m1 '^SKIPPED' "$shout.err" 2>/dev/null)
 	if [ -n "$sc" ] && [ -x "$sc" ]; then
-		PATH=$(dirname "$sc"):$PATH
-		export PATH
+		# only a `shellcheck` symlink goes on PATH, and only for the test commands: the venv's python/pip must not shadow ours
+		scbin=$(mktemp -d 2>/dev/null) && ln -s "$sc" "$scbin/shellcheck"
 	else
 		echo "warn  ${skipline:-SKIPPED: shellcheck unavailable (shellcheck-ensure.sh printed no path)}: shell tests run WITHOUT shellcheck; CI will run it"
 	fi
 	step "shell tests of changed scripts (shellcheck via shellcheck-ensure): $(echo $shtests)" run_shell_tests
-	rm -f "$shout" "$shout.err" 2>/dev/null
+	rm -rf "$shout" "$shout.err" 2>/dev/null; [ "$scbin" = /nonexistent ] || rm -rf "$scbin"
 fi
 if [ "$fail" = 0 ]; then echo "preflight-local: clean"; else echo "preflight-local: FAILED (the merge queue would refuse this branch)"; fi
 exit $fail
