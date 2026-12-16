@@ -1,10 +1,13 @@
 ---
 id: TASK-74591
-title: 'earnedtreat: the 2026-12-15/16 earned Paladin Andariel runs with P2-P4 on: per-seed table and why 6101, 6103, 6104 ended RED while 6102 killed her'
-status: Proposed
+title: >-
+  earnedtreat: the 2026-12-15/16 earned Paladin Andariel runs with P2-P4 on:
+  per-seed table and why 6101, 6103, 6104 ended RED while 6102 killed her
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:05:00Z'
+updated_date: '2026-12-16T04:40:00Z'
 labels:
   - bot
   - probe
