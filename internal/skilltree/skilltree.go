@@ -304,15 +304,31 @@ func Build(t Tables, h Hero, iconKey func(s *data.Skill) string) View {
 	return v
 }
 
-// tabName is the tab's name or "" when the key is missing, unknown or not in the "+%d to X" wording.
+// tabName is the tab's name or "" when the key is missing, unknown, not in the "+%d to X" wording, or ambiguous:
+// the same text under more than one tab key (several classes) cannot be told apart by the string alone, and on the
+// real tables that is exactly where the text is wrong for a tab (U, docs/skilltrees.md), so it is not shown.
 func tabName(t Tables, class string, page int, text func(string) string) string {
 	keys, ok := t.TabKeys[strings.ToLower(class)]
 	if !ok || page < 1 || page > 3 {
 		return ""
 	}
-	name, ok := strings.CutPrefix(text(keys[page-1]), tabPrefix)
+	key := keys[page-1]
+	name, ok := strings.CutPrefix(text(key), tabPrefix)
 	if !ok {
 		return ""
+	}
+	seen := map[string]bool{}
+	for _, ks := range t.TabKeys {
+		for _, k := range ks {
+			if k != "" && k != key {
+				seen[k] = true
+			}
+		}
+	}
+	for k := range seen {
+		if o, ok := strings.CutPrefix(text(k), tabPrefix); ok && o == name {
+			return ""
+		}
 	}
 	return name
 }

@@ -192,7 +192,7 @@ func TestTabNames(t *testing.T) {
 	tb := fixture()
 	strs := map[string]string{
 		"StrSklTabItem15": "+%d to Fire Skills", "StrSklTabItem14": "+%d to Lightning Skills", "StrSklTabItem13": "+%d to Cold Skills",
-		"StrSklTabItem6": "+%d to Combat Skills", "StrSklTabItem5": "+%d to Offensive Auras", "StrSklTabItem4": "+%d to Defensive Auras",
+		"StrSklTabItem6": "+%d to Summoning Skills", "StrSklTabItem9": "+%d to Summoning Skills", "StrSklTabItem5": "+%d to Offensive Auras", "StrSklTabItem4": "+%d to Defensive Auras",
 	}
 	tb.Text = func(k string) string {
 		if v, ok := strs[k]; ok {
@@ -203,13 +203,15 @@ func TestTabNames(t *testing.T) {
 	tb.TabKeys = TabKeysOf([]*data.CharClass{
 		{Code: "sor", StrSkillTab: [3]string{"StrSklTabItem15", "StrSklTabItem14", "StrSklTabItem13"}},
 		{Code: "pal", StrSkillTab: [3]string{"StrSklTabItem6", "StrSklTabItem5", "StrSklTabItem4"}},
+		{Code: "nec", StrSkillTab: [3]string{"x", "y", "StrSklTabItem9"}},
 	})
 	sor := Build(tb, Hero{ClassCode: "sor", ClassName: "Sorceress", Level: 20}, nil)
 	if sor.Trees[0].Name != "Fire Skills" || sor.Trees[1].Tab != 3 || sor.Trees[1].Name != "Cold Skills" {
 		t.Errorf("sor names: %+v", sor.Trees)
 	}
 	pal := Build(tb, Hero{ClassCode: "pal", ClassName: "Paladin", Level: 20}, nil)
-	if pal.Trees[0].Name != "Combat Skills" {
+	// Page 1 shares its text with another class's tab key (the real Paladin case): no name; pages 2 and 3 are unique.
+	if pal.Trees[0].Name != "" {
 		t.Errorf("pal names: %+v", pal.Trees)
 	}
 	// No keys, an unknown key or text outside the "+%d to X" wording: empty, never the raw key.
