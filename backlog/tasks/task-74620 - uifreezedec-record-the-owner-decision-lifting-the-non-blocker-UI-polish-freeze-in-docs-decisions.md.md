@@ -21,6 +21,7 @@ lane: next
 verified: U
 owns:
   - "docs/decisions.md"
+  - "backlog/tasks"
 exclusive: []
 contracts: []
 ---
