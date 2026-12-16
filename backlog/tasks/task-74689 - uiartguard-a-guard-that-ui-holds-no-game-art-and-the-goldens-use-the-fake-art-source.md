@@ -1,7 +1,7 @@
 ---
 id: TASK-74689
 title: 'uiartguard: a guard that ui/ holds no game art and the goldens use the fake art source'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:41:00Z'
@@ -21,6 +21,7 @@ owns:
   - "ui/test/art_guard_test.dart"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 22:18'
 result: "merged, not verified live. ui/test/art_guard_test.dart: no .dc6/.dcc/.dt1/.mpq/.pl2/.dat/.d2 under ui/ (generated platform dirs and third_party skipped), no raster image under ui/assets or ui/lib (allowlist empty: the icon is in linux/runner, goldens are test output), pubspec assets only tokens.json, assets/fonts/, assets/shaders/, no HttpArtSource in golden tests (allowlist vault_tabs_test.dart: in-process fake bot, its golden cells use generated _MapArt). Already forbidden by check.sh: .dc6/.dcc/.dt1/.mpq/.d2s anywhere, art images under internal/watch/web, */web/art, */cache/art; this adds .pl2/.dat/.d2, images in ui/assets and ui/lib, the pubspec assets list and the golden art-source rule."
 evidence: "planted assets/planted.DC6, lib/planted.png and test/zz_golden_test.dart using HttpArtSource: flutter test test/art_guard_test.dart failed 2 tests naming each; removed, passes; plus an in-file test of the check functions."
 ---

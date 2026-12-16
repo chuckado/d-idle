@@ -86,9 +86,11 @@ func TestTrimLinesKeepsTheNewest(t *testing.T) {
 type diagFighter struct {
 	Fighter
 	pc combat.PortalCast
+	dr []combat.Drink
 }
 
-func (d diagFighter) LastPortalCast() combat.PortalCast { return d.pc }
+func (d diagFighter) LastPortalCast() combat.PortalCast         { return d.pc }
+func (d diagFighter) RecentDrinks(time.Duration) []combat.Drink { return d.dr }
 func (d diagFighter) RecentCasts(time.Duration) (int, map[int]int) {
 	return 3, map[int]int{36: 2, 53: 1}
 }
@@ -171,5 +173,33 @@ func TestAutopsyLifeBeforeDeath(t *testing.T) {
 	}
 	if got := lifeBefore(nil, time.Now(), 10); got != -1 {
 		t.Errorf("empty trail: %d", got)
+	}
+}
+
+// escapelog: the died line carries the last 10 s of life per second and the tiers of the potions drunk, for two classes.
+func TestAutopsyLifeTrailAndPotionTiers(t *testing.T) {
+	for _, cl := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		g := newRig(t)
+		g.r.cfg.DeathLogPath = filepath.Join(t.TempDir(), "deaths.json")
+		now := g.r.e.Clock.Now()
+		g.r.d.Fighter = diagFighter{Fighter: g.r.d.Fighter, dr: []combat.Drink{
+			{Kind: combat.PotionHealing, Tier: 2, At: now.Add(8 * time.Second)},
+			{Kind: combat.PotionRejuv, Tier: 1, At: now.Add(11 * time.Second)}}}
+		for i := 0; i < 12; i++ {
+			p := &d2.Player{Level: 12, Class: cl, Life: 100 - 8*i, MaxLife: 100, Area: 7}
+			g.r.obMu.Lock()
+			g.r.trackAlive(&d2.Snapshot{State: d2.StateInGame, Player: p}, now.Add(time.Duration(i)*time.Second))
+			g.r.obMu.Unlock()
+		}
+		g.r.obMu.Lock()
+		g.r.recordDeath(&d2.Player{Level: 12, Class: cl, MaxLife: 100, Area: 7}, now.Add(12*time.Second))
+		au := g.r.dlog.last().Autopsy
+		g.r.obMu.Unlock()
+		if want := "10:84,9:76,8:68,7:60,6:52,5:44,4:36,3:28,2:20,1:12"; au.LifeTrail10s != want {
+			t.Errorf("%v: trail %q want %q", cl, au.LifeTrail10s, want)
+		}
+		if want := "rejuvenation:t1@1s,healing:t2@4s"; au.PotionTiers != want {
+			t.Errorf("%v: tiers %q want %q", cl, au.PotionTiers, want)
+		}
 	}
 }

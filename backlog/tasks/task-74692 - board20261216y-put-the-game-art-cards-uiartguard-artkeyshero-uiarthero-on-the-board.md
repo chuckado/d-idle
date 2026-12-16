@@ -1,10 +1,13 @@
 ---
 id: TASK-74692
-title: 'board20261216y: put the game-art cards (uiartguard, artkeyshero, uiarthero) on the board'
-status: In Progress
+title: >-
+  board20261216y: put the game-art cards (uiartguard, artkeyshero, uiarthero) on
+  the board
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:42:00Z'
+updated_date: '2026-12-16T22:18:00Z'
 labels:
   - docs
   - chore
