@@ -1,10 +1,13 @@
 ---
 id: TASK-74633
-title: 'uiartsrc: spike which game files hold the character screen art and how the app reads them at runtime'
-status: Queued
+title: >-
+  uiartsrc: spike which game files hold the character screen art and how the app
+  reads them at runtime
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:53:00Z'
+updated_date: '2026-12-16T21:58:00Z'
 labels:
   - docs
   - research
@@ -21,7 +24,6 @@ owns:
   - "docs/research/ui-game-art-source-2026-12-16.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 21:48'
 result: "docs only: docs/research/ui-game-art-source-2026-12-16.md names the archive, path, format and palette per hero-screen surface, what in the repo already reads archives (internal/data/mpq, internal/art, /watch/art, ui/lib/art), option A (Go via loopback, exists) versus B (Dart, not proposed) and 8 proposed cards. Archive names and DC6 header counts read with the repo MPQ reader on the worker host (V); frame meanings, front-end palettes and DCC part lists are U. Not verified live (no game run)."
 evidence: "throwaway program built from a copy of internal/data/mpq run read-only at nice 19 against the worker host game data directory (Has, ListFile, ReadFile, DC6 header counts only); temp files deleted; tools/preflight-local.sh last line in the report"
 ---
