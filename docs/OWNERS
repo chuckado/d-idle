@@ -469,6 +469,7 @@ docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  bosscap
 docs/questboard.md  credit-runner  mercplayer
+docs/releases/0.1.10.md  credit-runner  rel0110
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/releases/0.1.7.md  credit-runner  rel017main
@@ -964,9 +965,11 @@ lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 lanes/lab/  credit-runner  lanelab
 release/features.json  credit-runner  mercplayer
+release/gates.json  credit-runner  rel0110
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
+release/release.json  credit-runner  rel0110
 release/release.json  credit-runner  rel017main
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
