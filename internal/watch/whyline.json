@@ -6,89 +6,89 @@
   "neutral": "Doing what the plan says.",
   "codes": {
     "journey_blocked": {"params": ["why"], "say": [
-      "The quest path is blocked ({why}); I farm my level plan meanwhile and try again later.",
-      "Quest step refused: {why}. Farming for now, then I retry."]},
+      "Quest blocked ({why}); farming, then retry.",
+      "Quest step refused: {why}. Farming first."]},
     "quest_step": {"params": ["step", "level"], "say": [
-      "{step}: I am level {level} and the quest chain says it is next.",
-      "On the quest path: {step} (I am level {level})."]},
+      "{step} (level {level}): next in the quest chain.",
+      "Quest: {step} (level {level})."]},
     "walk": {"params": ["area", "level"], "say": [
-      "Heading to {area} because the plan sends a level {level} hero there.",
-      "Walking to {area}: that is where the plan wants me at level {level}."]},
+      "To {area}: the plan for level {level}.",
+      "Walking to {area} (plan, level {level})."]},
     "fight": {"params": ["area", "life"], "say": [
-      "Fighting in {area}, my life is {life}%.",
-      "In a fight at {area} with {life}% life."]},
+      "Fighting in {area}, life {life}%.",
+      "Fight in {area}, {life}% life."]},
     "town_trip": {"params": ["why"], "say": [
-      "Going back to town: {why}.",
+      "To town: {why}.",
       "Town trip: {why}."]},
     "town_chores": {"params": ["why"], "say": [
       "In town: {why}.",
-      "Doing chores in town: {why}."]},
+      "Town chores: {why}."]},
     "heal_trip": {"params": ["life", "line"], "say": [
-      "Going to town to heal: life {life}%, I only go out again above {line}%.",
-      "Too hurt to fight (life {life}%, my line is {line}%), so I am heading to town to heal."]},
+      "To town to heal: life {life}%, back out above {line}%.",
+      "Life {life}% is under my {line}% line: to town to heal."]},
     "wait_heal": {"params": ["why"], "say": [
-      "Waiting to heal: {why}.",
-      "Holding until I can heal: {why}."]},
+      "Healing: {why}.",
+      "Waiting to heal: {why}."]},
     "claim_trip": {"params": [], "say": [
-      "Going to town to claim a finished quest reward.",
-      "A quest is finished, so I am going to town for the reward."]},
+      "To town for a quest reward.",
+      "Quest done: to town for the reward."]},
     "back_to_field": {"params": [], "say": [
-      "Chores are done, heading back out.",
-      "Town is finished, so I am going back to where I was."]},
+      "Chores done, heading out.",
+      "Town done: back where I was."]},
     "to_town": {"params": [], "say": [
-      "Going to town: there is nothing for me to do outside right now.",
-      "Heading to town to wait safely."]},
+      "To town: nothing to do outside.",
+      "To town to wait safely."]},
     "area_done": {"params": [], "say": [
-      "Heading home: nothing useful is left in this area.",
-      "This area is done, so I am returning to town."]},
+      "To town: this area is done.",
+      "Area done, back to town."]},
     "farm_reset": {"params": ["area", "pct"], "say": [
-      "Resetting the zone: {area} is {pct}% cleared, a fresh game refills it.",
-      "{area} is {pct}% cleared, so I am taking a fresh game and coming back."]},
+      "Reset: {area} is {pct}% cleared.",
+      "{area} {pct}% cleared: new game, then back."]},
     "guard_exit": {"params": ["why"], "say": [
-      "Leaving a dangerous area: {why}.",
-      "Getting out of here first: {why}."]},
+      "Leaving: {why}.",
+      "Out first: {why}."]},
     "farm_runs": {"params": ["area"], "say": [
-      "Farming {area} again for what it drops.",
-      "Another run at {area} for drops."]},
+      "Farming {area} for drops.",
+      "Another {area} run for drops."]},
     "farm_gold": {"params": ["level"], "say": [
-      "Short of gold: levelling up from level {level} until I can afford what I need.",
-      "Out of money, so I am farming gold at level {level}."]},
+      "Short of gold: levelling from level {level}.",
+      "Out of gold: farming at level {level}."]},
     "farm_user": {"params": ["area", "have", "want"], "say": [
-      "Farming gold on your order: {have} of {want} in {area}.",
-      "You asked for gold: {have} of {want} so far, farming {area}."]},
+      "Gold order: {have} of {want} in {area}.",
+      "Gold order: {have} of {want}, farming {area}."]},
     "repair_wait": {"params": ["why"], "say": [
-      "Repair trip queued: {why}.",
-      "Waiting for a safe moment to go and repair: {why}."]},
+      "Repair queued: {why}.",
+      "Repair waits for a safe moment: {why}."]},
     "repair_trip": {"params": ["step"], "say": [
-      "Repair trip: {step}.",
-      "On the repair trip you asked for: {step}."]},
+      "Repair: {step}.",
+      "Your repair: {step}."]},
     "repair_farm": {"params": ["area", "have", "want"], "say": [
-      "Farming for the repair you asked for: {have} of {want} in {area}.",
-      "Earning the gold for your repair first: {have} of {want}, farming {area}."]},
+      "Repair gold: {have} of {want} in {area}.",
+      "Repair gold {have} of {want}, farming {area}."]},
     "saving_for": {"params": ["area", "item", "need"], "say": [
-      "Saving for {item}, {need} gold to go, fighting in {area} meanwhile.",
-      "Short of gold: {need} more for {item}. Fighting in {area}."]},
+      "Saving for {item}: {need} gold to go. Fighting in {area}.",
+      "{need} gold short for {item}. Fighting in {area}."]},
     "after_death_restock": {"params": [], "say": [
-      "I died, so I am restocking in town before anything else.",
-      "Back from a death: buying supplies first."]},
+      "Died: restocking in town first.",
+      "After a death: buying supplies."]},
     "after_death_corpse": {"params": [], "say": [
-      "I died, so I am going back for my corpse and its items.",
-      "Fetching my corpse: my gear is still lying there."]},
+      "Died: back for my corpse.",
+      "Fetching my corpse and its gear."]},
     "player_items": {"params": ["what"], "say": [
-      "Doing what you asked on the inventory page ({what}).",
-      "Handling the item actions you queued on the inventory page ({what})."]},
+      "Your item order ({what}).",
+      "Queued item actions ({what})."]},
     "after_death_gold": {"params": [], "say": [
-      "Checking the spot where I died for dropped gold.",
+      "Checking my death spot for gold.",
       "Sweeping my death spot for gold."]},
     "hold": {"params": ["question"], "say": [
-      "Hold: waiting for your yes about {question}.",
-      "Waiting for your answer about {question}."]},
+      "Hold: your yes for {question}.",
+      "Waiting for your answer: {question}."]},
     "player_pause": {"params": ["step"], "say": [
       "Paused by you: {step}.",
       "You paused me: {step}."]},
     "player_reset": {"params": [], "say": [
-      "You pressed Reset, so I am leaving the game and rejoining.",
-      "Resetting at your request: out of the game and back in."]},
+      "Reset: leaving the game and rejoining.",
+      "Your reset: out and back in."]},
     "activity": {"params": ["activity"], "say": [
       "Now: {activity}.",
       "Busy with: {activity}."]}

@@ -53,10 +53,10 @@ func TestWhyTemplates(t *testing.T) {
 			t.Errorf("%s has %d phrasings, want 2", code, n)
 		}
 	}
-	if got, _ := w.render("fight", p("area", "Cold Plains", "life", "80"), 0); got != "Fighting in Cold Plains, my life is 80%." {
+	if got, _ := w.render("fight", p("area", "Cold Plains", "life", "80"), 0); got != "Fighting in Cold Plains, life 80%." {
 		t.Errorf("fight: %q", got)
 	}
-	if got, _ := w.render("town_trip", p("why", "2 potions left (I go at 3)"), 0); got != "Going back to town: 2 potions left (I go at 3)." {
+	if got, _ := w.render("town_trip", p("why", "2 potions left (I go at 3)"), 0); got != "To town: 2 potions left (I go at 3)." {
 		t.Errorf("town_trip: %q", got)
 	}
 }
@@ -142,7 +142,7 @@ func TestWhyHoldAndActivityFallback(t *testing.T) {
 	}
 	w2, _ := fakeWhy(t)
 	w2.Observe(goals.Why{}, "Idle", "g", "the shrine")
-	if v := w2.View(); v.Code != "hold" || !strings.HasPrefix(v.Text, "Hold: waiting for your yes about the shrine") {
+	if v := w2.View(); v.Code != "hold" || !strings.HasPrefix(v.Text, "Hold: your yes for the shrine") {
 		t.Errorf("hold: %+v", v)
 	}
 	w3, _ := fakeWhy(t)
