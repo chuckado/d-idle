@@ -276,3 +276,66 @@ Not proposed (freeze): third-party design packages, per-element scaling, user-dr
 - Whether the window class should use the window width or the content-area width after the sidebar (this note says window; a Windows source says "available to your app", V #9 tip).
 - Whether D2's half-screen panel pair is the Large-class model for Hero plus Vault side by side (opinion, needs the owner).
 - Live check: nothing here was run in the app or the game. No pictures were taken.
+
+## 13. Addendum (card uirespread, 2026-12-16): the section 12 gaps, read with headless Playwright
+
+Method: Playwright (python, headless chromium), `inner_text` of each page, read-only, one GET per URL, no login, no clicks beyond the page load, no private display or game involved. Page text was treated as data. No game art, screenshot or asset was saved or copied into the repo; only URLs and short paraphrases are cited. Tags: V = read from the fetched page this run; U = inference or not verified. Where a site returned 403 or a Cloudflare challenge it was not retried or worked around.
+
+### 13.1 Source status
+
+| Source | URL | Result |
+|---|---|---|
+| Apple HIG, Layout | https://developer.apple.com/design/human-interface-guidelines/layout | read (200) |
+| Apple HIG, Windows | https://developer.apple.com/design/human-interface-guidelines/windows | read (200) |
+| Game UI Database | https://www.gameuidatabase.com/ | blocked (403, challenge page) |
+| Fextralife D2R wiki | https://diablo2.wiki.fextralife.com/Diablo+2+Wiki | home page read; Inventory, Inventory Screen and Stash pages returned 404 |
+| Fandom (diablo, diablo-2, diablo-archive) | diablo.fandom.com, diablo-2.fandom.com | blocked (403) |
+| WSGF | https://www.wsgf.org/dre/diablo-ii-resurrected | blocked (403, Cloudflare) |
+| PC Gamer article | https://www.pcgamer.com/diablo-2-resurrected-ditched-ultrawide-support-because-it-breaks-the-game/ | read (200) |
+| GameSpot article | https://www.gamespot.com/articles/diablo-2-resurrected-wont-support-ultrawide-monitors-because-it-breaks-the-game/1100-6491606/ | blocked (403, challenge page) |
+| Blizzard news, D2R | https://news.blizzard.com/en-us/diablo2 | index read (200); the technical FAQ and system-requirements article URLs I guessed returned 404, so no D2R patch or UI note was read |
+| Phrozen Keep, Inventory.txt guide | https://d2mods.info/forum/kb/viewarticle?a=230 | read (200) |
+| Phrozen Keep threads | https://d2mods.info/forum/viewtopic.php?t=67689 , https://d2mods.info/forum/viewtopic.php?t=5442 , https://www.d2mods.info/forum/viewtopic.php?f=4&p=487605&t=63087 | read (200) |
+| SlashGaming Free Resolution README | https://github.com/mir-diablo-ii-tools/SlashGaming-Diablo-II-Free-Resolution | read (200) |
+| diablowiki.net, diabloii.net | various | blocked (403) |
+
+### 13.2 What the newly read sources add
+
+Apple HIG (V, both pages):
+- Layout: decide by size class (compact or regular per axis), not by device or orientation; the system sets classes from the actual window or multitasking state, so resizable Mac and iPad windows change class live. This matches V #1, #2, #9.
+- Layout: keep functionality the same as the class changes; only the amount shown changes (tab bar to sidebar, overflow menu to exposed actions). This backs section 6 rule 4 (never rename or reorder game-like panels as the window shrinks).
+- Layout: layout guides apply standard margins and "restrict the width of text for optimal readability". This backs capping prose width (section 8).
+- Layout: be prepared for text-size changes; adjacent views may need to stack and rows may need to grow. Backs section 9.
+- Layout (visionOS paragraph): "prefer to keep content horizontally centered at very large sizes". Same direction as the centered, capped column recommended from V #5 and #14.
+- Windows: set a minimum and maximum window size so elements do not overlap when small and layouts do not become unwieldy when large, but not as a way to prevent resizing. Backs the minimum window size (card uiresp8) and "no maximum" (the HIG allows a maximum; our "no maximum" stays opinion).
+- Windows: the system remembers window size and placement. Relevant to restoring the window across launches (U for our runner; not checked).
+- Nothing in the HIG pages gives numeric breakpoints for the Mac; the 760/1120/1600 numbers stay opinion.
+
+PC Gamer (V, body read): Blizzard limited D2R to about 19:9 (the article's wording; 21:9 was only in the technical alpha) because wider views would change what is on screen versus 16:9 players; wider monitors get black bars at the sides. Source for the claim that D2R pads rather than stretches the play area, so the "pad around a capped aspect" model in section 6 is V for the playfield. It does not say what happens to the HUD or panels. The article body also did not give any UI-panel numbers.
+
+Fextralife (V, home page only): no layout or resolution content on the page that loaded; the pages that would hold panel layouts were 404. Nothing usable.
+
+Blizzard news index (V): lists seasons and events only; no UI or resolution note. Section 12's "Blizzard D2R notes" gap is NOT closed.
+
+### 13.3 Real D2 panel proportions (AC 2)
+
+What can be said from public pages:
+
+- V (Phrozen Keep Inventory.txt guide): the game has two panel sets, one for 640x480 and one for 800x600, selected by resolution (rows named `Amazon` through `Assassin` for 640x480 and `Amazon2` through `Assassin2` for 800x600, plus `Bank Page2`, `Big Bank Page2`, `Transmogrify Box2`, `Hireling2`, `Monster2` and trade pages). Panels are authored at fixed pixel size per resolution; there is no scaling inside one resolution.
+- V (same guide): the inventory grid cell defaults to 29 by 29 px, and the 800x600 example row for the player inventory gives the grid horizontally from x=419 to x=706 and vertically from y=315 to y=428 (screen pixels at 800x600; the row's column labels are shifted in the page text, so I read the numbers by position, which is U for the exact column mapping). The grid therefore starts right of the 400 px midline: V that the inventory sits in the RIGHT half of an 800x600 screen.
+- V (Phrozen Keep thread t=67689, player reports): the inventory background picture cannot be made shorter than 432 px, one modder's 13x9 mod used a 378 px wide picture and went 58 px off screen at 640x480, and a 548 px tall picture overlaps the 800x600 border. So the standard panel height is 432 px (as reported by a modder, not from a spec) and 800x600 has a border frame that the 640x480 mode lacks.
+- V (SlashGaming README): its free-resolution mod "automatically adjusts the positions of inventory and UI elements, using 800x600 as a base for positions". Confirms 800x600 is the design resolution of the panel layout, and that the community solution to larger windows is to move panels, not to stretch them.
+- U (arithmetic from the above): a 320 px wide panel in the right half would span x=400 to x=720, which contains the grid right edge (706) with 14 px margin, so 320 x 432 is plausible for the inventory panel at 800x600, with the left panel set (character, stash, vendor) mirrored in the left half. The width 320 itself was NOT found on any page; treat 320 x 432 as unconfirmed. Exactly half of 800 by 432 of 600 is 50 percent by 72 percent of the screen (U).
+- U: stash and cube sizes at 800x600 were not read as numbers; their rows exist in the guide, but the page text did not give the numbers for them.
+
+Not measured, plainly:
+- D2R panel proportions at 1080p: no page read gave them, and no measurement of the game window was made (owner rule for this run: no game, no lab host, no game archives). D2R panel size and its UI scaling at 1080p are U. The only V item for D2R is the Blizzard forum post already cited (V #15, player report: the HUD floats mid-screen on a very large display).
+- The lab game window was not captured, so AC 2's second option (lab window via private display) was not used. A measurement card for the d2 SME or lab lane remains the way to close the 1080p and D2R half.
+- No pixel was measured from any image; every number above is text read from a page.
+
+### 13.4 Effect on earlier sections (opinion, for the owner)
+
+- Section 10 row "Game panels fixed size, padded, not stretched": D2 classic part is now V (two fixed-size panel sets chosen by resolution, community mods move panels instead of scaling), D2R part is still U except the 19:9 playfield padding (V).
+- Section 9 "Open" (is 320 x 432 worth copying as design size): still open. The evidence only supports 432 tall at 800x600 and "right half"; a worker should not hard-code 320 until it is measured.
+- The section 11 card list is unchanged. No uiresp2..uiresp9 card was cut or proposed here; the owner decides after reading.
+- Section 12 gaps: Apple HIG closed (V); PC Gamer closed (V); Game UI Database, Fandom, WSGF, GameSpot blocked, still open; Fextralife and Blizzard D2R notes read but empty for this question; panel proportions partly closed (D2 800x600 V, D2R and 1080p open).
