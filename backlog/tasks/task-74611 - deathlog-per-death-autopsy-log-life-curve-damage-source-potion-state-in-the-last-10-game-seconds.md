@@ -1,10 +1,13 @@
 ---
 id: TASK-74611
-title: 'deathlog: per-death autopsy log (life curve, damage source, potion state in the last 10 game seconds)'
-status: Queued
+title: >-
+  deathlog: per-death autopsy log (life curve, damage source, potion state in
+  the last 10 game seconds)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:15:00Z'
+updated_date: '2026-12-16T17:02:00Z'
 labels:
   - bot
   - bot-fix
@@ -25,7 +28,6 @@ exclusive: []
 result: "merged, not verified live"
 evidence: "owns widened to autopsy.go and autopsy_test.go (Autopsy fields, helper, test); go vet + go test -p 1 -run Autopsy|Death ./internal/bot ok; TestAutopsyLifeBeforeDeath on Sorceress and Paladin"
 contracts: []
-updated_date: '2026-12-16 16:33'
 ---
 
 ## Description

@@ -14,7 +14,6 @@ dependencies: []
 priority: high
 ordinal: 68873000
 card: "uiwords"
-branch: agent/uiwords
 lane: next
 verified: U
 owns:
@@ -29,6 +28,7 @@ owns:
   - "ui/.gitignore"
 exclusive: []
 contracts: []
+branch: agent/uiwords
 result: "merged, not verified live. Hero page 39 -> 32 text rows (rendered, recorded real-bot replies), 7 explanation sentences gone or behind expand controls (Why, About this build, More, Tips); Hero sheet follows the game's character screen (Experience, Next Level, Strength..Energy, Defense, Damage, Life, Mana, Fire/Cold/Lightning/Poison, Gold). Live: Since you left shows one headline, Merc note and Str line dropped from Live, Res/Progress/level lines shortened. Linux goldens regenerated for the 5 golden tests; macOS goldens need the lab Mac. Wire wording left for the api lane is in the report."
 evidence: "tools/ci/ui-gates.sh: PASS (421 tests); ui/test/hero_lines_test.dart; before/after pair = git diff of ui/test/goldens/linux/{hero_panel,live_data,progress_panel}.png (fixture viewer not run, ui/tools/gates.sh --fast measured gates not run here)"
 ---
