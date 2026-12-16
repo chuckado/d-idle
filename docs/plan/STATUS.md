@@ -302,7 +302,7 @@
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/uiresp4_vault_test.dart`<br>`ui/test/goldens/linux/vault_grid.png`<br>`ui/test/goldens/linux/vault_tabs_grid.png`<br>`ui/test/goldens/linux/vault_tooltip_rare.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_tabs_grid.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
 | uiresp5 | queued | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart`<br>`ui/test/uiresp5_video_test.dart` | - |
 | uiresp6 | proposed | - | `ui/lib/layout/panel_zoom.dart` | - |
-| uiresp7 | queued | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
+| uiresp7 | queued | - | `ui/assets/tokens.json`<br>`ui/lib/theme/tokens.dart`<br>`ui/lib/theme/density.dart`<br>`ui/lib/layout/responsive_scope.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/test/uiresp7_density_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/linux/live_unlocks_800.png`<br>`ui/test/goldens/linux/shell_narrow_1000.png`<br>`ui/test/goldens/macos/live_unlocks_800.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png` | - |
 | uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | board20261216t | in-progress | - | `backlog/tasks` | - |
@@ -364,7 +364,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fa70c6a3b 12-16 15:51 `Merge agent/uiresp7: Merge branch 'main' into uiresp7` (uiresp7)
 - db9596469 12-16 15:51 `Merge agent/uiresp5: Merge branch 'main' into uiresp5` (uiresp5)
+- 46bf27654 12-16 15:48 `Merge branch 'main' into uiresp7` (-)
 - 7e7c4a9cf 12-16 15:48 `Merge branch 'main' into uiresp5` (-)
 - 2295ff61e 12-16 15:44 `Merge agent/board-20261216v: Merge branch 'main' into board-20261216v` (board-20261216v)
 - babe51287 12-16 15:42 `Merge branch 'main' into board-20261216v` (-)
@@ -372,6 +374,4 @@
 - ad61151af 12-16 15:41 `Merge branch 'main' into board-20261216u` (-)
 - c6d4b27b3 12-16 15:40 `Merge agent/board-20261216t: Merge branch 'main' into board-20261216t` (board-20261216t)
 - bfb34c93c 12-16 15:39 `Merge branch 'main' into board-20261216t` (-)
-- 71d2f439a 12-16 15:33 `Merge agent/skilltabapi: Merge branch 'main' into skilltabapi` (skilltabapi)
-- 7edfec48e 12-16 15:31 `Merge branch 'main' into skilltabapi` (-)
 <!-- statusgen:end -->
