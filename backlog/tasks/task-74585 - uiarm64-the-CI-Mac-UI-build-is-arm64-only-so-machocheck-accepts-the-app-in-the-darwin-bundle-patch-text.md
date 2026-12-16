@@ -17,6 +17,7 @@ no_milestone: "dry run 8 finding (run 49690864514), 0.1.10 UI in the downloads"
 branch: agent/uiarm64
 lane: now
 verified: U
+result: "docs only: cause is Flutter 3.50.3 building universal unless flutter config --enable-macos-arm64-only is set (V, ui-mac log); patch text with arm64 assert step in the doc, git apply --check ok, nothing run on a Mac, not verified live"
 owns:
   - "docs/research/ui-mac-arm64-workflow-patch-2026-12-15.md"
 exclusive: []
@@ -31,6 +32,6 @@ Why: dry run 8 (DIDLE_UI_PACK true) assembled bin/didle-ui.app into the darwin b
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/ui-mac-arm64-workflow-patch-2026-12-15.md explains from the dry run 8 log and the repo (ui/tools/mac.sh, docs/ui-build.md, release/machocheck, the ui-mac job, macapp.sh) why the CI build is universal while the lab build was arm64 only, and gives the smallest exact fix with reasons: build arm64 only (a flutter or xcodebuild setting such as the arm64-only architecture flags, verified against the Flutter version pinned in ui/.flutter-version and what the lab script does), else thin with lipo then ad hoc sign, else relax machocheck for the UI app (say why that is worse); the exact diff for the protected .github/workflows/didle-release.yml ui-mac job (or the tool file) checked with git apply --check on the real file and a YAML parse of a scratch copy
-- [ ] #2 the doc says how the result is checked (an arm64-only check on the built app in the ui-mac job, machocheck on the artifact), lists what else the mac job still has to pass after machocheck (macsign --audit etc, UNVERIFIED), owner steps and rollback; no workflow or tool file edited
+- [x] #1 docs/research/ui-mac-arm64-workflow-patch-2026-12-15.md explains from the dry run 8 log and the repo (ui/tools/mac.sh, docs/ui-build.md, release/machocheck, the ui-mac job, macapp.sh) why the CI build is universal while the lab build was arm64 only, and gives the smallest exact fix with reasons: build arm64 only (a flutter or xcodebuild setting such as the arm64-only architecture flags, verified against the Flutter version pinned in ui/.flutter-version and what the lab script does), else thin with lipo then ad hoc sign, else relax machocheck for the UI app (say why that is worse); the exact diff for the protected .github/workflows/didle-release.yml ui-mac job (or the tool file) checked with git apply --check on the real file and a YAML parse of a scratch copy
+- [x] #2 the doc says how the result is checked (an arm64-only check on the built app in the ui-mac job, machocheck on the artifact), lists what else the mac job still has to pass after machocheck (macsign --audit etc, UNVERIFIED), owner steps and rollback; no workflow or tool file edited
 <!-- AC:END -->
