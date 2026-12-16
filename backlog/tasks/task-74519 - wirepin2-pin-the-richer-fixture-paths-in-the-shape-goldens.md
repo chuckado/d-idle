@@ -12,6 +12,7 @@ labels:
 milestone: m-10
 dependencies:
   - TASK-74481
+  - TASK-74607
   - TASK-74482
 priority: medium
 ordinal: 68804000
