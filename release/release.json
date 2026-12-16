@@ -1,9 +1,9 @@
 {
-  "version": "0.1.9",
-  "seq": 10,
+  "version": "0.1.10",
+  "seq": 11,
   "channel": "rc",
   "min_updatable_from": "0.1.0",
   "data_schema": 1,
-  "notes": "Release candidate (test version) for 0.1.9. The earned Act 1 gate (5 of 10 Andariel kills) was not met: 0 of 3 baseline runs killed Andariel; the owner waived it on 2026-12-14. No Andariel table, no soak and no update drill exist for this build; use it only on the rc update channel. Changes the hero's death and potion rules, farm bands, the merc, the Barbarian build and the Mac app.",
+  "notes": "Release candidate (test version) for 0.1.10. New: the Flutter app window is inside the Linux and Mac downloads (the Windows download has no app window); the launcher opens it and falls back to the browser. Nobody has launched the Mac app from a notarized download yet, and the update from 0.1.9 has not been run. The earned Act 1 gate (5 of 10 Andariel kills) is not met; the owner has not yet decided whether the 0.1.9 waiver carries over. Use it only on the rc update channel.",
   "prerelease": true
 }
