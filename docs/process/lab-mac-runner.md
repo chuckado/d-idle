@@ -28,11 +28,18 @@ What is set up (reported):
 
 What the quick path lacks against the threat model (section 2, designs in sections 3.1 and 3.5): it is not ephemeral and not armed on demand, so a registered runner waits between releases; it has no JIT config (3.9); it has no pf block of the LAN (3.5); and it is not a LaunchDaemon (3.4). Treat the lab Mac as exposed to anything that can target the `labmac` label until the hardened path replaces it.
 
-Start, stop, check, restart (all by hand, run as `ghrunner` from its runner directory; exact commands not captured here, U):
-- Start: in a subshell with `trap '' HUP`, run the runner's `run.sh` with the PATH and GEM_HOME above, output to a log file.
-- Stop: end that runner process by its own pid; no `pkill`.
-- Check: `gh api repos/<owner>/<repo>/actions/runners` should list the runner as `online` with label `labmac`.
-- After a lab Mac reboot the runner is gone; start it again by hand. A LaunchDaemon that does this is the separate card `runnerlaunchd` (proposal only).
+Start, stop, check, restart (all by hand; the exact commands are in the next section, reported):
+- After a lab Mac reboot the runner is gone; start it again by hand. A LaunchDaemon that does this is the card `runnerlaunchd`: proposal `docs/process/lab-mac-runner-launchd.md`, script `tools/lab-mac-runner-launchd.sh` (offline tests only, not run on the Mac).
+
+### Exact commands used today (reported)
+
+Reported by the coordinator on 2026-12-15 and run by the owner on the lab Mac; the author did not run them (U here, V by the reporter). Owner commands may use `pkill`; agents may not.
+- Stop: `sudo pkill -u ghrunner -f 'Runner.Listener|run.sh'`
+- Start or restart, from any directory (the leading `cd /` is needed because the lab account's home is 0700):
+  `cd / && sudo pkill -u ghrunner -f 'Runner.Listener|run.sh'; sudo -u ghrunner -H env PATH=<ghrunner home>/.gem/bin:/usr/bin:/bin:/usr/sbin:/sbin GEM_HOME=<ghrunner home>/.gem LANG=en_US.UTF-8 bash -c 'cd ~/actions-runner && (trap "" HUP; ./run.sh > run.log 2>&1 < /dev/null &); sleep 8; tail -n 4 run.log'`
+  `<ghrunner home>` is the runner user's home folder (`/Users` plus the user name; written as a placeholder because the leak check rejects home paths). It printed "Listening for Jobs".
+- Check, head box: `gh api repos/<owner>/<repo>/actions/runners --jq '.runners[]|"\(.name) \(.status) busy=\(.busy)"'` (listed `labmac-1 online`). On the lab Mac: `ps -u ghrunner -o pid,etime,command | grep Runner.Listener`.
+- Install recipe: `sysadminctl` creates user `ghrunner` (then `createhomedir`, or `mkdir` and `chown`, because `-home` does not create the directory), home 0700, not admin, no `.ssh`. Runner archive `actions-runner-osx-arm64-2.339.0.tar.gz`, sha256 `663c02b9a236af59c56083952e19e0e8a92db6118f6dd6bb57f65bb40085d1a0`, unpacked in `~ghrunner/actions-runner`. CocoaPods 1.11.3 with ffi 1.15.5, nap 1.1.1, zeitwerk 2.6.18, i18n 1.14.8 through `/usr/bin/gem` into `~ghrunner/.gem`. Registration: `./config.sh --unattended --replace --url <repo url> --token <1-hour registration token> --labels labmac --name labmac-1 --work _work`, the token from `gh api -X POST repos/<owner>/<repo>/actions/runners/registration-token`. Then the `.path` and `.env` files were written (contents not captured, U).
 
 Incidents on 2026-12-15 (reported):
 1. `nohup` without a console fails on macOS. Use a subshell with `trap '' HUP`.
