@@ -359,6 +359,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cabe0bba3 12-16 16:50 `Merge agent/uiartsrc: Merge branch 'main' into uiartsrc` (uiartsrc)
+- d9a106dc9 12-16 16:49 `Merge branch 'main' into uiartsrc` (-)
 - 48e25f3fc 12-16 16:36 `Merge agent/board-20261216x: Merge branch 'main' into board-20261216x` (board-20261216x)
 - 6ca3ef783 12-16 16:34 `Merge branch 'main' into board-20261216x` (-)
 - 64b05ec3f 12-16 16:33 `Merge agent/uibuildsload: Merge branch 'main' into uibuildsload` (uibuildsload)
@@ -367,6 +369,4 @@
 - edfccd6f5 12-16 16:23 `Merge branch 'main' into deathsum` (-)
 - ec57a5c1a 12-16 16:21 `Merge agent/uiresp9: Merge branch 'main' into uiresp9` (uiresp9)
 - 92ab4b8b4 12-16 16:21 `Merge agent/uiskilltabs: Merge branch 'main' into uiskilltabs` (uiskilltabs)
-- 9e8419130 12-16 16:20 `Merge branch 'main' into uiresp9` (-)
-- 6fa273da2 12-16 16:19 `Merge branch 'main' into uiskilltabs` (-)
 <!-- statusgen:end -->
