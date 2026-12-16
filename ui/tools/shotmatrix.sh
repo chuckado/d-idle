@@ -4,6 +4,9 @@
 # Fails closed: a locked Mac console (mac.sh locked, exit 3) stops the run before anything starts. Images land in OUTDIR, which must be
 # OUTSIDE the repo (the script refuses a path inside it); never commit them. One Mac job at a time: the fixture viewer is stopped on exit.
 # The app must already be synced and built on the Mac (mac.sh sync; mac.sh build), UI_MAC_DIR / UI_FAKE_PORT pass through to mac.sh.
+# SHOT_DELAY_MS (extra wait before each capture) and SHOT_FORCE_MS (shoot after that many ms whatever the data, no Loading wait) are
+# exported by the caller and reach the app through mac.sh shot. Without them the app waits until no "Loading..." text is on screen
+# (at most 15 s, then it prints a timeout line and shoots anyway).
 # Output: OUTDIR/<section>-<W>x<H>.png and a line per shot with the PNG pixel size (the in-app capture; it can differ from the ask when
 # the window was clamped by the minimum size or the screen).
 set -eu
