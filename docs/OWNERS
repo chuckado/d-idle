@@ -139,8 +139,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks  credit-runner  board20261216w
-backlog/tasks  credit-runner  board20261216x
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -1151,11 +1149,8 @@ ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uishotwait
 ui/lib/main.dart  credit-runner  uiwindow
-ui/lib/panels/builds.dart  credit-runner  uibuildsload
-ui/lib/panels/hero_panel.dart  credit-runner  uiscrollcompact
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
-ui/lib/panels/live.dart  credit-runner  uiscrollcompact
 ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uinotice
@@ -1165,15 +1160,12 @@ ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/shot.dart  credit-runner  uishotwait
 ui/lib/shot.dart  credit-runner  uiwindow
-ui/lib/state/panel_models.dart  credit-runner  uibuildsload
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/video_model.dart  credit-runner  livegame
 ui/macos/  credit-runner  uirc
 ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uirc
-ui/test  credit-runner  uibuildsload
-ui/test  credit-runner  uiscrollcompact
 ui/test  credit-runner  uishotwait
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
