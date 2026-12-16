@@ -305,6 +305,15 @@
 | uireplaybuild | queued | - | `ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
 | uirespread | proposed | - | `docs/research/ui-responsive-layout-2026-12-16.md` | - |
+| uiresp2 | proposed | - | `ui/lib/panels/shell.dart`<br>`ui/lib/layout/window_class.dart`<br>`ui/lib/theme/tokens.json` | - |
+| uiresp3 | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart` | - |
+| uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json` | - |
+| uiresp5 | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
+| uiresp6 | proposed | - | `ui/lib/layout/panel_zoom.dart` | - |
+| uiresp7 | proposed | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
+| uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
+| uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
+| board20261216p | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -362,7 +371,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bb3a9aa08 12-16 14:18 `Merge agent/board-20261216p: Merge branch 'main' into board-20261216p` (board-20261216p)
 - fd00f8be0 12-16 14:18 `Merge agent/uirow20: Merge branch 'main' into uirow20` (uirow20)
+- cd0bb6ed8 12-16 14:16 `Merge branch 'main' into board-20261216p` (-)
 - 850e51327 12-16 14:16 `Merge branch 'main' into uirow20` (-)
 - 6b0e49c16 12-16 14:07 `Merge agent/uirespread: Merge branch 'main' into uirespread` (uirespread)
 - f29b3d6c3 12-16 14:06 `Merge agent/uigamelook: Merge branch 'main' into uigamelook` (uigamelook)
@@ -370,6 +381,4 @@
 - a3c2320b9 12-16 14:04 `Merge branch 'main' into uigamelook` (-)
 - dd908bd1b 12-16 13:57 `Merge agent/mercfieldsbot: Merge branch 'main' into mercfieldsbot` (mercfieldsbot)
 - 40a9216e6 12-16 13:57 `Merge agent/apiwordsbot: Merge branch 'main' into apiwordsbot` (apiwordsbot)
-- 4d335e6a4 12-16 13:57 `Merge agent/uishotsbuild: Merge branch 'main' into uishotsbuild` (uishotsbuild)
-- 299c9dbb8 12-16 13:53 `Merge branch 'main' into mercfieldsbot` (-)
 <!-- statusgen:end -->

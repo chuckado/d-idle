@@ -2075,6 +2075,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - uigamelook: record the owner''s game-look principle and art rule in docs/ui-rc.md (TASK-74632, merged 2026-12-16, acceptance 3 of 3): docs only: section Design principle: game look added to docs/ui-rc.md; not verified live <!--sg:agent/uigamelook-->
 - uirespread: read the sources uiresp could not, and measure real D2/D2R panel proportions (TASK-74662, merged 2026-12-16, acceptance 2 of 2): Docs only, not verified live. Addendum section 13 added: Apple HIG and PC Gamer read, D2 800x600 panel facts from Phrozen Keep tagged V/U, blocked sources named. <!--sg:agent/uirespread-->
 - uirow20: docs/ui-rc.md row 20 records the owner''s live-video confirmation (TASK-74624, merged 2026-12-16, acceptance 1 of 1): docs only, not verified live (owner-confirmed informally, no capture, not a measured run) <!--sg:agent/uirow20-->
+- board20261216p: put the responsive-layout cards uiresp2 to uiresp9 on the board (TASK-74671, merged 2026-12-16, acceptance 1 of 1): responsive-layout cards TASK-74663 to 74670 (uiresp2 to uiresp9) on the board with dependencies; board work, not verified live <!--sg:agent/board-20261216p-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
