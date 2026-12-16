@@ -1,10 +1,11 @@
 ---
 id: TASK-74650
 title: 'apibuildcur: GET /api/hero/build state names the current plan'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:04:00Z'
+updated_date: '2026-12-16T20:14:00Z'
 labels:
   - watch
   - feature

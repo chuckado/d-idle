@@ -2082,6 +2082,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - board20261216r: put uivaultgold on the board (TASK-74674, merged 2026-12-16, acceptance 1 of 1): uivaultgold (TASK-74673, lane-ui) on the board; board work, not verified live <!--sg:agent/board-20261216r-->
 - uiresp2: window class, centering, caps (shell only) (TASK-74663, merged 2026-12-16, acceptance 1 of 1): merged, not verified live (widget tests only). Class numbers are named constants in window_class.dart because ui/lib/theme/tokens.json does not exist ... <!--sg:agent/uiresp2-->
 - uishotsskills: the fixture viewer serves GET /api/skills (TASK-74656, merged 2026-12-16, acceptance 2 of 2): merged, not verified live (fixture viewer). The route was already mounted (mountSkills in fixtures_skills.go, serve.go) with the real SkillsRoutes handler over a fake View, class chosen by the viewer class arg; this card adds the missing test. <!--sg:agent/uishotsskills-->
+- uireplayskills: replay.py serves GET /api/skills like uishots (TASK-74657, merged 2026-12-16, acceptance 1 of 1): replay.py serves GET /api/skills (3 trees, class by --class like the viewer); not verified live (offline replay server) <!--sg:agent/uireplayskills-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

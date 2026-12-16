@@ -1,10 +1,14 @@
 ---
 id: TASK-74636
-title: 'uishotschar: tools/uishots fixture viewer answers the Characters routes (rules, plans, create, switch, delete, restore) statefully, with refusal words under -scenario refuse'
-status: To Do
+title: >-
+  uishotschar: tools/uishots fixture viewer answers the Characters routes
+  (rules, plans, create, switch, delete, restore) statefully, with refusal words
+  under -scenario refuse
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:02:00Z'
+updated_date: '2026-12-16T20:13:00Z'
 labels:
   - watch
   - chore

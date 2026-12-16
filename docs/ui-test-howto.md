@@ -78,6 +78,9 @@ answer 404 or 405 on a plain fixture. Start the fixture with a scenario and they
   (409 `changed` when `spend` is not the free one), then stores the order and the next GET shows "A respec is already running" (no engine: the plan
   does not change). `refuse`: the hero follows a locked plan with the free respec used, so choose answers 409 `locked` and respec 409 `not_now`.
   Words and codes copied from `internal/points`; the card summaries other than Fire Ball are a stand-in (U).
+- Skills (card uireplayskills; mirrors `tools/uishots/fixtures_skills.go`): `GET /api/skills` answers in every mode with the same three-tree page the fixture viewer
+  serves (schema `watch.skills/1`, a level 18 hero with 2 unspent points; the data was dumped from the Go fixture, V). `--class sorceress|paladin` (or `UIREPLAY_CLASS`,
+  default sorceress) picks the hero and the three plan skills of the second tree; an unknown class is a Paladin, as in the viewer. `allocate` is false (no POST).
 - No scenario: nothing else changes (pictures stay byte-identical). Only requests without a page query (the native app) get the stateful answers.
 - The app needs the answer address: `DIDLE_UI_ANSWER_ADDR` for the Go fixture behind a proxy; the replay server rewrites `answerPort` itself.
   The vault the app sees under a scenario is the `act` state (40 items on tabs); replay uses `vault_grid.json` when the recorded vault is empty.
