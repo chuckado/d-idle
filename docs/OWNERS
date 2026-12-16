@@ -457,7 +457,6 @@ docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/dark-launch.md  credit-runner  darkext
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/effective-config.md  credit-runner  shipdigest
-docs/process/lab-lane.md  credit-runner  lanelab
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
@@ -962,7 +961,6 @@ internal/watch/web/points.js  credit-runner  planrespecgold
 lanes/api/  credit-runner  lane2-api
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
-lanes/lab/  credit-runner  lanelab
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
