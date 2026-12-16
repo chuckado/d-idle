@@ -25,6 +25,7 @@ owns:
   - "internal/town/trip.go"
   - "internal/town/backtofield_test.go"
   - "internal/resource/policy_test.go"
+  - "internal/town/beltfix3_test.go"
 exclusive: []
 contracts: []
 result: "Code and tests written; policy_test.go row updated; resource tests pass on the worker host; the town tests (new and old) SKIP there too (no /tmp/d2mpq), so the guard is NOT exercised. Tested offline only, NOT verified live. Build-specific: none (area data table). Live proof: drill of the 6101 storm under the earned runner, not done."
