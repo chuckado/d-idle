@@ -1,10 +1,11 @@
 ---
 id: TASK-74629
 title: 'uiresp: research how UIs and game UIs adapt to window size and resolution'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:49:00Z'
+updated_date: '2026-12-16T17:50:00Z'
 labels:
   - docs
   - research

@@ -298,9 +298,7 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
-| uifreezeagents | queued | - | `AGENTS.md` | - |
-| uiwords | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/progress_panel.dart`<br>`ui/lib/panels/whyline.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/test/`<br>`ui/.gitignore` | - |
-| uicharsfix | in-progress | - | `backlog/tasks` | - |
+| uimercwords | queued | - | `ui/lib/panels/merc_bar.dart`<br>`ui/test/merc_bar_test.dart` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -358,14 +356,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cfee1ab50 12-16 12:55 `Merge agent/uishotschar: Merge branch 'main' into uishotschar` (uishotschar)
+- c08ab3757 12-16 12:53 `Merge branch 'main' into uishotschar` (-)
+- 5767ad006 12-16 12:52 `Merge agent/uimercwords: Merge branch 'main' into uimercwords` (uimercwords)
+- 6162b8c56 12-16 12:51 `Merge branch 'main' into uimercwords` (-)
 - a6f04c4d0 12-16 12:39 `Merge agent/uicharsui: Merge branch 'main' into uicharsui` (uicharsui)
 - e3ce273a5 12-16 12:37 `Merge branch 'main' into uicharsui` (-)
 - 019ebf09e 12-16 12:37 `Merge agent/attach404: Merge branch 'main' into attach404` (attach404)
 - 225ddcb8c 12-16 12:35 `Merge branch 'main' into attach404` (-)
 - b982b0612 12-16 12:32 `Merge agent/board-20261216j: Merge branch 'main' into board-20261216j` (board-20261216j)
 - ea55561c2 12-16 12:32 `Merge agent/board-20261216i: Merge branch 'main' into board-20261216i` (board-20261216i)
-- 044c4892a 12-16 12:29 `Merge branch 'main' into board-20261216j` (-)
-- 19c720d1e 12-16 12:29 `Merge branch 'main' into board-20261216i` (-)
-- 520db91d0 12-16 12:27 `Merge origin/main into agent/uicharsui` (-)
-- 3285fbd1d 12-16 12:24 `Merge agent/uicharsfix: Merge branch 'main' into uicharsfix` (uicharsfix)
 <!-- statusgen:end -->

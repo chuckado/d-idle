@@ -1,10 +1,13 @@
 ---
 id: TASK-74642
-title: 'uicharsfix: rename card 74626 to uicharsui so the duplicate card id check passes on main'
-status: In Progress
+title: >-
+  uicharsfix: rename card 74626 to uicharsui so the duplicate card id check
+  passes on main
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:16:00Z'
+updated_date: '2026-12-16T17:50:00Z'
 labels:
   - docs
   - chore

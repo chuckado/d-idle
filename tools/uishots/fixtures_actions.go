@@ -595,6 +595,20 @@ func newActionFx(hub *watch.Hub, next http.Handler) (http.Handler, error) {
 		qa.Handler().ServeHTTP(w, r)
 	})
 	fx.mux.HandleFunc("/api/quests/", func(w http.ResponseWriter, r *http.Request) { qa.PostHandler(ao(r)).ServeHTTP(w, r) })
+	// Characters: the page's own variants (a Referer) keep the frozen picture; the native app gets the stateful desk.
+	ca := watch.NewCharactersAPI()
+	ca.Bind(newFxCharsDesk())
+	fx.mux.HandleFunc(watch.CharactersRoute, both(func(r *http.Request) http.Handler {
+		if r.Referer() != "" {
+			return fx.next
+		}
+		return ca.Handler()
+	}, func(r *http.Request) http.Handler { return ca.PostHandler(ao(r), watch.CharactersRoute) }))
+	for _, p := range watch.CharactersPostRoutes[1:] {
+		fx.mux.HandleFunc(p, func(w http.ResponseWriter, r *http.Request) { ca.PostHandler(ao(r), p).ServeHTTP(w, r) })
+	}
+	fx.mux.Handle(watch.CharactersRulesRoute, ca.RulesHandler())
+	fx.mux.Handle(watch.PlansRoute, watch.NewSetupAPI().PlansHandler())
 	fx.mux.HandleFunc(watch.GlanceRoute, fx.glance)
 	return fx, nil
 }
