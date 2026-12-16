@@ -1,10 +1,11 @@
 ---
 id: TASK-74641
 title: 'board20261216j: put uimercwords and apiwordsshort on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:15:00Z'
+updated_date: '2026-12-16T17:40:00Z'
 labels:
   - docs
   - chore
