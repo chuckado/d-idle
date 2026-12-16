@@ -133,6 +133,30 @@ void main() {
     expect(find.byKey(const ValueKey('merc-claim')), findsOneWidget);
   });
 
+  testWidgets('lifePct wire: name, level and percent; kind when name empty', (
+    t,
+  ) async {
+    await pump(t, FakeActions(), {
+      ...view('alive'),
+      'name': 'Kashya',
+      'level': 12,
+      'lifePct': 75,
+      'kind': 'Rogue Scout',
+    });
+    expect(line(t), 'Kashya  Lv 12  Life 75%');
+  });
+
+  testWidgets('empty name falls back to kind; dead 0 percent shown', (t) async {
+    await pump(t, FakeActions(), {
+      ...view('dead'),
+      'name': '',
+      'level': 3,
+      'lifePct': 0,
+      'kind': 'Rogue Scout',
+    });
+    expect(line(t), 'Rogue Scout  Lv 3  Life 0%  [dead]');
+  });
+
   testWidgets('a wire without name or life still gives one short line', (
     t,
   ) async {

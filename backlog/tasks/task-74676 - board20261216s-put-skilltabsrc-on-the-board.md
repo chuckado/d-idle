@@ -1,10 +1,11 @@
 ---
 id: TASK-74676
 title: 'board20261216s: put skilltabsrc on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:03:00Z'
+updated_date: '2026-12-16T20:25:00Z'
 labels:
   - docs
   - chore

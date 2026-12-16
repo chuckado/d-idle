@@ -1,10 +1,11 @@
 ---
 id: TASK-74664
 title: 'uiresp3: Live and Hero reflow and caps'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:00:00Z'
+updated_date: '2026-12-16T20:39:00Z'
 labels:
   - bot
   - feature

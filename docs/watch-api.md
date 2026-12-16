@@ -122,6 +122,10 @@ The id comes from the stored choice (`state.build`), so no bot change is needed.
 ## Mercenary view fields (card mercfieldsapi, additive)
 `GET /api/merc` (schema `watch.merc/1`) adds four optional fields after the existing ones, all omitted when `state` is `none` (V `internal/watch/mercapi_test.go` goldens `merc_view_fields_*`): `name` (string, the unit name; U live, may be empty), `level` (int, omitted when 0), `lifePct` (int 0 to 100; a dead merc sends 0, an unread or alive-reading-0 merc omits it) and `kind` (string: `Rogue`, `Desert Mercenary`, `Iron Wolf`; omitted when the item tables are absent). Existing paths do not move; the POST reply shapes are unchanged. Source of the values: `merc.PlayerView` (`internal/merc/playerrevive.go`), lifted by `mercViewWire` in `internal/watch/mercapi.go`.
 
+## Skill tree tab name (card skilltabapi, additive)
+
+`GET /api/skills` `trees[].name` (string, omitempty) is the game's tab name ("Fire Skills"), read from charstats `StrSkillTab1..3` and the string table (`skilltree.Tree.Name`). It is absent when the name cannot be read, and Paladin page 1 is withheld by design (source unproven, `skilltree` `tabWithheld`), so that tree carries no `name` today. Clients fall back to their own label. Shape goldens: `internal/watch/testdata/skills_*.json` (fake tables, V `TestSkillsViewGolden`). The real bot sets the keys in `cmd/d2bot/skillswire.go` (needs `skilltree.TabKeysOf(db.Classes)` + `skilltree.CheckTabs`; U until that patch is merged).
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).
