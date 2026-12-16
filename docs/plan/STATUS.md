@@ -302,7 +302,7 @@
 | mercfieldsbot | queued | - | `internal/merc/playerrevive.go`<br>`internal/merc/playerrevive_test.go`<br>`cmd/d2bot/mercplayer.go`<br>`docs/merc-revive.md` | - |
 | apiwordsbot | queued | - | `internal/loadout/caps.go`<br>`internal/loadout/tactics.json`<br>`internal/plandata/planfacts.go` | - |
 | board20261216m | in-progress | - | `backlog/tasks` | - |
-| uishotsbuild | queued | - | `tools/uishots` | - |
+| uishotsbuild | queued | - | `tools/uishots`<br>`tools/uishots/fixtures_build.go`<br>`tools/uishots/fixtures_build_test.go` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
 | board20261216o | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -362,6 +362,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4d335e6a4 12-16 13:57 `Merge agent/uishotsbuild: Merge branch 'main' into uishotsbuild` (uishotsbuild)
+- 313c748c1 12-16 13:53 `Merge branch 'main' into uishotsbuild` (-)
 - e32f15fe1 12-16 13:49 `Merge agent/board-20261216o: Merge branch 'main' into board-20261216o` (board-20261216o)
 - 105168c5c 12-16 13:49 `Merge agent/uiherofit: Merge branch 'main' into uiherofit` (uiherofit)
 - f70885e6d 12-16 13:47 `Merge branch 'main' into board-20261216o` (-)
@@ -370,6 +372,4 @@
 - 41952f7a9 12-16 13:41 `Merge agent/uiskills: Merge branch 'main' into uiskills` (uiskills)
 - 8ecf014c1 12-16 13:38 `Merge branch 'main' into apibuildcur` (-)
 - adff284c6 12-16 13:38 `Merge branch 'main' into uiskills` (-)
-- afb10389d 12-16 13:38 `Merge agent/lanesupreset: lanesupreset: supervise.sh reset for a stuck rate limit` (lanesupreset)
-- 701b11acb 12-16 13:20 `Merge agent/lanesuptty: Merge branch 'main' into lanesuptty` (lanesuptty)
 <!-- statusgen:end -->
