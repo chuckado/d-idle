@@ -301,7 +301,6 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiskilltabs | queued | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
 | uiresp6 | queued | - | `ui/lib/layout/panel_zoom.dart`<br>`ui/test/panel_zoom_test.dart` | - |
-| uiresp7 | queued | - | `ui/assets/tokens.json`<br>`ui/lib/theme/tokens.dart`<br>`ui/lib/theme/density.dart`<br>`ui/lib/layout/responsive_scope.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/test/uiresp7_density_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/linux/live_unlocks_800.png`<br>`ui/test/goldens/linux/shell_narrow_1000.png`<br>`ui/test/goldens/macos/live_unlocks_800.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png` | - |
 | uiresp8 | queued | - | `ui/macos/Runner/MainFlutterWindow.swift`<br>`ui/linux/runner/my_application.cc` | - |
 | uiresp9 | queued | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | skillswirenames | queued | - | `cmd/d2bot/skillswire.go`<br>`cmd/d2bot/skillswire_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go` | - |
