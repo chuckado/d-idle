@@ -305,7 +305,7 @@
 | uiresp7 | queued | - | `ui/assets/tokens.json`<br>`ui/lib/theme/tokens.dart`<br>`ui/lib/theme/density.dart`<br>`ui/lib/layout/responsive_scope.dart`<br>`ui/lib/panels/settings.dart`<br>`ui/test/uiresp7_density_test.dart`<br>`ui/lib/app.dart`<br>`ui/test/goldens/linux/live_unlocks_800.png`<br>`ui/test/goldens/linux/shell_narrow_1000.png`<br>`ui/test/goldens/macos/live_unlocks_800.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png` | - |
 | uiresp8 | queued | - | `ui/macos/Runner/MainFlutterWindow.swift`<br>`ui/linux/runner/my_application.cc` | - |
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
-| skillswirenames | queued | - | `cmd/d2bot/skillswire.go`<br>`cmd/d2bot/skillswire_test.go` | - |
+| skillswirenames | queued | - | `cmd/d2bot/skillswire.go`<br>`cmd/d2bot/skillswire_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go` | - |
 | board20261216t | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -364,14 +364,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 166817271 12-16 15:58 `Merge agent/skillswirenames: Merge branch 'main' into skillswirenames` (skillswirenames)
 - 5deebad4b 12-16 15:58 `Merge agent/uiresp8: Merge branch 'main' into uiresp8` (uiresp8)
 - 4a235d66f 12-16 15:58 `Merge agent/uiresp6: Merge branch 'main' into uiresp6` (uiresp6)
+- 75237d316 12-16 15:55 `Merge branch 'main' into skillswirenames` (-)
 - dd3758f82 12-16 15:55 `Merge branch 'main' into uiresp8` (-)
 - 4125784aa 12-16 15:55 `Merge branch 'main' into uiresp6` (-)
 - fa70c6a3b 12-16 15:51 `Merge agent/uiresp7: Merge branch 'main' into uiresp7` (uiresp7)
 - db9596469 12-16 15:51 `Merge agent/uiresp5: Merge branch 'main' into uiresp5` (uiresp5)
 - 46bf27654 12-16 15:48 `Merge branch 'main' into uiresp7` (-)
 - 7e7c4a9cf 12-16 15:48 `Merge branch 'main' into uiresp5` (-)
-- 2295ff61e 12-16 15:44 `Merge agent/board-20261216v: Merge branch 'main' into board-20261216v` (board-20261216v)
-- babe51287 12-16 15:42 `Merge branch 'main' into board-20261216v` (-)
 <!-- statusgen:end -->
