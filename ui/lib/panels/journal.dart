@@ -3,6 +3,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../state/journal_model.dart';
+import '../layout/window_class.dart';
 import '../theme/tokens.dart';
 import 'alerts.dart' show clock;
 
@@ -37,9 +38,8 @@ class JournalPanel extends StatelessWidget {
         }
         final rows = v.lines.reversed.toList();
         return SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: Column(
+          child: _Capped(
+            child: (_) => Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -143,4 +143,25 @@ class _Row extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Centred and capped by the window class (card uirespsections), like builds.dart. A bare host with unbounded width
+/// keeps the old 760 px column.
+class _Capped extends StatelessWidget {
+  const _Capped({required this.child});
+  final Widget Function(double maxWidth) child;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (c, box) {
+      if (!box.maxWidth.isFinite) return child(760);
+      final cap =
+          contentCap(WindowClassScope.of(c), ContentKind.list) ??
+          double.infinity;
+      final width = box.maxWidth < cap ? box.maxWidth : cap;
+      return Align(
+        alignment: Alignment.topCenter,
+        child: SizedBox(width: width, child: child(width)),
+      );
+    },
+  );
 }
