@@ -1,10 +1,13 @@
 ---
 id: TASK-74608
-title: 'board20261216b: file wirecheckspace for the ui lane, link wirepin2, close lane2-api'
-status: In Progress
+title: >-
+  board20261216b: file wirecheckspace for the ui lane, link wirepin2, close
+  lane2-api
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:37:00Z'
+updated_date: '2026-12-16T15:50:00Z'
 labels:
   - docs
   - chore
