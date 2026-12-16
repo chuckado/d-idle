@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  main2();
   test('shotDelay reads SHOT_DELAY_MS, bad or negative is zero', () {
     expect(
       shotDelay({'SHOT_DELAY_MS': '2500'}),
@@ -53,6 +54,34 @@ void main() {
     for (var i = 0; i < 8; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
+    await f;
+  });
+}
+
+void main2() {
+  testWidgets('default detector sees a Loading Text in the tree', (t) async {
+    await t.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: RepaintBoundary(
+          key: shotKey,
+          child: Column(
+            children: [
+              ListenableBuilder(
+                listenable: ValueNotifier(0),
+                builder: (c, _) => const Text('Loading builds...'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    var done = false;
+    final f = settleForShot(env: {}, frames: false).then((_) => done = true);
+    await t.pump(const Duration(milliseconds: 1000));
+    expect(done, isFalse);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 20));
     await f;
   });
 }

@@ -48,6 +48,9 @@ Future<void> settleForShot({
   final d = shotDelay(env ?? Platform.environment);
   if (d > Duration.zero) await Future<void>.delayed(d);
   final isLoading = loading ?? _anyLoading;
+  if (shotKey.currentContext != null) {
+    stdout.writeln('SHOT settle: first check loading=${isLoading(shotKey.currentContext!)}');
+  }
   const step = Duration(milliseconds: 100);
   var left = timeout.inMilliseconds ~/ step.inMilliseconds;
   while (shotKey.currentContext != null && isLoading(shotKey.currentContext!)) {
