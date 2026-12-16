@@ -1,7 +1,7 @@
 ---
 id: TASK-74486
 title: 'lane2-api: lane 2 entry: api lane session, or one Go lane (after the pilot)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
@@ -16,6 +16,8 @@ dependencies:
   - TASK-74485
 priority: low
 ordinal: 68786000
+result: "api lane entry done (entry criteria: owner decision 2026-12-16 to migrate to lanes, lane file merged as #3385): lanes/api/CLAUDE.md merged (laneapidoc, #3385), session lane-api started 2026-12-16; not verified live"
+evidence: "lane-api session running; merge #3385"
 card: "lane2-api"
 branch: agent/lane2-api
 lane: later
@@ -34,6 +36,6 @@ Why: placeholder for the second lane. ENTRY CRITERIA (do not start before all ho
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The entry criteria are quoted in result: with the number or commit that meets each
-- [ ] #2 lanes/api/CLAUDE.md exists and is 80 lines or fewer
+- [x] #1 The entry criteria are quoted in result: with the number or commit that meets each
+- [x] #2 lanes/api/CLAUDE.md exists and is 80 lines or fewer
 <!-- AC:END -->
