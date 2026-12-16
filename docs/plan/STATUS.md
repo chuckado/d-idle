@@ -361,6 +361,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 41952f7a9 12-16 13:41 `Merge agent/uiskills: Merge branch 'main' into uiskills` (uiskills)
+- adff284c6 12-16 13:38 `Merge branch 'main' into uiskills` (-)
 - afb10389d 12-16 13:38 `Merge agent/lanesupreset: lanesupreset: supervise.sh reset for a stuck rate limit` (lanesupreset)
 - 701b11acb 12-16 13:20 `Merge agent/lanesuptty: Merge branch 'main' into lanesuptty` (lanesuptty)
 - 637a48fb5 12-16 13:20 `Merge agent/uireplaychar: Merge branch 'main' into uireplaychar` (uireplaychar)
@@ -369,6 +371,4 @@
 - 58fdef8a6 12-16 13:16 `Merge branch 'main' into uireplaychar` (-)
 - 77dc93248 12-16 13:16 `Merge branch 'main' into uibuilds` (-)
 - 75735207d 12-16 13:15 `Merge agent/board-20261216n: Merge branch 'main' into board-20261216n` (board-20261216n)
-- cc1f2d011 12-16 13:15 `Merge agent/board-20261216m: Merge branch 'main' into board-20261216m` (board-20261216m)
-- 88c81d62e 12-16 13:13 `Merge branch 'main' into board-20261216n` (-)
 <!-- statusgen:end -->
