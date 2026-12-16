@@ -1,10 +1,13 @@
 ---
 id: TASK-74597
-title: 'runlabelblank: the official block prints the run label and skips code_on_main for non-official rows'
-status: Proposed
+title: >-
+  runlabelblank: the official block prints the run label and skips code_on_main
+  for non-official rows
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T05:02:00Z'
+updated_date: '2026-12-16T05:33:00Z'
 labels:
   - bot
   - chore

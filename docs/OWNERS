@@ -211,8 +211,6 @@ cmd/d2scenario/bossarena.go  credit-runner  antidotestack
 cmd/d2scenario/bossarena.go  credit-runner  arenagates
 cmd/d2scenario/bossarena_test.go  credit-runner  arenagates
 cmd/d2scenario/main.go  credit-runner  sweepnight
-cmd/d2scenario/official.go  credit-runner  runlabelblank
-cmd/d2scenario/official_test.go  credit-runner  runlabelblank
 cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/run.go  credit-runner  saveedit
 cmd/d2scenario/run.go  credit-runner  splitpromote
@@ -1039,10 +1037,8 @@ tools/night.sh  credit-runner  hashpinops
 tools/night.sh  credit-runner  nightproof
 tools/night_test.sh  credit-runner  hashpinops
 tools/night_test.sh  credit-runner  nightproof
-tools/provingground/andyrecert.py  credit-runner  runlabelblank
 tools/provingground/andyrecert.py  credit-runner  w-barb019d
 tools/provingground/andyrecert.sh  credit-runner  w-barb019d
-tools/provingground/andyrecert_test.py  credit-runner  runlabelblank
 tools/provingground/andyrecert_test.py  credit-runner  w-barb019d
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagefix
