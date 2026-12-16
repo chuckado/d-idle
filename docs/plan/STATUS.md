@@ -300,7 +300,6 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | uiartsrc | queued | - | `docs/research/ui-game-art-source-2026-12-16.md` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| uibuildsload | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
 | uiscrollcompact | queued | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
 | uishotwait | proposed | - | `ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`ui/tools/shotmatrix.sh`<br>`docs/ui-test-howto.md`<br>`ui/test` | - |
 | board20261216x | in-progress | - | `backlog/tasks` | - |
