@@ -1,0 +1,38 @@
+---
+id: TASK-74697
+title: 'uiarthero2: the live Hero screen (HeroSection/HeroSheet) draws the game''s character frame and class art'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-16T22:45:00Z'
+labels:
+  - bot
+  - feature
+  - lane-ui
+milestone: m-19
+dependencies:
+  - TASK-74691
+priority: high
+ordinal: 68921000
+card: "uiarthero2"
+branch: agent/uiarthero2
+lane: next
+verified: U
+owns:
+  - "ui/lib/panels/hero_section.dart"
+  - "ui/lib/app.dart"
+  - "ui/test"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Follow-up of uiarthero (TASK-74691), which only built the art into HeroPanel; the shell does not mount HeroPanel (it mounts HeroSection/HeroSheet in ui/lib/panels/hero_section.dart, wired in ui/lib/app.dart), so the art is NOT visible in the app yet (building block only). This card is the owner's original ask: the Hero screen looks like the game (docs/ui-rc.md game-look principle; art rule: art read at runtime from the user's own data, never in the repo/fixtures/goldens). Dimensions (V, real install test): panel-char 320x432 (the panel BACKGROUND picture: anchor it inside the half-screen ~400x537 frame, never stretch), class-<code> sor 89x166, pal 82x179, nec 58x183, bar 86x183, ass 51x189, dru 87x199, ama 118x198 (trimmed, no DC6 offset), classtab-<code> 36x29. Real-art look approved by the coordinator under the owner's art rule: lab Mac only, own window, stop and report if the console is locked or Screen Recording is missing; needs a bot on the worker host serving /watch/art from the game files (ask lane-lab through the coordinator if no hidden bot is available). HOT file app.dart: this card runs alone.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The live Hero screen (HeroSection/HeroSheet, the one the shell mounts) draws panel-char as its frame and class-<code> as the header art through the existing ArtCache, with the drawn placeholders when art is unavailable; app.dart changes by ONE line handing the existing ArtCache to it (HOT file, lead integrates; no other open branch owns it); tests with a fake ArtSource and synthetic PNG bytes, ui/test/art_guard_test.dart green; the result says plainly whether the art is visible in the app; lab-Mac window run with REAL art (own window only, art read at runtime by a bot from the owner's local game files on the worker host; screens under ~/.cache outside any repo, deleted afterwards, nothing committed, no art in the card) and a TEXT verdict on readability at the current 0.55 backdrop opacity, the class-art palette, classtab Menu0 (U until seen) and the anchoring of the 320x432 picture inside the ~400x537 frame
+<!-- AC:END -->
