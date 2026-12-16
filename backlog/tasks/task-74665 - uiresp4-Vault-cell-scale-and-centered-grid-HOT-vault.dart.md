@@ -23,6 +23,8 @@ owns:
   - "ui/lib/theme/tokens.json"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Tab-grid cell follows the pane in 4 px steps up to 64 (const vaultCellCap, tokens.json outside owns); grid and list grid centered; list cell shrinks below 60 and the header count ellipsizes at a narrow pane."
+evidence: "flutter test test/vault_*_test.dart test/uiresp4_vault_test.dart (45 pass); flutter analyze clean; linux goldens vault_grid, vault_tabs_grid, vault_tooltip_rare regenerated"
 ---
 
 ## Description
@@ -33,5 +35,5 @@ Hot file vault.dart. Source: docs/research/ui-responsive-layout-2026-12-16.md se
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Vault cell max 64 with zoom step; grid centered; list view reflows at its min extent. HOT FILE vault.dart: one integrator (lane-ui), this card runs alone
+- [x] #1 Vault cell max 64 with zoom step; grid centered; list view reflows at its min extent. HOT FILE vault.dart: one integrator (lane-ui), this card runs alone
 <!-- AC:END -->
