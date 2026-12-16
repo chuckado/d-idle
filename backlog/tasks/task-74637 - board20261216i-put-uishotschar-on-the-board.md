@@ -1,10 +1,11 @@
 ---
 id: TASK-74637
 title: 'board20261216i: put uishotschar on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:02:00Z'
+updated_date: '2026-12-16T17:40:00Z'
 labels:
   - docs
   - chore
