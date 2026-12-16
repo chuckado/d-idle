@@ -54,3 +54,36 @@ func TestRealArt(t *testing.T) {
 		t.Errorf("invgsw %dx%d, want 28x28", w, h)
 	}
 }
+
+// TestRealHeroArt asserts existence and dimensions only (never bytes or hashes) of the hero-screen keys.
+func TestRealHeroArt(t *testing.T) {
+	s, err := Open(realInstall(t), t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	size := func(key string) (int, int) {
+		b, err := s.PNG(key)
+		if err != nil {
+			t.Fatalf("%s: %v", key, err)
+		}
+		img, err := png.Decode(bytes.NewReader(b))
+		if err != nil {
+			t.Fatalf("%s: %v", key, err)
+		}
+		return img.Bounds().Dx(), img.Bounds().Dy()
+	}
+	if w, h := size("panel-char"); w != 320 || h != 432 {
+		t.Errorf("panel-char %dx%d, want 320x432", w, h)
+	}
+	for code := range classArt {
+		for _, kind := range []string{"class", "classtab"} {
+			k, _ := ClassKey(kind, code)
+			w, h := size(k)
+			if w <= 0 || h <= 0 || w > 400 || h > 400 {
+				t.Errorf("%s %dx%d", k, w, h)
+			}
+			t.Logf("%s %dx%d", k, w, h)
+		}
+	}
+}

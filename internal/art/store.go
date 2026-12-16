@@ -63,8 +63,9 @@ type Store struct {
 	pal      *Palette
 	dir      string // disk cache, "" when unavailable
 
-	mu  sync.Mutex
-	mem map[string][]byte
+	mu   sync.Mutex
+	mem  map[string][]byte
+	pals map[string]*Palette // extra palettes by name (hero.go)
 
 	pmu     sync.Mutex // guards prog
 	prog    Progress
@@ -157,10 +158,10 @@ func (s *Store) frames(name string) ([]Frame, error) {
 	return DecodeDC6(raw)
 }
 
-// ValidKey reports whether key is inside the grammar: item-<invfile>, slot-<name> or panel-inv.
+// ValidKey reports whether key is inside the grammar: item-<invfile>, slot-<name>, skill-*, panel-inv, panel-char, class-<code> or classtab-<code>.
 // Nothing else ever reaches an archive lookup.
 func ValidKey(key string) bool {
-	if key == "panel-inv" {
+	if key == "panel-inv" || key == "panel-char" || validClassKey(key) {
 		return true
 	}
 	if itemKey.MatchString(key) {
@@ -226,6 +227,10 @@ func (s *Store) render(key string) (image.Image, error) {
 	switch {
 	case key == "panel-inv":
 		return s.panelInv()
+	case key == "panel-char":
+		return s.panelChar()
+	case validClassKey(key):
+		return s.renderClass(key)
 	case validSkillKey(key):
 		return s.renderSkill(key)
 	case strings.HasPrefix(key, "slot-"):
