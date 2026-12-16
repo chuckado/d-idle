@@ -308,6 +308,7 @@
 | uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | uivaultgold | proposed | - | `ui/test/vault_golden_test.dart`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
+| board20261216s | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -365,6 +366,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 64d76c88b 12-16 15:16 `Merge agent/board-20261216s: Merge branch 'main' into board-20261216s` (board-20261216s)
+- 751b34d9d 12-16 15:14 `Merge branch 'main' into board-20261216s` (-)
 - e892e4e4f 12-16 15:08 `Merge agent/uireplayskills: Merge branch 'main' into uireplayskills` (uireplayskills)
 - 99ce32213 12-16 15:06 `Merge branch 'main' into uireplayskills` (-)
 - 849d7ebfd 12-16 14:56 `Merge agent/uishotsskills: Merge branch 'main' into uishotsskills` (uishotsskills)
@@ -373,6 +376,4 @@
 - 621d390ea 12-16 14:54 `Merge branch 'main' into uiresp2` (-)
 - cd037dd58 12-16 14:52 `Merge agent/board-20261216r: Merge branch 'main' into board-20261216r` (board-20261216r)
 - b36a6ecb8 12-16 14:50 `Merge branch 'main' into board-20261216r` (-)
-- bda98bc4c 12-16 14:38 `Merge agent/board-20261216q: Merge branch 'main' into board-20261216q` (board-20261216q)
-- baa9955a5 12-16 14:36 `Merge branch 'main' into board-20261216q` (-)
 <!-- statusgen:end -->
