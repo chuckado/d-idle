@@ -1,10 +1,13 @@
 ---
 id: TASK-74600
-title: 'officiallabel: docs/official-rows.md says official.label is blank by design for non-official rows'
-status: In Progress
+title: >-
+  officiallabel: docs/official-rows.md says official.label is blank by design
+  for non-official rows
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T14:12:00Z'
+updated_date: '2026-12-16T14:21:00Z'
 labels:
   - docs
   - chore
