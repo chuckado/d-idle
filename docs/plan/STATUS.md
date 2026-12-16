@@ -298,7 +298,6 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
-| uigamelook | queued | - | `docs/ui-rc.md` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | mercfieldsapi | queued | - | `internal/watch/testdata/contract`<br>`docs/watch-api.md` | - |
 | board20261216m | in-progress | - | `backlog/tasks` | - |
