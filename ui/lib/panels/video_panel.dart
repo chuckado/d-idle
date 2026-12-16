@@ -43,6 +43,30 @@ int? decodeWidthFor({
   return need < sourceWidth ? need : null;
 }
 
+/// Native width of the game stream in logical pixels when no full decode has told us yet (800x600; V in the comment
+/// above, the lab stream). The picture is never drawn wider than [videoMaxScale] times the source width.
+const videoNativeWidth = 800;
+const videoMaxScale = 2.0;
+
+/// The size of the inline video box: height first (the largest rect of the stream aspect that fits the free height),
+/// then clamped by the free width and by [videoMaxScale] times the source width (no enlarging a blurry stream).
+/// [freeHeight] is the height the box may use (bounded parent or window height minus the chrome around it).
+@visibleForTesting
+Size videoBoxSize({
+  required double maxWidth,
+  required double freeHeight,
+  required double aspect,
+  required int sourceWidth,
+}) {
+  var w = maxWidth;
+  final byHeight = freeHeight * aspect;
+  if (byHeight < w) w = byHeight;
+  final cap = sourceWidth * videoMaxScale;
+  if (cap < w) w = cap;
+  if (w < 0) w = 0;
+  return Size(w, w / aspect);
+}
+
 class VideoPanel extends StatefulWidget {
   const VideoPanel({
     super.key,
@@ -314,8 +338,8 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
     final t = TokenScope.of(context);
     final dim = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
     final has = _img != null;
-    // The app shell sits above the navigator today (app.dart builds Shell in WidgetsApp.builder), so there is nothing
-    // to push a route onto; the button then stays hidden instead of failing. Needs: Shell under the navigator.
+    // The Shell is the home route (app.dart), so a Navigator is above the panel; without one (a bare test host) the
+    // button stays hidden instead of failing.
     final canFull = Navigator.maybeOf(context) != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -351,9 +375,27 @@ class _VideoPanelState extends State<VideoPanel> with WidgetsBindingObserver {
           ],
         ),
         SizedBox(height: t.space('x1')),
-        AspectRatio(
-          aspectRatio: widget.policy.aspect,
-          child: _picture(context, big: false),
+        LayoutBuilder(
+          builder: (c, box) {
+            final win = MediaQuery.maybeSizeOf(c)?.height ?? 600;
+            // Unbounded (inside the scrolling Live card): the window height minus the header and the status around it.
+            final free = box.hasBoundedHeight ? box.maxHeight : win - 160;
+            final size = videoBoxSize(
+              maxWidth: box.maxWidth,
+              freeHeight: free < 120 ? 120 : free,
+              aspect: widget.policy.aspect,
+              sourceWidth: _sourceW ?? videoNativeWidth,
+            );
+            return Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                key: const ValueKey('video-size'),
+                width: size.width,
+                height: size.height,
+                child: _picture(c, big: false),
+              ),
+            );
+          },
         ),
       ],
     );
