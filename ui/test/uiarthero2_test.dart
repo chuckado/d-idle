@@ -97,25 +97,26 @@ void main() {
   const frame = ValueKey('hero-frame');
   const cls = ValueKey('hero-class-art');
 
-  testWidgets('art present: the live Hero section draws class art, no frame', (
-    t,
-  ) async {
-    expect(heroFrameBackdrop, isFalse);
-    final src = _Fake({
-      'panel-char',
-      'class-sor',
-    }, (await t.runAsync(() => _solid(8, 8)))!);
-    await _open(t, src);
-    expect(src.calls, contains('class-sor'));
-    expect(src.calls, isNot(contains('panel-char'))); // no backdrop fetch
-    expect(find.byKey(frame), findsNothing);
-    expect(
-      find.descendant(of: find.byKey(cls), matching: find.byType(Image)),
-      findsOneWidget,
-    );
-    expect(find.text('Experience'), findsWidgets); // sheet labels unchanged
-    expect(t.takeException(), isNull);
-  });
+  testWidgets(
+    'art present: the live Hero section draws class art and the framed sheet',
+    (t) async {
+      expect(heroFrameBackdrop, isTrue);
+      final src = _Fake({
+        'panel-char',
+        'class-sor',
+      }, (await t.runAsync(() => _solid(320, 432)))!);
+      await _open(t, src); // 700 px window: wide enough for the framed sheet
+      expect(src.calls, containsAll(['class-sor', 'panel-char']));
+      expect(find.byKey(frame), findsOneWidget);
+      expect(
+        find.descendant(of: find.byKey(cls), matching: find.byType(Image)),
+        findsOneWidget,
+      );
+      expect(find.text('Simmy'), findsWidgets);
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    },
+  );
 
   testWidgets('frameBackdrop on: HeroSheet draws panel-char in its ratio', (
     t,
@@ -123,7 +124,7 @@ void main() {
     final src = _Fake({
       'panel-char',
       'class-sor',
-    }, (await t.runAsync(() => _solid(8, 8)))!);
+    }, (await t.runAsync(() => _solid(320, 432)))!);
     await t.pumpWidget(
       TokenScope(
         tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
