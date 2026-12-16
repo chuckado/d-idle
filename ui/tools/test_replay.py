@@ -150,6 +150,64 @@ class T(unittest.TestCase):
         code, r = c.call("POST", "/api/vault/equip", {"ids": [i]})
         self.assertEqual((code, r["failed"][0]["error"]), (409, "only a Paladin can use it"))
 
+    def test_characters_ok(self):
+        c, _, _ = self.up("ok")
+        code, rules = c.call("GET", "/api/characters/rules")
+        self.assertEqual((code, rules["schema"], len(rules["classes"])), (200, "watch.characters.rules/1", 7))
+        code, p = c.call("GET", "/api/plans?class=Sorceress")
+        self.assertEqual((code, p["default"], p["class"]), (200, "sorceress_blizzard", "sorceress"))
+        self.assertEqual(c.call("GET", "/api/plans?class=Nope")[1]["code"], "bad_class")
+        self.assertEqual(c.call("GET", "/api/plans")[1]["code"], "class")
+        v = c.call("GET", "/api/characters")[1]
+        self.assertEqual((v["active"], len(v["characters"]), v["caps"]["create"]), ("Holy", 3, True))
+        # a page (Referer) keeps the frozen recorded list
+        self.assertEqual(c.call("GET", "/api/characters", headers={"Referer": "http://x/characters.html?chars=3"})[1]["active"], "Pglevelfrep2628")
+        # create
+        code, r = c.call("POST", "/api/characters", {"name": "Newb", "class": "sorceress", "plan": "sorceress_fire"})
+        self.assertEqual((code, r["action"], r["switch"]["from"], r["switch"]["creating"]), (200, "create", "Holy", True))
+        v = c.call("GET", "/api/characters")[1]
+        self.assertEqual((v["active"], len(v["characters"])), ("Newb", 4))
+        for body, status, word in [({"name": "x", "class": "paladin"}, 400, "bad_name"), ({"name": "Okay", "class": "ninja"}, 400, "bad_class"),
+                                   ({"name": "Okay", "class": "paladin", "plan": "sorceress_fire"}, 400, "bad_plan"),
+                                   ({"name": "newb", "class": "paladin"}, 409, "exists"), ({"name": "Okay", "class": "paladin", "hardcore": True}, 409, "hardcore_unbuilt"),
+                                   ({"name": "Okay", "class": "paladin", "confirm": "x"}, 400, "body")]:
+            code, r = c.call("POST", "/api/characters", body)
+            self.assertEqual((code, r["code"]), (status, word), body)
+        # switch, delete (archive first), restore
+        self.assertEqual(c.call("POST", "/api/characters/switch", {"name": "Newb"})[1]["code"], "already_active")
+        self.assertEqual(c.call("POST", "/api/characters/switch", {"name": "Nobody"})[0], 404)
+        code, r = c.call("POST", "/api/characters/switch", {"name": "Zapp"})
+        self.assertEqual((code, r["switch"]["to"], c.call("GET", "/api/characters")[1]["active"]), (200, "Zapp", "Zapp"))
+        self.assertEqual(c.call("POST", "/api/characters/delete", {"name": "Zapp", "confirm": "Zapp"})[1]["code"], "active")
+        self.assertEqual(c.call("POST", "/api/characters/delete", {"name": "Arrow", "confirm": "arrow"})[1]["code"], "confirm_mismatch")
+        code, r = c.call("POST", "/api/characters/delete", {"name": "Arrow", "confirm": "Arrow"})
+        self.assertEqual(code, 200)
+        v = c.call("GET", "/api/characters")[1]
+        self.assertEqual((len(v["characters"]), v["deleted"][0]["id"]), (3, r["archive"]))
+        self.assertEqual(c.call("POST", "/api/characters/restore", {"archive": "../x"})[1]["code"], "bad_archive")
+        self.assertEqual(c.call("POST", "/api/characters/restore", {"archive": "none"})[0], 404)
+        self.assertEqual(c.call("POST", "/api/characters/restore", {"archive": r["archive"]})[1]["action"], "restore")
+        v = c.call("GET", "/api/characters")[1]
+        self.assertEqual((len(v["characters"]), v["deleted"]), (4, []))
+
+    def test_characters_refuse(self):
+        c, _, _ = self.up("refuse")
+        v = c.call("GET", "/api/characters")[1]
+        self.assertEqual(sorted(v["caps"]), ["create", "delete", "restore", "switch", "why"])
+        self.assertFalse(any(v["caps"][k] for k in ("create", "delete", "restore", "switch")))
+        for path, body in [("", {"name": "Okay", "class": "paladin"}), ("/switch", {"name": "Zapp"}),
+                           ("/delete", {"name": "Arrow", "confirm": "Arrow"}), ("/restore", {"archive": "x"})]:
+            code, r = c.call("POST", "/api/characters" + path, body)
+            self.assertEqual((code, r["code"], r["error"]), (409, "measured_run", "a measured run never changes characters (D2BOT_RUN is set)"), path)
+        self.assertEqual(len(c.call("GET", "/api/characters")[1]["characters"]), 3)
+        self.assertEqual(c.call("GET", "/api/characters/rules")[0], 200)
+
+    def test_characters_plain_fixture(self):
+        c, _, _ = self.up("")
+        self.assertEqual(c.call("GET", "/api/characters")[1]["active"], "Pglevelfrep2628")
+        self.assertEqual(c.call("GET", "/api/characters/rules")[0], 200)
+        self.assertEqual(c.call("GET", "/api/plans?class=Paladin")[1]["plans"][0]["id"], "paladin_hammerdin")
+
 
 if __name__ == "__main__":
     unittest.main()
