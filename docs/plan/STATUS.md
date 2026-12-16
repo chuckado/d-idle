@@ -298,7 +298,7 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
-| uifreezedec | in-progress | - | `docs/decisions.md`<br>`backlog/tasks` | - |
+| uifreezeagents | queued | - | `AGENTS.md` | - |
 | uiwords | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/progress_panel.dart`<br>`ui/lib/panels/whyline.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/test/`<br>`ui/.gitignore` | - |
 | board20261216g | in-progress | - | `backlog/tasks` | - |
 | board20261216h | in-progress | - | `backlog/tasks` | - |
