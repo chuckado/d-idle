@@ -1,0 +1,37 @@
+---
+id: TASK-74591
+title: 'earnedtreat: the 2026-12-15/16 earned Paladin Andariel runs with P2-P4 on: per-seed table and why 6101, 6103, 6104 ended RED while 6102 killed her'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-16T04:05:00Z'
+labels:
+  - bot
+  - probe
+  - lane-bot
+dependencies: []
+priority: high
+ordinal: 68848000
+card: "earnedtreat"
+no_milestone: "earned Act 1 first (owner decision 2026-12-14); results of the overnight run"
+branch: agent/earnedtreat
+lane: now
+verified: U
+controls: TODO
+owns:
+  - "docs/probes/earned-andariel-treatment-2026-12-16.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: the earned run 2026-12-15 (agentrun andyrecert, out ~/.cache/andyrecert/night-2026-12-16, treatment arm D2SCEN_KNOBS town.tripMaxPerHour=6, boss.andarielGateFromPlan=1, route.catacombsMinHealing=3, config hash e838f2b7ba7a, engine e882f88b, code 6279428cb with the stage-portal and merc-feed fixes) produced: 6100 VOID, 6101 RED, 6102 GREEN (Andariel killed, writes 0), 6103 RED, 6104 RED, 6105 unfinished at the window end. No results doc exists on main for it. Done when the boxes hold.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 docs/probes/earned-andariel-treatment-2026-12-16.md has a per-seed table read from results.json, ledger.jsonl, RUN.txt and the bot logs (seed, status, reason, clvl at the end, game minutes, wall hours, deaths, potions, town trips and why, gold, merc state, Andariel boss runs and her best life percentage, run label per docs/process/run-labels.md and why official.label is blank, writes after start from the ledger), compares with the 12-14 baseline and the 12-15 P1-only run, and says plainly what counts (judged GREEN/RED only, VOID excluded) and what does not prove which knob helped
+- [ ] #2 the doc explains from the bot logs what distinguished 6102 (GREEN) from 6101, 6103 and 6104 (RED: no Andariel kill in 4000 game minutes) and from 6100 (VOID: the bot never fought), with the top 3 failure patterns each backed by log lines, whether the stage-portal and merc-feed fixes fired live (log lines for 'staging portal skipped', 'gave antidote', 'nearestPortal'), and a ranked list of what to fix next as card proposals with files; every claim tagged VERIFIED (file and line or log) or NOT VERIFIED
+<!-- AC:END -->
