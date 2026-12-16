@@ -47,6 +47,10 @@ type Encounter struct {
 	Retreat    string `json:"retreat"`
 	RetreatPct int    `json:"retreatPct"`
 	MaxTrips   int    `json:"maxTrips"`
+	// NoRetreatBossPct, above 0, suppresses the row's retreat while the boss is seen under this life percent and the hero is still
+	// above ChickenPct (card stageretreat; 25 of 25 RED retreat readings had her at 92 to 100 percent, and seed 6102 retreated at her
+	// 12 and 1 percent with the hero at 37). 0 = retreat as before.
+	NoRetreatBossPct int `json:"noRetreatBossPct,omitempty"`
 	// ChickenPct is the fighter's leave-game line for this fight, distinct from combat.chickenPct. It applies only while
 	// a staging portal is open, so leaving the game stays the last resort.
 	ChickenPct int `json:"chickenPct"`
@@ -237,6 +241,9 @@ func (e Encounter) Validate() error {
 		if r <= 0 || i > 0 && r <= e.HoldRings[i-1] {
 			return fmt.Errorf("encounter %s: holdRings must be positive and rising", e.Boss)
 		}
+	}
+	if e.NoRetreatBossPct < 0 || e.NoRetreatBossPct > 100 {
+		return fmt.Errorf("encounter %s: noRetreatBossPct %d out of range", e.Boss, e.NoRetreatBossPct)
 	}
 	if e.NoPotionRetreatPct < 0 || e.NoPotionRetreatPct > 100 {
 		return fmt.Errorf("encounter %s: noPotionRetreatPct %d out of range", e.Boss, e.NoPotionRetreatPct)
@@ -574,7 +581,7 @@ func (r *runner) yieldLine(lifePct int, crowd func(radius int) int) bool {
 	if e.CrowdN > 0 && e.CrowdRetreatPct > line && crowd != nil && crowd(e.crowdRadius()) >= e.CrowdN {
 		line = e.CrowdRetreatPct
 	}
-	if lifePct < line {
+	if lifePct < line && !r.bossNearlyDead(e, lifePct) {
 		r.yielded = true
 		return true
 	}
@@ -604,6 +611,10 @@ func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 	forced := r.yielded && e.Retreat == "portal" // the fighter ended its slice on this line (yieldLine)
 	r.yielded = false
 	if v.LifePct() >= line && !forced {
+		return false, nil
+	}
+	if r.bossNearlyDead(e, v.LifePct()) {
+		r.decide("hold", fmt.Sprintf("no retreat: boss under %d%%", e.NoRetreatBossPct), v)
 		return false, nil
 	}
 	switch e.Retreat {
