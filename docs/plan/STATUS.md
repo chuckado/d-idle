@@ -357,6 +357,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 20544d349 12-16 11:52 `Merge agent/merchandin: merchandin: own Blood Raven errand when the free Rogue is owed and the board dropped her` (merchandin)
 - f4743a75a 12-16 11:48 `Merge agent/board-20261216e: Merge branch 'main' into board-20261216e` (board-20261216e)
 - 9b304f4d7 12-16 11:48 `Merge agent/levelwall: levelwall: tick card, fix picker counts` (levelwall)
 - c0a319067 12-16 11:46 `Merge branch 'main' into board-20261216e` (-)
@@ -366,5 +367,4 @@
 - a402b1df5 12-16 11:25 `Merge branch 'main' into board-20261216d` (-)
 - 42fd60fe7 12-16 11:10 `Merge agent/board-20261216c: Merge branch 'main' into board-20261216c` (board-20261216c)
 - b4fdbadf2 12-16 11:08 `Merge branch 'main' into board-20261216c` (-)
-- 09bc8a2eb 12-16 10:57 `Merge agent/gatekitwait: Merge branch 'main' into gatekitwait` (gatekitwait)
 <!-- statusgen:end -->
