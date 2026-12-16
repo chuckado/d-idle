@@ -716,10 +716,8 @@ internal/combat/hammerspot.go  live-agent  palskills
 internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
 internal/combat/mark.go  live-agent  barbsmelevers
-internal/combat/mercfield.go  credit-runner  mercantidote2
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/mercfield_test.go  credit-runner  andystage
-internal/combat/mercfield_test.go  credit-runner  mercantidote2
 internal/combat/mercfield_test.go  pro-runner  act2threat
 internal/combat/necro.go  live-agent  palskills
 internal/combat/palprobe_test.go  live-agent  engagefix

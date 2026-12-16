@@ -1,10 +1,13 @@
 ---
 id: TASK-74596
-title: 'mercantidote2: the merc antidote reaches the merc (free a belt box) before Andariel'
-status: Proposed
+title: >-
+  mercantidote2: the merc antidote reaches the merc (free a belt box) before
+  Andariel
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:59:00Z'
+updated_date: '2026-12-16T05:43:00Z'
 labels:
   - bot
   - bot-fix
