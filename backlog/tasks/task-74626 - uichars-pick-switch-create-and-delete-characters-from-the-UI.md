@@ -1,6 +1,6 @@
 ---
 id: TASK-74626
-title: 'uichars: pick, switch, create and delete characters from the UI'
+title: 'uicharsui: pick, switch, create and delete characters from the UI'
 status: To Do
 assignee:
   - credit-runner
@@ -13,7 +13,7 @@ milestone: m-19
 dependencies: []
 priority: high
 ordinal: 68872000
-card: "uichars"
+card: "uicharsui"
 lane: next
 verified: U
 owns:
