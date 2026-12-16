@@ -1,10 +1,13 @@
 ---
 id: TASK-74606
-title: 'board20261216: file lane-bot cards stageretreat and gatekitwait for the new bot lane'
-status: In Progress
+title: >-
+  board20261216: file lane-bot cards stageretreat and gatekitwait for the new
+  bot lane
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:35:00Z'
+updated_date: '2026-12-16T16:33:00Z'
 labels:
   - docs
   - chore

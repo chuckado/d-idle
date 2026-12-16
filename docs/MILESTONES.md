@@ -47,9 +47,9 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1041 | 448 | 22 | 1 | 424 | 0 | 146 | 43% | 2026-12-16 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 1041 | 448 | 20 | 1 | 426 | 0 | 146 | 43% | 2026-12-16 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-14 Proving Ground and lab | 141 | 121 | 5 | 0 | 9 | 0 | 4 | 86% | 2026-12-16 | 14 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
-| m-16 Quests and navigation | 147 | 114 | 5 | 0 | 15 | 0 | 12 | 78% | 2026-12-16 | 17 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
+| m-16 Quests and navigation | 147 | 114 | 5 | 1 | 15 | 0 | 11 | 78% | 2026-12-16 | 17 | TASK-74611 deathlog, TASK-2028 shrinewell, TASK-27960 gatelines |
 | m-23 Lab ops and tooling | 68 | 39 | 2 | 0 | 17 | 0 | 10 | 57% | 2026-12-16 | 8 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-74615 lanesup |
 | m-6 Combat loadout | 64 | 35 | 2 | 0 | 9 | 0 | 18 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-10 Backlog and merge tooling | 101 | 72 | 3 | 0 | 18 | 0 | 8 | 71% | 2026-12-15 | 18 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74493 areavault-ci |
