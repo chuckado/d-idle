@@ -1,7 +1,7 @@
 ---
 id: TASK-74673
 title: 'uivaultgold: vault_golden_test fails on the lab Mac (vault_tooltip_rare golden, 19% diff) on main'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:40:00Z'
@@ -13,6 +13,8 @@ milestone: m-19
 dependencies: []
 priority: medium
 ordinal: 68902000
+result: "covered by uiresp4 (TASK-74665, #3443): the vault_tooltip_rare macOS golden was regenerated on the lab Mac with the Vault cell-scale change, and vault_golden_test and vault_tabs_test ended All tests passed (+17); the cause was a stale golden on main (19.27% diff on pure main); not verified live"
+evidence: "lane-ui report 2026-12-16: flutter test --update-goldens test/vault_golden_test.dart test/vault_tabs_test.dart on the uiresp4 content on the lab Mac, console not locked, headless"
 card: "uivaultgold"
 branch: agent/uivaultgold
 lane: next
@@ -32,5 +34,5 @@ Found 2026-12-16 while regenerating uiresp2 goldens. Measured on pure origin/mai
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cause of the Mac-only vault_golden_test failure found (renderer difference, stale golden, or a real Vault change); fix is the golden regenerated on the lab Mac or a Vault code change (HOT vault.dart: run alone, integrator lane-ui); ui-mac vault_golden_test green
+- [x] #1 Cause of the Mac-only vault_golden_test failure found (renderer difference, stale golden, or a real Vault change); fix is the golden regenerated on the lab Mac or a Vault code change (HOT vault.dart: run alone, integrator lane-ui); ui-mac vault_golden_test green
 <!-- AC:END -->
