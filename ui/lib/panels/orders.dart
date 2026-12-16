@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../state/panel_models.dart';
+import '../layout/window_class.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
 
@@ -48,38 +49,41 @@ class _OrdersPanelState extends State<OrdersPanel> {
   @override
   Widget build(BuildContext context) {
     final desk = _desk;
-    return SectionPage(
-      title: 'Orders',
-      children: [
-        ModelBody<CommandsView>(
-          model: widget.model,
-          what: 'Orders',
-          builder: (v) => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (v.paused)
-                const Note('Paused. The bot is not working through orders.'),
-              if (v.safety.isNotEmpty) Note(v.safety),
-              if (v.rows.every((r) => _dismissed.contains(r.id)))
-                const Note('No orders. The bot follows its own plan.')
-              else
-                for (final r in v.rows)
-                  if (!_dismissed.contains(r.id))
-                    _Row(
-                      key: ValueKey('order-${r.id}'),
-                      r: r,
-                      desk: desk,
-                      onDismiss: r.state == 'failed' || r.state == 'cancelled'
-                          ? () => setState(() => _dismissed.add(r.id))
-                          : null,
-                    ),
-              for (final b in v.blocked) Note(b),
-              if (v.plan.isNotEmpty) Note('Then: ${v.plan}'),
-            ],
+    return _Capped(
+      child: (w) => SectionPage(
+        maxWidth: w,
+        title: 'Orders',
+        children: [
+          ModelBody<CommandsView>(
+            model: widget.model,
+            what: 'Orders',
+            builder: (v) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (v.paused)
+                  const Note('Paused. The bot is not working through orders.'),
+                if (v.safety.isNotEmpty) Note(v.safety),
+                if (v.rows.every((r) => _dismissed.contains(r.id)))
+                  const Note('No orders. The bot follows its own plan.')
+                else
+                  for (final r in v.rows)
+                    if (!_dismissed.contains(r.id))
+                      _Row(
+                        key: ValueKey('order-${r.id}'),
+                        r: r,
+                        desk: desk,
+                        onDismiss: r.state == 'failed' || r.state == 'cancelled'
+                            ? () => setState(() => _dismissed.add(r.id))
+                            : null,
+                      ),
+                for (final b in v.blocked) Note(b),
+                if (v.plan.isNotEmpty) Note('Then: ${v.plan}'),
+              ],
+            ),
           ),
-        ),
-        if (desk != null) _NewOrder(desk: desk),
-      ],
+          if (desk != null) _NewOrder(desk: desk),
+        ],
+      ),
     );
   }
 }
@@ -276,4 +280,25 @@ class _NewOrderState extends State<_NewOrder> {
       },
     );
   }
+}
+
+/// Centred and capped by the window class (card uirespsections), like builds.dart. A bare host with unbounded width
+/// keeps the old 760 px column.
+class _Capped extends StatelessWidget {
+  const _Capped({required this.child});
+  final Widget Function(double maxWidth) child;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (c, box) {
+      if (!box.maxWidth.isFinite) return child(760);
+      final cap =
+          contentCap(WindowClassScope.of(c), ContentKind.list) ??
+          double.infinity;
+      final width = box.maxWidth < cap ? box.maxWidth : cap;
+      return Align(
+        alignment: Alignment.topCenter,
+        child: SizedBox(width: width, child: child(width)),
+      );
+    },
+  );
 }
