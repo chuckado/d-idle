@@ -23,6 +23,8 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+result: "merged, not verified live; heroFrameBackdrop = false, the live Hero screen draws class art and no backdrop, no worse than before uiarthero2"
+evidence: "flutter test uiarthero2_test uiarthero_test hero_* art_guard art_test tripwire_source shell uiresp3_widths: 41 pass; flutter analyze clean"
 ---
 
 ## Description
@@ -33,5 +35,5 @@ Follows the real-art look of uiarthero2 (TASK-74697): the panel-char backdrop at
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The live Hero screen no longer draws the panel-char backdrop behind the stat text; class-<code> art stays; the backdrop code path stays behind ONE named constant or flag (e.g. heroFrameBackdrop = false) so uiarthero3 can reuse it; tests cover art present with the flag off (class art drawn, no panel-char fetch) and the code path still exercised by a test that sets the flag on; art_guard green; labels, order, terms unchanged; result says the live screen is no worse than before uiarthero2
+- [x] #1 The live Hero screen no longer draws the panel-char backdrop behind the stat text; class-<code> art stays; the backdrop code path stays behind ONE named constant or flag (e.g. heroFrameBackdrop = false) so uiarthero3 can reuse it; tests cover art present with the flag off (class art drawn, no panel-char fetch) and the code path still exercised by a test that sets the flag on; art_guard green; labels, order, terms unchanged; result says the live screen is no worse than before uiarthero2
 <!-- AC:END -->
