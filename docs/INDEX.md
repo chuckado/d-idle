@@ -1868,6 +1868,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [viewer-brightness-2026-11-17.md](probes/viewer-brightness-2026-11-17.md): Probe: why the watch viewer looks "a bit too bright" (card brightness, 2026-11-17)
 - [viewer-fps-2026-11-15.md](probes/viewer-fps-2026-11-15.md): Viewer game picture, fps report (2026-11-15)
 - [waits-audit.md](probes/waits-audit.md): Waits audit: wall-clock waits for the game (card waits-audit) (status: current. Offline audit of every wait in the bot, the d2d wiring and the d2d backends; fixes in the same...)
+- [waiver-G1-0.1.10-2026-12-15.md](probes/waiver-G1-0.1.10-2026-12-15.md): Waiver G1 for 0.1.10 (Andariel table and earned Act 1 gate) (status: owner waiver, 2026-12-15. Recorded for `tools/didle-gate-check.sh` (release/gates.json). Same form as...)
 - [waiver-G1-0.1.7-2026-12-11.md](probes/waiver-G1-0.1.7-2026-12-11.md): Waiver G1 for 0.1.7 (Andariel table) (status: owner waiver, 2026-12-11. Quoted decision, recorded for `tools/didle-gate-check.sh` (release/gates.json)....)
 - [waiver-G1-0.1.8-2026-12-12.md](probes/waiver-G1-0.1.8-2026-12-12.md): Waiver G1 for 0.1.8 (Andariel table) (status: owner waiver, 2026-12-12. Quoted decision, recorded for `tools/didle-gate-check.sh` (release/gates.json)....)
 - [waiver-G1-0.1.9-2026-12-14.md](probes/waiver-G1-0.1.9-2026-12-14.md): Waiver G1 for 0.1.9 (Andariel table and earned Act 1 gate) (status: owner waiver, 2026-12-14. Quoted decision, recorded for `tools/didle-gate-check.sh` (release/gates.json)....)
