@@ -14,6 +14,7 @@ dependencies: []
 priority: high
 ordinal: 68872000
 card: "uicharsui"
+branch: agent/uicharsui
 lane: next
 verified: U
 owns:
@@ -23,6 +24,10 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+result: "merged, not verified live: Characters section follows the game's character select (Level N Class, Hardcore, Create New Character, Delete Character); widget tests against a fake ActionApi pass; fixture viewer has no characters verbs so the scenario ok/refuse check is open; partial: box 2 waits for TASK-74636 (uishotschar) and TASK-74638 (uireplaychar)"
+evidence: "flutter test (whole ui suite), ui/test/characters_actions_test.dart"
+partial: true
+partial_reason: "box 2 (fixture scenarios ok and refuse) needs TASK-74636 uishotschar and TASK-74638 uireplaychar to land first"
 ---
 
 ## Description
@@ -33,7 +38,7 @@ Owner report 2026-12-16: cannot select, change or create characters from the UI.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Characters section lets the player switch the played hero, create one (name, class, plan, hardcore from GET /api/characters/rules), delete (archive) and restore, using POST /api/characters, /switch, /delete, /restore on the answer port
+- [x] #1 Characters section lets the player switch the played hero, create one (name, class, plan, hardcore from GET /api/characters/rules), delete (archive) and restore, using POST /api/characters, /switch, /delete, /restore on the answer port
 - [ ] #2 Refusals from the bot show in the bot's own words; the section is tested against the fixture scenario ok and refuse (go run ./tools/uishots serve -scenario ...)
-- [ ] #3 Read-only note 'not offered here' removed
+- [x] #3 Read-only note 'not offered here' removed
 <!-- AC:END -->

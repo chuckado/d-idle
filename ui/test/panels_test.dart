@@ -113,8 +113,8 @@ void main() {
     await pump(tester, CharactersPanel(model: m));
     expect(find.text('Zapp  (playing now)'), findsOneWidget);
     expect(find.text('Hammerin'), findsOneWidget);
-    expect(find.text('Paladin, level 31, hardcore, died'), findsOneWidget);
-    expect(find.textContaining('1 deleted'), findsOneWidget);
+    expect(find.text('Level 31 Paladin, Hardcore, Dead'), findsOneWidget);
+    expect(find.text('Deleted Characters'), findsOneWidget);
   });
 
   testWidgets('Characters: loading, error and empty', (tester) async {
