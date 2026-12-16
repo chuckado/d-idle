@@ -297,9 +297,10 @@
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
-| deathlog | queued | - | `internal/bot/observe.go`<br>`internal/bot/autopsy.go`<br>`internal/bot/autopsy_test.go` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
-| board20261216e | in-progress | - | `backlog/tasks` | - |
+| uifreezeagents | queued | - | `AGENTS.md` | - |
+| uiwords | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/progress_panel.dart`<br>`ui/lib/panels/whyline.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/test/`<br>`ui/.gitignore` | - |
+| uicharsfix | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -357,14 +358,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- f4743a75a 12-16 11:48 `Merge agent/board-20261216e: Merge branch 'main' into board-20261216e` (board-20261216e)
-- 9b304f4d7 12-16 11:48 `Merge agent/levelwall: levelwall: tick card, fix picker counts` (levelwall)
-- c0a319067 12-16 11:46 `Merge branch 'main' into board-20261216e` (-)
-- 30bb22712 12-16 11:36 `Merge agent/deathlog: Merge branch 'main' into deathlog` (deathlog)
-- 8dab394b3 12-16 11:34 `Merge branch 'main' into deathlog` (-)
-- 065c4c704 12-16 11:27 `Merge agent/board-20261216d: Merge branch 'main' into board-20261216d` (board-20261216d)
-- a402b1df5 12-16 11:25 `Merge branch 'main' into board-20261216d` (-)
-- 42fd60fe7 12-16 11:10 `Merge agent/board-20261216c: Merge branch 'main' into board-20261216c` (board-20261216c)
-- b4fdbadf2 12-16 11:08 `Merge branch 'main' into board-20261216c` (-)
-- 09bc8a2eb 12-16 10:57 `Merge agent/gatekitwait: Merge branch 'main' into gatekitwait` (gatekitwait)
+- 3285fbd1d 12-16 12:24 `Merge agent/uicharsfix: Merge branch 'main' into uicharsfix` (uicharsfix)
+- ba083e553 12-16 12:23 `Merge agent/uiresp: Merge branch 'main' into uiresp` (uiresp)
+- 6411311a1 12-16 12:23 `Merge agent/uifreezeagents: Merge branch 'main' into uifreezeagents` (uifreezeagents)
+- 7bfe95438 12-16 12:20 `Merge branch 'main' into uicharsfix` (-)
+- 313a37a46 12-16 12:20 `Merge branch 'main' into uiresp` (-)
+- b857df920 12-16 12:20 `Merge branch 'main' into uifreezeagents` (-)
+- aa408f47b 12-16 12:19 `Merge agent/uiwords: Merge branch 'main' into uiwords` (uiwords)
+- 5230b2f85 12-16 12:17 `Merge branch 'main' into uiwords` (-)
+- 80f219a44 12-16 12:16 `Merge agent/board-20261216h: Merge branch 'main' into board-20261216h` (board-20261216h)
+- 202a7fdb1 12-16 12:15 `Merge branch 'main' into board-20261216h` (-)
 <!-- statusgen:end -->

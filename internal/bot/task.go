@@ -1212,6 +1212,9 @@ func (a taskActs) LevelTo(ctx context.Context, n int) error {
 	if done, err := r.farmResetStep(ctx, s); done {
 		return a.tag(err)
 	}
+	if done, err := a.mercDebtStep(ctx, s); done {
+		return err
+	}
 	// A portal-only level (Tristram) has no walkable way out, so every farm target reads "no route", gets skipped as
 	// unreachable for 150 s and the hero is sent to town: the free_cain chunk, accepted a second later, then found the Act 1
 	// map banned (Proving Ground cain.chain, 2026-11-19; also the source of its run-to-run differences). Wait there for the

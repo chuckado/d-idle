@@ -362,6 +362,7 @@ type loopState struct {
 	hold            areaHold       // hysteresis of the planner's area choice
 	claimSkipUntil  time.Time      // no claim trip before this (the last one failed)
 	rogueClaimUntil time.Time      // no free Rogue claim before this (rogueClaimStep)
+	mercDebtUntil   time.Time      // no own Blood Raven errand before this (mercDebtStep)
 	rogueOpenAt     time.Time      // first tick the free Rogue claim was open (rogueErrandDue); zero = not open
 	rogueErrandAt   time.Time      // last errand trip for the claim: no second one within claimErrandGap
 	rogueGateLast   string         // last gate rogueGate logged

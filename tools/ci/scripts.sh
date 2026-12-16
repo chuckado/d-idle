@@ -19,6 +19,7 @@ bash tools/ops-link-test.sh || { echo "FAIL: ops-link-test.sh"; fail=1; }
 bash tools/lab-mac-runner-setup_test.sh || { echo "FAIL: lab-mac-runner-setup_test.sh"; fail=1; }
 bash tools/lab-mac-runner-remove_test.sh || { echo "FAIL: lab-mac-runner-remove_test.sh"; fail=1; }
 bash tools/lab-mac-runner-launchd_test.sh || { echo "FAIL: lab-mac-runner-launchd_test.sh"; fail=1; }
+bash tools/lanes/supervise_test.sh || { echo "FAIL: supervise_test.sh"; fail=1; }
 # fake-mode HTTP test: host load is irrelevant, and d2fleet admission would refuse the slot on a busy host
 D2FLEET_MAX_LOAD_FACTOR=-1 bash tools/container-checklist.sh || { echo "FAIL: container-checklist.sh"; fail=1; }
 bash packaging/release.sh --dry-run ci || { echo "FAIL: release.sh --dry-run"; fail=1; }

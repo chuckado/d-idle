@@ -1,10 +1,11 @@
 ---
 id: TASK-74619
 title: 'board20261216e: put zonepick on the board, after deathlog'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:36:00Z'
+updated_date: '2026-12-16T17:03:00Z'
 labels:
   - docs
   - chore
