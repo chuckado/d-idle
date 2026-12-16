@@ -1,10 +1,13 @@
 ---
 id: TASK-74693
-title: 'uirespbuilds: centre and cap the Builds panel by window class like Live and Hero, and survey the other panels'
-status: Proposed
+title: >-
+  uirespbuilds: centre and cap the Builds panel by window class like Live and
+  Hero, and survey the other panels
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:05:00Z'
+updated_date: '2026-12-16T22:41:00Z'
 labels:
   - bot
   - feature
