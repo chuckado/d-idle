@@ -22,6 +22,8 @@ owns:
 exclusive: []
 contracts: []
 updated_date: '2026-12-16 21:48'
+result: "docs only: docs/research/ui-game-art-source-2026-12-16.md names the archive, path, format and palette per hero-screen surface, what in the repo already reads archives (internal/data/mpq, internal/art, /watch/art, ui/lib/art), option A (Go via loopback, exists) versus B (Dart, not proposed) and 8 proposed cards. Archive names and DC6 header counts read with the repo MPQ reader on the worker host (V); frame meanings, front-end palettes and DCC part lists are U. Not verified live (no game run)."
+evidence: "throwaway program built from a copy of internal/data/mpq run read-only at nice 19 against the worker host game data directory (Has, ListFile, ReadFile, DC6 header counts only); temp files deleted; tools/preflight-local.sh last line in the report"
 ---
 
 ## Description
@@ -32,7 +34,7 @@ Owner 2026-12-16: art from the game files may be used but never shipped in the r
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Lists which game files (MPQ archive, path, format DC6/DCC/DAT palette) hold the character screen art: class portraits, panel frames, orbs, belt, item sprites, with V (read from the files with the repo's own tools) or U tags
-- [ ] #2 Names what in the repo already reads the game archives (e.g. cmd/mpqcat, internal packages) and how the Flutter app could read art at runtime into a local cache (decode in Go via the loopback API, or in Dart), with licence, leakcheck and release-download implications; no extracted asset committed anywhere
-- [ ] #3 Proposes the card list for a runtime art path, hero portrait and class art first; placeholders when game data is missing
+- [x] #1 Lists which game files (MPQ archive, path, format DC6/DCC/DAT palette) hold the character screen art: class portraits, panel frames, orbs, belt, item sprites, with V (read from the files with the repo's own tools) or U tags
+- [x] #2 Names what in the repo already reads the game archives (e.g. cmd/mpqcat, internal packages) and how the Flutter app could read art at runtime into a local cache (decode in Go via the loopback API, or in Dart), with licence, leakcheck and release-download implications; no extracted asset committed anywhere
+- [x] #3 Proposes the card list for a runtime art path, hero portrait and class art first; placeholders when game data is missing
 <!-- AC:END -->
