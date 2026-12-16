@@ -356,14 +356,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 09bc8a2eb 12-16 10:57 `Merge agent/gatekitwait: Merge branch 'main' into gatekitwait` (gatekitwait)
+- 74f563c70 12-16 10:57 `Merge agent/stageretreat: Merge branch 'main' into stageretreat` (stageretreat)
+- bf268842c 12-16 10:54 `Merge branch 'main' into gatekitwait` (-)
+- dde100ca7 12-16 10:54 `Merge branch 'main' into stageretreat` (-)
 - bba8666a5 12-16 10:43 `Merge agent/board-20261216b: Merge branch 'main' into board-20261216b` (board-20261216b)
 - fed5577ab 12-16 10:42 `Merge branch 'main' into board-20261216b` (-)
 - 6542dbd00 12-16 10:40 `Merge agent/board-20261216: Merge branch 'main' into board-20261216` (board-20261216)
 - 33c75d2b6 12-16 10:39 `Merge branch 'main' into board-20261216` (-)
 - 751f761a7 12-16 10:24 `Merge agent/laneapidoc: Merge branch 'main' into laneapidoc` (laneapidoc)
 - e018de3c6 12-16 10:23 `Merge branch 'main' into laneapidoc` (-)
-- 1c5659393 12-16 10:18 `Merge agent/lanelab: Merge branch 'main' into lanelab` (lanelab)
-- 3f3e4e383 12-16 10:17 `Merge branch 'main' into lanelab` (-)
-- b5805f6da 12-16 10:10 `Merge agent/lanebotdoc: lanebotdoc: lanes/bot/CLAUDE.md, the lane file for the bot lane lead` (lanebotdoc)
-- 6ce7a6e2a 12-16 09:17 `Merge agent/officiallabel: officiallabel: official.label blank by design for non-official rows` (officiallabel)
 <!-- statusgen:end -->

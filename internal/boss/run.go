@@ -112,7 +112,9 @@ type runner struct {
 	enc       *Encounter // the boss's encounter row, nil = none (encounter.go)
 	portal    bool       // the staging portal is open
 	trips     int        // portal trips of this run
-	yielded   bool       // the fighter ended a slice on the row's retreat line (yieldLine); the next stageRetreat acts on it
+	heroPct   int        // hero life percent at the last view seen by seeHero; valid when heroSeen
+	heroSeen  bool
+	yielded   bool // the fighter ended a slice on the row's retreat line (yieldLine); the next stageRetreat acts on it
 }
 
 // Run executes the script from wherever the character is: in town, on the route, or already in the arena.
@@ -144,6 +146,30 @@ func (r *runner) phase(name string) {
 	}
 	r.cur = name
 	r.res.Phases = append(r.res.Phases, name)
+	if r.o.Log != nil && r.heroSeen && !r.bossHit() {
+		// Why the hero is low at the first hit: its life at each phase before the boss was touched (card stageretreat).
+		r.o.Log("boss phase", "boss", r.s.Name, "phase", name, "heroLife", r.heroPct, "bossHit", false)
+	}
+}
+
+// seeHero remembers the hero's life for the phase line.
+func (r *runner) seeHero(v View) {
+	r.heroPct, r.heroSeen = v.LifePct(), true
+}
+
+// bossHit reports that the boss has been seen below full life, so the fight proper has begun.
+func (r *runner) bossHit() bool {
+	return r.st.Last.MaxLife > 0 && r.st.Last.LifePct < 100
+}
+
+// bossNearlyDead reports that the row's retreat is not worth taking: the boss is seen at under e.NoRetreatBossPct and the hero is
+// still above the row's chicken line. A retreat resets nothing but the hero's potions and time, and a boss at 12 or 1 percent
+// (seed 6102) is one or two hits from dead. The script's own drink, escape and chicken lines stay live.
+func (r *runner) bossNearlyDead(e *Encounter, heroPct int) bool {
+	if e.NoRetreatBossPct <= 0 || r.st.Last.MaxLife <= 0 || !r.st.Last.Alive() {
+		return false
+	}
+	return r.st.Last.LifePct < e.NoRetreatBossPct && heroPct >= e.ChickenPct
 }
 
 func (r *runner) note(f string, args ...any) {
@@ -288,6 +314,7 @@ func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget tim
 		if err != nil {
 			return err
 		}
+		r.seeHero(v)
 		if v.Dead {
 			return ErrDead
 		}
@@ -314,6 +341,7 @@ func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget tim
 			if err != nil {
 				return err
 			}
+			r.seeHero(v)
 			if v.Dead {
 				return ErrDead
 			}
@@ -345,6 +373,7 @@ func (r *runner) pullHold(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	r.seeHero(v)
 	if v.Dead {
 		return ErrDead
 	}
@@ -847,6 +876,7 @@ func (r *runner) fight(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
+		r.seeHero(v)
 		if v.Dead {
 			return ErrDead
 		}
@@ -1191,6 +1221,7 @@ func (r *runner) clearRings(ctx context.Context, oc OuterClear, step time.Durati
 			if err != nil {
 				return err
 			}
+			r.seeHero(v)
 			if v.Dead {
 				return ErrDead
 			}
