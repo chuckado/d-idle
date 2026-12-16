@@ -596,9 +596,14 @@ func TestMeleeClassSwingsInBigPackWithoutMana(t *testing.T) {
 // V live 2026-11-25: cellar 2 of the Forgotten Tower without a scroll was no walk home; the dungeon levels of the quest route are chain home now
 // (never near town). The lair (37) stays out.
 func TestChainHomeIncludesTheTowerAndTheMonasteryRoute(t *testing.T) {
-	for area := 21; area <= 36; area++ {
+	for area := 21; area <= 32; area++ {
 		if NearTownArea(area) || !ChainHomeArea(area) {
 			t.Errorf("area %d: near %v chain %v, want false/true", area, NearTownArea(area), ChainHomeArea(area))
+		}
+	}
+	for area := 33; area <= 36; area++ { // portalsupply2: the Cathedral's far-side door ends the walk home
+		if ChainHomeArea(area) {
+			t.Errorf("area %d must not be chain home", area)
 		}
 	}
 	if ChainHomeArea(37) {
