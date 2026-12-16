@@ -1,7 +1,7 @@
 ---
 id: TASK-74658
 title: 'skilltabnames: the skill trees carry the class''s own tab names'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:34:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/skilltrees.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 20:13'
 result: "merged, not verified live. skilltree.Tree.Name (omitempty) from charstats StrSkillTab[page-1] through data.DB.Text minus the '+%d to ' prefix; mapping V on the real 1.14d tables for all 7 classes. Paladin page 1 (Combat) is withheld by an explicit suppression table (tabWithheld, one row; reason: table text 'Summoning Skills' contradicts the first skill, source unproven, card skilltabsrc); that gap is U. All other pages, Necromancer 3 and Druid 1 included, show their names. Caller must set Tables.TabKeys = skilltree.TabKeysOf(db.Classes) (api lane) and may call skilltree.CheckTabs."
 evidence: "go vet ./internal/skilltree; go test -p 1 ./internal/skilltree (TestTabNames, Paladin and Sorceress); one-off probe of LoadInstall on the worker host's own MPQs, not committed"
 ---

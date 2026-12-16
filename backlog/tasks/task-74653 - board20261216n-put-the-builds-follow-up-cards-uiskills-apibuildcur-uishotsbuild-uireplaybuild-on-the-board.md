@@ -1,10 +1,13 @@
 ---
 id: TASK-74653
-title: 'board20261216n: put the builds follow-up cards (uiskills, apibuildcur, uishotsbuild, uireplaybuild) on the board'
-status: In Progress
+title: >-
+  board20261216n: put the builds follow-up cards (uiskills, apibuildcur,
+  uishotsbuild, uireplaybuild) on the board
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:05:00Z'
+updated_date: '2026-12-16T20:13:00Z'
 labels:
   - docs
   - chore
