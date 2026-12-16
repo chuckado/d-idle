@@ -1,7 +1,7 @@
 ---
 id: TASK-74687
 title: 'uishotwait: the screenshot tool waits for the section to load (SHOT_DELAY_MS or the section''s desk) and the matrix docs say so'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:29:00Z'
@@ -25,6 +25,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 22:18'
 result: "merged candidate. shoot() waits for SHOT_DELAY_MS and for the Loading text to go (3 clean polls, 15 s bound); verified on the lab Mac fixture viewer: Builds loaded at 900x600, 1300x800, 1800x928 (looked at the PNGs); live, hero, vault at 900x600 still shoot. Not verified against a live bot."
 evidence: "flutter test test/shot_settle_test.dart tripwire_source_test.dart; flutter analyze; bash -n shotmatrix.sh; SECTIONS=builds ui/tools/shotmatrix.sh OUT 900x600 1300x800 1800x1000 on build 37a4e14ea (Mac, UI_MAC_DIR maclab/uishotwait)"
 ---

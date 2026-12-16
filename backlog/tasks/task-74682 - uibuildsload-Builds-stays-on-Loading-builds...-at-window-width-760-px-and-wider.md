@@ -1,10 +1,13 @@
 ---
 id: TASK-74682
-title: 'uibuildsload: Builds stays on ''Loading builds...'' at window width 760 px and wider'
-status: Proposed
+title: >-
+  uibuildsload: Builds stays on 'Loading builds...' at window width 760 px and
+  wider
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:05:00Z'
+updated_date: '2026-12-16T21:49:00Z'
 labels:
   - bot
   - bug

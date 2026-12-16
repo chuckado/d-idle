@@ -139,8 +139,7 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks  credit-runner  board20261216w
-backlog/tasks  credit-runner  board20261216x
+backlog/tasks  credit-runner  board20261216z
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -169,6 +168,7 @@ cmd/buildlint/  credit-runner  buildlint
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/adapters.go  credit-runner  escapelog
 cmd/d2bot/autoallocwire.go  credit-runner  strfloor
 cmd/d2bot/autoallocwire_test.go  credit-runner  strfloor
 cmd/d2bot/behaviors.go  live-agent  engagefix
@@ -556,7 +556,6 @@ docs/ui-build.md  credit-runner  uisdk
 docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uiwindow
-docs/ui-test-howto.md  credit-runner  uishotwait
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/ui/window-final/  live-agent  rcfinal
 docs/ui/window-final/  live-agent  rcpair
@@ -568,6 +567,7 @@ docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 internal/agency/derive.go  credit-runner  w-barb019d
 internal/agency/testdata/agreement.json  credit-runner  w-barb019d
 internal/apppreset/  credit-runner  mercplayer
+internal/art  credit-runner  artkeyshero
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/boss/act2.go  credit-runner  durfix
@@ -591,6 +591,8 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/actgate.go  credit-runner  land019p7fix
 internal/bot/actgate.go  credit-runner  w-barb019d
 internal/bot/actgate_notables_test.go  credit-runner  land019p7fix
+internal/bot/autopsy.go  credit-runner  escapelog
+internal/bot/autopsy_test.go  credit-runner  escapelog
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
@@ -630,6 +632,7 @@ internal/bot/loop.go  live-agent  engagefix
 internal/bot/mercact2hire_test.go  credit-runner  act2tests
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
+internal/bot/observe.go  credit-runner  escapelog
 internal/bot/observe.go  credit-runner  probes
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/packbuffer.go  credit-runner  beltrefill
@@ -691,6 +694,7 @@ internal/combat/act2threat_test.go  pro-runner  act2threat
 internal/combat/aura.go  live-agent  palskills
 internal/combat/auraconds_test.go  live-agent  palskills
 internal/combat/blockedswings_test.go  credit-runner  navstall
+internal/combat/castguard_test.go  credit-runner  escapelog
 internal/combat/classdata.go  live-agent  barbsmelevers
 internal/combat/classdata.go  live-agent  engagefix
 internal/combat/classdata.go  live-agent  palskills
@@ -704,6 +708,7 @@ internal/combat/commit.go  credit-runner  navstall
 internal/combat/commit.go  live-agent  engagefix
 internal/combat/commit_test.go  live-agent  engagefix
 internal/combat/escapecc_test.go  credit-runner  wiredeliv
+internal/combat/escapelog.go  credit-runner  escapelog
 internal/combat/evademask.go  credit-runner  wiredeliv
 internal/combat/evademask_test.go  credit-runner  wiredeliv
 internal/combat/evidence_test.go  pro-runner  act2threat
@@ -711,6 +716,7 @@ internal/combat/fight.go  credit-runner  navstall
 internal/combat/fight.go  credit-runner  wiredeliv
 internal/combat/fight.go  live-agent  engagefix
 internal/combat/fight.go  live-agent  palskills
+internal/combat/fighter.go  credit-runner  escapelog
 internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
 internal/combat/fighter.go  live-agent  engagefix
@@ -733,7 +739,10 @@ internal/combat/preset.go  live-agent  palskills
 internal/combat/profileid_test.go  credit-runner  w-barb019d
 internal/combat/pure_test.go  credit-runner  andystage
 internal/combat/reach.go  live-agent  engagefix
+internal/combat/reflex.go  credit-runner  escapelog
 internal/combat/rotation.go  live-agent  palskills
+internal/combat/safety.go  credit-runner  escapelog
+internal/combat/safety_test.go  credit-runner  escapelog
 internal/combat/safetyrule.go  live-agent  barbsmelevers
 internal/combat/safetyrule_test.go  live-agent  barbsmelevers
 internal/combat/sim_test.go  credit-runner  sorcstatic
@@ -1149,13 +1158,11 @@ ui/lib/live/live_view_model.dart  credit-runner  flactions
 ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uirc
-ui/lib/main.dart  credit-runner  uishotwait
 ui/lib/main.dart  credit-runner  uiwindow
-ui/lib/panels/builds.dart  credit-runner  uibuildsload
-ui/lib/panels/hero_panel.dart  credit-runner  uiscrollcompact
+ui/lib/panels/builds.dart  credit-runner  uirespbuilds
+ui/lib/panels/hero_panel.dart  credit-runner  uiarthero
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
-ui/lib/panels/live.dart  credit-runner  uiscrollcompact
 ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uinotice
@@ -1163,18 +1170,15 @@ ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
-ui/lib/shot.dart  credit-runner  uishotwait
 ui/lib/shot.dart  credit-runner  uiwindow
-ui/lib/state/panel_models.dart  credit-runner  uibuildsload
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/video_model.dart  credit-runner  livegame
 ui/macos/  credit-runner  uirc
 ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uirc
-ui/test  credit-runner  uibuildsload
-ui/test  credit-runner  uiscrollcompact
-ui/test  credit-runner  uishotwait
+ui/test  credit-runner  uiarthero
+ui/test  credit-runner  uirespbuilds
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uiqueryfix
@@ -1210,5 +1214,4 @@ ui/tools/  credit-runner  uirc
 ui/tools/measure.py  credit-runner  fwvault
 ui/tools/probe_run.py  credit-runner  tripprobe
 ui/tools/realbot2.sh  live-agent  uireal2
-ui/tools/shotmatrix.sh  credit-runner  uishotwait
 # END GENERATED OWNERS
