@@ -300,6 +300,7 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | uifreezeagents | queued | - | `AGENTS.md` | - |
 | uiwords | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/lib/panels/away.dart`<br>`ui/lib/panels/health_strip.dart`<br>`ui/lib/panels/progress_panel.dart`<br>`ui/lib/panels/whyline.dart`<br>`ui/lib/panels/section_bits.dart`<br>`ui/test/`<br>`ui/.gitignore` | - |
+| board20261216i | in-progress | - | `backlog/tasks` | - |
 | uicharsfix | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -358,6 +359,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ea55561c2 12-16 12:32 `Merge agent/board-20261216i: Merge branch 'main' into board-20261216i` (board-20261216i)
+- 19c720d1e 12-16 12:29 `Merge branch 'main' into board-20261216i` (-)
 - 3285fbd1d 12-16 12:24 `Merge agent/uicharsfix: Merge branch 'main' into uicharsfix` (uicharsfix)
 - ba083e553 12-16 12:23 `Merge agent/uiresp: Merge branch 'main' into uiresp` (uiresp)
 - 6411311a1 12-16 12:23 `Merge agent/uifreezeagents: Merge branch 'main' into uifreezeagents` (uifreezeagents)
@@ -366,6 +369,4 @@
 - b857df920 12-16 12:20 `Merge branch 'main' into uifreezeagents` (-)
 - aa408f47b 12-16 12:19 `Merge agent/uiwords: Merge branch 'main' into uiwords` (uiwords)
 - 5230b2f85 12-16 12:17 `Merge branch 'main' into uiwords` (-)
-- 80f219a44 12-16 12:16 `Merge agent/board-20261216h: Merge branch 'main' into board-20261216h` (board-20261216h)
-- 202a7fdb1 12-16 12:15 `Merge branch 'main' into board-20261216h` (-)
 <!-- statusgen:end -->
