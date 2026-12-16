@@ -48,12 +48,13 @@ Future<void> settleForShot({
   final d = shotDelay(env ?? Platform.environment);
   if (d > Duration.zero) await Future<void>.delayed(d);
   final isLoading = loading ?? _anyLoading;
-  if (shotKey.currentContext != null) {
-    stdout.writeln('SHOT settle: first check loading=${isLoading(shotKey.currentContext!)}');
-  }
   const step = Duration(milliseconds: 100);
   var left = timeout.inMilliseconds ~/ step.inMilliseconds;
-  while (shotKey.currentContext != null && isLoading(shotKey.currentContext!)) {
+  // Three clean polls in a row: the first frames of a freshly opened section can lack the placeholder.
+  var clean = 0;
+  while (shotKey.currentContext != null && clean < 3) {
+    clean = isLoading(shotKey.currentContext!) ? 0 : clean + 1;
+    if (clean >= 3) break;
     if (left-- <= 0) {
       stdout.writeln(
         'SHOT timed out waiting for "Loading..." to go; shooting anyway',
@@ -69,13 +70,13 @@ Future<void> settleForShot({
 
 /// [settle] false shoots at once (SHOT_FORCE_MS: the banners of a failed connection).
 Future<void> shoot(String path, {bool settle = true}) async {
-  if (settle) await settleForShot();
   // The macOS window is created tiny and resized by the runner shortly after start: wait for a real size.
   for (var i = 0; i < 100; i++) {
     final s = (shotKey.currentContext?.findRenderObject() as RenderBox?)?.size;
     if (s != null && s.width >= 400 && s.height >= 300) break;
     await Future<void>.delayed(const Duration(milliseconds: 100));
   }
+  if (settle) await settleForShot();
   final b = shotKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
   final img = await b.toImage(
     pixelRatio: ui.PlatformDispatcher.instance.views.first.devicePixelRatio,
