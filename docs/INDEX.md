@@ -1792,6 +1792,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [skill-proof-druid-2026-12-01.md](probes/skill-proof-druid-2026-12-01.md): Skill proof: Druid, 2026-12-01
 - [skill-proof-round2-2026-12-01.md](probes/skill-proof-round2-2026-12-01.md): Skill proof round 2 (CHEATED mechanics rows), 2026-12-01
 - [skill-proof-round3-2026-12-01.md](probes/skill-proof-round3-2026-12-01.md): Skill proof round 3: Necromancer summoner with the minion census, 2026-12-01
+- [skilltabsrc-2026-12-16.md](probes/skilltabsrc-2026-12-16.md): skilltabsrc: where the in-game skill tab titles come from (2026-12-16) (status: research, docs only (card skilltabsrc, TASK-74675). Tags: V read from the real 1.14d tables on the worker...)
 - [slgear-earned-2026-12-07.md](probes/slgear-earned-2026-12-07.md): slgear: fresh earned Paladin to Andariel, default build and equip (A) against SoloLeveling start table... (status: PARTIAL (seeds 2600 to 2603 read, 2604 and 2605 relaunched on tip 9a9177103). Card slgear, TASK-6910....)
 - [slice-ab-2026-12-07.md](probes/slice-ab-2026-12-07.md): A/B of the boss slice cadence fix on Andariel kill rates (2026-12-07) (status: RUN 2026-12-07 on the M4 (card sliceab2, TASK-9902, rerun of TASK-9504 after the disk was freed). Tags: V...)
 - [slice-ab2-2026-12-07.md](probes/slice-ab2-2026-12-07.md): Slice A/B follow-up: clock check and 36-seed Paladin comparison (2026-12-07) (status: RUN 2026-12-07 on the M4 (card sliceab3, follows docs/probes/slice-ab-2026-12-07.md). Tags: V = read from...)
