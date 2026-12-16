@@ -89,7 +89,8 @@ func TestToTownNoChainWalkOutsideTheRoute(t *testing.T) {
 // V live 2026-11-25: the Monastery road and the cellars of the Forgotten Tower walk home through the level chain too (the hero sat
 // 20 minutes in cellar 2 with no scroll). Two areas of the route.
 func TestToTownChainWalkFromTheCellarsAndTheCatacombs(t *testing.T) {
-	for _, area := range []int{22, 35} {
+	// 33 to 36 are no longer chain home (portalsupply2: the Cathedral door is shut from this side), so 32 stands for the route end.
+	for _, area := range []int{22, 32} {
 		r := newRig(t)
 		cm := &chainMover{Mover: r.Mv}
 		r.T = town.New(r.Env, cm)
