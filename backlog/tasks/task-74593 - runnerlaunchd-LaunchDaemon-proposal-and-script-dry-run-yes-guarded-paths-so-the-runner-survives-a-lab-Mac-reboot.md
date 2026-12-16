@@ -1,10 +1,13 @@
 ---
 id: TASK-74593
-title: 'runnerlaunchd: LaunchDaemon proposal and script (--dry-run, --yes, guarded paths) so the runner survives a lab Mac reboot'
-status: Proposed
+title: >-
+  runnerlaunchd: LaunchDaemon proposal and script (--dry-run, --yes, guarded
+  paths) so the runner survives a lab Mac reboot
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:06:00Z'
+updated_date: '2026-12-16T05:19:00Z'
 labels:
   - ops
   - feature

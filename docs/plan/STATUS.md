@@ -299,7 +299,6 @@
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
-| runnerlaunchd | proposed | - | `docs/process/lab-mac-runner-launchd.md`<br>`tools/lab-mac-runner-launchd.sh`<br>`tools/lab-mac-runner-launchd_test.sh`<br>`tools/ci/scripts.sh`<br>`docs/process/lab-mac-runner.md` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | backlogexempt | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
 | mercantidote2 | proposed | - | `internal/combat/mercfield.go`<br>`internal/combat/mercfield_test.go` | - |
