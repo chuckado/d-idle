@@ -29,9 +29,33 @@ State: DONE, PARTLY or OPEN. Tag: V = verified (how), U = not verified.
 | 17 | Fallback when the window is missing or fails | DONE as code V | Browser opens when no app, `DIDLE_NO_UI`, or start error (ui-go-side.md). A real failure of a real app start U |
 | 18 | Static gate green | PARTLY | Last Mac `mac.sh check`: analyze clean, tests +303 ~1 -4: four `shell_golden_test` cases failed on the Mac and `feed_gold_test.dart` was unformatted (ui-real-bot, at 89c21c65e). uiwindow later ran `check` green on 308 tests. State on b36379383 U: run `ui/tools/mac.sh check` |
 | 19 | Vault: item art, tab grid, actions, mouse | PARTLY | Grid, art, footprints, missing-art look, keyboard: docs/ui-vault.md; actions Sell/Equip/Identify enable state seen (marionette). uiqafix fixed click selection (V by commit e92f5c082, not re-seen in a window). Success paths of Sell, Equip, Identify, Repair, Order, quest Start are U (fixture gaps); art against a real bot with a game install U. The attach-mode bot answered 404 for `/api/vault` and `/api/characters` (ui-real-bot finding 1, cause not investigated) |
-| 20 | Live video | PARTLY | Wire: a real bot stream measured at 25.01 fps, 0 gaps over 80 ms, Python on the worker host and Dart on the Mac (ui-real-bot). Decode and render of a real game picture in the Flutter window: U (never run) |
+| 20 | Live video | PARTLY | Wire: a real bot stream measured at 25.01 fps, 0 gaps over 80 ms, Python on the worker host and Dart on the Mac (ui-real-bot). Decode and render of a real game picture in the Flutter window: owner-confirmed on the Neo 2026-12-16 in the 0.1.10 UI (updated and clean install), informal, no capture, not a measured run |
 | 21 | Marionette QA pass | DONE V (found, then fixed) | ui-qa-marionette: 27 pass, 13 fail (P1 1, P2 4, P3 8), 9 not tested; the P1 and most P2/P3 were addressed by uiqafix and uipolish (merged). Not re-run after the fixes (U). Marionette is a debug-only entrypoint (`lib/main_marionette.dart`), not in the release |
 | 22 | Real bot, data sections and actions | PARTLY | Live bot on i4: all routes the app reads answered real data, pause/resume 200, SSE events (ui-real-bot, V by curl). The window against that bot was never run (console locked then): U. Fullscreen and keyboard in a real window U (ui-window-run section 4) |
+
+## Design principle: game look
+
+Owner decision 2026-12-16, relayed by the coordinator (the owner's words, quoted): "the hero panel should display very similar to how it displays in game"; "for most displays with an in-game counterpart" that look is the default; deviate only where our function needs it. The decision itself is recorded in docs/decisions.md by the coordinator, not by this card.
+
+Art rule (owner 2026-12-16): art and textures extractable from the game files MAY be used, but NEVER shipped in the repo. The app reads them at runtime from the user's own local game data into a local cache. No extracted art in the repo, in test fixtures or in goldens.
+
+Coordinator reading, NOT the owner's words (the owner has not said this): the same rule holds for release downloads, so nothing extracted is in them either; the app shows placeholders when the game data is missing; the extractor is code only.
+
+Surfaces with an in-game counterpart, and the card that follows each (slug, card id). "No card yet" means the board has none today.
+
+| Surface | Card that follows it |
+|---|---|
+| Hero / character screen | uiherofit (TASK-74623, fit at 800 px); art source: uiartsrc (TASK-74633, spike) |
+| Inventory and stash (paper doll, grid) | uiart (TASK-74378) and uivault (TASK-74398) cover Vault item art; the in-game inventory and stash look itself: no card yet |
+| Skills | uiskills (TASK-74649, real skills); game tab names: uiskilltabs (TASK-74660), with skilltabnames (TASK-74658) and skilltabapi (TASK-74659) |
+| Belt | no card yet |
+| Merc | uimercwords (TASK-74639) and mercfieldsui (TASK-74645) for the Hero merc lines; the in-game merc screen look: no card yet |
+| Quest log | uiquests (TASK-71918, read-only Quests section; not styled after the game) |
+| Waypoints | no card yet |
+| Automap | no card yet |
+| Life and mana orbs | no card yet |
+
+Related cards that touch the same surfaces: uichars (TASK-74626, characters), uibuilds (TASK-74630, build view), uiwords (TASK-74627, wording). Where a row says "no card yet", the coordinator files one; this card does not.
 
 ## 2. Wiring status of the hooks of the first draft
 

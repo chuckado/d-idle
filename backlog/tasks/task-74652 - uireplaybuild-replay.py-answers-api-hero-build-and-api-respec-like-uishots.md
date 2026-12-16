@@ -1,7 +1,7 @@
 ---
 id: TASK-74652
 title: 'uireplaybuild: replay.py answers /api/hero/build and /api/respec like uishots'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:04:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/ui-test-howto.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 19:16'
 result: "replay.py answers GET /api/hero/build (and ?detail=), POST /api/hero/build and POST /api/respec like the Go fixture of TASK-74651, scenario ok (stateful) and refuse (409 locked, not_now). Merged, not verified live (no app run against it)."
 evidence: "python3 -I ui/tools/test_replay.py (15 ok); python3 -I ui/tools/wirecheck.py (0 UNPINNED, 0 bad paths)"
 ---
