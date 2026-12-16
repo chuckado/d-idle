@@ -481,3 +481,242 @@ CommandsModel commandsModel(ApiClient? api, Session? s, {ActionApi? actions}) {
   m = CommandsReadModel(api, session: s, desk: desk);
   return m;
 }
+
+// ---- Builds (card uibuilds). Reads GET /api/hero/points (class, unspent points, the road), GET /api/hero/build (the lock,
+// the plan switch line, ?detail=<id> the variants) and GET /api/plans?class=X. Writes: POST /api/respec when a plan is
+// already chosen, else POST /api/hero/build (V internal/watch/pointsapi.go, points/switch.go, points/road.go). Every field
+// is optional: an older bot that lacks one just shows less.
+
+/// One plan of the catalogue (vetted or community). [pick] is what the detail route is asked for.
+class BuildPlan {
+  BuildPlan(Map<String, dynamic> j)
+    : id = _s(j['id']),
+      buildId = _s(j['buildId']),
+      name = _s(j['name']).isEmpty ? _s(j['id']) : _s(j['name']),
+      identity = _s(j['identity']).isNotEmpty
+          ? _s(j['identity'])
+          : _s(j['description']),
+      sentence = _s((j['facts'] as Map?)?['sentence']),
+      community = _s(j['group']) == 'community';
+  final String id, buildId, name, identity, sentence;
+  final bool community;
+  String get detailId => buildId.isEmpty ? id : buildId;
+}
+
+/// One skill of the plan with how many points the road has spent on it so far and in all.
+class PlanSkill {
+  PlanSkill(this.name);
+  final String name;
+  int done = 0, total = 0;
+}
+
+/// The plan switch line of GET /api/hero/build: what a change would spend, or why it cannot be done now.
+class SwitchLine {
+  SwitchLine(Map<String, dynamic> j)
+    : on = j['on'] == true,
+      legal = j['legal'] == true,
+      spend = _s(j['spend']),
+      sentence = _s(j['sentence']),
+      why = _s(j['why']);
+  final bool on, legal;
+  final String spend, sentence, why;
+}
+
+class BuildsView {
+  BuildsView({
+    required this.hero,
+    required this.cls,
+    required this.level,
+    required this.plan,
+    required this.status,
+    required this.meter,
+    required this.next,
+    required this.unspentSkill,
+    required this.skills,
+    required this.locked,
+    required this.isDefault,
+    required this.sw,
+    required this.plans,
+    required this.community,
+  });
+  final String hero, cls, plan, status, meter, next;
+  final int level, unspentSkill;
+  final List<PlanSkill> skills;
+
+  /// A plan is chosen (a change is a respec); false while the hero follows the app's default or none.
+  final bool locked, isDefault;
+  final SwitchLine? sw;
+  final List<BuildPlan> plans, community;
+}
+
+/// Splits "Might +2" into the skill and its points; a row without a count is one point.
+(String, int) _skillPoints(String s) {
+  final m = RegExp(r'^(.*?)\s*\+(\d+)$').firstMatch(s.trim());
+  return m == null ? (s.trim(), 1) : (m.group(1)!, int.parse(m.group(2)!));
+}
+
+class BuildsDesk extends ChangeNotifier {
+  BuildsDesk(this.actions, this.readJson);
+  final ActionApi actions;
+  final Future<Map<String, dynamic>> Function(String path) readJson;
+
+  BuildsView? view;
+  bool loading = false, failed = false, busy = false;
+
+  /// The bot's last answer to a change, in its own words.
+  String note = '';
+  bool _disposed = false;
+
+  void _poke() {
+    if (!_disposed) notifyListeners();
+  }
+
+  Future<Map<String, dynamic>?> _try(String path) async {
+    try {
+      return await readJson(path);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> load() async {
+    loading = true;
+    _poke();
+    final pts = await _try('/api/hero/points');
+    final bld = await _try('/api/hero/build');
+    if (pts == null && bld == null) {
+      failed = true;
+      loading = false;
+      _poke();
+      return;
+    }
+    failed = false;
+    final cls = _s(pts?['class']).isNotEmpty
+        ? _s(pts?['class'])
+        : _s(bld?['class']);
+    Map<String, dynamic>? pl;
+    if (cls.isNotEmpty) {
+      pl = await _try(
+        '/api/plans?class=${Uri.encodeQueryComponent(cls.toLowerCase())}',
+      );
+    }
+    final road = (pts?['road'] ?? bld?['road']) as Map<String, dynamic>?;
+    final skills = <String, PlanSkill>{};
+    for (final r in _l(road?['road'])) {
+      final done = _s(r['state']) == 'done';
+      for (final s in (r['skills'] as List?) ?? const []) {
+        final (name, n) = _skillPoints(s as String);
+        final k = skills.putIfAbsent(name, () => PlanSkill(name));
+        k.total += n;
+        if (done) k.done += n;
+      }
+    }
+    final st = (bld?['state'] as Map?)?.cast<String, dynamic>() ?? const {};
+    final swj = (bld?['respec'] as Map?)?['switch'];
+    view = BuildsView(
+      hero: _s(pts?['hero']),
+      cls: cls,
+      level: _i(pts?['level'] ?? bld?['level']),
+      plan: _s(road?['plan']).isNotEmpty ? _s(road?['plan']) : _s(bld?['plan']),
+      status: _s((road?['status'] as Map?)?['label']),
+      meter: _s((road?['meter'] as Map?)?['text']),
+      next: _s((road?['next'] as Map?)?['text']),
+      unspentSkill: _i(pts?['skillPoints']),
+      skills: skills.values.toList(),
+      locked: st['locked'] == true,
+      isDefault: _s(st['source']) == 'default',
+      sw: swj is Map ? SwitchLine(swj.cast<String, dynamic>()) : null,
+      plans: [for (final p in _l(pl?['plans'])) BuildPlan(p)],
+      community: [for (final p in _l(pl?['community'])) BuildPlan(p)],
+    );
+    loading = false;
+    _poke();
+  }
+
+  /// Does [p] look like the plan the hero follows now? The road names it in words, the catalogue by name.
+  bool isCurrent(BuildPlan p) {
+    final v = view;
+    if (v == null || v.plan.isEmpty) return false;
+    return v.plan.toLowerCase() == p.name.toLowerCase();
+  }
+
+  /// Switches to [p]: the plan's default variant (a community order is its own table), then the bot decides. A chosen
+  /// plan is changed by the respec route (free Akara token first, else gold: the bot says which); a hero with none or
+  /// the app's default picks through the build route. A refusal stays as the bot worded it.
+  Future<bool> change(BuildPlan p) async {
+    if (busy) return false;
+    if (!actions.hasToken) {
+      note = 'Needs the access token.';
+      _poke();
+      return false;
+    }
+    busy = true;
+    note = '';
+    _poke();
+    var ok = false;
+    try {
+      var table = p.community ? p.id : '';
+      if (table.isEmpty) {
+        final det = await _try(
+          '/api/hero/build?detail=${Uri.encodeQueryComponent(p.detailId)}',
+        );
+        final vs = _l(det?['variants']);
+        if (vs.isEmpty) {
+          note = _s(det?['error']).isNotEmpty
+              ? _s(det?['error'])
+              : 'The plan is not available.';
+          busy = false;
+          _poke();
+          return false;
+        }
+        table = _s(
+          (vs.firstWhere(
+            (v) => v['default'] == true,
+            orElse: () => vs.first,
+          ))['name'],
+        );
+      }
+      final v = view;
+      final respec = v != null && v.locked && !v.isDefault;
+      var r = respec
+          ? await actions.send('/api/respec', {
+              'build': table,
+              'confirm': true,
+              'spend': v.sw?.spend ?? '',
+            })
+          : await actions.send('/api/hero/build', {
+              'build': table,
+              'confirm': false,
+            });
+      if (!respec && r.body['needsConfirm'] == true) {
+        r = await actions.send('/api/hero/build', {
+          'build': table,
+          'confirm': true,
+        });
+      }
+      ok = r.ok;
+      note = ok
+          ? (respec
+                ? 'The respec is ordered. It runs in town.'
+                : 'Plan chosen.')
+          : (r.reason.isNotEmpty ? r.reason : r.line('Failed'));
+    } catch (_) {
+      note = 'The bot did not answer.';
+    } finally {
+      busy = false;
+    }
+    _poke();
+    if (ok) await load();
+    return ok;
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}
+
+/// A desk over the real client; tests pass their own ActionApi and reader.
+BuildsDesk buildsDesk(ApiClient api, {ActionApi? actions}) =>
+    BuildsDesk(actions ?? HttpLiveApi(api), api.getJson);
