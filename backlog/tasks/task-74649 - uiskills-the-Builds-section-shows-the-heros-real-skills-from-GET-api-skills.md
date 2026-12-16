@@ -24,6 +24,8 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+result: "Builds shows the hero's three skill trees from GET /api/skills (name and points, 0-point skills dimmed, tabs below 720 px, 'Tree N' names because the wire carries no tab names); the plan list is labelled 'Plan:'; 404/503/empty give one line. Merged, not verified live (fixture only)."
+evidence: "cd ui && flutter test test/builds_test.dart (10 passed); python3 -I ui/tools/wirecheck.py green. Fixtures skills.json and skills_empty.json are hand-written from skilltree.View (_card uiskills), not recorded. tools/uishots does not serve /api/skills (no match in tools/uishots, ui/tools): a viewer card is needed for screenshots."
 ---
 
 ## Description
@@ -34,6 +36,6 @@ Why: uibuilds (TASK-74630) derived its skill list from the plan road because it 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Builds section shows the hero's class skill trees with points per skill, like the game's skill screen (three trees, skill name, points), read from GET /api/skills (internal/watch/skillsapi.go, docs/skilltrees.md); the plan-road skill list of uibuilds stays as the plan's target and is labelled as such
-- [ ] #2 Fixture reply under ui/test/fixtures (recorded from the Go struct skilltree.View, marked with the card id), widget test, wirecheck green; no extracted game art
+- [x] #1 Builds section shows the hero's class skill trees with points per skill, like the game's skill screen (three trees, skill name, points), read from GET /api/skills (internal/watch/skillsapi.go, docs/skilltrees.md); the plan-road skill list of uibuilds stays as the plan's target and is labelled as such
+- [x] #2 Fixture reply under ui/test/fixtures (recorded from the Go struct skilltree.View, marked with the card id), widget test, wirecheck green; no extracted game art
 <!-- AC:END -->
