@@ -111,6 +111,14 @@ While a switch or create has left the game and the supervisor starts the next he
 
 `GET /api/update/status` is the `selfupdate.Status` body (snake_case keys: `state`, `running`, `last_check`, `check_enabled`, `kind`, ...). Contract 1.5 adds `channel`: `"stable"` or `"rc"`, the bundle updater's release channel (V `TestAdapterStatusChannel`); absent for the container updater. No data-directory field exists on purpose: it would put a home path on a LAN-reachable endpoint.
 
+## Hero build plan id (card apibuildcur, additive)
+
+`GET /api/hero/build` `state` gains `planId` and `planName`. `planId` is the plan table the hero follows (the name
+`POST /api/hero/build` takes, the same id the plan list uses); `planName` is its name in words (`road.plan`). Both are
+empty strings when the hero has no plan or the app picked the class default for it (`state.source` is `default`). Every
+other path is unchanged. V `TestBuildStatePlanID`; shape goldens `app-hero-build-<class>.shape` (`TestContractShapesHeroBuild`).
+The id comes from the stored choice (`state.build`), so no bot change is needed.
+
 ## Formatting conventions (A11)
 
 - Counts and gold are JSON integers; hero `gold` and `stashGold` are `int` or `null` when unknown (V `hero.go:43-44`).

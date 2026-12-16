@@ -7,12 +7,12 @@
     {"purpose": "upkeep", "observe": "clock", "lane": "cast", "role": "upkeep", "label": "Keep up"},
     {"purpose": "upkeep", "observe": "none", "lane": "cast", "role": "upkeep", "label": "Keep up"},
     {"purpose": "upkeep", "observe": "aura", "lane": "aura", "role": "aura", "label": "Aura"},
-    {"purpose": "upkeep", "observe": "minions", "lane": "cast", "label": "Summon", "ceiling": "the summon loop does not read slots yet"},
-    {"purpose": "upkeep", "observe": "traps", "lane": "cast", "label": "Trap", "ceiling": "the trap loop does not read slots yet"},
-    {"purpose": "mark", "observe": "*", "lane": "cast", "label": "Curse", "ceiling": "the curse loop does not read slots yet"},
+    {"purpose": "upkeep", "observe": "minions", "lane": "cast", "label": "Summon", "ceiling": "summons are not slotted yet"},
+    {"purpose": "upkeep", "observe": "traps", "lane": "cast", "label": "Trap", "ceiling": "traps are not slotted yet"},
+    {"purpose": "mark", "observe": "*", "lane": "cast", "label": "Curse", "ceiling": "curses are not slotted yet"},
     {"purpose": "move", "observe": "*", "lane": "move", "label": "Move"},
-    {"purpose": "utility", "observe": "*", "lane": "cast", "label": "Use", "ceiling": "a utility slot needs a word"},
-    {"purpose": "passive", "observe": "*", "label": "Passive", "ceiling": "a passive has nothing to cast"}
+    {"purpose": "utility", "observe": "*", "lane": "cast", "label": "Use", "ceiling": "needs a word"},
+    {"purpose": "passive", "observe": "*", "label": "Passive", "ceiling": "nothing to cast"}
   ],
   "shapes": {
     "": {"tactic": "the plain attack of the engine: approach to reach, swing at the ranked target"},
@@ -21,7 +21,7 @@
     "nova": {"tactic": "cast when hostiles stand inside the skill's radius"},
     "ground": {"tactic": "aim row if the skill has one, else the target's cell"},
     "self": {"tactic": "cast on the hero: keep up when absent, hold as the aura, or cast in place"},
-    "pet": {"tactic": "raise until the census reaches the wanted count", "ceiling": "the summon loop does not read slots yet"},
-    "trap": {"tactic": "lay near the pack, re-lay when spent", "ceiling": "the trap loop does not read slots yet"}
+    "pet": {"tactic": "raise until the census reaches the wanted count", "ceiling": "summons are not slotted yet"},
+    "trap": {"tactic": "lay near the pack, re-lay when spent", "ceiling": "traps are not slotted yet"}
   }
 }

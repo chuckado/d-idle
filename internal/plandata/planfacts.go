@@ -224,30 +224,26 @@ func (d *CatalogDoc) Facts(b *Build, table string) (*Facts, error) {
 		f.Proof = Proof{State: "measured", Text: p}
 	}
 	prevMain, prevAura, prevPts := "", "", 0
-	for i, lv := range Milestones {
+	for _, lv := range Milestones {
 		if t.last() < lv {
 			return nil, fmt.Errorf("planfacts: plan table %q ends at level %d, before %d", table, t.last(), lv)
 		}
 		main, pts := t.leader(d.SkillWords, lv, RoleAttack, RoleSummon)
 		aura, _ := t.leader(d.SkillWords, lv, RoleAura)
-		lead := "By"
-		if i == 0 {
-			lead = "Around"
-		}
 		var what string
 		switch {
 		case main == "":
-			what = "still fighting with plain weapon attacks"
+			what = "plain weapon attacks"
 		case main == prevMain && pts > prevPts:
-			what = "still " + d.SkillWords[main].Words + ", with more points in it"
+			what = "still " + d.SkillWords[main].Words + ", more points in it"
 		case main == prevMain:
 			what = "still " + d.SkillWords[main].Words
 		case prevMain != "":
-			what = "moving on to " + d.SkillWords[main].Words
+			what = "now " + d.SkillWords[main].Words
 		default:
 			what = d.SkillWords[main].Words
 		}
-		text := fmt.Sprintf("%s level %d the hero is %s", lead, lv, what)
+		text := strings.ToUpper(what[:1]) + what[1:] // the card prints the level itself
 		if aura != "" {
 			with := ", with "
 			if prevAura != "" && aura != prevAura {
