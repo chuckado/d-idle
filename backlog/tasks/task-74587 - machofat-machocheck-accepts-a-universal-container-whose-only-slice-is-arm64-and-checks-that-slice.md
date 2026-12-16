@@ -22,6 +22,7 @@ owns:
   - "release/machocheck/main_test.go"
 exclusive: []
 contracts: []
+result: "machocheck checks the single arm64 slice of a fat container (cpu, imports with rpath, minos); 2+ slices or non-arm64 stay problems, naming the slices. Unit tests only, not verified on the real Mac app; dry run 11 will show."
 ---
 
 ## Description
@@ -32,6 +33,6 @@ Why: dry run 10 job mac: machocheck passes the @rpath links now (machorpath #336
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 release/machocheck/main.go: when a file is a fat container, open each slice (macho.FatFile arches): if it has EXACTLY ONE slice and that slice is arm64, run the existing per-binary checks (cpu, imports incl. the @rpath resolution of machorpath, minos) on that slice; two or more slices (any x86_64 or other arch), or a single non-arm64 slice, or an unreadable slice stays a problem with the existing 'universal binary (arm64 only expected)' wording (plus which slices); the rpath resolution still uses the fat file's path and the bundle root
-- [ ] #2 tests in release/machocheck/main_test.go with synthetic fat files: one arm64 slice (ok), arm64+x86_64 (problem), single x86_64 slice (problem), one arm64 slice whose import is outside the bundle (problem), one arm64 slice with a resolvable @rpath import (ok), one arm64 slice with a too-new minos (problem); the existing universal test still passes; go test -count=1 ./release/machocheck and GOOS=windows go vet ./release/machocheck pass
+- [x] #1 release/machocheck/main.go: when a file is a fat container, open each slice (macho.FatFile arches): if it has EXACTLY ONE slice and that slice is arm64, run the existing per-binary checks (cpu, imports incl. the @rpath resolution of machorpath, minos) on that slice; two or more slices (any x86_64 or other arch), or a single non-arm64 slice, or an unreadable slice stays a problem with the existing 'universal binary (arm64 only expected)' wording (plus which slices); the rpath resolution still uses the fat file's path and the bundle root
+- [x] #2 tests in release/machocheck/main_test.go with synthetic fat files: one arm64 slice (ok), arm64+x86_64 (problem), single x86_64 slice (problem), one arm64 slice whose import is outside the bundle (problem), one arm64 slice with a resolvable @rpath import (ok), one arm64 slice with a too-new minos (problem); the existing universal test still passes; go test -count=1 ./release/machocheck and GOOS=windows go vet ./release/machocheck pass
 <!-- AC:END -->
