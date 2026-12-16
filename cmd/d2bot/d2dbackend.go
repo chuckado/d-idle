@@ -458,7 +458,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	setOpsKnobs(tuner)
 	o.ladder.supportKnobs, o.ladder.supportLayout = func() any { return tuner.Snapshot().Values }, o.layout
 	o.ladder.inv = invAPI(ref.inv)
-	o.ladder.skills = skillsAPI(db, ref)
+	o.ladder.skills = skillsAPI(db, ref, log)
 	o.ladder.loadout = wireLoadout(ip.State(), func() string { return charName }, feedFighter, ref, db, log).api()
 	o.ladder.art = artSource(o.gameDir, o.data, db)
 	o.ladder.db = db

@@ -20,9 +20,11 @@ verified: U
 owns:
   - "cmd/d2bot/skillswire.go"
   - "cmd/d2bot/skillswire_test.go"
+  - "cmd/d2bot/d2dbackend.go"
+  - "cmd/d2bot/live.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. skillsSource.tables() sets TabKeys; skillsAPIChecked runs CheckTabs once at construction and errors loudly (skillsAPI panics on it, callers have no error path)."
+result: "merged, not verified live. owns widened, approved by the coordinator 2026-12-16. skillsAPI(db, ref, log) logs a CheckTabs error at error level and still builds the API with TabKeys unset (tab names empty); no panic."
 evidence: "go test -p 1 -run SkillsWire ./cmd/d2bot (Sorceress names present, Paladin page 1 withheld, unknown class errors)"
 ---
 

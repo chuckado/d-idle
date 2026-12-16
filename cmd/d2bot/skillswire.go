@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"strings"
 
 	"d2lod-bot/internal/art"
@@ -15,17 +16,19 @@ import (
 // snapshot. Read only; the allocation route stays a 501 stub.
 
 type skillsSource struct {
-	db  *data.DB
-	ref *runnerRef
+	db     *data.DB
+	ref    *runnerRef
+	noTabs bool // CheckTabs failed: leave TabKeys unset
 }
 
 // skillsAPI is what newFun mounts: nil without tables.
-// A tab suppression naming a class the tables lack is a build or data bug and panics at startup (no silent fallback);
-// the callers have no error path, so skillsAPIChecked is the testable form.
-func skillsAPI(db *data.DB, ref *runnerRef) *watch.SkillsAPI {
+// skillsAPI builds the API. A tab suppression naming a class the tables lack is logged at error level and the API
+// still comes up with every tab name empty (loud, not a crash); the rest of /api/skills works.
+func skillsAPI(db *data.DB, ref *runnerRef, log *slog.Logger) *watch.SkillsAPI {
 	a, err := skillsAPIChecked(db, ref)
 	if err != nil {
-		panic(err)
+		log.Error("skills api: tab names disabled", "err", err)
+		a, _ = skillsAPIWith(db, ref, true)
 	}
 	return a
 }
@@ -37,13 +40,24 @@ func skillsAPIChecked(db *data.DB, ref *runnerRef) (*watch.SkillsAPI, error) {
 	if err := skilltree.CheckTabs(skilltree.TabKeysOf(db.Classes)); err != nil {
 		return nil, fmt.Errorf("skills api: %w", err)
 	}
+	return skillsAPIWith(db, ref, false)
+}
+
+func skillsAPIWith(db *data.DB, ref *runnerRef, noTabs bool) (*watch.SkillsAPI, error) {
+	if db == nil || len(db.Skills) == 0 {
+		return nil, nil
+	}
 	a := watch.NewSkillsAPI()
-	a.Bind(skillsSource{db, ref})
+	a.Bind(skillsSource{db, ref, noTabs})
 	return a, nil
 }
 
 func (s skillsSource) tables() skilltree.Tables {
-	return skilltree.Tables{Skills: s.db.Skills, Text: s.db.Text, TabKeys: skilltree.TabKeysOf(s.db.Classes)}
+	t := skilltree.Tables{Skills: s.db.Skills, Text: s.db.Text}
+	if !s.noTabs {
+		t.TabKeys = skilltree.TabKeysOf(s.db.Classes)
+	}
+	return t
 }
 
 func (s skillsSource) View() skilltree.View {

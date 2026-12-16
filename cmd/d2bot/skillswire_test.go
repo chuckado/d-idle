@@ -1,6 +1,7 @@
 package main
 
 import (
+	"log/slog"
 	"strings"
 	"testing"
 
@@ -49,5 +50,23 @@ func TestSkillsWireUnknownClassFails(t *testing.T) {
 	a, err := skillsAPIChecked(db, nil)
 	if err == nil || a != nil || !strings.Contains(err.Error(), "pal") {
 		t.Fatalf("want loud error naming pal, got %v %v", a, err)
+	}
+}
+
+func TestSkillsAPISurvivesTabError(t *testing.T) {
+	db := tabDB(&data.CharClass{Name: "Sorceress", Code: "sor", StrSkillTab: [3]string{"tabsor", "", ""}})
+	var buf strings.Builder
+	a := skillsAPI(db, nil, slog.New(slog.NewTextHandler(&buf, nil)))
+	if a == nil || !strings.Contains(buf.String(), "level=ERROR") || !strings.Contains(buf.String(), "pal") {
+		t.Fatalf("api %v, log %q", a, buf.String())
+	}
+	tb := skillsSource{db: db, noTabs: true}.tables()
+	tb.Text = tabText
+	if tb.TabKeys != nil {
+		t.Fatal("TabKeys must be unset")
+	}
+	sor := skilltree.Build(tb, skilltree.Hero{ClassCode: "sor", ClassName: "Sorceress"}, nil)
+	if len(sor.Trees) != 1 || sor.Trees[0].Name != "" || len(sor.Trees[0].Nodes) != 1 {
+		t.Errorf("trees: %+v", sor.Trees)
 	}
 }
