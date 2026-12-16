@@ -1,10 +1,11 @@
 ---
 id: TASK-74656
 title: 'uishotsskills: the fixture viewer serves GET /api/skills'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:34:00Z'
+updated_date: '2026-12-16T20:14:00Z'
 labels:
   - watch
   - feature
@@ -21,7 +22,6 @@ owns:
   - "tools/uishots"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 19:50'
 result: "merged, not verified live (fixture viewer). The route was already mounted (mountSkills in fixtures_skills.go, serve.go) with the real SkillsRoutes handler over a fake View, class chosen by the viewer class arg; this card adds the missing test."
 evidence: "go vet ./tools/uishots/ && go test -p 1 ./tools/uishots/ (TestSkillsFixture: Paladin, Sorceress, unknown class falls back to Paladin; page route 200)"
 ---

@@ -1,10 +1,11 @@
 ---
 id: TASK-74648
 title: 'board20261216m: put apiwordsbot on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:02:00Z'
+updated_date: '2026-12-16T20:13:00Z'
 labels:
   - docs
   - chore
