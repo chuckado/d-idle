@@ -14,7 +14,7 @@ priority: high
 ordinal: 68848000
 card: "runnertoday"
 no_milestone: "ops doc follow-up"
-branch: agent/lane-ops-base
+branch: agent/runnertoday
 lane: next
 verified: U
 result: "Docs only: section 'What actually runs today' added to docs/process/lab-mac-runner.md from the coordinator's report; not verified live."
