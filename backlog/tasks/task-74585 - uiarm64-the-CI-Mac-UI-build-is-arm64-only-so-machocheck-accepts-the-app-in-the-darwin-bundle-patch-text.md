@@ -18,6 +18,7 @@ branch: agent/uiarm64
 lane: now
 verified: U
 result: "docs only: cause is Flutter 3.50.3 building universal unless flutter config --enable-macos-arm64-only is set (V, ui-mac log); patch text with arm64 assert step in the doc, git apply --check ok, nothing run on a Mac, not verified live"
+evidence: "gh api jobs logs of run 49690864514 (ui-mac: Xcode 27 arm64-only message; mac: 23 universal findings); git apply --check of the doc diff on the real workflow; PyYAML parse of a scratch copy"
 owns:
   - "docs/research/ui-mac-arm64-workflow-patch-2026-12-15.md"
 exclusive: []
