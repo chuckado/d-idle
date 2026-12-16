@@ -20,6 +20,8 @@ owns:
   - "docs/probes/attach-404-2026-12-16.md"
 exclusive: []
 contracts: []
+result: "Cause: Game.exe backend never set ladderOptions.vaultRoot/.characters so Fun.Vault/Fun.Characters were nil and the routes unmounted; already fixed on main by vault404 (f19f92f03, 11 min after the probe). Not verified live."
+evidence: "source read at b4df09ecf, git show f19f92f03; docs/probes/attach-404-2026-12-16.md"
 ---
 
 ## Description
@@ -30,6 +32,6 @@ Why: ui-real-bot 2026-12-13 finding 1 (docs/probes/ui-real-bot-2026-12-13.md): t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The cause of the 404 on GET /api/vault and GET /api/characters on a bot started with --attach is named, with the file and line that mounts (or fails to mount) the routes, tagged V or U
-- [ ] #2 The probe note says exactly which launch flags give 200 and which give 404, and proposes the fix as a card (owner lane, owns) without making it
+- [x] #1 The cause of the 404 on GET /api/vault and GET /api/characters on a bot started with --attach is named, with the file and line that mounts (or fails to mount) the routes, tagged V or U
+- [x] #2 The probe note says exactly which launch flags give 200 and which give 404, and proposes the fix as a card (owner lane, owns) without making it
 <!-- AC:END -->
