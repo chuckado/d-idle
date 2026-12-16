@@ -47,10 +47,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1037 | 447 | 21 | 1 | 421 | 0 | 147 | 43% | 2026-12-16 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 1039 | 447 | 21 | 1 | 423 | 0 | 147 | 43% | 2026-12-16 | 218 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-16 Quests and navigation | 144 | 114 | 5 | 0 | 13 | 0 | 11 | 79% | 2026-12-16 | 16 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
 | m-6 Combat loadout | 64 | 35 | 2 | 0 | 9 | 0 | 18 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
-| m-10 Backlog and merge tooling | 101 | 70 | 3 | 0 | 18 | 0 | 10 | 69% | 2026-12-15 | 22 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74493 areavault-ci |
+| m-10 Backlog and merge tooling | 101 | 71 | 3 | 0 | 18 | 0 | 9 | 70% | 2026-12-15 | 20 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74493 areavault-ci |
 | m-14 Proving Ground and lab | 139 | 121 | 5 | 0 | 9 | 0 | 2 | 87% | 2026-12-15 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-19 Watch screen and UI | 163 | 140 | 0 | 0 | 14 | 0 | 9 | 86% | 2026-12-15 | 9 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-74347 flactions |
 | m-15 Town and economy | 70 | 52 | 0 | 0 | 7 | 0 | 7 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |

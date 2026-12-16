@@ -282,7 +282,6 @@
 | earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
 | uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
 | laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
-| lane2-api | proposed | - | `lanes/api/` | - |
 | lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
 | areavault-ci | in-progress | - | `.github/workflows/ci.yml`<br>`tools/areas/ci.sh`<br>`tools/areas/ci_test.go`<br>`docs/ci.md` | - |
@@ -357,6 +356,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bba8666a5 12-16 10:43 `Merge agent/board-20261216b: Merge branch 'main' into board-20261216b` (board-20261216b)
+- fed5577ab 12-16 10:42 `Merge branch 'main' into board-20261216b` (-)
 - 6542dbd00 12-16 10:40 `Merge agent/board-20261216: Merge branch 'main' into board-20261216` (board-20261216)
 - 33c75d2b6 12-16 10:39 `Merge branch 'main' into board-20261216` (-)
 - 751f761a7 12-16 10:24 `Merge agent/laneapidoc: Merge branch 'main' into laneapidoc` (laneapidoc)
@@ -365,6 +366,4 @@
 - 3f3e4e383 12-16 10:17 `Merge branch 'main' into lanelab` (-)
 - b5805f6da 12-16 10:10 `Merge agent/lanebotdoc: lanebotdoc: lanes/bot/CLAUDE.md, the lane file for the bot lane lead` (lanebotdoc)
 - 6ce7a6e2a 12-16 09:17 `Merge agent/officiallabel: officiallabel: official.label blank by design for non-official rows` (officiallabel)
-- f8221d7e9 12-16 02:18 `Merge agent/portalsupply2: portalsupply2: evidence wording` (portalsupply2)
-- ce185f8b9 12-16 01:36 `Merge agent/portalprobe: portalprobe: fill controls line` (portalprobe)
 <!-- statusgen:end -->
