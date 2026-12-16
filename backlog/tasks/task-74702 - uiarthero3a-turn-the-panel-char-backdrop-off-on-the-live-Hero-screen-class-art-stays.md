@@ -1,10 +1,13 @@
 ---
 id: TASK-74702
-title: 'uiarthero3a: turn the panel-char backdrop off on the live Hero screen (class art stays)'
-status: Queued
+title: >-
+  uiarthero3a: turn the panel-char backdrop off on the live Hero screen (class
+  art stays)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:16:00Z'
+updated_date: '2026-12-16T23:50:00Z'
 labels:
   - bot
   - chore
@@ -23,7 +26,6 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 23:41'
 result: "merged, not verified live; heroFrameBackdrop = false, the live Hero screen draws class art and no backdrop, no worse than before uiarthero2"
 evidence: "flutter test uiarthero2_test uiarthero_test hero_* art_guard art_test tripwire_source shell uiresp3_widths: 41 pass; flutter analyze clean"
 ---
