@@ -72,6 +72,12 @@ answer 404 or 405 on a plain fixture. Start the fixture with a scenario and they
   keeps the frozen `?chars=` picture. `ok` refuses only what the real desk refuses (`bad_name`, `bad_class`, `bad_plan`, `exists`, `hardcore_unbuilt`,
   `not_found`, `already_active`, `active`, `confirm_mismatch`, `bad_archive`; 400 `body` for a field of another verb). `refuse`: caps all false and every verb
   answers 409 `measured_run`. Wording copied from `internal/charsel`; the plan facts block is a short stand-in (U), the ids and names are the real ones.
+- Build (card uireplaybuild; mirrors `tools/uishots/fixtures_build.go`, a Sorceress at level 14 in town): `GET /api/hero/build` (and `?detail=<card id>`)
+  without a Referer is the stateful desk, `POST /api/hero/build` (choose) and `POST /api/respec`. `ok`: no plan yet (respec says "No plan is chosen yet"),
+  a choose locks it and turns Auto-spend on, a second choose answers `already` or 409 `locked`, a respec answers 409 `confirm` until `confirm` is true
+  (409 `changed` when `spend` is not the free one), then stores the order and the next GET shows "A respec is already running" (no engine: the plan
+  does not change). `refuse`: the hero follows a locked plan with the free respec used, so choose answers 409 `locked` and respec 409 `not_now`.
+  Words and codes copied from `internal/points`; the card summaries other than Fire Ball are a stand-in (U).
 - No scenario: nothing else changes (pictures stay byte-identical). Only requests without a page query (the native app) get the stateful answers.
 - The app needs the answer address: `DIDLE_UI_ANSWER_ADDR` for the Go fixture behind a proxy; the replay server rewrites `answerPort` itself.
   The vault the app sees under a scenario is the `act` state (40 items on tabs); replay uses `vault_grid.json` when the recorded vault is empty.

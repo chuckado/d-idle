@@ -24,6 +24,8 @@ owns:
   - "docs/ui-test-howto.md"
 exclusive: []
 contracts: []
+result: "replay.py answers GET /api/hero/build (and ?detail=), POST /api/hero/build and POST /api/respec like the Go fixture of TASK-74651, scenario ok (stateful) and refuse (409 locked, not_now). Merged, not verified live (no app run against it)."
+evidence: "python3 -I ui/tools/test_replay.py (15 ok); python3 -I ui/tools/wirecheck.py (0 UNPINNED, 0 bad paths)"
 ---
 
 ## Description
@@ -34,5 +36,5 @@ Why: twin of uireplaychar (TASK-74638). Depends on uishotsbuild (api lane): add 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 replay.py mirrors the answers of card uishotsbuild for scenario ok and refuse; test in ui/tools/test_replay.py; howto section 8 lists the verbs; wirecheck green
+- [x] #1 replay.py mirrors the answers of card uishotsbuild for scenario ok and refuse; test in ui/tools/test_replay.py; howto section 8 lists the verbs; wirecheck green
 <!-- AC:END -->
