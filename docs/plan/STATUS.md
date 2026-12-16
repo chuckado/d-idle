@@ -299,6 +299,7 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | uimercwords | queued | - | `ui/lib/panels/merc_bar.dart`<br>`ui/test/merc_bar_test.dart` | - |
+| board20261216k | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -356,6 +357,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 120486bd7 12-16 12:57 `Merge agent/board-20261216k: Merge branch 'main' into board-20261216k` (board-20261216k)
+- ff8157826 12-16 12:55 `Merge branch 'main' into board-20261216k` (-)
 - cfee1ab50 12-16 12:55 `Merge agent/uishotschar: Merge branch 'main' into uishotschar` (uishotschar)
 - c08ab3757 12-16 12:53 `Merge branch 'main' into uishotschar` (-)
 - 5767ad006 12-16 12:52 `Merge agent/uimercwords: Merge branch 'main' into uimercwords` (uimercwords)
@@ -364,6 +367,4 @@
 - e3ce273a5 12-16 12:37 `Merge branch 'main' into uicharsui` (-)
 - 019ebf09e 12-16 12:37 `Merge agent/attach404: Merge branch 'main' into attach404` (attach404)
 - 225ddcb8c 12-16 12:35 `Merge branch 'main' into attach404` (-)
-- b982b0612 12-16 12:32 `Merge agent/board-20261216j: Merge branch 'main' into board-20261216j` (board-20261216j)
-- ea55561c2 12-16 12:32 `Merge agent/board-20261216i: Merge branch 'main' into board-20261216i` (board-20261216i)
 <!-- statusgen:end -->
