@@ -1,10 +1,11 @@
 ---
 id: TASK-74625
 title: 'uiicon: d.idle icon as the app icon in the taskbar and Dock'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:48:00Z'
+updated_date: '2026-12-16T20:13:00Z'
 labels:
   - watch
   - bug

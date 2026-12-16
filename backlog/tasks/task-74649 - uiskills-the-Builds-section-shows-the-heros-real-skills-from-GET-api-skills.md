@@ -1,10 +1,11 @@
 ---
 id: TASK-74649
 title: 'uiskills: the Builds section shows the hero''s real skills from GET /api/skills'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:04:00Z'
+updated_date: '2026-12-16T20:14:00Z'
 labels:
   - watch
   - feature

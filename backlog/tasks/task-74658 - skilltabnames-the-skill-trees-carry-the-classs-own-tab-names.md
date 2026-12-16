@@ -1,7 +1,7 @@
 ---
 id: TASK-74658
 title: 'skilltabnames: the skill trees carry the class''s own tab names'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:34:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/skilltrees.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 20:13'
 ---
 
 ## Description
