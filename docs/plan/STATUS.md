@@ -307,6 +307,7 @@
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | uivaultgold | proposed | - | `ui/test/vault_golden_test.dart`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
 | board20261216t | in-progress | - | `backlog/tasks` | - |
+| board20261216u | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -364,6 +365,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b88f340d0 12-16 15:42 `Merge agent/board-20261216u: Merge branch 'main' into board-20261216u` (board-20261216u)
+- ad61151af 12-16 15:41 `Merge branch 'main' into board-20261216u` (-)
 - c6d4b27b3 12-16 15:40 `Merge agent/board-20261216t: Merge branch 'main' into board-20261216t` (board-20261216t)
 - bfb34c93c 12-16 15:39 `Merge branch 'main' into board-20261216t` (-)
 - 71d2f439a 12-16 15:33 `Merge agent/skilltabapi: Merge branch 'main' into skilltabapi` (skilltabapi)
@@ -372,6 +375,4 @@
 - 4873e0656 12-16 15:29 `Merge branch 'main' into skilltabsrc` (-)
 - 3d92a4db1 12-16 15:29 `Merge agent/uiresp4: Merge branch 'main' into uiresp4` (uiresp4)
 - 0b37ab603 12-16 15:27 `Merge branch 'main' into uiresp4` (-)
-- 5fa2d7fef 12-16 15:25 `Merge agent/mercfieldsui: Merge branch 'main' into mercfieldsui` (mercfieldsui)
-- 33d39f010 12-16 15:23 `Merge branch 'main' into mercfieldsui` (-)
 <!-- statusgen:end -->

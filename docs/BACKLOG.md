@@ -2091,6 +2091,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - skilltabsrc: prove the source of the in-game skill tab titles for all seven classes (research) (TASK-74675, merged 2026-12-16, acceptance 1 of 2): Titles are StrSklTree6..34 (V); Paladin page 1 = Combat (key 15) by elimination (V text, U selection rule); decomp needed only to prove the rule; not verified live <!--sg:agent/skilltabsrc-->
 - skilltabapi: pin the tab name in the /api/skills shape and goldens (TASK-74659, merged 2026-12-16, acceptance 1 of 1): merged, not verified live. Golden and docs carry trees[].name (fake tables; Paladin page 1 withheld, so skills_paladin.json is unchanged). The real wiring in cmd/d2bot/skillswire.go is outside the api lane: patch in the report. <!--sg:agent/skilltabapi-->
 - board20261216t: put skillswirenames on the board (TASK-74678, merged 2026-12-16, acceptance 1 of 1): skillswirenames (lane-bot) on the board; board work, not verified live <!--sg:agent/board-20261216t-->
+- board20261216u: put panelcapture on the board (TASK-74680, merged 2026-12-16, acceptance 1 of 1): panelcapture (lane-lab, research) on the board; board work, not verified live <!--sg:agent/board-20261216u-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
