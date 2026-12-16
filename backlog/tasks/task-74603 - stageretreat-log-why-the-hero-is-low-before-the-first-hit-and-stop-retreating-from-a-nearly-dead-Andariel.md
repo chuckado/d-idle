@@ -20,6 +20,8 @@ verified: U
 owns:
   - "internal/boss/run.go"
   - "internal/boss/encounter.go"
+  - "internal/boss/encounters.json"
+  - "internal/boss/stageretreat_test.go"
 exclusive: []
 contracts: []
 result: "merged, not verified live. Per-phase `boss phase` log line (phase, heroLife, bossHit=false) before the first hit; new row field noRetreatBossPct (25, all five Andariel rows, data in internal/boss/encounters.json) suppresses the row retreat, and the fighter yield, while the boss is seen under 25 percent and the hero is at or above the row's chickenPct; a `hold` decision line is logged. Build-specific: none, the field is per row (tested paladin, sorceress, necromancer)."
