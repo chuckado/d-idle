@@ -356,6 +356,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aab328eb0 12-15 20:46 `Merge agent/uiarm64: Merge branch 'main' into uiarm64` (uiarm64)
+- 0f248f81a 12-15 20:45 `Merge branch 'main' into uiarm64` (-)
 - 11a5feaec 12-15 20:16 `Merge agent/shellcheckpf: Merge branch 'main' into shellcheckpf` (shellcheckpf)
 - 6be5697ba 12-15 20:15 `Merge branch 'main' into shellcheckpf` (-)
 - 408b2536c 12-15 20:06 `Merge remote-tracking branch 'origin/main' into agent/shellcheckpf` (-)
@@ -364,6 +366,4 @@
 - 7253f9efb 12-15 18:53 `Merge branch 'main' into runnerharden` (-)
 - 3702ba086 12-15 18:53 `Merge agent/uipackneeds: Merge branch 'main' into uipackneeds` (uipackneeds)
 - 8e66f27b6 12-15 18:51 `Merge branch 'main' into uipackneeds` (-)
-- 9f4e5679d 12-15 18:04 `Merge agent/runnerscripts: Merge branch 'main' into runnerscripts` (runnerscripts)
-- a4dabeec6 12-15 18:02 `Merge branch 'main' into runnerscripts` (-)
 <!-- statusgen:end -->
