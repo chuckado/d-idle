@@ -301,7 +301,7 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiskilltabs | queued | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
 | uiresp9 | queued | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
-| panelcapture | queued | - | `docs/probes/panelcapture-2026-12-16.md` | - |
+| panelcapture | queued | - | `docs/probes/panelcapture-2026-12-16.md`<br>`docs/probes/test-characters.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -359,6 +359,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 641876fd1 12-16 16:18 `Merge agent/panelcapture: Merge branch 'main' into panelcapture` (panelcapture)
+- 8c2b13a5c 12-16 16:17 `Merge branch 'main' into panelcapture` (-)
 - 166817271 12-16 15:58 `Merge agent/skillswirenames: Merge branch 'main' into skillswirenames` (skillswirenames)
 - 5deebad4b 12-16 15:58 `Merge agent/uiresp8: Merge branch 'main' into uiresp8` (uiresp8)
 - 4a235d66f 12-16 15:58 `Merge agent/uiresp6: Merge branch 'main' into uiresp6` (uiresp6)
@@ -367,6 +369,4 @@
 - 4125784aa 12-16 15:55 `Merge branch 'main' into uiresp6` (-)
 - fa70c6a3b 12-16 15:51 `Merge agent/uiresp7: Merge branch 'main' into uiresp7` (uiresp7)
 - db9596469 12-16 15:51 `Merge agent/uiresp5: Merge branch 'main' into uiresp5` (uiresp5)
-- 46bf27654 12-16 15:48 `Merge branch 'main' into uiresp7` (-)
-- 7e7c4a9cf 12-16 15:48 `Merge branch 'main' into uiresp5` (-)
 <!-- statusgen:end -->

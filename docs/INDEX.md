@@ -1721,6 +1721,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [paladin-uncheated-proof2-2026-12-02.md](probes/paladin-uncheated-proof2-2026-12-02.md): Paladin default plan, uncheated proof 2 on main after palroute, 2026-12-02 (card palproof2) (status: three seeds (11, 12, 13) finished, all RED on the row's asserts; verdict in section 4. Tags: V = read from...)
 - [palholy-holyfire-ab-2026-12-05.md](probes/palholy-holyfire-ab-2026-12-05.md): Paladin Holy Fire first against our default: clean A/B in the Andariel arena (2026-12-05) (status: current (card palholy, TASK-2320, branch agent/palholy). Tags: V = run or read this session, S = derived,...)
 - [palskills-2026-12.md](probes/palskills-2026-12.md): palskills: Paladin skill rows, aura conditions, hammer stand spots (TASK-2420), 2026-12-05
+- [panelcapture-2026-12-16.md](probes/panelcapture-2026-12-16.md): Panel capture: classic 1.14d client at 800x600 (2026-12-16)
 - [panels-live.md](probes/panels-live.md): Live check of the watch panels against real lockstep runs (panelslive) (status: measured 2026-11-08 (EST). Tags: V verified live (how stated), S code reading, U unverified. Evidence is a...)
 - [park-retry-after-release-2026-11-21.md](probes/park-retry-after-release-2026-11-21.md): Park retry after a new release (2026-11-21)
 - [park-synthetic-2026-12-10.md](probes/park-synthetic-2026-12-10.md): Synthetic check of the 60-minute park (Neo checklist item 10), 2026-12-10
