@@ -300,7 +300,6 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | uigamelook | queued | - | `docs/ui-rc.md` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| mercfieldsbot | queued | - | `internal/merc/playerrevive.go`<br>`internal/merc/playerrevive_test.go`<br>`cmd/d2bot/mercplayer.go`<br>`cmd/d2bot/loadoutwire.go`<br>`docs/merc-revive.md` | - |
 | mercfieldsapi | queued | - | `internal/watch/testdata/contract`<br>`docs/watch-api.md` | - |
 | board20261216m | in-progress | - | `backlog/tasks` | - |
 | uireplaybuild | queued | - | `ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
