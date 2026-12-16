@@ -299,6 +299,7 @@
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
+| runnerlaunchd | proposed | - | `docs/process/lab-mac-runner-launchd.md`<br>`tools/lab-mac-runner-launchd.sh`<br>`tools/lab-mac-runner-launchd_test.sh`<br>`tools/ci/scripts.sh`<br>`docs/process/lab-mac-runner.md` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | backlogexempt | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -358,6 +359,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b67e18832 12-15 23:55 `Merge agent/runnerlaunchd: Merge branch 'main' into runnerlaunchd` (runnerlaunchd)
+- eef0326b5 12-15 23:54 `Merge branch 'main' into runnerlaunchd` (-)
 - a264116b0 12-15 23:36 `Merge agent/backlogexempt: Merge branch 'main' into backlogexempt` (backlogexempt)
 - 4b74a15d3 12-15 23:35 `Merge branch 'main' into backlogexempt` (-)
 - 3f0cc0113 12-15 23:35 `Merge agent/ffmpegcomment: Merge branch 'main' into ffmpegcomment` (ffmpegcomment)
@@ -366,6 +369,4 @@
 - d5cce77ad 12-15 23:32 `Merge branch 'main' into earnedtreat` (-)
 - a7857b94b 12-15 23:16 `Merge agent/runnertoday: Merge branch 'main' into runnertoday` (runnertoday)
 - 97c1a6e0f 12-15 23:15 `Merge branch 'main' into runnertoday` (-)
-- 797548cab 12-15 22:53 `Merge agent/rel0110b: rel0110b: 0.1.10 earned-gate waiver (owner 2026-12-15)` (rel0110b)
-- 975d02579 12-15 22:29 `Merge agent/rel0110: Merge branch 'main' into rel0110` (rel0110)
 <!-- statusgen:end -->
