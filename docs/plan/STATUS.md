@@ -365,6 +365,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 71d2f439a 12-16 15:33 `Merge agent/skilltabapi: Merge branch 'main' into skilltabapi` (skilltabapi)
+- 7edfec48e 12-16 15:31 `Merge branch 'main' into skilltabapi` (-)
 - 4d1d1f25f 12-16 15:31 `Merge agent/skilltabsrc: Merge branch 'main' into skilltabsrc` (skilltabsrc)
 - 4873e0656 12-16 15:29 `Merge branch 'main' into skilltabsrc` (-)
 - 3d92a4db1 12-16 15:29 `Merge agent/uiresp4: Merge branch 'main' into uiresp4` (uiresp4)
@@ -373,6 +375,4 @@
 - 33d39f010 12-16 15:23 `Merge branch 'main' into mercfieldsui` (-)
 - c1765eed6 12-16 15:18 `Merge agent/uiresp3: Merge branch 'main' into uiresp3` (uiresp3)
 - 546e39a58 12-16 15:18 `Merge agent/skilltabnames: Merge branch 'main' into skilltabnames` (skilltabnames)
-- 0a774d2af 12-16 15:16 `Merge branch 'main' into uiresp3` (-)
-- 0c5c88525 12-16 15:16 `Merge branch 'main' into skilltabnames` (-)
 <!-- statusgen:end -->
