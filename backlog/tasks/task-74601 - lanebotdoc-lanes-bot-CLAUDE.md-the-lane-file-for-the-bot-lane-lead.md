@@ -1,10 +1,11 @@
 ---
 id: TASK-74601
 title: 'lanebotdoc: lanes/bot/CLAUDE.md, the lane file for the bot lane lead'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:02:00Z'
+updated_date: '2026-12-16T15:22:00Z'
 labels:
   - docs
   - chore
