@@ -1,10 +1,11 @@
 ---
 id: TASK-74688
 title: 'board20261216x: put uishotwait on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:30:00Z'
+updated_date: '2026-12-16T21:49:00Z'
 labels:
   - docs
   - chore
