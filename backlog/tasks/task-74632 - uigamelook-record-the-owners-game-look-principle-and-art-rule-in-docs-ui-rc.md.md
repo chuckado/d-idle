@@ -1,10 +1,13 @@
 ---
 id: TASK-74632
-title: 'uigamelook: record the owner''s game-look principle and art rule in docs/ui-rc.md'
-status: Queued
+title: >-
+  uigamelook: record the owner's game-look principle and art rule in
+  docs/ui-rc.md
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:52:00Z'
+updated_date: '2026-12-16T19:21:00Z'
 labels:
   - docs
   - chore
@@ -21,7 +24,6 @@ owns:
   - "docs/ui-rc.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 19:04'
 result: "docs only: section Design principle: game look added to docs/ui-rc.md; not verified live"
 evidence: "git diff of docs/ui-rc.md; tools/preflight-local.sh last line in the report"
 ---

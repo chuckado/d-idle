@@ -1,10 +1,13 @@
 ---
 id: TASK-74662
-title: 'uirespread: read the sources uiresp could not, and measure real D2/D2R panel proportions'
-status: Proposed
+title: >-
+  uirespread: read the sources uiresp could not, and measure real D2/D2R panel
+  proportions
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:51:00Z'
+updated_date: '2026-12-16T19:21:00Z'
 labels:
   - docs
   - research

@@ -1,10 +1,11 @@
 ---
 id: TASK-74651
 title: 'uishotsbuild: the fixture viewer serves /api/hero/build and /api/respec'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:04:00Z'
+updated_date: '2026-12-16T19:16:00Z'
 labels:
   - watch
   - feature
@@ -23,7 +24,6 @@ owns:
   - "tools/uishots/fixtures_build_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 18:47'
 result: "merged, not verified live: the fixture viewer serves GET /api/hero/build and POST /api/hero/build, /api/respec over the real points desk (ok: choose locks, respec stores the order; refuse: 409 locked / not_now); a Referer GET keeps the frozen variants"
 evidence: "go test -p 1 -count=1 ./tools/uishots (TestBuildFixtureOK, TestBuildFixtureRefuse); go vet ./tools/uishots"
 ---
