@@ -1,10 +1,13 @@
 ---
 id: TASK-74612
-title: 'levelwall: why clvl 17 to 18 takes 500 to 1500 game minutes, xp per minute by zone (research)'
-status: To Do
+title: >-
+  levelwall: why clvl 17 to 18 takes 500 to 1500 game minutes, xp per minute by
+  zone (research)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:15:00Z'
+updated_date: '2026-12-16T17:02:00Z'
 labels:
   - docs
   - research
