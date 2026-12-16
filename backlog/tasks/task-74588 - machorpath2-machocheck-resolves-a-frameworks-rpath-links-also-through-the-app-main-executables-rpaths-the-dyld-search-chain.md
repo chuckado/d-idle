@@ -1,10 +1,13 @@
 ---
 id: TASK-74588
-title: 'machorpath2: machocheck resolves a framework''s @rpath links also through the app main executable''s rpaths (the dyld search chain)'
-status: Proposed
+title: >-
+  machorpath2: machocheck resolves a framework's @rpath links also through the
+  app main executable's rpaths (the dyld search chain)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T02:52:00Z'
+updated_date: '2026-12-16T03:22:00Z'
 labels:
   - ops
   - bug
