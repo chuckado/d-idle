@@ -48,7 +48,7 @@ func TestEveryPlanHasThreeCleanLines(t *testing.T) {
 				t.Fatalf("%s/%s: %d lines", b.ID, v.Table, len(f.YouWillSee))
 			}
 			for k, m := range f.YouWillSee {
-				if m.CLvl != Milestones[k] || !strings.Contains(m.Text, " level ") || strings.TrimSpace(m.Text) == "" {
+				if m.CLvl != Milestones[k] || strings.TrimSpace(m.Text) == "" || strings.Contains(m.Text, "level ") || !strings.HasSuffix(m.Text, ".") || len(m.Text) > 130 {
 					t.Errorf("%s/%s: line %d %+v", b.ID, v.Table, k, m)
 				}
 				if ids.MatchString(m.Text) || strings.Contains(m.Text, v.Table) || strings.Contains(m.Text, b.ID) {

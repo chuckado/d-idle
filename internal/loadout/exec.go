@@ -109,5 +109,5 @@ func fallbackProblem(f *File, caps *Caps) []Problem {
 	if attacks == 0 || plain > 0 {
 		return nil
 	}
-	return []Problem{{CodeNoFallback, -1, fmt.Sprintf("all %d attack slots have a word: keep one attack without a word (the basic attack will do) so a fight where no word holds still has one", attacks)}}
+	return []Problem{{CodeNoFallback, -1, fmt.Sprintf("all %d attack slots have a word: keep one without", attacks)}}
 }

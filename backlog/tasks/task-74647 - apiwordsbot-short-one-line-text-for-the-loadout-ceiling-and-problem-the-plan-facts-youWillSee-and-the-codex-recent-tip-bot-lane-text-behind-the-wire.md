@@ -21,9 +21,21 @@ owns:
   - "internal/loadout/caps.go"
   - "internal/loadout/tactics.json"
   - "internal/plandata/planfacts.go"
+  - "internal/plandata/planfacts_test.go"
+  - "internal/loadout/loadout.go"
+  - "internal/loadout/words.go"
+  - "internal/loadout/exec.go"
+  - "internal/decide/firsts_act1.json"
+  - "internal/watch/testdata/codex-sorceress.json"
+  - "internal/watch/testdata/codex-paladin.json"
+  - "internal/watch/testdata/proposals/sorceress-section.json"
+  - "internal/watch/testdata/proposals/paladin-section.json"
+  - "docs/probes/api-words-short-2026-12-16.md"
 exclusive: []
 contracts: []
 updated_date: '2026-12-16 18:47'
+result: "merged, not verified live"
+evidence: "go test -p 1 ./internal/plandata ./internal/loadout ./internal/decide ./internal/watch green; contract goldens unmoved. codex.recent[].tip is fed by internal/decide/firsts_act1.json (decide.First.Tip into the codex view in internal/watch/codex.go), so owns is widened to it, to the loadout Problem texts in loadout.go/words.go/exec.go, and to four api-lane text goldens that quote the old wording (wording only); the before/after table is in docs/probes/api-words-short-2026-12-16.md Cross-lane exception approved by the coordinator 2026-12-16, generated goldens, wording only (four internal/watch/testdata wording goldens)."
 ---
 
 ## Description
@@ -34,6 +46,6 @@ Why: lane-api finished the api half of apiwordsshort (TASK-74640): loadout.summa
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 loadout problem/ceiling (internal/loadout/caps.go, tactics.json), hero.plan.facts.youWillSee[].text (internal/plandata/planfacts.go) and codex.recent[].tip have short one-line forms; text only, no shape change, the shape goldens in internal/watch/testdata/contract do not move
-- [ ] #2 tests and text goldens updated; the before/after table of each field is appended to docs/probes/api-words-short-2026-12-16.md if the api lane agrees, else in the card result; the card finds the file that feeds codex.recent[].tip and widens owns inside the bot lane
+- [x] #1 loadout problem/ceiling (internal/loadout/caps.go, tactics.json), hero.plan.facts.youWillSee[].text (internal/plandata/planfacts.go) and codex.recent[].tip have short one-line forms; text only, no shape change, the shape goldens in internal/watch/testdata/contract do not move
+- [x] #2 tests and text goldens updated; the before/after table of each field is appended to docs/probes/api-words-short-2026-12-16.md if the api lane agrees, else in the card result; the card finds the file that feeds codex.recent[].tip and widens owns inside the bot lane
 <!-- AC:END -->
