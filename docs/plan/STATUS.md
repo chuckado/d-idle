@@ -305,6 +305,7 @@
 | uishotsbuild | queued | - | `tools/uishots` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
 | lanesupreset | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
+| board20261216o | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -362,7 +363,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e32f15fe1 12-16 13:49 `Merge agent/board-20261216o: Merge branch 'main' into board-20261216o` (board-20261216o)
 - 105168c5c 12-16 13:49 `Merge agent/uiherofit: Merge branch 'main' into uiherofit` (uiherofit)
+- f70885e6d 12-16 13:47 `Merge branch 'main' into board-20261216o` (-)
 - d9bc44c70 12-16 13:47 `Merge branch 'main' into uiherofit` (-)
 - 08a1e5830 12-16 13:41 `Merge agent/apibuildcur: Merge branch 'main' into apibuildcur` (apibuildcur)
 - 41952f7a9 12-16 13:41 `Merge agent/uiskills: Merge branch 'main' into uiskills` (uiskills)
@@ -370,6 +373,4 @@
 - adff284c6 12-16 13:38 `Merge branch 'main' into uiskills` (-)
 - afb10389d 12-16 13:38 `Merge agent/lanesupreset: lanesupreset: supervise.sh reset for a stuck rate limit` (lanesupreset)
 - 701b11acb 12-16 13:20 `Merge agent/lanesuptty: Merge branch 'main' into lanesuptty` (lanesuptty)
-- 637a48fb5 12-16 13:20 `Merge agent/uireplaychar: Merge branch 'main' into uireplaychar` (uireplaychar)
-- 4689f6e17 12-16 13:20 `Merge agent/uibuilds: Merge branch 'main' into uibuilds` (uibuilds)
 <!-- statusgen:end -->
