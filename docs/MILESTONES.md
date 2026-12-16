@@ -47,11 +47,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1040 | 448 | 21 | 1 | 424 | 0 | 146 | 43% | 2026-12-16 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
-| m-16 Quests and navigation | 144 | 114 | 5 | 0 | 15 | 0 | 9 | 79% | 2026-12-16 | 12 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
+| (none) no milestone | 1041 | 448 | 22 | 1 | 424 | 0 | 146 | 43% | 2026-12-16 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| m-14 Proving Ground and lab | 141 | 121 | 5 | 0 | 9 | 0 | 4 | 86% | 2026-12-16 | 14 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
+| m-16 Quests and navigation | 147 | 114 | 5 | 0 | 15 | 0 | 12 | 78% | 2026-12-16 | 17 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
+| m-23 Lab ops and tooling | 68 | 39 | 2 | 0 | 17 | 0 | 10 | 57% | 2026-12-16 | 8 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-74615 lanesup |
 | m-6 Combat loadout | 64 | 35 | 2 | 0 | 9 | 0 | 18 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-10 Backlog and merge tooling | 101 | 72 | 3 | 0 | 18 | 0 | 8 | 71% | 2026-12-15 | 18 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74493 areavault-ci |
-| m-14 Proving Ground and lab | 139 | 121 | 5 | 0 | 9 | 0 | 2 | 87% | 2026-12-15 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-19 Watch screen and UI | 163 | 140 | 0 | 0 | 14 | 0 | 9 | 86% | 2026-12-15 | 9 | TASK-74321 planswitchdrill, TASK-23901 planrespecgold, TASK-74347 flactions |
 | m-15 Town and economy | 70 | 52 | 0 | 0 | 7 | 0 | 7 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-21 Bot core and arbiter | 169 | 139 | 2 | 0 | 16 | 0 | 9 | 82% | 2026-12-14 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
@@ -60,7 +61,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-8 Fork and upstream sync | 18 | 16 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-13 | 0 | TASK-74376 tyraellinux |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 120 | 21 | 0 | 13 | 0 | 5 | 75% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
-| m-23 Lab ops and tooling | 67 | 39 | 2 | 0 | 17 | 0 | 9 | 58% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |
 | m-24 Research and reviews | 94 | 77 | 2 | 0 | 13 | 0 | 1 | 82% | 2026-12-12 | 5 | TASK-50100 brokehero, TASK-45800 g5tool, TASK-1512 didlestatus |
 | m-25 Fidelity gates | 32 | 22 | 0 | 0 | 1 | 0 | 2 | 69% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |

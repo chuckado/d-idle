@@ -298,6 +298,7 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | board20261216 | in-progress | - | `backlog/tasks` | - |
+| board20261216d | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -355,6 +356,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 065c4c704 12-16 11:27 `Merge agent/board-20261216d: Merge branch 'main' into board-20261216d` (board-20261216d)
+- a402b1df5 12-16 11:25 `Merge branch 'main' into board-20261216d` (-)
 - 42fd60fe7 12-16 11:10 `Merge agent/board-20261216c: Merge branch 'main' into board-20261216c` (board-20261216c)
 - b4fdbadf2 12-16 11:08 `Merge branch 'main' into board-20261216c` (-)
 - 09bc8a2eb 12-16 10:57 `Merge agent/gatekitwait: Merge branch 'main' into gatekitwait` (gatekitwait)
@@ -363,6 +366,4 @@
 - dde100ca7 12-16 10:54 `Merge branch 'main' into stageretreat` (-)
 - bba8666a5 12-16 10:43 `Merge agent/board-20261216b: Merge branch 'main' into board-20261216b` (board-20261216b)
 - fed5577ab 12-16 10:42 `Merge branch 'main' into board-20261216b` (-)
-- 6542dbd00 12-16 10:40 `Merge agent/board-20261216: Merge branch 'main' into board-20261216` (board-20261216)
-- 33c75d2b6 12-16 10:39 `Merge branch 'main' into board-20261216` (-)
 <!-- statusgen:end -->
