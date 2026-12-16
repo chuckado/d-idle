@@ -11,7 +11,7 @@ quests mode, auto, start, hand-in and pick, the vault verbs over the recorded va
 /api/characters create, /switch, /delete, /restore; the list GET /api/characters without a Referer is the stateful desk), and the Build verbs
 (POST /api/hero/build choose, POST /api/respec; GET /api/hero/build[?detail=<card id>] without a Referer is the stateful desk). `ok` makes them work and move
 state, `refuse` answers each with the bot's refusal words. --merc none|dead|alive picks the mercenary at the start (default
-dead). GET /api/characters/rules and GET /api/plans?class=<class name> answer in every mode. Usage: replay.py FIXTURE_DIR PORT [--token T] [--scenario ok|refuse] [--merc none|dead|alive]"""
+dead). GET /api/characters/rules and GET /api/plans?class=<class name> answer in every mode, and so does GET /api/skills (the Skills page, three trees; --class picks the hero). Usage: replay.py FIXTURE_DIR PORT [--token T] [--scenario ok|refuse] [--merc none|dead|alive] [--class sorceress|paladin]"""
 import http.server, json, os, socketserver, sys, time, urllib.parse
 
 FILES = {"config": "config_real", "hero": "hero_real", "glance": "glance_real", "uptime": "uptime_real", "quests": "quests_real",
@@ -234,6 +234,76 @@ class CharsDesk:
             del self.deleted[k]
             return self.result("restore", a["name"], archive=a["id"])
         return self.no(404, "not_found", "no such archive")
+
+
+# ---- the Skills page: GET /api/skills (mirrors tools/uishots/fixtures_skills.go, card uishotsskills; V: dumped from the Go fixture served with
+# -class sorceress, schema watch.skills/1). Three small fake trees (Skill N), a hero of 18 with 2 unspent; the three plan skills sit in the second tree
+# row 1 (@0..@2 below). Nothing in it depends on the class but the name, the three plan skills and the "class" word. ----
+SKILLS_CLASSES = {"sorceress": ("Sorceress", ["Frozen Armor", "Ice Bolt", "Glacial Spike"]), "paladin": ("Paladin", ["Might", "Holy Fire", "Blessed Hammer"])}
+SKILLS_VIEW = (
+    "{\"schema\":\"watch.skills/1\",\"available\":true,\"class\":\"Sorceress\",\"level\":18,\"unspent\":2,\"spent\":10,\"trees\":[{\"tab\":1,\"spent\":7,\"w\":"
+    "300,\"h\":504,\"nodes\":[{\"id\":1,\"name\":\"Skill 1\",\"row\":1,\"col\":1,\"x\":18,\"y\":10,\"w\":64,\"h\":64,\"reqLevel\":6,\"maxLevel\":20,\"kind\":\"activ"
+    "e\",\"base\":4,\"level\":4,\"state\":\"learned\",\"canAdd\":true},{\"id\":2,\"name\":\"Skill 2\",\"row\":1,\"col\":2,\"x\":118,\"y\":10,\"w\":64,\"h\":64,\"reqL"
+    "evel\":6,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":3,\"name\":\"Skill 3\",\"row\":1,\"col\""
+    ":3,\"x\":218,\"y\":10,\"w\":64,\"h\":64,\"reqLevel\":6,\"maxLevel\":20,\"kind\":\"active\",\"base\":3,\"bonus\":1,\"level\":4,\"state\":\"learned\",\"canAdd\""
+    ":true},{\"id\":4,\"name\":\"Skill 4\",\"row\":2,\"col\":1,\"x\":18,\"y\":94,\"w\":64,\"h\":64,\"reqLevel\":12,\"maxLevel\":20,\"passive\":true,\"kind\":\"pas"
+    "sive\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":5,\"name\":\"Skill 5\",\"row\":2,\"col\":3,\"x\":218,\"y\":94,\"w\":64,\"h\":64,"
+    "\"reqLevel\":12,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":6,\"name\":\"Skill 6\",\"row\":3"
+    ",\"col\":2,\"x\":118,\"y\":178,\"w\":64,\"h\":64,\"reqLevel\":18,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\""
+    ":true},{\"id\":7,\"name\":\"Skill 7\",\"row\":4,\"col\":1,\"x\":18,\"y\":262,\"w\":64,\"h\":64,\"reqLevel\":24,\"maxLevel\":20,\"aura\":true,\"kind\":\"aura\""
+    ",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"why\":\"needs character level 24\"},{\"id\":8,\"name\":\"Skill 8\",\"row\":4,\"col\":3,\"x\""
+    ":218,\"y\":262,\"w\":64,\"h\":64,\"reqLevel\":24,\"maxLevel\":20,\"passive\":true,\"kind\":\"passive\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd"
+    "\":false,\"why\":\"needs character level 24\"},{\"id\":9,\"name\":\"Skill 9\",\"row\":5,\"col\":2,\"x\":118,\"y\":346,\"w\":64,\"h\":64,\"reqLevel\":30,\"ma"
+    "xLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"why\":\"needs character level 30\"},{\"id\":10,\"name\":\"S"
+    "kill 10\",\"row\":6,\"col\":1,\"x\":18,\"y\":430,\"w\":64,\"h\":64,\"reqLevel\":36,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"lock"
+    "ed\",\"canAdd\":false,\"why\":\"needs character level 36\"},{\"id\":11,\"name\":\"Skill 11\",\"row\":6,\"col\":3,\"x\":218,\"y\":430,\"w\":64,\"h\":64,\"req"
+    "Level\":36,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"why\":\"needs character level 36\"}]},{\"t"
+    "ab\":2,\"spent\":3,\"w\":300,\"h\":504,\"nodes\":[{\"id\":12,\"name\":\"@0\",\"row\":1,\"col\":1,\"x\":18,\"y\":10,\"w\":64,\"h\":64,\"reqLevel\":6,\"maxLevel\":"
+    "20,\"passive\":true,\"kind\":\"passive\",\"base\":2,\"level\":2,\"state\":\"learned\",\"canAdd\":true},{\"id\":13,\"name\":\"@1\",\"row\":1,\"col\":2,\"x\":11"
+    "8,\"y\":10,\"w\":64,\"h\":64,\"reqLevel\":6,\"maxLevel\":20,\"kind\":\"active\",\"base\":1,\"level\":1,\"state\":\"learned\",\"canAdd\":true},{\"id\":14,\"na"
+    "me\":\"@2\",\"row\":1,\"col\":3,\"x\":218,\"y\":10,\"w\":64,\"h\":64,\"reqLevel\":6,\"maxLevel\":20,\"aura\":true,\"kind\":\"aura\",\"base\":0,\"level\":0,\"sta"
+    "te\":\"learnable\",\"canAdd\":true},{\"id\":15,\"name\":\"Skill 15\",\"row\":2,\"col\":1,\"x\":18,\"y\":94,\"w\":64,\"h\":64,\"reqLevel\":12,\"maxLevel\":20,"
+    "\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":16,\"name\":\"Skill 16\",\"row\":2,\"col\":3,\"x\":218,\"y\":94,\"w"
+    "\":64,\"h\":64,\"reqLevel\":12,\"maxLevel\":20,\"passive\":true,\"kind\":\"passive\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id"
+    "\":17,\"name\":\"Skill 17\",\"row\":3,\"col\":2,\"x\":118,\"y\":178,\"w\":64,\"h\":64,\"reqLevel\":18,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":"
+    "0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":18,\"name\":\"Skill 18\",\"row\":4,\"col\":1,\"x\":18,\"y\":262,\"w\":64,\"h\":64,\"reqLevel\":24,\"maxLev"
+    "el\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"why\":\"needs character level 24\"},{\"id\":19,\"name\":\"Skill"
+    " 19\",\"row\":4,\"col\":3,\"x\":218,\"y\":262,\"w\":64,\"h\":64,\"reqLevel\":24,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"locked\""
+    ",\"canAdd\":false,\"why\":\"needs character level 24\"},{\"id\":20,\"name\":\"Skill 20\",\"row\":5,\"col\":2,\"x\":118,\"y\":346,\"w\":64,\"h\":64,\"reqLev"
+    "el\":30,\"maxLevel\":20,\"passive\":true,\"kind\":\"passive\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"why\":\"needs character lev"
+    "el 30\"},{\"id\":21,\"name\":\"Skill 21\",\"row\":6,\"col\":1,\"x\":18,\"y\":430,\"w\":64,\"h\":64,\"reqLevel\":36,\"maxLevel\":20,\"aura\":true,\"kind\":\"au"
+    "ra\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"why\":\"needs character level 36\"},{\"id\":22,\"name\":\"Skill 22\",\"row\":6,\"col\":"
+    "3,\"x\":218,\"y\":430,\"w\":64,\"h\":64,\"reqLevel\":36,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"wh"
+    "y\":\"needs character level 36\"}]},{\"tab\":3,\"spent\":0,\"w\":300,\"h\":504,\"nodes\":[{\"id\":23,\"name\":\"Skill 23\",\"row\":1,\"col\":1,\"x\":18,\"y\""
+    ":10,\"w\":64,\"h\":64,\"reqLevel\":6,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":24,\"name\""
+    ":\"Skill 24\",\"row\":1,\"col\":2,\"x\":118,\"y\":10,\"w\":64,\"h\":64,\"reqLevel\":6,\"maxLevel\":20,\"passive\":true,\"kind\":\"passive\",\"base\":0,\"leve"
+    "l\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":25,\"name\":\"Skill 25\",\"row\":1,\"col\":3,\"x\":218,\"y\":10,\"w\":64,\"h\":64,\"reqLevel\":6,\"maxL"
+    "evel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":26,\"name\":\"Skill 26\",\"row\":2,\"col\":1,\"x\":18,\""
+    "y\":94,\"w\":64,\"h\":64,\"reqLevel\":12,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":27,\"na"
+    "me\":\"Skill 27\",\"row\":2,\"col\":3,\"x\":218,\"y\":94,\"w\":64,\"h\":64,\"reqLevel\":12,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\""
+    ":\"learnable\",\"canAdd\":true},{\"id\":28,\"name\":\"Skill 28\",\"row\":3,\"col\":2,\"x\":118,\"y\":178,\"w\":64,\"h\":64,\"reqLevel\":18,\"maxLevel\":20,\""
+    "passive\":true,\"aura\":true,\"kind\":\"passive\",\"base\":0,\"level\":0,\"state\":\"learnable\",\"canAdd\":true},{\"id\":29,\"name\":\"Skill 29\",\"row\":"
+    "4,\"col\":1,\"x\":18,\"y\":262,\"w\":64,\"h\":64,\"reqLevel\":24,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":fa"
+    "lse,\"why\":\"needs character level 24\"},{\"id\":30,\"name\":\"Skill 30\",\"row\":4,\"col\":3,\"x\":218,\"y\":262,\"w\":64,\"h\":64,\"reqLevel\":24,\"maxL"
+    "evel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"why\":\"needs character level 24\"},{\"id\":31,\"name\":\"Ski"
+    "ll 31\",\"row\":5,\"col\":2,\"x\":118,\"y\":346,\"w\":64,\"h\":64,\"reqLevel\":30,\"maxLevel\":20,\"kind\":\"active\",\"base\":0,\"level\":0,\"state\":\"locke"
+    "d\",\"canAdd\":false,\"why\":\"needs character level 30\"},{\"id\":32,\"name\":\"Skill 32\",\"row\":6,\"col\":1,\"x\":18,\"y\":430,\"w\":64,\"h\":64,\"reqLe"
+    "vel\":36,\"maxLevel\":20,\"passive\":true,\"kind\":\"passive\",\"base\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"why\":\"needs character le"
+    "vel 36\"},{\"id\":33,\"name\":\"Skill 33\",\"row\":6,\"col\":3,\"x\":218,\"y\":430,\"w\":64,\"h\":64,\"reqLevel\":36,\"maxLevel\":20,\"kind\":\"active\",\"bas"
+    "e\":0,\"level\":0,\"state\":\"locked\",\"canAdd\":false,\"why\":\"needs character level 36\"}]}],\"allocate\":false}"
+)
+
+
+def skills_view(cls):
+    """The viewer's class argument; an unknown class is a Paladin (mountSkills), as in the Go fixture."""
+    name, plan = SKILLS_CLASSES.get(cls.lower(), SKILLS_CLASSES["paladin"])
+    raw = SKILLS_VIEW
+    for i, p in enumerate(plan):
+        raw = raw.replace("@%d" % i, p)
+    return dict(json.loads(raw), **{"class": name})
+
+
+SKILLS_CLASS = "sorceress"  # main() sets it from --class (the viewer's -class flag, default sorceress)
 
 
 # ---- the Build desk: GET /api/hero/build (+ ?detail=), POST /api/hero/build, POST /api/respec (mirrors tools/uishots/fixtures_build.go,
@@ -660,6 +730,8 @@ def make_handler(D, PORT, TOKEN, fx):
                     return
             if route == "characters/rules":
                 return self.reply(200, RULES)
+            if route == "skills":
+                return self.reply(200, skills_view(SKILLS_CLASS))
             if route == "plans":
                 q = urllib.parse.parse_qs(self.path.partition("?")[2])
                 return self.reply(*plans_view((q.get("class") or [""])[0]))
@@ -701,6 +773,8 @@ def main(argv):
     D, PORT = argv[1], int(argv[2])
     opt = lambda k, env="": argv[argv.index(k) + 1] if k in argv else os.environ.get(env, "")
     TOKEN, scenario, merc = opt("--token"), opt("--scenario", "UIREPLAY_SCENARIO"), opt("--merc", "UIREPLAY_MERC") or "dead"
+    global SKILLS_CLASS
+    SKILLS_CLASS = opt("--class", "UIREPLAY_CLASS") or SKILLS_CLASS
     if scenario not in ("", "ok", "refuse") or merc not in ("none", "dead", "alive"):
         sys.exit("replay.py: --scenario is ok or refuse, --merc is none, dead or alive")
     fx = None
