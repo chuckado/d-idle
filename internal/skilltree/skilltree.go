@@ -304,31 +304,47 @@ func Build(t Tables, h Hero, iconKey func(s *data.Skill) string) View {
 	return v
 }
 
-// tabName is the tab's name or "" when the key is missing, unknown, not in the "+%d to X" wording, or ambiguous:
-// the same text under more than one tab key (several classes) cannot be told apart by the string alone, and on the
-// real tables that is exactly where the text is wrong for a tab (U, docs/skilltrees.md), so it is not shown.
+// TabWithheld is one (class, page) whose tab title is not shown because its source is unproven.
+type TabWithheld struct {
+	Class  string // skills.txt class code
+	Page   int    // 1 to 3
+	Reason string
+}
+
+// tabWithheld is the suppression table (data, no names). U: see docs/skilltrees.md.
+var tabWithheld = []TabWithheld{
+	{"pal", 1, "StrSkillTab text 'Summoning Skills' contradicts the first skill; source unproven, card skilltabsrc"},
+}
+
+// CheckTabs errors when a suppression row names a class that TabKeys does not know (no silent fallback).
+func CheckTabs(keys map[string][3]string) error { return checkWithheld(tabWithheld, keys) }
+
+func checkWithheld(rows []TabWithheld, keys map[string][3]string) error {
+	for _, w := range rows {
+		if _, ok := keys[strings.ToLower(w.Class)]; !ok {
+			return fmt.Errorf("skilltree: tab suppression names unknown class %q", w.Class)
+		}
+		if w.Page < 1 || w.Page > 3 {
+			return fmt.Errorf("skilltree: tab suppression for %q has page %d", w.Class, w.Page)
+		}
+	}
+	return nil
+}
+
+// tabName is the tab's name or "" when the key is missing, unknown, not in the "+%d to X" wording or withheld.
 func tabName(t Tables, class string, page int, text func(string) string) string {
 	keys, ok := t.TabKeys[strings.ToLower(class)]
 	if !ok || page < 1 || page > 3 {
 		return ""
 	}
-	key := keys[page-1]
-	name, ok := strings.CutPrefix(text(key), tabPrefix)
-	if !ok {
-		return ""
-	}
-	seen := map[string]bool{}
-	for _, ks := range t.TabKeys {
-		for _, k := range ks {
-			if k != "" && k != key {
-				seen[k] = true
-			}
-		}
-	}
-	for k := range seen {
-		if o, ok := strings.CutPrefix(text(k), tabPrefix); ok && o == name {
+	for _, w := range tabWithheld {
+		if strings.EqualFold(w.Class, class) && w.Page == page {
 			return ""
 		}
+	}
+	name, _ := strings.CutPrefix(text(keys[page-1]), tabPrefix)
+	if name == text(keys[page-1]) { // not in the item-property wording
+		return ""
 	}
 	return name
 }

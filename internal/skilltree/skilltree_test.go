@@ -210,7 +210,7 @@ func TestTabNames(t *testing.T) {
 		t.Errorf("sor names: %+v", sor.Trees)
 	}
 	pal := Build(tb, Hero{ClassCode: "pal", ClassName: "Paladin", Level: 20}, nil)
-	// Page 1 shares its text with another class's tab key (the real Paladin case): no name; pages 2 and 3 are unique.
+	// Paladin page 1 is in the suppression table: empty although the key resolves; the other pages keep names.
 	if pal.Trees[0].Name != "" {
 		t.Errorf("pal names: %+v", pal.Trees)
 	}
@@ -223,5 +223,33 @@ func TestTabNames(t *testing.T) {
 	tb.TabKeys = nil
 	if Build(tb, Hero{ClassCode: "pal", ClassName: "Paladin", Level: 20}, nil).Trees[0].Name != "" {
 		t.Error("no TabKeys, no name")
+	}
+}
+
+func TestTabWithheld(t *testing.T) {
+	text := func(k string) string {
+		if k == "x" {
+			return "+%d to Summoning Skills"
+		}
+		return k
+	}
+	keys := map[string][3]string{"pal": {"x", "x", "x"}, "nec": {"x", "x", "x"}, "dru": {"x", "x", "x"}}
+	tb := Tables{Text: text, TabKeys: keys}
+	if tabName(tb, "pal", 1, text) != "" {
+		t.Error("pal page 1 must be withheld")
+	}
+	for _, c := range [][2]any{{"pal", 2}, {"nec", 3}, {"dru", 1}} {
+		if got := tabName(tb, c[0].(string), c[1].(int), text); got != "Summoning Skills" {
+			t.Errorf("%v: %q", c, got)
+		}
+	}
+	if err := CheckTabs(keys); err != nil {
+		t.Error(err)
+	}
+	if err := CheckTabs(map[string][3]string{"sor": {}}); err == nil || !strings.Contains(err.Error(), "pal") {
+		t.Errorf("unknown class must error naming it: %v", err)
+	}
+	if checkWithheld([]TabWithheld{{"zzz", 1, "r"}}, keys) == nil || checkWithheld([]TabWithheld{{"pal", 4, "r"}}, keys) == nil {
+		t.Error("bad rows must error")
 	}
 }

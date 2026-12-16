@@ -23,7 +23,7 @@ owns:
   - "docs/skilltrees.md"
 exclusive: []
 contracts: []
-result: "merged, not verified live. skilltree.Tree.Name (omitempty) from charstats StrSkillTab[page-1] through data.DB.Text minus the '+%d to ' prefix; the mapping is V on the real 1.14d tables for all 7 classes (not the classIndex*3+page guess). A name whose text is also the text of another tab key is hidden: on the real tables that hides Paladin page 1 (table text 'Summoning Skills', the Combat tab: gap is U, no source of 'Combat Skills' proven) and, as a side effect, the correct Necromancer page 3 and Druid page 1; the other 18 pages show their names. Caller must set Tables.TabKeys = skilltree.TabKeysOf(db.Classes) (api lane)."
+result: "merged, not verified live. skilltree.Tree.Name (omitempty) from charstats StrSkillTab[page-1] through data.DB.Text minus the '+%d to ' prefix; mapping V on the real 1.14d tables for all 7 classes. Paladin page 1 (Combat) is withheld by an explicit suppression table (tabWithheld, one row; reason: table text 'Summoning Skills' contradicts the first skill, source unproven, card skilltabsrc); that gap is U. All other pages, Necromancer 3 and Druid 1 included, show their names. Caller must set Tables.TabKeys = skilltree.TabKeysOf(db.Classes) (api lane) and may call skilltree.CheckTabs."
 evidence: "go vet ./internal/skilltree; go test -p 1 ./internal/skilltree (TestTabNames, Paladin and Sorceress); one-off probe of LoadInstall on the worker host's own MPQs, not committed"
 ---
 
