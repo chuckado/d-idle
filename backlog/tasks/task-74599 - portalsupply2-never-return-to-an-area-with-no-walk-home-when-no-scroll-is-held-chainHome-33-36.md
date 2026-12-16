@@ -17,6 +17,8 @@ no_milestone: "earned Act 1 first (owner 2026-12-14); part A of the fix proposal
 branch: agent/portalsupply2
 lane: now
 verified: U
+partial: true
+partial_reason: "town sim tests skip without game tables (no copy of the game data on the worker host), so the BackToField guard tests have not run; run them where D2_MPQ_DIR is set"
 owns:
   - "internal/resource/town.go"
   - "internal/resource/town_test.go"
