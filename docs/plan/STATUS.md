@@ -301,9 +301,10 @@
 | uigamelook | queued | - | `docs/ui-rc.md` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | mercfieldsbot | queued | - | `internal/merc/playerrevive.go`<br>`internal/merc/playerrevive_test.go`<br>`cmd/d2bot/mercplayer.go`<br>`cmd/d2bot/loadoutwire.go`<br>`docs/merc-revive.md` | - |
+| mercfieldsapi | queued | - | `internal/watch/testdata/contract`<br>`docs/watch-api.md` | - |
 | apiwordsbot | queued | - | `internal/loadout/caps.go`<br>`internal/loadout/tactics.json`<br>`internal/plandata/planfacts.go`<br>`internal/plandata/planfacts_test.go`<br>`internal/loadout/loadout.go`<br>`internal/loadout/words.go`<br>`internal/loadout/exec.go`<br>`internal/decide/firsts_act1.json`<br>`internal/watch/testdata/codex-sorceress.json`<br>`internal/watch/testdata/codex-paladin.json`<br>`internal/watch/testdata/proposals/sorceress-section.json`<br>`internal/watch/testdata/proposals/paladin-section.json`<br>`docs/probes/api-words-short-2026-12-16.md` | - |
 | board20261216m | in-progress | - | `backlog/tasks` | - |
-| uishotsbuild | queued | - | `tools/uishots`<br>`tools/uishots/fixtures_build.go`<br>`tools/uishots/fixtures_build_test.go` | - |
+| uireplaybuild | queued | - | `ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
 | uirespread | proposed | - | `docs/research/ui-responsive-layout-2026-12-16.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |

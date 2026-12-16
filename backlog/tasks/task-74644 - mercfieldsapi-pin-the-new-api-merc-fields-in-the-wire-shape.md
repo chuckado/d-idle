@@ -1,7 +1,7 @@
 ---
 id: TASK-74644
 title: 'mercfieldsapi: pin the new /api/merc fields in the wire shape'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:48:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/watch-api.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 19:16'
 ---
 
 ## Description
