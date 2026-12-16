@@ -1,7 +1,7 @@
 ---
 id: TASK-74663
 title: 'uiresp2: window class, centering, caps (shell only)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:59:00Z'
@@ -24,6 +24,7 @@ owns:
   - "ui/lib/theme/tokens.json"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 19:50'
 ---
 
 ## Description

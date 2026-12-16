@@ -1,10 +1,11 @@
 ---
 id: TASK-74644
 title: 'mercfieldsapi: pin the new /api/merc fields in the wire shape'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:48:00Z'
+updated_date: '2026-12-16T19:50:00Z'
 labels:
   - watch
   - chore
@@ -28,7 +29,6 @@ owns:
 exclusive: []
 contracts:
   - "docs/watch-api.md"
-updated_date: '2026-12-16 19:16'
 result: "merged, not verified live: GET /api/merc sends name, level, lifePct, kind (additive, omitted for state none); only additions in the existing merc goldens"
 evidence: "go test -p 1 ./internal/watch ./internal/merc; python3 -I ui/tools/wirecheck.py (14 pinned, 0 unpinned)"
 ---
