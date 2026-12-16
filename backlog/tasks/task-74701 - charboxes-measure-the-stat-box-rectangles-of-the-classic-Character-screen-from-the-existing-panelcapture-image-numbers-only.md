@@ -21,6 +21,8 @@ owns:
   - "docs/probes/charboxes-2026-12-17.md"
 exclusive: []
 contracts: []
+result: "Docs only, measured offline from the existing panelcapture image panel_c.png (not re-captured, no game start). Rectangles of the name, class, level, experience, next-level, four attribute, damage, attack rating, defense, stamina, life, mana and four resist boxes in screen (frame) and picture coordinates, V +-1 px; picture offset in frame (80, 50): x V, y U. No gold or stash box exists on the classic screen. Not verified live."
+evidence: "PIL/numpy border-line and text-bbox reading of panel_c.png against town.png; docs/probes/charboxes-2026-12-17.md"
 ---
 
 ## Description
@@ -31,6 +33,6 @@ Consumer: uiarthero3 (lane-ui): lay out the Hero stat text on the game's own box
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/probes/charboxes-2026-12-17.md lists, for the classic 1.14d Character screen at 800x600 (read from the existing panelcapture image panel_c.png outside the repo; NO new game start), the rectangle of each stat box (Strength, Dexterity, Vitality, Energy, Defense, Damage/attack rating, Life, Mana, Stamina, resists, Experience, Next Level, Gold, Stash if shown), the class/name/level header and the panel title, in pixels relative to the 400x537 panel frame and relative to the 320x432 panel-char picture, each V with the method and the +-px accuracy
-- [ ] #2 no image, crop or Blizzard asset is committed or pasted: numbers only; the image stays under the results directory outside the repo
+- [x] #1 docs/probes/charboxes-2026-12-17.md lists, for the classic 1.14d Character screen at 800x600 (read from the existing panelcapture image panel_c.png outside the repo; NO new game start), the rectangle of each stat box (Strength, Dexterity, Vitality, Energy, Defense, Damage/attack rating, Life, Mana, Stamina, resists, Experience, Next Level, Gold, Stash if shown), the class/name/level header and the panel title, in pixels relative to the 400x537 panel frame and relative to the 320x432 panel-char picture, each V with the method and the +-px accuracy
+- [x] #2 no image, crop or Blizzard asset is committed or pasted: numbers only; the image stays under the results directory outside the repo
 <!-- AC:END -->
