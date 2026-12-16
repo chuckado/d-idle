@@ -299,7 +299,6 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| artkeyshero | in-progress | - | `internal/art` | - |
 | uiarthero | proposed | - | `ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
 | board20261216z | in-progress | - | `backlog/tasks` | - |
 | uirespsections | proposed | - | `ui/lib/panels/quests.dart`<br>`ui/lib/panels/journal.dart`<br>`ui/lib/panels/characters.dart`<br>`ui/lib/panels/orders.dart`<br>`ui/test` | - |

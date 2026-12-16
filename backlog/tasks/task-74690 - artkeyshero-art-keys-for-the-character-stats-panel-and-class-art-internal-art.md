@@ -1,10 +1,13 @@
 ---
 id: TASK-74690
-title: 'artkeyshero: art keys for the character-stats panel and class art (internal/art)'
-status: In Progress
+title: >-
+  artkeyshero: art keys for the character-stats panel and class art
+  (internal/art)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:41:00Z'
+updated_date: '2026-12-16T22:52:00Z'
 labels:
   - bot
   - feature

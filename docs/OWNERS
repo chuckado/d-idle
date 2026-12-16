@@ -567,7 +567,6 @@ docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 internal/agency/derive.go  credit-runner  w-barb019d
 internal/agency/testdata/agreement.json  credit-runner  w-barb019d
 internal/apppreset/  credit-runner  mercplayer
-internal/art  credit-runner  artkeyshero
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/boss/act2.go  credit-runner  durfix
