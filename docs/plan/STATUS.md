@@ -300,6 +300,7 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | uifreezedec | in-progress | - | `docs/decisions.md`<br>`backlog/tasks` | - |
 | board20261216g | in-progress | - | `backlog/tasks` | - |
+| board20261216h | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -357,6 +358,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 80f219a44 12-16 12:16 `Merge agent/board-20261216h: Merge branch 'main' into board-20261216h` (board-20261216h)
+- 202a7fdb1 12-16 12:15 `Merge branch 'main' into board-20261216h` (-)
 - 1f10be8ee 12-16 12:05 `Merge agent/board-20261216g: Merge branch 'main' into board-20261216g` (board-20261216g)
 - a6915e537 12-16 12:05 `Merge agent/board-20261216f: Merge branch 'main' into board-20261216f` (board-20261216f)
 - 9b98494cc 12-16 12:03 `Merge branch 'main' into board-20261216g` (-)
@@ -365,6 +368,4 @@
 - 20544d349 12-16 11:52 `Merge agent/merchandin: merchandin: own Blood Raven errand when the free Rogue is owed and the board dropped her` (merchandin)
 - 417e32dc4 12-16 11:50 `Merge branch 'main' into lanesup` (-)
 - f4743a75a 12-16 11:48 `Merge agent/board-20261216e: Merge branch 'main' into board-20261216e` (board-20261216e)
-- 9b304f4d7 12-16 11:48 `Merge agent/levelwall: levelwall: tick card, fix picker counts` (levelwall)
-- c0a319067 12-16 11:46 `Merge branch 'main' into board-20261216e` (-)
 <!-- statusgen:end -->
