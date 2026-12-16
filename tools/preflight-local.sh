@@ -97,7 +97,8 @@ shtests=$(
 run_shell_tests() {
 	local t rc=0
 	for t in $shtests; do
-		if timeout 300 bash "$t" </dev/null >"$shout" 2>&1; then :; else rc=1; echo "FAIL  $t (exit $?)"; tail -n 12 "$shout"; fi
+		timeout 300 bash "$t" </dev/null >"$shout" 2>&1 && continue
+		rc=1; echo "FAIL  $t (see below)"; grep -E '^In |SC[0-9]{4}' "$shout" | head -n 6; tail -n 3 "$shout"
 	done
 	return $rc
 }
