@@ -302,7 +302,7 @@
 | board20261216m | in-progress | - | `backlog/tasks` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
 | uishotsskills | queued | - | `tools/uishots` | - |
-| uiresp2 | queued | - | `ui/lib/panels/shell.dart`<br>`ui/lib/layout/window_class.dart`<br>`ui/lib/theme/tokens.json` | - |
+| uiresp2 | queued | - | `ui/lib/panels/shell.dart`<br>`ui/lib/layout/window_class.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/window_class_test.dart`<br>`ui/test/goldens/linux/live_unlocks_1280.png`<br>`ui/test/goldens/linux/live_unlocks_800.png`<br>`ui/test/goldens/linux/shell_collapsed_1280.png`<br>`ui/test/goldens/linux/shell_narrow_1000.png`<br>`ui/test/goldens/macos/live_unlocks_1280.png`<br>`ui/test/goldens/macos/live_unlocks_800.png`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png` | - |
 | uiresp3 | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart` | - |
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json` | - |
 | uiresp5 | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
@@ -311,7 +311,6 @@
 | uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | uivaultgold | proposed | - | `ui/test/vault_golden_test.dart`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
-| board20261216r | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -369,14 +368,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 849d7ebfd 12-16 14:56 `Merge agent/uishotsskills: Merge branch 'main' into uishotsskills` (uishotsskills)
+- eea4c9247 12-16 14:56 `Merge agent/uiresp2: Merge branch 'main' into uiresp2` (uiresp2)
+- f976ebc6b 12-16 14:54 `Merge branch 'main' into uishotsskills` (-)
+- 621d390ea 12-16 14:54 `Merge branch 'main' into uiresp2` (-)
 - cd037dd58 12-16 14:52 `Merge agent/board-20261216r: Merge branch 'main' into board-20261216r` (board-20261216r)
 - b36a6ecb8 12-16 14:50 `Merge branch 'main' into board-20261216r` (-)
 - bda98bc4c 12-16 14:38 `Merge agent/board-20261216q: Merge branch 'main' into board-20261216q` (board-20261216q)
 - baa9955a5 12-16 14:36 `Merge branch 'main' into board-20261216q` (-)
 - 277546d46 12-16 14:30 `Merge agent/uireplaybuild: Merge branch 'main' into uireplaybuild` (uireplaybuild)
 - 91b168c58 12-16 14:30 `Merge agent/mercfieldsapi: Merge branch 'main' into mercfieldsapi` (mercfieldsapi)
-- fa1f25697 12-16 14:28 `Merge branch 'main' into uireplaybuild` (-)
-- a76438179 12-16 14:28 `Merge branch 'main' into mercfieldsapi` (-)
-- 6fc3f088d 12-16 14:21 `Merge branch 'main' into uireplaybuild` (-)
-- 031e71bb6 12-16 14:21 `Merge branch 'main' into mercfieldsapi` (-)
 <!-- statusgen:end -->
