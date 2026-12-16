@@ -23,6 +23,10 @@ owns:
   - "ui/lib/panels/hero_panel.dart"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "screenshots at six sizes are widget tests at 700..1800 (ui/test/uiresp3_widths_test.dart), no window run"
+result: "merged, not verified live. Live and Hero are centered (Padding) and capped by contentCap(WindowClass, cards); the fixed 460 is gone (460 stays only as the width under an unbounded parent)."
+evidence: "flutter test (hero_*, live_*, uiresp3_widths_test) 63 pass; flutter analyze clean; linux hero_panel.png regenerated"
 ---
 
 ## Description
@@ -33,5 +37,5 @@ Not a hot file, but one UI worker at a time. Source: docs/research/ui-responsive
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Live and Hero centered and capped by window class; fixed 460 removed; no clipping at the minimum width; screenshots at six sizes
+- [x] #1 Live and Hero centered and capped by window class; fixed 460 removed; no clipping at the minimum width; screenshots at six sizes
 <!-- AC:END -->

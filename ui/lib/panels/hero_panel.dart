@@ -3,6 +3,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/models.dart';
+import '../layout/window_class.dart';
 import '../state/live_model.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
@@ -17,10 +18,26 @@ class HeroPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(listenable: model, builder: (c, _) => _body(c));
+    return ListenableBuilder(
+      listenable: model,
+      builder: (c, _) => LayoutBuilder(
+        builder: (c, box) {
+          // Fills the space given, capped by the window class, centered; an unbounded parent gets 460.
+          final avail = box.maxWidth.isFinite ? box.maxWidth : 460.0;
+          final cap =
+              contentCap(WindowClassScope.of(c), ContentKind.cards) ??
+              double.infinity;
+          final width = avail < cap ? avail : cap;
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: (avail - width) / 2),
+            child: _body(c, width),
+          );
+        },
+      ),
+    );
   }
 
-  Widget _body(BuildContext c) {
+  Widget _body(BuildContext c, double width) {
     final t = TokenScope.of(c);
     final h = model.hero;
     final g = model.glance;
@@ -33,7 +50,7 @@ class HeroPanel extends StatelessWidget {
     return DefaultTextStyle(
       style: style,
       child: Container(
-        width: 460,
+        width: width,
         padding: EdgeInsets.all(t.space('x4')),
         decoration: panel,
         child: h == null ? _status(t) : _hero(t, h, g),
