@@ -1,10 +1,13 @@
 ---
 id: TASK-74604
-title: 'gatekitwait: change behaviour at the clvl 18 gate wall instead of waiting 2000 game minutes'
-status: To Do
+title: >-
+  gatekitwait: change behaviour at the clvl 18 gate wall instead of waiting 2000
+  game minutes
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:27:00Z'
+updated_date: '2026-12-16T16:21:00Z'
 labels:
   - bot
   - bot-fix
