@@ -22,6 +22,9 @@ owns:
   - "ui/linux/CMakeLists.txt"
 exclusive: []
 contracts: []
+branch: agent/uiicon
+result: "AppIcon.appiconset now holds the d.idle icon (was the Flutter default, confirmed by viewing app_icon_256.png); Linux runner sets the window icon from data/icon.png, installed into the bundle by CMake. Linux release build ok on the worker host and bundle/data/icon.png present. No window looked at on any platform (U): check by building and seeing the Dock (mac) or taskbar (Linux, Wayland may need a .desktop file matching com.didle.ui). No ui/windows folder, not created."
+evidence: "labrun flutter build linux --release ok; ls bundle/data shows icon.png; mac sizes from assets/branding/final icon-*.png, 1024 rendered from icon.svg with magick"
 ---
 
 ## Description
@@ -32,6 +35,6 @@ Owner report 2026-12-16: the UI needs the d.idle icon on its taskbar icon. Facts
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The Flutter UI shows the d.idle icon (assets/branding/final/icon.svg and icon-*.png) as its window and taskbar or Dock icon on macOS and Linux; no Flutter default icon
-- [ ] #2 Says which platforms were looked at in a window and which are U (Windows has no ui/windows folder yet)
+- [x] #1 The Flutter UI shows the d.idle icon (assets/branding/final/icon.svg and icon-*.png) as its window and taskbar or Dock icon on macOS and Linux; no Flutter default icon
+- [x] #2 Says which platforms were looked at in a window and which are U (Windows has no ui/windows folder yet)
 <!-- AC:END -->
