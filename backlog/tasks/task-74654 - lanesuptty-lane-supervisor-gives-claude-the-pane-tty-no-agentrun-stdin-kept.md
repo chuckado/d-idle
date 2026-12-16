@@ -1,10 +1,13 @@
 ---
 id: TASK-74654
-title: 'lanesuptty: lane supervisor gives claude the pane tty (no agentrun, stdin kept)'
-status: Proposed
+title: >-
+  lanesuptty: lane supervisor gives claude the pane tty (no agentrun, stdin
+  kept)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:05:00Z'
+updated_date: '2026-12-16T18:47:00Z'
 labels:
   - ops
   - bug

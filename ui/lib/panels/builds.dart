@@ -61,6 +61,7 @@ class _BuildsPanelState extends State<BuildsPanel> {
               Note(desk.failed ? 'Builds unavailable' : 'Loading builds...')
             else ...[
               _Current(v: v),
+              _HeroSkills(desk: desk),
               if (v.skills.isNotEmpty || v.unspentSkill > 0) _Skills(v: v),
               const Heading('Plans'),
               if (v.locked && !v.isDefault && v.sw != null && v.sw!.legal)
@@ -114,6 +115,102 @@ class _Current extends StatelessWidget {
   }
 }
 
+/// The hero's own skills (GET /api/skills), laid out as the game's skill screen: three trees, skill and points.
+class _HeroSkills extends StatefulWidget {
+  const _HeroSkills({required this.desk});
+  final BuildsDesk desk;
+  @override
+  State<_HeroSkills> createState() => _HeroSkillsState();
+}
+
+class _HeroSkillsState extends State<_HeroSkills> {
+  int _tab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final sk = widget.desk.skills;
+    final head = sk != null && sk.unspent > 0
+        ? 'Skills, ${sk.unspent} points left'
+        : 'Skills';
+    if (sk == null || sk.empty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Heading(head),
+          Note(sk == null ? 'Skills unavailable' : 'No skills yet'),
+        ],
+      );
+    }
+    final trees = sk.trees.where((t) => t.nodes.isNotEmpty).toList();
+    return LayoutBuilder(
+      builder: (c, box) {
+        final wide = box.maxWidth >= 720;
+        final t = TokenScope.of(c);
+        final tab = _tab < trees.length ? _tab : 0;
+        Widget tree(int i) => _TreeBox(i: i, tree: trees[i]);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Heading(head),
+            if (wide)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var i = 0; i < trees.length; i++) ...[
+                    if (i > 0) SizedBox(width: t.space('x2')),
+                    Expanded(child: tree(i)),
+                  ],
+                ],
+              )
+            else ...[
+              Wrap(
+                spacing: t.space('x2'),
+                runSpacing: t.space('x2'),
+                children: [
+                  for (var i = 0; i < trees.length; i++)
+                    PanelButton(
+                      'Tree ${i + 1}',
+                      i == tab ? null : () => setState(() => _tab = i),
+                      semanticLabel: 'Tree ${i + 1}',
+                    ),
+                ],
+              ),
+              SizedBox(height: t.space('x2')),
+              tree(tab),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _TreeBox extends StatelessWidget {
+  const _TreeBox({required this.i, required this.tree});
+  final int i;
+  final SkillTree tree;
+  @override
+  Widget build(BuildContext context) {
+    return CardBox(
+      label: 'Tree ${i + 1}, ${tree.spent} points',
+      children: [
+        Line('Tree ${i + 1}  ${tree.spent}', dim: true, small: true),
+        for (final n in tree.nodes)
+          Row(
+            key: ValueKey('skill-${n.name}'),
+            children: [
+              Expanded(child: Line(n.name, dim: n.level == 0)),
+              Line(
+                n.bonus > 0 ? '${n.base}+${n.bonus}' : '${n.base}',
+                dim: n.level == 0,
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
 class _Skills extends StatelessWidget {
   const _Skills({required this.v});
   final BuildsView v;
@@ -122,7 +219,7 @@ class _Skills extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Heading('Skills'),
+        const Heading('Plan:'),
         CardBox(
           label: 'Skills of the plan',
           children: [

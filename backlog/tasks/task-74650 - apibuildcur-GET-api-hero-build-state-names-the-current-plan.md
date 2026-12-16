@@ -19,8 +19,11 @@ lane: next
 verified: U
 owns:
   - "internal/watch/pointsapi.go"
+  - "internal/watch/pointsapi_planid_test.go"
   - "internal/watch/testdata/contract"
   - "docs/watch-api.md"
+result: "merged, not verified live; planId is derived in internal/watch from state.build, so no bot change"
+evidence: "go test -short -p 1 ./internal/watch (TestBuildStatePlanID, TestContractShapesHeroBuild); wirecheck.py"
 exclusive: []
 contracts: []
 ---
@@ -33,6 +36,6 @@ Why: the Flutter Builds section (uibuilds) matches road.plan to the plan list by
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 GET /api/hero/build state carries an additive planId (and current plan name) of the plan the hero follows, empty when none or the default; shape goldens and docs/watch-api.md list it; existing paths do not move
-- [ ] #2 Unit test for a hero with a chosen plan, the default plan and none
+- [x] #1 GET /api/hero/build state carries an additive planId (and current plan name) of the plan the hero follows, empty when none or the default; shape goldens and docs/watch-api.md list it; existing paths do not move
+- [x] #2 Unit test for a hero with a chosen plan, the default plan and none
 <!-- AC:END -->

@@ -522,6 +522,44 @@ class SwitchLine {
   final String spend, sentence, why;
 }
 
+/// One skill square of GET /api/skills (skilltree.Node): the points are `base` (hard) plus `bonus` (+skills) = `level`.
+class SkillNode {
+  SkillNode(Map<String, dynamic> j)
+    : name = _s(j['name']),
+      row = _i(j['row']),
+      col = _i(j['col']),
+      base = _i(j['base']),
+      bonus = _i(j['bonus']),
+      level = _i(j['level']) > 0
+          ? _i(j['level'])
+          : _i(j['base']) + _i(j['bonus']);
+  final String name;
+  final int row, col, base, bonus, level;
+}
+
+class SkillTree {
+  SkillTree(Map<String, dynamic> j)
+    : tab = _i(j['tab']),
+      spent = _i(j['spent']),
+      nodes = [for (final n in _l(j['nodes'])) SkillNode(n)]
+        ..sort((a, b) => a.row != b.row ? a.row - b.row : a.col - b.col);
+  final int tab, spent;
+  final List<SkillNode> nodes;
+}
+
+/// The hero's class trees (skilltree.View). Empty [trees] reads as "nothing to show", not an error.
+class SkillsView {
+  SkillsView(Map<String, dynamic> j)
+    : available = j['available'] != false,
+      unspent = _i(j['unspent']),
+      trees = [for (final t in _l(j['trees'])) SkillTree(t)]
+        ..sort((a, b) => a.tab - b.tab);
+  final bool available;
+  final int unspent;
+  final List<SkillTree> trees;
+  bool get empty => !available || trees.every((t) => t.nodes.isEmpty);
+}
+
 class BuildsView {
   BuildsView({
     required this.hero,
@@ -561,6 +599,10 @@ class BuildsDesk extends ChangeNotifier {
   final Future<Map<String, dynamic>> Function(String path) readJson;
 
   BuildsView? view;
+
+  /// GET /api/skills; null with [skillsFailed] when the route answered an error (404, 503) or not at all.
+  SkillsView? skills;
+  bool skillsFailed = false;
   bool loading = false, failed = false, busy = false;
 
   /// The bot's last answer to a change, in its own words.
@@ -582,6 +624,9 @@ class BuildsDesk extends ChangeNotifier {
   Future<void> load() async {
     loading = true;
     _poke();
+    final sk = await _try('/api/skills');
+    skills = sk == null ? null : SkillsView(sk);
+    skillsFailed = sk == null;
     final pts = await _try('/api/hero/points');
     final bld = await _try('/api/hero/build');
     if (pts == null && bld == null) {
@@ -601,12 +646,12 @@ class BuildsDesk extends ChangeNotifier {
       );
     }
     final road = (pts?['road'] ?? bld?['road']) as Map<String, dynamic>?;
-    final skills = <String, PlanSkill>{};
+    final planSkills = <String, PlanSkill>{};
     for (final r in _l(road?['road'])) {
       final done = _s(r['state']) == 'done';
       for (final s in (r['skills'] as List?) ?? const []) {
         final (name, n) = _skillPoints(s as String);
-        final k = skills.putIfAbsent(name, () => PlanSkill(name));
+        final k = planSkills.putIfAbsent(name, () => PlanSkill(name));
         k.total += n;
         if (done) k.done += n;
       }
@@ -622,7 +667,7 @@ class BuildsDesk extends ChangeNotifier {
       meter: _s((road?['meter'] as Map?)?['text']),
       next: _s((road?['next'] as Map?)?['text']),
       unspentSkill: _i(pts?['skillPoints']),
-      skills: skills.values.toList(),
+      skills: planSkills.values.toList(),
       locked: st['locked'] == true,
       isDefault: _s(st['source']) == 'default',
       sw: swj is Map ? SwitchLine(swj.cast<String, dynamic>()) : null,
