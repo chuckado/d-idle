@@ -14,6 +14,7 @@ dependencies: []
 priority: high
 ordinal: 68876000
 card: "uibuilds"
+branch: agent/uibuilds
 lane: next
 verified: U
 owns:
@@ -24,6 +25,8 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+result: "Builds section in the sidebar (shell.dart) with the panel ui/lib/panels/builds.dart and BuildsDesk (panel_models.dart): current plan and status, plan skill list (points so far of total), plan catalogue of the hero class, Change with a yes/no ask; chosen plan = POST /api/respec (spend from the bot switch line), none = POST /api/hero/build; refusals verbatim. Widget tests ok and refuse against fixtures. Needs the app.dart one-line patch to show (not applied, hot file). Merged-not-verified-live: not run against a live bot."
+evidence: "flutter test test/builds_test.dart test/shell_test.dart + golden tests (linux and macOS regenerated); NOT verified live; wire gaps in the report"
 ---
 
 ## Description
@@ -34,6 +37,6 @@ Owner report 2026-12-16: changing and viewing builds from the UI is missing. Fac
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A Builds section (or a Hero sub-view) shows the current build and plan and the catalog, and lets the player change it through the existing plan routes, refusals in the bot's words
-- [ ] #2 Tested against the fixture scenarios ok and refuse; if a needed field or verb is missing on the wire, the report names it (endpoint, JSON path) for an api card
+- [x] #1 A Builds section (or a Hero sub-view) shows the current build and plan and the catalog, and lets the player change it through the existing plan routes, refusals in the bot's words
+- [x] #2 Tested against the fixture scenarios ok and refuse; if a needed field or verb is missing on the wire, the report names it (endpoint, JSON path) for an api card
 <!-- AC:END -->
