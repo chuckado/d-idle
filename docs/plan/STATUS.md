@@ -305,7 +305,6 @@
 | uiresp8 | queued | - | `ui/macos/Runner/MainFlutterWindow.swift`<br>`ui/linux/runner/my_application.cc` | - |
 | uiresp9 | queued | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | skillswirenames | queued | - | `cmd/d2bot/skillswire.go`<br>`cmd/d2bot/skillswire_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go` | - |
-| board20261216t | in-progress | - | `backlog/tasks` | - |
 | panelcapture | queued | - | `docs/probes/panelcapture-2026-12-16.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
