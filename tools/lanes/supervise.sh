@@ -9,8 +9,8 @@
 # (LANESUP_MUX_BIN set, hosts without the app): a detached workspace. Both binaries are host values (environment or local.env).
 # Each session is an interactive `claude -n <session>` in a detached multiplexer workspace, started at its worktree root and kept
 # alive by a respawn loop (internal mode `run`). The loop owns the clock: at LANESUP_MAX_SECS (default 23 h, below the 24 h
-# hard stop) or on a restart request file it sends /exit through the multiplexer, waits, stops the group with tools/agentreap.sh and
-# relaunches. At most LANESUP_MAX_RESTARTS restarts per rolling hour, then the loop stops and writes the reason to the handoff.
+# hard stop) or on a restart request file it sends /exit through the multiplexer, waits, then TERMs and KILLs its own claude child and
+# relaunches. claude runs on the pane's tty (no setsid, no agentrun, stdin kept). At most LANESUP_MAX_RESTARTS restarts per rolling hour, then the loop stops and writes the reason to the handoff.
 # Restart means a fresh claude process; the handoff file is the continuity. This script never sets a permission mode:
 # the owner passes flags in CLAUDE_ARGS (whitespace separated). It never uses pkill, killall or kill on foreign pids.
 # Environment (all optional): LANESUP_WT_BASE, LANESUP_COORD_DIR, LANESUP_TICK_DIR, LANESUP_STATE_DIR, CLAUDE_BIN, CLAUDE_ARGS,
@@ -89,25 +89,32 @@ mux_send() { # TEXT: type TEXT and Enter into the session pane (best effort)
 	"$MUX" pane send-text "$pane" "$1" >/dev/null 2>&1 && "$MUX" pane send-keys "$pane" Enter >/dev/null 2>&1
 }
 
-# --- loop (runs inside the multiplexer pane under agentrun) ----------------------------------------------------------------------------
+# --- loop (runs inside the multiplexer pane or app terminal, on its tty) ----------------------------------------------------------------------------
 launches_recent() { # prune to the last hour, print how many remain
 	local now keep=() t; now=$(date +%s)
 	while read -r t; do [ -n "$t" ] && [ $((now - t)) -lt 3600 ] && keep+=("$t"); done <"$LAUNCHES" 2>/dev/null
 	if [ ${#keep[@]} -gt 0 ]; then printf '%s\n' "${keep[@]}" >"$LAUNCHES"; else : >"$LAUNCHES"; fi
 	echo "${#keep[@]}"
 }
-end_claude() { # PID: ask for /exit, wait GRACE, then stop the registered group
+end_claude() { # PID: ask for /exit, wait GRACE, then TERM, then KILL (our own child only; never a foreign pid)
 	local i=0
-	if mux_send /exit; then # no pane to type into in app mode: the group gets TERM from agentreap right away
+	if mux_send /exit; then # no pane to type into in app mode: claude gets TERM right away
 		while kill -0 "$1" 2>/dev/null && [ "$i" -lt "$GRACE" ]; do sleep 1; i=$((i + 1)); done
 	fi
-	if kill -0 "$1" 2>/dev/null; then "$AGENTREAP" "$AGENT-claude" >/dev/null 2>&1; fi
+	if kill -0 "$1" 2>/dev/null; then
+		kill -TERM "$1" 2>/dev/null; i=0
+		while kill -0 "$1" 2>/dev/null && [ "$i" -lt 10 ]; do sleep 0.5; i=$((i + 1)); done
+		kill -0 "$1" 2>/dev/null && kill -KILL "$1" 2>/dev/null
+	fi
+	return 0
 }
 run_loop() {
 	mkdir -p "$STATE" "$TICK"
 	echo $$ >"$PIDF"; : >>"$LAUNCHES"
-	trap 'rm -f "$PIDF"' EXIT
-	local args=() reason first=1 n cpid started now
+	cpid=
+	trap '[ -z "$cpid" ] || end_claude "$cpid"; rm -f "$PIDF"' EXIT
+	trap 'exit 143' TERM INT HUP
+	local args=() reason first=1 n started now
 	[ -z "${CLAUDE_ARGS:-}" ] || read -r -a args <<<"$CLAUDE_ARGS"
 	while :; do
 		[ ! -e "$STOPF" ] || { note_handoff "stopped on request"; break; }
@@ -121,7 +128,10 @@ run_loop() {
 		date +%s >>"$LAUNCHES"; started=$(date +%s)
 		note_handoff "$reason; fresh $SESSION in $DIR"
 		rm -f "$RESTARTF"
-		(cd "$DIR" && exec "$AGENTRUN" "$AGENT-claude" --ttl $((MAX_SECS + GRACE + 30)) -- "$CLAUDE_BIN" -n "$SESSION" "${args[@]}" "$(cat "$BOOTF")") &
+		# claude is interactive: it needs the pane's pty as stdin and controlling terminal, so no agentrun (setsid) and an explicit
+		# <&0 (a plain `&` in a non-interactive shell would give it /dev/null). It stays in the loop's process group; the loop
+		# signals only this pid. 2026-12-16 trial: claude exited at once with "stdin is not a terminal".
+		(cd "$DIR" && exec "$CLAUDE_BIN" -n "$SESSION" "${args[@]}" "$(cat "$BOOTF")") <&0 &
 		cpid=$!
 		reason="exited"
 		while kill -0 "$cpid" 2>/dev/null; do
@@ -162,7 +172,7 @@ cmd_start() {
 	[ -n "$APP" ] || [ -n "$MUX" ] || die "set LANESUP_APP_BIN (the terminal-workspace app) or LANESUP_MUX_BIN (a multiplexer) in the environment or local.env"
 	[ -d "$DIR" ] || die "no worktree at $DIR (create it first, see the doc)"
 	if loop_alive; then say "$NAME already running (pid $(cat "$PIDF"))"; return 0; fi
-	loopcmd="env $(pass_env)$AGENTRUN $AGENT -- bash $SELF run $NAME"
+	loopcmd="env $(pass_env)bash $SELF run $NAME" # no agentrun: setsid would take the pane tty away from claude
 	if [ "$dry" -eq 1 ]; then
 		say "plan for $NAME (dry run, nothing changed)"
 		echo "  dir:       $DIR"

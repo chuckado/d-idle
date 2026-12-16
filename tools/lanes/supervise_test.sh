@@ -10,6 +10,7 @@ mkdir -p "$T/wt/lane-demo" "$T/tick" "$T/bin" "$T/procs"
 cat >"$T/bin/claude" <<F
 #!/usr/bin/env bash
 echo "\$PWD|\$*" >>"$T/claude.log"
+if [ -t 0 ]; then echo tty >>"$T/claude.tty"; else echo notty >>"$T/claude.tty"; fi
 if [ -e "$T/claude-sleeps" ]; then sleep 30; fi
 F
 cat >"$T/bin/mux" <<F
@@ -87,6 +88,7 @@ wait "$lp" 2>/dev/null
 grep -q 'workspace close' "$T/mux.log" || true
 run status demo; echo "$OUT" | grep -q 'not running' || fail "still running after stop: $OUT"
 [ -z "$(ls "$T/procs/lanesup-demo-claude" 2>/dev/null)" ] || fail "claude record left"
+pgrep -f "$T/bin/claude" >/dev/null 2>&1 && fail "claude child left after stop"
 
 # time cap: MAX_SECS=1 triggers a graceful exit and relaunch
 rm -f "$T/claude.log" "$T/state/demo.launches" "$T/state/demo.stop"
@@ -99,6 +101,18 @@ grep -q 'time cap 1s' "$H" || fail "handoff lacks time cap reason"
 for _ in $(seq 100); do kill -0 "$lp" 2>/dev/null || break; sleep 0.2; done
 kill -0 "$lp" 2>/dev/null && fail "loop ignored the stop flag"
 "$HERE/../agentreap.sh" lanesup-demo-claude >/dev/null 2>&1
+
+# --- pty: the loop must hand claude a terminal as stdin (a plain `&` gives /dev/null; 2026-12-16 trial failure)
+if command -v script >/dev/null 2>&1; then
+	rm -f "$T/claude.tty" "$T/claude.log" "$T/state/demo.launches" "$T/state/demo.stop"; unset -v LANESUP_MAX_SECS
+	LANESUP_MAX_RESTARTS=0 script -qfec "$S run demo" /dev/null </dev/null >/dev/null 2>&1
+	[ -s "$T/claude.tty" ] || fail "pty case: claude never ran (script failed?)"
+	grep -qx tty "$T/claude.tty" && ! grep -qx notty "$T/claude.tty" || fail "claude got no tty on stdin: $(cat "$T/claude.tty")"
+	rm -f "$T/claude.tty"
+	# and a non-tty launch is detected: same loop with stdin from /dev/null reports notty
+	"$S" run demo </dev/null >/dev/null 2>&1 || true
+	grep -qx notty "$T/claude.tty" || echo "note: control case saw $(cat "$T/claude.tty" 2>/dev/null)"
+else echo "supervise_test: pty case skipped (no script(1))"; fi
 
 # --- app mode: space.new with the run loop as the terminal program; reuse via tab.new; stop closes the space
 cat >"$T/bin/app" <<F
