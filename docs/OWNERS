@@ -141,6 +141,7 @@ backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks  credit-runner  board20261216m
 backlog/tasks  credit-runner  board20261216n
+backlog/tasks  credit-runner  board20261216r
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -1195,6 +1196,7 @@ ui/test/goldens/macos/vault_error.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_grid.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_loading.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
+ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  uivaultgold
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_view_test.dart  credit-runner  livegame
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
@@ -1206,6 +1208,7 @@ ui/test/settings_test.dart  credit-runner  uinotice
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/tripwire_test.dart  credit-runner  uitrip
 ui/test/vault_golden_test.dart  credit-runner  fwvault
+ui/test/vault_golden_test.dart  credit-runner  uivaultgold
 ui/test/video_panel_test.dart  credit-runner  livegame
 ui/tools  credit-runner  uiresp9
 ui/tools  credit-runner  uiwindow
