@@ -299,7 +299,7 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| mercfieldsapi | queued | - | `internal/watch/testdata/contract`<br>`docs/watch-api.md` | - |
+| mercfieldsapi | queued | - | `internal/watch/testdata/contract`<br>`internal/watch/mercapi.go`<br>`internal/watch/mercapi_test.go`<br>`internal/watch/testdata`<br>`docs/watch-api.md`<br>`docs/merc-revive.md` | - |
 | board20261216m | in-progress | - | `backlog/tasks` | - |
 | uireplaybuild | queued | - | `ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
@@ -368,6 +368,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 91b168c58 12-16 14:30 `Merge agent/mercfieldsapi: Merge branch 'main' into mercfieldsapi` (mercfieldsapi)
+- a76438179 12-16 14:28 `Merge branch 'main' into mercfieldsapi` (-)
+- 031e71bb6 12-16 14:21 `Merge branch 'main' into mercfieldsapi` (-)
 - bb3a9aa08 12-16 14:18 `Merge agent/board-20261216p: Merge branch 'main' into board-20261216p` (board-20261216p)
 - fd00f8be0 12-16 14:18 `Merge agent/uirow20: Merge branch 'main' into uirow20` (uirow20)
 - cd0bb6ed8 12-16 14:16 `Merge branch 'main' into board-20261216p` (-)
@@ -375,7 +378,4 @@
 - 6b0e49c16 12-16 14:07 `Merge agent/uirespread: Merge branch 'main' into uirespread` (uirespread)
 - f29b3d6c3 12-16 14:06 `Merge agent/uigamelook: Merge branch 'main' into uigamelook` (uigamelook)
 - 4dca1723b 12-16 14:04 `Merge branch 'main' into uirespread` (-)
-- a3c2320b9 12-16 14:04 `Merge branch 'main' into uigamelook` (-)
-- dd908bd1b 12-16 13:57 `Merge agent/mercfieldsbot: Merge branch 'main' into mercfieldsbot` (mercfieldsbot)
-- 40a9216e6 12-16 13:57 `Merge agent/apiwordsbot: Merge branch 'main' into apiwordsbot` (apiwordsbot)
 <!-- statusgen:end -->
