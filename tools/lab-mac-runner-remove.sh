@@ -15,9 +15,11 @@ set -euo pipefail
 usage() { sed -n 2,9p "$0" >&2; exit 2; }
 
 remote_state_cmd() {
+  # shellcheck disable=SC2016 # remote script text, expands on the Mac
   printf 'set +x; S=%q; L=%q; [ -e "$S/jit" ] && echo jit; [ -e "$L" ] && echo active; exit 0' "$SPOOL" "$LOCK"
 }
 remote_disarm_cmd() {
+  # shellcheck disable=SC2016 # remote script text, expands on the Mac
   printf 'set +x; umask 077; S=%q; rm -f "$S/jit"; : >"$S/stop"; echo disarmed' "$SPOOL"
 }
 
@@ -65,15 +67,16 @@ do_purge() {
       *) echo "purge: unknown argument '$1'" >&2; exit 2 ;;
     esac
   done
-  if [ "$dry" = 1 ]; then MODE=dry; elif [ "$yes" = 1 ]; then MODE=exec; else MODE=plan; fi
+  if [ "$dry" = 1 ]; then MODE="dry"; elif [ "$yes" = 1 ]; then MODE="exec"; else MODE="plan"; fi
   harden_path
   if [ "$MODE" != dry ]; then [ -n "$R" ] || [ "$EUID" -eq 0 ] || die "purge runs as root on the lab Mac (sudo bash $0 --purge ...)"; fi
   if id -u -- "$GHRUNNER_USER" >/dev/null 2>&1; then have_user=1; fi
   # check the home guard before changing anything, so a refusal leaves the install whole
   if [ "$have_user" = 1 ] && [ -e "$home" ]; then
-    (MODE=dry; guarded_rm_rf home "$home" "$GHRUNNER_USER" >/dev/null) || die "purge: the runner home failed the guard; nothing changed"
+    # MODE=dry for this one call only: a check that must not change anything
+    MODE="dry" guarded_rm_rf home "$home" "$GHRUNNER_USER" >/dev/null || die "purge: the runner home failed the guard; nothing changed"
   fi
-  say "plan: $([ "$MODE" = exec ] && echo doing || echo would do) the purge below"
+  say "plan: $([ "$MODE" = exec ] && echo doing || echo "would do") the purge below"
   x launchctl bootout "system/$LD_LABEL" || true
   x rm -f -- "$PLIST"
   if [ "$have_user" = 1 ]; then

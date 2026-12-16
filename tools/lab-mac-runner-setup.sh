@@ -31,6 +31,7 @@ MIN_FREE_GB=20       # arm refuses below this (proposed in doc 3.7; U whether en
 LD_LABEL=labmac.ghrunner
 PF_ANCHOR="com.apple/labmac.ghrunner" # U: relies on 'anchor "com.apple/*"' in the stock /etc/pf.conf
 JIT_ENV=ACTIONS_RUNNER_INPUT_JITCONFIG # U: exact casing read by the runner (doc 3.4)
+# shellcheck disable=SC2034 # documentation constant: the labels the YAML asks for; the mint code writes them out
 RUNNER_LABELS="self-hosted labmac" # the ONLY labels minted; default labels (macOS, ARM64) are never requested (doc 3.1)
 UID_FLOOR=501        # macOS standard users start at 501; the runner user must be at or above it
 KILL_SLEEP=1         # seconds between kill rounds
@@ -76,6 +77,7 @@ SPOOL="$STATE/spool"
 LOCK="$STATE/active"
 TAINT="$STATE/taint"
 CRON_DENY="$R/usr/lib/cron/cron.deny"
+# shellcheck disable=SC2034 # path kept for the doc and the tests
 CRON_TAB="$R/usr/lib/cron/tabs/$GHRUNNER_USER"
 CONF="$LIBEXEC/lab.conf"
 TARBALL="$LIBEXEC/actions-runner-osx-arm64.tar.gz"
@@ -85,7 +87,7 @@ ANCHOR_FILE="$R/etc/pf.anchors/$LD_LABEL"
 LOG="$R/var/log/ghrunner-wrapper.log"
 OUTLOG="$R/var/log/ghrunner-wrapper.out"
 
-MODE=exec # exec | plan (no --yes) | dry (--dry-run)
+MODE="exec" # exec | plan (no --yes) | dry (--dry-run)
 PROCS_STATE=ok # set to survived by kill_user_procs when a SIGKILL round list stays non-empty
 
 # harden_path: root-side modes use only the system directories, so nothing writable by others is ever searched.
@@ -255,9 +257,9 @@ wipe_home() {
 
 # kill_user_procs: SIGKILL every process of the runner user (kill -1 as that user reaches only its own processes).
 kill_user_procs() {
-  local u="$GHRUNNER_USER" i uid
+  local u="$GHRUNNER_USER" uid
   uid="$(runner_uid)" || { refuse "kill for user '$u'"; return 1; }
-  for i in 1 2 3 4 5 6 7 8 9 10; do
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
     [ -n "$(ps -U "$u" -o pid= 2>/dev/null | tr -d ' \n')" ] || return 0
     sudo -u "#$uid" -- /bin/kill -9 -1 2>/dev/null || true
     sleep "$KILL_SLEEP"
@@ -346,13 +348,14 @@ do_install() {
       *) echo "install: unknown argument '$1'" >&2; exit 2 ;;
     esac
   done
+  # shellcheck disable=SC2015 # the || branch always exits
   [ -n "$lab" ] && valid_user "$lab" || { echo "install: --lab-user USER is required (the existing lab account)" >&2; exit 2; }
   [ "$lab" != "$GHRUNNER_USER" ] || die "--lab-user must not be the runner user"
   if [ -n "$tighten" ]; then
     valid_user "$tighten" && [ "$tighten" != "$GHRUNNER_USER" ] || die "bad --tighten-lab-home user '$tighten'"
   fi
   if [ -n "$dns" ] && ! [[ "$dns" =~ ^[0-9A-Fa-f:.]{2,45}$ ]]; then die "bad --dns '$dns'"; fi
-  if [ "$dry" = 1 ]; then MODE=dry; elif [ "$yes" = 1 ]; then MODE=exec; else MODE=plan; fi
+  if [ "$dry" = 1 ]; then MODE="dry"; elif [ "$yes" = 1 ]; then MODE="exec"; else MODE="plan"; fi
 
   harden_path
   if [ "$MODE" != dry ]; then
@@ -363,10 +366,11 @@ do_install() {
       dns="$(scutil --dns 2>/dev/null | awk '/nameserver\[[0-9]+\]/{print $3; exit}')" || true
       if [ -n "$dns" ] && ! [[ "$dns" =~ ^[0-9A-Fa-f:.]{2,45}$ ]]; then dns=""; fi
     fi
+    # shellcheck disable=SC2015 # say never fails
     [ -n "$dns" ] && say "ok: DNS resolver $dns gets the port 53 exception" || say "WARN: no DNS resolver found; the pf anchor has no DNS exception"
   fi
 
-  say "plan: $([ "$MODE" = exec ] && echo doing || echo would do) the install below"
+  say "plan: $([ "$MODE" = exec ] && echo doing || echo "would do") the install below"
   # 1. runner tarball, verified before anything on the system changes
   if [ "$MODE" = exec ]; then
     tmp="$(mktemp "${TMPDIR:-/tmp}/lmr-runner.XXXXXX")"
@@ -460,12 +464,14 @@ pf_load() {
 
 # --- arm (head box) ------------------------------------------------------------------------------------------------------
 remote_check_cmd() {
+  # shellcheck disable=SC2016 # the single-quoted text is a script for the remote shell: it must not expand here
   printf 'set +x; S=%q; L=%q; K=%q; [ -d "$S" ] || { echo nospool; exit 0; }; if [ -e "$K" ]; then echo tainted; exit 0; fi; if [ -e "$S/jit" ] || [ -e "$L" ]; then echo armed; exit 0; fi; f=$(df -k %q | awk '"'"'NR==2{print int($4/1048576)}'"'"'); [ "${f:-0}" -ge %d ] || { echo "lowdisk ${f:-0}"; exit 0; }; echo ok' \
     "$SPOOL" "$LOCK" "$TAINT" "$USERS_BASE" "$MIN_FREE_GB"
 }
 # The write step: sweep temp files an earlier arm left behind (ssh died between ln and rm), clear a stale stop file
 # (nothing is active, so it only cancels work that is already gone) and say so, write through a temp file removed by a trap.
 remote_write_cmd() {
+  # shellcheck disable=SC2016 # remote script text, expands on the Mac
   printf 'set +x; umask 077; S=%q; L=%q; K=%q; [ -d "$S" ] && [ ! -L "$S" ] || { echo "no spool dir" >&2; exit 3; }; [ ! -e "$K" ] || { echo "tainted" >&2; exit 6; }; [ ! -e "$L" ] || { echo "a runner is active" >&2; exit 4; }; find "$S" -maxdepth 1 -name ".arm.*" -mmin +2 -exec rm -f {} + 2>/dev/null; if [ -e "$S/stop" ]; then rm -f "$S/stop"; echo "cleared a stale stop file" >&2; fi; t="$S/.arm.$$"; trap '"'"'rm -f "$t"'"'"' EXIT HUP INT TERM; cat >"$t" || exit 5; ln "$t" "$S/jit" 2>/dev/null || { echo "already armed" >&2; exit 4; }; rm -f "$t"; echo armed' \
     "$SPOOL" "$LOCK" "$TAINT"
 }
@@ -552,10 +558,10 @@ release_lock() { rm -f -- "$LOCK/pid"; rmdir -- "$LOCK" 2>/dev/null || true; }
 
 do_wrapper() {
   set +x
-  local lab lab_uid name="" cfg="" pid lockboot rc=0 start pf=skipped jit="$SPOOL/jit" stop="$SPOOL/stop" why=done home rdir pfreq
+  local lab lab_uid name="" cfg="" pid lockboot rc=0 start pf=skipped jit="$SPOOL/jit" stop="$SPOOL/stop" why="done" home rdir pfreq
   [ -n "$R" ] || [ "$EUID" -eq 0 ] || die "wrapper runs as root (launchd)"
   harden_path
-  MODE=exec
+  MODE="exec"
   home="$USERS_BASE/$GHRUNNER_USER"; rdir="$home/runner"
   if [ -d "$LOCK" ]; then
     pid=""; lockboot=""
@@ -605,7 +611,7 @@ do_wrapper() {
     if [ "$(free_gb "$USERS_BASE")" -lt "$DISK_FLOOR_GB" ]; then why=disk; break; fi
     sleep "$POLL"
   done
-  if [ "$why" = done ]; then wait "$pid" || rc=$?; else kill_user_procs || true; kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rc="$why"; rm -f -- "$stop"; fi
+  if [ "$why" = "done" ]; then wait "$pid" || rc=$?; else kill_user_procs || true; kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rc="$why"; rm -f -- "$stop"; fi
   clean_after_job
   log_line "$name" "$rc" "$pf"
 }
@@ -628,8 +634,9 @@ do_clear_taint() {
   say "tainted: $(cat -- "$TAINT" 2>/dev/null)"
   say "plan: kill every process of $GHRUNNER_USER, drop its persistence, wipe its home; if all succeed, delete $TAINT"
   [ "$yes" = 1 ] || { say "nothing changed. Re-run with --yes after you looked at the machine (ps -U $GHRUNNER_USER, mount)."; return 3; }
-  MODE=exec
+  MODE="exec"
   PROCS_STATE=ok
+  # shellcheck disable=SC2015 # die exits
   kill_user_procs && wipe_home || die "the cleanup still fails; taint stays"
   rm -f -- "$TAINT"
   say "ok: taint cleared"
