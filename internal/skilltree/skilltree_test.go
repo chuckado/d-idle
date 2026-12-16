@@ -186,3 +186,40 @@ func TestKindOfRealFlags(t *testing.T) {
 		t.Errorf("node kinds: %+v %+v", node(v, "Warmth"), node(v, "Fire Bolt"))
 	}
 }
+
+// Two classes through the same code: tab names come from charstats keys and the string table, never from the code.
+func TestTabNames(t *testing.T) {
+	tb := fixture()
+	strs := map[string]string{
+		"StrSklTabItem15": "+%d to Fire Skills", "StrSklTabItem14": "+%d to Lightning Skills", "StrSklTabItem13": "+%d to Cold Skills",
+		"StrSklTabItem6": "+%d to Combat Skills", "StrSklTabItem5": "+%d to Offensive Auras", "StrSklTabItem4": "+%d to Defensive Auras",
+	}
+	tb.Text = func(k string) string {
+		if v, ok := strs[k]; ok {
+			return v
+		}
+		return k
+	}
+	tb.TabKeys = TabKeysOf([]*data.CharClass{
+		{Code: "sor", StrSkillTab: [3]string{"StrSklTabItem15", "StrSklTabItem14", "StrSklTabItem13"}},
+		{Code: "pal", StrSkillTab: [3]string{"StrSklTabItem6", "StrSklTabItem5", "StrSklTabItem4"}},
+	})
+	sor := Build(tb, Hero{ClassCode: "sor", ClassName: "Sorceress", Level: 20}, nil)
+	if sor.Trees[0].Name != "Fire Skills" || sor.Trees[1].Tab != 3 || sor.Trees[1].Name != "Cold Skills" {
+		t.Errorf("sor names: %+v", sor.Trees)
+	}
+	pal := Build(tb, Hero{ClassCode: "pal", ClassName: "Paladin", Level: 20}, nil)
+	if pal.Trees[0].Name != "Combat Skills" {
+		t.Errorf("pal names: %+v", pal.Trees)
+	}
+	// No keys, an unknown key or text outside the "+%d to X" wording: empty, never the raw key.
+	tb.TabKeys = map[string][3]string{"sor": {"nokey", "", "StrSklTabItem14"}}
+	sor = Build(tb, Hero{ClassCode: "sor", ClassName: "Sorceress", Level: 20}, nil)
+	if sor.Trees[0].Name != "" || sor.Trees[1].Name != "Lightning Skills" {
+		t.Errorf("unreadable keys must leave the name empty: %+v", sor.Trees)
+	}
+	tb.TabKeys = nil
+	if Build(tb, Hero{ClassCode: "pal", ClassName: "Paladin", Level: 20}, nil).Trees[0].Name != "" {
+		t.Error("no TabKeys, no name")
+	}
+}

@@ -21,7 +21,25 @@ type Tables struct {
 	Skills  []*data.Skill
 	Text    func(key string) string
 	Classes []string // class names by class id (data.DB.Classes order), for the view's class name
+	// TabKeys maps a skills.txt class code (lower case) to the string-table keys of its tabs by page 1 to 3
+	// (TabKeysOf). Nil leaves every tab name empty.
+	TabKeys map[string][3]string
 }
+
+// TabKeysOf reads the tab keys from charstats (StrSkillTab1 to 3). V: on the real 1.14d tables StrSkillTab[page-1]
+// names the tab of skilldesc page N for all seven classes, checked against the first-row skill of every page.
+func TabKeysOf(classes []*data.CharClass) map[string][3]string {
+	m := map[string][3]string{}
+	for _, c := range classes {
+		if c != nil && c.Code != "" {
+			m[strings.ToLower(c.Code)] = c.StrSkillTab
+		}
+	}
+	return m
+}
+
+// tabPrefix is the item-property wording the tab strings carry ("+%d to Fire Skills"); the tab name is the rest.
+const tabPrefix = "+%d to "
 
 // Points are one skill's points: Base are the hard points (V live, d2.Skill.Level), Bonus the +skills from items and
 // shrines on top (single-skill bonus V live, the all/class/tab sources U, see docs/skilltrees.md).
@@ -120,7 +138,8 @@ type Node struct {
 
 // Tree is one tab of the class.
 type Tree struct {
-	Tab   int    `json:"tab"` // skilldesc SkillPage, 1 to 3
+	Tab   int    `json:"tab"`            // skilldesc SkillPage, 1 to 3
+	Name  string `json:"name,omitempty"` // the game's tab name from the string table; empty when it cannot be read
 	Spent int    `json:"spent"`
 	W     int    `json:"w"` // board size in grid units
 	H     int    `json:"h"`
@@ -263,7 +282,7 @@ func Build(t Tables, h Hero, iconKey func(s *data.Skill) string) View {
 		}
 		tr := pages[s.Page]
 		if tr == nil {
-			tr = &Tree{Tab: s.Page, W: TreeW, H: TreeH}
+			tr = &Tree{Tab: s.Page, W: TreeW, H: TreeH, Name: tabName(t, h.ClassCode, s.Page, text)}
 			pages[s.Page] = tr
 		}
 		tr.Nodes = append(tr.Nodes, n)
@@ -283,6 +302,19 @@ func Build(t Tables, h Hero, iconKey func(s *data.Skill) string) View {
 	}
 	sort.Slice(v.Trees, func(i, j int) bool { return v.Trees[i].Tab < v.Trees[j].Tab })
 	return v
+}
+
+// tabName is the tab's name or "" when the key is missing, unknown or not in the "+%d to X" wording.
+func tabName(t Tables, class string, page int, text func(string) string) string {
+	keys, ok := t.TabKeys[strings.ToLower(class)]
+	if !ok || page < 1 || page > 3 {
+		return ""
+	}
+	name, ok := strings.CutPrefix(text(keys[page-1]), tabPrefix)
+	if !ok {
+		return ""
+	}
+	return name
 }
 
 // links makes one Link per prerequisite whose required skill sits in the same tree.

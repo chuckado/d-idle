@@ -23,6 +23,8 @@ owns:
   - "docs/skilltrees.md"
 exclusive: []
 contracts: []
+result: "merged, not verified live. skilltree.Tree.Name (omitempty) from charstats StrSkillTab[page-1] through data.DB.Text, minus the '+%d to ' prefix; mapping V on the real 1.14d tables for all 7 classes (not the classIndex*3+page guess, refuted). GAP: Paladin page 1 (Combat) reads 'Summoning Skills' because the table says so (V), so the name is wrong there until an overlay string or a rule says otherwise. Caller must set Tables.TabKeys = skilltree.TabKeysOf(db.Classes) (api lane, skilltabapi)."
+evidence: "go vet ./internal/skilltree; go test -p 1 ./internal/skilltree (TestTabNames, Paladin and Sorceress); one-off probe of LoadInstall on the worker host's own MPQs, not committed"
 ---
 
 ## Description
@@ -33,7 +35,7 @@ Owner game-look principle: the skill screen should show the game's tab names, no
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 skilltree.Tree gains an additive name (omitempty) = the in-game tab name (Paladin: Combat Skills, Offensive Auras, Defensive Auras), read at runtime from the string table of the user's own game data (data.DB.Text), never a copied list of names in the repo
-- [ ] #2 The mapping from class and page to a string key is stated with its source and tagged V (read from the real 1.14d tables on a class of each tab count) or U; if it cannot be proven, the name stays empty and the card says so
-- [ ] #3 Test with fake tables for two classes (Paladin and Sorceress); docs/skilltrees.md 'Tab names' paragraph updated
+- [x] #1 skilltree.Tree gains an additive name (omitempty) = the in-game tab name (Paladin: Combat Skills, Offensive Auras, Defensive Auras), read at runtime from the string table of the user's own game data (data.DB.Text), never a copied list of names in the repo
+- [x] #2 The mapping from class and page to a string key is stated with its source and tagged V (read from the real 1.14d tables on a class of each tab count) or U; if it cannot be proven, the name stays empty and the card says so
+- [x] #3 Test with fake tables for two classes (Paladin and Sorceress); docs/skilltrees.md 'Tab names' paragraph updated
 <!-- AC:END -->
