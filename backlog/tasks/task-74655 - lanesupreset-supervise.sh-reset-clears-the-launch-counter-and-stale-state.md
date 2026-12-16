@@ -1,10 +1,11 @@
 ---
 id: TASK-74655
 title: 'lanesupreset: supervise.sh reset clears the launch counter and stale state'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:29:00Z'
+updated_date: '2026-12-16T18:53:00Z'
 labels:
   - ops
   - chore
