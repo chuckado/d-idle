@@ -26,6 +26,8 @@ owns:
 exclusive: []
 contracts: []
 updated_date: '2026-12-16 21:15'
+result: "merged, not verified live: Builds skill trees show trees[].name as heading and tab label, Tree N only when empty"
+evidence: "flutter test test/builds_test.dart (11 pass), flutter analyze clean, python3 -I ui/tools/wirecheck.py green"
 ---
 
 ## Description
@@ -36,5 +38,5 @@ Depends on skilltabnames and skilltabapi. Build against a fixture marked with th
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 builds.dart shows trees[].name (Combat Skills, ...) as the tree heading and tab label, 'Tree N' only when the name is empty; widget test; wirecheck green
+- [x] #1 builds.dart shows trees[].name (Combat Skills, ...) as the tree heading and tab label, 'Tree N' only when the name is empty; widget test; wirecheck green
 <!-- AC:END -->

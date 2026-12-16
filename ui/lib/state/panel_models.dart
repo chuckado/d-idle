@@ -540,11 +540,18 @@ class SkillNode {
 class SkillTree {
   SkillTree(Map<String, dynamic> j)
     : tab = _i(j['tab']),
+      name = _s(j['name']).trim(),
       spent = _i(j['spent']),
       nodes = [for (final n in _l(j['nodes'])) SkillNode(n)]
         ..sort((a, b) => a.row != b.row ? a.row - b.row : a.col - b.col);
   final int tab, spent;
+
+  /// The game's own tab name (e.g. Combat Skills); empty when the bot could not read it.
+  final String name;
   final List<SkillNode> nodes;
+
+  /// Heading and tab label: the game's name, 'Tree N' only when it is empty ([i] is the zero-based position).
+  String title(int i) => name.isEmpty ? 'Tree ${i + 1}' : name;
 }
 
 /// The hero's class trees (skilltree.View). Empty [trees] reads as "nothing to show", not an error.
