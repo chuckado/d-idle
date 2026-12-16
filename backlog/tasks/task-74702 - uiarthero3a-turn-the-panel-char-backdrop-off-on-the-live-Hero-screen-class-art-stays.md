@@ -1,7 +1,7 @@
 ---
 id: TASK-74702
 title: 'uiarthero3a: turn the panel-char backdrop off on the live Hero screen (class art stays)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:16:00Z'
@@ -23,6 +23,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 23:41'
 ---
 
 ## Description
