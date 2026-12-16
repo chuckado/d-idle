@@ -302,6 +302,9 @@
 | uiskilltabs | queued | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
 | uiresp9 | queued | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | panelcapture | queued | - | `docs/probes/panelcapture-2026-12-16.md`<br>`docs/probes/test-characters.md` | - |
+| uibuildsload | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
+| uiscrollcompact | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
+| board20261216w | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -359,7 +362,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- be240e229 12-16 16:18 `Merge agent/board-20261216w: Merge branch 'main' into board-20261216w` (board-20261216w)
 - 641876fd1 12-16 16:18 `Merge agent/panelcapture: Merge branch 'main' into panelcapture` (panelcapture)
+- 1438b7335 12-16 16:17 `Merge branch 'main' into board-20261216w` (-)
 - 8c2b13a5c 12-16 16:17 `Merge branch 'main' into panelcapture` (-)
 - 166817271 12-16 15:58 `Merge agent/skillswirenames: Merge branch 'main' into skillswirenames` (skillswirenames)
 - 5deebad4b 12-16 15:58 `Merge agent/uiresp8: Merge branch 'main' into uiresp8` (uiresp8)
@@ -367,6 +372,4 @@
 - 75237d316 12-16 15:55 `Merge branch 'main' into skillswirenames` (-)
 - dd3758f82 12-16 15:55 `Merge branch 'main' into uiresp8` (-)
 - 4125784aa 12-16 15:55 `Merge branch 'main' into uiresp6` (-)
-- fa70c6a3b 12-16 15:51 `Merge agent/uiresp7: Merge branch 'main' into uiresp7` (uiresp7)
-- db9596469 12-16 15:51 `Merge agent/uiresp5: Merge branch 'main' into uiresp5` (uiresp5)
 <!-- statusgen:end -->
