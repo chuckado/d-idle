@@ -11,7 +11,7 @@ labels:
 dependencies: []
 priority: low
 ordinal: 68871000
-result: "uishotschar (TASK-74636, lane-api) on the board; board work, not verified live"
+result: "uishotschar (TASK-74636, lane-api) and uireplaychar (TASK-74638, lane-ui) on the board; board work, not verified live"
 evidence: "tools/preflight-local.sh clean on agent/board-20261216i"
 card: "board20261216i"
 no_milestone: "board bookkeeping"
