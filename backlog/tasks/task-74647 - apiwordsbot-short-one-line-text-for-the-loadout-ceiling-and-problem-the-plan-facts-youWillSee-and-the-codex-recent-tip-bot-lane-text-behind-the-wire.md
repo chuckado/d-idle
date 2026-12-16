@@ -34,7 +34,7 @@ owns:
 exclusive: []
 contracts: []
 result: "merged, not verified live"
-evidence: "go test -p 1 ./internal/plandata ./internal/loadout ./internal/decide ./internal/watch green; contract goldens unmoved. codex.recent[].tip is fed by internal/decide/firsts_act1.json (decide.First.Tip into the codex view in internal/watch/codex.go), so owns is widened to it, to the loadout Problem texts in loadout.go/words.go/exec.go, and to four api-lane text goldens that quote the old wording (wording only); the before/after table is in docs/probes/api-words-short-2026-12-16.md"
+evidence: "go test -p 1 ./internal/plandata ./internal/loadout ./internal/decide ./internal/watch green; contract goldens unmoved. codex.recent[].tip is fed by internal/decide/firsts_act1.json (decide.First.Tip into the codex view in internal/watch/codex.go), so owns is widened to it, to the loadout Problem texts in loadout.go/words.go/exec.go, and to four api-lane text goldens that quote the old wording (wording only); the before/after table is in docs/probes/api-words-short-2026-12-16.md Cross-lane exception approved by the coordinator 2026-12-16, generated goldens, wording only (four internal/watch/testdata wording goldens)."
 ---
 
 ## Description
