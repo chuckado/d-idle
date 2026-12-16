@@ -1,10 +1,13 @@
 ---
 id: TASK-74691
-title: 'uiarthero: the Hero panel draws the character-stats frame and the class art, with placeholders'
-status: Proposed
+title: >-
+  uiarthero: the Hero panel draws the character-stats frame and the class art,
+  with placeholders
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:41:00Z'
+updated_date: '2026-12-16T22:58:00Z'
 labels:
   - bot
   - feature
