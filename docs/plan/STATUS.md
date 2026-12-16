@@ -302,6 +302,7 @@
 | runnerlaunchd | proposed | - | `docs/process/lab-mac-runner-launchd.md`<br>`tools/lab-mac-runner-launchd.sh`<br>`tools/lab-mac-runner-launchd_test.sh`<br>`tools/ci/scripts.sh`<br>`docs/process/lab-mac-runner.md` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | backlogexempt | proposed | - | `tools/ci/check.sh`<br>`tools/ci/test_checksize.sh` | - |
+| mercantidote2 | proposed | - | `internal/combat/mercfield.go`<br>`internal/combat/mercfield_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -359,6 +360,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bfedbf905 12-16 00:05 `Merge agent/mercantidote2: mercantidote2: free a mana belt column for the merc antidote` (mercantidote2)
 - b67e18832 12-15 23:55 `Merge agent/runnerlaunchd: Merge branch 'main' into runnerlaunchd` (runnerlaunchd)
 - eef0326b5 12-15 23:54 `Merge branch 'main' into runnerlaunchd` (-)
 - a264116b0 12-15 23:36 `Merge agent/backlogexempt: Merge branch 'main' into backlogexempt` (backlogexempt)
@@ -368,5 +370,4 @@
 - 80c71ba49 12-15 23:33 `Merge agent/earnedtreat: Merge branch 'main' into earnedtreat` (earnedtreat)
 - d5cce77ad 12-15 23:32 `Merge branch 'main' into earnedtreat` (-)
 - a7857b94b 12-15 23:16 `Merge agent/runnertoday: Merge branch 'main' into runnertoday` (runnertoday)
-- 97c1a6e0f 12-15 23:15 `Merge branch 'main' into runnertoday` (-)
 <!-- statusgen:end -->
