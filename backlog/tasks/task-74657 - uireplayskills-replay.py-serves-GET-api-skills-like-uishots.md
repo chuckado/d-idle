@@ -1,10 +1,11 @@
 ---
 id: TASK-74657
 title: 'uireplayskills: replay.py serves GET /api/skills like uishots'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:34:00Z'
+updated_date: '2026-12-16T20:14:00Z'
 labels:
   - watch
   - feature
