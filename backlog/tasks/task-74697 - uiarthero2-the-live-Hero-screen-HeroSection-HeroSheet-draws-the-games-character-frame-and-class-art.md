@@ -24,6 +24,8 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+result: "merged-ready, not verified live: the live Hero sheet (HeroSection/HeroSheet) draws panel-char behind the identity card and class-<code> beside it through the shared Services.art ArtCache, drawn badge placeholders on a miss or unknown class; art IS in the live tree of the real DidleApp (fake-source tests), real-art look (palette, 0.55 opacity readability, anchoring, classtab) stays U: lab-Mac run by the lead, AC #1 lab-Mac part not ticked"
+evidence: "flutter test test/uiarthero2_test.dart (3 tests through DidleApp initialSection hero), hero_*, uiarthero, art_guard, art_test, shell, uiresp3_widths, uiscrollcompact, tripwire_source, panels, wire: 88 pass; flutter analyze clean"
 ---
 
 ## Description

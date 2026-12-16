@@ -1,10 +1,12 @@
 // Hero section (read-only): the fighting Loadout and the Codex of firsts. Data: GET /api/loadout and GET /api/codex.
-// No buttons: editing the loadout stays on the bot's own page. No art, no emoji.
+// No buttons: editing the loadout stays on the bot's own page. Game art (frame, class) only through the ArtCache, drawn placeholders otherwise; no emoji.
 import 'package:flutter/widgets.dart';
 
+import '../art/art_cache.dart' show ArtCache, ArtImage;
 import '../state/live_model.dart';
 import '../state/panel_models.dart';
 import '../theme/tokens.dart';
+import 'hero_panel.dart' show heroClassCode, heroFrameW, heroFrameH;
 import 'section_bits.dart';
 import 'whyline.dart' show Disclosure;
 
@@ -15,8 +17,12 @@ class HeroSection extends StatelessWidget {
     required this.codex,
     this.live,
     this.top,
+    this.art,
   });
   final LoadoutModel loadout;
+
+  /// Game art from the bot (panel-char frame, class art) for the sheet; null or a miss draws the placeholders.
+  final ArtCache? art;
 
   /// A bar above the sheet (the mercenary line). It lives inside the scroll view, so nothing is an Expanded sibling of it.
   final Widget? top;
@@ -41,7 +47,7 @@ class HeroSection extends StatelessWidget {
               final h = live!.hero;
               return h == null || !h.known
                   ? const SizedBox.shrink()
-                  : HeroSheet(raw: h.raw);
+                  : HeroSheet(raw: h.raw, art: art);
             },
           ),
       ];
@@ -196,12 +202,91 @@ String _pct(Object? v) =>
 /// The hero's sheet from the /api/hero reply (V: internal/watch/hero.go Hero). Null stays "not read yet" or is left out;
 /// a real 0 is shown as 0.
 class HeroSheet extends StatelessWidget {
-  const HeroSheet({super.key, required this.raw});
+  const HeroSheet({super.key, required this.raw, this.art});
   final Map<String, dynamic> raw;
+
+  /// Frame (panel-char, backdrop of the identity card) and class art (class-<code>); null leaves the card as it was.
+  final ArtCache? art;
 
   Map<String, dynamic>? _m(Object? v) =>
       v is Map ? v.cast<String, dynamic>() : null;
   String _s(Object? v) => v is String ? v : '';
+
+  /// The identity card body. With art: the class picture beside the lines and the panel-char picture behind them, kept in
+  /// its 320x432 ratio, anchored top-centre, never stretched. Without art the lines alone, as before.
+  Widget _framed(BuildContext context, List<Widget> lines) {
+    final a = art;
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: lines,
+    );
+    if (a == null) return body;
+    final t = TokenScope.of(context);
+    final code = heroClassCode(_s(raw['class']));
+    final letter = _s(raw['class']).isEmpty ? '?' : _s(raw['class'])[0];
+    final badge = Container(
+      width: 56,
+      height: 56,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: t.color('inset'),
+        border: Border.all(color: t.color('gold'), width: 2),
+      ),
+      child: Text(
+        letter,
+        style: TextStyle(color: t.color('gold'), fontSize: t.type('display')),
+      ),
+    );
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: heroFrameW,
+                maxHeight: heroFrameH,
+              ),
+              child: AspectRatio(
+                aspectRatio: heroFrameW / heroFrameH,
+                child: Opacity(
+                  opacity:
+                      0.55, // U: keeps the text readable over the real picture
+                  child: ArtImage(
+                    key: const ValueKey('hero-frame'),
+                    cache: a,
+                    artKey: 'panel-char',
+                    fallback: const SizedBox.shrink(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (code.isEmpty)
+              badge
+            else
+              SizedBox(
+                key: const ValueKey('hero-class-art'),
+                width: 64,
+                height: 108,
+                child: ArtImage(
+                  cache: a,
+                  artKey: 'class-$code',
+                  fallback: Align(alignment: Alignment.topCenter, child: badge),
+                ),
+              ),
+            SizedBox(width: t.space('x3')),
+            Expanded(child: body),
+          ],
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -270,11 +355,13 @@ class HeroSheet extends StatelessWidget {
         CardBox(
           label: 'Hero ${who.join(', ')}',
           children: [
-            for (final w in who) Line(w),
-            if (_s(raw['area']).isNotEmpty) Line(_s(raw['area']), dim: true),
-            if (cells.isNotEmpty) StatGrid(cells),
-            if (rate is num)
-              Line('${rate.round()} xp/h', dim: true, small: true),
+            _framed(context, [
+              for (final w in who) Line(w),
+              if (_s(raw['area']).isNotEmpty) Line(_s(raw['area']), dim: true),
+              if (cells.isNotEmpty) StatGrid(cells),
+              if (rate is num)
+                Line('${rate.round()} xp/h', dim: true, small: true),
+            ]),
           ],
         ),
         CardBox(
