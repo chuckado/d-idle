@@ -310,7 +310,6 @@
 | uiresp7 | proposed | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
 | uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
-| uigamedec | in-progress | - | `docs/decisions.md` | - |
 | uivaultgold | proposed | - | `ui/test/vault_golden_test.dart`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
 | board20261216r | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |

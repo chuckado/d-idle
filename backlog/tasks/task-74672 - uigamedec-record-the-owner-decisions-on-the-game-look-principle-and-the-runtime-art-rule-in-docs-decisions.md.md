@@ -1,10 +1,13 @@
 ---
 id: TASK-74672
-title: 'uigamedec: record the owner decisions on the game-look principle and the runtime art rule in docs/decisions.md'
-status: In Progress
+title: >-
+  uigamedec: record the owner decisions on the game-look principle and the
+  runtime art rule in docs/decisions.md
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:12:00Z'
+updated_date: '2026-12-16T19:54:00Z'
 labels:
   - docs
   - chore
