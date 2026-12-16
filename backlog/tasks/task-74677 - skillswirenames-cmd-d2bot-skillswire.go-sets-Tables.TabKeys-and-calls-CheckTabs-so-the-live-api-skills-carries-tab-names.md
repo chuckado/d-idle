@@ -1,10 +1,13 @@
 ---
 id: TASK-74677
-title: 'skillswirenames: cmd/d2bot/skillswire.go sets Tables.TabKeys and calls CheckTabs so the live /api/skills carries tab names'
-status: Queued
+title: >-
+  skillswirenames: cmd/d2bot/skillswire.go sets Tables.TabKeys and calls
+  CheckTabs so the live /api/skills carries tab names
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:29:00Z'
+updated_date: '2026-12-16T21:17:00Z'
 labels:
   - bot
   - bot-fix
@@ -24,7 +27,6 @@ owns:
   - "cmd/d2bot/live.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-16 20:55'
 result: "merged, not verified live. owns widened, approved by the coordinator 2026-12-16. skillsAPI(db, ref, log) logs a CheckTabs error at error level and still builds the API with TabKeys unset (tab names empty); no panic."
 evidence: "go test -p 1 -run SkillsWire ./cmd/d2bot (Sorceress names present, Paladin page 1 withheld, unknown class errors)"
 ---
