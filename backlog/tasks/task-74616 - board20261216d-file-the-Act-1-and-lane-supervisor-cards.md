@@ -1,10 +1,11 @@
 ---
 id: TASK-74616
 title: 'board20261216d: file the Act 1 and lane supervisor cards'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:16:00Z'
+updated_date: '2026-12-16T16:34:00Z'
 labels:
   - docs
   - chore
