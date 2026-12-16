@@ -300,7 +300,7 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | mercfieldsbot | queued | - | `internal/merc/playerrevive.go`<br>`internal/merc/playerrevive_test.go`<br>`cmd/d2bot/mercplayer.go`<br>`docs/merc-revive.md` | - |
-| apiwordsbot | queued | - | `internal/loadout/caps.go`<br>`internal/loadout/tactics.json`<br>`internal/plandata/planfacts.go` | - |
+| apiwordsbot | queued | - | `internal/loadout/caps.go`<br>`internal/loadout/tactics.json`<br>`internal/plandata/planfacts.go`<br>`internal/plandata/planfacts_test.go`<br>`internal/loadout/loadout.go`<br>`internal/loadout/words.go`<br>`internal/loadout/exec.go`<br>`internal/decide/firsts_act1.json`<br>`internal/watch/testdata/codex-sorceress.json`<br>`internal/watch/testdata/codex-paladin.json`<br>`internal/watch/testdata/proposals/sorceress-section.json`<br>`internal/watch/testdata/proposals/paladin-section.json`<br>`docs/probes/api-words-short-2026-12-16.md` | - |
 | board20261216m | in-progress | - | `backlog/tasks` | - |
 | uishotsbuild | queued | - | `tools/uishots`<br>`tools/uishots/fixtures_build.go`<br>`tools/uishots/fixtures_build_test.go` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
@@ -362,7 +362,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 40a9216e6 12-16 13:57 `Merge agent/apiwordsbot: Merge branch 'main' into apiwordsbot` (apiwordsbot)
 - 4d335e6a4 12-16 13:57 `Merge agent/uishotsbuild: Merge branch 'main' into uishotsbuild` (uishotsbuild)
+- 6a47cbd3f 12-16 13:53 `Merge branch 'main' into apiwordsbot` (-)
 - 313c748c1 12-16 13:53 `Merge branch 'main' into uishotsbuild` (-)
 - e32f15fe1 12-16 13:49 `Merge agent/board-20261216o: Merge branch 'main' into board-20261216o` (board-20261216o)
 - 105168c5c 12-16 13:49 `Merge agent/uiherofit: Merge branch 'main' into uiherofit` (uiherofit)
@@ -370,6 +372,4 @@
 - d9bc44c70 12-16 13:47 `Merge branch 'main' into uiherofit` (-)
 - 08a1e5830 12-16 13:41 `Merge agent/apibuildcur: Merge branch 'main' into apibuildcur` (apibuildcur)
 - 41952f7a9 12-16 13:41 `Merge agent/uiskills: Merge branch 'main' into uiskills` (uiskills)
-- 8ecf014c1 12-16 13:38 `Merge branch 'main' into apibuildcur` (-)
-- adff284c6 12-16 13:38 `Merge branch 'main' into uiskills` (-)
 <!-- statusgen:end -->
