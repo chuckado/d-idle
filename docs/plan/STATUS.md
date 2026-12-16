@@ -362,6 +362,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 105168c5c 12-16 13:49 `Merge agent/uiherofit: Merge branch 'main' into uiherofit` (uiherofit)
+- d9bc44c70 12-16 13:47 `Merge branch 'main' into uiherofit` (-)
 - 08a1e5830 12-16 13:41 `Merge agent/apibuildcur: Merge branch 'main' into apibuildcur` (apibuildcur)
 - 41952f7a9 12-16 13:41 `Merge agent/uiskills: Merge branch 'main' into uiskills` (uiskills)
 - 8ecf014c1 12-16 13:38 `Merge branch 'main' into apibuildcur` (-)
@@ -370,6 +372,4 @@
 - 701b11acb 12-16 13:20 `Merge agent/lanesuptty: Merge branch 'main' into lanesuptty` (lanesuptty)
 - 637a48fb5 12-16 13:20 `Merge agent/uireplaychar: Merge branch 'main' into uireplaychar` (uireplaychar)
 - 4689f6e17 12-16 13:20 `Merge agent/uibuilds: Merge branch 'main' into uibuilds` (uibuilds)
-- f4b5e58c1 12-16 13:16 `Merge branch 'main' into lanesuptty` (-)
-- 58fdef8a6 12-16 13:16 `Merge branch 'main' into uireplaychar` (-)
 <!-- statusgen:end -->
