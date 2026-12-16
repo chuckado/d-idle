@@ -1,7 +1,6 @@
 package merc
 
 import (
-	"encoding/json"
 	"errors"
 	"strconv"
 	"strings"
@@ -188,8 +187,8 @@ func TestPlayerViewCarriesNameLevelLifePctAndKind(t *testing.T) {
 			if want := map[string]int{"alive": 75, "dead": 0}[state]; *v.LifePct != want {
 				t.Errorf("%s lifePct %d want %d", state, *v.LifePct, want)
 			}
-			if b, _ := json.Marshal(v); state == "dead" && !strings.Contains(string(b), `"lifePct":0`) {
-				t.Errorf("dead merc must send lifePct 0: %s", b)
+			if state == "dead" && *v.LifePct != 0 {
+				t.Errorf("dead merc must carry lifePct 0: %d", *v.LifePct)
 			}
 		}
 		in := reviveInputs("Sorceress", 10, 9999) // alive reading 0: unread, absent
@@ -200,10 +199,7 @@ func TestPlayerViewCarriesNameLevelLifePctAndKind(t *testing.T) {
 	}
 	in := reviveInputs("Sorceress", 10, 9999)
 	in.State, in.Name, in.Kind = MercState{Known: true, LifePct: 50}, "Ghost", "Rogue Scout"
-	b, _ := json.Marshal(p.View(in))
-	for _, w := range []string{`"name"`, `"level"`, `"lifePct"`, `"kind"`} {
-		if strings.Contains(string(b), w) {
-			t.Errorf("none sends %s: %s", w, b)
-		}
+	if v := p.View(in); v.Name != "" || v.Kind != "" || v.Level != 0 || v.LifePct != nil {
+		t.Errorf("none carries fields: %+v", v)
 	}
 }

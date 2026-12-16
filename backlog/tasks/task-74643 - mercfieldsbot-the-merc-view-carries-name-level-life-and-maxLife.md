@@ -1,6 +1,6 @@
 ---
 id: TASK-74643
-title: 'mercfieldsbot: the merc view carries name, level, lifePct and kind'
+title: 'mercfieldsbot: the merc view carries name, level, lifePct and kind as Go fields (wire exposure in 74644)'
 status: Queued
 assignee:
   - credit-runner
@@ -26,8 +26,8 @@ owns:
 exclusive: []
 contracts: []
 updated_date: '2026-12-16 18:25'
-result: "merged, not verified live. /api/merc sends name, level, lifePct (pointer: 0 for a dead merc, absent when unread) and kind; U live: name may be empty, absent life reads 0"
-evidence: "go vet + go test -p 1 ./internal/merc; go test -short ./cmd/d2bot on the worker host; owns widened by cmd/d2bot/loadoutwire.go (one line: mercKindDB.Store(db) so the kind is named from the hireling table)"
+result: "merged, not verified live. Go fields only; wire exposure in 74644 (the four fields carry json:\"-\" so the api-lane merc goldens do not move). The view carries name, level, lifePct (pointer: 0 for a dead merc, absent when unread) and kind; U live: name may be empty, absent life reads 0"
+evidence: "go vet + go test -p 1 ./internal/merc; go test -short ./cmd/d2bot on the worker host; json dash on the four fields after the merge gate failed TestMercRoutesGatesAndGoldens (coordinator order); owns widened by cmd/d2bot/loadoutwire.go (one line: mercKindDB.Store(db) so the kind is named from the hireling table)"
 ---
 
 ## Description

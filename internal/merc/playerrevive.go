@@ -53,14 +53,14 @@ type PlayerRequest struct {
 type PlayerView struct {
 	Schema string `json:"schema"`
 	State  string `json:"state"` // alive, dead or none (no merc hired, or not read yet)
-	// Name, Level, LifePct and Kind are additive (card mercfieldsbot); each is left out when not read, and all are
+	// Name, Level, LifePct and Kind are Go fields only (card mercfieldsbot; json "-": wire exposure is TASK-74644); each is left out when not read, and all are
 	// left out when State is none. Name is the unit's own name (U live: may be empty). Kind is the hireling type the
 	// loadout line shows (Rogue Scout, Desert Mercenary, Iron Wolf). LifePct is a pointer so that 0 for a dead merc
 	// (sent as 0) differs from unread (absent): an alive merc reading 0 is taken as unread (U: absent stat reads 0).
-	Name    string         `json:"name,omitempty"`
-	Level   int            `json:"level,omitempty"`
-	LifePct *int           `json:"lifePct,omitempty"`
-	Kind    string         `json:"kind,omitempty"`
+	Name    string         `json:"-"`
+	Level   int            `json:"-"`
+	LifePct *int           `json:"-"`
+	Kind    string         `json:"-"`
 	Price   int            `json:"price"`
 	Gold    int            `json:"gold"`
 	Need    int            `json:"need"` // the policy's bar: price x the revive multiple plus the revive reserve
