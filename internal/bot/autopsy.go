@@ -52,10 +52,12 @@ type Autopsy struct {
 	State         string       `json:"state"`        // what the bot was doing: traveling, clearing, ...
 	Activity      string       `json:"activity,omitempty"`
 	Goal          string       `json:"goal,omitempty"`
-	SafetyLatMs   *int         `json:"safetyLatMs,omitempty"` // ms from the last safety verdict to its input, when one was sent in the trail window (safetylat.go)
-	LastSafety    string       `json:"lastSafety,omitempty"`  // last survival action decided in the minute before (none = never)
-	PotionsDrunk  int          `json:"potionsDrunk"`          // in the trail window
-	DamagePer5s   []int        `json:"damagePer5s,omitempty"` // life percent lost per 5 s, oldest first
+	SafetyLatMs   *int         `json:"safetyLatMs,omitempty"`  // ms from the last safety verdict to its input, when one was sent in the trail window (safetylat.go)
+	LastSafety    string       `json:"lastSafety,omitempty"`   // last survival action decided in the minute before (none = never)
+	PotionsDrunk  int          `json:"potionsDrunk"`           // in the trail window
+	LifeTrail10s  string       `json:"lifeTrail10s,omitempty"` // life percent per second for the last 10 s, oldest first, as secBefore:pct (card escapelog)
+	PotionTiers   string       `json:"potionTiers,omitempty"`  // potions drunk in the last 60 s, newest first, as kind:tN@secBefore (card escapelog)
+	DamagePer5s   []int        `json:"damagePer5s,omitempty"`  // life percent lost per 5 s, oldest first
 	Trail         []TrailPoint `json:"trail,omitempty"`
 	Kit           Kit          `json:"kit"`
 	LostXP        int64        `json:"lostXP,omitempty"`
@@ -111,6 +113,7 @@ type PortalNote struct {
 type fighterDiag interface {
 	LastPortalCast() combat.PortalCast
 	RecentCasts(window time.Duration) (int, map[int]int)
+	RecentDrinks(window time.Duration) []combat.Drink
 }
 
 type trailStamp struct {
@@ -197,6 +200,20 @@ func lifeBefore(trail []trailStamp, now time.Time, secs int) int {
 	return -1
 }
 
+// lifeTrailOf formats the trail samples within window before now as "secBefore:pct", oldest first.
+func lifeTrailOf(trail []trailStamp, now time.Time, window time.Duration) string {
+	var b strings.Builder
+	for _, t := range trail {
+		if d := now.Sub(t.at); d <= window {
+			if b.Len() > 0 {
+				b.WriteByte(',')
+			}
+			fmt.Fprintf(&b, "%d:%d", int(d.Round(time.Second)/time.Second), t.life)
+		}
+	}
+	return b.String()
+}
+
 // buildAutopsy assembles the post-mortem from the trail and the last living snapshot. Called with obMu held.
 func (r *Runner) buildAutopsy(p *d2.Player, a aliveInfo, now time.Time) *Autopsy {
 	o := &r.ob
@@ -239,6 +256,10 @@ func (r *Runner) buildAutopsy(p *d2.Player, a aliveInfo, now time.Time) *Autopsy
 	au.PotionsDrunk60s = au.PotionsDrunk
 	r.fillRouteFacts(au, a, now)
 	au.Life10s, au.Life5s, au.Life1s = lifeBefore(o.trail, now, 10), lifeBefore(o.trail, now, 5), lifeBefore(o.trail, now, 1)
+	au.LifeTrail10s = lifeTrailOf(o.trail, now, 10*time.Second)
+	if d, ok := r.d.Fighter.(fighterDiag); ok {
+		au.PotionTiers = combat.DrinkTiers(d.RecentDrinks(trailWindow), now)
+	}
 	au.Bug = au.BeltHP >= 1 && au.PotionsDrunk60s == 0
 	// damage per 5 s window, oldest first
 	for lo := 0; lo < len(o.trail); {

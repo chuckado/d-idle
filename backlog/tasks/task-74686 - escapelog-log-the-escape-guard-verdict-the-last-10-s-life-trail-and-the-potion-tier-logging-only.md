@@ -21,11 +21,12 @@ owns:
   - "internal/combat/safety.go"
   - "internal/combat/safety_test.go"
   - "internal/combat/castguard_test.go"
-  - "internal/bot/loop.go"
   - "internal/bot/autopsy.go"
   - "internal/bot/autopsy_test.go"
   - "internal/bot/observe.go"
-  - "docs/probes/deathsum-2026-12-16.md"
+  - "internal/combat/fighter.go"
+  - "internal/combat/reflex.go"
+  - "internal/combat/escapelog.go"
 exclusive: []
 contracts: []
 ---

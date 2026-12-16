@@ -84,6 +84,7 @@ type Fighter struct {
 	mercWatchOff  atomic.Bool                   // a boss run turned the merc-down leave rule off (SetMercWatch, boss.Script.MercWatchOff)
 	sendMu        sync.Mutex                    // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
+	drinks        []Drink    // the last few drinks with their tier (escapelog.go, dmu)
 	heal          healEffect // the healing potion still working (potioneffect.go)
 	manaChickenAt time.Time  // last chicken caused by the mana-burn watch (hard.go)
 	lastCast      time.Time
@@ -354,6 +355,7 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 	if (a == TownPortal || a == SafetyNone) && f.refillWanted(snap, in) {
 		a = DrinkLife
 	}
+	f.noteEscapeBlocked(in, a, snap)
 	if why := drinkSkipReason(in, a); why != "" {
 		f.noteDrinkSkip(why, in)
 	}
