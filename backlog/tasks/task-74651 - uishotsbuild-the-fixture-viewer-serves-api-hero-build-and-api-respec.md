@@ -1,7 +1,7 @@
 ---
 id: TASK-74651
 title: 'uishotsbuild: the fixture viewer serves /api/hero/build and /api/respec'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:04:00Z'
@@ -21,6 +21,7 @@ owns:
   - "tools/uishots"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 18:47'
 ---
 
 ## Description

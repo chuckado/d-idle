@@ -300,7 +300,9 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | mercfieldsbot | queued | - | `internal/merc/playerrevive.go`<br>`internal/merc/playerrevive_test.go`<br>`cmd/d2bot/mercplayer.go`<br>`docs/merc-revive.md` | - |
+| apiwordsbot | queued | - | `internal/loadout/caps.go`<br>`internal/loadout/tactics.json`<br>`internal/plandata/planfacts.go` | - |
 | board20261216m | in-progress | - | `backlog/tasks` | - |
+| uishotsbuild | queued | - | `tools/uishots` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
 | lanesuptty | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | lanesupreset | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |

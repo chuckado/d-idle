@@ -1,7 +1,7 @@
 ---
 id: TASK-74647
 title: 'apiwordsbot: short one-line text for the loadout ceiling and problem, the plan facts youWillSee and the codex recent tip (bot-lane text behind the wire)'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:02:00Z'
@@ -23,6 +23,7 @@ owns:
   - "internal/plandata/planfacts.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 18:47'
 ---
 
 ## Description

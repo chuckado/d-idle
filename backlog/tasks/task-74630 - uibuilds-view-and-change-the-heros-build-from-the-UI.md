@@ -1,10 +1,11 @@
 ---
 id: TASK-74630
 title: 'uibuilds: view and change the hero''s build from the UI'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:49:00Z'
+updated_date: '2026-12-16T18:47:00Z'
 labels:
   - watch
   - feature
