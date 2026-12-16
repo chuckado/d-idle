@@ -346,6 +346,7 @@ docs/liveruns-checks.md  pro-runner  durielhp
 docs/merc-revive.md  credit-runner  mercplayer
 docs/merc-wire.md  credit-runner  mercplayer
 docs/nav-transitions.md  credit-runner  navexec
+docs/official-rows.md  credit-runner  officiallabel
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin

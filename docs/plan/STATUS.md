@@ -300,6 +300,7 @@
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
+| officiallabel | in-progress | - | `docs/official-rows.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -357,6 +358,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6ce7a6e2a 12-16 09:17 `Merge agent/officiallabel: officiallabel: official.label blank by design for non-official rows` (officiallabel)
 - f8221d7e9 12-16 02:18 `Merge agent/portalsupply2: portalsupply2: evidence wording` (portalsupply2)
 - ce185f8b9 12-16 01:36 `Merge agent/portalprobe: portalprobe: fill controls line` (portalprobe)
 - cfccf71c2 12-16 00:11 `Merge agent/runlabelblank: Merge branch 'main' into runlabelblank` (runlabelblank)
@@ -366,5 +368,4 @@
 - eef0326b5 12-15 23:54 `Merge branch 'main' into runnerlaunchd` (-)
 - a264116b0 12-15 23:36 `Merge agent/backlogexempt: Merge branch 'main' into backlogexempt` (backlogexempt)
 - 4b74a15d3 12-15 23:35 `Merge branch 'main' into backlogexempt` (-)
-- 3f0cc0113 12-15 23:35 `Merge agent/ffmpegcomment: Merge branch 'main' into ffmpegcomment` (ffmpegcomment)
 <!-- statusgen:end -->
