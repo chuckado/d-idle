@@ -7,6 +7,7 @@ import (
 
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/merc"
 	"d2lod-bot/internal/watch"
 )
@@ -49,6 +50,9 @@ func (w *mercWire) snap() *d2.Snapshot {
 	return last
 }
 
+// mercKindDB is the item and hireling tables, set by wireLoadout, so the view names the merc's kind like the loadout line.
+var mercKindDB atomic.Pointer[data.DB]
+
 // playerInputs are the facts of the revive decision, read from the same places as reviveStep.
 func (w *mercWire) playerInputs() (merc.Inputs, bool) {
 	s := w.snap()
@@ -65,7 +69,10 @@ func (w *mercWire) playerInputs() (merc.Inputs, bool) {
 	w.mu.Unlock()
 	in := merc.Inputs{State: st, Ctx: c, Quote: quote}
 	if u := d2.FindMerc(s); u.Present {
-		in.Name = u.Name // the same source as the loadout line; life stays unread (only a percent exists)
+		in.Name = u.Name // the same source as the loadout line
+	}
+	if lm := loadoutMerc(s, mercKindDB.Load()); lm != nil {
+		in.Kind = lm.Type // the hireling type name, as the loadout line shows it; empty without tables
 	}
 	return in, true
 }

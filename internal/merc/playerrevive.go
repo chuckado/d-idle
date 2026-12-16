@@ -53,13 +53,14 @@ type PlayerRequest struct {
 type PlayerView struct {
 	Schema string `json:"schema"`
 	State  string `json:"state"` // alive, dead or none (no merc hired, or not read yet)
-	// Name, Level, Life and MaxLife are additive (card mercfieldsbot); each is left out when not read. Name is the unit's
-	// own name (U live: it may be empty, the page then shows the kind it already knows). Life and MaxLife stay out until a
-	// reading carries absolute life (U: today only a percent is read, MercState.LifePct).
+	// Name, Level, LifePct and Kind are additive (card mercfieldsbot); each is left out when not read, and all are
+	// left out when State is none. Name is the unit's own name (U live: may be empty). Kind is the hireling type the
+	// loadout line shows (Rogue Scout, Desert Mercenary, Iron Wolf). LifePct is a pointer so that 0 for a dead merc
+	// (sent as 0) differs from unread (absent): an alive merc reading 0 is taken as unread (U: absent stat reads 0).
 	Name    string         `json:"name,omitempty"`
 	Level   int            `json:"level,omitempty"`
-	Life    int            `json:"life,omitempty"`
-	MaxLife int            `json:"maxLife,omitempty"`
+	LifePct *int           `json:"lifePct,omitempty"`
+	Kind    string         `json:"kind,omitempty"`
 	Price   int            `json:"price"`
 	Gold    int            `json:"gold"`
 	Need    int            `json:"need"` // the policy's bar: price x the revive multiple plus the revive reserve
@@ -95,9 +96,8 @@ type Inputs struct {
 	State MercState
 	Ctx   Ctx
 	Quote int // the real revive quote when one was read, else 0 (the formula estimate)
-	// Name, Life and MaxLife are shown on the view as read; 0 or "" means not read.
-	Name          string
-	Life, MaxLife int
+	// Name and Kind are shown on the view as read; "" means not read.
+	Name, Kind string
 }
 
 // verdict says whether a revive could start now and, when not, the reason for the button.
@@ -143,9 +143,9 @@ func (p *PlayerRevive) View(in Inputs) PlayerView {
 	ok, price, need, why := verdict(in)
 	v := PlayerView{Schema: ViewSchema, State: stateWord(in.State), Price: price, Gold: in.Ctx.Gold, Need: need}
 	if v.State != "none" {
-		v.Name, v.Level = in.Name, max(in.State.Level, 0)
-		if in.MaxLife > 0 && in.Life >= 0 && in.Life <= in.MaxLife {
-			v.Life, v.MaxLife = in.Life, in.MaxLife
+		v.Name, v.Kind, v.Level = in.Name, in.Kind, max(in.State.Level, 0)
+		if pct := min(max(in.State.LifePct, 0), 100); !in.State.Alive || pct > 0 {
+			v.LifePct = &pct
 		}
 	}
 	p.mu.Lock()

@@ -169,34 +169,41 @@ func TestPlayerReviveCancelPostponeAndNoCooldownForGold(t *testing.T) {
 	}
 }
 
-func TestPlayerViewCarriesNameLevelAndLife(t *testing.T) {
+func TestPlayerViewCarriesNameLevelLifePctAndKind(t *testing.T) {
 	p, _ := newPR()
 	for _, k := range []struct {
-		name  string
-		class int
-	}{{"Greiz", ClassRogue}, {"Pratham", ClassDesert}, {"Kaelan", ClassIronWolf}} {
+		name, kind string
+		class      int
+	}{{"Greiz", "Rogue Scout", ClassRogue}, {"Pratham", "Desert Mercenary", ClassDesert}, {"Kaelan", "Iron Wolf", ClassIronWolf}} {
 		for state, st := range map[string]MercState{
-			"alive": {Known: true, Owned: true, Alive: true, Level: 12, Class: k.class},
+			"alive": {Known: true, Owned: true, Alive: true, Level: 12, Class: k.class, LifePct: 75},
 			"dead":  {Known: true, Owned: true, Level: 12, Class: k.class},
 		} {
 			in := reviveInputs("Sorceress", 10, 9999)
-			in.State, in.Name = st, k.name
-			in.Life, in.MaxLife = 150, 200
+			in.State, in.Name, in.Kind = st, k.name, k.kind
 			v := p.View(in)
-			if v.State != state || v.Name != k.name || v.Level != 12 || v.Life != 150 || v.MaxLife != 200 {
-				t.Errorf("%d %s: %+v", k.class, state, v)
+			if v.State != state || v.Name != k.name || v.Kind != k.kind || v.Level != 12 || v.LifePct == nil {
+				t.Fatalf("%d %s: %+v", k.class, state, v)
 			}
-			in.Life, in.MaxLife = 0, 0 // not read: left out
-			if v = p.View(in); v.Life != 0 || v.MaxLife != 0 || v.Name != k.name {
-				t.Errorf("%d %s unread life: %+v", k.class, state, v)
+			if want := map[string]int{"alive": 75, "dead": 0}[state]; *v.LifePct != want {
+				t.Errorf("%s lifePct %d want %d", state, *v.LifePct, want)
 			}
+			if b, _ := json.Marshal(v); state == "dead" && !strings.Contains(string(b), `"lifePct":0`) {
+				t.Errorf("dead merc must send lifePct 0: %s", b)
+			}
+		}
+		in := reviveInputs("Sorceress", 10, 9999) // alive reading 0: unread, absent
+		in.State = MercState{Known: true, Owned: true, Alive: true, Level: 12, Class: k.class}
+		if v := p.View(in); v.LifePct != nil {
+			t.Errorf("unread life sent: %d", *v.LifePct)
 		}
 	}
 	in := reviveInputs("Sorceress", 10, 9999)
-	in.State, in.Name = MercState{Known: true}, "Ghost"
-	v := p.View(in)
-	b, _ := json.Marshal(v)
-	if v.Name != "" || v.Level != 0 || strings.Contains(string(b), `"name"`) || strings.Contains(string(b), `"life"`) {
-		t.Errorf("none: %s", b)
+	in.State, in.Name, in.Kind = MercState{Known: true, LifePct: 50}, "Ghost", "Rogue Scout"
+	b, _ := json.Marshal(p.View(in))
+	for _, w := range []string{`"name"`, `"level"`, `"lifePct"`, `"kind"`} {
+		if strings.Contains(string(b), w) {
+			t.Errorf("none sends %s: %s", w, b)
+		}
 	}
 }
