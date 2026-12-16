@@ -119,6 +119,24 @@ func TestFinishOfficialRecord(t *testing.T) {
 	}
 }
 
+func TestFinishOfficialNonOfficialRow(t *testing.T) {
+	row := scenario.Scenario{ID: "level.fresh-x", Budget: scenario.Budget{StopOn: scenario.StopOnBossKilled}}
+	r := scenario.Result{Status: scenario.Green, Basis: &scenario.RunBasis{OnMain: true}}
+	finishOfficial(&r, row, officialLabel{}, 0)
+	o := r.Official
+	if o.Label != "" || !o.CodeOnMain || !strings.Contains(o.Why, "ledger run_label") {
+		t.Errorf("non-official row: %+v", o)
+	}
+	if scenario.OfficialAxis(r) != "" {
+		t.Errorf("a non-official row has no official axis: %q", scenario.OfficialAxis(r))
+	}
+	r2 := scenario.Result{Status: scenario.Green, Basis: &scenario.RunBasis{OnMain: false}}
+	finishOfficial(&r2, row, officialLabel{}, 0)
+	if r2.Official.CodeOnMain {
+		t.Errorf("off-main basis must stay false: %+v", r2.Official)
+	}
+}
+
 func ks(boss string) *killStop { return newKillStop(boss, 90) }
 
 func TestKillStopVirtualGrace(t *testing.T) {

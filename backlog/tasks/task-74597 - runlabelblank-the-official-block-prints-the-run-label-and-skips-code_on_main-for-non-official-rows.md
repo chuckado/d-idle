@@ -24,6 +24,8 @@ owns:
   - "tools/provingground/andyrecert_test.py"
 exclusive: []
 contracts: []
+result: 'Tested offline, NOT verified live. Shape of results.json unchanged (OfficialRecord is in internal/scenario, not owned, so code_on_main cannot be omitted). For a non-official stop_on row the official block now has label blank (official axis empty, correct), code_on_main taken from label_basis.on_main, and why names the ledger run_label. andyrecert.py prints run_label and writes after start per seed. Consumers: only docs/official-rows.md and two probe docs mention the fields; no code reads them.'
+evidence: 'go vet and go test -p 1 ./cmd/d2scenario ok; GOOS=windows go vet ok; andyrecert_test.py ok'
 ---
 
 ## Description
@@ -34,6 +36,6 @@ Why: on seed 6102 (the only earned Andariel kill) results.json showed official.l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 cmd/d2scenario/official.go: for a non-official row the official block either carries the real run_label or omits label and code_on_main (a documented choice), tools/provingground/andyrecert.py prints run_label and writes-after-start per seed in its summary; a test in cmd/d2scenario covers an official row and a non-official row; tested offline, NOT verified live
-- [ ] #2 go vet and go test ./cmd/d2scenario -p 1 pass; gofmt clean; tools/preflight-local.sh last line pasted; result lists exactly what changed in the results.json shape (a consumer check: grep for readers of official.label and code_on_main in tools/ and docs/)
+- [x] #1 cmd/d2scenario/official.go: for a non-official row the official block either carries the real run_label or omits label and code_on_main (a documented choice), tools/provingground/andyrecert.py prints run_label and writes-after-start per seed in its summary; a test in cmd/d2scenario covers an official row and a non-official row; tested offline, NOT verified live
+- [x] #2 go vet and go test ./cmd/d2scenario -p 1 pass; gofmt clean; tools/preflight-local.sh last line pasted; result lists exactly what changed in the results.json shape (a consumer check: grep for readers of official.label and code_on_main in tools/ and docs/)
 <!-- AC:END -->
