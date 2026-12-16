@@ -36,19 +36,24 @@ class AwayPanel extends StatelessWidget {
         label: 'Since you left. ${heads.join(' ')}',
         children: [
           const Heading('Since you left'),
-          for (final h in heads) Line(h),
+          // One headline (deaths come first); the others sit behind the expand control.
+          if (heads.isNotEmpty) Line(heads.first),
           if (v.records.isNotEmpty)
             for (final r in v.records) _PostMortem(r)
           else if (v.deathNotes.isNotEmpty)
             Line(v.deathNotes.first, dim: true, small: true),
-          if (v.trips.isNotEmpty || v.gaps.isNotEmpty)
+          if (v.trips.isNotEmpty || v.gaps.isNotEmpty || heads.length > 1)
             Disclosure(
-              label: 'Timeline (${v.trips.length} trips)',
+              label: v.trips.isEmpty
+                  ? 'More'
+                  : 'Timeline (${v.trips.length} trips)',
               child: Padding(
                 padding: EdgeInsets.only(left: t.space('x3')),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    for (final h in heads.skip(1))
+                      Line(h, dim: true, small: true),
                     for (final tr in v.trips) Line(_trip(tr), small: true),
                     for (final d in v.deathNotes.skip(1))
                       Line(d, dim: true, small: true),

@@ -88,8 +88,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('2 of 37 Act 1 entries'), findsOneWidget);
-    expect(find.text('Bishibosh'), findsOneWidget);
-    expect(find.text('Fight it (default)'), findsOneWidget);
+    expect(find.text('Bishibosh: Fight it'), findsOneWidget);
   });
 
   testWidgets('Hero: loading, error and empty codex', (tester) async {

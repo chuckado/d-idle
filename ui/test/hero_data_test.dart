@@ -38,23 +38,40 @@ void main() {
       t,
       SingleChildScrollView(child: HeroSheet(raw: fx('hero_real'))),
     );
-    expect(
-      find.text('Pgboardsmsp11  -  Paladin, level 17, normal'),
-      findsOneWidget,
-    );
-    expect(
-      find.text('16.3% to the next level, 37162 experience per hour'),
-      findsOneWidget,
-    );
-    expect(find.text('Gold 3000, stash 201'), findsOneWidget);
+    expect(find.text('Pgboardsmsp11'), findsOneWidget);
+    expect(find.text('Paladin   Level 17   normal'), findsOneWidget);
+    expect(find.text('37162 xp/h'), findsOneWidget);
+    // The game's labels and values, one pair each.
+    for (final (l, v) in [
+      ('Experience', '286474'),
+      ('Next Level', '344008'),
+      ('Strength', '52'),
+      ('Dexterity', '21'),
+      ('Vitality', '77'),
+      ('Energy', '15'),
+      ('Defense', '10'),
+      ('Damage', '2-7'),
+      ('Life', '84/211'),
+      ('Mana', '0/15'),
+      ('Fire', '0'),
+      ('Lightning', '0'),
+      ('Gold', '3000'),
+      ('Stash', '201'),
+    ]) {
+      final row = find.ancestor(of: find.text(l), matching: find.byType(Row));
+      expect(
+        find.descendant(of: row.first, matching: find.text(v)),
+        findsWidgets,
+        reason: '$l $v',
+      );
+    }
     expect(find.text('Walking to Cathedral'), findsOneWidget);
-    expect(find.text('Str 52   Dex 21   Vit 77   Energy 15'), findsOneWidget);
-    expect(
-      find.text('Resist fire 0  cold 0  lightning 0  poison 0'),
-      findsOneWidget,
-    );
-    expect(find.text('Defense 10   Damage 2-7'), findsOneWidget);
     expect(find.text('Paladin Hammerdin'), findsOneWidget);
+    // The explanation sentences and the milestones sit behind expand controls.
+    expect(find.textContaining('that is where the plan'), findsNothing);
+    expect(find.textContaining('Around level 12'), findsNothing);
+    await t.tap(find.text('[+] About this build'));
+    await t.pump();
     expect(find.textContaining('Level 12: Around level 12'), findsOneWidget);
   });
 
@@ -80,22 +97,17 @@ void main() {
         },
       ),
     );
-    expect(find.text('experience rate building up'), findsOneWidget);
-    expect(find.text('Gold not read yet'), findsOneWidget);
-    expect(
-      find.text('Resist fire 0  cold -10  lightning 0  poison 0'),
-      findsOneWidget,
-    );
-    expect(
-      find.text('Order: Kill Andariel, 0% of the time gone, 0 kills'),
-      findsOneWidget,
-    );
-    expect(find.text('Explored 3 of 40 (7%, moves on at 80%)'), findsOneWidget);
+    // Not read: left out, no sentence about it. A real 0 and a negative resist stay.
+    expect(find.text('Gold'), findsNothing);
+    expect(find.textContaining('xp/h'), findsNothing);
+    expect(find.text('-10'), findsOneWidget);
+    expect(find.text('Order: Kill Andariel (0%, 0 kills)'), findsOneWidget);
+    expect(find.text('Explored 3 of 40 (7%)'), findsOneWidget);
   });
 
-  testWidgets('hero sheet: no stats block says so', (t) async {
+  testWidgets('hero sheet: no stats block shows no stat rows', (t) async {
     await pump(t, HeroSheet(raw: {'known': true, 'stats': null}));
-    expect(find.text('Not read from the game yet.'), findsOneWidget);
+    expect(find.text('Strength'), findsNothing);
   });
 
   testWidgets('Hero section adds the sheet only for a known hero', (t) async {

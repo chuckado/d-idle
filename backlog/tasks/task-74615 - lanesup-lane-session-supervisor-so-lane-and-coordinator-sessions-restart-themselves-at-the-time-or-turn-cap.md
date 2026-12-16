@@ -1,10 +1,13 @@
 ---
 id: TASK-74615
-title: 'lanesup: lane session supervisor so lane and coordinator sessions restart themselves at the time or turn cap'
-status: To Do
+title: >-
+  lanesup: lane session supervisor so lane and coordinator sessions restart
+  themselves at the time or turn cap
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:15:00Z'
+updated_date: '2026-12-16T17:14:00Z'
 labels:
   - ops
   - chore

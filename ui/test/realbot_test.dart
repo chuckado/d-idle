@@ -42,7 +42,7 @@ void main() {
       );
     await pump(tester, HeroPanel(model: m));
     expect(find.text('Walking to Cathedral'), findsOneWidget);
-    expect(find.text('Gold 3000  -  stash 201  -  deaths 0'), findsOneWidget);
+    expect(find.text('Gold 3000   Stash 201   Deaths 0'), findsOneWidget);
     expect(find.text('- Den of Evil is ready: Start'), findsOneWidget);
   });
 

@@ -81,7 +81,7 @@ The project supports several builds and classes (user direction 2026-11-01; `doc
 - Drills, soaks and simulators take the class and build as parameters; resolve skill ids by name from the character, never by a numeric literal.
 
 ## Freeze (owner, 2026-12-14; lifted only by the owner)
-No new Act 3 to 5 quest chains. No third class (the Barbarian 0.1.9 card included). No more cheated Act 2 drills as progress evidence. No new video or codec work (CPU fixes of the existing video view are gate fixes, not codec work). No non-blocker UI polish. No verification-of-verification docs. Decomp and upstream run in their own lane, outside the coordinator's queue. When idle, work the Verify column and the earned Act 1 cards.
+No new Act 3 to 5 quest chains. No third class (the Barbarian 0.1.9 card included). No more cheated Act 2 drills as progress evidence. No new video or codec work (CPU fixes of the existing video view are gate fixes, not codec work). UI polish and UI work that needs additive wire changes is allowed again (owner, 2026-12-16; docs/decisions.md, line of that date): ui lane only, bot work wins ties. No verification-of-verification docs. Decomp and upstream run in their own lane, outside the coordinator's queue. When idle, work the Verify column and the earned Act 1 cards.
 ## Memory limits
 - On a small box do not run whole-repo `go test ./...`, `go vet ./...` or `-race` builds; run them on the worker host. Per-package tests with `-p 1` are fine.
 
