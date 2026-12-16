@@ -58,6 +58,32 @@ type BuildDesk interface {
 	SetAutoSpend(on bool, rev int) points.Reply
 }
 
+// buildViewOut is GET /api/hero/build: the desk's view plus planId and planName in state (additive, card apibuildcur).
+// The outer State shadows the embedded one in the JSON, so every old path stays where it was.
+type buildViewOut struct {
+	points.BuildView
+	State buildStateOut `json:"state"`
+}
+
+type buildStateOut struct {
+	points.BuildState
+	// PlanID is the plan table the hero follows (what POST /api/hero/build takes); empty when the hero has none or the app
+	// chose the class default for it (state.source "default"). PlanName is that plan's name in words (road.plan).
+	PlanID   string `json:"planId"`
+	PlanName string `json:"planName"`
+}
+
+func withPlanID(v points.BuildView) buildViewOut {
+	o := buildViewOut{BuildView: v, State: buildStateOut{BuildState: v.State}}
+	if v.State.Build != "" && v.State.Source != "default" {
+		o.State.PlanID = v.State.Build
+		if v.Road != nil {
+			o.State.PlanName = v.Road.Plan
+		}
+	}
+	return o
+}
+
 // PointsDesk is what the routes need from the points service (points.Desk).
 type PointsDesk interface {
 	View(ctx context.Context) points.Sheet
@@ -106,7 +132,7 @@ func (a *PointsAPI) Handler() http.Handler {
 				writeJSON(w, 200, det)
 				return
 			}
-			writeJSON(w, 200, bd.BuildView())
+			writeJSON(w, 200, withPlanID(bd.BuildView()))
 			return
 		case "/watch/points":
 			pactHdr(w, "text/html; charset=utf-8")
