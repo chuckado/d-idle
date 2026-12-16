@@ -1142,7 +1142,6 @@ ui/lib/data/client.dart  credit-runner  uiqueryfix
 ui/lib/data/connection.dart  credit-runner  uirc
 ui/lib/data/token.dart  credit-runner  uirc
 ui/lib/effects/glow.dart  credit-runner  fwvault
-ui/lib/layout/panel_zoom.dart  credit-runner  uiresp6
 ui/lib/live/action_api.dart  credit-runner  flactions
 ui/lib/live/live_api.dart  credit-runner  flactions
 ui/lib/live/live_view_model.dart  credit-runner  flactions
@@ -1160,15 +1159,11 @@ ui/lib/panels/vault.dart  credit-runner  uiresp4
 ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
-ui/lib/settings  credit-runner  uiresp7
 ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/video_model.dart  credit-runner  livegame
 ui/lib/theme/tokens.json  credit-runner  uiresp4
-ui/lib/theme/tokens.json  credit-runner  uiresp7
-ui/linux/runner  credit-runner  uiresp8
 ui/macos/  credit-runner  uirc
-ui/macos/Runner  credit-runner  uiresp8
 ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uirc
@@ -1195,7 +1190,6 @@ ui/test/goldens/macos/vault_loading.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tabs_grid.png  credit-runner  uiresp4
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  uiresp4
-ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  uivaultgold
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_view_test.dart  credit-runner  livegame
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
@@ -1208,7 +1202,6 @@ ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/tripwire_test.dart  credit-runner  uitrip
 ui/test/uiresp4_vault_test.dart  credit-runner  uiresp4
 ui/test/vault_golden_test.dart  credit-runner  fwvault
-ui/test/vault_golden_test.dart  credit-runner  uivaultgold
 ui/test/video_panel_test.dart  credit-runner  livegame
 ui/tools  credit-runner  uiresp9
 ui/tools  credit-runner  uiwindow

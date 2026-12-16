@@ -1,7 +1,7 @@
 ---
 id: TASK-74677
 title: 'skillswirenames: cmd/d2bot/skillswire.go sets Tables.TabKeys and calls CheckTabs so the live /api/skills carries tab names'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:29:00Z'
@@ -22,6 +22,7 @@ owns:
   - "cmd/d2bot/skillswire_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 20:55'
 ---
 
 ## Description

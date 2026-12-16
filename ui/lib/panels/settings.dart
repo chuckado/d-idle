@@ -12,6 +12,7 @@ import 'package:flutter/widgets.dart';
 import '../data/client.dart';
 import '../data/errors.dart';
 import '../data/session.dart';
+import '../theme/density.dart';
 import '../theme/tokens.dart';
 import 'section_bits.dart';
 
@@ -448,6 +449,7 @@ class _SettingsPanelState extends State<SettingsPanel> {
             ],
             if (m.automations != null && m.automations!.isNotEmpty)
               ..._automation(t),
+            ..._display(t),
             ..._config(t),
             ..._about(t),
           ],
@@ -583,6 +585,42 @@ class _SettingsPanelState extends State<SettingsPanel> {
       style: TextStyle(color: t.color('textDim'), fontSize: t.type('small')),
     ),
   ];
+
+  /// Spacing: Automatic follows the window size. Local to this machine; shown only where the app provides the choice.
+  List<Widget> _display(Tokens t) {
+    final pref = DensityPrefScope.maybeOf(context);
+    if (pref == null) return const [];
+    return [
+      _head('Display', t),
+      Padding(
+        padding: EdgeInsets.symmetric(vertical: t.space('x1')),
+        child: Wrap(
+          spacing: t.space('x2'),
+          runSpacing: t.space('x2'),
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            SizedBox(
+              width: 190,
+              child: Text(
+                'Spacing',
+                style: TextStyle(
+                  color: t.color('textDim'),
+                  fontSize: t.type('body'),
+                ),
+              ),
+            ),
+            for (final c in DensityChoice.values)
+              _Btn(
+                pref.choice == c ? '${c.label} (on)' : c.label,
+                t,
+                pref.choice == c ? null : () => pref.choice = c,
+                key: ValueKey('density-${c.name}'),
+              ),
+          ],
+        ),
+      ),
+    ];
+  }
 
   List<Widget> _config(Tokens t) {
     final c = m.config!;
