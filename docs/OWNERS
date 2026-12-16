@@ -139,6 +139,8 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/tasks  credit-runner  board20261216t
+backlog/tasks  credit-runner  board20261216v
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -1134,7 +1136,6 @@ ui/  credit-runner  uislice
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
 ui/lib/app.dart  credit-runner  flactions
-ui/lib/app.dart  credit-runner  uiresp5
 ui/lib/app.dart  credit-runner  uiwindow
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
@@ -1150,25 +1151,20 @@ ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
-ui/lib/panels/hero_panel.dart  credit-runner  uiresp3
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
-ui/lib/panels/live.dart  credit-runner  uiresp3
 ui/lib/panels/quests.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uinotice
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/vault.dart  credit-runner  uiresp4
 ui/lib/panels/video_panel.dart  credit-runner  livegame
-ui/lib/panels/video_panel.dart  credit-runner  uiresp5
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
-ui/lib/settings  credit-runner  uiresp7
 ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/video_model.dart  credit-runner  livegame
 ui/lib/theme/tokens.json  credit-runner  uiresp4
-ui/lib/theme/tokens.json  credit-runner  uiresp7
 ui/linux/runner  credit-runner  uiresp8
 ui/macos/  credit-runner  uirc
 ui/macos/Runner  credit-runner  uiresp8
@@ -1185,14 +1181,10 @@ ui/test/fixtures/vault_item_tipview.json  credit-runner  fwvault
 ui/test/golden_guard.dart  credit-runner  goldenslinux
 ui/test/goldens/  credit-runner  flactions
 ui/test/goldens/linux  credit-runner  goldenslinux
-ui/test/goldens/linux/hero_panel.png  credit-runner  uiresp3
-ui/test/goldens/linux/shell_wide_1600.png  credit-runner  uiresp3
 ui/test/goldens/linux/vault_  credit-runner  fwvault
 ui/test/goldens/linux/vault_grid.png  credit-runner  uiresp4
 ui/test/goldens/linux/vault_tabs_grid.png  credit-runner  uiresp4
 ui/test/goldens/linux/vault_tooltip_rare.png  credit-runner  uiresp4
-ui/test/goldens/macos/hero_panel.png  credit-runner  uiresp3
-ui/test/goldens/macos/shell_wide_1600.png  credit-runner  uiresp3
 ui/test/goldens/macos/vault_  credit-runner  fwvault
 ui/test/goldens/macos/vault_empty.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_error.png  credit-runner  fwvault
@@ -1202,7 +1194,6 @@ ui/test/goldens/macos/vault_loading.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tabs_grid.png  credit-runner  uiresp4
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  uiresp4
-ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  uivaultgold
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_view_test.dart  credit-runner  livegame
 ui/test/probe_scale_test.dart  credit-runner  tripprobe
@@ -1213,10 +1204,8 @@ ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  uinotice
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/test/tripwire_test.dart  credit-runner  uitrip
-ui/test/uiresp3_widths_test.dart  credit-runner  uiresp3
 ui/test/uiresp4_vault_test.dart  credit-runner  uiresp4
 ui/test/vault_golden_test.dart  credit-runner  fwvault
-ui/test/vault_golden_test.dart  credit-runner  uivaultgold
 ui/test/video_panel_test.dart  credit-runner  livegame
 ui/tools  credit-runner  uiresp9
 ui/tools  credit-runner  uiwindow
