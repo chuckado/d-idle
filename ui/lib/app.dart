@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 
+import 'art/art_cache.dart';
 import 'data/client.dart';
 import 'data/connection.dart';
 import 'data/session.dart';
@@ -118,6 +119,9 @@ class Services {
   final Session session;
   final LiveModel live;
   final LiveViewModel liveVm;
+
+  /// Game art from the bot, shared by the sections that draw it (Hero); one cache for the window.
+  late ArtCache art = ArtCache(HttpArtSource(api));
 
   /// The About row text; main passes `AboutInfo.load().line`, tests keep the default.
   String aboutLine = 'd.idle window (development build)';
@@ -446,6 +450,7 @@ Widget _heroSection(Services sv) {
     loadout: sv.loadout,
     codex: sv.codex,
     live: sv.live,
+    art: sv.art,
     top: merc == null ? null : MercBar(model: merc),
   );
 }
