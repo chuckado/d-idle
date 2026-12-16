@@ -69,6 +69,9 @@ void main() {
     await t.pump();
     await t.pump();
     expect(a.sent, ['/api/merc/claim']);
+    expect(find.textContaining('Blood Raven'), findsNothing);
+    await t.tap(find.byKey(const ValueKey('merc-why-toggle')));
+    await t.pump();
     expect(
       find.text('Mercenary claim: Blood Raven is not dead yet'),
       findsOneWidget,
@@ -96,7 +99,45 @@ void main() {
     await t.tap(find.byKey(const ValueKey('merc-revive')));
     await t.pump();
     expect(a.sent, isEmpty);
+    expect(find.text('not enough gold'), findsNothing);
+    await t.tap(find.byKey(const ValueKey('merc-why-toggle')));
+    await t.pump();
     expect(find.text('not enough gold'), findsOneWidget);
+  });
+
+  String line(WidgetTester t) =>
+      (t.widget(find.byKey(const ValueKey('merc-line'))) as Text).data!;
+
+  testWidgets('one line in the game terms: dead, alive, none', (t) async {
+    await pump(t, FakeActions(), {
+      ...view('dead'),
+      'name': 'Rogue',
+      'level': 12,
+      'life': 0,
+      'life_max': 200,
+    });
+    expect(line(t), 'Rogue  Lv 12  Life 0/200  [dead]');
+    expect(find.text('Revive mercenary, 450 gold'), findsOneWidget);
+    expect(find.textContaining('you have'), findsNothing);
+    await pump(t, FakeActions(), {
+      ...view('alive', action: 'none', enabled: false),
+      'name': 'Rogue',
+      'level': 12,
+      'life': 150,
+      'life_max': 200,
+    });
+    expect(line(t), 'Rogue  Lv 12  Life 150/200');
+    expect(find.byKey(const ValueKey('merc-revive')), findsNothing);
+    await pump(t, FakeActions(), view('none', action: 'none', enabled: false));
+    expect(line(t), 'No mercenary');
+    expect(find.byKey(const ValueKey('merc-claim')), findsOneWidget);
+  });
+
+  testWidgets('a wire without name or life still gives one short line', (
+    t,
+  ) async {
+    await pump(t, FakeActions(), view('dead'));
+    expect(line(t), 'Mercenary  [dead]');
   });
 
   testWidgets('cancel posts without a confirm', (t) async {
