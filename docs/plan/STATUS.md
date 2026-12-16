@@ -299,6 +299,7 @@
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
+| machofat | proposed | - | `release/machocheck/main.go`<br>`release/machocheck/main_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -356,6 +357,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6924b01e6 12-15 21:26 `Merge agent/machofat: Merge branch 'main' into machofat` (machofat)
+- b773def37 12-15 21:25 `Merge branch 'main' into machofat` (-)
 - 9b45dead6 12-15 20:57 `Merge agent/machorpath: Merge branch 'main' into machorpath` (machorpath)
 - 49079063f 12-15 20:55 `Merge branch 'main' into machorpath` (-)
 - aab328eb0 12-15 20:46 `Merge agent/uiarm64: Merge branch 'main' into uiarm64` (uiarm64)
@@ -364,6 +367,4 @@
 - 6be5697ba 12-15 20:15 `Merge branch 'main' into shellcheckpf` (-)
 - 408b2536c 12-15 20:06 `Merge remote-tracking branch 'origin/main' into agent/shellcheckpf` (-)
 - d19e8ca7b 12-15 19:55 `Merge agent/runnerredfix: runnerredfix: card verified: offline` (runnerredfix)
-- 7a79c0640 12-15 18:54 `Merge agent/runnerharden: Merge branch 'main' into runnerharden` (runnerharden)
-- 7253f9efb 12-15 18:53 `Merge branch 'main' into runnerharden` (-)
 <!-- statusgen:end -->
