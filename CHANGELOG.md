@@ -46,6 +46,11 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into skillswirenames <!--sg:agent/skillswirenames-->
+- Merge branch 'main' into uiresp8 <!--sg:agent/uiresp8-->
+- Merge branch 'main' into uiresp6 <!--sg:agent/uiresp6-->
+- Merge branch 'main' into uiresp7 <!--sg:agent/uiresp7-->
+- Merge branch 'main' into uiresp5 <!--sg:agent/uiresp5-->
 - Merge branch 'main' into board-20261216v <!--sg:agent/board-20261216v-->
 - Merge branch 'main' into board-20261216u <!--sg:agent/board-20261216u-->
 - Merge branch 'main' into board-20261216t <!--sg:agent/board-20261216t-->

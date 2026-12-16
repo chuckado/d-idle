@@ -299,15 +299,9 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/uiresp4_vault_test.dart`<br>`ui/test/goldens/linux/vault_grid.png`<br>`ui/test/goldens/linux/vault_tabs_grid.png`<br>`ui/test/goldens/linux/vault_tooltip_rare.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_tabs_grid.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
-| uiresp5 | queued | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
-| uiresp6 | proposed | - | `ui/lib/layout/panel_zoom.dart` | - |
-| uiresp7 | proposed | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
-| uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
-| uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
-| board20261216t | in-progress | - | `backlog/tasks` | - |
-| board20261216u | in-progress | - | `backlog/tasks` | - |
-| board20261216v | in-progress | - | `backlog/tasks` | - |
+| uiskilltabs | queued | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
+| uiresp9 | queued | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
+| panelcapture | queued | - | `docs/probes/panelcapture-2026-12-16.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -365,14 +359,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 2295ff61e 12-16 15:44 `Merge agent/board-20261216v: Merge branch 'main' into board-20261216v` (board-20261216v)
-- babe51287 12-16 15:42 `Merge branch 'main' into board-20261216v` (-)
-- b88f340d0 12-16 15:42 `Merge agent/board-20261216u: Merge branch 'main' into board-20261216u` (board-20261216u)
-- ad61151af 12-16 15:41 `Merge branch 'main' into board-20261216u` (-)
-- c6d4b27b3 12-16 15:40 `Merge agent/board-20261216t: Merge branch 'main' into board-20261216t` (board-20261216t)
-- bfb34c93c 12-16 15:39 `Merge branch 'main' into board-20261216t` (-)
-- 71d2f439a 12-16 15:33 `Merge agent/skilltabapi: Merge branch 'main' into skilltabapi` (skilltabapi)
-- 7edfec48e 12-16 15:31 `Merge branch 'main' into skilltabapi` (-)
-- 4d1d1f25f 12-16 15:31 `Merge agent/skilltabsrc: Merge branch 'main' into skilltabsrc` (skilltabsrc)
-- 4873e0656 12-16 15:29 `Merge branch 'main' into skilltabsrc` (-)
+- 166817271 12-16 15:58 `Merge agent/skillswirenames: Merge branch 'main' into skillswirenames` (skillswirenames)
+- 5deebad4b 12-16 15:58 `Merge agent/uiresp8: Merge branch 'main' into uiresp8` (uiresp8)
+- 4a235d66f 12-16 15:58 `Merge agent/uiresp6: Merge branch 'main' into uiresp6` (uiresp6)
+- 75237d316 12-16 15:55 `Merge branch 'main' into skillswirenames` (-)
+- dd3758f82 12-16 15:55 `Merge branch 'main' into uiresp8` (-)
+- 4125784aa 12-16 15:55 `Merge branch 'main' into uiresp6` (-)
+- fa70c6a3b 12-16 15:51 `Merge agent/uiresp7: Merge branch 'main' into uiresp7` (uiresp7)
+- db9596469 12-16 15:51 `Merge agent/uiresp5: Merge branch 'main' into uiresp5` (uiresp5)
+- 46bf27654 12-16 15:48 `Merge branch 'main' into uiresp7` (-)
+- 7e7c4a9cf 12-16 15:48 `Merge branch 'main' into uiresp5` (-)
 <!-- statusgen:end -->

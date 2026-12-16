@@ -11,6 +11,13 @@ struct _MyApplication {
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 
+// Minimum window size in pixels, no maximum. ONE number shared with
+// ui/macos/Runner/MainFlutterWindow.swift (contentMinSize); keep both in step.
+// Source: docs/research/ui-responsive-layout-2026-12-16.md section 7 and
+// section 11 (card uiresp8). Tag U (opinion, to be tried at the uiresp9 matrix).
+static const gint kMinWidth = 560;
+static const gint kMinHeight = 480;
+
 // Called when first Flutter frame received.
 static void first_frame_cb(MyApplication* self, FlView* view) {
   gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
@@ -22,7 +29,11 @@ static void my_application_activate(GApplication* application) {
 
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
-  gtk_window_set_default_size(window, 1280, 720);
+  gtk_window_set_default_size(window, 1280, 720);  // >= the minimum
+  GdkGeometry geometry;
+  geometry.min_width = kMinWidth;
+  geometry.min_height = kMinHeight;
+  gtk_window_set_geometry_hints(window, nullptr, &geometry, GDK_HINT_MIN_SIZE);
 
   // If you want to use a header bar, uncomment the following lines.
   // Header bars are commonly used in GNOME based desktop environments and

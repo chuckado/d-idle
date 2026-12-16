@@ -1,7 +1,7 @@
 ---
 id: TASK-74660
 title: 'uiskilltabs: the Builds skill trees use the game''s tab names'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:35:00Z'
@@ -25,6 +25,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 21:15'
 ---
 
 ## Description

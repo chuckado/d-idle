@@ -1,7 +1,7 @@
 ---
 id: TASK-74670
 title: 'uiresp9: screenshot matrix'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:01:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/ui-test-howto.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 21:15'
 ---
 
 ## Description

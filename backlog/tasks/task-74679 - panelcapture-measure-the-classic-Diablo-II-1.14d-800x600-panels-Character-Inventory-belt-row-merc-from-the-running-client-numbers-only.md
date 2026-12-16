@@ -1,7 +1,7 @@
 ---
 id: TASK-74679
 title: 'panelcapture: measure the classic Diablo II 1.14d 800x600 panels (Character, Inventory, belt row, merc) from the running client; numbers only'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:32:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/probes/test-characters.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 21:15'
 result: "Docs only. Classic 1.14d 800x600 panel sizes and offsets measured live (V) on hidden instance i5 by a d2-live worker (PIL diff against the panel-free town shot); transcribed here, not re-measured. Left set x 0, right set x about 400, panel frames about 400 x 537, inventory grid 10x4 at x 417-707 y 309-421, belt slots pitch 31. Merc panel not captured (U)."
 evidence: "docs/probes/panelcapture-2026-12-16.md; images only in ~/.cache/d2lab/2026-12-16/panelcapture/, none in the repo; owns widened (docs/probes/test-characters.md), approved by the coordinator 2026-12-16; row added for the throwaway Panely."
 ---
