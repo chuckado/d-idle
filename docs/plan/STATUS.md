@@ -357,6 +357,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b5805f6da 12-16 10:10 `Merge agent/lanebotdoc: lanebotdoc: lanes/bot/CLAUDE.md, the lane file for the bot lane lead` (lanebotdoc)
 - 6ce7a6e2a 12-16 09:17 `Merge agent/officiallabel: officiallabel: official.label blank by design for non-official rows` (officiallabel)
 - f8221d7e9 12-16 02:18 `Merge agent/portalsupply2: portalsupply2: evidence wording` (portalsupply2)
 - ce185f8b9 12-16 01:36 `Merge agent/portalprobe: portalprobe: fill controls line` (portalprobe)
@@ -366,5 +367,4 @@
 - b67e18832 12-15 23:55 `Merge agent/runnerlaunchd: Merge branch 'main' into runnerlaunchd` (runnerlaunchd)
 - eef0326b5 12-15 23:54 `Merge branch 'main' into runnerlaunchd` (-)
 - a264116b0 12-15 23:36 `Merge agent/backlogexempt: Merge branch 'main' into backlogexempt` (backlogexempt)
-- 4b74a15d3 12-15 23:35 `Merge branch 'main' into backlogexempt` (-)
 <!-- statusgen:end -->
