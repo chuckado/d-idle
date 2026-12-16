@@ -9,6 +9,7 @@ import 'package:didle_ui/art/art_cache.dart';
 import 'package:didle_ui/data/models.dart';
 import 'package:didle_ui/effects/budget.dart';
 import 'package:didle_ui/live/live_view_model.dart';
+import 'package:didle_ui/panels/hero_section.dart';
 import 'package:didle_ui/state/panel_models.dart';
 import 'package:didle_ui/theme/tokens.dart';
 import 'package:flutter/widgets.dart';
@@ -96,28 +97,61 @@ void main() {
   const frame = ValueKey('hero-frame');
   const cls = ValueKey('hero-class-art');
 
-  testWidgets('art present: the live Hero section draws frame and class art', (
+  testWidgets('art present: the live Hero section draws class art, no frame', (
+    t,
+  ) async {
+    expect(heroFrameBackdrop, isFalse);
+    final src = _Fake({
+      'panel-char',
+      'class-sor',
+    }, (await t.runAsync(() => _solid(8, 8)))!);
+    await _open(t, src);
+    expect(src.calls, contains('class-sor'));
+    expect(src.calls, isNot(contains('panel-char'))); // no backdrop fetch
+    expect(find.byKey(frame), findsNothing);
+    expect(
+      find.descendant(of: find.byKey(cls), matching: find.byType(Image)),
+      findsOneWidget,
+    );
+    expect(find.text('Experience'), findsWidgets); // sheet labels unchanged
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('frameBackdrop on: HeroSheet draws panel-char in its ratio', (
     t,
   ) async {
     final src = _Fake({
       'panel-char',
       'class-sor',
     }, (await t.runAsync(() => _solid(8, 8)))!);
-    await _open(t, src);
+    await t.pumpWidget(
+      TokenScope(
+        tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: SingleChildScrollView(
+            child: HeroSheet(
+              raw: Map<String, dynamic>.from(fixture('hero')),
+              art: ArtCache(src),
+              frameBackdrop: true,
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await t.pump();
+    await t.pump();
     expect(src.calls, containsAll(['panel-char', 'class-sor']));
     expect(
       find.descendant(of: find.byKey(frame), matching: find.byType(Image)),
       findsOneWidget,
     );
-    expect(
-      find.descendant(of: find.byKey(cls), matching: find.byType(Image)),
-      findsOneWidget,
-    );
     final sz = t.getSize(find.byKey(frame));
     expect(sz.width / sz.height, closeTo(320 / 432, 0.01));
-    expect(sz.width, lessThanOrEqualTo(320));
-    expect(find.text('Experience'), findsWidgets); // sheet labels unchanged
-    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('art missing: placeholders, no images, labels kept', (t) async {

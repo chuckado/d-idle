@@ -10,6 +10,11 @@ import 'hero_panel.dart' show heroClassCode, heroFrameW, heroFrameH;
 import 'section_bits.dart';
 import 'whyline.dart' show Disclosure;
 
+/// Whether the identity card draws the panel-char frame behind its lines. Off: at opacity 0.55 it sat under the stat text and
+/// made it unreadable in the real-art look of card uiarthero2 (lab Mac). The class-<code> art stays. uiarthero3 lays the
+/// stats on the frame's boxes and reuses this path; the Hero widgets take it as `frameBackdrop` so tests can turn it on.
+const heroFrameBackdrop = false;
+
 class HeroSection extends StatelessWidget {
   const HeroSection({
     super.key,
@@ -18,11 +23,15 @@ class HeroSection extends StatelessWidget {
     this.live,
     this.top,
     this.art,
+    this.frameBackdrop = heroFrameBackdrop,
   });
   final LoadoutModel loadout;
 
   /// Game art from the bot (panel-char frame, class art) for the sheet; null or a miss draws the placeholders.
   final ArtCache? art;
+
+  /// Draw the panel-char backdrop in the sheet (default [heroFrameBackdrop]).
+  final bool frameBackdrop;
 
   /// A bar above the sheet (the mercenary line). It lives inside the scroll view, so nothing is an Expanded sibling of it.
   final Widget? top;
@@ -47,7 +56,11 @@ class HeroSection extends StatelessWidget {
               final h = live!.hero;
               return h == null || !h.known
                   ? const SizedBox.shrink()
-                  : HeroSheet(raw: h.raw, art: art);
+                  : HeroSheet(
+                      raw: h.raw,
+                      art: art,
+                      frameBackdrop: frameBackdrop,
+                    );
             },
           ),
       ];
@@ -202,11 +215,19 @@ String _pct(Object? v) =>
 /// The hero's sheet from the /api/hero reply (V: internal/watch/hero.go Hero). Null stays "not read yet" or is left out;
 /// a real 0 is shown as 0.
 class HeroSheet extends StatelessWidget {
-  const HeroSheet({super.key, required this.raw, this.art});
+  const HeroSheet({
+    super.key,
+    required this.raw,
+    this.art,
+    this.frameBackdrop = heroFrameBackdrop,
+  });
   final Map<String, dynamic> raw;
 
   /// Frame (panel-char, backdrop of the identity card) and class art (class-<code>); null leaves the card as it was.
   final ArtCache? art;
+
+  /// Draw the panel-char backdrop behind the lines (default [heroFrameBackdrop]).
+  final bool frameBackdrop;
 
   Map<String, dynamic>? _m(Object? v) =>
       v is Map ? v.cast<String, dynamic>() : null;
@@ -240,30 +261,30 @@ class HeroSheet extends StatelessWidget {
     );
     return Stack(
       children: [
-        Positioned.fill(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: heroFrameW,
-                maxHeight: heroFrameH,
-              ),
-              child: AspectRatio(
-                aspectRatio: heroFrameW / heroFrameH,
-                child: Opacity(
-                  opacity:
-                      0.55, // U: keeps the text readable over the real picture
-                  child: ArtImage(
-                    key: const ValueKey('hero-frame'),
-                    cache: a,
-                    artKey: 'panel-char',
-                    fallback: const SizedBox.shrink(),
+        if (frameBackdrop)
+          Positioned.fill(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: heroFrameW,
+                  maxHeight: heroFrameH,
+                ),
+                child: AspectRatio(
+                  aspectRatio: heroFrameW / heroFrameH,
+                  child: Opacity(
+                    opacity: 0.55, // U: keeps the text readable over the real picture
+                    child: ArtImage(
+                      key: const ValueKey('hero-frame'),
+                      cache: a,
+                      artKey: 'panel-char',
+                      fallback: const SizedBox.shrink(),
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
