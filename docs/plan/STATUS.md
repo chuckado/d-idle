@@ -305,6 +305,7 @@
 | board20261216m | in-progress | - | `backlog/tasks` | - |
 | uishotsbuild | queued | - | `tools/uishots`<br>`tools/uishots/fixtures_build.go`<br>`tools/uishots/fixtures_build_test.go` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
+| uirespread | proposed | - | `docs/research/ui-responsive-layout-2026-12-16.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -362,7 +363,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6b0e49c16 12-16 14:07 `Merge agent/uirespread: Merge branch 'main' into uirespread` (uirespread)
 - f29b3d6c3 12-16 14:06 `Merge agent/uigamelook: Merge branch 'main' into uigamelook` (uigamelook)
+- 4dca1723b 12-16 14:04 `Merge branch 'main' into uirespread` (-)
 - a3c2320b9 12-16 14:04 `Merge branch 'main' into uigamelook` (-)
 - dd908bd1b 12-16 13:57 `Merge agent/mercfieldsbot: Merge branch 'main' into mercfieldsbot` (mercfieldsbot)
 - 40a9216e6 12-16 13:57 `Merge agent/apiwordsbot: Merge branch 'main' into apiwordsbot` (apiwordsbot)
@@ -370,6 +373,4 @@
 - 299c9dbb8 12-16 13:53 `Merge branch 'main' into mercfieldsbot` (-)
 - 6a47cbd3f 12-16 13:53 `Merge branch 'main' into apiwordsbot` (-)
 - 313c748c1 12-16 13:53 `Merge branch 'main' into uishotsbuild` (-)
-- e32f15fe1 12-16 13:49 `Merge agent/board-20261216o: Merge branch 'main' into board-20261216o` (board-20261216o)
-- 105168c5c 12-16 13:49 `Merge agent/uiherofit: Merge branch 'main' into uiherofit` (uiherofit)
 <!-- statusgen:end -->
