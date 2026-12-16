@@ -116,11 +116,11 @@ class HeroPanel extends StatelessWidget {
           h.activity,
           style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
         ),
-        if (g != null && g.word.isNotEmpty)
-          Text('${g.word}: ${g.reason}', style: dim),
+        // The reason sentence is the whyline's job; the word alone is the verdict.
+        if (g != null && g.word.isNotEmpty) Text(g.word, style: dim),
         SizedBox(height: t.space('x2')),
         Text(
-          'Gold ${h.goldKnown ? h.gold : '?'}  -  stash ${h.stashKnown ? h.stashGold : '?'}${h.hasGoal ? '  -  kills ${h.kills}' : ''}  -  deaths ${model.uptime?.deaths ?? 0}',
+          'Gold ${h.goldKnown ? h.gold : '?'}   Stash ${h.stashKnown ? h.stashGold : '?'}${h.hasGoal ? '   Kills ${h.kills}' : ''}   Deaths ${model.uptime?.deaths ?? 0}',
           style: dim,
         ),
         if (g != null && g.needs.isNotEmpty) ...[
