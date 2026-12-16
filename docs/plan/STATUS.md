@@ -303,7 +303,6 @@
 | board20261216m | in-progress | - | `backlog/tasks` | - |
 | uireplaybuild | queued | - | `ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
-| uirespread | proposed | - | `docs/research/ui-responsive-layout-2026-12-16.md` | - |
 | uiresp2 | proposed | - | `ui/lib/panels/shell.dart`<br>`ui/lib/layout/window_class.dart`<br>`ui/lib/theme/tokens.json` | - |
 | uiresp3 | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart` | - |
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json` | - |
