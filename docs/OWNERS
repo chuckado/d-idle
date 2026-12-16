@@ -139,7 +139,8 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks  credit-runner  board20261216e
+backlog/tasks  credit-runner  board20261216g
+backlog/tasks  credit-runner  uifreezedec
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -318,6 +319,7 @@ docs/ci.md  credit-runner  uici-required
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
+docs/decisions.md  credit-runner  uifreezedec
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3

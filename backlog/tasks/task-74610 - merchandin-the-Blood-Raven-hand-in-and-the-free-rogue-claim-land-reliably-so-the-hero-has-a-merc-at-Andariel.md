@@ -20,9 +20,13 @@ verified: U
 owns:
   - "internal/bot/leveling.go"
   - "internal/bot/mercclaim_test.go"
+  - "internal/bot/runner.go"
+  - "internal/bot/task.go"
   - "internal/bot/roguclaim_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Cause: the scenario tapper drops Sisters' Burial Grounds as optional after 2 parks, so Blood Raven was never killed on 6104; fix: the bot's own Blood Raven errand in LevelTo (mercDebtStep)."
+evidence: "6104 bot.log/taps.log read on the worker host; go test -p 1 ./internal/bot (TestMercDebtStepKillsBloodRaven, Paladin and Sorceress). owns widened inside the bot lane to runner.go (loop field) and task.go (one-line hook in LevelTo); no goal.go edit."
 ---
 
 ## Description
@@ -33,6 +37,6 @@ Why: Source: docs/probes/earned-andariel-treatment-2026-12-16.md. Goal: Act 1 re
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the cause of 'free rogue claim blocked: Blood Raven quest word below cleared' on seed 6104 (344 lines, two start/stop blood_raven pairs, no handin) is found in the bot logs and fixed
-- [ ] #2 test on two builds (Paladin, Sorceress); card result says merged, not verified live unless an earned run shows a merc at Andariel
+- [x] #1 the cause of 'free rogue claim blocked: Blood Raven quest word below cleared' on seed 6104 (344 lines, two start/stop blood_raven pairs, no handin) is found in the bot logs and fixed
+- [x] #2 test on two builds (Paladin, Sorceress); card result says merged, not verified live unless an earned run shows a merc at Andariel
 <!-- AC:END -->
