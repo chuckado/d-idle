@@ -362,6 +362,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fd00f8be0 12-16 14:18 `Merge agent/uirow20: Merge branch 'main' into uirow20` (uirow20)
+- 850e51327 12-16 14:16 `Merge branch 'main' into uirow20` (-)
 - 6b0e49c16 12-16 14:07 `Merge agent/uirespread: Merge branch 'main' into uirespread` (uirespread)
 - f29b3d6c3 12-16 14:06 `Merge agent/uigamelook: Merge branch 'main' into uigamelook` (uigamelook)
 - 4dca1723b 12-16 14:04 `Merge branch 'main' into uirespread` (-)
@@ -370,6 +372,4 @@
 - 40a9216e6 12-16 13:57 `Merge agent/apiwordsbot: Merge branch 'main' into apiwordsbot` (apiwordsbot)
 - 4d335e6a4 12-16 13:57 `Merge agent/uishotsbuild: Merge branch 'main' into uishotsbuild` (uishotsbuild)
 - 299c9dbb8 12-16 13:53 `Merge branch 'main' into mercfieldsbot` (-)
-- 6a47cbd3f 12-16 13:53 `Merge branch 'main' into apiwordsbot` (-)
-- 313c748c1 12-16 13:53 `Merge branch 'main' into uishotsbuild` (-)
 <!-- statusgen:end -->
