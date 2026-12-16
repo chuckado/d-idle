@@ -1,10 +1,11 @@
 ---
 id: TASK-74646
 title: 'board20261216k: put the merc fields cards (bot, api, ui) on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:49:00Z'
+updated_date: '2026-12-16T18:04:00Z'
 labels:
   - docs
   - chore
