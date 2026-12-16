@@ -1,7 +1,7 @@
 ---
 id: TASK-74652
 title: 'uireplaybuild: replay.py answers /api/hero/build and /api/respec like uishots'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:04:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/ui-test-howto.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 19:16'
 ---
 
 ## Description

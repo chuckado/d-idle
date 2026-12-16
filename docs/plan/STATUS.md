@@ -298,13 +298,20 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
-| uigamelook | queued | - | `docs/ui-rc.md` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| mercfieldsbot | queued | - | `internal/merc/playerrevive.go`<br>`internal/merc/playerrevive_test.go`<br>`cmd/d2bot/mercplayer.go`<br>`cmd/d2bot/loadoutwire.go`<br>`docs/merc-revive.md` | - |
-| apiwordsbot | queued | - | `internal/loadout/caps.go`<br>`internal/loadout/tactics.json`<br>`internal/plandata/planfacts.go`<br>`internal/plandata/planfacts_test.go`<br>`internal/loadout/loadout.go`<br>`internal/loadout/words.go`<br>`internal/loadout/exec.go`<br>`internal/decide/firsts_act1.json`<br>`internal/watch/testdata/codex-sorceress.json`<br>`internal/watch/testdata/codex-paladin.json`<br>`internal/watch/testdata/proposals/sorceress-section.json`<br>`internal/watch/testdata/proposals/paladin-section.json`<br>`docs/probes/api-words-short-2026-12-16.md` | - |
+| mercfieldsapi | queued | - | `internal/watch/testdata/contract`<br>`docs/watch-api.md` | - |
 | board20261216m | in-progress | - | `backlog/tasks` | - |
-| uishotsbuild | queued | - | `tools/uishots`<br>`tools/uishots/fixtures_build.go`<br>`tools/uishots/fixtures_build_test.go` | - |
+| uireplaybuild | queued | - | `ui/tools/replay.py`<br>`ui/tools/test_replay.py`<br>`docs/ui-test-howto.md` | - |
 | board20261216n | in-progress | - | `backlog/tasks` | - |
+| uiresp2 | proposed | - | `ui/lib/panels/shell.dart`<br>`ui/lib/layout/window_class.dart`<br>`ui/lib/theme/tokens.json` | - |
+| uiresp3 | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart` | - |
+| uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json` | - |
+| uiresp5 | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
+| uiresp6 | proposed | - | `ui/lib/layout/panel_zoom.dart` | - |
+| uiresp7 | proposed | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
+| uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
+| uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
+| board20261216p | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -362,14 +369,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bb3a9aa08 12-16 14:18 `Merge agent/board-20261216p: Merge branch 'main' into board-20261216p` (board-20261216p)
+- fd00f8be0 12-16 14:18 `Merge agent/uirow20: Merge branch 'main' into uirow20` (uirow20)
+- cd0bb6ed8 12-16 14:16 `Merge branch 'main' into board-20261216p` (-)
+- 850e51327 12-16 14:16 `Merge branch 'main' into uirow20` (-)
+- 6b0e49c16 12-16 14:07 `Merge agent/uirespread: Merge branch 'main' into uirespread` (uirespread)
+- f29b3d6c3 12-16 14:06 `Merge agent/uigamelook: Merge branch 'main' into uigamelook` (uigamelook)
+- 4dca1723b 12-16 14:04 `Merge branch 'main' into uirespread` (-)
+- a3c2320b9 12-16 14:04 `Merge branch 'main' into uigamelook` (-)
 - dd908bd1b 12-16 13:57 `Merge agent/mercfieldsbot: Merge branch 'main' into mercfieldsbot` (mercfieldsbot)
 - 40a9216e6 12-16 13:57 `Merge agent/apiwordsbot: Merge branch 'main' into apiwordsbot` (apiwordsbot)
-- 4d335e6a4 12-16 13:57 `Merge agent/uishotsbuild: Merge branch 'main' into uishotsbuild` (uishotsbuild)
-- 299c9dbb8 12-16 13:53 `Merge branch 'main' into mercfieldsbot` (-)
-- 6a47cbd3f 12-16 13:53 `Merge branch 'main' into apiwordsbot` (-)
-- 313c748c1 12-16 13:53 `Merge branch 'main' into uishotsbuild` (-)
-- e32f15fe1 12-16 13:49 `Merge agent/board-20261216o: Merge branch 'main' into board-20261216o` (board-20261216o)
-- 105168c5c 12-16 13:49 `Merge agent/uiherofit: Merge branch 'main' into uiherofit` (uiherofit)
-- f70885e6d 12-16 13:47 `Merge branch 'main' into board-20261216o` (-)
-- d9bc44c70 12-16 13:47 `Merge branch 'main' into uiherofit` (-)
 <!-- statusgen:end -->
