@@ -3,11 +3,11 @@ id: TASK-74584
 title: >-
   shellcheckpf: preflight-local runs the shell tests of changed scripts with
   shellcheck available, so local and CI agree
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T00:52:00Z'
-updated_date: '2026-12-16T01:00:00Z'
+updated_date: '2026-12-16T01:27:00Z'
 labels:
   - ops
   - chore
