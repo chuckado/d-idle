@@ -9,6 +9,7 @@ import '../data/models.dart';
 import '../effects/glow.dart';
 import '../live/live_view_model.dart';
 import '../live_view/overlay.dart';
+import '../layout/window_class.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
 import 'section_bits.dart';
@@ -63,16 +64,19 @@ class LivePanel extends StatelessWidget {
     return LayoutBuilder(
       builder: (c, box) {
         // Wide windows put the picture and the feed beside the hero column; narrow ones stack everything in one
-        // column that shrinks to the window. Unbounded parents (a bare test host) get a 520 px card; a narrow window uses its width up to 760.
+        // column that shrinks to the window. Unbounded parents (a bare test host) get a 520 px card.
         final avail = box.maxWidth.isFinite ? box.maxWidth : 520.0;
         final wide = avail >= wideFrom;
-        return _card(
-          c,
-          t,
-          wide
-              ? avail.clamp(0, 1180).toDouble()
-              : avail.clamp(0, 760).toDouble(),
-          wide,
+        // The cap comes from the window class (uiresp3); the shell already caps its content, so this only matters
+        // outside the shell. Centered, never wider than the space given.
+        final cap =
+            contentCap(WindowClassScope.of(c), ContentKind.cards) ??
+            double.infinity;
+        final width = avail < cap ? avail : cap;
+        // Padding (not Align) so the card keeps the height the parent gave it.
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: (avail - width) / 2),
+          child: _card(c, t, width, wide),
         );
       },
     );
