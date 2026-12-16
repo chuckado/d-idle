@@ -14,6 +14,7 @@ dependencies: []
 priority: low
 ordinal: 68870000
 card: "uirow20"
+branch: agent/uirow20
 lane: next
 verified: U
 result: docs only, not verified live (owner-confirmed informally, no capture, not a measured run)
