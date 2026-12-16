@@ -1,10 +1,13 @@
 ---
 id: TASK-74686
-title: 'escapelog: log the escape-guard verdict, the last-10 s life trail and the potion tier (logging only)'
-status: Proposed
+title: >-
+  escapelog: log the escape-guard verdict, the last-10 s life trail and the
+  potion tier (logging only)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:22:00Z'
+updated_date: '2026-12-16T22:28:00Z'
 labels:
   - bot
   - bug
