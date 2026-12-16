@@ -22,6 +22,8 @@ owns:
   - "docs/probes/earned-andariel-treatment-2026-12-16.md"
 exclusive: []
 contracts: []
+result: "docs/probes/earned-andariel-treatment-2026-12-16.md: judged 1 GREEN (6102) of 4 (6101 RED, 6103 RED, 6104 RED); 6100 VOID (gate held 2000 game min, gold 0); 6105/6106 unfinished when read. Blank official.label is the non-official-row zero value, run label is Earned. Not verified live beyond the run logs (offline analysis)."
+evidence: "offline read of the 5 finished run dirs (results.json, ledger.jsonl, bot logs) and runlabel.go/official.go; docs only, no live run"
 ---
 
 ## Description
@@ -32,6 +34,6 @@ Why: the earned run 2026-12-15 (agentrun andyrecert, out ~/.cache/andyrecert/nig
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/probes/earned-andariel-treatment-2026-12-16.md has a per-seed table read from results.json, ledger.jsonl, RUN.txt and the bot logs (seed, status, reason, clvl at the end, game minutes, wall hours, deaths, potions, town trips and why, gold, merc state, Andariel boss runs and her best life percentage, run label per docs/process/run-labels.md and why official.label is blank, writes after start from the ledger), compares with the 12-14 baseline and the 12-15 P1-only run, and says plainly what counts (judged GREEN/RED only, VOID excluded) and what does not prove which knob helped
-- [ ] #2 the doc explains from the bot logs what distinguished 6102 (GREEN) from 6101, 6103 and 6104 (RED: no Andariel kill in 4000 game minutes) and from 6100 (VOID: the bot never fought), with the top 3 failure patterns each backed by log lines, whether the stage-portal and merc-feed fixes fired live (log lines for 'staging portal skipped', 'gave antidote', 'nearestPortal'), and a ranked list of what to fix next as card proposals with files; every claim tagged VERIFIED (file and line or log) or NOT VERIFIED
+- [x] #1 docs/probes/earned-andariel-treatment-2026-12-16.md has a per-seed table read from results.json, ledger.jsonl, RUN.txt and the bot logs (seed, status, reason, clvl at the end, game minutes, wall hours, deaths, potions, town trips and why, gold, merc state, Andariel boss runs and her best life percentage, run label per docs/process/run-labels.md and why official.label is blank, writes after start from the ledger), compares with the 12-14 baseline and the 12-15 P1-only run, and says plainly what counts (judged GREEN/RED only, VOID excluded) and what does not prove which knob helped
+- [x] #2 the doc explains from the bot logs what distinguished 6102 (GREEN) from 6101, 6103 and 6104 (RED: no Andariel kill in 4000 game minutes) and from 6100 (VOID: the bot never fought), with the top 3 failure patterns each backed by log lines, whether the stage-portal and merc-feed fixes fired live (log lines for 'staging portal skipped', 'gave antidote', 'nearestPortal'), and a ranked list of what to fix next as card proposals with files; every claim tagged VERIFIED (file and line or log) or NOT VERIFIED
 <!-- AC:END -->
