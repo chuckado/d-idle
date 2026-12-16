@@ -21,11 +21,30 @@ class MercView {
       label = ((j['button'] as Map?)?['label']) as String? ?? '',
       enabled = ((j['button'] as Map?)?['enabled']) as bool? ?? false,
       reason = ((j['button'] as Map?)?['reason']) as String? ?? '',
+      name = j['name'] as String? ?? '',
+      level = (j['level'] as num?)?.toInt() ?? 0,
+      life = (j['life'] as num?)?.toInt() ?? 0,
+      lifeMax = (j['life_max'] as num?)?.toInt() ?? 0,
       request = ((j['request'] as Map?)?['state']) as String? ?? '',
       requestWhy = ((j['request'] as Map?)?['reason']) as String? ?? '';
-  final String state, action, label, reason, request, requestWhy;
-  final int price, gold, need;
+  final String state, action, label, reason, request, requestWhy, name;
+  final int price, gold, need, level, life, lifeMax;
   final bool enabled;
+}
+
+extension MercLine on MercView {
+  /// The game's merc terms: name, level, life; a dead one carries a marker. Fields the wire lacks are left out (U: name,
+  /// level, life and life_max are optional additions to watch.merc/1).
+  String get line {
+    if (state == 'none') return 'No mercenary';
+    final p = <String>[
+      name.isEmpty ? 'Mercenary' : name,
+      if (level > 0) 'Lv $level',
+      if (lifeMax > 0) 'Life $life/$lifeMax',
+      if (state == 'dead') '[dead]',
+    ];
+    return p.join('  ');
+  }
 }
 
 class MercModel extends ChangeNotifier {
@@ -40,6 +59,9 @@ class MercModel extends ChangeNotifier {
   bool available = true;
   bool busy = false;
   String note = '';
+
+  /// False when the note is a refusal or an error: it then sits behind the Why control.
+  bool noteOk = true;
   Timer? _timer;
   bool _disposed = false;
 
@@ -65,6 +87,7 @@ class MercModel extends ChangeNotifier {
     if (busy) return;
     if (!actions.hasToken) {
       note = 'Mercenary: the access token is missing';
+      noteOk = false;
       notifyListeners();
       return;
     }
@@ -72,10 +95,12 @@ class MercModel extends ChangeNotifier {
     notifyListeners();
     try {
       final r = await actions.send('/api/merc/$verb', const {});
+      noteOk = r.status < 300;
       note = r.status == 404
           ? 'Mercenary: this bot cannot do that'
           : r.line('Mercenary $verb');
     } catch (_) {
+      noteOk = false;
       note = 'Mercenary $verb: the bot did not answer';
     }
     busy = false;
@@ -97,8 +122,14 @@ class MercBar extends StatefulWidget {
   State<MercBar> createState() => _MercBarState();
 }
 
+/// The cost sits on the button: the bot's own label plus the price (the gold comes from the same reply).
+String _withCost(MercView v) {
+  final l = v.label.isEmpty ? 'Revive mercenary' : v.label;
+  return v.price > 0 ? '$l, ${v.price} gold' : l;
+}
+
 class _MercBarState extends State<MercBar> {
-  bool _armed = false;
+  bool _armed = false, _why = false;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -112,12 +143,11 @@ class _MercBarState extends State<MercBar> {
         color: t.color('textDim'),
         fontSize: t.type('small'),
       );
-      final line = switch (v.state) {
-        'dead' =>
-          'Mercenary: dead. Revive costs ${v.price} gold (you have ${v.gold}).',
-        'alive' => 'Mercenary: alive.',
-        _ => 'No mercenary hired yet.',
-      };
+      final okNote = m.note.isNotEmpty && m.noteOk;
+      // The bot's refusal words, verbatim, behind the Why control.
+      final why = !m.noteOk && m.note.isNotEmpty
+          ? m.note
+          : (v.action != 'none' && !v.enabled ? v.reason : '');
       final canRevive = v.action == 'request' && v.enabled && !m.busy;
       final canCancel = v.action == 'cancel' && v.enabled && !m.busy;
       return Padding(
@@ -125,7 +155,7 @@ class _MercBarState extends State<MercBar> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(line, key: const ValueKey('merc-line'), style: dim),
+            Text(v.line, key: const ValueKey('merc-line'), style: dim),
             if (v.request.isNotEmpty)
               Text(
                 'Order: ${v.request}${v.requestWhy.isEmpty ? '' : ' (${v.requestWhy})'}',
@@ -146,7 +176,7 @@ class _MercBarState extends State<MercBar> {
                   ),
                 if (v.action == 'request' && !_armed)
                   PanelButton(
-                    v.label.isEmpty ? 'Revive mercenary' : v.label,
+                    _withCost(v),
                     canRevive ? () => setState(() => _armed = true) : null,
                     key: const ValueKey('merc-revive'),
                     semanticLabel: 'Revive the mercenary',
@@ -177,9 +207,20 @@ class _MercBarState extends State<MercBar> {
                   ),
               ],
             ),
-            if (v.action != 'none' && !v.enabled && v.reason.isNotEmpty)
-              Text(v.reason, key: const ValueKey('merc-why'), style: dim),
-            if (m.note.isNotEmpty)
+            if (why.isNotEmpty) ...[
+              PanelButton(
+                _why ? 'Hide' : 'Why',
+                () => setState(() => _why = !_why),
+                key: const ValueKey('merc-why-toggle'),
+                semanticLabel: 'Why the mercenary order is not possible',
+              ),
+              if (_why)
+                Semantics(
+                  liveRegion: true,
+                  child: Text(why, key: const ValueKey('merc-why'), style: dim),
+                ),
+            ],
+            if (okNote)
               Semantics(
                 liveRegion: true,
                 child: Text(
