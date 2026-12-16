@@ -299,15 +299,14 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| skilltabnames | queued | - | `internal/skilltree/skilltree.go`<br>`internal/skilltree/skilltree_test.go`<br>`docs/skilltrees.md` | - |
-| uiresp3 | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/hero_panel.dart`<br>`ui/test/uiresp3_widths_test.dart`<br>`ui/test/goldens/linux/hero_panel.png`<br>`ui/test/goldens/macos/hero_panel.png`<br>`ui/test/goldens/linux/shell_wide_1600.png`<br>`ui/test/goldens/macos/shell_wide_1600.png` | - |
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/uiresp4_vault_test.dart`<br>`ui/test/goldens/linux/vault_grid.png`<br>`ui/test/goldens/linux/vault_tabs_grid.png`<br>`ui/test/goldens/linux/vault_tooltip_rare.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_tabs_grid.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
-| uiresp5 | proposed | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
+| uiresp5 | queued | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
 | uiresp6 | proposed | - | `ui/lib/layout/panel_zoom.dart` | - |
 | uiresp7 | proposed | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
 | uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | uivaultgold | proposed | - | `ui/test/vault_golden_test.dart`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
+| board20261216t | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -365,14 +364,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c6d4b27b3 12-16 15:40 `Merge agent/board-20261216t: Merge branch 'main' into board-20261216t` (board-20261216t)
+- bfb34c93c 12-16 15:39 `Merge branch 'main' into board-20261216t` (-)
+- 71d2f439a 12-16 15:33 `Merge agent/skilltabapi: Merge branch 'main' into skilltabapi` (skilltabapi)
+- 7edfec48e 12-16 15:31 `Merge branch 'main' into skilltabapi` (-)
 - 4d1d1f25f 12-16 15:31 `Merge agent/skilltabsrc: Merge branch 'main' into skilltabsrc` (skilltabsrc)
 - 4873e0656 12-16 15:29 `Merge branch 'main' into skilltabsrc` (-)
 - 3d92a4db1 12-16 15:29 `Merge agent/uiresp4: Merge branch 'main' into uiresp4` (uiresp4)
 - 0b37ab603 12-16 15:27 `Merge branch 'main' into uiresp4` (-)
 - 5fa2d7fef 12-16 15:25 `Merge agent/mercfieldsui: Merge branch 'main' into mercfieldsui` (mercfieldsui)
 - 33d39f010 12-16 15:23 `Merge branch 'main' into mercfieldsui` (-)
-- c1765eed6 12-16 15:18 `Merge agent/uiresp3: Merge branch 'main' into uiresp3` (uiresp3)
-- 546e39a58 12-16 15:18 `Merge agent/skilltabnames: Merge branch 'main' into skilltabnames` (skilltabnames)
-- 0a774d2af 12-16 15:16 `Merge branch 'main' into uiresp3` (-)
-- 0c5c88525 12-16 15:16 `Merge branch 'main' into skilltabnames` (-)
 <!-- statusgen:end -->

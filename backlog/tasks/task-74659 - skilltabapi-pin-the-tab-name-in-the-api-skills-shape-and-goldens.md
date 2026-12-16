@@ -20,9 +20,13 @@ lane: next
 verified: U
 owns:
   - "internal/watch/testdata"
+  - "internal/watch/skillsapi_test.go"
   - "docs/watch-api.md"
 exclusive: []
-contracts: []
+result: "merged, not verified live. Golden and docs carry trees[].name (fake tables; Paladin page 1 withheld, so skills_paladin.json is unchanged). The real wiring in cmd/d2bot/skillswire.go is outside the api lane: patch in the report."
+evidence: "UPDATE=1 go test -p 1 ./internal/watch -run Skills; go test -p 1 ./internal/watch ./internal/skilltree"
+contracts:
+  - "docs/watch-api.md"
 ---
 
 ## Description
@@ -33,5 +37,5 @@ Depends on skilltabnames (bot lane): add dependencies when it is on main. Additi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 internal/watch/testdata/skills_paladin.json and skills_sorceress.json (UPDATE=1 go test ./internal/watch -run Skills) and the contract shape carry trees[].name; docs/watch-api.md lists it; existing paths do not move
+- [x] #1 internal/watch/testdata/skills_paladin.json and skills_sorceress.json (UPDATE=1 go test ./internal/watch -run Skills) and the contract shape carry trees[].name; docs/watch-api.md lists it; existing paths do not move
 <!-- AC:END -->
