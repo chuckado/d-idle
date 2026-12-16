@@ -17,6 +17,7 @@ no_milestone: "0.1.10 with the UI in the downloads (owner decision 2026-12-14); 
 branch: agent/rel0110
 lane: now
 verified: U
+evidence: "go run ./cmd/effcfg --app prints 7b7012c6c52b (matches gates.json); bash tools/didle-gate-check.sh didle-v0.1.10 runs (G2-G5 MISSING, rc warns); leakcheck 0 hits"
 result: "0.1.10 rc files written (release.json seq 11, notes, docs/releases/0.1.10.md); gates.json unchanged because effcfg --app already prints 7b7012c6c52b; nothing published or verified live; OWNER DECISION NEEDED on the G1 waiver carry-over"
 owns:
   - "release/release.json"
