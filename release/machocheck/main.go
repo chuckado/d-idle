@@ -86,22 +86,43 @@ func checkFile(p, root string, limit uint32) (problems []string, isMacho bool, e
 	f, err := macho.Open(p)
 	if err != nil {
 		var fe *macho.FormatError
-		if errors.As(err, &fe) {
-			if ff, ferr := macho.OpenFat(p); ferr == nil {
-				ff.Close()
-				return []string{p + ": universal binary (arm64 only expected)"}, true, nil
-			}
+		if !errors.As(err, &fe) {
+			return nil, false, err
+		}
+		ff, ferr := macho.OpenFat(p)
+		if ferr != nil {
 			return nil, false, nil // not a Mach-O file (licence text, VERSION, ...)
 		}
-		return nil, false, err
+		defer ff.Close()
+		// A fat container holding exactly one arm64 slice is what CocoaPods builds ship; check that slice. The
+		// path stays the container's own, so @loader_path and @executable_path resolve from where the file lies.
+		if len(ff.Arches) == 1 && ff.Arches[0].File != nil && ff.Arches[0].Cpu == macho.CpuArm64 {
+			ps, err := checkMacho(ff.Arches[0].File, p, root, limit)
+			return ps, true, err
+		}
+		var archs []string
+		for _, a := range ff.Arches {
+			if a.File == nil {
+				archs = append(archs, "unreadable")
+			} else {
+				archs = append(archs, a.Cpu.String())
+			}
+		}
+		return []string{fmt.Sprintf("%s: universal binary (arm64 only expected; slices: %s)", p, strings.Join(archs, ", "))}, true, nil
 	}
 	defer f.Close()
+	ps, err := checkMacho(f, p, root, limit)
+	return ps, true, err
+}
+
+// checkMacho runs the per-binary checks on one thin Mach-O (or the slice of a fat container lying at p).
+func checkMacho(f *macho.File, p, root string, limit uint32) (problems []string, err error) {
 	if f.Cpu != macho.CpuArm64 {
 		problems = append(problems, fmt.Sprintf("%s: cpu %v, want arm64", p, f.Cpu))
 	}
 	libs, err := f.ImportedLibraries()
 	if err != nil {
-		return nil, true, err
+		return nil, err
 	}
 	for _, l := range libs {
 		ok := false
@@ -124,7 +145,7 @@ func checkFile(p, root string, limit uint32) (problems []string, isMacho bool, e
 	} else if v > limit {
 		problems = append(problems, fmt.Sprintf("%s: needs macOS %s, newer than %s", p, fmtVersion(v), fmtVersion(limit)))
 	}
-	return problems, true, nil
+	return problems, nil
 }
 
 // resolveRpath resolves an @rpath/<x> import through the LC_RPATH entries of f (the binary at p) and accepts it only

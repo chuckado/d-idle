@@ -207,3 +207,73 @@ func TestRpath(t *testing.T) {
 		run(root, "")
 	})
 }
+
+// fat wraps thin Mach-O files in a universal container (big-endian fat header, 20 bytes per arch, 4 KiB aligned).
+func fat(t *testing.T, path string, thin ...string) {
+	t.Helper()
+	be := binary.BigEndian
+	hdr := make([]byte, 8+20*len(thin))
+	be.PutUint32(hdr[0:], 0xcafebabe)
+	be.PutUint32(hdr[4:], uint32(len(thin)))
+	body := []byte{}
+	off := (len(hdr) + 4095) &^ 4095
+	for i, tp := range thin {
+		b, err := os.ReadFile(tp)
+		if err != nil {
+			t.Fatal(err)
+		}
+		e := hdr[8+20*i:]
+		be.PutUint32(e[0:], binary.LittleEndian.Uint32(b[4:])) // cputype of the slice
+		be.PutUint32(e[8:], uint32(off+len(body)))
+		be.PutUint32(e[12:], uint32(len(b)))
+		be.PutUint32(e[16:], 12)
+		body = append(body, b...)
+		body = append(body, make([]byte, (4096-len(body)%4096)%4096)...)
+	}
+	out := append(hdr, make([]byte, off-len(hdr))...)
+	if err := os.WriteFile(path, append(out, body...), 0o755); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestFat(t *testing.T) {
+	// slice writes a thin arm64 Mach-O (or x86_64 when cpu is amd64) outside the checked folder.
+	slice := func(t *testing.T, name string, cpu, minos uint32, libs ...string) string {
+		return fixture(t, t.TempDir(), name, cpu, minos, libs...)
+	}
+	for _, c := range []struct {
+		name string
+		make func(t *testing.T, dir string)
+		want string // "" = clean
+	}{
+		{"one arm64 slice", func(t *testing.T, d string) {
+			fat(t, filepath.Join(d, "libx.dylib"), slice(t, "a", arm64, 15<<16, "/usr/lib/libc++.1.dylib"))
+		}, ""},
+		{"arm64 and x86_64", func(t *testing.T, d string) {
+			fat(t, filepath.Join(d, "libx.dylib"), slice(t, "a", arm64, 15<<16), slice(t, "b", amd64, 15<<16))
+		}, "universal binary (arm64 only expected; slices: CpuArm64, CpuAmd64)"},
+		{"single x86_64 slice", func(t *testing.T, d string) {
+			fat(t, filepath.Join(d, "libx.dylib"), slice(t, "b", amd64, 15<<16))
+		}, "universal binary (arm64 only expected"},
+		{"arm64 slice import outside bundle", func(t *testing.T, d string) {
+			fat(t, filepath.Join(d, "libx.dylib"), slice(t, "a", arm64, 15<<16, "/opt/homebrew/lib/libz.dylib"))
+		}, "not a system library"},
+		{"arm64 slice too new", func(t *testing.T, d string) {
+			fat(t, filepath.Join(d, "libx.dylib"), slice(t, "a", arm64, 26<<16))
+		}, "newer than 15.0.0"},
+		{"arm64 slice with resolvable rpath", func(t *testing.T, d string) {
+			machoAt(t, filepath.Join(d, "Frameworks", "F.framework", "F"), 6, nil)
+			thin := filepath.Join(t.TempDir(), "a")
+			machoAt(t, thin, 6, []string{"@loader_path/Frameworks"}, "@rpath/F.framework/F")
+			fat(t, filepath.Join(d, "libx.dylib"), thin)
+		}, ""},
+	} {
+		d := t.TempDir()
+		c.make(t, d)
+		_, probs, err := check([]string{d}, "15.0", &bytes.Buffer{})
+		got := strings.Join(probs, "\n")
+		if err != nil || (c.want == "" && got != "") || (c.want != "" && !strings.Contains(got, c.want)) {
+			t.Errorf("%s: probs %q err %v, want %q", c.name, got, err, c.want)
+		}
+	}
+}
