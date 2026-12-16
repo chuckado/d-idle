@@ -1,7 +1,7 @@
 ---
 id: TASK-74683
 title: 'uiscrollcompact: Live, Hero and Vault scroll at compact window heights'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:05:00Z'
@@ -24,6 +24,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 21:48'
 ---
 
 ## Description
