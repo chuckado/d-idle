@@ -1,7 +1,7 @@
 ---
 id: TASK-74666
 title: 'uiresp5: video sizing and window fullscreen (HOT: video_panel.dart and app.dart, one worker)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:00:00Z'
@@ -24,6 +24,7 @@ owns:
   - "ui/lib/app.dart"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 20:38'
 ---
 
 ## Description
