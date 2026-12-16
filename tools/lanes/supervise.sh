@@ -3,6 +3,7 @@
 #   tools/lanes/supervise.sh start|restart [--dry-run] <lane|coordinator>
 #   tools/lanes/supervise.sh stop <lane|coordinator>
 #   tools/lanes/supervise.sh status [<lane|coordinator>]       read-only
+#   tools/lanes/supervise.sh reset <lane|coordinator>          clear the launch counter and stale pid/stop state (refuses while the loop runs)
 #   tools/lanes/supervise.sh run <lane|coordinator>            the respawn loop itself, FOREGROUND (what start launches)
 # start has two hosts for the loop. App mode (LANESUP_APP_BIN set): a space named lane-<lane> (coordinator: `coordinator`) in the
 # owner's terminal-workspace app, the loop as its terminal program, so the app's lane sidebar sees the session. Multiplexer mode
@@ -42,7 +43,7 @@ MAX_RESTARTS=${LANESUP_MAX_RESTARTS:-3}
 
 die() { echo "supervise: $*" >&2; exit 1; }
 say() { echo "supervise: $*"; }
-usage() { sed -n 2,5p "$0" >&2; exit 2; }
+usage() { sed -n 2,6p "$0" >&2; exit 2; }
 num() { case ${2:-} in ''|*[!0-9]*) die "$1 must be a whole number" ;; esac; }
 num LANESUP_MAX_SECS "$MAX_SECS"; num LANESUP_GRACE_SECS "$GRACE"; num LANESUP_MAX_RESTARTS "$MAX_RESTARTS"
 case $POLL in ''|*[!0-9.]*) die "LANESUP_POLL_SECS must be a number" ;; esac
@@ -120,7 +121,7 @@ run_loop() {
 		[ ! -e "$STOPF" ] || { note_handoff "stopped on request"; break; }
 		n=$(launches_recent)
 		if [ "$n" -gt "$MAX_RESTARTS" ]; then
-			note_handoff "STOPPED: $n launches in the last hour (limit $MAX_RESTARTS restarts per hour); start it by hand after looking at why it keeps exiting"
+			note_handoff "STOPPED: $n launches in the last hour (limit $MAX_RESTARTS restarts per hour); look at why it keeps exiting, then run: tools/lanes/supervise.sh reset $NAME, and start it again"
 			break
 		fi
 		[ "$first" -eq 1 ] && reason="start" || reason="restart (${reason:-exited})"
@@ -226,6 +227,12 @@ cmd_stop() {
 	rm -f "$PIDF" "$WSF" "$PANEF" "$RESTARTF"
 	say "stopped $NAME"
 }
+cmd_reset() {
+	if loop_alive; then die "$NAME is running (loop pid $(cat "$PIDF")); stop it first"; fi
+	rm -f "$LAUNCHES" "$PIDF" "$STOPF" "$RESTARTF"
+	note_handoff "reset: launch counter and stale pid/stop state cleared"
+	say "reset $NAME (launch counter cleared; start it with: $0 start $NAME)"
+}
 cmd_status() {
 	local n; n=0
 	[ ! -s "$LAUNCHES" ] || n=$(launches_recent)
@@ -245,7 +252,7 @@ status) [ ${#targets[@]} -le 1 ] || usage
 		for f in "$STATE"/*.pid; do [ -e "$f" ] || continue; found=1; n=$(basename "$f" .pid); set_target "$n"; cmd_status; done
 		[ "$found" -eq 1 ] || say "no supervised sessions recorded"
 	else set_target "${targets[0]}"; cmd_status; fi ;;
-start|stop|restart|run)
+start|stop|restart|run|reset)
 	[ ${#targets[@]} -eq 1 ] || usage
 	set_target "${targets[0]}"
 	case $cmd in
@@ -256,6 +263,7 @@ start|stop|restart|run)
 		if loop_alive; then mkdir -p "$TICK"; : >"$RESTARTF"; say "restart requested for $NAME (the loop acts within ${POLL}s)"
 		else cmd_start 0; fi ;;
 	run) run_loop ;;
+	reset) [ "$dry" -eq 0 ] || { say "would reset $NAME (dry run)"; exit 0; }; cmd_reset ;;
 	esac ;;
 *) usage ;;
 esac
