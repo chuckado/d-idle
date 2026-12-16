@@ -389,6 +389,7 @@ docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/earned-act1-baseline-2026-12-14.md  credit-runner  earned-baseline
 docs/probes/earned-andariel-recert-2026-12-15.md  credit-runner  andyrecert2
+docs/probes/earned-andariel-treatment-2026-12-16.md  credit-runner  earnedtreat
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
@@ -967,6 +968,7 @@ release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
+release/macos/ffmpeg.manifest  credit-runner  ffmpegcomment
 release/release.json  credit-runner  rel017main
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
