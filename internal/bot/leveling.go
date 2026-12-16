@@ -531,6 +531,69 @@ func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c contro
 	return true
 }
 
+// mercDebtStep is the bot's own Blood Raven errand for the free Rogue. The quest board owns Blood Raven when it offers
+// the chunk, but a player who parks it twice drops it as optional for the rest of the run (cmd/d2scenario/tap.go,
+// tapOptionalParks), and then nothing kills her: seed 6104 of the 2026-12-16 Andariel arm (docs/probes/earned-andariel-treatment-2026-12-16.md)
+// levelled to clvl 18 with the quest word below cleared (344 "free rogue claim blocked" lines, no merc at 17 Andariel
+// entries). Andariel needs the merc (andarielFloor), so a leveling slice on Normal with no merc, a readable quest word
+// below cleared and the Blood Raven gate and budget open walks to her itself; brAttempt still spends the budget and
+// waits for a level after a failed attempt. done is true when the step used the slice (err is then its result).
+func (a taskActs) mercDebtStep(ctx context.Context, s *d2.Snapshot) (done bool, err error) {
+	r := a.r
+	if !r.mercDebtDue(s) {
+		return false, nil
+	}
+	worldFn := taskEnv{r}.World
+	if r.loop.brWorldFn != nil {
+		worldFn = r.loop.brWorldFn
+	}
+	w, werr := worldFn(ctx)
+	if werr != nil || r.brWouldRefuse(w) {
+		return false, nil
+	}
+	r.loop.mercDebtUntil = r.e.Clock.Now().Add(claimBackoff)
+	r.e.Log.Info("merc: Blood Raven errand (the free Rogue is owed and the board does not offer her)", "clvl", s.Player.Level, "class", s.Player.Class.String())
+	if cur := r.curArea(); cur != areaBurialGround {
+		if err := a.Travel(ctx, task.Area(areaBurialGround)); err != nil {
+			return true, err
+		}
+	}
+	return true, a.KillBoss(ctx, task.BossBR)
+}
+
+// mercDebtDue is the cheap part of mercDebtStep: Normal in Act 1, no merc ever seen, the live quest word readable and
+// below cleared, and the errand not in its backoff.
+func (r *Runner) mercDebtDue(s *d2.Snapshot) bool {
+	td, p := r.d.Task, s.Player
+	if td == nil || td.Quests == nil || !td.QuestsLive || p == nil || p.Difficulty != 0 || p.Act != 0 {
+		return false
+	}
+	if r.e.Clock.Now().Before(r.loop.mercDebtUntil) || r.loop.br.active {
+		return false
+	}
+	r.merc.mu.Lock()
+	known := r.merc.known
+	r.merc.mu.Unlock()
+	if known || d2.FindMerc(s).Present {
+		return false
+	}
+	met, ok := r.questObjectiveMet(task.QBurial)
+	return ok && !met
+}
+
+// brWouldRefuse mirrors the refusals of brAttempt without spending an attempt: the level wait after a failed try, the
+// kit and level gate, and the spent budget.
+func (r *Runner) brWouldRefuse(w task.World) bool {
+	b, t := &r.loop.br, r.e.Tune.Resource
+	if w.Level < b.waitLvl {
+		return true
+	}
+	if g, ok := task.GateFor(task.QBurial); ok && g.NotReady(w) != "" {
+		return true
+	}
+	return t.BRAttempts > 0 && b.attempts >= t.BRAttempts && w.Level < b.lastLvl+t.BRLevelGap
+}
+
 // rogueGate names the gate that stopped the free Rogue claim in the Rogue Encampment on Normal, once per gate change and
 // at most every claimBackoff otherwise (Mac soak run F: the step returned silently for 38 minutes). Always false.
 func (r *Runner) rogueGate(gate string) bool {
