@@ -369,7 +369,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 849d7ebfd 12-16 14:56 `Merge agent/uishotsskills: Merge branch 'main' into uishotsskills` (uishotsskills)
 - eea4c9247 12-16 14:56 `Merge agent/uiresp2: Merge branch 'main' into uiresp2` (uiresp2)
+- f976ebc6b 12-16 14:54 `Merge branch 'main' into uishotsskills` (-)
 - 621d390ea 12-16 14:54 `Merge branch 'main' into uiresp2` (-)
 - cd037dd58 12-16 14:52 `Merge agent/board-20261216r: Merge branch 'main' into board-20261216r` (board-20261216r)
 - b36a6ecb8 12-16 14:50 `Merge branch 'main' into board-20261216r` (-)
@@ -377,6 +379,4 @@
 - baa9955a5 12-16 14:36 `Merge branch 'main' into board-20261216q` (-)
 - 277546d46 12-16 14:30 `Merge agent/uireplaybuild: Merge branch 'main' into uireplaybuild` (uireplaybuild)
 - 91b168c58 12-16 14:30 `Merge agent/mercfieldsapi: Merge branch 'main' into mercfieldsapi` (mercfieldsapi)
-- fa1f25697 12-16 14:28 `Merge branch 'main' into uireplaybuild` (-)
-- a76438179 12-16 14:28 `Merge branch 'main' into mercfieldsapi` (-)
 <!-- statusgen:end -->
