@@ -359,6 +359,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 58e0146e7 12-16 18:43 `Merge agent/uiarthero3a: Merge branch 'main' into uiarthero3a` (uiarthero3a)
+- 57f4a0e7b 12-16 18:42 `Merge branch 'main' into uiarthero3a` (-)
 - adbd0baa1 12-16 18:34 `Merge agent/charboxes: Merge branch 'main' into charboxes` (charboxes)
 - ce8af13da 12-16 18:33 `Merge branch 'main' into charboxes` (-)
 - 279477645 12-16 18:30 `Merge agent/board-20261217e: Merge branch 'main' into board-20261217e` (board-20261217e)
@@ -367,6 +369,4 @@
 - 2685abac5 12-16 18:20 `Merge branch 'main' into board-20261217d` (-)
 - 9a5e465de 12-16 18:14 `Merge agent/uiarthero2: Merge branch 'main' into uiarthero2` (uiarthero2)
 - c7857b350 12-16 18:13 `Merge branch 'main' into uiarthero2` (-)
-- f6b657c9f 12-16 18:12 `Merge agent/board-20261217c: Merge branch 'main' into board-20261217c` (board-20261217c)
-- a5b60d218 12-16 18:11 `Merge branch 'main' into board-20261217c` (-)
 <!-- statusgen:end -->
