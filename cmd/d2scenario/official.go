@@ -138,6 +138,17 @@ func finishOfficial(res *scenario.Result, s scenario.Scenario, ol officialLabel,
 	rec.Verdict = res.Status
 	rec.SeedSpent = res.Status == scenario.Green || res.Status == scenario.Red
 	rec.CodeCommit, rec.CodeOnMain = ol.State.Head, ol.State.OnMain
+	if !scenario.IsOfficial(s.ID) {
+		// A stop_on row that is not official.* never ran the official gate: ol is zero, so the blank label is right (the
+		// official axis is empty, see scenario.OfficialAxis) but code_on_main false would read as an off-main build. Take it
+		// from the run label's own basis, and say where the real label lives. The json shape is unchanged.
+		if b := res.Basis; b != nil {
+			rec.CodeOnMain = b.OnMain
+		}
+		if rec.Why == "" {
+			rec.Why = "not an official row: the run label is the ledger run_label (label_basis has its facts)"
+		}
+	}
 	rec.RowSHA256 = rowSHA256(s)
 	rec.EngineCommit = os.Getenv("D2D_ENGINE_COMMIT")
 	rec.GameData = os.Getenv("D2D_DATA_VERSION")
