@@ -300,6 +300,10 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uishotwait | proposed | - | `ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`ui/tools/shotmatrix.sh`<br>`docs/ui-test-howto.md`<br>`ui/test` | - |
+| uiartguard | proposed | - | `ui/test/art_guard_test.dart` | - |
+| artkeyshero | proposed | - | `internal/art` | - |
+| uiarthero | proposed | - | `ui/lib/panels/hero_panel.dart`<br>`ui/test` | - |
+| board20261216y | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -357,6 +361,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a362c3894 12-16 17:00 `Merge agent/board-20261216y: Merge branch 'main' into board-20261216y` (board-20261216y)
+- 0bdf95626 12-16 16:59 `Merge branch 'main' into board-20261216y` (-)
 - 371f8a071 12-16 16:52 `Merge agent/uiscrollcompact: Merge branch 'main' into uiscrollcompact` (uiscrollcompact)
 - e007c0f3d 12-16 16:50 `Merge branch 'main' into uiscrollcompact` (-)
 - cabe0bba3 12-16 16:50 `Merge agent/uiartsrc: Merge branch 'main' into uiartsrc` (uiartsrc)
@@ -365,6 +371,4 @@
 - 6ca3ef783 12-16 16:34 `Merge branch 'main' into board-20261216x` (-)
 - 64b05ec3f 12-16 16:33 `Merge agent/uibuildsload: Merge branch 'main' into uibuildsload` (uibuildsload)
 - 62b1db551 12-16 16:31 `Merge branch 'main' into uibuildsload` (-)
-- 6fac7ec24 12-16 16:25 `Merge agent/deathsum: Merge branch 'main' into deathsum` (deathsum)
-- edfccd6f5 12-16 16:23 `Merge branch 'main' into deathsum` (-)
 <!-- statusgen:end -->
