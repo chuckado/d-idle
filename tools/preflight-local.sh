@@ -81,5 +81,40 @@ fi
 if printf '%s\n' "$changed" | grep -qE '^(CHANGELOG\.md|release/|packaging/|docs/releases/|tools/didle-release)'; then
 	step "release dry run (packaging/release.sh --dry-run ci)" bash packaging/release.sh --dry-run ci
 fi
+# Shell tests of changed scripts (card shellcheckpf): the tests run `shellcheck -x` only when it is on PATH; CI has it, the head
+# box may not, which hid findings until CI (main red 2026-12-15). Put an ensured shellcheck on PATH (system, else a pinned pip
+# wheel in a cache venv, see tools/ci/shellcheck-ensure.sh); when none can be had say SKIPPED loudly. Fail-safe: the ensure step
+# itself never fails preflight, only a changed script's own test does.
+shtests=$(
+	printf '%s\n' "$changed" | while IFS= read -r f; do
+		[ -n "$f" ] && [ -f "$f" ] || continue
+		case $f in
+		*_test.sh) echo "$f" ;;
+		*.sh) [ -f "${f%.sh}_test.sh" ] && echo "${f%.sh}_test.sh" ;;
+		esac
+	done | sort -u
+)
+run_shell_tests() {
+	local t rc=0
+	for t in $shtests; do
+		if timeout 300 bash "$t" </dev/null >"$shout" 2>&1; then :; else rc=1; echo "FAIL  $t (exit $?)"; tail -n 12 "$shout"; fi
+	done
+	return $rc
+}
+if [ -z "$shtests" ]; then
+	ok "shell tests of changed scripts: no changed shell scripts with tests"
+else
+	shout=$(mktemp 2>/dev/null || echo /dev/null)
+	sc=$(bash tools/ci/shellcheck-ensure.sh 2>"$shout.err" </dev/null) || sc=
+	skipline=$(grep -m1 '^SKIPPED' "$shout.err" 2>/dev/null)
+	if [ -n "$sc" ] && [ -x "$sc" ]; then
+		PATH=$(dirname "$sc"):$PATH
+		export PATH
+	else
+		echo "warn  ${skipline:-SKIPPED: shellcheck unavailable (shellcheck-ensure.sh printed no path)}: shell tests run WITHOUT shellcheck; CI will run it"
+	fi
+	step "shell tests of changed scripts (shellcheck via shellcheck-ensure): $(echo $shtests)" run_shell_tests
+	rm -f "$shout" "$shout.err" 2>/dev/null
+fi
 if [ "$fail" = 0 ]; then echo "preflight-local: clean"; else echo "preflight-local: FAILED (the merge queue would refuse this branch)"; fi
 exit $fail

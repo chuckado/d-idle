@@ -21,6 +21,7 @@ owns:
   - "tools/preflight-local.sh"
   - "tools/ci/shellcheck-ensure.sh"
   - "tools/ci/shellcheck-ensure_test.sh"
+  - "tools/ci/scripts.sh"
 exclusive: []
 contracts: []
 ---
