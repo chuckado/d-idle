@@ -25,6 +25,8 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+result: "merged candidate. shoot() waits for SHOT_DELAY_MS and for the Loading text to go (3 clean polls, 15 s bound); verified on the lab Mac fixture viewer: Builds loaded at 900x600, 1300x800, 1800x928 (looked at the PNGs); live, hero, vault at 900x600 still shoot. Not verified against a live bot."
+evidence: "flutter test test/shot_settle_test.dart tripwire_source_test.dart; flutter analyze; bash -n shotmatrix.sh; SECTIONS=builds ui/tools/shotmatrix.sh OUT 900x600 1300x800 1800x1000 on build 37a4e14ea (Mac, UI_MAC_DIR maclab/uishotwait)"
 ---
 
 ## Description
@@ -35,5 +37,5 @@ From uibuildsload (TASK-74682): lib/main.dart shoots through shootLive as soon a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 shootLive (ui/lib/main.dart, ui/lib/shot.dart) waits for the section's desk or honours SHOT_DELAY_MS; ui/tools/shotmatrix.sh passes SHOT_FORCE_MS through; docs/ui-test-howto.md section 6 stops blaming a stale binary or a Builds bug (the 'stuck on Loading builds' line was the shot race, card uibuildsload) and corrects the uiresp9 findings; Builds shots re-run at 900/1300/1800 on a Mac build rebuilt from the branch tip (not the pre-merge build uibuildsload used), and only then does the doc claim Builds judged at 900+
+- [x] #1 shootLive (ui/lib/main.dart, ui/lib/shot.dart) waits for the section's desk or honours SHOT_DELAY_MS; ui/tools/shotmatrix.sh passes SHOT_FORCE_MS through; docs/ui-test-howto.md section 6 stops blaming a stale binary or a Builds bug (the 'stuck on Loading builds' line was the shot race, card uibuildsload) and corrects the uiresp9 findings; Builds shots re-run at 900/1300/1800 on a Mac build rebuilt from the branch tip (not the pre-merge build uibuildsload used), and only then does the doc claim Builds judged at 900+
 <!-- AC:END -->
