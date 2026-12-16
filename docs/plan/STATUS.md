@@ -299,6 +299,7 @@
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
+| board20261216 | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -356,6 +357,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6542dbd00 12-16 10:40 `Merge agent/board-20261216: Merge branch 'main' into board-20261216` (board-20261216)
+- 33c75d2b6 12-16 10:39 `Merge branch 'main' into board-20261216` (-)
 - 751f761a7 12-16 10:24 `Merge agent/laneapidoc: Merge branch 'main' into laneapidoc` (laneapidoc)
 - e018de3c6 12-16 10:23 `Merge branch 'main' into laneapidoc` (-)
 - 1c5659393 12-16 10:18 `Merge agent/lanelab: Merge branch 'main' into lanelab` (lanelab)
@@ -364,6 +367,4 @@
 - 6ce7a6e2a 12-16 09:17 `Merge agent/officiallabel: officiallabel: official.label blank by design for non-official rows` (officiallabel)
 - f8221d7e9 12-16 02:18 `Merge agent/portalsupply2: portalsupply2: evidence wording` (portalsupply2)
 - ce185f8b9 12-16 01:36 `Merge agent/portalprobe: portalprobe: fill controls line` (portalprobe)
-- cfccf71c2 12-16 00:11 `Merge agent/runlabelblank: Merge branch 'main' into runlabelblank` (runlabelblank)
-- 055391176 12-16 00:10 `Merge branch 'main' into runlabelblank` (-)
 <!-- statusgen:end -->
