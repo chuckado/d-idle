@@ -139,6 +139,8 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/tasks  credit-runner  board20261216m
+backlog/tasks  credit-runner  board20261216n
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
@@ -380,6 +382,7 @@ docs/probes/act2-tyrael-linux-2026-12-13.md  credit-runner  tyraellinux
 docs/probes/andariel-merc-feed-2026-12.md  credit-runner  mercfeed
 docs/probes/andariel-stage-portal-2026-12.md  credit-runner  stageportal
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
+docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
 docs/probes/barbarian-levers-2026-12-06.md  live-agent  barbsmefin
@@ -458,6 +461,7 @@ docs/process/dark-launch.md  credit-runner  darkext
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/effective-config.md  credit-runner  shipdigest
 docs/process/lane-queue-plan.md  credit-runner  laneq
+docs/process/lane-supervisor.md  credit-runner  lanesuptty
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -953,11 +957,20 @@ internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch/funwire.go  credit-runner  planrespecgold
+internal/watch/hero.go  credit-runner  apiwordsshort
+internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
+internal/watch/loadoutsummary_test.go  credit-runner  apiwordsshort
 internal/watch/mercapi.go  credit-runner  mercplayer
 internal/watch/playcapsynth_test.go  credit-runner  parksynth
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
+internal/watch/testdata/glance  credit-runner  apiwordsshort
+internal/watch/testdata/whyline-paladin.json  credit-runner  apiwordsshort
+internal/watch/testdata/whyline-sorceress.json  credit-runner  apiwordsshort
 internal/watch/web/points.js  credit-runner  planrespecgold
+internal/watch/whychange.json  credit-runner  apiwordsshort
+internal/watch/whyline.json  credit-runner  apiwordsshort
+internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
@@ -1010,6 +1023,8 @@ tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
+tools/lanes/supervise.sh  credit-runner  lanesuptty
+tools/lanes/supervise_test.sh  credit-runner  lanesuptty
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/mac  live-agent  maclab

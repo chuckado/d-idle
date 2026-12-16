@@ -1,0 +1,3 @@
+{"_card":"uibuilds","class":"Paladin","level":17,"autoAlloc":true,
+ "state":{"build":"paladin_hammerdin","label":"Hammerdin","locked":true,"respecs":1,"autoSpend":true,"rev":1},
+ "respec":{"price":4750,"available":true,"note":"","switch":{"on":true,"legal":false,"why":"You need 1750 more gold in the stash."}}}

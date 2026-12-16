@@ -1,7 +1,7 @@
 ---
 id: TASK-74643
 title: 'mercfieldsbot: the merc view carries name, level, lifePct and kind'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:48:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/merc-revive.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 18:25'
 result: "merged, not verified live. /api/merc sends name, level, lifePct (pointer: 0 for a dead merc, absent when unread) and kind; U live: name may be empty, absent life reads 0"
 evidence: "go vet + go test -p 1 ./internal/merc; go test -short ./cmd/d2bot on the worker host; owns widened by cmd/d2bot/loadoutwire.go (one line: mercKindDB.Store(db) so the kind is named from the hireling table)"
 ---

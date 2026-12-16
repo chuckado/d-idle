@@ -1,0 +1,2 @@
+{"_card":"uibuilds","id":"paladin-smiter","name":"Paladin Smiter","class":"Paladin","identity":"Zeal and Fanaticism.","summary":"",
+ "variants":[{"name":"paladin_smiter_exp","label":"Early","tier":"experimental","default":false},{"name":"paladin_smiter","label":"Smiter","tier":"supported","default":true,"recommended":true}]}

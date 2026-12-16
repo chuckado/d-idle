@@ -298,7 +298,11 @@
 | closepass2 | proposed | - | `backlog/tasks/` | - |
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
-| apiwordsshort | queued | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
+| apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
+| mercfieldsbot | queued | - | `internal/merc/playerrevive.go`<br>`internal/merc/playerrevive_test.go`<br>`cmd/d2bot/mercplayer.go`<br>`docs/merc-revive.md` | - |
+| board20261216m | in-progress | - | `backlog/tasks` | - |
+| board20261216n | in-progress | - | `backlog/tasks` | - |
+| lanesuptty | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -356,14 +360,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 1e8caadbd 12-16 13:07 `Merge agent/apiwordsshort: Merge branch 'main' into apiwordsshort` (apiwordsshort)
-- 84f0592db 12-16 13:04 `Merge branch 'main' into apiwordsshort` (-)
-- 57f5a61f2 12-16 12:59 `Merge agent/uiicon: Merge branch 'main' into uiicon` (uiicon)
-- e94d0422a 12-16 12:57 `Merge branch 'main' into uiicon` (-)
-- 120486bd7 12-16 12:57 `Merge agent/board-20261216k: Merge branch 'main' into board-20261216k` (board-20261216k)
-- ff8157826 12-16 12:55 `Merge branch 'main' into board-20261216k` (-)
-- cfee1ab50 12-16 12:55 `Merge agent/uishotschar: Merge branch 'main' into uishotschar` (uishotschar)
-- c08ab3757 12-16 12:53 `Merge branch 'main' into uishotschar` (-)
-- 5767ad006 12-16 12:52 `Merge agent/uimercwords: Merge branch 'main' into uimercwords` (uimercwords)
-- 6162b8c56 12-16 12:51 `Merge branch 'main' into uimercwords` (-)
+- 701b11acb 12-16 13:20 `Merge agent/lanesuptty: Merge branch 'main' into lanesuptty` (lanesuptty)
+- 637a48fb5 12-16 13:20 `Merge agent/uireplaychar: Merge branch 'main' into uireplaychar` (uireplaychar)
+- 4689f6e17 12-16 13:20 `Merge agent/uibuilds: Merge branch 'main' into uibuilds` (uibuilds)
+- f4b5e58c1 12-16 13:16 `Merge branch 'main' into lanesuptty` (-)
+- 58fdef8a6 12-16 13:16 `Merge branch 'main' into uireplaychar` (-)
+- 77dc93248 12-16 13:16 `Merge branch 'main' into uibuilds` (-)
+- 75735207d 12-16 13:15 `Merge agent/board-20261216n: Merge branch 'main' into board-20261216n` (board-20261216n)
+- cc1f2d011 12-16 13:15 `Merge agent/board-20261216m: Merge branch 'main' into board-20261216m` (board-20261216m)
+- 88c81d62e 12-16 13:13 `Merge branch 'main' into board-20261216n` (-)
+- 700afce88 12-16 13:13 `Merge branch 'main' into board-20261216m` (-)
 <!-- statusgen:end -->
