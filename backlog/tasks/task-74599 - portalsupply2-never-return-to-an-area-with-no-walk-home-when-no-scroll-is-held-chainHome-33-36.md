@@ -17,8 +17,6 @@ no_milestone: "earned Act 1 first (owner 2026-12-14); part A of the fix proposal
 branch: agent/portalsupply2
 lane: now
 verified: U
-partial: true
-partial_reason: "internal/town/beltfix3_test.go (not in owns) still walks the chain from area 35; with that row changed to 22 and 32 the town package passes on the gate host; live proof not done"
 owns:
   - "internal/resource/town.go"
   - "internal/resource/town_test.go"
@@ -28,8 +26,8 @@ owns:
   - "internal/town/beltfix3_test.go"
 exclusive: []
 contracts: []
-result: "Code and tests written; policy_test.go row updated; resource tests pass on the worker host; the town tests (new and old) SKIP there too (no /tmp/d2mpq), so the guard is NOT exercised. Tested offline only, NOT verified live. Build-specific: none (area data table). Live proof: drill of the 6101 storm under the earned runner, not done."
-evidence: "the worker host, nice -n 19 go test -p 1 ./internal/town ./internal/resource: ok, but every town sim test skipped (no game tables); resource tests incl. TestChainHomeAreaFarSideDoor pass; go vet and GOOS=windows go vet clean"
+result: "Done offline, tested with game tables on the worker host (town and resource packages pass), NOT verified live. Build-specific: none (area data table). Live proof: drill of the 6101 storm under the earned runner, not done."
+evidence: "worker host, nice go test -p 1 ./internal/town ./internal/resource ok (game tables present); go vet and GOOS=windows go vet clean; gofmt clean"
 ---
 
 ## Description
@@ -40,6 +38,6 @@ Why: seed 6101 of the earned run: a 30 game-minute standoff in area 33 (minutes 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 internal/resource/town.go: ChainHomeArea(33) is false and 34-36 are judged from the doc and the code (each tagged VERIFIED or U in a comment); internal/town/trip.go BackToField returns a typed error (ErrNoWayHome or similar) when the target is not a walkable home, no waypoint there, and the pack has no scroll and the tome has 0 charges; the caller handles it (read the caller; if it needs a file outside owns, stop and report); tests in owned files: for the Sorceress kit and the Paladin kit, (1) 11 gold, 0 scrolls, tome 0 charges, standing portal to 33: refused, no area change; (2) same hero with 1 scroll or 1 tome charge: succeeds; plus ChainHomeArea(33) false and a real field (area 4) true; tested offline, NOT verified live
-- [ ] #2 go vet and go test -p 1 ./internal/resource ./internal/town pass; gofmt clean; GOOS=windows go vet ./internal/town ./internal/resource; tools/preflight-local.sh last line pasted; result says what is build-specific (none) and that the live proof is a drill of the 6101 storm under the earned runner (not done)
+- [x] #1 internal/resource/town.go: ChainHomeArea(33) is false and 34-36 are judged from the doc and the code (each tagged VERIFIED or U in a comment); internal/town/trip.go BackToField returns a typed error (ErrNoWayHome or similar) when the target is not a walkable home, no waypoint there, and the pack has no scroll and the tome has 0 charges; the caller handles it (read the caller; if it needs a file outside owns, stop and report); tests in owned files: for the Sorceress kit and the Paladin kit, (1) 11 gold, 0 scrolls, tome 0 charges, standing portal to 33: refused, no area change; (2) same hero with 1 scroll or 1 tome charge: succeeds; plus ChainHomeArea(33) false and a real field (area 4) true; tested offline, NOT verified live
+- [x] #2 go vet and go test -p 1 ./internal/resource ./internal/town pass; gofmt clean; GOOS=windows go vet ./internal/town ./internal/resource; tools/preflight-local.sh last line pasted; result says what is build-specific (none) and that the live proof is a drill of the 6101 storm under the earned runner (not done)
 <!-- AC:END -->
