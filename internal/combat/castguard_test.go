@@ -150,9 +150,9 @@ func TestEscapeBlockedNamesGuardAndLeavesDecideAlone(t *testing.T) {
 		if _, ok := EscapeBlocked(in, DrinkLife); ok {
 			t.Errorf("%v: no fight, nothing to report", cls)
 		}
-		// at the chicken line with a ready potion the rule drinks
-		in2 := SafetyInput{Life: 20, Max: 100, InFight: true, HealReady: true, Tune: env.DefaultCombatTuning()}
-		in2.Belt.Cols[0] = BeltColumn{PotionHealing, 3, 2, false}
+		// at the chicken line with a ready rejuvenation the rule drinks it instead of leaving
+		in2 := SafetyInput{Life: 20, Max: 100, InFight: true, RejuvReady: true, Tune: env.DefaultCombatTuning()}
+		in2.Belt.Cols[0] = BeltColumn{PotionRejuv, 1, 2, false}
 		if b, ok := EscapeBlocked(in2, Decide(in2)); !ok || b.Guard != "potionFirst" {
 			t.Errorf("%v: chicken line: %+v ok=%v", cls, b, ok)
 		}

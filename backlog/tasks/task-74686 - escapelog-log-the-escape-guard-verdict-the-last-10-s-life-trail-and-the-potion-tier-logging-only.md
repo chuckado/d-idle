@@ -29,6 +29,8 @@ owns:
   - "internal/combat/escapelog.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Logging only: Decide and every threshold unchanged."
+evidence: "go test -p 1 ./internal/combat ./internal/bot on the worker host; TestEscapeBlockedNamesGuardAndLeavesDecideAlone, TestAutopsyLifeTrailAndPotionTiers (Sorceress and Paladin)"
 ---
 
 ## Description
@@ -39,6 +41,6 @@ Consumer: docs/probes/deathsum-2026-12-16.md (36 of 39 deaths end with lastSafet
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 when the safety layer wants to escape (portal/chicken) and does not, one log line names the guard that blocked (melee cast guard or other), hero life, enemies adjacent and whether a portal scroll is in the kit
-- [ ] #2 the character died line (or a line next to it) carries the per-second life trail for the last 10 s and the potion tier drunk; logging only, no behaviour or threshold change; tests for two builds (Sorceress and Paladin); card result says merged, not verified live
+- [x] #1 when the safety layer wants to escape (portal/chicken) and does not, one log line names the guard that blocked (melee cast guard or other), hero life, enemies adjacent and whether a portal scroll is in the kit
+- [x] #2 the character died line (or a line next to it) carries the per-second life trail for the last 10 s and the potion tier drunk; logging only, no behaviour or threshold change; tests for two builds (Sorceress and Paladin); card result says merged, not verified live
 <!-- AC:END -->

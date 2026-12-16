@@ -89,7 +89,7 @@ type diagFighter struct {
 	dr []combat.Drink
 }
 
-func (d diagFighter) LastPortalCast() combat.PortalCast { return d.pc }
+func (d diagFighter) LastPortalCast() combat.PortalCast         { return d.pc }
 func (d diagFighter) RecentDrinks(time.Duration) []combat.Drink { return d.dr }
 func (d diagFighter) RecentCasts(time.Duration) (int, map[int]int) {
 	return 3, map[int]int{36: 2, 53: 1}
