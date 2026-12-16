@@ -327,6 +327,11 @@ class VaultModel extends ChangeNotifier {
 const _cell = 60.0,
     _gap = 6.0,
     _gridCell = 40.0,
+        // Card uiresp4 (docs/research/ui-responsive-layout-2026-12-16.md 8.6): the tab-grid cell grows to 64 px and moves in 4 px
+        // steps (opinion, tried against screenshots later); tokens.json keeps 24 as the floor. tokens.json is outside this card's owns.
+        vaultCellCap =
+        64.0,
+    vaultCellStep = 4.0,
     _tipDelay = Duration(milliseconds: 400);
 
 class VaultPanel extends StatefulWidget {
@@ -354,6 +359,9 @@ class _VaultPanelState extends State<VaultPanel> {
   final _wear = WearSet();
   int _cols = 1;
   double _cs = _gridCell; // cell size of the tab grid at the current width
+  double _cx =
+      0; // left edge of the centered grid inside the panel (tooltip anchor)
+  double _lc = _cell; // cell size of the list grid at the current width
   int? _tipIndex;
   int? _hovered;
   bool _focusTaken = false;
@@ -534,13 +542,13 @@ class _VaultPanelState extends State<VaultPanel> {
 
   void _reveal(int i) {
     if (!_scroll.hasClients) return;
-    final top = (i ~/ _cols) * (_cell + _gap);
+    final top = (i ~/ _cols) * (_lc + _gap);
     final view = _scroll.position.viewportDimension;
     final off = _scroll.offset;
     if (top < off) {
       _scroll.jumpTo(top);
-    } else if (top + _cell > off + view) {
-      _scroll.jumpTo(top + _cell - view);
+    } else if (top + _lc > off + view) {
+      _scroll.jumpTo(top + _lc - view);
     }
   }
 
@@ -662,13 +670,17 @@ class _VaultPanelState extends State<VaultPanel> {
       ),
       const Spacer(),
       if (m.state == VaultState.ok)
-        Text(
-          m.tabs.length > 1
-              ? '${m.total} items in this tab'
-              : '${m.total} items',
-          style: TextStyle(
-            color: t.color('textDim'),
-            fontSize: t.type('small'),
+        Flexible(
+          child: Text(
+            m.tabs.length > 1
+                ? '${m.total} items in this tab'
+                : '${m.total} items',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: t.color('textDim'),
+              fontSize: t.type('small'),
+            ),
           ),
         ),
     ],
@@ -721,8 +733,11 @@ class _VaultPanelState extends State<VaultPanel> {
   Widget _grid(Tokens t) {
     return LayoutBuilder(
       builder: (c, box) {
-        _cols = math.max(1, ((box.maxWidth + _gap) / (_cell + _gap)).floor());
-        final w = _cols * (_cell + _gap) - _gap;
+        // Reflow at the minimum extent: a pane narrower than one cell shrinks the cell instead of overflowing.
+        _lc = math.min(_cell, math.max(1.0, box.maxWidth));
+        _cols = math.max(1, ((box.maxWidth + _gap) / (_lc + _gap)).floor());
+        final w = _cols * (_lc + _gap) - _gap;
+        _cx = math.max(0.0, (box.maxWidth - w) / 2);
         if (!_initDone && m.initialCursor != null) {
           _initDone = true;
           WidgetsBinding.instance.addPostFrameCallback(
@@ -740,7 +755,7 @@ class _VaultPanelState extends State<VaultPanel> {
               clipBehavior: Clip.none,
               children: [
                 Align(
-                  alignment: Alignment.topLeft,
+                  alignment: Alignment.topCenter,
                   child: SizedBox(
                     width: w,
                     child: ListenableBuilder(
@@ -751,7 +766,7 @@ class _VaultPanelState extends State<VaultPanel> {
                         itemCount: m.items.length,
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: _cols,
-                          mainAxisExtent: _cell,
+                          mainAxisExtent: _lc,
                           mainAxisSpacing: _gap,
                           crossAxisSpacing: _gap,
                         ),
@@ -789,9 +804,15 @@ class _VaultPanelState extends State<VaultPanel> {
         if (box.maxHeight.isFinite) {
           fit = math.min(fit, box.maxHeight / math.max(1, tab.rows));
         }
-        _cs = fit.clamp(t.size('vaultCellMin'), t.size('vaultCellMax'));
+        final lo = t.size('vaultCellMin');
+        _cs = ((fit / vaultCellStep).floor() * vaultCellStep).clamp(
+          lo,
+          math.max(lo, vaultCellCap),
+        );
+        if (fit < lo) _cs = math.max(1.0, fit); // below the floor the grid scrolls only when it must; never wider than the pane
         final places = gridPlaces(m.items);
         final w = tab.cols * _cs, h = tab.rows * _cs;
+        _cx = math.max(0.0, (box.maxWidth - w) / 2);
         return Focus(
           focusNode: _focus,
           autofocus: true,
@@ -803,7 +824,7 @@ class _VaultPanelState extends State<VaultPanel> {
               clipBehavior: Clip.none,
               children: [
                 Align(
-                  alignment: Alignment.topLeft,
+                  alignment: Alignment.topCenter,
                   child: SingleChildScrollView(
                     controller: _scroll,
                     child: SizedBox(
@@ -861,12 +882,12 @@ class _VaultPanelState extends State<VaultPanel> {
   Widget _tooltip(Tokens t, BoxConstraints box, int i, VaultTip tip) {
     const tw = 270.0;
     final off = _scroll.hasClients ? _scroll.offset : 0.0;
-    double x = (i % _cols) * (_cell + _gap),
-        y = (i ~/ _cols) * (_cell + _gap) - off,
-        cw = _cell;
+    double x = _cx + (i % _cols) * (_lc + _gap),
+        y = (i ~/ _cols) * (_lc + _gap) - off,
+        cw = _lc;
     final at = m.gridMode && i < m.items.length ? m.items[i].at : null;
     if (at != null) {
-      x = at.x * _cs;
+      x = _cx + at.x * _cs;
       y = at.y * _cs - off;
       cw = at.w * _cs;
     }
