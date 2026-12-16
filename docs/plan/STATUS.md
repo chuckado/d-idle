@@ -355,6 +355,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9b304f4d7 12-16 11:48 `Merge agent/levelwall: levelwall: tick card, fix picker counts` (levelwall)
 - 30bb22712 12-16 11:36 `Merge agent/deathlog: Merge branch 'main' into deathlog` (deathlog)
 - 8dab394b3 12-16 11:34 `Merge branch 'main' into deathlog` (-)
 - 065c4c704 12-16 11:27 `Merge agent/board-20261216d: Merge branch 'main' into board-20261216d` (board-20261216d)
@@ -364,5 +365,4 @@
 - 09bc8a2eb 12-16 10:57 `Merge agent/gatekitwait: Merge branch 'main' into gatekitwait` (gatekitwait)
 - 74f563c70 12-16 10:57 `Merge agent/stageretreat: Merge branch 'main' into stageretreat` (stageretreat)
 - bf268842c 12-16 10:54 `Merge branch 'main' into gatekitwait` (-)
-- dde100ca7 12-16 10:54 `Merge branch 'main' into stageretreat` (-)
 <!-- statusgen:end -->
