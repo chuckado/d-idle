@@ -122,3 +122,34 @@ func TestMercRoutesGatesAndGoldens(t *testing.T) {
 		}
 	}
 }
+
+// The Go-only PlayerView fields reach the wire (card mercfieldsapi): name, level, lifePct and kind, each omitted when
+// not read, a dead merc's lifePct 0 sent, all of them absent when State is none.
+func TestMercViewFieldsOnWire(t *testing.T) {
+	get := func(r *mercRig) string {
+		api := NewMercAPI()
+		api.Bind(r)
+		w := httptest.NewRecorder()
+		api.Handler().ServeHTTP(w, httptest.NewRequest("GET", "/api/merc", nil))
+		if w.Code != 200 {
+			t.Fatalf("GET %d %s", w.Code, w.Body)
+		}
+		return w.Body.String()
+	}
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		alive := newMercRig(class, 10, 5000, merc.MercState{Known: true, Owned: true, Alive: true, Level: 17, LifePct: 64})
+		alive.in.Name, alive.in.Kind = "Kashya", "Desert Mercenary"
+		mercGolden(t, "merc_view_fields_alive_"+class+".json", get(alive))
+		dead := newMercRig(class, 10, 750, merc.MercState{Known: true, Owned: true, Level: 10})
+		dead.in.Name, dead.in.Kind = "Kashya", "Iron Wolf"
+		mercGolden(t, "merc_view_fields_dead_"+class+".json", get(dead))
+		none := newMercRig(class, 10, 750, merc.MercState{})
+		none.in.Name, none.in.Kind = "Kashya", "Rogue"
+		body := get(none)
+		for _, k := range []string{`"name"`, `"level"`, `"lifePct"`, `"kind"`} {
+			if strings.Contains(body, k) {
+				t.Errorf("state none carries %s: %s", k, body)
+			}
+		}
+	}
+}
