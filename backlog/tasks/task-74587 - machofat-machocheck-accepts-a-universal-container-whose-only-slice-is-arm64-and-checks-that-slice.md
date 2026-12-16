@@ -1,10 +1,13 @@
 ---
 id: TASK-74587
-title: 'machofat: machocheck accepts a universal container whose only slice is arm64 and checks that slice'
-status: Proposed
+title: >-
+  machofat: machocheck accepts a universal container whose only slice is arm64
+  and checks that slice
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T02:17:00Z'
+updated_date: '2026-12-16T02:41:00Z'
 labels:
   - ops
   - bug
