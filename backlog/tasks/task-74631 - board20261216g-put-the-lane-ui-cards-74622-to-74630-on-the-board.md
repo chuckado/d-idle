@@ -1,10 +1,11 @@
 ---
 id: TASK-74631
 title: 'board20261216g: put the lane-ui cards (74622 to 74630) on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:50:00Z'
+updated_date: '2026-12-16T17:20:00Z'
 labels:
   - docs
   - chore
