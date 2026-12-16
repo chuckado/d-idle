@@ -1,10 +1,11 @@
 ---
 id: TASK-74684
 title: 'board20261216w: put uibuildsload and uiscrollcompact on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:06:00Z'
+updated_date: '2026-12-16T21:48:00Z'
 labels:
   - docs
   - chore
