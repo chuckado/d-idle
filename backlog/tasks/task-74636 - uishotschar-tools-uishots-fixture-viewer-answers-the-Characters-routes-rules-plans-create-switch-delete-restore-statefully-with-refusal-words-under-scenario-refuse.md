@@ -23,6 +23,8 @@ owns:
   - "tools/uishots/fixtures_chars.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live (offline fixture only). /api/plans?class= takes the class NAME (setupapi.go PlansHandler -> cat.ForClass); POST /api/characters takes the class id or name (charsel.ClassByID accepts both); the page sends the id"
+evidence: "go test -p 1 -count=1 ./tools/uishots (TestActionFixtureCharacters, TestActionFixtureCharactersRefuse)"
 ---
 
 ## Description
@@ -33,6 +35,6 @@ Why: lane-ui's TASK-74626 (uicharsui) acceptance box 2 needs fixture scenarios f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 under -scenario ok tools/uishots answers statefully GET /api/characters/rules (class table, name rule, hardcore flag), GET /api/plans?class=<name> (plan list with the default plan), and the answer-port POSTs /api/characters (create: name, class, plan, hardcore), /api/characters/switch, /api/characters/delete (archive), /api/characters/restore, backed by the real internal/watch handlers (charactersapi.go) over a small fake desk
-- [ ] #2 under -scenario refuse the same routes return the bot's real refusal words; a Go test covers both scenarios; the card settles from the Go source whether the class value sent is the class id or the class name and says which for /api/plans
+- [x] #1 under -scenario ok tools/uishots answers statefully GET /api/characters/rules (class table, name rule, hardcore flag), GET /api/plans?class=<name> (plan list with the default plan), and the answer-port POSTs /api/characters (create: name, class, plan, hardcore), /api/characters/switch, /api/characters/delete (archive), /api/characters/restore, backed by the real internal/watch handlers (charactersapi.go) over a small fake desk
+- [x] #2 under -scenario refuse the same routes return the bot's real refusal words; a Go test covers both scenarios; the card settles from the Go source whether the class value sent is the class id or the class name and says which for /api/plans
 <!-- AC:END -->

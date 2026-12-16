@@ -1,1 +1,1 @@
-{"schema":"whyline/1","code":"fight","text":"In a fight at Blood Moor with 80% life.","since":7,"history":[{"t":7,"code":"fight","text":"In a fight at Blood Moor with 80% life."},{"t":2,"code":"heal_trip","text":"Going to town to heal: life 40%, I only go out again above 50%."}]}
+{"schema":"whyline/1","code":"fight","text":"Fight in Blood Moor, 80% life.","since":7,"history":[{"t":7,"code":"fight","text":"Fight in Blood Moor, 80% life."},{"t":2,"code":"heal_trip","text":"To town to heal: life 40%, back out above 50%."}]}

@@ -435,3 +435,69 @@ func TestUnlocksFixtureDefault(t *testing.T) {
 		t.Fatal("scenario ok lacks the teaser")
 	}
 }
+
+func TestActionFixtureCharacters(t *testing.T) {
+	r := newFxRig(t, "ok", "")
+	if v := r.get("/api/characters/rules"); len(v["classes"].([]any)) == 0 || v["name"] == nil {
+		t.Fatalf("rules: %v", v)
+	}
+	// /api/plans takes the class NAME (watch/setupapi.go: cat.ForClass); the create body takes the class id (charsel.ClassByID, which also accepts the name)
+	if v := r.get("/api/plans?class=Sorceress"); v["default"] == "" || len(v["plans"].([]any)) == 0 {
+		t.Fatalf("plans: %v", v)
+	}
+	heroes := func() int { return len(r.get("/api/characters")["characters"].([]any)) }
+	if heroes() != 3 {
+		t.Fatalf("start: %d heroes", heroes())
+	}
+	if c, m := r.post("/api/characters", `{"name":"Newb","class":"sorceress","plan":"","hardcore":false}`); c != 200 || m["action"] != "create" {
+		t.Fatalf("create: %d %v", c, m)
+	}
+	if v := r.get("/api/characters"); heroes() != 4 || v["active"] != "Newb" {
+		t.Fatalf("after create: %v", v)
+	}
+	c, m := r.post("/api/characters", `{"name":"Newb","class":"sorceress"}`)
+	wantCode(t, "duplicate", c, m, 409, "exists")
+	c, m = r.post("/api/characters/delete", `{"name":"Newb","confirm":"Newb"}`)
+	wantCode(t, "delete active", c, m, 409, "active")
+	if c, m := r.post("/api/characters/switch", `{"name":"Zapp"}`); c != 200 || r.get("/api/characters")["active"] != "Zapp" {
+		t.Fatalf("switch: %d %v", c, m)
+	}
+	c, m = r.post("/api/characters/delete", `{"name":"Arrow","confirm":"arrow"}`)
+	wantCode(t, "confirm", c, m, 400, "confirm_mismatch")
+	c, m = r.post("/api/characters/delete", `{"name":"Arrow","confirm":"Arrow"}`)
+	if c != 200 || m["archive"] == "" {
+		t.Fatalf("delete: %d %v", c, m)
+	}
+	if v := r.get("/api/characters"); heroes() != 3 || len(v["deleted"].([]any)) != 1 {
+		t.Fatalf("after delete: %v", v)
+	}
+	if c, m := r.post("/api/characters/restore", `{"archive":"`+m["archive"].(string)+`"}`); c != 200 || heroes() != 4 {
+		t.Fatalf("restore: %d %v", c, m)
+	}
+	c, m = r.post("/api/characters", `{"name":"Bad1","class":"sorceress"}`)
+	wantCode(t, "name", c, m, 400, "bad_name")
+	c, m = r.post("/api/characters", `{"name":"Okay","class":"monk"}`)
+	wantCode(t, "class", c, m, 400, "bad_class")
+}
+
+func TestActionFixtureCharactersRefuse(t *testing.T) {
+	r := newFxRig(t, "refuse", "")
+	if v := r.get("/api/characters"); v["caps"].(map[string]any)["create"] != false {
+		t.Fatalf("caps: %v", v["caps"])
+	}
+	for path, body := range map[string]string{
+		"/api/characters":         `{"name":"Newb","class":"sorceress"}`,
+		"/api/characters/switch":  `{"name":"Zapp"}`,
+		"/api/characters/delete":  `{"name":"Zapp","confirm":"Zapp"}`,
+		"/api/characters/restore": `{"archive":"Zapp@20261114T120000Z"}`,
+	} {
+		c, m := r.post(path, body)
+		wantCode(t, path, c, m, 409, "measured_run")
+		if !strings.Contains(m["error"].(string), "a measured run never changes characters") {
+			t.Fatalf("%s words: %v", path, m)
+		}
+	}
+	if n := len(r.get("/api/characters")["characters"].([]any)); n != 3 {
+		t.Fatalf("a refusal changed the roster: %d", n)
+	}
+}
