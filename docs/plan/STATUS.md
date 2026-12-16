@@ -299,6 +299,7 @@
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | closepass2 | proposed | - | `backlog/tasks/` | - |
+| uiarm64 | proposed | - | `docs/research/ui-mac-arm64-workflow-patch-2026-12-15.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -356,6 +357,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aab328eb0 12-15 20:46 `Merge agent/uiarm64: Merge branch 'main' into uiarm64` (uiarm64)
+- 0f248f81a 12-15 20:45 `Merge branch 'main' into uiarm64` (-)
 - 11a5feaec 12-15 20:16 `Merge agent/shellcheckpf: Merge branch 'main' into shellcheckpf` (shellcheckpf)
 - 6be5697ba 12-15 20:15 `Merge branch 'main' into shellcheckpf` (-)
 - 408b2536c 12-15 20:06 `Merge remote-tracking branch 'origin/main' into agent/shellcheckpf` (-)
@@ -364,6 +367,4 @@
 - 7253f9efb 12-15 18:53 `Merge branch 'main' into runnerharden` (-)
 - 3702ba086 12-15 18:53 `Merge agent/uipackneeds: Merge branch 'main' into uipackneeds` (uipackneeds)
 - 8e66f27b6 12-15 18:51 `Merge branch 'main' into uipackneeds` (-)
-- 9f4e5679d 12-15 18:04 `Merge agent/runnerscripts: Merge branch 'main' into runnerscripts` (runnerscripts)
-- a4dabeec6 12-15 18:02 `Merge branch 'main' into runnerscripts` (-)
 <!-- statusgen:end -->
