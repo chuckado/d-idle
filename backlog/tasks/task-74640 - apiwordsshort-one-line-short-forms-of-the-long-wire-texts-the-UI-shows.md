@@ -1,7 +1,7 @@
 ---
 id: TASK-74640
 title: 'apiwordsshort: one-line short forms of the long wire texts the UI shows'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:12:00Z'
@@ -30,6 +30,7 @@ owns:
   - "internal/watch/testdata/glance"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 18:04'
 partial: true
 partial_reason: "ceiling/problem, youWillSee and codex tip are bot-lane text; need a bot-lane card"
 result: "Shortened loadout.summary, hero.why.{now,change,next} and (derived) glance reason; text only, shape goldens unmoved. Merged, not verified live. Consumer card: TASK-74627 uiwords. ceiling/problem, youWillSee and codex tip are bot-lane text, left for a bot card (see the probe note)."
