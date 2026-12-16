@@ -30,6 +30,7 @@ void main() {
       var done = false;
       final f = settleForShot(
         env: {},
+        frames: false,
         loading: (_) => loading,
       ).then((_) => done = true);
       await t.pump(const Duration(milliseconds: 300));
@@ -45,11 +46,13 @@ void main() {
     await t.pumpWidget(RepaintBoundary(key: shotKey, child: const SizedBox()));
     final f = settleForShot(
       env: {},
+      frames: false,
       timeout: const Duration(milliseconds: 250),
       loading: (_) => true,
     );
-    await t.pump(const Duration(milliseconds: 500));
-    await t.pump(const Duration(milliseconds: 500));
+    for (var i = 0; i < 8; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
     await f;
   });
 }

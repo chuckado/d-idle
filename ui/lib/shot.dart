@@ -43,6 +43,7 @@ Future<void> settleForShot({
   Map<String, String>? env,
   Duration timeout = shotLoadTimeout,
   bool Function(BuildContext)? loading,
+  bool frames = true,
 }) async {
   final d = shotDelay(env ?? Platform.environment);
   if (d > Duration.zero) await Future<void>.delayed(d);
@@ -58,6 +59,7 @@ Future<void> settleForShot({
     }
     await Future<void>.delayed(step);
   }
+  if (!frames) return;
   await WidgetsBinding.instance.endOfFrame;
   await WidgetsBinding.instance.endOfFrame;
 }
