@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2016,SC2015,SC2030,SC2031,SC1090 # intended: single-quoted fake scripts, "A && B || fail" tests, sourcing the script under test (non-constant path) inside subshells
 # Offline test of tools/lab-mac-runner-setup.sh: bash tools/lab-mac-runner-setup_test.sh
 # Fake ssh, gh, sudo, id, dscl, scutil, curl, launchctl, pfctl, gem, chown, ps and sysadminctl on a temp PATH record
 # their argv; nothing touches a real host, GitHub or the system. All paths live under a temp LMR_TEST_ROOT.
@@ -130,10 +131,13 @@ exit 7
 EOF
   chmod +x "$T/src/run.sh"
   tar -czf "$T/runner.tgz" -C "$T/src" run.sh
+  # a process limit just below the current one: lowering is always allowed (a fixed 200000 failed on a CI runner whose hard limit is lower),
+  # and it stays far above what this test uses
+  NPROC_T="$(ulimit -Su)"; case "$NPROC_T" in ''|*[!0-9]*) NPROC_T=100000 ;; *) NPROC_T=$((NPROC_T - 1)) ;; esac
   export PATH="$T/bin:$PATH" TMPDIR="$T/tmp" LMR_TEST_ROOT="$RT" GHRUNNER_USER=ghrunner LMR_MIN_FREE_GB=0 LMR_POLL=0.2 \
     FAKE_CALLS="$CALLS" FAKE_HOSTS="$T/hosts.log" FAKE_JIT="$SECRET" FAKE_RUNNERS="$T/runners" FAKE_PS="$T/ps_out" \
     FAKE_RT="$RT" FAKE_MOUNT="$T/mounts" FAKE_GHENV="$T/gh.env" LMR_UID_FLOOR=1 LMR_KILL_SLEEP=0 LMR_DISK_FLOOR_GB=0 \
-    LMR_NPROC=200000 LMR_FSIZE_BLOCKS=100000000 LMR_BOOT_ID=bootA \
+    LMR_NPROC="$NPROC_T" LMR_FSIZE_BLOCKS=100000000 LMR_BOOT_ID=bootA \
     FAKE_UB="$UB" FAKE_ADMIN="$T/ghrunner_admin" FAKE_TARBALL="$T/runner.tgz" FAKE_SPOOL="$RT/usr/local/var/ghrunner/spool"
   LMR_RUNNER_SHA256="$(sha256sum "$T/runner.tgz" | awk '{print $1}')"; export LMR_RUNNER_SHA256
   unset RUNNER_HOST FAKE_PF_FAIL FAKE_KILL_FAIL GH_DEBUG FAKE_SSH_RACE FAKE_GH_REFUSE_SELFHOSTED FAKE_GHRUNNER_UID LMR_TTL 2>/dev/null || true
@@ -182,7 +186,7 @@ grep -q "labels\[\]=labmac" "$CALLS" || fail "mint without labmac label"
 grep generate-jitconfig "$CALLS" | grep -qiE 'labels\[\]=(macos|arm64)' && fail "mint carries a macOS or ARM64 label: $(grep generate-jitconfig "$CALLS")"
 grep generate-jitconfig "$CALLS" | head -n 1 | grep -q 'labels\[\]=self-hosted' || fail "first mint should carry self-hosted"
 grep -q "runner_group_id=1" "$CALLS" || fail "mint without runner_group_id 1"
-ls -A "$RT/usr/local/var/ghrunner/spool" | grep -qv '^jit$' && fail "temp file left in spool"
+[ -n "$(find "$RT/usr/local/var/ghrunner/spool" -mindepth 1 ! -name jit -print -quit 2>/dev/null)" ] && fail "temp file left in spool"
 
 # --- second arm refused before minting ------------------------------------------------------------------------------
 n="$(grep -c generate-jitconfig "$CALLS")"
@@ -301,7 +305,7 @@ tail -1 "$RT/var/log/ghrunner-wrapper.log" | grep -q "bad-spool-file" || fail "b
 no_secret "$CALLS" "$RT" "$T/hosts.log"
 
 # --- ulimit and the poll loop's disk floor -------------------------------------------------------------------------
-[ "$(cat "$RT/ulimits")" = "nproc=200000 fsize=100000000" ] || fail "runner process limits: $(cat "$RT/ulimits")"
+[ "$(cat "$RT/ulimits")" = "nproc=$NPROC_T fsize=100000000" ] || fail "runner process limits: $(cat "$RT/ulimits")"
 bash "$SETUP" arm aliasenv >/dev/null 2>&1 || fail "arm before disk test failed"
 touch "$RT/ttlmode"
 LMR_DISK_FLOOR_GB=999999999 bash "$W" wrapper || fail "wrapper disk cycle failed"
@@ -334,13 +338,14 @@ grep -q "getconf DARWIN_USER_DIR" "$CALLS" || fail "DARWIN_USER_DIR not asked fo
 
 # files owned by someone else stay (the fake uid matches nothing); a DARWIN_USER_DIR outside var/folders/xx/yyyy is refused
 echo keep >"$RT/private/tmp/others"; echo keep >"$HF/T/others"
-(. "$SETUP"; MODE=exec; FAKE_GHRUNNER_UID=54321 guarded_clean_owned "$RT/private/tmp") >/dev/null 2>&1
+(. "$SETUP"; MODE="exec"; FAKE_GHRUNNER_UID=54321 guarded_clean_owned "$RT/private/tmp") >/dev/null 2>&1
 [ -f "$RT/private/tmp/others" ] || fail "a file of another uid was deleted"
-(. "$SETUP"; MODE=exec; FAKE_GHRUNNER_UID=54321 guarded_clean_darwin) >/dev/null 2>&1 && fail "darwin clean must refuse a dir not owned by the runner uid"
+(. "$SETUP"; MODE="exec"; FAKE_GHRUNNER_UID=54321 guarded_clean_darwin) >/dev/null 2>&1 && fail "darwin clean must refuse a dir not owned by the runner uid"
 [ -f "$HF/T/others" ] || fail "darwin dir of another uid was cleaned"
 mkdir -p "$RT/var/folders/ab/T"; echo keep >"$RT/var/folders/ab/T/sentinel"
-(. "$SETUP"; MODE=exec; FAKE_DARWIN="$RT/var/folders/ab/T/" guarded_clean_darwin) >/dev/null 2>&1 && fail "darwin clean accepted var/folders/xx"
-(. "$SETUP"; MODE=exec; FAKE_DARWIN="$UB/ghrunner/T/" guarded_clean_darwin) >/dev/null 2>&1 && fail "darwin clean accepted a path under the home"
+(. "$SETUP"; MODE="exec"; FAKE_DARWIN="$RT/var/folders/ab/T/" guarded_clean_darwin) >/dev/null 2>&1 && fail "darwin clean accepted var/folders/xx"
+# shellcheck disable=SC2034 # MODE is read by the sourced script
+(. "$SETUP"; MODE="exec"; FAKE_DARWIN="$UB/ghrunner/T/" guarded_clean_darwin) >/dev/null 2>&1 && fail "darwin clean accepted a path under the home"
 [ -f "$RT/var/folders/ab/T/sentinel" ] || fail "darwin refusal deleted something"
 rm -f "$RT/private/tmp/others" "$HF/T/others"
 (export LMR_UID_FLOOR=999999; . "$SETUP"; runner_uid) >/dev/null 2>&1 && fail "uid below the floor must be refused"
