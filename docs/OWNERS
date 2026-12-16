@@ -140,7 +140,6 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks  credit-runner  board20261216t
-backlog/tasks  credit-runner  board20261216u
 backlog/tasks  credit-runner  board20261216v
 backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
@@ -1162,12 +1161,10 @@ ui/lib/panels/vault.dart  credit-runner  uiresp4
 ui/lib/panels/video_panel.dart  credit-runner  livegame
 ui/lib/probe/probe_app.dart  credit-runner  tripprobe
 ui/lib/probe/probe_main.dart  credit-runner  tripprobe
-ui/lib/settings  credit-runner  uiresp7
 ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/video_model.dart  credit-runner  livegame
 ui/lib/theme/tokens.json  credit-runner  uiresp4
-ui/lib/theme/tokens.json  credit-runner  uiresp7
 ui/linux/runner  credit-runner  uiresp8
 ui/macos/  credit-runner  uirc
 ui/macos/Runner  credit-runner  uiresp8

@@ -302,11 +302,10 @@
 | uiresp4 | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/theme/tokens.json`<br>`ui/test/uiresp4_vault_test.dart`<br>`ui/test/goldens/linux/vault_grid.png`<br>`ui/test/goldens/linux/vault_tabs_grid.png`<br>`ui/test/goldens/linux/vault_tooltip_rare.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_tabs_grid.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png` | - |
 | uiresp5 | queued | - | `ui/lib/panels/video_panel.dart`<br>`ui/lib/app.dart` | - |
 | uiresp6 | proposed | - | `ui/lib/layout/panel_zoom.dart` | - |
-| uiresp7 | proposed | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
+| uiresp7 | queued | - | `ui/lib/theme/tokens.json`<br>`ui/lib/settings` | - |
 | uiresp8 | proposed | - | `ui/macos/Runner`<br>`ui/linux/runner` | - |
 | uiresp9 | proposed | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | board20261216t | in-progress | - | `backlog/tasks` | - |
-| board20261216u | in-progress | - | `backlog/tasks` | - |
 | board20261216v | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |

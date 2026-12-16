@@ -1,10 +1,11 @@
 ---
 id: TASK-74680
 title: 'board20261216u: put panelcapture on the board'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:33:00Z'
+updated_date: '2026-12-16T20:48:00Z'
 labels:
   - docs
   - chore

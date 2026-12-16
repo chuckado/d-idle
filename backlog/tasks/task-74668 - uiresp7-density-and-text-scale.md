@@ -1,7 +1,7 @@
 ---
 id: TASK-74668
 title: 'uiresp7: density and text scale'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:01:00Z'
@@ -23,6 +23,7 @@ owns:
   - "ui/lib/settings"
 exclusive: []
 contracts: []
+updated_date: '2026-12-16 20:48'
 ---
 
 ## Description
