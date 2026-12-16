@@ -22,10 +22,13 @@ verified: U
 owns:
   - "ui/lib/panels/video_panel.dart"
   - "ui/lib/app.dart"
+  - "ui/test/uiresp5_video_test.dart"
 exclusive: []
 contracts: []
-result: "merged, not verified live: video box is height-first, capped at 2x the source width (800 default), Fullscreen route already works because Shell is the home route (app.dart unchanged); real window fullscreen not run"
-evidence: "flutter test uiresp5_video_test fullscreen_nav live_view video_panel video_source a11y shell tripwire_source window_class: all passed"
+partial: true
+partial_reason: "no real-window fullscreen run, no whole-box widget test at four widths; uiresp9 matrix"
+result: "merged, not verified live. app.dart needed no change (Shell is already the home route and the Fullscreen button was already live), so no hot-file edit beyond video_panel.dart: video box is height-first, capped at 2x the source width (800 default), Fullscreen route already works because Shell is the home route (app.dart unchanged); real window fullscreen not run"
+evidence: "flutter test uiresp5_video_test fullscreen_nav live_view video_panel video_source a11y shell tripwire_source window_class: all passed; lab Mac full suite: only vault_golden_test red (fixed by uiresp4); owns widened, approved by the coordinator 2026-12-16"
 ---
 
 ## Description
