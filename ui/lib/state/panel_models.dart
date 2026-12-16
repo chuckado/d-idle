@@ -74,20 +74,179 @@ class CharacterRow {
   final bool hardcore, died, active;
 }
 
+class ArchiveRow {
+  ArchiveRow(Map<String, dynamic> j)
+    : id = _s(j['id']),
+      name = _s(j['name']),
+      className = _s(j['class']),
+      level = _i(j['level']);
+  final String id, name, className;
+  final int level;
+}
+
 class CharactersView {
   CharactersView(Map<String, dynamic> j)
     : active = _s(j['active']),
       rows = _l(j['characters']).map(CharacterRow.new).toList(),
       switching = _switching(j['switch'] as Map<String, dynamic>?),
-      archived = ((j['deleted'] as List?) ?? const []).length;
-  final String active, switching;
+      deleted = _l(j['deleted']).map(ArchiveRow.new).toList(),
+      // caps is absent on older bots: then every verb is offered and the bot refuses in its own words.
+      canCreate = _cap(j, 'create'),
+      canSwitch = _cap(j, 'switch'),
+      canDelete = _cap(j, 'delete'),
+      canRestore = _cap(j, 'restore'),
+      why = _s((j['caps'] as Map?)?['why']);
+  final String active, switching, why;
   final List<CharacterRow> rows;
 
-  /// Characters deleted but restorable (count only: restoring is not a read).
-  final int archived;
+  /// Deleted characters, restorable by their archive id.
+  final List<ArchiveRow> deleted;
+  final bool canCreate, canSwitch, canDelete, canRestore;
+  int get archived => deleted.length;
+
+  static bool _cap(Map<String, dynamic> j, String k) =>
+      (j['caps'] as Map?)?[k] != false;
 
   static String _switching(Map<String, dynamic>? m) =>
       m == null ? '' : 'Switching from ${_s(m['from'])} to ${_s(m['to'])}';
+}
+
+/// GET /api/characters/rules: the class chips and the name rule (V charsel.RulesView).
+class CharacterRules {
+  CharacterRules(Map<String, dynamic> j)
+    : classes = [
+        for (final c in _l(j['classes']))
+          (id: _s(c['id']), name: _s(c['name'])),
+      ],
+      minLen = _i((j['name'] as Map?)?['min']),
+      maxLen = _i((j['name'] as Map?)?['max']),
+      separators = _s((j['name'] as Map?)?['separators']),
+      hardcore = j['hardcore'] == true;
+  final List<({String id, String name})> classes;
+  final int minLen, maxLen;
+  final String separators;
+
+  /// False while the bot has no hardcore support: the toggle is not offered.
+  final bool hardcore;
+
+  /// One line of the name rule; '' when the bot sent none.
+  String get nameRule => maxLen == 0
+      ? ''
+      : '$minLen to $maxLen characters'
+            '${separators.isEmpty ? '' : ', letters and ${separators.split('').join(' ')}'}';
+}
+
+/// One plan of GET /api/plans?class=X (V setupapi.go PlansView).
+typedef PlanChoice = ({String id, String name, bool isDefault});
+
+/// The Characters verbs: switch, create, delete (the bot archives first) and restore (V charactersapi.go). Shows the
+/// bot's own words; a refusal is shown verbatim and nothing is drawn as done before the bot says ok. Never throws.
+class CharactersDesk extends ChangeNotifier {
+  CharactersDesk(this.actions, this.readJson, this.onChanged);
+  final ActionApi actions;
+  final Future<Map<String, dynamic>> Function(String path) readJson;
+
+  /// Re-reads the list after a successful change.
+  final Future<void> Function() onChanged;
+
+  CharacterRules? rules;
+  List<PlanChoice> plans = const [];
+  bool busy = false;
+  String note = '';
+  bool _disposed = false;
+
+  void _poke() {
+    if (!_disposed) notifyListeners();
+  }
+
+  Future<void> loadRules() async {
+    try {
+      rules = CharacterRules(await readJson('/api/characters/rules'));
+    } catch (_) {}
+    _poke();
+  }
+
+  /// The plans of [className] (the class NAME, as GET /api/plans takes it); empty when the bot has none.
+  Future<void> loadPlans(String className) async {
+    plans = const [];
+    _poke();
+    if (className.isEmpty) return;
+    try {
+      final j = await readJson(
+        '/api/plans?class=${Uri.encodeQueryComponent(className)}',
+      );
+      final def = _s(j['default']);
+      plans = [
+        for (final p in _l(j['plans']))
+          (
+            id: _s(p['id']),
+            name: _s(p['name']).isEmpty ? _s(p['id']) : _s(p['name']),
+            isDefault: _s(p['id']) == def,
+          ),
+      ];
+    } catch (_) {}
+    _poke();
+  }
+
+  Future<bool> switchTo(String name) =>
+      _post('/api/characters/switch', {'name': name}, 'Switching to $name');
+
+  Future<bool> create({
+    required String name,
+    required String cls,
+    String plan = '',
+    bool hardcore = false,
+  }) => _post('/api/characters', {
+    'name': name,
+    'class': cls,
+    if (plan.isNotEmpty) 'plan': plan,
+    if (hardcore) 'hardcore': true,
+  }, 'Creating $name');
+
+  /// [confirm] is the typed name; the bot refuses unless it is exact.
+  Future<bool> delete(String name, String confirm) => _post(
+    '/api/characters/delete',
+    {'name': name, 'confirm': confirm},
+    '$name deleted',
+  );
+
+  Future<bool> restore(ArchiveRow a) =>
+      _post('/api/characters/restore', {'archive': a.id}, '${a.name} restored');
+
+  Future<bool> _post(
+    String path,
+    Map<String, dynamic> body,
+    String okLine,
+  ) async {
+    if (busy) return false;
+    if (!actions.hasToken) {
+      note = 'Needs the access token.';
+      _poke();
+      return false;
+    }
+    busy = true;
+    note = '';
+    _poke();
+    var ok = false;
+    try {
+      final r = await actions.send(path, body);
+      ok = r.ok;
+      note = ok ? okLine : (r.reason.isNotEmpty ? r.reason : r.line('Failed'));
+    } catch (_) {
+      note = 'The bot did not answer.';
+    } finally {
+      busy = false;
+    }
+    _poke();
+    if (ok) await onChanged();
+    return ok;
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 }
 
 class CommandRow {
@@ -283,13 +442,34 @@ CodexModel codexModel(ApiClient? api, Session? s) => ReadModel(
   topics: {'glance'},
   parse: CodexView.new,
 );
-CharactersModel charactersModel(ApiClient? api, Session? s) => ReadModel(
-  api,
-  session: s,
-  path: '/api/characters',
-  topics: {'glance', 'hero'},
-  parse: CharactersView.new,
-);
+
+/// The Characters list that also carries the desk its buttons post through; a plain ReadModel (tests, no token) is read-only.
+class CharactersReadModel extends ReadModel<CharactersView> {
+  CharactersReadModel(super.api, {super.session, this.desk})
+    : super(
+        path: '/api/characters',
+        topics: {'glance', 'hero'},
+        parse: CharactersView.new,
+      );
+  final CharactersDesk? desk;
+}
+
+CharactersModel charactersModel(
+  ApiClient? api,
+  Session? s, {
+  ActionApi? actions,
+}) {
+  if (api == null) return CharactersReadModel(null, session: s);
+  late final CharactersReadModel m;
+  final desk = CharactersDesk(
+    actions ?? HttpLiveApi(api),
+    api.getJson,
+    () => m.load(),
+  );
+  m = CharactersReadModel(api, session: s, desk: desk);
+  return m;
+}
+
 CommandsModel commandsModel(ApiClient? api, Session? s, {ActionApi? actions}) {
   if (api == null) return CommandsReadModel(null, session: s);
   late final CommandsReadModel m;

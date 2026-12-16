@@ -123,7 +123,7 @@ void main() {
       ..seed(CharactersView(fx('characters_real')));
     await pump(t, CharactersPanel(model: m));
     expect(find.text('last played 2026-12-13'), findsOneWidget);
-    expect(find.text('Paladin, level 18'), findsOneWidget);
+    expect(find.text('Level 18 Paladin'), findsOneWidget);
   });
 
   testWidgets('alerts show the outbound consent line', (t) async {
