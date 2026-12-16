@@ -25,7 +25,7 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
-result: "merged, not verified live; real art never viewed. HeroPanel gets an optional ArtCache (null default): panel-char backdrop (anchored top, 320x432 ratio, 0.55 opacity) and class-<code> header art, drawn badge when the source returns null or the class is unknown. Still U: palette of class art and classtab, how the real art looks, whether 0.55 opacity reads well. HeroPanel is not mounted by app.dart (the live sheet is HeroSection), so no app.dart patch exists to apply."
+result: "merged, not verified live; real art never viewed. HeroPanel gets an optional ArtCache (null default): panel-char backdrop (anchored top, 320x432 ratio, 0.55 opacity) and class-<code> header art, drawn badge when the source returns null or the class is unknown. Still U: palette of class art and classtab, how the real art looks, whether 0.55 opacity reads well. HeroPanel is not mounted by app.dart (the live sheet is HeroSection), so no app.dart patch exists to apply. The art is NOT visible in the app yet (building block only); card uiarthero2 wires it into the live HeroSection/HeroSheet."
 evidence: "flutter test uiarthero_test hero_* art_guard art_test tripwire_source uiresp3_widths realbot (42 passed); flutter analyze clean; dart format"
 ---
 
