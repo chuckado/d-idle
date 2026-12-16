@@ -23,12 +23,16 @@ type Progress struct {
 	Missing int    `json:"missing,omitempty"` // keys the install has no art for (the page keeps its drawn cell)
 }
 
-// Keys is every key the UI can request: the panel frame, the eight slot silhouettes and one icon per name in
+// Keys is every key the UI can request: the panel frames, the class art, the eight slot silhouettes and one icon per name in
 // invFiles (the tables' icon names, db.InvFiles). Names outside the key grammar are skipped. Sorted, no duplicates.
 func Keys(invFiles []string) []string {
 	seen := map[string]bool{"panel-inv": true}
+	seen["panel-char"] = true
 	for n := range slotFiles {
 		seen["slot-"+n] = true
+	}
+	for c := range classArt {
+		seen["class-"+c], seen["classtab-"+c] = true, true
 	}
 	for _, n := range invFiles {
 		if k := "item-" + n; ValidKey(k) {

@@ -1149,7 +1149,6 @@ ui/lib/live_view/  credit-runner  livegame
 ui/lib/main.dart  credit-runner  fwvault
 ui/lib/main.dart  credit-runner  uirc
 ui/lib/main.dart  credit-runner  uiwindow
-ui/lib/panels/builds.dart  credit-runner  uirespbuilds
 ui/lib/panels/hero_panel.dart  credit-runner  uiarthero
 ui/lib/panels/live.dart  credit-runner  flactions
 ui/lib/panels/live.dart  credit-runner  livegame
@@ -1168,7 +1167,6 @@ ui/macos/Runner/MainFlutterWindow.swift  credit-runner  uiwindow
 ui/pubspec.yaml  credit-runner  fwvault
 ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uiarthero
-ui/test  credit-runner  uirespbuilds
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/api_client_test.dart  credit-runner  uiqueryfix

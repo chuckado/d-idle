@@ -85,6 +85,15 @@ func synthColormap(step int) []byte {
 	return b
 }
 
+// synthPalAlt differs from synthPal: index i = RGB (i, 4, 6), so a wrong palette choice shows in a test.
+func synthPalAlt() []byte {
+	p := make([]byte, 768)
+	for i := 1; i < 256; i++ {
+		p[3*i], p[3*i+1], p[3*i+2] = 6, 4, byte(i)
+	}
+	return p
+}
+
 var icon = [][]byte{{0, 5, 5, 0}, {7, 7, 0, 9}}
 
 func synthInstall(t *testing.T) string {
@@ -108,14 +117,22 @@ func synthInstall(t *testing.T) string {
 	sheet := synthDC6(quad(1, 1, 9), quad(1, 1, 9), quad(1, 1, 9), quad(1, 1, 9),
 		quad(256, 256, 11), quad(64, 256, 12), quad(256, 176, 13), quad(64, 176, 14))
 	d2data := mpq.Build(map[string][]byte{
-		`data\global\palette\ACT1\pal.dat`:        synthPal(),
-		`data\global\items\invtst.dc6`:            synthDC6(icon),
-		`data\global\ui\PANEL\invchar.dc6`:        sheet,
-		`data\global\ui\PANEL\inv_helm_glove.dc6`: panelFrames(2),
-		`data\global\items\palette\grey.dat`:      synthColormap(10),
-		`data\global\items\palette\invgrey.dat`:   synthColormap(20),
+		`data\global\palette\ACT1\pal.dat`:            synthPal(),
+		`data\global\items\invtst.dc6`:                synthDC6(icon),
+		`data\global\ui\PANEL\invchar.dc6`:            sheet,
+		`data\global\ui\PANEL\inv_helm_glove.dc6`:     panelFrames(2),
+		`data\global\items\palette\grey.dat`:          synthColormap(10),
+		`data\global\items\palette\invgrey.dat`:       synthColormap(20),
+		`data\global\palette\fechar\pal.dat`:          synthPalAlt(),
+		`data\global\ui\FrontEnd\sorceress\SONU1.dc6`: synthDC6(icon, [][]byte{{0, 77, 77, 0}, {1, 1, 0, 1}}),
+		`data\global\ui\FrontEnd\paladin\PANU1.dc6`:   synthDC6(icon),
 	})
-	exp := mpq.Build(map[string][]byte{`data\global\items\invexp.dc6`: synthDC6(icon)})
+	exp := mpq.Build(map[string][]byte{
+		`data\global\items\invexp.dc6`:            synthDC6(icon),
+		`data\global\palette\Menu0\pal.dat`:       synthPalAlt(),
+		`data\global\ui\BIGMENU\sorceresstab.dc6`: synthDC6(icon),
+		`data\global\ui\BIGMENU\paladintab.dc6`:   synthDC6(icon),
+	})
 	must := func(name string, b []byte) {
 		if err := os.WriteFile(filepath.Join(dir, name), b, 0o644); err != nil {
 			t.Fatal(err)
