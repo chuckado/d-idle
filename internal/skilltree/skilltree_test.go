@@ -186,3 +186,70 @@ func TestKindOfRealFlags(t *testing.T) {
 		t.Errorf("node kinds: %+v %+v", node(v, "Warmth"), node(v, "Fire Bolt"))
 	}
 }
+
+// Two classes through the same code: tab names come from charstats keys and the string table, never from the code.
+func TestTabNames(t *testing.T) {
+	tb := fixture()
+	strs := map[string]string{
+		"StrSklTabItem15": "+%d to Fire Skills", "StrSklTabItem14": "+%d to Lightning Skills", "StrSklTabItem13": "+%d to Cold Skills",
+		"StrSklTabItem6": "+%d to Summoning Skills", "StrSklTabItem9": "+%d to Summoning Skills", "StrSklTabItem5": "+%d to Offensive Auras", "StrSklTabItem4": "+%d to Defensive Auras",
+	}
+	tb.Text = func(k string) string {
+		if v, ok := strs[k]; ok {
+			return v
+		}
+		return k
+	}
+	tb.TabKeys = TabKeysOf([]*data.CharClass{
+		{Code: "sor", StrSkillTab: [3]string{"StrSklTabItem15", "StrSklTabItem14", "StrSklTabItem13"}},
+		{Code: "pal", StrSkillTab: [3]string{"StrSklTabItem6", "StrSklTabItem5", "StrSklTabItem4"}},
+		{Code: "nec", StrSkillTab: [3]string{"x", "y", "StrSklTabItem9"}},
+	})
+	sor := Build(tb, Hero{ClassCode: "sor", ClassName: "Sorceress", Level: 20}, nil)
+	if sor.Trees[0].Name != "Fire Skills" || sor.Trees[1].Tab != 3 || sor.Trees[1].Name != "Cold Skills" {
+		t.Errorf("sor names: %+v", sor.Trees)
+	}
+	pal := Build(tb, Hero{ClassCode: "pal", ClassName: "Paladin", Level: 20}, nil)
+	// Paladin page 1 is in the suppression table: empty although the key resolves; the other pages keep names.
+	if pal.Trees[0].Name != "" {
+		t.Errorf("pal names: %+v", pal.Trees)
+	}
+	// No keys, an unknown key or text outside the "+%d to X" wording: empty, never the raw key.
+	tb.TabKeys = map[string][3]string{"sor": {"nokey", "", "StrSklTabItem14"}}
+	sor = Build(tb, Hero{ClassCode: "sor", ClassName: "Sorceress", Level: 20}, nil)
+	if sor.Trees[0].Name != "" || sor.Trees[1].Name != "Lightning Skills" {
+		t.Errorf("unreadable keys must leave the name empty: %+v", sor.Trees)
+	}
+	tb.TabKeys = nil
+	if Build(tb, Hero{ClassCode: "pal", ClassName: "Paladin", Level: 20}, nil).Trees[0].Name != "" {
+		t.Error("no TabKeys, no name")
+	}
+}
+
+func TestTabWithheld(t *testing.T) {
+	text := func(k string) string {
+		if k == "x" {
+			return "+%d to Summoning Skills"
+		}
+		return k
+	}
+	keys := map[string][3]string{"pal": {"x", "x", "x"}, "nec": {"x", "x", "x"}, "dru": {"x", "x", "x"}}
+	tb := Tables{Text: text, TabKeys: keys}
+	if tabName(tb, "pal", 1, text) != "" {
+		t.Error("pal page 1 must be withheld")
+	}
+	for _, c := range [][2]any{{"pal", 2}, {"nec", 3}, {"dru", 1}} {
+		if got := tabName(tb, c[0].(string), c[1].(int), text); got != "Summoning Skills" {
+			t.Errorf("%v: %q", c, got)
+		}
+	}
+	if err := CheckTabs(keys); err != nil {
+		t.Error(err)
+	}
+	if err := CheckTabs(map[string][3]string{"sor": {}}); err == nil || !strings.Contains(err.Error(), "pal") {
+		t.Errorf("unknown class must error naming it: %v", err)
+	}
+	if checkWithheld([]TabWithheld{{"zzz", 1, "r"}}, keys) == nil || checkWithheld([]TabWithheld{{"pal", 4, "r"}}, keys) == nil {
+		t.Error("bad rows must error")
+	}
+}
