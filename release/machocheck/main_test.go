@@ -208,6 +208,64 @@ func TestRpath(t *testing.T) {
 	})
 }
 
+func TestRpathMainExecutable(t *testing.T) {
+	const fw = "@rpath/F.framework/Versions/A/F"
+	const sib = "@rpath/S.framework/Versions/A/S"
+	// layout: app x with F and S frameworks; F imports S and has the given rpaths of its own.
+	layout := func(t *testing.T, fRpaths []string, withS bool) (root, app string) {
+		root = t.TempDir()
+		c := filepath.Join(root, "b", "x.app", "Contents")
+		app = filepath.Join(c, "MacOS", "x")
+		machoAt(t, filepath.Join(c, "Frameworks", "F.framework", "Versions", "A", "F"), 6, fRpaths, sib)
+		if withS {
+			machoAt(t, filepath.Join(c, "Frameworks", "S.framework", "Versions", "A", "S"), 6, nil)
+		}
+		return filepath.Join(root, "b"), app
+	}
+	run := func(root, want string) {
+		t.Helper()
+		_, probs, err := check([]string{root}, "15.0", &bytes.Buffer{})
+		got := strings.Join(probs, "\n")
+		if err != nil || (want == "" && got != "") || (want != "" && !strings.Contains(got, want)) {
+			t.Errorf("probs %q err %v, want %q", got, err, want)
+		}
+	}
+	t.Run("sibling via main executable", func(t *testing.T) {
+		root, app := layout(t, nil, true)
+		machoAt(t, app, 2, []string{"@executable_path/../Frameworks"}, fw)
+		run(root, "")
+	})
+	t.Run("sibling missing", func(t *testing.T) {
+		root, app := layout(t, nil, false)
+		machoAt(t, app, 2, []string{"@executable_path/../Frameworks"}, fw)
+		run(root, "not found through any LC_RPATH")
+	})
+	t.Run("main rpath outside bundle", func(t *testing.T) {
+		root, app := layout(t, nil, false)
+		out := t.TempDir()
+		machoAt(t, filepath.Join(out, "S.framework", "Versions", "A", "S"), 6, nil)
+		machoAt(t, app, 2, []string{out}, fw)
+		run(root, "outside the bundle")
+	})
+	t.Run("main executable without rpath", func(t *testing.T) {
+		root, app := layout(t, nil, true)
+		machoAt(t, app, 2, nil, fw)
+		run(root, "main executable has no matching rpath")
+	})
+	t.Run("bare tree keeps old behaviour", func(t *testing.T) {
+		root := t.TempDir()
+		machoAt(t, filepath.Join(root, "Frameworks", "F.framework", "Versions", "A", "F"), 6, nil, sib)
+		machoAt(t, filepath.Join(root, "Frameworks", "S.framework", "Versions", "A", "S"), 6, nil)
+		machoAt(t, filepath.Join(root, "MacOS", "x"), 2, []string{"@executable_path/../Frameworks"}, fw)
+		run(root, "no LC_RPATH")
+	})
+	t.Run("own failing rpath then main rpath", func(t *testing.T) {
+		root, app := layout(t, []string{"@loader_path/nowhere"}, true)
+		machoAt(t, app, 2, []string{"@executable_path/../Frameworks"}, fw)
+		run(root, "")
+	})
+}
+
 // fat wraps thin Mach-O files in a universal container (big-endian fat header, 20 bytes per arch, 4 KiB aligned).
 func fat(t *testing.T, path string, thin ...string) {
 	t.Helper()
