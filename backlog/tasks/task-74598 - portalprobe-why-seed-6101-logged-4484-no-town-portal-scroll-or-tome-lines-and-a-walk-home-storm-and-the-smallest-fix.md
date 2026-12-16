@@ -17,7 +17,7 @@ no_milestone: "earned Act 1 first (owner 2026-12-14); fix 3 of docs/probes/earne
 branch: agent/portalprobe
 lane: now
 verified: U
-controls: TODO
+controls: "offline log and code read of two finished runs (6101, 6102); nothing run or measured; counts are one pass over the logs, claims tagged VERIFIED or NOT VERIFIED"
 owns:
   - "docs/probes/portal-supply-2026-12-16.md"
 result: "docs-only probe, not verified live (offline log and code read): seed 6101 ran out from poverty plus a standoff in area 33 (listed as walkable home but its way out is a shut far-side door; back-to-field enters with 0 scrolls; no retry backoff until the 30-minute stall exit); refused casts are the fight guard, 99 percent with a scroll in hand; smallest fix = chainHome data row plus a BackToField guard, size S, lane-bot, not goal.go"
