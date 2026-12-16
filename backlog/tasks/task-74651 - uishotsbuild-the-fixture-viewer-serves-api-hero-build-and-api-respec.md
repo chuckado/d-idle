@@ -19,8 +19,12 @@ lane: next
 verified: U
 owns:
   - "tools/uishots"
+  - "tools/uishots/fixtures_build.go"
+  - "tools/uishots/fixtures_build_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live: the fixture viewer serves GET /api/hero/build and POST /api/hero/build, /api/respec over the real points desk (ok: choose locks, respec stores the order; refuse: 409 locked / not_now); a Referer GET keeps the frozen variants"
+evidence: "go test -p 1 -count=1 ./tools/uishots (TestBuildFixtureOK, TestBuildFixtureRefuse); go vet ./tools/uishots"
 ---
 
 ## Description
@@ -31,6 +35,6 @@ Why: the Flutter Builds section (uibuilds) cannot be shown against the fixture v
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/uishots under -scenario ok serves GET /api/hero/build and the POSTs /api/respec and /api/hero/build, stateful (a switch changes the next GET) like the real handlers over a small fake desk; under refuse every POST answers the bot's refusal words (409)
-- [ ] #2 Tests in tools/uishots next to fixtures_actions_test.go; a GET with a Referer keeps the frozen page variants
+- [x] #1 tools/uishots under -scenario ok serves GET /api/hero/build and the POSTs /api/respec and /api/hero/build, stateful (a switch changes the next GET) like the real handlers over a small fake desk; under refuse every POST answers the bot's refusal words (409)
+- [x] #2 Tests in tools/uishots next to fixtures_actions_test.go; a GET with a Referer keeps the frozen page variants
 <!-- AC:END -->
