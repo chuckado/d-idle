@@ -299,7 +299,6 @@
 | ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
-| uiskilltabs | queued | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
 | uiresp9 | queued | - | `ui/tools`<br>`docs/ui-test-howto.md` | - |
 | panelcapture | queued | - | `docs/probes/panelcapture-2026-12-16.md`<br>`docs/probes/test-characters.md` | - |
 | uibuildsload | proposed | - | `ui/lib/panels/builds.dart`<br>`ui/lib/state/panel_models.dart`<br>`ui/test` | - |
