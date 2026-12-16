@@ -2121,6 +2121,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - board20261217c: put artserve on the board (TASK-74700, merged 2026-12-16, acceptance 1 of 1): artserve (lane-lab) on the board; board work, not verified live <!--sg:agent/board-20261217c-->
 - uiarthero2: the live Hero screen (HeroSection/HeroSheet) draws the game''s character frame and class art (TASK-74697, merged 2026-12-16, acceptance 0 of 1): merged-ready, not verified live: the live Hero sheet (HeroSection/HeroSheet) draws panel-char behind the identity card and class-<code> beside it through the shared Services.art ArtCache, drawn badge placeholders on a miss or unknown class ... <!--sg:agent/uiarthero2-->
 - board20261217d: put charboxes on the board (TASK-74703, merged 2026-12-16, acceptance 1 of 1): charboxes (lane-lab, research) on the board; board work, not verified live <!--sg:agent/board-20261217d-->
+- board20261217e: put uiarthero3a and uiarthero3 on the board (TASK-74705, merged 2026-12-16, acceptance 1 of 1): uiarthero3a (TASK-74702) and uiarthero3 (TASK-74704) on the board, chained; board work, not verified live <!--sg:agent/board-20261217e-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

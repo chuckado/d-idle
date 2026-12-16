@@ -300,6 +300,9 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
+| uiarthero3a | proposed | - | `ui/lib/panels/hero_section.dart`<br>`ui/test` | - |
+| uiarthero3 | proposed | - | `ui/lib/panels/hero_section.dart`<br>`ui/test` | - |
+| board20261217e | in-progress | - | `backlog/tasks` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -357,6 +360,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 279477645 12-16 18:30 `Merge agent/board-20261217e: Merge branch 'main' into board-20261217e` (board-20261217e)
+- 6957dde65 12-16 18:29 `Merge branch 'main' into board-20261217e` (-)
 - 3a1f8a4ea 12-16 18:21 `Merge agent/board-20261217d: Merge branch 'main' into board-20261217d` (board-20261217d)
 - 2685abac5 12-16 18:20 `Merge branch 'main' into board-20261217d` (-)
 - 9a5e465de 12-16 18:14 `Merge agent/uiarthero2: Merge branch 'main' into uiarthero2` (uiarthero2)
@@ -365,6 +370,4 @@
 - a5b60d218 12-16 18:11 `Merge branch 'main' into board-20261217c` (-)
 - 5e18c9177 12-16 18:05 `Merge agent/uirespsections: Merge branch 'main' into uirespsections` (uirespsections)
 - 2de580b61 12-16 18:04 `Merge branch 'main' into uirespsections` (-)
-- ce57284f2 12-16 18:00 `Merge agent/board-20261217b: Merge branch 'main' into board-20261217b` (board-20261217b)
-- fcd813b17 12-16 17:58 `Merge branch 'main' into board-20261217b` (-)
 <!-- statusgen:end -->
