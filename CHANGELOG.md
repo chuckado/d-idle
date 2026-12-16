@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into apibuildcur <!--sg:agent/apibuildcur-->
 - Merge branch 'main' into uiskills <!--sg:agent/uiskills-->
 - lanesupreset: supervise.sh reset for a stuck rate limit <!--sg:agent/lanesupreset-->
 - Merge branch 'main' into lanesuptty <!--sg:agent/lanesuptty-->
