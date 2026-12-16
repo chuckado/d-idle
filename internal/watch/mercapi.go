@@ -4,6 +4,8 @@ import (
 	"errors"
 	"net/http"
 	"sync"
+
+	"d2lod-bot/internal/merc"
 )
 
 // The mercenary routes (docs/merc-revive.md): GET /api/merc (state, price, gold, the Revive mercenary button and the
@@ -50,9 +52,37 @@ func (a *MercAPI) Handler() http.Handler {
 			return
 		}
 		w.Header().Set("Cache-Control", "no-store")
-		writeJSON(w, 200, d.View())
+		writeJSON(w, 200, mercWire(d.View()))
 	})
 	return readOnly(m)
+}
+
+// mercViewWire is merc.PlayerView plus the Go-only fields it keeps off its own json (card mercfieldsapi). Additive: the
+// embedded fields keep their place and these four are appended; each is omitted when not read, and all are when State is
+// none. LifePct is a pointer so a dead merc's 0 is sent and an unread one is absent.
+type mercViewWire struct {
+	merc.PlayerView
+	Name    string `json:"name,omitempty"`
+	Level   int    `json:"level,omitempty"`
+	LifePct *int   `json:"lifePct,omitempty"`
+	Kind    string `json:"kind,omitempty"`
+}
+
+// mercWire lifts the fields; any other desk reply (a test desk, a future type) goes out unchanged.
+func mercWire(v any) any {
+	var pv merc.PlayerView
+	switch x := v.(type) {
+	case merc.PlayerView:
+		pv = x
+	case *merc.PlayerView:
+		if x == nil {
+			return v
+		}
+		pv = *x
+	default:
+		return v
+	}
+	return mercViewWire{PlayerView: pv, Name: pv.Name, Level: pv.Level, LifePct: pv.LifePct, Kind: pv.Kind}
 }
 
 // PostHandler serves the two POST routes.
