@@ -17,7 +17,8 @@ no_milestone: "follows sololeveling research"
 branch: agent/holyfirst
 lane: later
 verified: U
-result: ""
+result: "merged, not verified live. Variant table paladin_holyfire_first (data only, opt-in by build name, default unchanged). Arena A/B in docs/probes/palholy-holyfire-ab-2026-12-05.md: no difference at clvl 18 (a ceiling, 22 to 24 of 24 kills across both hosts, M4 hf 11 vs ours 10 vs A/A 12, p 0.5). Arena cells use setup-equipped kit (CHEATED/IMPOSSIBLE): direction only, not an earned run."
+evidence: "internal/plandata/consistency_test.go TestBuildTablesConsistent (covers build-*.json) and docs/probes/palholy-holyfire-ab-2026-12-05.md section 3"
 owns:
   - "internal/plandata/build-paladin_holyfire_first.json"
 exclusive: []
@@ -32,6 +33,6 @@ Why: SoloLeveling buys Might 1, Holy Fire 3, Zeal 4 by clvl 12 and uses Holy Fir
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 variant table passes TestBuildTablesConsistent
-- [ ] #2 A/B report with controls filled; result states sign and size, or "no difference"
+- [x] #1 variant table passes TestBuildTablesConsistent
+- [x] #2 A/B report with controls filled; result states sign and size, or "no difference"
 <!-- AC:END -->
