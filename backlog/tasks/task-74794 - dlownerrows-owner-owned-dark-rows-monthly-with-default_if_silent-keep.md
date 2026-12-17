@@ -1,10 +1,11 @@
 ---
 id: TASK-74794
 title: 'dlownerrows: owner-owned dark rows monthly with default_if_silent keep'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:46:00Z'
+updated_date: '2026-12-17T06:21:00Z'
 labels:
   - ops
   - feature
@@ -27,7 +28,6 @@ owns:
   - "docs/process/dark-launch.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-17 05:55'
 ---
 
 ## Description
