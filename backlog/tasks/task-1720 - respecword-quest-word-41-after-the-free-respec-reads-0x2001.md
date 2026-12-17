@@ -10,6 +10,7 @@ labels:
   - bot
   - bug
   - unverified-live
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 735000

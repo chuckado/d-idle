@@ -708,6 +708,7 @@ internal/combat/fight.go  credit-runner  navstall
 internal/combat/fight.go  credit-runner  wiredeliv
 internal/combat/fight.go  live-agent  engagefix
 internal/combat/fight.go  live-agent  palskills
+internal/combat/fightend_test.go  credit-runner  portalearly
 internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
 internal/combat/fighter.go  live-agent  engagefix
@@ -729,10 +730,14 @@ internal/combat/position_test.go  credit-runner  awaydensity
 internal/combat/preset.go  live-agent  palskills
 internal/combat/profileid_test.go  credit-runner  w-barb019d
 internal/combat/pure_test.go  credit-runner  andystage
+internal/combat/pure_test.go  credit-runner  portalearly
 internal/combat/reach.go  live-agent  engagefix
 internal/combat/rotation.go  live-agent  palskills
+internal/combat/safety.go  credit-runner  portalearly
+internal/combat/safety_test.go  credit-runner  portalearly
 internal/combat/safetyrule.go  live-agent  barbsmelevers
 internal/combat/safetyrule_test.go  live-agent  barbsmelevers
+internal/combat/sim_test.go  credit-runner  portalearly
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/combat/skillrows.go  live-agent  palskills
 internal/combat/skillrows_test.go  live-agent  palskills
@@ -794,6 +799,8 @@ internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  antidotestack
+internal/env/tuning_combat.go  credit-runner  portalearly
+internal/env/tuning_combat_test.go  credit-runner  portalearly
 internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  mercplayer

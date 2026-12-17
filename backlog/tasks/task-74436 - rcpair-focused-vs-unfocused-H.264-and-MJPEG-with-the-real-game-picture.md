@@ -8,6 +8,7 @@ created_date: '2026-12-14T02:40:00Z'
 labels:
   - docs
   - probe
+  - lane-ui
 milestone: m-19
 dependencies: []
 priority: medium

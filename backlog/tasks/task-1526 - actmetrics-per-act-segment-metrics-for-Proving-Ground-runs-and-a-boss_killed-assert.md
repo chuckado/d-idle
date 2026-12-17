@@ -12,6 +12,7 @@ labels:
   - bot
   - feature
   - merged-not-verified
+  - lane-lab
 milestone: m-14
 dependencies: []
 priority: medium
