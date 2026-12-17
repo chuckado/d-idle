@@ -325,7 +325,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cc7a4b50b 12-16 22:25 `Merge agent/board-opsdelivered: Merge branch 'main' into board-opsdelivered` (board-opsdelivered)
 - 0d4ec5f73 12-16 22:25 `Merge agent/board-uidelivered: Merge branch 'main' into board-uidelivered` (board-uidelivered)
+- c0401a226 12-16 22:22 `Merge branch 'main' into board-opsdelivered` (-)
 - c723916a4 12-16 22:22 `Merge branch 'main' into board-uidelivered` (-)
 - 7cfb83445 12-16 22:18 `Merge agent/nestdepth: Merge branch 'main' into nestdepth` (nestdepth)
 - 059336400 12-16 22:16 `Merge branch 'main' into nestdepth` (-)
@@ -333,6 +335,4 @@
 - 32dd44de5 12-16 22:12 `Merge branch 'main' into board-botdelivered` (-)
 - 375462e44 12-16 22:07 `Merge agent/pinfight: Merge branch 'main' into pinfight` (pinfight)
 - 8fad1b92e 12-16 22:06 `Merge branch 'main' into pinfight` (-)
-- 6edb2dfaf 12-16 22:02 `Merge agent/board-botstale: Merge branch 'main' into board-botstale` (board-botstale)
-- 89ccdf301 12-16 22:00 `Merge branch 'main' into board-botstale` (-)
 <!-- statusgen:end -->
