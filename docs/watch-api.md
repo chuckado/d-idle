@@ -119,6 +119,10 @@ empty strings when the hero has no plan or the app picked the class default for 
 other path is unchanged. V `TestBuildStatePlanID`; shape goldens `app-hero-build-<class>.shape` (`TestContractShapesHeroBuild`).
 The id comes from the stored choice (`state.build`), so no bot change is needed.
 
+## Hero stamina and attack rating (card herostatapi, additive)
+
+`GET /api/hero` `stats` gains three optional ints: `stamina`, `maxStamina` (stats 10 and 11, whole points; both only when the bot read the maximum) and `attackRating` (stat 19). Each is omitted (`omitempty`, a pointer in `watch.HeroStats`), never zero, when the bot did not read it. `attackRating` is the raw stat 19 without the dexterity share, so it can differ from the character screen (U). The second Damage and second Attack Rating rows are not served (U, empty). V `TestHeroStatsSheetFields` (Sorceress and Paladin rigs), shape goldens `hero-<class>.shape` (`TestContractShapes`). The bot side is `HeroSheet` (herostatbot); the mapping lives in `cmd/d2bot/readywire.go`.
+
 ## Mercenary view fields (card mercfieldsapi, additive)
 `GET /api/merc` (schema `watch.merc/1`) adds four optional fields after the existing ones, all omitted when `state` is `none` (V `internal/watch/mercapi_test.go` goldens `merc_view_fields_*`): `name` (string, the unit name; U live, may be empty), `level` (int, omitted when 0), `lifePct` (int 0 to 100; a dead merc sends 0, an unread or alive-reading-0 merc omits it) and `kind` (string: `Rogue`, `Desert Mercenary`, `Iron Wolf`; omitted when the item tables are absent). Existing paths do not move; the POST reply shapes are unchanged. Source of the values: `merc.PlayerView` (`internal/merc/playerrevive.go`), lifted by `mercViewWire` in `internal/watch/mercapi.go`.
 

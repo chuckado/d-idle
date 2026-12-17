@@ -89,6 +89,11 @@ type HeroStats struct {
 	Attrs   *HeroAttrs  `json:"attrs,omitempty"`
 	Defense *int        `json:"defense,omitempty"`
 	Damage  *HeroDamage `json:"damage,omitempty"`
+	// Stamina, MaxStamina and AttackRating (herostatapi) follow the same rule: absent, never zero, when not read.
+	// AttackRating is the raw stat 19 without the dexterity share (U: it can differ from the character screen).
+	Stamina      *int `json:"stamina,omitempty"`
+	MaxStamina   *int `json:"maxStamina,omitempty"`
+	AttackRating *int `json:"attackRating,omitempty"`
 }
 
 // HeroAttrs are the four attributes as the character panel shows them (base plus gear).
