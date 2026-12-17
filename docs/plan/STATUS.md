@@ -42,6 +42,7 @@
 | missilekind | proposed | - | `internal/combat/`<br>`internal/d2/`<br>`tools/provingground/scenarios/evidence.json` | - |
 | amazonbow | proposed | - | `internal/plandata/`<br>`internal/bot/`<br>`tools/provingground/scenarios/amazon-assassin.json` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
+| ghcrpublish | deferred | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
@@ -102,7 +103,6 @@
 | necroarena | in-progress | - | `data/seeds/heldout.json`<br>`docs/probes/necromancer-compare-2026-12-05.md`<br>`docs/probes/necromancer-arena-2026-12.md` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
-| dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
 | roadmanasupply | in-progress | - | `docs/research/roadmanasupply.md` | - |
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
@@ -326,14 +326,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 41789a5f9 12-16 22:40 `Merge agent/api-verify-20261217d: Merge branch 'main' into api-verify-20261217d` (api-verify-20261217d)
+- edb6e9efd 12-16 22:40 `Merge agent/dlextend: Merge branch 'main' into dlextend` (dlextend)
+- 7accbf6a1 12-16 22:40 `Merge agent/api-verify-20261217c: Merge branch 'main' into api-verify-20261217c` (api-verify-20261217c)
+- c7158bc70 12-16 22:40 `Merge agent/board-ownerdec: Merge branch 'main' into board-ownerdec` (board-ownerdec)
+- 9ec839c53 12-16 22:36 `Merge branch 'main' into api-verify-20261217d` (-)
+- 002ba06c1 12-16 22:36 `Merge branch 'main' into dlextend` (-)
+- ebbb9f48e 12-16 22:36 `Merge branch 'main' into api-verify-20261217c` (-)
+- dbf3b0a50 12-16 22:36 `Merge branch 'main' into board-ownerdec` (-)
 - 346896379 12-16 22:30 `Merge agent/calledgraph: Merge branch 'main' into calledgraph` (calledgraph)
 - a6d4f4be8 12-16 22:30 `Merge agent/monstand: Merge branch 'main' into monstand` (monstand)
-- ddc659075 12-16 22:30 `Merge agent/uigatesbuilds: Merge branch 'main' into uigatesbuilds` (uigatesbuilds)
-- 072beb363 12-16 22:27 `Merge branch 'main' into calledgraph` (-)
-- 7d6a9ef9f 12-16 22:27 `Merge branch 'main' into monstand` (-)
-- 3af18fc0a 12-16 22:27 `Merge branch 'main' into uigatesbuilds` (-)
-- d0bd38c1b 12-16 22:25 `Merge agent/api-verify-20261217b: Merge branch 'main' into api-verify-20261217b` (api-verify-20261217b)
-- cc7a4b50b 12-16 22:25 `Merge agent/board-opsdelivered: Merge branch 'main' into board-opsdelivered` (board-opsdelivered)
-- 0d4ec5f73 12-16 22:25 `Merge agent/board-uidelivered: Merge branch 'main' into board-uidelivered` (board-uidelivered)
-- de1b8dd89 12-16 22:22 `Merge branch 'main' into api-verify-20261217b` (-)
 <!-- statusgen:end -->

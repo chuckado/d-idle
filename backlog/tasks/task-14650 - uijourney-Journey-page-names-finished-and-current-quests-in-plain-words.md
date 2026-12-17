@@ -31,8 +31,8 @@ owns:
   - "internal/watch/assetbudget_test.go"
   - "tools/uishots/**"
   - "tools/uishots.sh"
-evidence: "tools/uishots.sh --fit --only journey* on the worker host: 10 pages ok at 390x844 and 1280x800, journeydefect-small fails as it must; node quest_ui.mjs and choice_ui.mjs ok; go vet and go test -p 1 internal/watch tools/uishots ok"
-result: "The Journey page (panels/journey) is the body of the quest-list tab and the quest-board drawer: act and difficulty, Now (state in words, why, wake reason, one server button, standing Choose that survives Decide later), Finished by act with rewards in words, Still ahead as empty boxes with a count, Between quests (mode). Fixture-verified (localhost viewer), not run on a live hero. Cockpit asset ceiling 182000 (same as uilive2)."
+evidence: "go vet ./internal/watch ./tools/uishots; go test -p 1 -count=1 ./tools/uishots: ok; go test -p 1 -count=1 -run 'TestQuestUIJS|TestChoiceUIJS|TestAssetBudget|TestQuestPanels' ./internal/watch: PASS; uishots --fit not run (needs a browser)"
+result: "Offline-proven part (2026-12-17): journey/panel.js is the body of quest-list and quest-board (mountJourney import; Finished, Still ahead as a count); TestQuestUIJS (quest_ui.mjs), TestChoiceUIJS, TestAssetBudget (watch.html ceiling 184000 with reason), go vet and go test of internal/watch and tools/uishots pass. Still needs (AC2): rendered page check, 'tools/uishots.sh --fit --only journey*' on the worker host at 390x844 and 1280x800 (10 pages ok, journeydefect-small must fail)."
 exclusive: []
 contracts: []
 ---
@@ -46,7 +46,7 @@ Why: docs/research/ui-audit-2026-12-07.md finding 12 (quests live in two places,
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 panels/journey (model and mount) is the body of quest-list and quest-board; unreached quests are never named
-- [x] #2 tools/uishots.sh --fit journey* passes at 390 px (Quests tab) and 1280 px (drawer): header, Now, Finished, Still ahead, 44 px, no question; the j-small defect fails
+- [ ] #2 tools/uishots.sh --fit journey* passes at 390 px (Quests tab) and 1280 px (drawer): header, Now, Finished, Still ahead, 44 px, no question; the j-small defect fails
 - [x] #3 node quest_ui.mjs and choice_ui.mjs, go vet and go test for internal/watch and tools/uishots pass; asset budget raised only with the recorded reason
 <!-- AC:END -->
 

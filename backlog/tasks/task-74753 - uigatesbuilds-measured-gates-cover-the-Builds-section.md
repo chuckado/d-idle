@@ -1,10 +1,11 @@
 ---
 id: TASK-74753
 title: 'uigatesbuilds: measured gates cover the Builds section'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:16:00Z'
+updated_date: '2026-12-17T03:55:00Z'
 labels:
   - watch
   - bug
