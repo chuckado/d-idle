@@ -9,6 +9,7 @@ labels:
   - docs
   - probe
   - unverified-live
+  - lane-ui
 milestone: m-19
 dependencies: []
 priority: medium

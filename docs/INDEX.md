@@ -1497,6 +1497,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [earned-act1-baseline-2026-12-14.md](probes/earned-act1-baseline-2026-12-14.md): Earned Act 1 baseline, 2026-12-14 (fresh Paladin and Sorceress to Andariel)
+- [earned-andariel-fixes-2026-12-17.md](probes/earned-andariel-fixes-2026-12-17.md): Earned Paladin Andariel seeds, stageretreat and gatekitwait, 12-16 drain (part 1 of 2) (status: part 1 of 2 (card earnedfixes, TASK-74614). Reads the 12-16 drain only; tonight's runs (Paladin spares...)
 - [earned-andariel-recert-2026-12-15.md](probes/earned-andariel-recert-2026-12-15.md): Earned Paladin Andariel check, 2026-12-15 (seeds 6100 to 6103, Andariel fixes P1 to P4)
 - [earned-andariel-treatment-2026-12-16.md](probes/earned-andariel-treatment-2026-12-16.md): Earned Paladin Andariel, treatment arm, 2026-12-15/16 (seeds 6100 to 6104; 6105 and 6106 unfinished)
 - [earned-paladin-andariel-2-2026-12-04.md](probes/earned-paladin-andariel-2-2026-12-04.md): Earned Paladin to Andariel, held-out seeds 411-413, 2026-12-04 (card earnedpal) (status: INFORMATIONAL. Stopped early by the owner (decision 2026-12-04: unkitted earned runs are never quality...)

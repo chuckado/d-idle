@@ -9,6 +9,7 @@ updated_date: '2026-12-15T21:01:00Z'
 labels:
   - docs
   - chore
+  - lane-ship
 milestone: m-1
 dependencies: []
 priority: medium

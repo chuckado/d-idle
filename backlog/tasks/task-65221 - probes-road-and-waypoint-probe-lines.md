@@ -8,6 +8,7 @@ created_date: '2026-12-11T21:13:00Z'
 labels:
   - bot
   - probe
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 64605000

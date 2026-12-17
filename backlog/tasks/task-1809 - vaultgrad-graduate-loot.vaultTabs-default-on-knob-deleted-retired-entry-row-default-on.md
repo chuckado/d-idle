@@ -11,6 +11,7 @@ updated_date: '2026-12-05T17:28:00Z'
 labels:
   - bot
   - feature
+  - lane-bot
 dependencies:
   - TASK-1805
   - TASK-1806

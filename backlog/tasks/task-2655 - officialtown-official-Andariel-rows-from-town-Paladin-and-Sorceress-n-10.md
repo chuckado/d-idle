@@ -9,6 +9,7 @@ updated_date: '2026-12-06T15:30:00Z'
 labels:
   - d2d
   - chore
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 740000

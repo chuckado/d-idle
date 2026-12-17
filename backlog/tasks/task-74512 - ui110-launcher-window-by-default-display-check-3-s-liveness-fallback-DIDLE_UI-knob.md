@@ -11,6 +11,7 @@ updated_date: '2026-12-15T22:38:00Z'
 labels:
   - bot
   - feature
+  - lane-ship
 dependencies: []
 priority: medium
 ordinal: 68803000

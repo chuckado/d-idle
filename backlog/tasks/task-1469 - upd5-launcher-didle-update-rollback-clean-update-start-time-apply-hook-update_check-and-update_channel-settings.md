@@ -12,6 +12,7 @@ labels:
   - bot
   - feature
   - merged-not-verified
+  - lane-ship
 milestone: m-21
 dependencies:
   - TASK-1466

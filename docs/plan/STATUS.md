@@ -357,14 +357,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 454b5a6b7 12-16 21:36 `Merge agent/earnedfixes: Merge branch 'main' into earnedfixes` (earnedfixes)
+- aefe6085f 12-16 21:35 `Merge branch 'main' into earnedfixes` (-)
+- 41b5671cd 12-16 21:34 `Merge agent/uicharsui2: Merge branch 'main' into uicharsui2` (uicharsui2)
+- d6258a06c 12-16 21:33 `Merge branch 'main' into uicharsui2` (-)
+- 567a6656e 12-16 21:31 `Merge agent/board-lanelabels: board: lane labels sweep, core/board/commons ignored; bookkeeping card` (board-lanelabels)
 - 524d94268 12-16 21:04 `Merge agent/skilltabpalapi: skilltabpalapi: watch-api says trees[].name is served for the Paladin page; override-name test` (skilltabpalapi)
 - 3f195efae 12-16 20:49 `Merge agent/skilltabpal: skilltabpal: Paladin skills golden carries the override name` (skilltabpal)
 - b4f547ff1 12-16 20:25 `Merge branch 'main' into skilltabpal` (-)
 - 27a4ab85c 12-16 20:10 `Merge agent/uiarthero4: Merge branch 'main' into uiarthero4` (uiarthero4)
 - 3f6f1f3bb 12-16 20:09 `Merge branch 'main' into uiarthero4` (-)
-- 630b3aea8 12-16 20:01 `Merge agent/skilltabpalcards: lane-ui: cards skilltabpal (bot), skilltabpalapi (api)` (skilltabpalcards)
-- 1b188a6b3 12-16 19:56 `Merge agent/uiarthero4cards: lane-ui: card uiarthero4` (uiarthero4cards)
-- cc2f6c9cc 12-16 19:48 `Merge agent/lanesupstatus: lanesupstatus: supervise.sh status exit code reflects loop_alive only` (lanesupstatus)
-- 52464f6ff 12-16 19:30 `Merge agent/uiarthero3: uiarthero3: result records the fourth real-art look` (uiarthero3)
-- 58e0146e7 12-16 18:43 `Merge agent/uiarthero3a: Merge branch 'main' into uiarthero3a` (uiarthero3a)
 <!-- statusgen:end -->
