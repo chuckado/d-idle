@@ -14,7 +14,6 @@ priority: high
 ordinal: 68949000
 card: "ignorerace"
 no_milestone: "bot crash fix"
-branch: agent/lab-cards-2026-12-17b
 lane: next
 fixes: main-red
 verified: U
