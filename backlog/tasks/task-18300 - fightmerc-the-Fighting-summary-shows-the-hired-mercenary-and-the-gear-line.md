@@ -26,8 +26,8 @@ owns:
   - "tools/uishots/fixtures_loadout.go"
   - "tools/uishots/fightcheck.py"
   - "backlog/tasks/task-18300 - fightmerc-the-Fighting-summary-shows-the-hired-mercenary-and-the-gear-line.md"
-evidence: "go test ./internal/watch (TestLoadoutSummary), tools/uishots/pagechecks.sh"
-result: "The Fighting summary ends with a Mercenary line (name, type, level, alive or dead, or none hired) and a Gear line (weapon, armor, gear tier) from new optional LoadoutView.Merc and .Gear; a part the desk did not read says not read yet. The fixture desk fills them; the bot's real desk does not yet, so live shows not read yet until it is wired (the hero API has only merc alive/dead/none and no worn gear). Offline only, not verified live."
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run TestLoadoutSummary ./internal/watch: PASS; tools/uishots/fightcheck.py not run (needs a browser)"
+result: "Offline-proven part (2026-12-17): loadoutsummary.go mercLine and gearLine append a Mercenary and a Gear line, an unread part says 'not read yet'; TestLoadoutSummary covers Sorceress (not read yet) and Paladin (merc plus gear) and a Necromancer none-hired case; fixtures_loadout.go fills Sorceress merc and gear and leaves the Paladin gear unread, and fightcheck.py asserts both lines (read, not run here). Still needs: run tools/uishots/pagechecks.sh (fightcheck.py, rendered page at 390 and 1280 px) on the worker host, and AC3 (real desk wiring, follow-up card, live line 'Mercenary: ...' on a real hero)."
 exclusive: []
 contracts: []
 ---
