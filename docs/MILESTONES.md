@@ -47,7 +47,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1086 | 463 | 22 | 1 | 487 | 0 | 113 | 43% | 2026-12-17 | 209 | TASK-1628 arenagates, TASK-1871 durielhp, TASK-2190 townbuycure |
+| (none) no milestone | 1087 | 464 | 22 | 1 | 487 | 0 | 113 | 43% | 2026-12-17 | 209 | TASK-1628 arenagates, TASK-1871 durielhp, TASK-2190 townbuycure |
 | m-19 Watch screen and UI | 224 | 148 | 2 | 0 | 64 | 0 | 10 | 66% | 2026-12-17 | 15 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74626 uicharsui |
 | m-14 Proving Ground and lab | 141 | 121 | 5 | 0 | 9 | 0 | 4 | 86% | 2026-12-16 | 14 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-16 Quests and navigation | 148 | 114 | 5 | 0 | 19 | 0 | 9 | 77% | 2026-12-16 | 14 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
@@ -62,7 +62,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 120 | 21 | 0 | 13 | 0 | 5 | 75% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-24 Research and reviews | 94 | 77 | 2 | 0 | 13 | 0 | 1 | 82% | 2026-12-12 | 5 | TASK-50100 brokehero, TASK-45800 g5tool, TASK-1512 didlestatus |
-| m-25 Fidelity gates | 32 | 22 | 0 | 0 | 2 | 0 | 2 | 69% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-53103 rung |
+| m-25 Fidelity gates | 32 | 22 | 0 | 0 | 2 | 0 | 2 | 69% | 2026-12-11 | 9 | TASK-216 ready-audit, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
 | m-5 Vault tabs | 43 | 35 | 1 | 0 | 6 | 0 | 1 | 81% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-1333 fam-vaulttabs |
 | m-17 Combat (legacy) | 89 | 78 | 0 | 0 | 0 | 0 | 10 | 88% | 2026-12-10 | 23 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
