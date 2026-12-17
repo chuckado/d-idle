@@ -22,8 +22,11 @@ def rows(items, today, show_all=False):
         if it["status"] not in L.OPEN and not show_all:
             continue
         age = (today - L.parse_date(it["dark_since"])).days
-        left = (L.parse_date(it["review_by"]) - today).days
-        due = it["review_by"] + (" OVERDUE" if left < 0 else f" ({left}d)")
+        if it["status"] in L.NO_REVIEW or not it.get("review_by"):
+            due = "-"
+        else:
+            left = (L.parse_date(it["review_by"]) - today).days
+            due = it["review_by"] + (" OVERDUE" if left < 0 else f" ({left}d)")
         out.append((age, it["name"], it["status"], it["criteria_met"], it["owner"], due))
     return sorted(out, reverse=True)
 

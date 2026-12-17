@@ -5,7 +5,6 @@
  "why_off": "The save point as a Save and Exit plus re-entry costs the video feed and per-game state; the d2d save verb writes the same file in place. Built and tested offline with a fake saver only; the verb has not been run for save points on the lab (U).",
  "enable_criteria": "Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach.",
  "owner": "coordinator",
- "review_by": "2026-12-06",
  "status": "by_design",
  "flip_plan": {
   "instance": "questy",

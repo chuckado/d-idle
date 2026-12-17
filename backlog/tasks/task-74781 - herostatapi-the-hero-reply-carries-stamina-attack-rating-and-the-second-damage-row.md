@@ -15,18 +15,23 @@ dependencies:
 priority: medium
 ordinal: 68942000
 card: "herostatapi"
+partial: true
+partial_reason: "AC2 fixture half (ui/test/fixtures/hero.json) is lane-ui card 74782; the second damage row is not served (U, empty)"
 branch: agent/herostatapi
 lane: next
 verified: U
+result: "merged, not verified live: /api/hero stats gains stamina, maxStamina, attackRating (omitempty); damage2 not served"
+evidence: "go test -p 1 ./internal/watch (TestHeroStatsSheetFields, contract shapes), UPDATE_CONTRACT regen additions only"
 owns:
   - "internal/watch/hero.go"
-  - "internal/watch/hero_test.go"
+  - "internal/watch/herosheet_test.go"
+  - "internal/watch/contract_test.go"
   - "internal/watch/testdata/contract/hero-paladin.shape"
   - "internal/watch/testdata/contract/hero-sorceress.shape"
   - "docs/watch-api.md"
-  - "ui/test/fixtures/hero.json"
 exclusive: []
-contracts: []
+contracts:
+  - "docs/watch-api.md"
 ---
 
 ## Description
@@ -37,6 +42,6 @@ Second link of the Hero empty-boxes chain (bot TASK-74780 first, ui card after).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 GET /api/hero adds optional fields (additive, absent when the bot does not read the value): stamina and maxStamina, attackRating, and the second damage row; names and JSON paths documented in docs/watch-api.md, shape goldens updated
+- [x] #1 GET /api/hero adds optional fields stamina, maxStamina, attackRating (second damage row not served, U); documented in docs/watch-api.md, shape goldens updated
 - [ ] #2 python3 -I ui/tools/wirecheck.py stays green with the new paths pinned; fixture ui/test/fixtures/hero.json carries them
 <!-- AC:END -->

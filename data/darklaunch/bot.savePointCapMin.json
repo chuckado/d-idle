@@ -5,7 +5,6 @@
  "why_off": "Adaptive spacing (design 2026-12-03): lengthens the save interval while little xp is at risk; changes crash-loss exposure, so it needs a measured arm first. Offline tests only.",
  "enable_criteria": "Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0.",
  "owner": "owner",
- "review_by": "2026-12-06",
  "status": "by_design",
  "flip_plan": {
   "instance": "questy",

@@ -5,7 +5,6 @@
  "why_off": "It lifts a death-spiral or repeat-site ban for one corpse run into the area that just killed the hero (a safety floor); the d2d fresh-game reset already returns the body to town in softcore, so the gain is time, not gear.",
  "enable_criteria": "a fresh earned soak with the knob on where gear-first corpse runs after a spiral end with 'corpse attempt ... retrieved true' and add no second death at the same spot (bot.corpseSpotTries holds)",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "retired",
  "flip_plan": {
   "instance": "doofer",

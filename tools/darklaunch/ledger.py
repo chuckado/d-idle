@@ -26,6 +26,7 @@ STATUSES = ("dark", "trial", "enabled", "default-on", "retired", "by_design")  #
 DESIGN_STATUSES = ("dark", "enabled", "default-on", "retired", "by_design")    # allowed in git
 STATES = ("trial", "enabled", "dark")                                          # runtime, in the state file
 OPEN = ("dark", "trial")
+NO_REVIEW = ("by_design", "retired", "default-on")  # owner decision 2026-12-16: no review_by on permanent or closed rows; the field is optional and ignored
 # by_design: a permanent default the owner gates; never counted, never overdue.
 NEW_FROM = "2026-11-28"  # rows with dark_since from this date carry flip_plan and a short review_by
 MAX_REVIEW_DAYS = 3

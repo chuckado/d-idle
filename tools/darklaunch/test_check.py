@@ -106,6 +106,35 @@ class T(unittest.TestCase):
         self.assertEqual(len(L.counted([bd, item(name="c.d"), item(name="e.f", owner="owner")])), 1)
         self.assertEqual(check.cap_problems([bd, bd, bd], {"cap": 0, "ratchet_by": "2026-12-04"}, None, TODAY), [])
 
+    def test_no_review_statuses_accept_review_by_or_none(self):
+        for st in L.NO_REVIEW:
+            with_old = item(status=st, review_by="2026-01-01")
+            without = item(status=st)
+            del without["review_by"]
+            blank = item(status=st, review_by="")
+            junk = item(status=st, review_by="not-a-date")
+            for row in (with_old, without, blank, junk):
+                self.assertEqual(check.problems([row], KNOBS, TODAY), [], st)
+        # new-style row of a closed status: no 3-day rule on review_by either
+        fp = {"instance": "both", "bundle": "g", "window": "2h"}
+        far = item(status="retired", dark_since="2026-11-29", review_by="2026-12-30", flip_plan=fp)
+        self.assertEqual(check.problems([far], KNOBS, TODAY), [])
+
+    def test_dark_row_still_needs_valid_review_by(self):
+        gone = item()
+        del gone["review_by"]
+        self.assertTrue(any("review_by" in p for p in check.problems([gone], KNOBS, TODAY)))
+        self.assertTrue(any("bad date" in p for p in check.problems([item(review_by="nope")], KNOBS, TODAY)))
+        self.assertTrue(any("past" in p for p in check.problems([item(review_by="2026-11-30")], KNOBS, TODAY)))
+        en = item(status="enabled")
+        del en["review_by"]
+        self.assertTrue(any("review_by" in p for p in check.problems([en], KNOBS, TODAY)))
+
+    def test_report_shows_no_date_for_closed_rows(self):
+        rows = report.rows([item(status="retired", review_by="2026-01-01"), dict(item(status="by_design", name="c.d"), review_by="")],
+                           TODAY, True)
+        self.assertEqual({r[5] for r in rows}, {"-"})
+
     def test_real_cap_file_matches_ledger(self):
         items = L.load_ledger(L.DESIGN_DIR)
         cap = L.load_cap(os.path.join(check.ROOT, "data", "darklaunch-cap.json"))
