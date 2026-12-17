@@ -18,6 +18,8 @@ card: "uireplaychunk"
 branch: agent/uireplaychunk
 lane: next
 verified: U
+result: "replay.py decodes chunked and Content-Length POST bodies; characters_replay_test.dart drives the app's HttpLiveApi again (ok and refuse green). Verified against replay.py over loopback only, not live."
+evidence: "flutter test test/characters_replay_test.dart (3 pass; the new chunked test fails on the old replay.py); flutter test whole ui suite 562 pass; python3 -I ui/tools/wirecheck.py clean; ui/tools/test_replay.py OK"
 owns:
   - "ui/tools/replay.py"
   - "ui/test/characters_replay_test.dart"
@@ -33,6 +35,6 @@ Found by uicharsui2 (tip 94c64d22a): HttpLiveApi.send posts chunked, replay.py r
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ui/tools/replay.py do_POST reads a Transfer-Encoding: chunked body as well as Content-Length; test posts both
-- [ ] #2 characters_replay_test.dart uses HttpLiveApi again instead of the Content-Length ActionApi workaround
+- [x] #1 ui/tools/replay.py do_POST reads a Transfer-Encoding: chunked body as well as Content-Length; test posts both
+- [x] #2 characters_replay_test.dart uses HttpLiveApi again instead of the Content-Length ActionApi workaround
 <!-- AC:END -->
