@@ -3,7 +3,7 @@ id: TASK-74577
 title: >-
   runneryaml: exact YAML patch text for the ui-mac job to run on the labmac
   runner, for the owner to apply
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T22:10:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-69131
 title: 'winfix4: skip Windows-only symlink tests in the extractor test files'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T02:29:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-74307
 title: 'soakmerc: merc tripwire counts a dead merc as hired, waiver switch'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T13:55:00Z'

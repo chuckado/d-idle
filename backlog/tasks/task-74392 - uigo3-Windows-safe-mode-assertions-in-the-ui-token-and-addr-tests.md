@@ -1,7 +1,7 @@
 ---
 id: TASK-74392
 title: 'uigo3: Windows-safe mode assertions in the ui token and addr tests'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T20:06:00Z'
