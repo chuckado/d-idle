@@ -350,6 +350,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d9ce92f8e 12-16 21:48 `Merge agent/api-verify-20261217: Merge branch 'main' into api-verify-20261217` (api-verify-20261217)
+- badda846e 12-16 21:47 `Merge branch 'main' into api-verify-20261217` (-)
 - 1ae58bb68 12-16 21:47 `Merge agent/board-uistale: Merge branch 'main' into board-uistale` (board-uistale)
 - 29c7fde44 12-16 21:45 `Merge branch 'main' into board-uistale` (-)
 - 80e648b74 12-16 21:45 `Merge agent/uiherofit2: Merge branch 'main' into uiherofit2` (uiherofit2)
@@ -358,6 +360,4 @@
 - 154f76d66 12-16 21:36 `Merge branch 'main' into portalearly` (-)
 - 454b5a6b7 12-16 21:36 `Merge agent/earnedfixes: Merge branch 'main' into earnedfixes` (earnedfixes)
 - aefe6085f 12-16 21:35 `Merge branch 'main' into earnedfixes` (-)
-- 41b5671cd 12-16 21:34 `Merge agent/uicharsui2: Merge branch 'main' into uicharsui2` (uicharsui2)
-- d6258a06c 12-16 21:33 `Merge branch 'main' into uicharsui2` (-)
 <!-- statusgen:end -->
