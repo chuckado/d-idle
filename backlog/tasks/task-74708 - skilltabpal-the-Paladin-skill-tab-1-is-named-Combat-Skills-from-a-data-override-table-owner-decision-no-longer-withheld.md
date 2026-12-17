@@ -21,9 +21,10 @@ owns:
   - "internal/skilltree"
   - "docs/skilltrees.md"
   - "cmd/d2bot/skillswire_test.go"
+  - "internal/watch/testdata/skills_paladin.json"
 exclusive: []
 contracts: []
-result: "Paladin tab 1 = Combat Skills from one data row (tabOverrides, owner decision 2026-12-16); merged, not verified live (in-game wording U). Owns widened to cmd/d2bot/skillswire_test.go (one assertion), owns widened, approved by the coordinator 2026-12-16."
+result: "Paladin tab 1 = Combat Skills from one data row (tabOverrides, owner decision 2026-12-16); merged, not verified live (in-game wording U). Owns widened to cmd/d2bot/skillswire_test.go (one assertion), owns widened, approved by the coordinator 2026-12-16. Owns widened a 2nd time (internal/watch/testdata/skills_paladin.json, golden of the api lane, name field only), approved by the coordinator 2026-12-16."
 evidence: "go test -p 1 ./internal/skilltree; go test -short ./cmd/d2bot ok (with the one-line d2bot pin patch in the report); tools/preflight-local.sh"
 ---
 
