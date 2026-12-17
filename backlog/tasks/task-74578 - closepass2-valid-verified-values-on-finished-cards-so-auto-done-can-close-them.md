@@ -1,7 +1,7 @@
 ---
 id: TASK-74578
 title: 'closepass2: valid verified values on finished cards so auto-done can close them'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T22:14:00Z'

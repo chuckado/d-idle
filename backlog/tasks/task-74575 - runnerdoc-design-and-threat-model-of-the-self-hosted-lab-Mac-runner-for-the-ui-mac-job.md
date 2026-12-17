@@ -3,7 +3,7 @@ id: TASK-74575
 title: >-
   runnerdoc: design and threat model of the self-hosted lab Mac runner for the
   ui-mac job
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T21:50:00Z'

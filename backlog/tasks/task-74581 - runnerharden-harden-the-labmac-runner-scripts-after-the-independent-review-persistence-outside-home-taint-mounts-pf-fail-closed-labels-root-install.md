@@ -4,7 +4,7 @@ title: >-
   runnerharden: harden the labmac runner scripts after the independent review
   (persistence outside home, taint, mounts, pf fail-closed, labels, root
   install)
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T23:06:00Z'

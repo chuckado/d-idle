@@ -1,7 +1,7 @@
 ---
 id: TASK-74316
 title: 'relmetafix: release-meta dry-run test follows release.json'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:43:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-74594
 title: 'ffmpegcomment: ffmpeg.manifest comment: 9 runs reproduce the same sha256'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:06:00Z'
