@@ -37,5 +37,5 @@ Owner decision 2026-12-16 part 1 of 4 (order 1, 2, 4, 3). Done when merged.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 check.py and report.py ignore review_by on by_design, retired and default-on rows (no past count); the field stays optional; review_by removed from existing rows of those statuses in one data commit; test_check.py accepts rows with and without it; docs/process/dark-launch.md gets a '> status:' banner (old user directive 2026-11-26/27 stays the source; this decision supersedes only the review mechanics)
-- [ ] #2 tools/preflight-local.sh clean
+- [x] #2 tools/preflight-local.sh clean
 <!-- AC:END -->
