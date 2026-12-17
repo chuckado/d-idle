@@ -20,7 +20,7 @@ step static "$mac" check
 "$mac" build >"$tmp/build.log" 2>&1 || { echo "build failed"; tail -5 "$tmp/build.log"; exit 2; }
 "$mac" fake-start >"$tmp/fake.log" 2>&1 || { echo "fake data viewer not running (mac.sh fake-start)"; cat "$tmp/fake.log"; exit 2; }
 shots=()
-secs=(live vault quests alerts journal hero characters orders settings) # = shell.dart sections (test_gates.py checks); Progress and Video render inside live
+secs=(live vault quests alerts journal hero builds characters orders settings) # = shell.dart sections (test_gates.py checks); Progress and Video render inside live
 ref="$repo/docs/research/data/bake-flutter"
 [ "${1:-}" = --fast ] && secs=(live vault) # one default and one heavy section, short windows
 for sec in "${secs[@]}"; do
