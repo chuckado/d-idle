@@ -544,6 +544,7 @@ docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/video-transport-spike-2026-12-13.md  credit-runner  vspike
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
+docs/skilltrees.md  credit-runner  skilltabpal
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
@@ -562,6 +563,7 @@ docs/ui/window-rc  credit-runner  uiwindow
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
+docs/watch-api.md  credit-runner  skilltabpalapi
 internal/agency/derive.go  credit-runner  w-barb019d
 internal/agency/testdata/agreement.json  credit-runner  w-barb019d
 internal/apppreset/  credit-runner  mercplayer
@@ -920,6 +922,7 @@ internal/scenario/setup.go  credit-runner  saveedit
 internal/scenario/setup_test.go  credit-runner  arenagates
 internal/scenario/setup_test.go  credit-runner  labstat
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019d
+internal/skilltree  credit-runner  skilltabpal
 internal/splits/splits.json  credit-runner  act2entry
 internal/splits/splits.json  credit-runner  sweepnight
 internal/sweep/classify.go  credit-runner  sweepnight
@@ -953,6 +956,7 @@ internal/town/shop.go  live-agent  barbsmelevers
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
+internal/watch  credit-runner  skilltabpalapi
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/hero.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
