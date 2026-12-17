@@ -23,6 +23,8 @@ owns:
   - "internal/town/planshadow_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live; town.plan defaults to 0 so it is inert today. solveShadowAt(class, classCode, level, ...) reads lt.PackStock; solveShadow stays as a default-row wrapper so tests outside owns are untouched. Town tests with D2_MPQ_DIR on the worker host: 2 SKIP left in the package."
+evidence: "on the worker host with D2_MPQ_DIR: go test -short -p 1 ./internal/town ./internal/loot ./internal/env ok; TestPlanShadowUsesPackStockRows (Sorceress/Paladin, L3/L20)"
 ---
 
 ## Description
@@ -33,6 +35,6 @@ Follow-up of potpack (TASK-2022, merged): at plan stage 4 the pickup keep comes 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 solveShadow reads lt.PackStock(classCode, level) instead of lt.PotionBuffer / lt.PotionBufferMana (class code from the data tables, level from the player, no class literal); callers and tests in internal/town updated; with town.plan below 4 nothing changes
-- [ ] #2 tests on two builds (Sorceress and Paladin) at two levels: the planned kit equals the pack stock row; town tests run with D2_MPQ_DIR and the SKIP count is stated; result says merged, not verified live and that town.plan defaults to 0 (inert today)
+- [x] #1 solveShadow reads lt.PackStock(classCode, level) instead of lt.PotionBuffer / lt.PotionBufferMana (class code from the data tables, level from the player, no class literal); callers and tests in internal/town updated; with town.plan below 4 nothing changes
+- [x] #2 tests on two builds (Sorceress and Paladin) at two levels: the planned kit equals the pack stock row; town tests run with D2_MPQ_DIR and the SKIP count is stated; result says merged, not verified live and that town.plan defaults to 0 (inert today)
 <!-- AC:END -->
