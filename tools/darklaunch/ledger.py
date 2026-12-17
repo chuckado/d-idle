@@ -32,6 +32,8 @@ NEW_FROM = "2026-11-28"  # rows with dark_since from this date carry flip_plan a
 MAX_REVIEW_DAYS = 3
 FLIP_INSTANCES = ("doofer", "questy", "both")
 MARKER = "[dark-launch]"
+# Events a row's optional review_after may name (docs/process/dark-launch.md "Review events"); an ISO date is also valid.
+EVENTS = ("earned-night",)
 DESIGN_FIELDS = ("name", "built_by", "dark_since", "why_off", "enable_criteria", "owner", "review_by", "status")
 FIELDS = DESIGN_FIELDS + ("criteria_met",)
 ROW = re.compile(r"^\| ([a-zA-Z]+\.[A-Za-z0-9]+) \| ([^|]*) \|.*$")
@@ -199,6 +201,28 @@ def knob_rows(path):
             if m:
                 out[m.group(1)] = (m.group(2).strip(), line)
     return out
+
+
+def load_events(path):
+    """{event: date} from a JSON map {event_name: "YYYY-MM-DD"}; no path or no file means no event happened."""
+    if not path or not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        return {k: parse_date(v) for k, v in json.load(f).items()}
+
+
+def review_after_state(it, today, events=None):
+    """None (no review_after), "due" (the date or event has happened), "waiting", or "bad" (not a date, unknown event)."""
+    ra = str(it.get("review_after", "")).strip()
+    if not ra:
+        return None
+    if ra in EVENTS:
+        d = (events or {}).get(ra)
+        return "due" if d is not None and d <= today else "waiting"
+    try:
+        return "due" if parse_date(ra) <= today else "waiting"
+    except ValueError:
+        return "bad"
 
 
 def parse_date(s):
