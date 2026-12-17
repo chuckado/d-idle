@@ -1,10 +1,13 @@
 ---
 id: TASK-74795
-title: 'ladderrwnote: soak-gates and run-labels say baselines up to 2026-12-16 ran with items.ladderRunewords 0'
-status: To Do
+title: >-
+  ladderrwnote: soak-gates and run-labels say baselines up to 2026-12-16 ran
+  with items.ladderRunewords 0
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:48:00Z'
+updated_date: '2026-12-17T06:31:00Z'
 labels:
   - ops
   - chore
