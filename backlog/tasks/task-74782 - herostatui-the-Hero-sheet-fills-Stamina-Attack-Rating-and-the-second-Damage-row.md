@@ -1,5 +1,5 @@
 ---
-id: TASK-74756
+id: TASK-74782
 title: 'herostatui: the Hero sheet fills Stamina, Attack Rating and the second Damage row'
 status: To Do
 assignee:
@@ -11,7 +11,7 @@ labels:
   - lane-ui
 milestone: m-19
 dependencies:
-  - TASK-74755
+  - TASK-74781
 priority: medium
 ordinal: 68943000
 card: "herostatui"

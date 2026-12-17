@@ -1,5 +1,5 @@
 ---
-id: TASK-74754
+id: TASK-74780
 title: 'herostatbot: the hero sheet reads stamina, attack rating and the second damage row'
 status: To Do
 assignee:

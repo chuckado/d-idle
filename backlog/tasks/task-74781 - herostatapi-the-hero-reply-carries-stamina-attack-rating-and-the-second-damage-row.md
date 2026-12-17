@@ -1,5 +1,5 @@
 ---
-id: TASK-74755
+id: TASK-74781
 title: 'herostatapi: the hero reply carries stamina, attack rating and the second damage row'
 status: To Do
 assignee:
@@ -11,7 +11,7 @@ labels:
   - lane-api
 milestone: m-19
 dependencies:
-  - TASK-74754
+  - TASK-74780
 priority: medium
 ordinal: 68942000
 card: "herostatapi"
@@ -32,7 +32,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Second link of the Hero empty-boxes chain (bot TASK-74754 first, ui card after). The ui lane needs: GET /api/hero, under stats: stamina {cur,max} ints, attackRating int, damage2 {min,max} (or the names the bot card finds); each absent when not read, never zero. Adjust names to the bot result.
+Second link of the Hero empty-boxes chain (bot TASK-74780 first, ui card after). The ui lane needs: GET /api/hero, under stats: stamina {cur,max} ints, attackRating int, damage2 {min,max} (or the names the bot card finds); each absent when not read, never zero. Adjust names to the bot result.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

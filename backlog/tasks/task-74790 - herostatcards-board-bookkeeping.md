@@ -19,7 +19,7 @@ lane: next
 verified: U
 owns:
   - "backlog/tasks"
-result: "cards only: herostatbot 74754, herostatapi 74755, herostatui 74756; merged, nothing to verify live"
+result: "cards only: herostatbot 74780, herostatapi 74781, herostatui 74782; merged, nothing to verify live"
 evidence: "python3 -I tools/backlog/check.py clean; tools/preflight-local.sh"
 exclusive: []
 contracts: []
