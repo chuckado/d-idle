@@ -120,7 +120,6 @@
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
 | townbuycure | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/cure_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/hellrules_test.go`<br>`data/seeds/heldout.d/townbuy.json` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
-| ready-meter | deferred | - | `internal/watch/unlockrisk.go`<br>`internal/watch/unlockrisk_test.go` | - |
 | andystage | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encounter.go`<br>`internal/boss/run.go`<br>`internal/boss/pullhold_test.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_merc.go`<br>`internal/merc/logs_test.go`<br>`internal/combat/position.go`<br>`internal/combat/pure_test.go`<br>`internal/combat/mercfield_test.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`docs/contracts/merc-policy.md`<br>`internal/merc/gear_test.go`<br>`docs/research/andariel-staging-2026-12-05.md`<br>`docs/probes/andystage-2026-12-05.md`<br>`data/seeds/heldout.d/andystage.json`<br>`data/darklaunch/boss.pullHold.json` | - |
 | respecwire | proposed | - | `internal/bot/respecdriver_wire.go` | - |
 | ready-whyline | deferred | - | `internal/bot/whyline.go`<br>`internal/bot/whyline_test.go` | - |
@@ -221,7 +220,6 @@
 | orderproof | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
 | cleanupmed | proposed | - | `cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/main_test.go`<br>`cmd/d2bot/ladder_test.go`<br>`cmd/d2bot/play_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2dview/pacing_test.go` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
-| nightproof | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/probes/night-detach-proof-2026-12-11.md` | - |
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
 | uisdk | proposed | - | `ui/`<br>`docs/ui-build.md`<br>`docs/research/data/flutter-slice1/`<br>`CHANGELOG.md`<br>`backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md`<br>`backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md`<br>`backlog/tasks/task-69110 - uiextract-update-extractor-admits-safe-in-bundle-symlinks-darwin.md`<br>`backlog/tasks/task-69111 - uiclient-Dart-JSON-and-SSE-client-with-token-handling.md`<br>`backlog/tasks/task-69112 - uishell-window-shell-sidebar-and-effects-budget.md`<br>`backlog/tasks/task-69113 - uigates-UI-gate-scripts-idle-CPU-RSS-analyzer-pixel-diff.md`<br>`backlog/tasks/task-69114 - uilive-Live-view-with-quest-strip.md`<br>`backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md`<br>`backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md`<br>`backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md`<br>`backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md`<br>`docs/research/flutter-app-week-one-plan-2026-12-11.md` | - |
@@ -230,23 +228,15 @@
 | uigates | proposed | - | `ui/tools/`<br>`tools/ci/ui-gates.sh` | - |
 | fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/`<br>`ui/assets/tokens.json`<br>`ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/data/client.dart`<br>`ui/test/vault_golden_test.dart`<br>`ui/test/fixtures/vault.json`<br>`ui/test/fixtures/vault_grid.json`<br>`ui/test/fixtures/vault_item_tipview.json`<br>`ui/test/goldens/macos/vault_`<br>`ui/test/goldens/macos/vault_empty.png`<br>`ui/test/goldens/macos/vault_error.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_loading.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png`<br>`ui/test/goldens/linux/vault_`<br>`ui/tools/measure.py`<br>`data/ui-flutter-vault-tooltip.png` | - |
 | decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
-| extractsec | proposed | - | `internal/didleupdate/extract_links_adv_test.go` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
-| extractmac | proposed | - | `internal/didleupdate/darwin_apfs_links_test.go`<br>`docs/probes/extract-apfs-codesign-2026-12-11.md` | - |
-| winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
-| winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
-| uisignfix | proposed | - | `cmd/didlepack/ui_test.go` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
 | tablesrace | proposed | - | `internal/gear/tables.go`<br>`internal/gear/lock_unix.go`<br>`internal/gear/lock_other.go`<br>`internal/gear/tables_race_test.go` | - |
 | relfix | proposed | - | `.github/workflows/didle-release.yml`<br>`tools/didle-gate-check_test.sh` | - |
-| rel017main | proposed | - | `release/release.json`<br>`release/gates.json`<br>`docs/releases/0.1.7.md`<br>`docs/probes/waiver-G1-0.1.7-2026-12-11.md`<br>`docs/probes/waiver-G2-0.1.7-2026-12-11.md`<br>`docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md`<br>`docs/probes/update-drill-real-2026-12-11-macos.md` | - |
-| soakmerc | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | flakeclear | proposed | - | `internal/bot/failsafe_test.go`<br>`internal/bot/fakes_test.go` | - |
-| relmetafix | proposed | - | `tools/didle-release-meta_test.sh` | - |
 | act2entry | proposed | - | `internal/splits/splits.json`<br>`tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/test-characters.md`<br>`docs/probes/act2-entry-2026-12-12.md`<br>`data/seeds/heldout.d/act2entry.json` | - |
 | act2nav | proposed | - | `internal/nav/act2plan_test.go` | - |
 | splitpromote | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go` | - |
@@ -265,7 +255,6 @@
 | uigo2 | proposed | - | `cmd/didlebundle/uiaddr.go`<br>`cmd/didlebundle/uiaddr_test.go`<br>`cmd/didlebundle/main.go`<br>`docs/ui-go-side.md` | - |
 | act2town | proposed | - | `tools/provingground/scenarios/act2waypoints.json`<br>`tools/provingground/scenarios/act2merc.json`<br>`docs/probes/act2-town-waypoints-2026-12-13.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | act2duriel | proposed | - | `docs/probes/act2-duriel-2026-12-13.md`<br>`internal/task/act2.go`<br>`internal/task/act2tomb_test.go`<br>`internal/bot/goal.go`<br>`internal/nav/walk.go`<br>`internal/nav/nearwho_test.go`<br>`internal/bot/waypoints_test.go` | - |
-| uigo3 | proposed | - | `cmd/didlebundle/uiapp_test.go`<br>`cmd/didlebundle/uiaddr_test.go` | - |
 | uiwindow | proposed | - | `docs/probes/ui-window-run-2026-12-13.md`<br>`docs/ui/window-rc`<br>`ui/tools`<br>`ui/lib/app.dart`<br>`ui/lib/shot.dart`<br>`ui/lib/main.dart`<br>`docs/ui-rc.md`<br>`ui/macos/Runner/MainFlutterWindow.swift` | - |
 | act2integ | proposed | - | `docs/probes/act2-integration-2026-12-13.md` | - |
 | uiqa | proposed | - | `docs/probes/ui-qa-marionette-2026-12-13.md` | - |
@@ -287,8 +276,6 @@
 | mercfeed | proposed | - | `docs/probes/andariel-merc-feed-2026-12.md` | - |
 | uinotice | proposed | - | `ui/lib/panels/settings.dart`<br>`ui/test/settings_test.dart` | - |
 | hashpinops | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
-| closepass2 | proposed | - | `backlog/tasks/` | - |
-| ffmpegcomment | proposed | - | `release/macos/ffmpeg.manifest` | - |
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
@@ -350,6 +337,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c41e0ba59 12-16 21:51 `Merge agent/board-statusmoves: Merge branch 'main' into board-statusmoves` (board-statusmoves)
+- 5d737a9c4 12-16 21:49 `Merge branch 'main' into board-statusmoves` (-)
 - 616f963d4 12-16 21:48 `Merge agent/board-opsdeps: Merge branch 'main' into board-opsdeps` (board-opsdeps)
 - d9ce92f8e 12-16 21:48 `Merge agent/api-verify-20261217: Merge branch 'main' into api-verify-20261217` (api-verify-20261217)
 - e4ce7a01f 12-16 21:47 `Merge branch 'main' into board-opsdeps` (-)
@@ -358,6 +347,4 @@
 - 29c7fde44 12-16 21:45 `Merge branch 'main' into board-uistale` (-)
 - 80e648b74 12-16 21:45 `Merge agent/uiherofit2: Merge branch 'main' into uiherofit2` (uiherofit2)
 - 22dd076b4 12-16 21:43 `Merge branch 'main' into uiherofit2` (-)
-- e8d0b8816 12-16 21:38 `Merge agent/portalearly: Merge branch 'main' into portalearly` (portalearly)
-- 154f76d66 12-16 21:36 `Merge branch 'main' into portalearly` (-)
 <!-- statusgen:end -->

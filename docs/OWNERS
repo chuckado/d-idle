@@ -139,7 +139,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks/  credit-runner  closepass2
 backlog/tasks/  credit-runner  tyrbot
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
@@ -239,9 +238,6 @@ cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/didlebundle/uiaddr.go  credit-runner  uigo2
 cmd/didlebundle/uiaddr_test.go  credit-runner  uigo2
-cmd/didlebundle/uiaddr_test.go  credit-runner  uigo3
-cmd/didlebundle/uiapp_test.go  credit-runner  uigo3
-cmd/didlepack/ui_test.go  credit-runner  uisignfix
 cmd/effcfg/  credit-runner  shipdigest
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
@@ -394,7 +390,6 @@ docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedan
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
-docs/probes/extract-apfs-codesign-2026-12-11.md  credit-runner  extractmac
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/healer-stamina-2026-12-11.md  credit-runner  decompnext
 docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow2
@@ -406,7 +401,6 @@ docs/probes/lane-pilot-ui.md  live-agent  uipilot
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
-docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md  credit-runner  rel017main
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
 docs/probes/main-after-group1-2026-12-11.md  credit-runner  aftg1
@@ -417,7 +411,6 @@ docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
 docs/probes/necromancer-arena-2026-12.md  credit-runner  necroarena
 docs/probes/necromancer-compare-2026-12-05.md  credit-runner  necroarena
-docs/probes/night-detach-proof-2026-12-11.md  credit-runner  nightproof
 docs/probes/night-plan-2026-12-10.md  credit-runner  nightplan
 docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
@@ -444,10 +437,7 @@ docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/probes/ui-qa-marionette-2026-12-13.md  credit-runner  uiqa
 docs/probes/ui-window-run-2026-12-13.md  credit-runner  uiwindow
 docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md  pro-runner  gatelines
-docs/probes/update-drill-real-2026-12-11-macos.md  credit-runner  rel017main
 docs/probes/update-drill-standin-2026-12-10.md  pro-runner  gatelines
-docs/probes/waiver-G1-0.1.7-2026-12-11.md  credit-runner  rel017main
-docs/probes/waiver-G2-0.1.7-2026-12-11.md  credit-runner  rel017main
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
@@ -467,7 +457,6 @@ docs/questboard.md  credit-runner  bosscap
 docs/questboard.md  credit-runner  mercplayer
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
-docs/releases/0.1.7.md  credit-runner  rel017main
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
@@ -772,12 +761,6 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
 internal/didleupdate/  credit-runner  uiextract
-internal/didleupdate/darwin_apfs_links_test.go  credit-runner  extractmac
-internal/didleupdate/extract.go  credit-runner  winfix5
-internal/didleupdate/extract_links_adv_test.go  credit-runner  extractsec
-internal/didleupdate/extract_links_adv_test.go  credit-runner  winfix4
-internal/didleupdate/extract_links_test.go  credit-runner  winfix4
-internal/didleupdate/extract_links_test.go  credit-runner  winfix5
 internal/effcfg/  credit-runner  shipdigest
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/tuning_boss.go  credit-runner  andystage
@@ -965,11 +948,8 @@ internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
-release/gates.json  credit-runner  rel017main
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
-release/macos/ffmpeg.manifest  credit-runner  ffmpegcomment
-release/release.json  credit-runner  rel017main
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
@@ -983,7 +963,6 @@ tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  relfix
 tools/didle-gate-check_test.sh  credit-runner  shipdigest
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
-tools/didle-release-meta_test.sh  credit-runner  relmetafix
 tools/emu/d57_*  credit-runner  decomp57
 tools/emu/d58_*  credit-runner  decomp58
 tools/emu/d58b_*  credit-runner  decomp58b
@@ -1024,16 +1003,12 @@ tools/macsoak-gate-evidence.sh  live-agent  macE
 tools/macsoak-gate-evidence.sh  pro-runner  g3prep
 tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
 tools/macsoak.sh  credit-runner  macdeploy
-tools/macsoak.sh  credit-runner  soakmerc
 tools/macsoak.sh  credit-runner  strfloor
-tools/macsoak_test.sh  credit-runner  soakmerc
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/night-precheck.sh  credit-runner  hashpinops
 tools/night-precheck_test.sh  credit-runner  hashpinops
 tools/night.sh  credit-runner  hashpinops
-tools/night.sh  credit-runner  nightproof
 tools/night_test.sh  credit-runner  hashpinops
-tools/night_test.sh  credit-runner  nightproof
 tools/provingground/andyrecert.py  credit-runner  w-barb019d
 tools/provingground/andyrecert.sh  credit-runner  w-barb019d
 tools/provingground/andyrecert_test.py  credit-runner  w-barb019d
