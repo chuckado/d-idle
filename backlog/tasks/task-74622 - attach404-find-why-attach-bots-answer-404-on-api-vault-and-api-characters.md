@@ -23,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Cause: Game.exe backend never set ladderOptions.vaultRoot/.characters so Fun.Vault/Fun.Characters were nil and the routes unmounted; already fixed on main by vault404 (f19f92f03, 11 min after the probe). Not verified live."
-evidence: "source read at b4df09ecf, git show f19f92f03; docs/probes/attach-404-2026-12-16.md"
+evidence: "source read at b4df09ecf, git show f19f92f03; docs/probes/attach-404-2026-12-16.md; static read re-confirmed on main (funwire.go and ladder.go mounts, live.go wiring). OPEN live check: rebuild d2bot from main, start the --attach --ladder --watch line on i4, curl GET /api/vault and GET /api/characters with the watch token, expect 200 (Vault exists:false is fine)"
 ---
 
 ## Description

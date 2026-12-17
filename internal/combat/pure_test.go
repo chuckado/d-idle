@@ -277,7 +277,7 @@ func TestBeltAndDecide(t *testing.T) {
 		{"healthy", in(100, 100, full, true), SafetyNone},
 		{"scratch", in(60, 100, full, true), SafetyNone},
 		{"drink life", in(54, 100, full, true), DrinkLife},
-		{"rejuv band", in(34, 100, full, true), DrinkRejuv},
+		{"rejuv band, scroll in a fight: portal first (card portalearly)", in(34, 100, full, true), TownPortal},
 		{"chicken line with rejuv", in(25, 100, full, true), DrinkRejuv},
 		{"chicken line no rejuv", in(25, 100, withoutRejuv(full), true), Chicken},
 		{"mana", in(100, 24, full, true), DrinkMana},
