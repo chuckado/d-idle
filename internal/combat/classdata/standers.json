@@ -1,0 +1,4 @@
+{
+"note": "Monstats AI names whose think waits for the player until it comes inside the aware distance (aip2 = 10) or the monster is hit or rallied, so a monster that does not approach is behaving normally. S: docs/research/mon-wake-trace.md, act1-monster-fidelity-2026-12-04.md F1 (the Fallen think is V run, 0 of 3,000 differ). The monster table carries no aip columns in data.Monster, so the AI name is the narrowest key (U for other AIs: add a row only with a trace).",
+"ai": ["fallen"]
+}

@@ -2,10 +2,10 @@
  "name": "combat.standOK",
  "built_by": "botthreat (6f20628c2)",
  "dark_since": "2026-11-01",
- "why_off": "S, off until a live drill.",
+ "why_off": "S, off until a live drill (card monstand 2026-12-16: the stander list is now data, classdata/standers.json; the default stays 0 because no live game was available).",
  "enable_criteria": "Live drill with a standing Fallen",
  "owner": "coordinator",
- "review_by": "2026-12-17",
+ "review_by": "2026-12-19",
  "status": "enabled",
- "graduate_by": "2026-12-17"
+ "graduate_by": "2026-12-19"
 }
