@@ -279,7 +279,6 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
-| portalearly | in-progress | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go`<br>`internal/env/tuning_combat.go`<br>`internal/env/tuning_combat_test.go`<br>`internal/combat/fightend_test.go`<br>`internal/combat/pure_test.go`<br>`internal/combat/sim_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -337,6 +336,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7f93e3306 12-16 21:58 `Merge agent/board-botdeps: Merge branch 'main' into board-botdeps` (board-botdeps)
+- 17c46b103 12-16 21:57 `Merge branch 'main' into board-botdeps` (-)
 - 5f7c1f488 12-16 21:52 `Merge agent/uireplaychunk: Merge branch 'main' into uireplaychunk` (uireplaychunk)
 - 60a8a36b8 12-16 21:51 `Merge branch 'main' into uireplaychunk` (-)
 - c41e0ba59 12-16 21:51 `Merge agent/board-statusmoves: Merge branch 'main' into board-statusmoves` (board-statusmoves)
@@ -345,6 +346,4 @@
 - d9ce92f8e 12-16 21:48 `Merge agent/api-verify-20261217: Merge branch 'main' into api-verify-20261217` (api-verify-20261217)
 - e4ce7a01f 12-16 21:47 `Merge branch 'main' into board-opsdeps` (-)
 - badda846e 12-16 21:47 `Merge branch 'main' into api-verify-20261217` (-)
-- 1ae58bb68 12-16 21:47 `Merge agent/board-uistale: Merge branch 'main' into board-uistale` (board-uistale)
-- 29c7fde44 12-16 21:45 `Merge branch 'main' into board-uistale` (-)
 <!-- statusgen:end -->

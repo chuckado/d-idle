@@ -13,6 +13,8 @@ milestone: m-10
 dependencies:
   - TASK-74486
   - TASK-74468
+  - TASK-74485
+  - TASK-74484
 priority: low
 ordinal: 68787000
 card: "lane3-bot"

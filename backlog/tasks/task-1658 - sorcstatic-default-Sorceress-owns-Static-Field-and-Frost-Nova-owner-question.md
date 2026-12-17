@@ -10,7 +10,8 @@ labels:
   - feature
   - lane-bot
 milestone: m-6
-dependencies: []
+dependencies:
+  - TASK-1653
 priority: low
 ordinal: 743000
 card: "sorcstatic"

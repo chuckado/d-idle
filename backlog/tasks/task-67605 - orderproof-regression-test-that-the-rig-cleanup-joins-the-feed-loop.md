@@ -9,7 +9,8 @@ labels:
   - bot
   - chore
   - lane-bot
-dependencies: []
+dependencies:
+  - TASK-67601
 priority: medium
 ordinal: 67302000
 card: "orderproof"

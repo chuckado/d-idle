@@ -9,7 +9,8 @@ labels:
   - bot
   - feature
   - lane-bot
-dependencies: []
+dependencies:
+  - TASK-54701
 priority: medium
 ordinal: 36905000
 card: "past30b"
