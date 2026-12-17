@@ -2,13 +2,13 @@
 // screen). Fake ArtSource with synthetic 320x432 PNG bytes drawn here; no game art anywhere. Rectangles are the A columns
 // of docs/probes/charboxes-2026-12-17.md (inner text areas, relative to the picture).
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:didle_ui/art/art_cache.dart';
 import 'package:didle_ui/panels/hero_section.dart';
 import 'package:didle_ui/theme/tokens.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -75,6 +75,7 @@ double _baseline(WidgetTester t, Finder f) {
 }
 
 void main() {
+  realFontTests();
   const frame = ValueKey('hero-frame');
   // id -> (A inner rect x, y, w, h, expected text) from the fixture hero.
   const cases = <String, (double, double, double, double, String)>{
@@ -134,7 +135,10 @@ void main() {
       expect(base, lessThanOrEqualTo(box.bottom + 0.01), reason: e.key);
       expect(
         base - g / 2,
-        closeTo(box.center.dy, r.width >= e.value.$3 - 0.5 ? 1.5 : 0.6),
+        closeTo(
+          box.center.dy,
+          r.width >= e.value.$3 - 0.5 || e.key == 'name' ? 1.5 : 0.6,
+        ),
         reason: e.key,
       );
     }
@@ -293,5 +297,175 @@ void main() {
       }
     }
     await t.pumpWidget(const SizedBox());
+  });
+}
+
+// Real-font placement (the default test font, Ahem, has no descent and hides the face's metrics). The bundled Plex Sans
+// is loaded by hand, one text is drawn on a black picture and the painted rows are scanned: the cap band must be centred
+// on the box and every painted row (descenders included) must lie inside it.
+Future<void> _loadPlex(WidgetTester t) async {
+  final fl = FontLoader('IBMPlexSans')
+    ..addFont(
+      Future.value(
+        ByteData.sublistView(
+          File('assets/fonts/IBMPlexSans-Regular.ttf').readAsBytesSync(),
+        ),
+      ),
+    );
+  await t.runAsync(fl.load);
+}
+
+/// Paints [box] alone on a black picture at [width] and returns the painted rows (first row, end of the last row, in px
+/// of the 320x432 picture, scanned at 4x) and the cap band the layout placed (top of the first line's caps, baseline of
+/// the last line, from the real paragraphs and the face's cap height).
+Future<({double first, double last, double capTop, double capBottom})> _ink(
+  WidgetTester t,
+  SheetBox box,
+  double width,
+) async {
+  final rec = ui.PictureRecorder();
+  Canvas(rec).drawRect(
+    const Rect.fromLTWH(0, 0, 320, 432),
+    Paint()..color = const Color(0xFF000000),
+  );
+  final png = (await t.runAsync(() async {
+    final img = await rec.endRecording().toImage(320, 432);
+    final bd = await img.toByteData(format: ui.ImageByteFormat.png);
+    return bd!.buffer.asUint8List();
+  }))!;
+  final key = GlobalKey();
+  await t.pumpWidget(
+    TokenScope(
+      tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: DefaultTextStyle(
+          style: const TextStyle(fontFamily: 'IBMPlexSans', fontSize: 14),
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: width,
+              child: RepaintBoundary(
+                key: key,
+                child: CharacterSheetFrame(
+                  cache: ArtCache(_Fake({'panel-char'}, png)),
+                  boxes: [box],
+                  drawLabels: {box.id},
+                  fallback: const SizedBox(),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await t.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 50)),
+  );
+  await t.pump();
+  final o = t.getTopLeft(find.byKey(const ValueKey('hero-frame')));
+  final z = t.getSize(find.byKey(const ValueKey('hero-frame'))).width / 320;
+  final img = (await t.runAsync(
+    () async =>
+        (key.currentContext!.findRenderObject() as RenderRepaintBoundary)
+            .toImage(pixelRatio: 4),
+  ))!;
+  final bd = (await t.runAsync(() => img.toByteData()))!;
+  int? first, last;
+  for (var y = 0; y < img.height; y++) {
+    for (var x = 0; x < img.width; x++) {
+      final p = (y * img.width + x) * 4;
+      if (bd.getUint8(p) + bd.getUint8(p + 1) + bd.getUint8(p + 2) > 300) {
+        first ??= y;
+        last = y;
+        break;
+      }
+    }
+  }
+  expect(first, isNotNull, reason: 'nothing painted for ${box.id}');
+  var capTop = double.infinity;
+  var capBottom = -double.infinity;
+  for (final e in find.byType(RichText).evaluate()) {
+    final rp = e.renderObject as RenderParagraph;
+    final fs = rp.text.style!.fontSize!;
+    final base = rp.localToGlobal(
+      Offset(0, rp.computeDistanceToActualBaseline(TextBaseline.alphabetic)),
+    );
+    final b = (base.dy - o.dy) / z;
+    capBottom = capBottom > b ? capBottom : b;
+    final top = b - 0.698 * fs;
+    capTop = capTop < top ? capTop : top;
+  }
+  return (
+    first: first! / 4 / z,
+    last: (last! + 1) / 4 / z,
+    capTop: capTop,
+    capBottom: capBottom,
+  );
+}
+
+void realFontTests() {
+  const valueBox = SheetBox('str', Rect.fromLTWH(77, 91, 38, 15), 10, '38');
+  // label alone: the box carries no value text, only the label to draw
+  const labelBox = SheetBox(
+    'str',
+    Rect.fromLTWH(77, 91, 38, 15),
+    10,
+    null,
+    label: 'Strength',
+    labelRect: Rect.fromLTWH(11, 91, 63, 15),
+    labelGlyph: 7,
+  );
+  const label2Box = SheetBox(
+    'attack1',
+    Rect.fromLTWH(272, 152, 38, 15),
+    10,
+    null,
+    label: 'Attack\nRating',
+    labelRect: Rect.fromLTWH(162, 152, 107, 15),
+    labelGlyph: 7,
+  );
+  const nameBox = SheetBox('name', Rect.fromLTWH(11, 20, 171, 14), 10, 'Simmy');
+  final cases = <String, (SheetBox, Rect)>{
+    'name (descender y)': (nameBox, nameBox.rect),
+    'stat value': (valueBox, valueBox.rect),
+    'label (descender g)': (labelBox, labelBox.labelRect!),
+    'two-line label (descender g)': (label2Box, label2Box.labelRect!),
+  };
+  for (final w in [(330.0, '1x'), (420.0, '1.25x')]) {
+    for (final e in cases.entries) {
+      testWidgets(
+        'real font: ${e.key} at ${w.$2}: cap band centred, rows inside',
+        (t) async {
+          await _loadPlex(t);
+          final r = e.value.$2;
+          final ink = await _ink(t, e.value.$1, w.$1);
+          // Every painted row, descenders included, lies inside the box.
+          expect(ink.first, greaterThanOrEqualTo(r.top - 0.3), reason: 'top');
+          expect(ink.last, lessThanOrEqualTo(r.bottom + 0.3), reason: 'bottom');
+          // The cap band the layout placed is centred on the box.
+          expect((ink.capTop + ink.capBottom) / 2, closeTo(r.center.dy, 1.5));
+          // and the painted caps agree with it: the first painted row is the cap top (letters overshoot a fraction).
+          expect(ink.first, closeTo(ink.capTop, 1.5), reason: 'ink vs layout');
+          // The descender of g / y is painted below the baseline (a clipped paragraph cut it off: V, negative control).
+          if (e.key.contains('descender')) {
+            expect(
+              ink.last,
+              greaterThan(ink.capBottom + 0.8),
+              reason: 'descender missing',
+            );
+          }
+        },
+      );
+    }
+  }
+  testWidgets('real font: a stat value paints its digits on the band', (
+    t,
+  ) async {
+    await _loadPlex(t);
+    final ink = await _ink(t, valueBox, 330);
+    // no descenders: the painted rows are the cap band, centred within 1.5 px
+    expect((ink.first + ink.last) / 2, closeTo(valueBox.rect.center.dy, 1.5));
   });
 }

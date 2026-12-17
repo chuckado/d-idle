@@ -27,11 +27,12 @@ const heroFrameMinWidth = 64.0 + 12.0 + 320.0;
 /// the sheet is at most 400x540: at 1.5 (480x648) the Gold/Stash line below it left the visible area of a 1000 px window.
 const heroFrameZoomSteps = <double>[1, 1.25];
 
-/// The picture as served, and the cap height of the bundled face in em (U: IBM Plex Sans, 0.698 from its OS/2 table as
-/// remembered, not read here). The glyph heights below are the game's measured cap/digit heights in px (V,
+/// The picture as served, and the cap height of the bundled face in em (V: IBM Plex Sans Regular, OS/2 sCapHeight 698 of
+/// 1000 units, read from the TTF 2026-12-16; hhea ascent 1025, descent 275). The glyph heights below are the game's measured cap/digit heights in px (V,
 /// docs/probes/charboxes-2026-12-17.md), the font size is glyph height / cap height (U mapping).
 const heroPictureSize = Size(320, 432);
 const _capHeightEm = 0.698;
+final _descenders = RegExp(r'[gjpqyQ,;()]');
 
 /// Boxes whose game label the UI draws. The real art carries NO label text (V: real-art look on the lab Mac, 2026-12-16;
 /// the label cells are empty black boxes), so every box that has a label rect gets its label. The words are the game's
@@ -374,10 +375,7 @@ class _CharacterSheetFrameState extends State<CharacterSheetFrame> {
     String? sem,
   }) {
     final lines = text.split('\n');
-    final pitch = glyph + 1;
-    final block = (lines.length - 1) * pitch + glyph;
-    final top = (r.height - block) / 2;
-    final base = DefaultTextStyle.of(context).style.merge(
+    final style0 = DefaultTextStyle.of(context).style.merge(
       TextStyle(
         color: t.color('text'),
         fontSize: glyph / _capHeightEm,
@@ -385,20 +383,41 @@ class _CharacterSheetFrameState extends State<CharacterSheetFrame> {
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
+    // Descenders (g, y, p ...) hang below the baseline of the last line and must stay inside the box: the cap block
+    // is centred, so when the descent of the face (measured from a laid-out paragraph, not assumed) would pass the box
+    // bottom, the whole text shrinks by the ratio that makes it fit (U: only the ratio; V: the pixel scan in the test).
+    var fit = 1.0;
+    if (_descenders.hasMatch(lines.last)) {
+      final m = (TextPainter(
+        text: TextSpan(text: lines.last, style: style0),
+        textDirection: TextDirection.ltr,
+        textScaler: TextScaler.noScaling,
+      )..layout()).computeLineMetrics();
+      final descent = m.isEmpty ? 0.0 : m.first.descent;
+      final block0 = (lines.length - 1) * (glyph + 1) + glyph;
+      final need = block0 + 2 * descent;
+      if (need > r.height && need > 0) fit = r.height / need;
+    }
+    final g = glyph * fit;
+    final pitch = g + 1 * fit;
+    final block = (lines.length - 1) * pitch + g;
+    final top = (r.height - block) / 2;
+    final base = style0.copyWith(fontSize: style0.fontSize! * fit);
     Widget line(int i) {
       var style = base;
       final w = (TextPainter(
         text: TextSpan(text: lines[i], style: base),
         textDirection: TextDirection.ltr,
+        textScaler: TextScaler.noScaling,
         maxLines: 1,
       )..layout()).width;
-      var cap = glyph;
+      var cap = g;
       if (w > r.width && r.width > 0) {
         final k = r.width / w;
         style = base.copyWith(fontSize: base.fontSize! * k);
-        cap = glyph * k;
+        cap = g * k;
       }
-      final y = top + i * pitch + (glyph - cap) / 2;
+      final y = top + i * pitch + (g - cap) / 2;
       return Positioned(
         left: 0,
         width: r.width,
@@ -409,7 +428,17 @@ class _CharacterSheetFrameState extends State<CharacterSheetFrame> {
           child: Baseline(
             baseline: cap,
             baselineType: TextBaseline.alphabetic,
-            child: Text(lines[i], maxLines: 1, softWrap: false, style: style),
+            // overflow visible: the default clip cuts the paragraph at its box (the cap height here), which shaved the
+            // bottom of every glyph and all descenders (V: pixel scan with the real face). No text scaling: the box is in
+            // picture px.
+            child: Text(
+              lines[i],
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.visible,
+              textScaler: TextScaler.noScaling,
+              style: style,
+            ),
           ),
         ),
       );
