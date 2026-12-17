@@ -260,4 +260,4 @@ Source: [research/direction-review.md](research/direction-review.md) section 9; 
 - 2026-12-17 (owner, popup, no ADR): the Paladin skill tab names are "Combat Skills" (not the internal names).
 - 2026-12-17 (owner, popup, no ADR): ladderRunewords is ON everywhere (default 1); tonight's drain and later pins carry it.
 - 2026-12-17 (owner, popup, no ADR): the d2d fork rebase is a go for 2026-12-18 daytime, done by a worker on the fork's private remote only, pushed the same day (AGENTS.md fork rule); nothing goes to GitHub.
-- 2026-12-17 (owner, popup, no ADR): card ghcrpublish (TASK-120) is dropped (Deferred); and d2-pg-nightly.timer moves to 09:30 on drain nights so it no longer shares the host with the 00:00 to 08:30 drain.
+- 2026-12-17 (owner, popup, no ADR): card ghcrpublish (TASK-120) is dropped (Deferred); and d2-pg-nightly does not run on drain nights (00:00 to 08:30); owner asked for a 09:30 move, but tools/pg-nightly.sh skips outside 23:00-07:00, so tonight it is stopped by a drop-in and the window guard is a lane-ops card.
