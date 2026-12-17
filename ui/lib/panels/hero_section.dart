@@ -23,9 +23,9 @@ const heroFrameBackdrop = true;
 /// of this card; below it the plain layout stays).
 const heroFrameMinWidth = 64.0 + 12.0 + 320.0;
 
-/// Zoom steps of the framed sheet (one uniform factor; the box rectangles scale with it). U: capped at 1.5 so the sheet
-/// does not grow taller than a screen in the scroll view.
-const heroFrameZoomSteps = <double>[1, 1.25, 1.5];
+/// Zoom steps of the framed sheet (one uniform factor; the box rectangles scale with it). U (opinion): capped at 1.25 so
+/// the sheet is at most 400x540: at 1.5 (480x648) the Gold/Stash line below it left the visible area of a 1000 px window.
+const heroFrameZoomSteps = <double>[1, 1.25];
 
 /// The picture as served, and the cap height of the bundled face in em (U: IBM Plex Sans, 0.698 from its OS/2 table as
 /// remembered, not read here). The glyph heights below are the game's measured cap/digit heights in px (V,
@@ -33,9 +33,30 @@ const heroFrameZoomSteps = <double>[1, 1.25, 1.5];
 const heroPictureSize = Size(320, 432);
 const _capHeightEm = 0.698;
 
-/// Boxes whose game label (drawn by the art itself, U: the real art is not seen) the UI draws again. Empty: the art
-/// carries every label. The lead flips an id in after the real-art look (an art that shipped without labels).
-const heroSheetDrawLabels = <String>{};
+/// Boxes whose game label the UI draws. The real art carries NO label text (V: real-art look on the lab Mac, 2026-12-16;
+/// the label cells are empty black boxes), so every box that has a label rect gets its label. The words are the game's
+/// own; U: the line splits, the sizes and the font ratio.
+const heroSheetDrawLabels = <String>{
+  'level',
+  'xp',
+  'xpNext',
+  'str',
+  'dex',
+  'vit',
+  'energy',
+  'damage1',
+  'damage2',
+  'attack1',
+  'attack2',
+  'defense',
+  'stamina1',
+  'life1',
+  'mana1',
+  'fire',
+  'cold',
+  'light',
+  'poison',
+};
 
 /// One text on the framed sheet: [rect] is the inner text area in the 320x432 picture (A of the probe doc; V +-1/2, the
 /// y offset in the frame does not matter here), [glyph] the measured glyph height in px, [text] null leaves the box empty
@@ -82,7 +103,16 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     double g,
     String? text,
     double lg,
-  ) => SheetBox(id, val, g, text, label: label, labelRect: lab, labelGlyph: lg);
+  ) => SheetBox(
+    id,
+    val,
+    g,
+    text,
+    label: label,
+    labelRect: lab,
+    // The probe's label heights of 8-9 px include descenders; the caps are 7 px at most (V), the size follows the caps.
+    labelGlyph: lg > 7 ? 7 : lg,
+  );
   // Two-line boxes (Level, Experience, Next Level): the label line over the value line (V: label 7-8 px, value 8-9 px).
   SheetBox two(String id, String label, Rect inner, double g, String? text) =>
       SheetBox(
@@ -158,7 +188,7 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     ),
     stat(
       'attack1',
-      'Attack Rating',
+      'Attack\nRating',
       _r(162, 152, 107, 15),
       _r(272, 152, 38, 15),
       10,
@@ -167,7 +197,7 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     ),
     stat(
       'attack2',
-      'Attack Rating',
+      'Attack\nRating',
       _r(162, 175, 107, 16),
       _r(272, 175, 38, 16),
       10,
@@ -240,7 +270,7 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     ),
     stat(
       'cold',
-      'Cold Resist',
+      'Cold\nResist',
       _r(175, 358, 94, 16),
       _r(272, 358, 38, 16),
       10,
@@ -249,7 +279,7 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     ),
     stat(
       'light',
-      'Lightning Resist',
+      'Lightning\nResist',
       _r(175, 381, 94, 16),
       _r(272, 381, 38, 16),
       10,
@@ -258,7 +288,7 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     ),
     stat(
       'poison',
-      'Poison Resist',
+      'Poison\nResist',
       _r(175, 404, 94, 17),
       _r(272, 404, 38, 17),
       10,
@@ -332,6 +362,9 @@ class _CharacterSheetFrameState extends State<CharacterSheetFrame> {
     });
   }
 
+  /// One text (or several lines split at \n) centred in [r]: the cap height of every line is [glyph] px and the block of
+  /// lines is centred vertically on the cap tops and baselines, not on the line boxes, so the text sits inside the box
+  /// whatever the font's ascent and descent are. A line wider than [r] gets a smaller font (same ratio as the height).
   Widget _text(
     Tokens t,
     Rect r,
@@ -339,32 +372,61 @@ class _CharacterSheetFrameState extends State<CharacterSheetFrame> {
     String text, {
     String? id,
     String? sem,
-  }) => Positioned.fromRect(
-    key: id == null ? null : ValueKey('sheet-$id'),
-    rect: r,
-    child: Semantics(
-      label: sem,
-      child: ClipRect(
+  }) {
+    final lines = text.split('\n');
+    final pitch = glyph + 1;
+    final block = (lines.length - 1) * pitch + glyph;
+    final top = (r.height - block) / 2;
+    final base = DefaultTextStyle.of(context).style.merge(
+      TextStyle(
+        color: t.color('text'),
+        fontSize: glyph / _capHeightEm,
+        height: 1,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+    );
+    Widget line(int i) {
+      var style = base;
+      final w = (TextPainter(
+        text: TextSpan(text: lines[i], style: base),
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+      )..layout()).width;
+      var cap = glyph;
+      if (w > r.width && r.width > 0) {
+        final k = r.width / w;
+        style = base.copyWith(fontSize: base.fontSize! * k);
+        cap = glyph * k;
+      }
+      final y = top + i * pitch + (glyph - cap) / 2;
+      return Positioned(
+        left: 0,
+        width: r.width,
+        top: y,
+        height: cap,
         child: Align(
-          alignment: Alignment.center,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              text,
-              maxLines: 1,
-              softWrap: false,
-              style: TextStyle(
-                color: t.color('text'),
-                fontSize: glyph / _capHeightEm,
-                height: 1,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-            ),
+          alignment: Alignment.topCenter,
+          child: Baseline(
+            baseline: cap,
+            baselineType: TextBaseline.alphabetic,
+            child: Text(lines[i], maxLines: 1, softWrap: false, style: style),
           ),
         ),
-      ),
-    ),
-  );
+      );
+    }
+
+    final body = Stack(
+      clipBehavior: Clip.none,
+      children: [for (var i = 0; i < lines.length; i++) line(i)],
+    );
+    return Positioned.fromRect(
+      key: id == null ? null : ValueKey('sheet-$id'),
+      rect: r,
+      child: sem == null
+          ? ExcludeSemantics(child: body)
+          : Semantics(label: sem, child: body),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -405,7 +467,8 @@ class _CharacterSheetFrameState extends State<CharacterSheetFrame> {
                         b.glyph,
                         b.text!,
                         id: b.id,
-                        sem: '${b.label} ${b.text}'.trim(),
+                        sem: '${b.label.replaceAll('\n', ' ')} ${b.text}'
+                            .trim(),
                       ),
                     if (widget.drawLabels.contains(b.id) &&
                         b.labelRect != null &&

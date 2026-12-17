@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 import 'package:didle_ui/art/art_cache.dart';
 import 'package:didle_ui/panels/hero_section.dart';
 import 'package:didle_ui/theme/tokens.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -65,6 +66,14 @@ Future<void> _show(WidgetTester t, ArtSource src, double width) async {
   await t.pump();
 }
 
+double _baseline(WidgetTester t, Finder f) {
+  final rp = t.renderObject<RenderParagraph>(
+    find.descendant(of: f, matching: find.byType(RichText)).first,
+  );
+  return t.getTopLeft(f).dy +
+      rp.computeDistanceToActualBaseline(TextBaseline.alphabetic);
+}
+
 void main() {
   const frame = ValueKey('hero-frame');
   // id -> (A inner rect x, y, w, h, expected text) from the fixture hero.
@@ -90,6 +99,11 @@ void main() {
     'poison': (272, 404, 38, 17, '5'),
   };
 
+  double glyphOf(String id) =>
+      heroSheetBoxes(Map<String, dynamic>.from(fixture('hero')))
+          .firstWhere((b) => b.id == id)
+          .glyph;
+
   testWidgets('wide with art: every value sits in its box rect at 1x', (
     t,
   ) async {
@@ -110,11 +124,18 @@ void main() {
         e.value.$3,
         e.value.$4,
       );
+      // Horizontally inside the box; vertically the cap block (baseline up by the glyph height) is inside the box and
+      // centred on it (the line box may stick out: the font's ascent and descent are not the caps).
+      expect(r.left, greaterThanOrEqualTo(box.left - 0.01), reason: e.key);
+      expect(r.right, lessThanOrEqualTo(box.right + 0.01), reason: e.key);
+      final g = glyphOf(e.key);
+      final base = _baseline(t, f);
+      expect(base - g, greaterThanOrEqualTo(box.top - 0.01), reason: e.key);
+      expect(base, lessThanOrEqualTo(box.bottom + 0.01), reason: e.key);
       expect(
-        box.inflate(0.01).contains(r.topLeft) &&
-            box.inflate(0.01).contains(r.bottomRight),
-        isTrue,
-        reason: '${e.key}: $r not in $box',
+        base - g / 2,
+        closeTo(box.center.dy, r.width >= e.value.$3 - 0.5 ? 1.5 : 0.6),
+        reason: e.key,
       );
     }
     expect(t.takeException(), isNull);
@@ -137,8 +158,9 @@ void main() {
     // Gold stays outside the frame (the classic screen has no box for it).
     expect(find.text('1240'), findsOneWidget);
     expect(find.text('Gold'), findsOneWidget);
-    // The art carries the labels: none drawn by default.
-    expect(find.text('Strength'), findsNothing);
+    // The real art has no label text: the labels are drawn, also for the boxes with no value.
+    expect(find.text('Strength'), findsOneWidget);
+    expect(find.text('Stamina'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
   });
 
@@ -146,10 +168,10 @@ void main() {
     await _show(t, await _src(t), 520);
     final sz = t.getSize(find.byKey(frame));
     expect(sz.width / sz.height, closeTo(320 / 432, 0.001));
-    expect(
-      sz.width,
-      400,
-    ); // 1.25 x 320 (the 1.5 step needs 556 px with the class art)
+    expect(sz.width, 400); // 1.25 x 320, the largest step
+    expect(heroFrameZoomSteps.last, 1.25);
+    await _show(t, await _src(t), 1000);
+    expect(t.getSize(find.byKey(frame)), const Size(400, 540));
     await t.pumpWidget(const SizedBox());
   });
 
@@ -193,19 +215,27 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
-  testWidgets('drawLabels: a listed box draws its game label', (t) async {
+  Future<void> showFrame(WidgetTester t, Set<String> labels) async {
     final png = (await t.runAsync(() => _solid(320, 432)))!;
     await t.pumpWidget(
       TokenScope(
         tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
         child: Directionality(
           textDirection: TextDirection.ltr,
-          child: SingleChildScrollView(
-            child: CharacterSheetFrame(
-              cache: ArtCache(_Fake({'panel-char'}, png)),
-              boxes: heroSheetBoxes(Map<String, dynamic>.from(fixture('hero'))),
-              drawLabels: const {'str'},
-              fallback: const SizedBox(),
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 330, // the 1x step
+              child: SingleChildScrollView(
+                child: CharacterSheetFrame(
+                  cache: ArtCache(_Fake({'panel-char'}, png)),
+                  boxes: heroSheetBoxes(
+                    Map<String, dynamic>.from(fixture('hero')),
+                  ),
+                  drawLabels: labels,
+                  fallback: const SizedBox(),
+                ),
+              ),
             ),
           ),
         ),
@@ -215,8 +245,53 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );
     await t.pump();
+  }
+
+  testWidgets('drawLabels: a listed box draws its game label only', (t) async {
+    await showFrame(t, const {'str'});
     expect(find.text('Strength'), findsOneWidget);
     expect(find.text('Dexterity'), findsNothing);
+    await showFrame(t, const {});
+    expect(find.text('Strength'), findsNothing);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('every labelled box draws its label inside its label rect', (
+    t,
+  ) async {
+    await showFrame(t, heroSheetDrawLabels);
+    final o = t.getTopLeft(find.byType(CharacterSheetFrame));
+    final boxes = heroSheetBoxes(Map<String, dynamic>.from(fixture('hero')));
+    final labelled = boxes.where((b) => b.labelRect != null && b.label != '');
+    expect(
+      heroSheetDrawLabels,
+      labelled.map((b) => b.id).toSet(),
+      reason: 'the set lists every box that has a label rect',
+    );
+    expect(
+      heroSheetDrawLabels,
+      containsAll(['damage2', 'attack1', 'stamina1']),
+    );
+    for (final b in labelled) {
+      final lines = b.label.split('\n');
+      final rect = b.labelRect!.shift(o);
+      for (var i = 0; i < lines.length; i++) {
+        final f = find.text(lines[i]);
+        final hits = f.evaluate().length;
+        expect(hits, greaterThanOrEqualTo(1), reason: b.id);
+        // the matching widget for this box: the one whose cap block lies in the rect
+        final ok = [for (var k = 0; k < hits; k++) f.at(k)].any((one) {
+          final base = _baseline(t, one);
+          final r = t.getRect(one);
+          return base >= rect.top - 0.01 &&
+              base <= rect.bottom + 0.01 &&
+              base - b.labelGlyph >= rect.top - 0.01 &&
+              r.left >= rect.left - 0.01 &&
+              r.right <= rect.right + 0.01;
+        });
+        expect(ok, isTrue, reason: '${b.id} line ${lines[i]} not in $rect');
+      }
+    }
     await t.pumpWidget(const SizedBox());
   });
 }
