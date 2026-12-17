@@ -47,8 +47,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1086 | 462 | 22 | 2 | 485 | 0 | 115 | 43% | 2026-12-17 | 209 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
-| m-19 Watch screen and UI | 224 | 147 | 2 | 0 | 63 | 0 | 12 | 66% | 2026-12-17 | 15 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74626 uicharsui |
+| (none) no milestone | 1086 | 463 | 22 | 1 | 487 | 0 | 113 | 43% | 2026-12-17 | 209 | TASK-1628 arenagates, TASK-1871 durielhp, TASK-2190 townbuycure |
+| m-19 Watch screen and UI | 224 | 148 | 2 | 0 | 64 | 0 | 10 | 66% | 2026-12-17 | 15 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74626 uicharsui |
 | m-14 Proving Ground and lab | 141 | 121 | 5 | 0 | 9 | 0 | 4 | 86% | 2026-12-16 | 14 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-16 Quests and navigation | 148 | 114 | 5 | 0 | 19 | 0 | 9 | 77% | 2026-12-16 | 14 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
 | m-23 Lab ops and tooling | 70 | 42 | 2 | 0 | 20 | 0 | 6 | 60% | 2026-12-16 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |

@@ -1,11 +1,11 @@
 ---
 id: TASK-1733
 title: 'monstand: decide the standing-Fallen knob StandOK from a live drill'
-status: To Do
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:40:00Z'
-updated_date: '2026-12-04T19:40:00Z'
+updated_date: '2026-12-17T03:55:00Z'
 labels:
   - bot
   - bot-fix
