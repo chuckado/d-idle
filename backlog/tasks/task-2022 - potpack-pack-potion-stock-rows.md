@@ -1,7 +1,7 @@
 ---
 id: TASK-2022
 title: 'potpack: class and level rows for the pack potion stock (healing and mana)'
-status: Queued
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -27,7 +27,7 @@ owns:
   - "internal/loot/lootskip_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-17 04:21'
+updated_date: '2026-12-17 05:03'
 partial: true
 partial_reason: "AC2 is a lab run (staged tier run, mana trips counted); plan stage 4 kit sizing (internal/town/planshadow.go) still uses the scalar knobs"
 result: "merged, not verified live. Class/level rows (pal, sor; default row 4/2) in env.PackStockRows, read by Looter.potionBuffer. Owns widened, approved by the coordinator 2026-12-16 (internal/loot/loot.go, potionplan.go, internal/env/packstock_test.go). Owns widened again for internal/loot/lootskip_test.go (gate fix: two old pack-buffer tests pinned 4/2 and fail with the real class tables), approved by the coordinator 2026-12-16."

@@ -5,7 +5,6 @@
  "why_off": "The rule is pure policy only: no hire-window reader is wired in production (mercwire hirer is nil) and town.Hire picks the dialog line by a fixed index, which with a dead merc can land on Resurrect. Needs a safe actor before it can act.",
  "enable_criteria": "go test ./internal/merc ./internal/town green; a hire actor that waits for the hire line (not the Resurrect line) is wired and shown in a sandbox run; sandbox Sorceress run at clvl 14+: fewer merc revive lines, new merc: hired lines priced 285 to 442, no death-spiral, writes after start: 0",
  "owner": "coordinator",
- "review_by": "2026-12-05",
  "status": "retired",
  "flip_plan": {
   "instance": "doofer",

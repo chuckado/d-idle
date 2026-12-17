@@ -5,6 +5,5 @@
  "why_off": "Needs --read-combat; U until a live drill.",
  "enable_criteria": "Necromancer lab drill run by an agent: the census from the fork read matches the snapshot census over a scripted summon sequence (logged, no user look)",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "default-on"
 }
