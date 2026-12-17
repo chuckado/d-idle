@@ -878,8 +878,6 @@ internal/town/npcpreset.go  credit-runner  townnpcpreset
 internal/town/npcpreset_test.go  credit-runner  townnpcpreset
 internal/town/packbuffer.go  credit-runner  beltrefill
 internal/town/packbuffer_test.go  credit-runner  beltrefill
-internal/town/planshadow.go  credit-runner  packshadow
-internal/town/planshadow_test.go  credit-runner  packshadow
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/town/seed_test.go  credit-runner  townnpcpreset

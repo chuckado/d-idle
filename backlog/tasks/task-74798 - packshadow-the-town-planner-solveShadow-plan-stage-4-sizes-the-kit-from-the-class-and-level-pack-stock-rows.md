@@ -1,10 +1,13 @@
 ---
 id: TASK-74798
-title: 'packshadow: the town planner (solveShadow, plan stage 4) sizes the kit from the class and level pack stock rows'
-status: Proposed
+title: >-
+  packshadow: the town planner (solveShadow, plan stage 4) sizes the kit from
+  the class and level pack stock rows
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T05:15:00Z'
+updated_date: '2026-12-17T05:55:00Z'
 labels:
   - bot
   - bug
