@@ -548,6 +548,7 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/actgate.go  credit-runner  w-barb019d
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
+internal/bot/brokehero2_test.go  credit-runner  brokehero2
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/death.go  credit-runner  gatekn2
@@ -563,6 +564,7 @@ internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  act2duriel
 internal/bot/goal.go  credit-runner  act2fix3
+internal/bot/goal.go  credit-runner  brokehero2
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  navexec
@@ -572,6 +574,7 @@ internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/loop.go  credit-runner  beltrefill
+internal/bot/loop.go  credit-runner  brokehero2
 internal/bot/loop.go  credit-runner  failsafestall
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  probes
