@@ -1,7 +1,7 @@
 ---
 id: TASK-67605
 title: 'orderproof: regression test that the rig cleanup joins the feed loop'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:45:00Z'

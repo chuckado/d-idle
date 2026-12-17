@@ -1,7 +1,7 @@
 ---
 id: TASK-74308
 title: 'flakeclear: make TestClearIdleQuietWhileMoving deterministic'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:04:00Z'

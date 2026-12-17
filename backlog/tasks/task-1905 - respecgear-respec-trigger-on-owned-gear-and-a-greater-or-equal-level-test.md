@@ -1,7 +1,7 @@
 ---
 id: TASK-1905
 title: 'respecgear: respec trigger on owned gear and a greater-or-equal level test (SoloLeveling idea)'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'

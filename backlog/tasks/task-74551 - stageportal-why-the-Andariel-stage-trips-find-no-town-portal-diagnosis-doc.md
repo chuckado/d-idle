@@ -1,7 +1,7 @@
 ---
 id: TASK-74551
 title: 'stageportal: why the Andariel stage trips find no town portal (diagnosis doc)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:32:00Z'
