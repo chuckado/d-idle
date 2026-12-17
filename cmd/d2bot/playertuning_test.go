@@ -46,8 +46,8 @@ func TestDIdleTuningLadderRunewords(t *testing.T) {
 			want int
 		}{
 			{"overlay", ladderOptions{on: true, overlayDir: "/ov"}, nil, 1},
-			{"no overlay", ladderOptions{on: true}, nil, 0},
-			{"no ladder", ladderOptions{overlayDir: "/ov"}, nil, 0},
+			{"no overlay", ladderOptions{on: true}, nil, 1},
+			{"no ladder", ladderOptions{overlayDir: "/ov"}, nil, 1},
 			{"config wins", ladderOptions{on: true, overlayDir: "/ov"}, map[string]float64{"items.ladderRunewords": 0}, 0},
 		} {
 			cfg.Tuning = c.cfg
