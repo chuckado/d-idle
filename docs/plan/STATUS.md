@@ -359,6 +359,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 524d94268 12-16 21:04 `Merge agent/skilltabpalapi: skilltabpalapi: watch-api says trees[].name is served for the Paladin page; override-name test` (skilltabpalapi)
 - 3f195efae 12-16 20:49 `Merge agent/skilltabpal: skilltabpal: Paladin skills golden carries the override name` (skilltabpal)
 - b4f547ff1 12-16 20:25 `Merge branch 'main' into skilltabpal` (-)
 - 27a4ab85c 12-16 20:10 `Merge agent/uiarthero4: Merge branch 'main' into uiarthero4` (uiarthero4)
@@ -368,5 +369,4 @@
 - cc2f6c9cc 12-16 19:48 `Merge agent/lanesupstatus: lanesupstatus: supervise.sh status exit code reflects loop_alive only` (lanesupstatus)
 - 52464f6ff 12-16 19:30 `Merge agent/uiarthero3: uiarthero3: result records the fourth real-art look` (uiarthero3)
 - 58e0146e7 12-16 18:43 `Merge agent/uiarthero3a: Merge branch 'main' into uiarthero3a` (uiarthero3a)
-- 57f4a0e7b 12-16 18:42 `Merge branch 'main' into uiarthero3a` (-)
 <!-- statusgen:end -->
