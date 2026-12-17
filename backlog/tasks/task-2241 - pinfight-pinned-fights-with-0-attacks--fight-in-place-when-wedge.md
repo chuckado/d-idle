@@ -18,9 +18,8 @@ no_milestone: "from the trace detector findings (docs/probes/trace-detectors-202
 branch: agent/pinfight
 lane: next
 verified: U
-partial: true
-partial_reason: "helper only; wiring into fight.go is outside owns"
-result: "pinFight helper + unit tests (swing within 5 s when wedged by 8 monsters, no mana, idle window, contact) in pinfight.go, offline only. NOT wired: the call belongs after castFirst in fight.go (not in owns); follow-up card needs fight.go. AC1 test is at helper level; AC2 not run."
+result: "merged, not verified live. pinFight helper (pinfight.go) is wired into the fight loop in fight.go by card pinwire (commit dbffdc9a0); unit tests incl. TestPinFightWiredIntoClear on Sorceress and Paladin pass offline. AC2 (d2why -detect pinned count on a replayed run) not run: needs a lab replay."
+evidence: "go vet ./internal/combat; go test -count=1 -p 1 -run PinFight ./internal/combat ok on origin/main 9f3ed6eb6"
 owns:
   - "internal/combat/pinfight.go"
   - "internal/combat/pinfight_test.go"
@@ -36,6 +35,6 @@ Why: 49 fight records with 0 attacks and hostiles near, 6377 s in all, in 26 Sor
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Test: wedged by eight monsters swings within 5 s
+- [x] #1 Test: wedged by eight monsters swings within 5 s
 - [ ] #2 d2why -detect pinned count falls on a replayed run
 <!-- AC:END -->
