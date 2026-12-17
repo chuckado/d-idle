@@ -1,19 +1,522 @@
 // Hero section (read-only): the fighting Loadout and the Codex of firsts. Data: GET /api/loadout and GET /api/codex.
 // No buttons: editing the loadout stays on the bot's own page. Game art (frame, class) only through the ArtCache, drawn placeholders otherwise; no emoji.
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:flutter/widgets.dart';
 
 import '../art/art_cache.dart' show ArtCache, ArtImage;
 import '../state/live_model.dart';
 import '../state/panel_models.dart';
+import '../layout/panel_zoom.dart' show zoomStepFor;
 import '../theme/tokens.dart';
-import 'hero_panel.dart' show heroClassCode, heroFrameW, heroFrameH;
+import 'hero_panel.dart' show heroClassCode;
 import 'section_bits.dart';
 import 'whyline.dart' show Disclosure;
 
-/// Whether the identity card draws the panel-char frame behind its lines. Off: at opacity 0.55 it sat under the stat text and
-/// made it unreadable in the real-art look of card uiarthero2 (lab Mac). The class-<code> art stays. uiarthero3 lays the
-/// stats on the frame's boxes and reuses this path; the Hero widgets take it as `frameBackdrop` so tests can turn it on.
-const heroFrameBackdrop = false;
+/// Whether the identity card lays its stats on the panel-char picture (the game's Character sheet frame) when that fits
+/// (card uiarthero3; the earlier backdrop at opacity 0.55 under the text was unreadable, uiarthero2). Off, or below
+/// [heroFrameMinWidth], or with no art: the plain layout. The Hero widgets take it as `frameBackdrop` so tests can turn it off.
+const heroFrameBackdrop = true;
+
+/// Content width from which the framed sheet is used: the class art (64) + gap (12) + the 320 px picture at 1x. U (a rule
+/// of this card; below it the plain layout stays).
+const heroFrameMinWidth = 64.0 + 12.0 + 320.0;
+
+/// Zoom steps of the framed sheet (one uniform factor; the box rectangles scale with it). U (opinion): capped at 1.25 so
+/// the sheet is at most 400x540: at 1.5 (480x648) the Gold/Stash line below it left the visible area of a 1000 px window.
+const heroFrameZoomSteps = <double>[1, 1.25];
+
+/// The picture as served, and the cap height of the bundled face in em (V: IBM Plex Sans Regular, OS/2 sCapHeight 698 of
+/// 1000 units, read from the TTF 2026-12-16; hhea ascent 1025, descent 275). The glyph heights below are the game's measured cap/digit heights in px (V,
+/// docs/probes/charboxes-2026-12-17.md), the font size is glyph height / cap height (U mapping).
+const heroPictureSize = Size(320, 432);
+const _capHeightEm = 0.698;
+final _descenders = RegExp(r'[gjpqyQ,;()]');
+
+/// Boxes whose game label the UI draws. The real art carries NO label text (V: real-art look on the lab Mac, 2026-12-16;
+/// the label cells are empty black boxes), so every box that has a label rect gets its label. The words are the game's
+/// own; U: the line splits, the sizes and the font ratio.
+const heroSheetDrawLabels = <String>{
+  'level',
+  'xp',
+  'xpNext',
+  'str',
+  'dex',
+  'vit',
+  'energy',
+  'damage1',
+  'damage2',
+  'attack1',
+  'attack2',
+  'defense',
+  'stamina1',
+  'life1',
+  'mana1',
+  'fire',
+  'cold',
+  'light',
+  'poison',
+};
+
+/// One text on the framed sheet: [rect] is the inner text area in the 320x432 picture (A of the probe doc; V +-1/2, the
+/// y offset in the frame does not matter here), [glyph] the measured glyph height in px, [text] null leaves the box empty
+/// (no value the API gives). [label]/[labelRect] are the box's game label, drawn only when [id] is in [heroSheetDrawLabels].
+class SheetBox {
+  const SheetBox(
+    this.id,
+    this.rect,
+    this.glyph,
+    this.text, {
+    this.label = '',
+    this.labelRect,
+    this.labelGlyph = 7,
+  });
+  final String id;
+  final Rect rect;
+  final double glyph;
+  final String? text;
+  final String label;
+  final Rect? labelRect;
+  final double labelGlyph;
+}
+
+Rect _r(double x, double y, double w, double h) => Rect.fromLTWH(x, y, w, h);
+
+/// The boxes of the Character screen filled from the hero reply (V: internal/watch/hero.go Hero). A box the reply has no
+/// value for stays empty: Stamina, Attack Rating (two rows) and the second Damage row (the bot has none of them), Gold
+/// and Stash (the classic screen has no box for them: drawn below the frame). Damage 1 is the only damage row filled (U:
+/// which of the two rows is which, the probe says "U").
+List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
+  Map<String, dynamic>? m(Object? v) =>
+      v is Map ? v.cast<String, dynamic>() : null;
+  String? v(Object? x) => x is num ? '${x.toInt()}' : null;
+  String? str(Object? x) => x is String && x.isNotEmpty ? x : null;
+  final stats = m(raw['stats']);
+  final attrs = m(stats?['attrs']);
+  final res = m(stats?['resists']);
+  final dmg = m(stats?['damage']);
+  SheetBox stat(
+    String id,
+    String label,
+    Rect lab,
+    Rect val,
+    double g,
+    String? text,
+    double lg,
+  ) => SheetBox(
+    id,
+    val,
+    g,
+    text,
+    label: label,
+    labelRect: lab,
+    // The probe's label heights of 8-9 px include descenders; the caps are 7 px at most (V), the size follows the caps.
+    labelGlyph: lg > 7 ? 7 : lg,
+  );
+  // Two-line boxes (Level, Experience, Next Level): the label line over the value line (V: label 7-8 px, value 8-9 px).
+  SheetBox two(String id, String label, Rect inner, double g, String? text) =>
+      SheetBox(
+        id,
+        _r(inner.left, inner.top + 16, inner.width, inner.height - 16),
+        g,
+        text,
+        label: label,
+        labelRect: _r(inner.left, inner.top, inner.width, 16),
+        labelGlyph: 7,
+      );
+  return [
+    SheetBox('name', _r(11, 20, 171, 14), 10, str(raw['name'])),
+    SheetBox('class', _r(193, 20, 117, 14), 10, str(raw['class'])),
+    two('level', 'Level', _r(11, 41, 43, 32), 8, v(raw['level'])),
+    two('xp', 'Experience', _r(65, 41, 117, 32), 9, v(raw['xp'])),
+    two('xpNext', 'Next Level', _r(193, 41, 117, 32), 9, v(raw['xpNext'])),
+    stat(
+      'str',
+      'Strength',
+      _r(11, 91, 63, 15),
+      _r(77, 91, 38, 15),
+      10,
+      v(attrs?['str']),
+      9,
+    ),
+    stat(
+      'dex',
+      'Dexterity',
+      _r(11, 152, 63, 15),
+      _r(77, 152, 38, 15),
+      10,
+      v(attrs?['dex']),
+      9,
+    ),
+    stat(
+      'vit',
+      'Vitality',
+      _r(11, 237, 63, 14),
+      _r(77, 237, 38, 14),
+      9,
+      v(attrs?['vit']),
+      8,
+    ),
+    stat(
+      'energy',
+      'Energy',
+      _r(11, 296, 63, 16),
+      _r(77, 296, 38, 16),
+      10,
+      v(attrs?['energy']),
+      8,
+    ),
+    stat(
+      'damage1',
+      'Damage',
+      _r(162, 91, 96, 16),
+      _r(261, 91, 49, 16),
+      10,
+      dmg?['min'] is num && dmg?['max'] is num
+          ? '${v(dmg!['min'])}-${v(dmg['max'])}'
+          : null,
+      7,
+    ),
+    stat(
+      'damage2',
+      'Damage',
+      _r(162, 113, 96, 17),
+      _r(261, 113, 49, 17),
+      10,
+      null,
+      7,
+    ),
+    stat(
+      'attack1',
+      'Attack\nRating',
+      _r(162, 152, 107, 15),
+      _r(272, 152, 38, 15),
+      10,
+      null,
+      7,
+    ),
+    stat(
+      'attack2',
+      'Attack\nRating',
+      _r(162, 175, 107, 16),
+      _r(272, 175, 38, 16),
+      10,
+      null,
+      7,
+    ),
+    stat(
+      'defense',
+      'Defense',
+      _r(162, 199, 107, 15),
+      _r(272, 199, 38, 15),
+      9,
+      v(stats?['defense']),
+      7,
+    ),
+    stat(
+      'stamina1',
+      'Stamina',
+      _r(162, 236, 67, 15),
+      _r(232, 236, 36, 15),
+      9,
+      null,
+      6,
+    ),
+    stat('stamina2', '', _r(0, 0, 0, 0), _r(271, 236, 39, 15), 9, null, 6),
+    stat(
+      'life1',
+      'Life',
+      _r(162, 259, 67, 16),
+      _r(232, 259, 36, 16),
+      10,
+      v(raw['life']),
+      9,
+    ),
+    stat(
+      'life2',
+      '',
+      _r(0, 0, 0, 0),
+      _r(271, 259, 39, 16),
+      10,
+      v(raw['maxLife']),
+      9,
+    ),
+    stat(
+      'mana1',
+      'Mana',
+      _r(162, 296, 67, 16),
+      _r(232, 296, 36, 16),
+      10,
+      v(raw['mana']),
+      6,
+    ),
+    stat(
+      'mana2',
+      '',
+      _r(0, 0, 0, 0),
+      _r(271, 296, 39, 16),
+      10,
+      v(raw['maxMana']),
+      6,
+    ),
+    stat(
+      'fire',
+      'Fire Resist',
+      _r(175, 335, 94, 15),
+      _r(272, 335, 38, 15),
+      10,
+      v(res?['fire']),
+      7,
+    ),
+    stat(
+      'cold',
+      'Cold\nResist',
+      _r(175, 358, 94, 16),
+      _r(272, 358, 38, 16),
+      10,
+      v(res?['cold']),
+      7,
+    ),
+    stat(
+      'light',
+      'Lightning\nResist',
+      _r(175, 381, 94, 16),
+      _r(272, 381, 38, 16),
+      10,
+      v(res?['light']),
+      7,
+    ),
+    stat(
+      'poison',
+      'Poison\nResist',
+      _r(175, 404, 94, 17),
+      _r(272, 404, 38, 17),
+      10,
+      v(res?['poison']),
+      7,
+    ),
+  ];
+}
+
+/// The panel-char picture (320x432 as the bot serves it, never stretched) with [boxes] drawn on it, scaled by ONE factor
+/// (a [heroFrameZoomSteps] step that fits the width; the rectangles scale with it). While the art is not there, and on a
+/// miss, [fallback] is shown instead (the plain layout); with the art, [below] follows the picture. No animation.
+class CharacterSheetFrame extends StatefulWidget {
+  const CharacterSheetFrame({
+    super.key,
+    required this.cache,
+    required this.boxes,
+    required this.fallback,
+    this.below = const SizedBox.shrink(),
+    this.drawLabels = heroSheetDrawLabels,
+  });
+  final ArtCache? cache;
+  final List<SheetBox> boxes;
+  final Widget fallback;
+  final Widget below;
+  final Set<String> drawLabels;
+  @override
+  State<CharacterSheetFrame> createState() => _CharacterSheetFrameState();
+}
+
+class _CharacterSheetFrameState extends State<CharacterSheetFrame> {
+  static const _key = 'panel-char';
+  Uint8List? _bytes;
+  Timer? _again;
+  int _tries = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolve();
+  }
+
+  @override
+  void dispose() {
+    _again?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(CharacterSheetFrame old) {
+    super.didUpdateWidget(old);
+    if (old.cache != widget.cache) _resolve();
+  }
+
+  void _resolve() {
+    final c = widget.cache;
+    _bytes = null;
+    _again?.cancel();
+    if (c == null) return;
+    _bytes = c.peek(_key);
+    if (_bytes != null) return;
+    c.get(_key).then((b) {
+      if (!mounted || widget.cache != c) return;
+      if (b != null) {
+        setState(() => _bytes = b);
+      } else if (++_tries <= 4) {
+        _again = Timer(c.retryAfter, () {
+          if (mounted) _resolve();
+        });
+      }
+    });
+  }
+
+  /// One text (or several lines split at \n) centred in [r]: the cap height of every line is [glyph] px and the block of
+  /// lines is centred vertically on the cap tops and baselines, not on the line boxes, so the text sits inside the box
+  /// whatever the font's ascent and descent are. A line wider than [r] gets a smaller font (same ratio as the height).
+  Widget _text(
+    Tokens t,
+    Rect r,
+    double glyph,
+    String text, {
+    String? id,
+    String? sem,
+  }) {
+    final lines = text.split('\n');
+    final style0 = DefaultTextStyle.of(context).style.merge(
+      TextStyle(
+        color: t.color('text'),
+        fontSize: glyph / _capHeightEm,
+        height: 1,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+    );
+    // Descenders (g, y, p ...) hang below the baseline of the last line and must stay inside the box: the cap block
+    // is centred, so when the descent of the face (measured from a laid-out paragraph, not assumed) would pass the box
+    // bottom, the whole text shrinks by the ratio that makes it fit (U: only the ratio; V: the pixel scan in the test).
+    var fit = 1.0;
+    if (_descenders.hasMatch(lines.last)) {
+      final m = (TextPainter(
+        text: TextSpan(text: lines.last, style: style0),
+        textDirection: TextDirection.ltr,
+        textScaler: TextScaler.noScaling,
+      )..layout()).computeLineMetrics();
+      final descent = m.isEmpty ? 0.0 : m.first.descent;
+      final block0 = (lines.length - 1) * (glyph + 1) + glyph;
+      final need = block0 + 2 * descent;
+      if (need > r.height && need > 0) fit = r.height / need;
+    }
+    final g = glyph * fit;
+    final pitch = g + 1 * fit;
+    final block = (lines.length - 1) * pitch + g;
+    final top = (r.height - block) / 2;
+    final base = style0.copyWith(fontSize: style0.fontSize! * fit);
+    Widget line(int i) {
+      var style = base;
+      final w = (TextPainter(
+        text: TextSpan(text: lines[i], style: base),
+        textDirection: TextDirection.ltr,
+        textScaler: TextScaler.noScaling,
+        maxLines: 1,
+      )..layout()).width;
+      var cap = g;
+      if (w > r.width && r.width > 0) {
+        final k = r.width / w;
+        style = base.copyWith(fontSize: base.fontSize! * k);
+        cap = g * k;
+      }
+      final y = top + i * pitch + (g - cap) / 2;
+      return Positioned(
+        left: 0,
+        width: r.width,
+        top: y,
+        height: cap,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: Baseline(
+            baseline: cap,
+            baselineType: TextBaseline.alphabetic,
+            // overflow visible: the default clip cuts the paragraph at its box (the cap height here), which shaved the
+            // bottom of every glyph and all descenders (V: pixel scan with the real face). No text scaling: the box is in
+            // picture px.
+            child: Text(
+              lines[i],
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.visible,
+              textScaler: TextScaler.noScaling,
+              style: style,
+            ),
+          ),
+        ),
+      );
+    }
+
+    final body = Stack(
+      clipBehavior: Clip.none,
+      children: [for (var i = 0; i < lines.length; i++) line(i)],
+    );
+    return Positioned.fromRect(
+      key: id == null ? null : ValueKey('sheet-$id'),
+      rect: r,
+      child: sem == null
+          ? ExcludeSemantics(child: body)
+          : Semantics(label: sem, child: body),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bytes = _bytes;
+    if (bytes == null) return widget.fallback;
+    final t = TokenScope.of(context);
+    return LayoutBuilder(
+      builder: (c, box) {
+        final z = zoomStepFor(
+          heroPictureSize,
+          Size(box.maxWidth.isFinite ? box.maxWidth : 320, double.maxFinite),
+          steps: heroFrameZoomSteps,
+        );
+        final sheet = SizedBox(
+          key: const ValueKey('hero-frame'),
+          width: heroPictureSize.width * z,
+          height: heroPictureSize.height * z,
+          child: FittedBox(
+            fit: BoxFit.fill,
+            child: SizedBox.fromSize(
+              size: heroPictureSize,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Image.memory(
+                      bytes,
+                      fit: BoxFit.fill,
+                      filterQuality:
+                          FilterQuality.none, // pixel art: no smoothing
+                      gaplessPlayback: true,
+                    ),
+                  ),
+                  for (final b in widget.boxes) ...[
+                    if (b.text != null)
+                      _text(
+                        t,
+                        b.rect,
+                        b.glyph,
+                        b.text!,
+                        id: b.id,
+                        sem: '${b.label.replaceAll('\n', ' ')} ${b.text}'
+                            .trim(),
+                      ),
+                    if (widget.drawLabels.contains(b.id) &&
+                        b.labelRect != null &&
+                        b.label.isNotEmpty)
+                      _text(t, b.labelRect!, b.labelGlyph, b.label),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [sheet, widget.below],
+        );
+      },
+    );
+  }
+}
 
 class HeroSection extends StatelessWidget {
   const HeroSection({
@@ -233,9 +736,11 @@ class HeroSheet extends StatelessWidget {
       v is Map ? v.cast<String, dynamic>() : null;
   String _s(Object? v) => v is String ? v : '';
 
-  /// The identity card body. With art: the class picture beside the lines and the panel-char picture behind them, kept in
-  /// its 320x432 ratio, anchored top-centre, never stretched. Without art the lines alone, as before.
-  Widget _framed(BuildContext context, List<Widget> lines) {
+  /// The identity card body. With art: the class picture beside the lines. When the frame is on and the width is at least
+  /// [heroFrameMinWidth], the lines give way to the panel-char picture with the stat values laid on its boxes (and
+  /// [below] under it: area, difficulty, Gold, Stash, xp/h, which the classic screen has no box for); while that picture
+  /// is missing the plain lines stay. Without art the lines alone, as before.
+  Widget _framed(BuildContext context, List<Widget> lines, List<Widget> below) {
     final a = art;
     final body = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,33 +764,10 @@ class HeroSheet extends StatelessWidget {
         style: TextStyle(color: t.color('gold'), fontSize: t.type('display')),
       ),
     );
-    return Stack(
-      children: [
-        if (frameBackdrop)
-          Positioned.fill(
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: heroFrameW,
-                  maxHeight: heroFrameH,
-                ),
-                child: AspectRatio(
-                  aspectRatio: heroFrameW / heroFrameH,
-                  child: Opacity(
-                    opacity: 0.55, // U: keeps the text readable over the real picture
-                    child: ArtImage(
-                      key: const ValueKey('hero-frame'),
-                      cache: a,
-                      artKey: 'panel-char',
-                      fallback: const SizedBox.shrink(),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        Row(
+    return LayoutBuilder(
+      builder: (c, box) {
+        final framed = frameBackdrop && box.maxWidth >= heroFrameMinWidth;
+        return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (code.isEmpty)
@@ -302,10 +784,22 @@ class HeroSheet extends StatelessWidget {
                 ),
               ),
             SizedBox(width: t.space('x3')),
-            Expanded(child: body),
+            Expanded(
+              child: framed
+                  ? CharacterSheetFrame(
+                      cache: a,
+                      boxes: heroSheetBoxes(raw),
+                      fallback: body,
+                      below: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: below,
+                      ),
+                    )
+                  : body,
+            ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 
@@ -366,6 +860,10 @@ class HeroSheet extends StatelessWidget {
       ])
         if (c.$2 != null) (c.$1, c.$2!),
     ];
+    final goldCells = [
+      for (final c in cells)
+        if (c.$1 == 'Gold' || c.$1 == 'Stash') c,
+    ];
     final whyLines = [
       for (final k in const ['now', 'change', 'next'])
         if (_s(why?[k]).isNotEmpty) _s(why![k]),
@@ -376,13 +874,26 @@ class HeroSheet extends StatelessWidget {
         CardBox(
           label: 'Hero ${who.join(', ')}',
           children: [
-            _framed(context, [
-              for (final w in who) Line(w),
-              if (_s(raw['area']).isNotEmpty) Line(_s(raw['area']), dim: true),
-              if (cells.isNotEmpty) StatGrid(cells),
-              if (rate is num)
-                Line('${rate.round()} xp/h', dim: true, small: true),
-            ]),
+            _framed(
+              context,
+              [
+                for (final w in who) Line(w),
+                if (_s(raw['area']).isNotEmpty)
+                  Line(_s(raw['area']), dim: true),
+                if (cells.isNotEmpty) StatGrid(cells),
+                if (rate is num)
+                  Line('${rate.round()} xp/h', dim: true, small: true),
+              ],
+              [
+                if (_s(raw['difficulty']).isNotEmpty)
+                  Line(_s(raw['difficulty']), dim: true),
+                if (_s(raw['area']).isNotEmpty)
+                  Line(_s(raw['area']), dim: true),
+                if (goldCells.isNotEmpty) StatGrid(goldCells),
+                if (rate is num)
+                  Line('${rate.round()} xp/h', dim: true, small: true),
+              ],
+            ),
           ],
         ),
         CardBox(
