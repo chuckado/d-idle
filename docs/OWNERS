@@ -197,6 +197,7 @@ cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
+cmd/d2bot/wiring_test.go  credit-runner  herostatar
 cmd/d2dview/pacing_test.go  credit-runner  cleanupmed
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
@@ -548,6 +549,7 @@ internal/bot/actgate.go  credit-runner  w-barb019d
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
+internal/bot/catalog.go  credit-runner  herostatar
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/death.go  credit-runner  gatekn2
 internal/bot/denshuttle_test.go  credit-runner  gatekn2
@@ -568,6 +570,8 @@ internal/bot/goal.go  credit-runner  navexec
 internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
 internal/bot/hellrules_test.go  credit-runner  townbuycure
+internal/bot/heroattrs.go  credit-runner  herostatar
+internal/bot/heroattrs_test.go  credit-runner  herostatar
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/loop.go  credit-runner  beltrefill
@@ -878,8 +882,6 @@ internal/town/npcpreset.go  credit-runner  townnpcpreset
 internal/town/npcpreset_test.go  credit-runner  townnpcpreset
 internal/town/packbuffer.go  credit-runner  beltrefill
 internal/town/packbuffer_test.go  credit-runner  beltrefill
-internal/town/planshadow.go  credit-runner  packshadow
-internal/town/planshadow_test.go  credit-runner  packshadow
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/town/seed_test.go  credit-runner  townnpcpreset
