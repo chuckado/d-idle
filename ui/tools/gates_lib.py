@@ -6,7 +6,7 @@ CPU_MAX, RSS_MAX = 10.0, 250.0
 
 
 # Section ids of the shell (lib/panels/shell.dart `sections`; test_gates.py checks the two lists agree) and the pair --fast measures.
-SECTIONS = ("live", "vault", "quests", "alerts", "journal", "hero", "characters", "orders", "settings")
+SECTIONS = ("live", "vault", "quests", "alerts", "journal", "hero", "builds", "characters", "orders", "settings")
 FAST_SECTIONS = ("live", "vault")
 
 
