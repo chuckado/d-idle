@@ -127,7 +127,8 @@
 | ready-policy | deferred | - | `internal/watch/funwire.go` | - |
 | mercwire | proposed | - | `internal/town/mercplan_wire.go` | - |
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
-| pinfight | queued | - | `internal/combat/pinfight.go`<br>`internal/combat/pinfight_test.go` | - |
+| nestdepth | queued | - | `internal/combat/nestguard.go`<br>`internal/combat/nestguard_test.go` | - |
+| pinfight | in-progress | - | `internal/combat/pinfight.go`<br>`internal/combat/pinfight_test.go` | - |
 | kolbotlane2 | in-progress | - | `docs/probes/kolbotlane2-2026-12.md`<br>`data/seeds/heldout.d/kolbotlane2.json` | - |
 | gatekn2 | proposed | - | `internal/env/tuning_resource.go`<br>`internal/env/tuning_route.go`<br>`internal/resource/tuning.go`<br>`internal/resource/gear.go`<br>`internal/resource/gear_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/death.go`<br>`internal/bot/leveling.go`<br>`internal/bot/denshuttle_test.go`<br>`docs/knobs.md`<br>`cmd/d2bot/resource_test.go` | - |
 | planrespecgold | proposed | - | `internal/d2dctl/respecgold.go`<br>`internal/d2dctl/respecgold_test.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/switchwire.go`<br>`cmd/d2bot/switchwire_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respecswitch_test.go`<br>`docs/respec-driver.md`<br>`internal/points/autoalloc.go`<br>`internal/points/desk.go`<br>`internal/points/respecstate.go`<br>`internal/points/road.go`<br>`internal/points/switch.go`<br>`internal/points/switch_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/pointsapi.go`<br>`internal/watch/pointsswitch_test.go`<br>`internal/watch/web/points.js`<br>`tools/uishots/fixtures_builds.go`<br>`tools/uishots/plancheck.py`<br>`cmd/d2bot/respecwire.go`<br>`data/darklaunch/respec.planSwitch.json`<br>`docs/knobs.md`<br>`internal/bot/respec_test.go`<br>`internal/env/tuning_respec.go`<br>`backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md` | - |
@@ -324,14 +325,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7cfb83445 12-16 22:18 `Merge agent/nestdepth: Merge branch 'main' into nestdepth` (nestdepth)
+- 059336400 12-16 22:16 `Merge branch 'main' into nestdepth` (-)
+- 89e41f28e 12-16 22:13 `Merge agent/board-botdelivered: Merge branch 'main' into board-botdelivered` (board-botdelivered)
+- 32dd44de5 12-16 22:12 `Merge branch 'main' into board-botdelivered` (-)
 - 375462e44 12-16 22:07 `Merge agent/pinfight: Merge branch 'main' into pinfight` (pinfight)
 - 8fad1b92e 12-16 22:06 `Merge branch 'main' into pinfight` (-)
 - 6edb2dfaf 12-16 22:02 `Merge agent/board-botstale: Merge branch 'main' into board-botstale` (board-botstale)
 - 89ccdf301 12-16 22:00 `Merge branch 'main' into board-botstale` (-)
 - 7f93e3306 12-16 21:58 `Merge agent/board-botdeps: Merge branch 'main' into board-botdeps` (board-botdeps)
 - 17c46b103 12-16 21:57 `Merge branch 'main' into board-botdeps` (-)
-- 5f7c1f488 12-16 21:52 `Merge agent/uireplaychunk: Merge branch 'main' into uireplaychunk` (uireplaychunk)
-- 60a8a36b8 12-16 21:51 `Merge branch 'main' into uireplaychunk` (-)
-- c41e0ba59 12-16 21:51 `Merge agent/board-statusmoves: Merge branch 'main' into board-statusmoves` (board-statusmoves)
-- 5d737a9c4 12-16 21:49 `Merge branch 'main' into board-statusmoves` (-)
 <!-- statusgen:end -->
