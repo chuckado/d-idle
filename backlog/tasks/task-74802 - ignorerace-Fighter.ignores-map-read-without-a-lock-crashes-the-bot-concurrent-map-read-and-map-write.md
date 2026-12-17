@@ -1,10 +1,13 @@
 ---
 id: TASK-74802
-title: 'ignorerace: Fighter.ignores map read without a lock crashes the bot (concurrent map read and map write)'
-status: Proposed
+title: >-
+  ignorerace: Fighter.ignores map read without a lock crashes the bot
+  (concurrent map read and map write)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T09:04:00Z'
+updated_date: '2026-12-17T10:00:00Z'
 labels:
   - bot
   - bot-fix
