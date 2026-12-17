@@ -1,10 +1,13 @@
 ---
 id: TASK-74796
-title: 'herostatar: the hero sheet''s Attack Rating as derived (stat 19 + dex share, then the percent bonus stat 119), tagged U against the screen'
-status: Queued
+title: >-
+  herostatar: the hero sheet's Attack Rating as derived (stat 19 + dex share,
+  then the percent bonus stat 119), tagged U against the screen
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T04:44:00Z'
+updated_date: '2026-12-17T06:21:00Z'
 labels:
   - bot
   - feature
@@ -26,7 +29,6 @@ exclusive: []
 contracts: []
 result: "merged, not verified live. Owns widened, approved by the coordinator 2026-12-16 (catalog.go: ToHitFactor forward on dataCatalog). The Hero screen's Attack Rating may differ from the game's C screen until the lab comparison (lab-live-boxes list): Hero screen AR vs HeroSheet.AttackRating for a Paladin and a Sorceress with a dex or to-hit% item. Order dex share then percent, dex-7 base and stat 19 content are U. Owns widened again for cmd/d2bot/wiring_test.go (one prodTypes Catalog row; gate #3528), approved by the coordinator 2026-12-17."
 evidence: "go test -run TestSheet ./internal/bot; go vet; GOOS=windows go vet ./internal/bot"
-updated_date: '2026-12-17 06:21'
 ---
 
 ## Description
