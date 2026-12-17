@@ -441,11 +441,7 @@ docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-npc-presets-2026-12-04.md  credit-runner  townnpcpreset
 docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
-docs/probes/ui-live-video-2026-12-13.md  credit-runner  uilivevideo
 docs/probes/ui-qa-marionette-2026-12-13.md  credit-runner  uiqa
-docs/probes/ui-rc-final-2026-12-14.md  live-agent  rcfinal
-docs/probes/ui-rc-pair-2026-12-14.md  live-agent  rcpair
-docs/probes/ui-real-bot-2026-12-13.md  live-agent  uireal2
 docs/probes/ui-window-run-2026-12-13.md  credit-runner  uiwindow
 docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md  pro-runner  gatelines
 docs/probes/update-drill-real-2026-12-11-macos.md  credit-runner  rel017main
@@ -499,10 +495,6 @@ docs/research/data/decomp66-*  credit-runner  decomp66
 docs/research/data/decomp68-*  credit-runner  decomp68
 docs/research/data/decomp69-*  credit-runner  decomp69
 docs/research/data/flutter-slice1/  credit-runner  uisdk
-docs/research/data/flutter-tripwire/glow_summary.json  credit-runner  tripprobe
-docs/research/data/flutter-tripwire/scale.json  credit-runner  tripprobe
-docs/research/data/flutter-tripwire/win_1000x640_2x.png  credit-runner  tripprobe
-docs/research/data/flutter-tripwire/win_1280x800_2x.png  credit-runner  tripprobe
 docs/research/data/video-spike  credit-runner  vspike
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
@@ -528,7 +520,6 @@ docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
-docs/research/flutter-tripwire-probes-2026-12-11.md  credit-runner  tripprobe
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
@@ -539,7 +530,6 @@ docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
-docs/research/ui-tripwires-2026-12-13.md  credit-runner  uitrip
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/video-transport-spike-2026-12-13.md  credit-runner  vspike
 docs/respec-driver.md  credit-runner  planrespecgold
@@ -555,9 +545,6 @@ docs/ui-go-side.md  credit-runner  uigo2
 docs/ui-rc.md  credit-runner  uirc
 docs/ui-rc.md  credit-runner  uiwindow
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-docs/ui/window-final/  live-agent  rcfinal
-docs/ui/window-final/  live-agent  rcpair
-docs/ui/window-live/  credit-runner  uilivevideo
 docs/ui/window-rc  credit-runner  uiwindow
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
@@ -708,6 +695,7 @@ internal/combat/fight.go  credit-runner  navstall
 internal/combat/fight.go  credit-runner  wiredeliv
 internal/combat/fight.go  live-agent  engagefix
 internal/combat/fight.go  live-agent  palskills
+internal/combat/fightend_test.go  credit-runner  portalearly
 internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
 internal/combat/fighter.go  live-agent  engagefix
@@ -729,10 +717,14 @@ internal/combat/position_test.go  credit-runner  awaydensity
 internal/combat/preset.go  live-agent  palskills
 internal/combat/profileid_test.go  credit-runner  w-barb019d
 internal/combat/pure_test.go  credit-runner  andystage
+internal/combat/pure_test.go  credit-runner  portalearly
 internal/combat/reach.go  live-agent  engagefix
 internal/combat/rotation.go  live-agent  palskills
+internal/combat/safety.go  credit-runner  portalearly
+internal/combat/safety_test.go  credit-runner  portalearly
 internal/combat/safetyrule.go  live-agent  barbsmelevers
 internal/combat/safetyrule_test.go  live-agent  barbsmelevers
+internal/combat/sim_test.go  credit-runner  portalearly
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/combat/skillrows.go  live-agent  palskills
 internal/combat/skillrows_test.go  live-agent  palskills
@@ -794,6 +786,8 @@ internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  antidotestack
+internal/env/tuning_combat.go  credit-runner  portalearly
+internal/env/tuning_combat_test.go  credit-runner  portalearly
 internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  mercplayer
@@ -1129,7 +1123,6 @@ tools/winsoak-win.ps1  credit-runner  winsmoke
 tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
 ui/  credit-runner  uisdk
-ui/  credit-runner  uislice
 ui/assets/shaders/  credit-runner  fwvault
 ui/assets/tokens.json  credit-runner  fwvault
 ui/lib/app.dart  credit-runner  flactions
@@ -1137,7 +1130,6 @@ ui/lib/app.dart  credit-runner  uiarthero2
 ui/lib/app.dart  credit-runner  uiwindow
 ui/lib/data/  credit-runner  uiclient
 ui/lib/data/client.dart  credit-runner  fwvault
-ui/lib/data/client.dart  credit-runner  uiqueryfix
 ui/lib/data/connection.dart  credit-runner  uirc
 ui/lib/data/token.dart  credit-runner  uirc
 ui/lib/effects/glow.dart  credit-runner  fwvault
@@ -1156,8 +1148,6 @@ ui/lib/panels/settings.dart  credit-runner  flactions
 ui/lib/panels/settings.dart  credit-runner  uinotice
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/lib/panels/video_panel.dart  credit-runner  livegame
-ui/lib/probe/probe_app.dart  credit-runner  tripprobe
-ui/lib/probe/probe_main.dart  credit-runner  tripprobe
 ui/lib/shot.dart  credit-runner  uiwindow
 ui/lib/state/pause_model.dart  credit-runner  flactions
 ui/lib/state/video_model.dart  credit-runner  livegame
@@ -1168,7 +1158,6 @@ ui/pubspec.yaml  credit-runner  uirc
 ui/test  credit-runner  uiarthero2
 ui/test/actions_test.dart  credit-runner  flactions
 ui/test/api_client_test.dart  credit-runner  uiclient
-ui/test/api_client_test.dart  credit-runner  uiqueryfix
 ui/test/fixtures/  credit-runner  uiclient
 ui/test/fixtures/vault.json  credit-runner  fwvault
 ui/test/fixtures/vault_grid.json  credit-runner  fwvault
@@ -1185,20 +1174,15 @@ ui/test/goldens/macos/vault_loading.png  credit-runner  fwvault
 ui/test/goldens/macos/vault_tooltip_rare.png  credit-runner  fwvault
 ui/test/live_fps_test.dart  credit-runner  livegame
 ui/test/live_view_test.dart  credit-runner  livegame
-ui/test/probe_scale_test.dart  credit-runner  tripprobe
-ui/test/probe_text_test.dart  credit-runner  tripprobe
 ui/test/quests_test.dart  credit-runner  flactions
 ui/test/rc_test.dart  credit-runner  uirc
 ui/test/settings_test.dart  credit-runner  flactions
 ui/test/settings_test.dart  credit-runner  uinotice
 ui/test/sse_test.dart  credit-runner  uiclient
-ui/test/tripwire_test.dart  credit-runner  uitrip
 ui/test/vault_golden_test.dart  credit-runner  fwvault
 ui/test/video_panel_test.dart  credit-runner  livegame
 ui/tools  credit-runner  uiwindow
 ui/tools/  credit-runner  uigates
 ui/tools/  credit-runner  uirc
 ui/tools/measure.py  credit-runner  fwvault
-ui/tools/probe_run.py  credit-runner  tripprobe
-ui/tools/realbot2.sh  live-agent  uireal2
 # END GENERATED OWNERS

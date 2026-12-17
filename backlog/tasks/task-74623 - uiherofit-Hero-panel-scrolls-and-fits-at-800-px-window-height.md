@@ -21,11 +21,9 @@ owns:
   - "ui/test/hero_scroll_test.dart"
 exclusive: []
 contracts: []
-result: "no code change: the scroll fix already merged with uipolish2 (f595d9cc8) and ui/test/hero_scroll_test.dart passes at 300 px window height, stricter than the 800 px of box 1; merged, not verified live; box 2 (measured gates) not run for this card"
-evidence: "flutter test test/hero_scroll_test.dart on origin/main: All tests passed (2026-12-16)"
-partial: true
-partial_reason: "box 2 (ui/tools/gates.sh --fast and tools/ci/ui-gates.sh) not run for this card; ui-gates.sh passed on the uiwords branch"
-branch: agent/uiherofit
+result: "no code change: scroll fix merged with uipolish2 (f595d9cc8), hero_scroll_test passes at 300 px; box 2 now run: tools/ci/ui-gates.sh PASS (555 tests, no goldens), ui/tools/gates.sh --fast on the lab Mac PASS (live and vault: CPU 0.10 and 0.00 percent, RSS 139 MB); merged, not verified live on a real game"
+evidence: "UI_GATES_NO_GOLDEN=1 tools/ci/ui-gates.sh: ui gates PASS; ui/tools/gates.sh --fast: RESULT PASS (2026-12-17)"
+branch: agent/uiherofit2
 ---
 
 ## Description
@@ -37,5 +35,5 @@ Why: docs/ui-test-howto.md section 6 known gap: hero panel scrolling at 800 px h
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 At 800 px window height the Hero panel scrolls to its last line (Codex no longer cut at the bottom edge); widget test in ui/test/hero_scroll_test.dart
-- [ ] #2 ui/tools/gates.sh --fast and tools/ci/ui-gates.sh green
+- [x] #2 ui/tools/gates.sh --fast and tools/ci/ui-gates.sh green
 <!-- AC:END -->
