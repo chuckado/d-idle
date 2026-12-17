@@ -1,10 +1,11 @@
 ---
 id: TASK-74791
 title: 'ladderrw: items.ladderRunewords defaults ON (owner decision 2026-12-16)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:28:00Z'
+updated_date: '2026-12-17T04:56:00Z'
 labels:
   - bot
   - feature
