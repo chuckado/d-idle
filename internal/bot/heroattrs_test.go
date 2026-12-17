@@ -22,3 +22,21 @@ func TestSheetOf(t *testing.T) {
 		t.Fatal("zero damage reported")
 	}
 }
+
+func TestSheetStaminaAR(t *testing.T) {
+	// two classes: the sheet logic is class-free, only the stat vector differs
+	for name, st := range map[string]d2.Stats{
+		"sorceress": {10: 90 << 8, 11: 100 << 8, 19: 25},
+		"paladin":   {10: 150 << 8, 11: 160 << 8, 19: 120},
+	} {
+		p := &d2.Player{Stats: st}
+		p.Stamina, p.MaxStamina = st.Fixed(d2.StatStamina), st.Fixed(d2.StatMaxStamina)
+		h := sheetOf(p)
+		if !h.HasStamina || h.Stamina != st.Fixed(10) || h.MaxStamina != st.Fixed(11) || !h.HasAttackRating || h.AttackRating != int(st.Get(19)) {
+			t.Fatalf("%s: %+v", name, h)
+		}
+	}
+	if h := sheetOf(&d2.Player{}); h.HasStamina || h.HasAttackRating {
+		t.Fatalf("absent stats shown: %+v", h)
+	}
+}
