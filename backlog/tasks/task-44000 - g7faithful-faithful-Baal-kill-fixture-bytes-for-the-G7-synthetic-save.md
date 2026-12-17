@@ -10,6 +10,7 @@ labels:
   - bot
   - probe
   - merged-not-verified
+  - lane-bot
 milestone: m-16
 dependencies: []
 priority: medium

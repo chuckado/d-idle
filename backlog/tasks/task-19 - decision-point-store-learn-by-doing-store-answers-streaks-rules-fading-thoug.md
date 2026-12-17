@@ -12,6 +12,7 @@ labels:
   - ladder
   - T0
   - parked
+  - lane-bot
 milestone: m-22
 dependencies: []
 priority: low

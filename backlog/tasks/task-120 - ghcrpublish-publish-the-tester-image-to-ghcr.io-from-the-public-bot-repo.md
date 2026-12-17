@@ -10,6 +10,7 @@ labels:
   - container
   - feature
   - tester
+  - lane-ship
 milestone: m-1
 dependencies:
   - TASK-25

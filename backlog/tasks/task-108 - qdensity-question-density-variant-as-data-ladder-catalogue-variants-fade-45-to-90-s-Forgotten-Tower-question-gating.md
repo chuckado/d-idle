@@ -13,6 +13,7 @@ labels:
   - feature
   - ladder
   - T0
+  - lane-bot
 milestone: m-4
 dependencies:
   - TASK-19

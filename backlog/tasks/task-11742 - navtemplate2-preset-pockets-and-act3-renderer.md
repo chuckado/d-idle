@@ -10,6 +10,7 @@ labels:
   - bot
   - bug
   - merged-not-verified
+  - lane-bot
 dependencies:
   - TASK-11300
 priority: medium

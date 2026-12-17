@@ -9,6 +9,7 @@ labels:
   - bot
   - drill
   - T2
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 68731000

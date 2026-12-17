@@ -8,6 +8,7 @@ created_date: '2026-12-12T13:54:00Z'
 labels:
   - docs
   - chore
+  - lane-ship
 dependencies: []
 priority: medium
 ordinal: 68719000

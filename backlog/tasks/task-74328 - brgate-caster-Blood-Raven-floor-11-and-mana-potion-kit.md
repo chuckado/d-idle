@@ -9,6 +9,7 @@ updated_date: '2026-12-15T21:19:00Z'
 labels:
   - bot
   - bot-fix
+  - lane-bot
 milestone: m-16
 dependencies: []
 priority: medium
