@@ -1,7 +1,7 @@
 ---
 id: TASK-74435
 title: 'rcfinal: final RC video check (H.264 vs MJPEG, live)'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-14T02:04:00Z'
