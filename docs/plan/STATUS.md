@@ -111,7 +111,7 @@
 | act2threat | proposed | - | `internal/combat/threat.go`<br>`internal/combat/act2threat_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/combat/mercfield_test.go` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
-| potpack | queued | - | `internal/env/tuning_loot.go`<br>`docs/probes/potpack-2026-12.md` | - |
+| potpack | queued | - | `internal/env/tuning_loot.go`<br>`docs/probes/potpack-2026-12.md`<br>`internal/loot/loot.go`<br>`internal/loot/potionplan.go`<br>`internal/env/packstock_test.go`<br>`internal/loot/lootskip_test.go` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
@@ -330,14 +330,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f53de6f9d 12-16 23:42 `Merge agent/potpack: Merge branch 'main' into potpack` (potpack)
+- 10b9c2b08 12-16 23:41 `Merge branch 'main' into potpack` (-)
 - 6d513c1f1 12-16 23:30 `Merge agent/herostatbot: Merge branch 'main' into herostatbot` (herostatbot)
 - c12da64bc 12-16 23:29 `Merge agent/ladderrw: Merge branch 'main' into ladderrw` (ladderrw)
 - b8ebd7449 12-16 23:28 `Merge branch 'main' into herostatbot` (-)
 - 47183043d 12-16 23:28 `Merge branch 'main' into ladderrw` (-)
+- 810e8b5a3 12-16 23:21 `Merge branch 'main' into potpack` (-)
 - a9c9979b2 12-16 23:07 `Merge branch 'main' into herostatbot` (-)
 - cfa302bbd 12-16 23:07 `Merge branch 'main' into ladderrw` (-)
-- 9b99c7e4f 12-16 23:02 `Merge agent/bandhealth: Merge branch 'main' into bandhealth` (bandhealth)
-- a4ddcfcc1 12-16 23:00 `Merge branch 'main' into bandhealth` (-)
-- 198e924aa 12-16 22:58 `Merge agent/dlcards: Merge branch 'main' into dlcards` (dlcards)
-- dcb848936 12-16 22:58 `Merge agent/herostatcards: Merge branch 'main' into herostatcards` (herostatcards)
+- 6321a3687 12-16 23:07 `Merge branch 'main' into potpack` (-)
 <!-- statusgen:end -->
