@@ -360,6 +360,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 27a4ab85c 12-16 20:10 `Merge agent/uiarthero4: Merge branch 'main' into uiarthero4` (uiarthero4)
+- 3f6f1f3bb 12-16 20:09 `Merge branch 'main' into uiarthero4` (-)
 - 630b3aea8 12-16 20:01 `Merge agent/skilltabpalcards: lane-ui: cards skilltabpal (bot), skilltabpalapi (api)` (skilltabpalcards)
 - 1b188a6b3 12-16 19:56 `Merge agent/uiarthero4cards: lane-ui: card uiarthero4` (uiarthero4cards)
 - cc2f6c9cc 12-16 19:48 `Merge agent/lanesupstatus: lanesupstatus: supervise.sh status exit code reflects loop_alive only` (lanesupstatus)
@@ -368,6 +370,4 @@
 - 57f4a0e7b 12-16 18:42 `Merge branch 'main' into uiarthero3a` (-)
 - adbd0baa1 12-16 18:34 `Merge agent/charboxes: Merge branch 'main' into charboxes` (charboxes)
 - ce8af13da 12-16 18:33 `Merge branch 'main' into charboxes` (-)
-- 279477645 12-16 18:30 `Merge agent/board-20261217e: Merge branch 'main' into board-20261217e` (board-20261217e)
-- 6957dde65 12-16 18:29 `Merge branch 'main' into board-20261217e` (-)
 <!-- statusgen:end -->
