@@ -1,10 +1,13 @@
 ---
 id: TASK-74709
-title: 'skilltabpalapi: docs/watch-api.md and the /api/skills tests say the Paladin tab 1 name is served (no longer withheld)'
-status: Proposed
+title: >-
+  skilltabpalapi: docs/watch-api.md and the /api/skills tests say the Paladin
+  tab 1 name is served (no longer withheld)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T00:58:00Z'
+updated_date: '2026-12-17T02:20:00Z'
 labels:
   - watch
   - chore
