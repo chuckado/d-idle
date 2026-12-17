@@ -5,7 +5,6 @@
  "why_off": "Same as bot.savePointCapMin (the pair works together; either 0 keeps today's behaviour).",
  "enable_criteria": "Same arm as bot.savePointCapMin.",
  "owner": "owner",
- "review_by": "2026-12-06",
  "status": "by_design",
  "flip_plan": {
   "instance": "questy",

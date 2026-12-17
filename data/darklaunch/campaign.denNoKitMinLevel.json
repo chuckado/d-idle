@@ -5,7 +5,6 @@
  "why_off": "Treatment lever: the Den floor of a kit-less hero (default 5, the old constant); the arms set 1 and 8. Main keeps 5 until the paired rows are judged.",
  "enable_criteria": "Phase-2 Earned rows level.fresh-andariel-b-den1 and -den8 (both classes) against the control level.fresh-andariel-b: deaths and time to Andariel not worse than the control",
  "owner": "coordinator",
- "review_by": "2026-12-22",
  "status": "by_design",
  "note": "by_design: a treatment lever of the paired earned rows; no sandbox flip window, the coordinator decides after the runs. Row added by dlapply, docs/research/darklaunch-review-2026-12-08.md section 0 (no row on main before)."
 }

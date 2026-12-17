@@ -5,7 +5,6 @@
  "why_off": "Planner graduated; the map itself fails at slot 0 (Attack) on the sandbox, so it is unproven.",
  "enable_criteria": "input.planner enabled; scripted hotkey drill run by an agent: the written map is read back from the game's hotkey file and each key selects its skill (no user look)",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "default-on",
  "note": "2026-11-28 hotkeyfix: the pal2 WARN (skill Attack not known) was binding the weapon swing, which has no skill row. Attack is data now (classdata/basic.json) and takes no slot; Paladin and Sorceress maps apply from slot 0 and read back on a fake binder (synthetic proof, ADR 0031). Knob retired, always on."
 }

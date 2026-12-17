@@ -5,7 +5,6 @@
  "why_off": "Mode switch: on in `d2bot play -ladder`, off in gate and soak runs (cmd/d2bot/ladder.go); not a dark launch.",
  "enable_criteria": "None: permanent mode switch",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "by_design",
  "note": "2026-12-08 dlapply: KEEP DARK, permanent owner or mode switch, no change (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08)."
 }

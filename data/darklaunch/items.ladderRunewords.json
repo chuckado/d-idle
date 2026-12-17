@@ -5,7 +5,6 @@
  "why_off": "Was off in offline play; default 1 since 2026-12-16.",
  "enable_criteria": "Owner go (ladder context)",
  "owner": "owner",
- "review_by": "2026-12-09",
  "status": "default-on",
  "note": "owner go 2026-12-16: knob default 0 -> 1 (card ladderrw, TASK-74791)."
 }

@@ -5,6 +5,5 @@
  "why_off": "Vault preset not enabled by default; sub-knobs (vaultEquip, vaultAll, ...) depend on it.",
  "enable_criteria": "Vault page live check; owner go",
  "owner": "owner",
- "review_by": "2026-12-09",
  "status": "default-on"
 }
