@@ -17,7 +17,8 @@ no_milestone: "follows sololeveling research"
 branch: agent/flatwatch
 lane: later
 verified: U
-result: ""
+result: "merged, not verified live. Delivered by nestfight/pinfirst (cards 1891, 1892) in internal/combat/nest.go rather than the owns paths of this card: a retreat walk never yields and runs under a combat.crowdStepSec deadline, a failed retreat blocks the next for combat.crowdFailSec (a fake mover that never moves), a fight starting inside a fight or retreat walk is refused (depth capped), first swing within 3 s. Paladin and Sorceress. The pinned-time drop on a real run is not measured."
+evidence: "internal/combat/nestguard_test.go TestRetreatWalkDoesNotNestAFight (max nested walks <= 1, zero yields, first attack within 3 s), TestFailedRetreatCountsAtOnce, TestNestedFightDepthIsBounded; nest.go on main"
 owns:
   - "internal/combat/retreatbudget.go"
   - "internal/combat/retreatbudget_test.go"
@@ -33,7 +34,7 @@ Why: in SoloLeveling the attack function never leaves; the potion, chicken and t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 retreat attempts per window are bounded, an attack follows within K ticks (fake mover that never moves)
-- [ ] #2 re-entry depth above 1 fails the test
-- [ ] #3 test runs for a melee class and a caster
+- [x] #1 retreat attempts per window are bounded, an attack follows within K ticks (fake mover that never moves)
+- [x] #2 re-entry depth above 1 fails the test
+- [x] #3 test runs for a melee class and a caster
 <!-- AC:END -->

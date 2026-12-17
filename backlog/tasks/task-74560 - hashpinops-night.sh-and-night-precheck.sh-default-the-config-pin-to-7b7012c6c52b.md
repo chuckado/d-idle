@@ -24,9 +24,8 @@ owns:
   - "tools/night-precheck_test.sh"
 exclusive: []
 contracts: []
-partial: true
-partial_reason: "the 3 night_test drain cases fail only while a live andyrecert drain is registered on this box; re-run when it ends"
-result: "text/config only, nothing verified live; NIGHT_CFG and PC_CFG defaults set to 7b7012c6c52b (effcfg printed 7b7012c6c52b); the pin and precheck-config cases pass, the 3 night_test drain cases (drain stale, tree clean, tree dirty) fail here only because a live andyrecert drain is registered on this box; re-run when it ends. AC #1 left unticked until that re-run passes."
+result: "NIGHT_CFG and PC_CFG defaults set to 7b7012c6c52b in tools/night.sh and tools/night-precheck.sh; bash tools/night_test.sh and bash tools/night-precheck_test.sh both pass (all ok) on current main; merged, not verified live (script defaults only)"
+evidence: "bash tools/night_test.sh -> night_test: all ok; bash tools/night-precheck_test.sh -> night-precheck_test: all ok; grep 7b7012c6c52b tools/night.sh tools/night-precheck.sh; merge bbe0fbed4 (agent/hashpin)"
 ---
 
 ## Description
@@ -37,5 +36,5 @@ Why: NIGHT_CFG and PC_CFG defaults still say d7bdc011c09b. Change only those two
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 NIGHT_CFG default in tools/night.sh and PC_CFG default in tools/night-precheck.sh are 7b7012c6c52b; bash tools/night_test.sh and bash tools/night-precheck_test.sh pass
+- [x] #1 NIGHT_CFG default in tools/night.sh and PC_CFG default in tools/night-precheck.sh are 7b7012c6c52b; bash tools/night_test.sh and bash tools/night-precheck_test.sh pass
 <!-- AC:END -->
