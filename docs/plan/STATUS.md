@@ -357,6 +357,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 454b5a6b7 12-16 21:36 `Merge agent/earnedfixes: Merge branch 'main' into earnedfixes` (earnedfixes)
+- aefe6085f 12-16 21:35 `Merge branch 'main' into earnedfixes` (-)
 - 41b5671cd 12-16 21:34 `Merge agent/uicharsui2: Merge branch 'main' into uicharsui2` (uicharsui2)
 - d6258a06c 12-16 21:33 `Merge branch 'main' into uicharsui2` (-)
 - 567a6656e 12-16 21:31 `Merge agent/board-lanelabels: board: lane labels sweep, core/board/commons ignored; bookkeeping card` (board-lanelabels)
@@ -365,6 +367,4 @@
 - b4f547ff1 12-16 20:25 `Merge branch 'main' into skilltabpal` (-)
 - 27a4ab85c 12-16 20:10 `Merge agent/uiarthero4: Merge branch 'main' into uiarthero4` (uiarthero4)
 - 3f6f1f3bb 12-16 20:09 `Merge branch 'main' into uiarthero4` (-)
-- 630b3aea8 12-16 20:01 `Merge agent/skilltabpalcards: lane-ui: cards skilltabpal (bot), skilltabpalapi (api)` (skilltabpalcards)
-- 1b188a6b3 12-16 19:56 `Merge agent/uiarthero4cards: lane-ui: card uiarthero4` (uiarthero4cards)
 <!-- statusgen:end -->
