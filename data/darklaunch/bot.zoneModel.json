@@ -5,7 +5,6 @@
  "why_off": "Until the A/B of docs/survival/ab-harness.md passes.",
  "enable_criteria": "A/B harness passes",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "retired",
  "note": "Retired 2026-11-28 (user decision, card zoneretire): zone danger is mostly predictable, so no behaviour is modelled for affix outliers. A/B: Sorceress XP ratio 0.355, no measurable safety win on the Paladin. Plan tables remain the zone chooser."
 }

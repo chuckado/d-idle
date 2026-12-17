@@ -5,7 +5,6 @@
  "why_off": "Whole-grid planning not verified.",
  "enable_criteria": "A/B nav drill: no stuck regressions on 5 areas",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "default-on",
  "note": "Graduated 2026-11-28 (card gridfix): out-of-grid goal clamped to the nearest cell (snap to walkable within 12, plan partial); Countess GREEN 3 of 3 seeds (Paladin) with the grid, nav drill clean (docs/probes/gridfix-2026-11-28.md). Caveat: nav.catacombs-hop-34-35 seed 3 has 46 stuck lines with the grid vs 12 off, still GREEN."
 }

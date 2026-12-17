@@ -5,7 +5,6 @@
  "why_off": "Shadow wired offline only: internal/admit runs beside the old entry judges (early road, poverty, kit floor, lean) and the quest-walk kit; disagreements are logged as `admission shadow` and counted in ops status --why. Not run live.",
  "enable_criteria": "Shadow replay equals the old judge or is right in a reviewed sample (a night of `admission shadow` lines, differ count reviewed), then flip on ONE sandbox with a 24 h invariant watch (field-entry-no-kit and field-entry-hurt do not rise) and automatic revert on a hard breach",
  "owner": "coordinator",
- "review_by": "2026-12-11",
  "status": "default-on",
  "note": "graduated 2026-11-28 (card admissiongrad): admit decides the entry rows and the quest-walk kit, the knob is retired (internal/env RetiredKnobs); evidence TestAdmissionDifferentialExhaustive, 5.8M cases, 0 acted-on disagreements. Barracks, tower, boss floors and gear gate were never behind the knob"
 }

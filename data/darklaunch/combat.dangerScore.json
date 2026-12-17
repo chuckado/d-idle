@@ -5,7 +5,6 @@
  "why_off": "A new input of the safety decision (drink, leave, fight) that changes survival behaviour; the arena comparison on and off decides the default, not a guess.",
  "enable_criteria": "arena crowd rows (Paladin and Sorceress, clvl 14 and 18, 8 seeds per cell, runner-judged, writes after start 0): deaths or pinned time lower with the score on than off beyond the A/A noise at equal kills",
  "owner": "coordinator",
- "review_by": "2026-12-22",
  "status": "by_design",
  "flip_plan": {
   "instance": "doofer",

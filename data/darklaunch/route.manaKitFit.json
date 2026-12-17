@@ -5,7 +5,6 @@
  "why_off": "Loosens a kit gate (fast-lane item 5): the road and tower mana floor scales to the hero's max mana (classtraits manaKitBarPct) instead of the flat 2 potions.",
  "enable_criteria": "go test ./internal/task ./internal/bot green; sandbox Sorceress run: no `route guard: blocked monastery (N mana potions` lines at 65 max mana, no new hard invariant breach and no death on a guarded transit in the 2 h window",
  "owner": "coordinator",
- "review_by": "2026-12-07",
  "status": "default-on",
  "flip_plan": {
   "instance": "doofer",

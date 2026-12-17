@@ -5,7 +5,6 @@
  "why_off": "Shadow only. The agreement exit rule of docs/arbiter.md is replaced (owner approved 2026-11-26) by an outcome rule; the card arbmig rewrites the migration table. Needs P2 (outcome1) and recorded ticks (ticklog) first. Tracker: docs/roadmap-fable.md.",
  "enable_criteria": "Outcome rule on replays and incident scenarios (arbiter-led run has fewer monitor hits than the chain, no new ones); first family on one sandbox with a 24 h watch and automatic revert on a hard breach; per family the same synthetic proof, no owner go (policy 2026-11-28, ADR 0031)",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "default-on",
  "note": "2026-11-28 arbitergrad: graduated, always on, the knob is deleted (key kept in env.RetiredKnobs so a tuning.json naming it loads). Shadow is log-only and never acts, so its window and drill were ceremony; bot.arbiterControl and bot.arbiterFamilies need it on and are enabled. Evidence: docs/probes/ledger-proof-review-2026-11-28.md and userlook-sweep-2026-11-28.md."
 }
