@@ -14,7 +14,7 @@ priority: medium
 ordinal: 68950000
 card: "nightdoc"
 no_milestone: "probe doc of one night"
-branch: agent/lab-cards-2026-12-17c
+branch: agent/nightdoc
 lane: next
 verified: U
 result: "docs/probes/night-2026-12-17.md written: per-seed table of the 2026-12-17 drain; deaths, boss-run and escape-blocked counts for all five seeds re-counted from the bot logs and ledgers on the worker host (read only); not verified live (docs only)"
