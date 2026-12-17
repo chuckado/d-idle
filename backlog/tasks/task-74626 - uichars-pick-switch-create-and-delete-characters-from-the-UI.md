@@ -14,7 +14,7 @@ dependencies: []
 priority: high
 ordinal: 68872000
 card: "uicharsui"
-branch: agent/uicharsui
+branch: agent/uicharsui2
 lane: next
 verified: U
 owns:
