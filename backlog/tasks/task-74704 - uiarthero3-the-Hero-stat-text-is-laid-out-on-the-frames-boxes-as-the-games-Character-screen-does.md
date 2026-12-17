@@ -1,10 +1,13 @@
 ---
 id: TASK-74704
-title: 'uiarthero3: the Hero stat text is laid out on the frame''s boxes as the game''s Character screen does'
-status: Proposed
+title: >-
+  uiarthero3: the Hero stat text is laid out on the frame's boxes as the game's
+  Character screen does
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:16:00Z'
+updated_date: '2026-12-17T00:35:00Z'
 labels:
   - bot
   - feature
