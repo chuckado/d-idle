@@ -285,6 +285,62 @@ class UTCToday(unittest.TestCase):
             self.assertEqual(check.utc_today().isoformat(), "2026-12-12")
 
 
+class ReviewAfter(unittest.TestCase):
+    def noby(self, **kw):
+        r = item(**kw)
+        del r["review_by"]
+        return r
+
+    def test_only_review_after_passes_neither_fails(self):
+        self.assertEqual(check.problems([self.noby(review_after="2026-12-30")], KNOBS, TODAY), [])
+        self.assertEqual(check.problems([self.noby(review_after="earned-night")], KNOBS, TODAY), [])
+        self.assertTrue(any("review_by" in p for p in check.problems([self.noby()], KNOBS, TODAY)))
+
+    def test_iso_past_is_due_future_waits(self):
+        past, fut = self.noby(review_after="2026-11-30"), self.noby(review_after="2026-12-30")
+        self.assertEqual(L.review_after_state(past, TODAY), "due")
+        self.assertEqual(L.review_after_state(fut, TODAY), "waiting")
+        self.assertEqual(check.review_notes([past], TODAY), (["a.b"], []))
+        self.assertEqual(check.review_notes([fut], TODAY), ([], ["a.b"]))
+
+    def test_event_due_only_with_events_file(self):
+        it = self.noby(review_after="earned-night")
+        self.assertEqual(L.review_after_state(it, TODAY), "waiting")
+        self.assertEqual(L.review_after_state(it, TODAY, {}), "waiting")
+        self.assertEqual(L.review_after_state(it, TODAY, {"earned-night": date(2026, 11, 30)}), "due")
+        self.assertEqual(L.review_after_state(it, TODAY, {"earned-night": date(2026, 12, 2)}), "waiting")
+        d = tempfile.mkdtemp()
+        f = os.path.join(d, "ev.json")
+        with open(f, "w") as fh:
+            json.dump({"earned-night": "2026-11-30"}, fh)
+        self.assertEqual(L.load_events(f), {"earned-night": date(2026, 11, 30)})
+        self.assertEqual(L.load_events(os.path.join(d, "none.json")), {})
+        shutil.rmtree(d, ignore_errors=True)
+
+    def test_unknown_event_and_junk_fail(self):
+        for v in ("no-such-event", "2026-13-99"):
+            self.assertTrue(any("review_after" in p for p in check.problems([self.noby(review_after=v)], KNOBS, TODAY)), v)
+
+    def test_closed_rows_ignore_review_after(self):
+        self.assertEqual(check.review_notes([item(status="retired", review_after="2026-01-01")], TODAY), ([], []))
+
+    def test_report_lists_judgeable_rows(self):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "dl"))
+        for name, ra in (("a.b", "earned-night"), ("c.d", "2026-12-30")):
+            with open(os.path.join(d, "dl", name + ".json"), "w") as f:
+                json.dump(dict(self.noby(name=name, review_after=ra)), f)
+        ev = os.path.join(d, "ev.json")
+        with open(ev, "w") as f:
+            json.dump({"earned-night": "2026-11-30"}, f)
+        out = io.StringIO()
+        with mock.patch("sys.stdout", out):
+            report.main(["--ledger", os.path.join(d, "dl"), "--state", "", "--today", "2026-12-01", "--events", ev])
+        shutil.rmtree(d, ignore_errors=True)
+        self.assertIn("judgeable now (review_after happened): a.b", out.getvalue())
+        self.assertIn("waiting on review_after: c.d", out.getvalue())
+
+
 class ReportToday(unittest.TestCase):
     def test_report_uses_the_utc_date_without_today(self):
         # Same rule as check.py: without --today the age is counted from the UTC date (12-12), not the local one.
