@@ -24,7 +24,7 @@ owns:
   - "ui/tools/wirecheck.py"
 exclusive: []
 contracts: []
-result: "merged, not verified live (fixture only; the bot fields are not on the wire yet; attackRating is raw stat 19, U against the game screen)"
+result: "merged (#3530), verified live on the lab Mac, text verdict only: artserve 6b (fresh main with herostatwire and herostatar), level-1 Paladin, 1300x800 and 1000x800: Stamina shows 89 and 89, Attack Rating row 1 shows 260, boxes centred like the others; Damage row 2 and Attack Rating row 2 stay empty (U, not served). With the older artserve 6 (no fields on the wire) the boxes were empty, as designed. Only a level-1 Paladin seen; attackRating is raw stat 19 (U against the game screen)"
 evidence: "flutter test (whole ui suite, 563 passed); dart format and flutter analyze clean on hero_section.dart and uiarthero3_test.dart; python3 -I ui/tools/wirecheck.py green"
 ---
 
