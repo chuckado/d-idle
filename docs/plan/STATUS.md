@@ -357,6 +357,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cc2f6c9cc 12-16 19:48 `Merge agent/lanesupstatus: lanesupstatus: supervise.sh status exit code reflects loop_alive only` (lanesupstatus)
 - 52464f6ff 12-16 19:30 `Merge agent/uiarthero3: uiarthero3: result records the fourth real-art look` (uiarthero3)
 - 58e0146e7 12-16 18:43 `Merge agent/uiarthero3a: Merge branch 'main' into uiarthero3a` (uiarthero3a)
 - 57f4a0e7b 12-16 18:42 `Merge branch 'main' into uiarthero3a` (-)
@@ -366,5 +367,4 @@
 - 6957dde65 12-16 18:29 `Merge branch 'main' into board-20261217e` (-)
 - 3a1f8a4ea 12-16 18:21 `Merge agent/board-20261217d: Merge branch 'main' into board-20261217d` (board-20261217d)
 - 2685abac5 12-16 18:20 `Merge branch 'main' into board-20261217d` (-)
-- 9a5e465de 12-16 18:14 `Merge agent/uiarthero2: Merge branch 'main' into uiarthero2` (uiarthero2)
 <!-- statusgen:end -->
