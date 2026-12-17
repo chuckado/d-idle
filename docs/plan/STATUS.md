@@ -330,7 +330,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9081e3926 12-17 00:23 `Merge agent/herostatui: Merge branch 'main' into herostatui` (herostatui)
 - ff39af557 12-17 00:23 `Merge agent/herostatwire: Merge branch 'main' into herostatwire` (herostatwire)
+- f7fda0bd7 12-17 00:18 `Merge branch 'main' into herostatui` (-)
 - e564f5eb8 12-17 00:18 `Merge branch 'main' into herostatwire` (-)
 - 08a18a6ab 12-16 23:59 `Merge origin/main into herostatwire` (-)
 - e0e3800ee 12-16 23:58 `Merge agent/dlnodates: Merge branch 'main' into dlnodates` (dlnodates)
@@ -338,6 +340,4 @@
 - 4264ca6f2 12-16 23:56 `Merge branch 'main' into dlnodates` (-)
 - 817502f81 12-16 23:56 `Merge branch 'main' into monkite` (-)
 - 5844cbbbd 12-16 23:51 `Merge origin/main into agent/dlnodates (ladderRunewords is default-on: no review_by)` (-)
-- 093dea35f 12-16 23:50 `Merge agent/herostatapi: Merge branch 'main' into herostatapi` (herostatapi)
-- e098cfb3c 12-16 23:49 `Merge branch 'main' into herostatapi` (-)
 <!-- statusgen:end -->
