@@ -272,7 +272,6 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
-| ignorerace | proposed | - | `internal/combat/reach.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/ignorerace_test.go` | - |
 | nightdoc | proposed | - | `docs/probes/night-2026-12-17.md` | - |
 | failsafestall | proposed | - | `internal/bot/loop.go`<br>`internal/bot/stall.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -332,14 +331,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 83317c15f 12-17 05:05 `Merge agent/failsafestall: Merge branch 'main' into failsafestall` (failsafestall)
+- 75859d4e6 12-17 05:03 `Merge branch 'main' into failsafestall` (-)
+- d0352a08a 12-17 05:00 `Merge agent/herostatlook: Merge branch 'main' into herostatlook` (herostatlook)
+- da4ec9815 12-17 04:58 `Merge branch 'main' into herostatlook` (-)
 - 47e819bc1 12-17 04:56 `Merge agent/lab-cards-2026-12-17c: nightdoc, failsafestall: cards from the 2026-12-17 earned drain (lane-lab)` (lab-cards-2026-12-17c)
 - d4e580cd1 12-17 04:28 `Merge agent/ignorerace: ignorerace: guard Fighter.ignores with imu RWMutex` (ignorerace)
 - 2e378634d 12-17 04:15 `Merge agent/lab-cards-2026-12-17b: ignorerace: card marked partial (card-only branch)` (lab-cards-2026-12-17b)
 - 572df7b05 12-17 03:31 `Merge agent/lab-cards-2026-12-17: Merge branch 'main' into lab-cards-2026-12-17` (lab-cards-2026-12-17)
 - 3301aae9e 12-17 03:29 `Merge branch 'main' into lab-cards-2026-12-17` (-)
 - edb98c574 12-17 01:14 `Merge agent/dlgradcards: Merge branch 'main' into dlgradcards` (dlgradcards)
-- fbe9231ff 12-17 01:12 `Merge branch 'main' into dlgradcards` (-)
-- 5f562e467 12-17 00:59 `Merge agent/herostatar: Merge branch 'main' into herostatar` (herostatar)
-- 02940c653 12-17 00:58 `Merge agent/dlownerrows: Merge branch 'main' into dlownerrows` (dlownerrows)
-- 352fc4d35 12-17 00:56 `Merge branch 'main' into herostatar` (-)
 <!-- statusgen:end -->
