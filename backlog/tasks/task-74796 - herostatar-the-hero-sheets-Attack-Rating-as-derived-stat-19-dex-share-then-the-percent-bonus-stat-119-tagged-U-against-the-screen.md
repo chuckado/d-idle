@@ -1,7 +1,7 @@
 ---
 id: TASK-74796
 title: 'herostatar: the hero sheet''s Attack Rating as derived (stat 19 + dex share, then the percent bonus stat 119), tagged U against the screen'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-17T04:44:00Z'
@@ -22,6 +22,8 @@ owns:
   - "internal/bot/heroattrs_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Derived in sheetOf; the factor comes through the optional bot.ToHitFactorer on the Catalog, which dataCatalog does not implement yet (catalog.go is outside owns), so the live sheet shows AR absent until a 5-line ToHitFactor(class) method forwards data.CharClass.ToHitFactor. Live comparison for the lab list: Hero screen Attack Rating vs HeroSheet.AttackRating for a Paladin and a Sorceress with a dex or to-hit% item."
+evidence: "go test -run TestSheet ./internal/bot; go vet; GOOS=windows go vet ./internal/bot"
 ---
 
 ## Description
@@ -32,6 +34,6 @@ d2-sme answer 2026-12-16 (S, files read: charboxes probe doc, heroattrs.go, powe
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 HeroSheet.AttackRating becomes derived: stat 19 plus the dex share ((dex-7)*5 with the per-class factor read from charstats, never a literal in Go), then times (100 + stat 119 percent) / 100; Has flag false when stat 19 is absent; every part tagged V or U in the code comment; two-class unit tests with a fake stat vector (Sorceress and Paladin, different dex factor); an unknown class errors naming it
-- [ ] #2 result says merged, not verified live and names the one live comparison for the lab list: the Hero screen's Attack Rating vs HeroSheet.AttackRating for a Paladin and a Sorceress with a dex or to-hit% item; second Damage/AR rows stay out (no off-hand for staff or sword+shield, d2-sme S)
+- [x] #1 HeroSheet.AttackRating becomes derived: stat 19 plus the dex share ((dex-7)*5 with the per-class factor read from charstats, never a literal in Go), then times (100 + stat 119 percent) / 100; Has flag false when stat 19 is absent; every part tagged V or U in the code comment; two-class unit tests with a fake stat vector (Sorceress and Paladin, different dex factor); an unknown class errors naming it
+- [x] #2 result says merged, not verified live and names the one live comparison for the lab list: the Hero screen's Attack Rating vs HeroSheet.AttackRating for a Paladin and a Sorceress with a dex or to-hit% item; second Damage/AR rows stay out (no off-hand for staff or sword+shield, d2-sme S)
 <!-- AC:END -->
