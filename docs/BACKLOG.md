@@ -2156,6 +2156,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - apiverify4: api Verify batch 4 (TASK-74761, merged 2026-12-16, acceptance 1 of 1): 8 api Verify cards checked from main; merged, nothing to verify live <!--sg:agent/api-verify-20261217d-->
 - apiverify5: api Verify batch 5 (TASK-74762, merged 2026-12-16, acceptance 1 of 1): 8 card texts fixed from the card scan; merged, nothing to verify live <!--sg:agent/api-verify-20261217e-->
 - herostatcards: Hero empty-boxes cards (bot, api, ui) (TASK-74790, merged 2026-12-16, acceptance 1 of 1): cards only: herostatbot 74780, herostatapi 74781, herostatui 74782; merged, nothing to verify live <!--sg:agent/herostatcards-->
+- dlcards: dark-launch ledger fix cards (TASK-74770, merged 2026-12-16, acceptance 1 of 1): 3 cards cut (nodates, reviewafter, ownerrows); merged, nothing to verify live <!--sg:agent/dlcards-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

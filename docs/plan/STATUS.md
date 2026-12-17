@@ -326,14 +326,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 198e924aa 12-16 22:58 `Merge agent/dlcards: Merge branch 'main' into dlcards` (dlcards)
 - dcb848936 12-16 22:58 `Merge agent/herostatcards: Merge branch 'main' into herostatcards` (herostatcards)
 - ac060e52f 12-16 22:58 `Merge agent/api-verify-20261217e: Merge branch 'main' into api-verify-20261217e` (api-verify-20261217e)
+- 7ecaba58a 12-16 22:56 `Merge branch 'main' into dlcards` (-)
 - f7fd1bf38 12-16 22:56 `Merge branch 'main' into herostatcards` (-)
 - 4d181be93 12-16 22:56 `Merge branch 'main' into api-verify-20261217e` (-)
 - 41789a5f9 12-16 22:40 `Merge agent/api-verify-20261217d: Merge branch 'main' into api-verify-20261217d` (api-verify-20261217d)
 - edb6e9efd 12-16 22:40 `Merge agent/dlextend: Merge branch 'main' into dlextend` (dlextend)
 - 7accbf6a1 12-16 22:40 `Merge agent/api-verify-20261217c: Merge branch 'main' into api-verify-20261217c` (api-verify-20261217c)
 - c7158bc70 12-16 22:40 `Merge agent/board-ownerdec: Merge branch 'main' into board-ownerdec` (board-ownerdec)
-- 9ec839c53 12-16 22:36 `Merge branch 'main' into api-verify-20261217d` (-)
-- 4b4be46f6 12-16 22:36 `Merge branch 'main' into herostatcards` (-)
 <!-- statusgen:end -->
