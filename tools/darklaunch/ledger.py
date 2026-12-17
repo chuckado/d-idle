@@ -30,6 +30,7 @@ NO_REVIEW = ("by_design", "retired", "default-on")  # owner decision 2026-12-16:
 # by_design: a permanent default the owner gates; never counted, never overdue.
 NEW_FROM = "2026-11-28"  # rows with dark_since from this date carry flip_plan and a short review_by
 MAX_REVIEW_DAYS = 3
+SILENT_VALUES = ("keep",)  # allowed default_if_silent values (owner decision 2026-12-16, part 4)
 FLIP_INSTANCES = ("doofer", "questy", "both")
 MARKER = "[dark-launch]"
 # Events a row's optional review_after may name (docs/process/dark-launch.md "Review events"); an ISO date is also valid.
@@ -38,6 +39,11 @@ DESIGN_FIELDS = ("name", "built_by", "dark_since", "why_off", "enable_criteria",
 FIELDS = DESIGN_FIELDS + ("criteria_met",)
 ROW = re.compile(r"^\| ([a-zA-Z]+\.[A-Za-z0-9]+) \| ([^|]*) \|.*$")
 LOG_KEEP = 300
+
+
+def in_owner_batch(it):
+    """An owner-owned dark row with default_if_silent: its review is the monthly batch, never an overdue date."""
+    return it.get("owner") == "owner" and it.get("status") in OPEN and bool(str(it.get("default_if_silent", "")).strip())
 
 
 def is_runtime(key):

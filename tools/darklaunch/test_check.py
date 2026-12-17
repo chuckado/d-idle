@@ -357,5 +357,69 @@ class ReportToday(unittest.TestCase):
         self.assertRegex(out.getvalue(), r"\n\s+11  a\.b ")
 
 
+class OwnerBatch(unittest.TestCase):
+    def orow(self, **kw):
+        r = item(owner="owner", **{"default_if_silent": "keep", **kw})
+        r.pop("review_by", None)
+        return r
+
+    def run_report(self, rows_, today, *extra):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "dl"))
+        for r in rows_:
+            with open(os.path.join(d, "dl", r["name"] + ".json"), "w") as f:
+                json.dump(r, f)
+        out = io.StringIO()
+        with mock.patch("sys.stdout", out):
+            report.main(["--ledger", os.path.join(d, "dl"), "--state", "", "--today", today, *extra])
+        shutil.rmtree(d, ignore_errors=True)
+        return out.getvalue()
+
+    def test_keep_is_accepted_and_needs_no_review_by(self):
+        self.assertEqual(check.problems([self.orow()], KNOBS, TODAY), [])
+        with_old = self.orow(review_by="2026-01-01")
+        self.assertEqual(check.problems([with_old], KNOBS, TODAY), [])
+
+    def test_unknown_value_fails(self):
+        ps = check.problems([self.orow(default_if_silent="enable")], KNOBS, TODAY)
+        self.assertTrue(any("default_if_silent" in p for p in ps))
+        ps = check.problems([item(default_if_silent="enable")], KNOBS, TODAY)
+        self.assertTrue(any("default_if_silent" in p for p in ps))
+
+    def test_other_dark_rows_unchanged(self):
+        gone = item(owner="owner")
+        del gone["review_by"]
+        self.assertTrue(any("review_by" in p for p in check.problems([gone], KNOBS, TODAY)))
+        coord = item(default_if_silent="keep")
+        del coord["review_by"]
+        self.assertTrue(any("review_by" in p for p in check.problems([coord], KNOBS, TODAY)))
+
+    def test_excluded_from_overdue_and_lists(self):
+        r = self.orow(review_after="2026-01-01")
+        self.assertEqual(report.rows([r, item(name="c.d", review_by="2026-11-01")], TODAY), [r2 for r2 in report.rows([item(name="c.d", review_by="2026-11-01")], TODAY)])
+        self.assertEqual(check.review_notes([r], TODAY), ([], []))
+        out = self.run_report([self.orow(review_by="2026-01-01")], "2026-12-20")
+        self.assertIn("0 item(s), 0 overdue", out)
+
+    def test_batch_printed_in_first_week_and_with_monthly(self):
+        for today, extra in (("2026-12-03", ()), ("2026-12-20", ("--monthly",))):
+            out = self.run_report([self.orow()], today, *extra)
+            self.assertIn("monthly owner batch (1 row(s))", out)
+            self.assertIn("recommendation: keep dark, ask owner at the monthly batch", out)
+            self.assertIn("a.b", out)
+
+    def test_one_line_otherwise(self):
+        out = self.run_report([self.orow()], "2026-12-20")
+        self.assertIn("1 owner rows in the monthly batch (next: 2027-01-01)", out)
+        self.assertNotIn("recommendation", out)
+        out = self.run_report([self.orow()], "2026-11-20")
+        self.assertIn("(next: 2026-12-01)", out)
+
+    def test_real_owner_dark_rows_carry_keep(self):
+        for it in L.load_design(L.DESIGN_DIR):
+            if it["owner"] == "owner" and it["status"] == "dark":
+                self.assertEqual(it.get("default_if_silent"), "keep", it["name"])
+
+
 if __name__ == "__main__":
     unittest.main()
