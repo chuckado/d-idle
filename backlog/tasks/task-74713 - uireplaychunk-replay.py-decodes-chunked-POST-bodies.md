@@ -1,10 +1,11 @@
 ---
 id: TASK-74713
 title: 'uireplaychunk: replay.py decodes chunked POST bodies'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T02:37:00Z'
+updated_date: '2026-12-17T03:00:00Z'
 labels:
   - watch
   - bug

@@ -1,7 +1,7 @@
 ---
 id: TASK-74300
 title: 'tablesrace: atomic, locked gear table extraction'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:06:00Z'

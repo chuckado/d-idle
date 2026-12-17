@@ -1,7 +1,7 @@
 ---
 id: TASK-74550
 title: 'andyrecert2: earned Paladin Andariel check 2026-12-15 results doc'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T13:42:00Z'

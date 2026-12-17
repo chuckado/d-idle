@@ -1,11 +1,11 @@
 ---
 id: TASK-2241
 title: 'pinfight: pinned fights with 0 attacks: fight in place when wedged'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
-updated_date: '2026-12-05T20:00:00Z'
+updated_date: '2026-12-17 03:06'
 labels:
   - bot
   - bug

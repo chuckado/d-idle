@@ -1,7 +1,7 @@
 ---
 id: TASK-74552
 title: 'mercfeed: why the merc is not fed at the Andariel stage (diagnosis doc)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:32:00Z'
