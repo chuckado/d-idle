@@ -397,6 +397,7 @@ docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
 docs/probes/necromancer-arena-2026-12.md  credit-runner  necroarena
 docs/probes/necromancer-compare-2026-12-05.md  credit-runner  necroarena
+docs/probes/night-2026-12-17.md  credit-runner  nightdoc
 docs/probes/night-plan-2026-12-10.md  credit-runner  nightplan
 docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
@@ -571,6 +572,7 @@ internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/loop.go  credit-runner  beltrefill
+internal/bot/loop.go  credit-runner  failsafestall
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  probes
 internal/bot/loop.go  credit-runner  stage2
@@ -619,6 +621,7 @@ internal/bot/shrinerules.json  credit-runner  shrinewell
 internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
+internal/bot/stall.go  credit-runner  failsafestall
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/waypoints.go  credit-runner  probes
