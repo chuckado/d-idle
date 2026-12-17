@@ -5,7 +5,6 @@
  "why_off": "Treatment arm of a paired earned-run test: the per-family attack interval of the danger score (decomp48) replaces the flat 1500 ms. Only read while combat.dangerScore is 1, which stays 0 by user decision.",
  "enable_criteria": "Paired Earned runs, level.fresh-andariel-b-hitclass and level.fresh-andariel-sorc-b-hitclass against -dangerflat (seeds 4710 to 4717): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0",
  "owner": "owner",
- "review_by": "2026-12-12",
  "status": "by_design",
  "note": "by_design: a treatment arm of paired earned rows; the owner decides after the runs, no sandbox flip window. Design note docs/research/decomp-arms-2026-12-09.md."
 }

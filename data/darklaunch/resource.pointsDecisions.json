@@ -5,7 +5,6 @@
  "why_off": "Default 0 = the player decides (user decision); 1 is legacy for drills and soaks.",
  "enable_criteria": "Owner go only (product decision, not a defect); stays 0 by design",
  "owner": "owner",
- "review_by": "2026-12-09",
  "status": "by_design",
  "note": "2026-12-08 dlapply: KEEP DARK, permanent owner or mode switch, no change (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08)."
 }

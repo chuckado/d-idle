@@ -5,6 +5,5 @@
  "why_off": "Built and tested offline only. Nightmare rows are SME advice (S), Hell rows are U placeholders, the Baal quest word position is U, no operator verb grants the owner's go yet, and the resist basis (TASK-216) is unsettled.",
  "enable_criteria": "Live check docs/diffready.md passes on a throwaway Nightmare-eligible hero (Baal word reads Done after the kill, ready line shows in ops why); an owner-go verb exists; then one sandbox for a week with the owner granting the hop by hand",
  "owner": "coordinator",
- "review_by": "2026-12-18",
  "status": "default-on"
 }

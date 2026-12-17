@@ -5,7 +5,6 @@
  "why_off": "Default 0 = the player decides equipment (user decision); 1 is legacy for measured runs.",
  "enable_criteria": "Owner go only; stays 0 by design",
  "owner": "owner",
- "review_by": "2026-12-09",
  "status": "by_design",
  "note": "2026-12-08 dlapply: KEEP DARK, permanent owner or mode switch, no change (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08). 2026-12-09 appprog (user decision 2026-12-08, popup 'Yes, both on, re-cut'): ON in the d.idle app preset only so an unattended hero buys and equips gear and hires its free Rogue; the lab default stays 0 and measured runs keep their D2BOT_RUN guard. Reverses nothing for the lab."
 }

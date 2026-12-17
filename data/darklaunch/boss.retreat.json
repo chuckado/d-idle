@@ -5,7 +5,6 @@
  "why_off": "Owner decision 2026-12-03: the Paladin Andariel row runs the staged retreat by default (data, encounters.json onByDefault); other rows stay off. The knob is the lab lever that forces every enabled row on.",
  "enable_criteria": "None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data.",
  "owner": "coordinator",
- "review_by": "2026-12-31",
  "status": "by_design",
  "note": "2026-12-05 dlgrad3: default behaviour (rows decide) is the shipped state and unchanged. Evidence: docs/probes/paladin-gate-confirm-2026-12-05.md (retreat on, Paladin clvl 18: 14 of 18 kills pooled, 0 to 1 deaths per 8 to 10 seeds, writes after start 0) and docs/probes/paladin-damage-experiment-2026-12-04.md (staging off changes nothing at clvl 14). Sorceress stays off by the arena result (retreat inert for the caster). 2026-12-08 dlapply: KEEP DARK, lab lever, no change; the row may become default-on for the data default later (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08)."
 }

@@ -5,7 +5,6 @@
  "why_off": "Irreversible hero effect (one free token per difficulty, fast-lane item 4): a wrong click or a wrong target table wastes it for the rest of the difficulty. The Akara confirm-menu clicks and the stat readback ran once live on a lab hero; the first real hero needs the player-visible Needs-you path checked on a played clone.",
  "enable_criteria": "go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go",
  "owner": "coordinator",
- "review_by": "2026-12-22",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "respec",
