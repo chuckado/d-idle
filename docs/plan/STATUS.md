@@ -330,6 +330,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d4e580cd1 12-17 04:28 `Merge agent/ignorerace: ignorerace: guard Fighter.ignores with imu RWMutex` (ignorerace)
 - 2e378634d 12-17 04:15 `Merge agent/lab-cards-2026-12-17b: ignorerace: card marked partial (card-only branch)` (lab-cards-2026-12-17b)
 - 572df7b05 12-17 03:31 `Merge agent/lab-cards-2026-12-17: Merge branch 'main' into lab-cards-2026-12-17` (lab-cards-2026-12-17)
 - 3301aae9e 12-17 03:29 `Merge branch 'main' into lab-cards-2026-12-17` (-)
@@ -339,5 +340,4 @@
 - 02940c653 12-17 00:58 `Merge agent/dlownerrows: Merge branch 'main' into dlownerrows` (dlownerrows)
 - 352fc4d35 12-17 00:56 `Merge branch 'main' into herostatar` (-)
 - 053168113 12-17 00:56 `Merge branch 'main' into dlownerrows` (-)
-- 7b94efbba 12-17 00:33 `Merge agent/packshadow: Merge branch 'main' into packshadow` (packshadow)
 <!-- statusgen:end -->

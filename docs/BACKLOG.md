@@ -2174,6 +2174,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - dlgradcards: dark-launch part 3 cards (TASK-74801, merged 2026-12-17, acceptance 1 of 1): 2 cards cut (dlgradbot, dlgradship); merged, nothing to verify live <!--sg:agent/dlgradcards-->
 - charboxfix: correct the A y column of the Character screen box doc (TASK-74710, merged 2026-12-17, acceptance 1 of 1): docs only, not verified live; numbers come from the ui lane's measurement (hero_section.dart at d1226a79d) <!--sg:agent/lab-cards-2026-12-17-->
 - ignorerace: Fighter.ignores map read without a lock crashes the bot (concurrent map read and map write) (TASK-74802, merged 2026-12-17, acceptance 0 of 1): card only: the fix is not written yet (lane-bot makes it on its own branch); the crash was seen live on the 2026-12-17 earned drain, not verified fixed <!--sg:agent/lab-cards-2026-12-17b-->
+- ignorerace: Fighter.ignores map read without a lock crashes the bot (concurrent map read and map write) (TASK-74802, merged 2026-12-17, acceptance 1 of 1): merged, not verified live: Fighter.ignores guarded by imu RWMutex; race test two builds <!--sg:agent/ignorerace-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
