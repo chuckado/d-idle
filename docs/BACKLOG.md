@@ -2126,6 +2126,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - uiarthero3a: turn the panel-char backdrop off on the live Hero screen (class art stays) (TASK-74702, merged 2026-12-16, acceptance 1 of 1): merged, not verified live; heroFrameBackdrop = false, the live Hero screen draws class art and no backdrop, no worse than before uiarthero2 <!--sg:agent/uiarthero3a-->
 - uiarthero3: the Hero stat text is laid out on the frame''s boxes as the game''s Character screen does (TASK-74704, merged 2026-12-16, acceptance 1 of 1): merged, not verified live for the labels. Real-art look on the lab Mac 2026-12-16 (own window, artserve Paladin, shots deleted): frame crisp at the right scale and the values land in the right cells (verified). ... <!--sg:agent/uiarthero3-->
 - lanesupstatus: supervise.sh status exit code reflects running or not running only (TASK-74706, merged 2026-12-16, acceptance 3 of 3): status exit code is loop_alive only (0 running, 1 not; all-lanes status 0); merged, not verified live, no live loop touched <!--sg:agent/lanesupstatus-->
+- agent/uiarthero4cards: lane-ui: card uiarthero4 (merged 2026-12-16) <!--sg:agent/uiarthero4cards-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
