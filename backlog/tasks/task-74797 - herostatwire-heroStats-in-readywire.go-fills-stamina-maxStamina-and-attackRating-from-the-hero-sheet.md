@@ -1,10 +1,13 @@
 ---
 id: TASK-74797
-title: 'herostatwire: heroStats in readywire.go fills stamina, maxStamina and attackRating from the hero sheet'
-status: In Progress
+title: >-
+  herostatwire: heroStats in readywire.go fills stamina, maxStamina and
+  attackRating from the hero sheet
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T04:47:00Z'
+updated_date: '2026-12-17T05:42:00Z'
 labels:
   - bot
   - feature
