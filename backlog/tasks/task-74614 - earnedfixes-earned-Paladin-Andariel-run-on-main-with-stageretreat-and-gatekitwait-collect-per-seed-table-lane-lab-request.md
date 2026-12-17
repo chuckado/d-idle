@@ -20,6 +20,8 @@ verified: U
 owns:
   - "docs/probes/earned-andariel-fixes-2026-12-17.md"
 exclusive: []
+partial: true
+partial_reason: "part 1 (12-16 drain, doc merged); part 2 needs tonight's earned runs (spares 6120-6123, Sorceress 6116-6118)"
 contracts: []
 ---
 
