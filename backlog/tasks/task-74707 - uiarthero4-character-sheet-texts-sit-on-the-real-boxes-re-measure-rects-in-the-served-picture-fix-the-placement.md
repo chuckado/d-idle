@@ -1,0 +1,37 @@
+---
+id: TASK-74707
+title: 'uiarthero4: character-sheet texts sit on the real boxes (re-measure rects in the served picture, fix the placement)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-17T00:53:00Z'
+labels:
+  - bot
+  - bug
+  - lane-ui
+milestone: m-19
+dependencies:
+  - TASK-74704
+priority: high
+ordinal: 68929000
+card: "uiarthero4"
+branch: agent/uiarthero4
+lane: next
+verified: U
+owns:
+  - "ui/lib/panels/hero_section.dart"
+  - "ui/test"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Owner 2026-12-16 after looking at the real-art screenshots: 'looks good in general but the text is very misaligned'. Measured on the lab Mac (four looks): upper boxes (name, class, Level/Experience/Next Level values, Strength/Damage rows) sit 4 to 8 px low (1x), name and class touch the bottom border; lower boxes (Life, Mana, resists) within 2 px. A border scan shows the charboxes doc rects match at the top (name, Strength, Dexterity within 1 px) and are 3 to 5 px higher than the drawn borders for Vitality, Energy and the resists. The Linux real-font probe (bare widget) could NOT reproduce the offset, so suspect something the bare test lacks: the app's typography (DefaultTextStyle height, token fonts), a text scaler clamp (ResponsiveScope), padding/Stack offsets in the identity card, or the Positioned layer being offset. This card runs alone (hero_section.dart is the integrator's; app.dart not needed). Highest UI priority; artserve teardown before the 23:30 re-pin.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The box rectangles of the Character sheet are re-measured directly in the SERVED 320x432 panel-char picture (numbers only, V, method stated; no pixel, image or hash enters the repo or the card) and hero_section.dart uses them; the texts sit inside their cells at both 1x and 1.25x in the REAL app tree (a widget test that pumps the app's Hero section with the app's typography/tokens and the bundled Plex font, not a bare widget) within 1.5 px of the cell centre; the cause of the Mac-only 4 to 8 px low placement in the upper boxes is found and stated; a real-art look on the lab Mac (own window, artserve) confirms or says what is still off; shots in ~/.cache/d2lab-owner/ with a -v2 suffix, not committed
+<!-- AC:END -->
