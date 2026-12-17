@@ -272,6 +272,7 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
+| ignorerace | proposed | - | `internal/combat/reach.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/ignorerace_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -329,6 +330,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2e378634d 12-17 04:15 `Merge agent/lab-cards-2026-12-17b: ignorerace: card marked partial (card-only branch)` (lab-cards-2026-12-17b)
 - 572df7b05 12-17 03:31 `Merge agent/lab-cards-2026-12-17: Merge branch 'main' into lab-cards-2026-12-17` (lab-cards-2026-12-17)
 - 3301aae9e 12-17 03:29 `Merge branch 'main' into lab-cards-2026-12-17` (-)
 - edb98c574 12-17 01:14 `Merge agent/dlgradcards: Merge branch 'main' into dlgradcards` (dlgradcards)
@@ -338,5 +340,4 @@
 - 352fc4d35 12-17 00:56 `Merge branch 'main' into herostatar` (-)
 - 053168113 12-17 00:56 `Merge branch 'main' into dlownerrows` (-)
 - 7b94efbba 12-17 00:33 `Merge agent/packshadow: Merge branch 'main' into packshadow` (packshadow)
-- 327c71661 12-17 00:31 `Merge branch 'main' into packshadow` (-)
 <!-- statusgen:end -->

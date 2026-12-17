@@ -652,11 +652,13 @@ internal/combat/escapecc_test.go  credit-runner  wiredeliv
 internal/combat/evademask.go  credit-runner  wiredeliv
 internal/combat/evademask_test.go  credit-runner  wiredeliv
 internal/combat/evidence_test.go  pro-runner  act2threat
+internal/combat/fight.go  credit-runner  ignorerace
 internal/combat/fight.go  credit-runner  navstall
 internal/combat/fight.go  credit-runner  wiredeliv
 internal/combat/fight.go  live-agent  engagefix
 internal/combat/fight.go  live-agent  palskills
 internal/combat/fight.go  pro-runner  monkite
+internal/combat/fighter.go  credit-runner  ignorerace
 internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
 internal/combat/fighter.go  live-agent  engagefix
@@ -666,6 +668,7 @@ internal/combat/gearcheck_test.go  credit-runner  w-barb019d
 internal/combat/hammerspot.go  live-agent  palskills
 internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
+internal/combat/ignorerace_test.go  credit-runner  ignorerace
 internal/combat/mark.go  live-agent  barbsmelevers
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/mercfield_test.go  credit-runner  andystage
@@ -682,6 +685,7 @@ internal/combat/position_test.go  credit-runner  awaydensity
 internal/combat/preset.go  live-agent  palskills
 internal/combat/profileid_test.go  credit-runner  w-barb019d
 internal/combat/pure_test.go  credit-runner  andystage
+internal/combat/reach.go  credit-runner  ignorerace
 internal/combat/reach.go  live-agent  engagefix
 internal/combat/rotation.go  live-agent  palskills
 internal/combat/safetyrule.go  live-agent  barbsmelevers
