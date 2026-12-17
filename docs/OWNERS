@@ -183,6 +183,8 @@ cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3
 cmd/d2bot/play_test.go  credit-runner  cleanupmed
 cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
 cmd/d2bot/questwire.go  credit-runner  mercplayer
+cmd/d2bot/readywire.go  credit-runner  herostatwire
+cmd/d2bot/readywire_test.go  credit-runner  herostatwire
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
 cmd/d2bot/resource_test.go  credit-runner  stage2
