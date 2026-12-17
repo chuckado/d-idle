@@ -1,7 +1,7 @@
 ---
 id: TASK-1734
 title: 'monkite: kite and step-back rules assume monsters that can be out-walked'
-status: To Do
+status: In Progress
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:40:00Z'
@@ -21,6 +21,8 @@ owns:
   - "internal/combat/fight.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Kite, step back and curse retreat were already data-driven (RunnerGuard knob, monstats Run column, botthreat); this adds the same guard to the melee back-off (meleeGuard), which still walked away from runners. Ships ON under the existing RunnerGuard (default 1). Fleeing Fallen pace 50 is a runtime state, not table data: not covered. Earned signal: kite and back-off steps vs deaths to Zombie/Brute/Rogue packs."
+evidence: "go test -p 1 ./internal/combat ./internal/env; TestMeleeGuardHoldsAgainstRunners (Paladin default and Blizzard)"
 ---
 
 ## Description
@@ -31,6 +33,6 @@ KiteDistance 10, KiteRetreat 12 and the step back (fight.go:628) ignore that Zom
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The rule is implemented from data and a unit test covers it for two builds
-- [ ] #2 The card result says what is verified live and what is not
+- [x] #1 The rule is implemented from data and a unit test covers it for two builds
+- [x] #2 The card result says what is verified live and what is not
 <!-- AC:END -->

@@ -1251,6 +1251,11 @@ func (f *Fighter) meleeGuard(ctx context.Context, snap *d2.Snapshot, m *MeleePar
 	if !surrounded && !low {
 		return false, nil
 	}
+	// a runner (monstats Run column, data) closes on a walking hero: the back-off only gives free hits, like the kite and step back
+	if f.runnerClose(snap, p, 8) {
+		f.decision(st, "backoff", "held: a runner is close", "near", len(pts))
+		return false, nil
+	}
 	me := input.Point{X: p.X, Y: p.Y}
 	pt, ok := awayPoint(me, pts, hostileMissiles(snap), t.KiteRetreat, f.valid)
 	if !ok {
