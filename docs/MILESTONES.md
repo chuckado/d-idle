@@ -47,15 +47,15 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1078 | 455 | 20 | 2 | 485 | 0 | 116 | 42% | 2026-12-17 | 215 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
+| (none) no milestone | 1079 | 456 | 21 | 2 | 485 | 0 | 115 | 42% | 2026-12-17 | 204 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
 | m-19 Watch screen and UI | 223 | 147 | 2 | 0 | 63 | 0 | 11 | 66% | 2026-12-17 | 15 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74626 uicharsui |
 | m-14 Proving Ground and lab | 141 | 121 | 5 | 0 | 9 | 0 | 4 | 86% | 2026-12-16 | 14 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-16 Quests and navigation | 148 | 114 | 5 | 0 | 19 | 0 | 9 | 77% | 2026-12-16 | 14 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
 | m-23 Lab ops and tooling | 70 | 42 | 2 | 0 | 20 | 0 | 6 | 60% | 2026-12-16 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |
-| m-6 Combat loadout | 64 | 35 | 2 | 0 | 9 | 0 | 18 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
+| m-6 Combat loadout | 64 | 35 | 2 | 0 | 9 | 0 | 18 | 55% | 2026-12-15 | 64 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-10 Backlog and merge tooling | 101 | 72 | 3 | 0 | 18 | 0 | 8 | 71% | 2026-12-15 | 18 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74493 areavault-ci |
 | m-15 Town and economy | 70 | 52 | 0 | 0 | 7 | 0 | 7 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-21 Bot core and arbiter | 169 | 139 | 2 | 0 | 18 | 0 | 7 | 82% | 2026-12-14 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
+| m-21 Bot core and arbiter | 169 | 139 | 2 | 0 | 18 | 0 | 7 | 82% | 2026-12-14 | 18 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
 | m-26 Skill proof | 54 | 28 | 0 | 1 | 3 | 0 | 22 | 52% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 52 | 0 | 0 | 2 | 0 | 1 | 88% | 2026-12-13 | 14 | TASK-120 ghcrpublish |
 | m-8 Fork and upstream sync | 18 | 16 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-13 | 0 | TASK-74376 tyraellinux |

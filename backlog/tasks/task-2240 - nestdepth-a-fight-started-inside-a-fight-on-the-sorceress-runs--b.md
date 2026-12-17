@@ -1,11 +1,11 @@
 ---
 id: TASK-2240
 title: 'nestdepth: a fight started inside a fight on the Sorceress runs: bound the depth'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
-updated_date: '2026-12-05T20:00:00Z'
+updated_date: '2026-12-17 03:16'
 labels:
   - bot
   - bug
@@ -26,6 +26,7 @@ contracts: []
 partial: true
 partial_reason: "AC2 needs a d2why -detect replay of fresh Sorceress run logs (not available offline)"
 result: "Already delivered by the nestfight commits of 2026-12-05 (internal/combat/nest.go, nestguard_test.go): TestNestedFightDepthIsBounded (Paladin and Sorceress) shows at most one nested fight (depth 2 total, deliberate, V arena rows), a third level and any fight inside a retreat walk refused and counted; passes on the worker host. No code change here. AC2 (d2why -detect replay reports 0 nesting episodes) NOT verified: needs fresh Sorceress run logs, not live-verified; the card stays open for that replay."
+evidence: "go test -p 1 -run TestNestedFightDepthIsBounded|TestRetreatWalkDoesNotNestAFight ./internal/combat (Paladin and Sorceress); wiring: internal/combat/fight.go:208 enterFight, nest.go:30-45 nestedFight/refuseNested; commits ad3529785, 0b77bf498"
 ---
 
 ## Description

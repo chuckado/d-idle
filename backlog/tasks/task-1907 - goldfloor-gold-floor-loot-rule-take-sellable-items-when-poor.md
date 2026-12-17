@@ -17,7 +17,8 @@ no_milestone: "follows sololeveling research"
 branch: agent/goldfloor
 lane: later
 verified: U
-result: ""
+result: "merged, not verified live. internal/loot/goldfloor.go + goldfloor.json: the poor-mode gold line and the junk sell value rise per difficulty from data (Normal rows absent = the knobs loot.poorGoldBelow / loot.poorMinSell unchanged); Nightmare and Hell numbers are tagged U. Pack pressure: a sell pickup leaves FreeCellsKeep plus sellKeepExtra cells free. Tests live in internal/loot/poor_test.go (outside the card's owns list)."
+evidence: "internal/loot/poor_test.go TestGoldFloorPerDifficulty, TestGoldFloorJudgesByDifficulty (same junk item Drop in Normal, Sell in Nightmare at 600 gold), TestRecoverySellPickupUsesTheLastCells; shipped in 0a6b607f3 (townbuy)"
 owns:
   - "internal/loot/goldfloor.go"
   - "internal/loot/goldfloor_test.go"
@@ -33,7 +34,7 @@ Why: below a per difficulty gold floor SoloLeveling also picks up sellable items
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 same item judged differently below and above the floor
-- [ ] #2 pack pressure case keeps room for potions
-- [ ] #3 floor per difficulty from data
+- [x] #1 same item judged differently below and above the floor
+- [x] #2 pack pressure case keeps room for potions
+- [x] #3 floor per difficulty from data
 <!-- AC:END -->
