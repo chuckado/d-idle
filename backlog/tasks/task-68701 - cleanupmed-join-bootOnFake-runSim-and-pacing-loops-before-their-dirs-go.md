@@ -15,8 +15,8 @@ ordinal: 68501000
 card: "cleanupmed"
 branch: agent/cleanupmed
 lane: next
-verified: U
-evidence: "merged via queue #3011 (commit c59c48c, 2026-12-12); not verified live"
+verified: offline
+evidence: "merged via queue #3011 (commit c59c48c, 2026-12-12). Re-run on this checkout: go test -p 1 -count=1 -run TestStartRunJoinsBeforeTheDirsGo ./cmd/d2bot (ok, startrun_test.go:20) and -run TestPacingEndToEnd ./cmd/d2dview (ok, pacing_test.go:197). Offline; not verified live."
 owns:
   - "cmd/d2bot/d2dbackend_test.go"
   - "cmd/d2bot/main_test.go"
