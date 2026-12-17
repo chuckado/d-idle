@@ -10,6 +10,7 @@ labels:
   - docs
   - model-check
   - merged-not-verified
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 735000

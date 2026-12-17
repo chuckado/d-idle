@@ -11,6 +11,7 @@ updated_date: '2026-12-15T21:10:00Z'
 labels:
   - bot
   - chore
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 68700000

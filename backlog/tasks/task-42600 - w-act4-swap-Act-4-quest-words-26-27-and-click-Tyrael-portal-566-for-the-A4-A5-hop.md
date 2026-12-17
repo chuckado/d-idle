@@ -10,6 +10,7 @@ labels:
   - bot-fix
   - bot
   - unverified-live
+  - lane-bot
 dependencies: []
 priority: high
 ordinal: 4260000

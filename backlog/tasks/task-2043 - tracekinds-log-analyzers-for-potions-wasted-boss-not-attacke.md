@@ -12,6 +12,7 @@ labels:
   - ops
   - feature
   - merged-not-verified
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 802043

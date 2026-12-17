@@ -10,6 +10,7 @@ labels:
   - ops
   - chore
   - unverified-live
+  - lane-ship
 dependencies: []
 priority: medium
 ordinal: 735000

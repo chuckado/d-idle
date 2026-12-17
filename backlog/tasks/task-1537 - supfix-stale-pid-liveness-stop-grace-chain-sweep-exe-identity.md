@@ -10,6 +10,7 @@ labels:
   - bot
   - bug
   - merged-not-verified
+  - lane-ship
 dependencies: []
 priority: medium
 ordinal: 709000

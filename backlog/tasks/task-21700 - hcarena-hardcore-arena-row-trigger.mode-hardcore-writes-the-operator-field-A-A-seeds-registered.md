@@ -10,6 +10,7 @@ labels:
   - bot
   - feature
   - unverified-live
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 735000

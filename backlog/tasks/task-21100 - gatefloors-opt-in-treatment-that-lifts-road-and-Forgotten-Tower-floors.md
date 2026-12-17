@@ -10,6 +10,7 @@ labels:
   - ops
   - chore
   - unverified-live
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 735000
