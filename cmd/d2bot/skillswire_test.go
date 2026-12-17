@@ -40,8 +40,8 @@ func TestSkillsWireTabNames(t *testing.T) {
 		t.Errorf("sorceress trees: %+v", sor.Trees)
 	}
 	pal := skilltree.Build(tb, skilltree.Hero{ClassCode: "pal", ClassName: "Paladin"}, nil)
-	if len(pal.Trees) != 2 || pal.Trees[0].Name != "" || pal.Trees[1].Name != "Summoning Skills" {
-		t.Errorf("paladin page 1 must be withheld: %+v", pal.Trees)
+	if len(pal.Trees) != 2 || pal.Trees[0].Name != "Combat Skills" || pal.Trees[1].Name != "Summoning Skills" {
+		t.Errorf("paladin page 1 must be the override: %+v", pal.Trees)
 	}
 }
 
