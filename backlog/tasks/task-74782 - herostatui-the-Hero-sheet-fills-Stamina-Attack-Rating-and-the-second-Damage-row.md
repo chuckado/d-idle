@@ -21,18 +21,21 @@ verified: U
 owns:
   - "ui/lib/panels/hero_section.dart"
   - "ui/test"
+  - "ui/tools/wirecheck.py"
 exclusive: []
 contracts: []
+result: "merged, not verified live (fixture only; the bot fields are not on the wire yet; attackRating is raw stat 19, U against the game screen)"
+evidence: "flutter test (whole ui suite, 563 passed); dart format and flutter analyze clean on hero_section.dart and uiarthero3_test.dart; python3 -I ui/tools/wirecheck.py green"
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Third link: needs the api card (herostatapi). Remove the 'bot has none of them' comment in hero_section.dart. Real-art look on the lab Mac is the lead's, text verdict only.
+Third link: api card herostatapi (74781) is on main (docs/watch-api.md, section Hero stamina and attack rating). attackRating is the raw stat 19 without the dexterity share, U against the game screen. The bot fills the fields later (herostatwire 74797, herostatar 74796). Remove the 'bot has none of them' comment in hero_section.dart. Real-art look on the lab Mac is the lead's, text verdict only.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the empty boxes (stamina1/stamina2, both Attack Rating, damage2) draw values from the hero reply and stay empty when the field is absent; widget tests for both
-- [ ] #2 text placed like the other boxes (measured rects in heroSheetBoxes); only 'what the API sends' is shown, nothing invented
+- [x] #1 Stamina (stamina1/stamina2, current and max) and Attack Rating row 1 draw stats.stamina, stats.maxStamina, stats.attackRating from the hero reply and stay empty when a field is absent; Damage row 2 and Attack Rating row 2 stay empty (U, the api does not serve them); fixture ui/test/fixtures/hero.json carries the three fields; widget tests for present and absent
+- [x] #2 text placed like the other boxes (measured rects in heroSheetBoxes); only 'what the API sends' is shown, nothing invented
 <!-- AC:END -->
