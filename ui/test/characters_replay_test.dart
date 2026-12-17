@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:didle_ui/data/client.dart';
-import 'package:didle_ui/live/action_api.dart';
+import 'package:didle_ui/live/live_api.dart';
 import 'package:didle_ui/panels/characters.dart';
 import 'package:didle_ui/panels/section_bits.dart';
 import 'package:didle_ui/state/panel_models.dart';
@@ -48,32 +48,6 @@ Future<(Process, String)> replay(String scenario) async {
   throw StateError('replay.py did not start');
 }
 
-// HttpLiveApi.send writes its body chunked; replay.py reads Content-Length only (replay.py gap, not ours: the real Go server
-// takes chunked). This sends the same JSON with a length and parses the reply with the app's own ActionReply.parse.
-class LengthPost implements ActionApi {
-  LengthPost(this.base);
-  final String base;
-  @override
-  bool get hasToken => true;
-  @override
-  Future<ActionReply> send(String path, [Map<String, dynamic>? body]) async {
-    final c = HttpClient();
-    try {
-      final bytes = utf8.encode(jsonEncode(body ?? const {}));
-      final rq = await c.postUrl(Uri.parse('$base$path'));
-      rq.headers.contentType = ContentType.json;
-      rq.headers.set('Authorization', 'Bearer $tok');
-      rq.contentLength = bytes.length;
-      rq.add(bytes);
-      final rs = await rq.close();
-      final text = await utf8.decoder.bind(rs).join();
-      return ActionReply.parse(rs.statusCode, jsonDecode(text));
-    } finally {
-      c.close();
-    }
-  }
-}
-
 Finder btn(String label) => find.byWidgetPredicate(
   (w) => w is PanelButton && (w.semanticLabel ?? w.label) == label,
 );
@@ -89,6 +63,46 @@ Future<void> settle(WidgetTester t) async {
 }
 
 void main() {
+  test('replay.py reads a chunked and a Content-Length POST body', () async {
+    HttpOverrides.global = null;
+    final (p, base) = await replay('ok');
+    addTearDown(p.kill);
+    Future<String> post(bool chunked) async {
+      final c = HttpClient();
+      try {
+        final bytes = utf8.encode(
+          jsonEncode({
+            'name': chunked ? 'Chunky' : 'Lengthy',
+            'class': 'sorceress',
+          }),
+        );
+        final rq = await c.postUrl(Uri.parse('$base/api/characters'));
+        rq.headers.contentType = ContentType.json;
+        rq.headers.set('Authorization', 'Bearer $tok');
+        if (chunked) {
+          rq.headers.chunkedTransferEncoding = true;
+        } else {
+          rq.contentLength = bytes.length;
+        }
+        rq.add(bytes);
+        final rs = await rq.close();
+        return utf8.decoder.bind(rs).join();
+      } finally {
+        c.close();
+      }
+    }
+
+    // An empty body would answer 400 bad_name; a decoded one creates the character.
+    for (final chunked in [false, true]) {
+      final text = await post(chunked);
+      expect(
+        text,
+        contains('watch.characters.result/1'),
+        reason: 'chunked=$chunked: $text',
+      );
+    }
+  });
+
   for (final scenario in ['ok', 'refuse']) {
     group('replay.py scenario $scenario', () {
       late Process proc;
@@ -107,11 +121,12 @@ void main() {
         addTearDown(() => proc.kill());
         api = ApiClient(base, token: tok);
         addTearDown(api.close);
-        model = charactersModel(
-          api,
-          null,
-          actions: LengthPost(base),
-        ) as CharactersReadModel;
+        final live = HttpLiveApi(api, answerAddr: base);
+        addTearDown(
+          live.close,
+        ); // its keep-alive socket holds a 15 s idle timer
+        model =
+            charactersModel(api, null, actions: live) as CharactersReadModel;
         await tester.pumpWidget(
           TokenScope(
             tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),

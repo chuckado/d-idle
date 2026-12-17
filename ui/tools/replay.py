@@ -691,8 +691,22 @@ def make_handler(D, PORT, TOKEN, fx):
         def authed(self):
             return not TOKEN or self.headers.get("Authorization") == "Bearer " + TOKEN
 
+        def read_body(self):
+            # HttpLiveApi (dart:io) posts Transfer-Encoding: chunked; curl and the tests post Content-Length.
+            if "chunked" in (self.headers.get("Transfer-Encoding") or "").lower():
+                out = b""
+                while True:
+                    n = int((self.rfile.readline().split(b";")[0].strip()) or b"0", 16)
+                    if n == 0:
+                        while self.rfile.readline().strip():  # trailers, then the blank line
+                            pass
+                        return out
+                    out += self.rfile.read(n)
+                    self.rfile.readline()
+            return self.rfile.read(int(self.headers.get("Content-Length") or 0))
+
         def do_POST(self):
-            raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+            raw = self.read_body()
             if not self.authed():
                 return self.reply(401, b'{"ok":false,"code":"token","error":"unauthorized"}')
             if fx:
