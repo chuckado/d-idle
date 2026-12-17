@@ -13,6 +13,7 @@ labels:
   - d2d-vendor
   - fidelity
   - gate
+  - lane-bot
 milestone: m-2
 dependencies:
   - TASK-55

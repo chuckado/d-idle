@@ -8,6 +8,7 @@ created_date: '2026-11-26T03:57:00Z'
 labels:
   - bot
   - chore
+  - lane-bot
 milestone: m-16
 dependencies:
   - TASK-955

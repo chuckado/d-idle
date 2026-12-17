@@ -10,6 +10,7 @@ labels:
   - watch
   - feature
   - ladder
+  - lane-api
 dependencies:
   - TASK-2344
 priority: medium

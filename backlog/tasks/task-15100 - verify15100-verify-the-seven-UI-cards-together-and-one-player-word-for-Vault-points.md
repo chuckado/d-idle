@@ -10,6 +10,7 @@ labels:
   - watch
   - chore
   - merged-not-verified
+  - lane-api
 dependencies: []
 priority: medium
 ordinal: 735000

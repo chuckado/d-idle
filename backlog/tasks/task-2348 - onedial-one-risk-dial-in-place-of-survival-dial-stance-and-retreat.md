@@ -9,6 +9,7 @@ updated_date: '2026-12-05T21:00:00Z'
 labels:
   - bot
   - feature
+  - lane-bot
 dependencies:
   - TASK-2347
 priority: medium
