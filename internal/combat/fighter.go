@@ -72,11 +72,12 @@ type Fighter struct {
 	snapFn  func() (*d2.Snapshot, error)
 	gridFn  func(*d2.Snapshot) (panel.Grid, error) // tests; nil = the data tables
 	sight   func(a, b input.Point) bool            // tests; nil = Sighter or the collision grid
-	ignores map[uint32]ignoreRec
-	commit  commitState // target commitment and requeues (commit.go)
+	ignores map[uint32]ignoreRec                   // guarded by imu
+	commit  commitState                            // target commitment and requeues (commit.go)
 	rng     *rand.Rand
 
 	keys          map[int]string                // skill id -> verified F-key
+	imu           sync.RWMutex                  // guards ignores: IsIgnored runs on the ether goroutine, the fight loop writes (reach.go)
 	dmu           sync.Mutex                    // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
 	board         atomic.Bool                   // a board boss run is running (SetBoard): a boss kill line says path=board
 	staged        atomic.Bool                   // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)

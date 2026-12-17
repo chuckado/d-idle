@@ -17,10 +17,9 @@ no_milestone: "bot crash fix"
 lane: next
 fixes: main-red
 verified: U
-branch: agent/lab-cards-2026-12-17b
-result: "card only: the fix is not written yet (lane-bot makes it on its own branch); the crash was seen live on the 2026-12-17 earned drain, not verified fixed"
-partial: true
-partial_reason: "card filed by lane-lab for the bot lane; the box is open until the fix and its race test merge"
+branch: agent/ignorerace
+result: "merged, not verified live: Fighter.ignores guarded by imu RWMutex; race test two builds"
+evidence: "TestIgnoreRaceReadersVsWriters fails under go test -race before the fix, passes after; nice -n 19 go vet ./internal/combat; GOOS=windows go vet ./internal/combat; go test -count=1 -p 1 ./internal/combat ok (2 skips, pre-existing)"
 owns:
   - "internal/combat/reach.go"
   - "internal/combat/fight.go"
@@ -38,5 +37,5 @@ Observed live on the earned drain of 2026-12-17, tip a3f2e9006 (portalearly #349
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Fighter.ignores is no longer read or written without synchronisation: IsIgnored (called from the ether goroutine via fighterAdapter.IsIgnored and bot.hostileNear) and ignore/Clear (fight loop) are safe under go test -race, with a test that runs IsIgnored against ignore and Clear concurrently for two builds (the default Sorceress and a Paladin), failing before the fix and passing with -race after
+- [x] #1 Fighter.ignores is no longer read or written without synchronisation: IsIgnored (called from the ether goroutine via fighterAdapter.IsIgnored and bot.hostileNear) and ignore/Clear (fight loop) are safe under go test -race, with a test that runs IsIgnored against ignore and Clear concurrently for two builds (the default Sorceress and a Paladin), failing before the fix and passing with -race after
 <!-- AC:END -->

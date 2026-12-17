@@ -528,7 +528,10 @@ func (f *Fighter) ignoredReport(snap *d2.Snapshot, st *fightState, sp fightSpec)
 		return out
 	}
 	for _, h := range Hostiles(snap, f.hostileCtx(snap.Player)) {
-		if r, ok := f.ignores[h.Unit.ID]; ok && !have[h.Unit.ID] && f.now().Before(r.until) && f.inRange(h, sp, snap.Player) {
+		f.imu.RLock()
+		r, ok := f.ignores[h.Unit.ID]
+		f.imu.RUnlock()
+		if ok && !have[h.Unit.ID] && f.now().Before(r.until) && f.inRange(h, sp, snap.Player) {
 			out = append(out, r.Ignored)
 		}
 	}
