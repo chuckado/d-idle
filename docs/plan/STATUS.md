@@ -273,6 +273,7 @@
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | herostatwire | in-progress | - | `cmd/d2bot/readywire.go`<br>`cmd/d2bot/readywire_test.go` | - |
+| packshadow | proposed | - | `internal/town/planshadow.go`<br>`internal/town/planshadow_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -330,6 +331,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7b94efbba 12-17 00:33 `Merge agent/packshadow: Merge branch 'main' into packshadow` (packshadow)
+- 327c71661 12-17 00:31 `Merge branch 'main' into packshadow` (-)
 - 7b2e72003 12-17 00:31 `Merge agent/ladderrwnote: Merge branch 'main' into ladderrwnote` (ladderrwnote)
 - c61462660 12-17 00:29 `Merge branch 'main' into ladderrwnote` (-)
 - 06d4c8a4a 12-17 00:23 `Merge agent/dlreviewafter: dlreviewafter: review_after trigger for dark rows that need an earned run` (dlreviewafter)
@@ -338,6 +341,4 @@
 - f7fda0bd7 12-17 00:18 `Merge branch 'main' into herostatui` (-)
 - e564f5eb8 12-17 00:18 `Merge branch 'main' into herostatwire` (-)
 - 08a18a6ab 12-16 23:59 `Merge origin/main into herostatwire` (-)
-- e0e3800ee 12-16 23:58 `Merge agent/dlnodates: Merge branch 'main' into dlnodates` (dlnodates)
-- 8708de799 12-16 23:58 `Merge agent/monkite: Merge branch 'main' into monkite` (monkite)
 <!-- statusgen:end -->
