@@ -1,5 +1,7 @@
 # Character screen boxes at 800x600 (2026-12-17)
 
+> status: the A y column of this doc is wrong (A had been derived from the 800x600 capture minus a guessed picture y offset of 50). The authoritative values are the V constants in `ui/lib/panels/hero_section.dart` (measured directly in the served 320x432 panel-char picture, +-1 px, by the ui lane, commit d1226a79d on agent/uiarthero4, now on main); see "Correction (2026-12-17)" below.
+
 Card: TASK-74701 (charboxes). Consumer: uiarthero3 (lane-ui). Numbers only: no image, crop or Blizzard asset is in the repo. Measured offline, with no game start, from the existing capture `panel_c.png` (Paladin level 1, left set, 800x600) with `town.png` as the panel-free reference, both in `~/.cache/d2lab/2026-12-16/panelcapture/` (method and capture notes: `docs/probes/panelcapture-2026-12-16.md`). Tags: V measured from the image with the stated accuracy, U unverified or an estimate.
 
 ## Method (V)
@@ -70,3 +72,26 @@ Card: TASK-74701 (charboxes). Consumer: uiarthero3 (lane-ui). Numbers only: no i
 - Fonts and colours (glyph shapes are the game's; no font file here).
 - Stat-point button and its hover state; the right side set (inventory) not read here.
 - Picture y offset inside the frame: U (see above). A capture with the panel of another class or higher level would not change the box rectangles (U).
+
+## Correction (2026-12-17)
+
+Source: ui lane probe (numbers only, read from the served 320x432 panel-char picture, +-1 px), constants in `ui/lib/panels/hero_section.dart` at d1226a79d. Tag V. The measured A y is higher (smaller y) than the doc's.
+
+| Row | Doc A y | Measured A y | Delta |
+|---|---|---|---|
+| Name / class | 18 | 8 | 10 |
+| Level / Experience / Next Level | 39 | 30 | 9 |
+| Strength | 89 | 82 | 7 |
+| Damage rows | 89, 111 | 81, 105 | 8 and 6 |
+| Dexterity | 150 | 144 | 6 |
+| Attack Rating rows | 150, 173 | 143, 167 | 7 and 6 |
+| Defense | 197 | 191 | 6 |
+| Vitality | 235 | 230 | 5 |
+| Stamina | 234 | 229 | 5 |
+| Life | 257 | 253 | 4 |
+| Energy / Mana | 294 | 291 | 3 |
+| Resists | 333, 356, 379, 402 | 330, 354, 378, 402 | 3, 2, 1, 0 |
+
+Widths, heights and x match the doc and are unchanged (V).
+
+The "picture y offset 50" was a guess, and B minus 50 does not hold uniformly: the error shrinks downward (10 at the top, 0 at the last resist row). The B column may therefore carry a scale or offset error (U). A corrected B column needs a new capture and is a later card.
