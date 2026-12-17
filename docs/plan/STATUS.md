@@ -112,7 +112,7 @@
 | act2threat | proposed | - | `internal/combat/threat.go`<br>`internal/combat/act2threat_test.go`<br>`internal/combat/evidence_test.go`<br>`internal/combat/mercfield_test.go` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
-| potpack | in-progress | - | `internal/env/tuning_loot.go`<br>`docs/probes/potpack-2026-12.md`<br>`internal/loot/loot.go`<br>`internal/loot/potionplan.go`<br>`internal/env/packstock_test.go`<br>`internal/loot/lootskip_test.go` | - |
+| potpack | queued | - | `internal/env/tuning_loot.go`<br>`docs/probes/potpack-2026-12.md`<br>`internal/loot/loot.go`<br>`internal/loot/potionplan.go`<br>`internal/env/packstock_test.go`<br>`internal/loot/lootskip_test.go` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
@@ -272,6 +272,7 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
+| dlownerrows | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -329,14 +330,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- e0e3800ee 12-16 23:58 `Merge agent/dlnodates: Merge branch 'main' into dlnodates` (dlnodates)
-- 8708de799 12-16 23:58 `Merge agent/monkite: Merge branch 'main' into monkite` (monkite)
-- 4264ca6f2 12-16 23:56 `Merge branch 'main' into dlnodates` (-)
-- 817502f81 12-16 23:56 `Merge branch 'main' into monkite` (-)
-- 5844cbbbd 12-16 23:51 `Merge origin/main into agent/dlnodates (ladderRunewords is default-on: no review_by)` (-)
-- 093dea35f 12-16 23:50 `Merge agent/herostatapi: Merge branch 'main' into herostatapi` (herostatapi)
-- e098cfb3c 12-16 23:49 `Merge branch 'main' into herostatapi` (-)
-- f53de6f9d 12-16 23:42 `Merge agent/potpack: Merge branch 'main' into potpack` (potpack)
-- 10b9c2b08 12-16 23:41 `Merge branch 'main' into potpack` (-)
-- 27bb4a8f6 12-16 23:35 `Merge origin/main into monkite` (-)
+- 7b94efbba 12-17 00:33 `Merge agent/packshadow: Merge branch 'main' into packshadow` (packshadow)
+- 327c71661 12-17 00:31 `Merge branch 'main' into packshadow` (-)
+- 7b2e72003 12-17 00:31 `Merge agent/ladderrwnote: Merge branch 'main' into ladderrwnote` (ladderrwnote)
+- c61462660 12-17 00:29 `Merge branch 'main' into ladderrwnote` (-)
+- 06d4c8a4a 12-17 00:23 `Merge agent/dlreviewafter: dlreviewafter: review_after trigger for dark rows that need an earned run` (dlreviewafter)
+- 9081e3926 12-17 00:23 `Merge agent/herostatui: Merge branch 'main' into herostatui` (herostatui)
+- ff39af557 12-17 00:23 `Merge agent/herostatwire: Merge branch 'main' into herostatwire` (herostatwire)
+- f7fda0bd7 12-17 00:18 `Merge branch 'main' into herostatui` (-)
+- e564f5eb8 12-17 00:18 `Merge branch 'main' into herostatwire` (-)
+- 08a18a6ab 12-16 23:59 `Merge origin/main into herostatwire` (-)
 <!-- statusgen:end -->

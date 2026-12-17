@@ -36,6 +36,7 @@ def main(argv=None):
     ap.add_argument("--ledger", default=L.default_source(ROOT))
     ap.add_argument("--state", default=L.default_state(), help='runtime state file of the flip tool ("" = git only)')
     ap.add_argument("--today", default=None)
+    ap.add_argument("--events", default=os.environ.get("DARKLAUNCH_EVENTS"), help="JSON map {event: YYYY-MM-DD} of review events")
     ap.add_argument("--all", action="store_true")
     a = ap.parse_args(argv)
     today = L.parse_date(a.today) if a.today else C.utc_today()
@@ -47,6 +48,10 @@ def main(argv=None):
     bd = [it["name"] for it in items if it["status"] == "by_design"]
     lag = [it["name"] for it, d in zip(items, L.load_design(a.ledger)) if it["status"] == "enabled" and d["status"] != "enabled"]
     print(f"{len(rs)} item(s), {sum(1 for r in rs if 'OVERDUE' in r[5])} overdue")
+    jn, jw = C.review_notes(items, today, L.load_events(a.events))
+    print(f"judgeable now (review_after happened): {', '.join(jn) or 'none'}")
+    if jw:
+        print(f"waiting on review_after: {', '.join(jw)}")
     print(f"by design (not counted): {', '.join(bd) or 'none'}")
     if lag:
         print(f"closed clean but still dark in git ({len(lag)}): {L.status_line('enabled', lag)}")

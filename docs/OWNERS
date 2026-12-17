@@ -402,7 +402,6 @@ docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/probes/palskills-2026-12.md  live-agent  palskills
 docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
-docs/probes/potpack-2026-12.md  credit-runner  potpack
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/road-guard-catacombs-2026-12-11.md  credit-runner  roadguard
@@ -736,7 +735,6 @@ internal/delivery/rotation.go  live-agent  palskills
 internal/didleupdate/  credit-runner  uiextract
 internal/effcfg/  credit-runner  shipdigest
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
-internal/env/packstock_test.go  credit-runner  potpack
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
@@ -745,7 +743,6 @@ internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_combat.go  pro-runner  monkite
 internal/env/tuning_leveler.go  live-agent  slgear
-internal/env/tuning_loot.go  credit-runner  potpack
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
@@ -779,9 +776,6 @@ internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/leveler/score.go  live-agent  slgear
 internal/leveler/shop.go  live-agent  slgear
 internal/levelplan/levelplan.go  live-agent  sorcfields
-internal/loot/loot.go  credit-runner  potpack
-internal/loot/lootskip_test.go  credit-runner  potpack
-internal/loot/potionplan.go  credit-runner  potpack
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/merc/gear_test.go  credit-runner  andystage

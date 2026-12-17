@@ -49,7 +49,11 @@ func (t *Town) planCount(s *d2.Snapshot, plan ChorePlan) (supply.Plan, supply.Co
 	c := t.supplyCount(s)
 	c.Purse, c.Stash, c.StashKnown = p.Gold, p.StashGold, p.StashGold > 0
 	c.PortalCharges, c.HasTome = t.scrollCount(s, "tsc", "tbk")
-	pl, err := solveShadow(p.Class, t.build, t.plan(p), belt.Slots(t.e.Data, s.Inventory), c, plan, &t.e.Tune.Loot, &t.e.Tune.Resource)
+	code := ""
+	if cl := t.e.Data.ClassByName(p.Class.String()); cl != nil {
+		code = cl.Code // the class code comes from the data tables; an unknown class gets the default pack stock row
+	}
+	pl, err := solveShadowAt(p.Class, code, p.Level, t.build, t.plan(p), belt.Slots(t.e.Data, s.Inventory), c, plan, &t.e.Tune.Loot, &t.e.Tune.Resource)
 	return pl, c, err
 }
 
@@ -78,8 +82,15 @@ func (t *Town) PlanView() supply.View {
 // and the Andariel chunk parked on a kit it could not carry).
 const kitPackReserve = 2
 
-// solveShadow is planOf without the snapshot reads, so it runs on any class and band without the game tables.
+// solveShadow solves with the default pack stock row (no class code), the two potion buffer knobs.
 func solveShadow(class d2.Class, build string, band belt.Band, slots int, c supply.Count, plan ChorePlan, lt *env.LootTuning, r *env.ResourceTuning) (supply.Plan, error) {
+	return solveShadowAt(class, "", 0, build, band, slots, c, plan, lt, r)
+}
+
+// solveShadowAt is planOf without the snapshot reads, so it runs on any class and band without the game tables. The pack
+// potion stock is the class and level row (env.LootTuning.PackStock), as the looter's pickup buffer reads it.
+func solveShadowAt(class d2.Class, classCode string, level int, build string, band belt.Band, slots int, c supply.Count, plan ChorePlan, lt *env.LootTuning, r *env.ResourceTuning) (supply.Plan, error) {
+	packHP, packMP := lt.PackStock(classCode, level)
 	capHP, capMP := band.Capacity(belt.HP, slots), band.Capacity(belt.MP, slots)
 	need := resource.ManaNeedFor(class, build)
 	if capMP == 0 {
@@ -88,8 +99,8 @@ func solveShadow(class d2.Class, build string, band belt.Band, slots int, c supp
 	in := supply.Inputs{
 		ManaNeed:   need,
 		BeltSlots:  slots,
-		Capacity:   map[supply.Line]int{supply.Healing: capHP + min(lt.PotionBuffer, kitPackReserve), supply.Mana: capMP + lt.PotionBufferMana},
-		BaseTarget: map[supply.Line]int{supply.Healing: capHP + lt.PotionBuffer, supply.Mana: capMP + lt.PotionBufferMana},
+		Capacity:   map[supply.Line]int{supply.Healing: capHP + min(packHP, kitPackReserve), supply.Mana: capMP + packMP},
+		BaseTarget: map[supply.Line]int{supply.Healing: capHP + packHP, supply.Mana: capMP + packMP},
 	}
 	profile := plan.Profile
 	if profile == "" {
