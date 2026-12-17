@@ -1,0 +1,6 @@
+{
+  "note": "Life lines by clvl band and difficulty (card bandhealth, prior art doc 3.2). A field of 0 keeps the combat.* knob, so the default row (every level, every difficulty) changes nothing: today's values are DrinkLifePct 55, DrinkRejuvPct 35, ChickenPct 25, ChickenHellPct 30, PortalEarlyPct 40. A row with a named difficulty beats the default row; bands of equal specificity must not overlap. No other row yet: adding rows is a later card after the arena A/B.",
+  "rows": [
+    {"name": "default", "minLevel": 1, "maxLevel": 99, "difficulty": "any"}
+  ]
+}

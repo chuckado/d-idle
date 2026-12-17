@@ -15,8 +15,8 @@ card: "uigo2"
 no_milestone: "follow-up of uigo: Finder launch needs the address"
 branch: agent/uigo2
 lane: next
-verified: U
-evidence: "merged via queue #3189 (commit c6abfcc, 2026-12-13); not verified live"
+verified: offline
+evidence: "merged via queue #3189 (commit c6abfcc, 2026-12-13). publishUIAddr and its clean-exit removal: cmd/didlebundle/uiaddr.go:51-62; go test -p 1 -count=1 -run TestPublishUIAddr ./cmd/didlebundle passes (uiaddr_test.go:11, per OS path). Not run with the real app."
 owns:
   - "cmd/didlebundle/uiaddr.go"
   - "cmd/didlebundle/uiaddr_test.go"
