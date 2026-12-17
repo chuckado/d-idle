@@ -10,7 +10,8 @@ labels:
   - bot
   - bot-fix
   - lane-bot
-dependencies: []
+dependencies:
+  - TASK-1871
 priority: medium
 ordinal: 739000
 card: "durielaura"

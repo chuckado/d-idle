@@ -10,7 +10,12 @@ labels:
   - bot
   - feature
   - lane-bot
-dependencies: []
+dependencies:
+  - TASK-2251
+  - TASK-2252
+  - TASK-2253
+  - TASK-2254
+  - TASK-2256
 priority: high
 ordinal: 2430000
 card: "stage2"

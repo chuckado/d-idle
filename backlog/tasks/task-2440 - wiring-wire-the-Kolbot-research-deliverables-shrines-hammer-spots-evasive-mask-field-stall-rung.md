@@ -10,7 +10,11 @@ labels:
   - feature
   - lane-bot
 milestone: m-16
-dependencies: []
+dependencies:
+  - TASK-2028
+  - TASK-2025
+  - TASK-1910
+  - TASK-2030
 priority: high
 ordinal: 2440000
 card: "wiredeliv"

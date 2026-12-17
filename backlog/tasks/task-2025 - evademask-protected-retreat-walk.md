@@ -10,7 +10,8 @@ labels:
   - bot-fix
   - lane-bot
 milestone: m-21
-dependencies: []
+dependencies:
+  - TASK-1891
 priority: medium
 ordinal: 2025000
 card: "evademask"
