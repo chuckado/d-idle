@@ -15,7 +15,7 @@ dependencies:
 priority: medium
 ordinal: 68943000
 card: "herostatui"
-branch: agent/herostatcards
+branch: agent/herostatui
 lane: next
 verified: U
 owns:

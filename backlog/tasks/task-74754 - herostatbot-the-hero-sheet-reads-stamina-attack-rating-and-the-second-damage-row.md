@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 68941000
 card: "herostatbot"
-branch: agent/herostatcards
+branch: agent/herostatbot
 lane: next
 verified: U
 owns:
