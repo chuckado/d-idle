@@ -1,10 +1,13 @@
 ---
 id: TASK-74803
-title: 'nightdoc: write the per-seed table of the 2026-12-17 earned drain (docs/probes/night-2026-12-17.md)'
-status: Proposed
+title: >-
+  nightdoc: write the per-seed table of the 2026-12-17 earned drain
+  (docs/probes/night-2026-12-17.md)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T09:51:00Z'
+updated_date: '2026-12-17T10:16:00Z'
 labels:
   - docs
   - research
