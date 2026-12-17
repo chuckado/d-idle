@@ -15,9 +15,9 @@ ordinal: 68743000
 card: "uiwindow"
 branch: agent/uiwindow
 lane: next
-verified: V
+verified: live
 partial: true
-partial_reason: "Fullscreen of the live view and Tab/Enter in the real window not driven (window not active, no Accessibility); covered by widget tests"
+partial_reason: "AC3 not fully met: fullscreen of the live view and Tab/Enter in the real window not driven (window not active, no Accessibility); covered by widget tests"
 result: "Verified live on the lab Mac (no game): ad hoc app and dmg build and verify (mac.sh cleared of CI for the local sign), all nine sections shot at 1280 and 800, gates.sh PASS (idle CPU 0.1 to 0.7 %, RSS 131 to 144 MB), both failed-connection banners, resize, recorded real-bot replies in the window. Fixed: Live, Hero, Characters, Orders scroll in a small window. Not verified: fullscreen, keyboard in the window. Doc: docs/probes/ui-window-run-2026-12-13.md"
 controls: "free: window run on the lab Mac, no game, no bot; fixture and recorded-reply servers"
 owns:
@@ -31,6 +31,7 @@ owns:
   - "ui/macos/Runner/MainFlutterWindow.swift"
 exclusive: []
 contracts: []
+evidence: "docs/probes/ui-window-run-2026-12-13.md and the screenshots in docs/ui/window-rc/ (every section at 1280 and 800, banners, resize). Fullscreen and Tab/Enter in the real window not driven (window not active, no Accessibility); covered by widget tests only."
 ---
 
 ## Description

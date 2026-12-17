@@ -59,7 +59,7 @@ owns:
   - "tools/uishots/livecheck.py"
 exclusive: []
 contracts: []
-evidence: "go vet + go test -p 1 ./internal/watch ./tools/uishots on the worker host at nice 19: ok. tools/uishots/livecheck.py against uishots serve: ok at 390 and 1280 px (no question text, Now line, four counters, Why feed, no control under 44 px except the zone map node rows). Pictures in the local audit cache, before and after (not committed)."
+evidence: "go vet + go test -p 1 ./internal/watch ./tools/uishots on the worker host at nice 19: ok. tools/uishots/livecheck.py against uishots serve: ok at 390 and 1280 px (no question text, Now line, four counters, Why feed, no control under 44 px except the zone map node rows). Pictures in the local audit cache, before and after (not committed). | Verify batch 3 (api-verify-20261217c, 2026-12-16): offline-proven on main: TestGlanceGoldens, TestGlancePanelDOMGoldens, TestCountersPanelRules, TestGlancePanelsFollowTheContract, assetbudget_test.go (watch.html budget since raised again to 184000 by uijourney); go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ok. Still needs: livecheck.py at 390 and 1280 px: counter row, Now line, Why feed in both modes, 44 px controls (zone map nodes excepted)."
 result: "Live shows statements only (ADR 0034): needs-you is 'What the hero sees' with no buttons, questions, proposals and quest offers left out, a broken weapon reads 'the hero repairs it itself on the next town visit'; the count pill is a link to Return ('N notes'); the statusline popover drops the Risk row; the tour text no longer says questions take a while. New panels/counters holds the Now line, the counter row (session time, town trips, close calls, deaths) and the Why feed, first in the Orders tab on a phone and at the top of the rail on a wide window. Orders buttons, the log rows, d-btn sm and the phone tab bar are 44 px. Asset budget raised 180000 to 182000 (new panel, reason in assetbudget_test.go). NOT done / U: the Why feed is the first item of the default Orders tab, under the picture, not above the picture (needs a new phone slot in layout.js/shell, not in this card's files); close calls are expeditions with a recorded close call (no bot counter); the backend still sends the repair and proposal needs (the page hides them, the backend should stop); zone map node rows (22 px) and the Tour and Help buttons keep their size only where another card owns them; repair feed line 'Repaired your weapon' needs a backend event; no screen-reader pass."
 ---
 
@@ -72,8 +72,8 @@ Why: the Live page still showed live questions, no counter row and no Now line, 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 No question or verdict text on Live; statements only
-- [x] #2 Counter row, Now line and Why feed present in both modes
-- [x] #3 Controls at least 44 px (zone map nodes excepted, named in result); rendered check, node and Go tests pass
+- [ ] #2 Counter row, Now line and Why feed present in both modes
+- [ ] #3 Controls at least 44 px (zone map nodes excepted, named in result); rendered check, node and Go tests pass
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

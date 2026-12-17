@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 lane: parked
 lane_note: "status Deferred (no result line)"
+result: "Not delivered; the two boxes were unticked because no code backs them. The card owns internal/watch/funwire.go, which only mounts the readiness route (funwire.go:145-146 field, :774-775 handler); no Strict/Balanced/Bold readiness policy row or knob exists in internal/ or data/. The nearest thing is a different dial in data/questboard/readiness.json:3-7 (cautious/balanced/bold, defaultDial balanced). Parked (Deferred) until a Nightmare character exists. Not verified live."
 ---
 
 ## Description
@@ -36,8 +37,8 @@ Source: docs/research/player-power.md Part 3.4 (TASK-214 follow-up). Player-chos
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 "Readiness strictness" policy row with per-class knob values; default changes nothing
-- [x] #2 Build flexibility: checks, floors and boss rows are data (per class and difficulty), no class or skill literal in Go; tests run with Paladin and Sorceress; an unknown class or table is an error naming it
+- [ ] #1 "Readiness strictness" policy row with per-class knob values; default changes nothing
+- [ ] #2 Build flexibility: checks, floors and boss rows are data (per class and difficulty), no class or skill literal in Go; tests run with Paladin and Sorceress; an unknown class or table is an error naming it
 <!-- AC:END -->
 
 ## Implementation Notes

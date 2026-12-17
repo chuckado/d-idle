@@ -19,7 +19,7 @@ wireframe: "n/a"
 no_milestone: "stacked on agent/uisetupplan (#2452)"
 branch: agent/ordercreate17500
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/charsel/plan.go"
   - "internal/charsel/charsel_test.go"
@@ -30,8 +30,8 @@ owns:
   - "tools/uishots/setupcheck.py"
   - "backlog/tasks/task-17050 - uisetupplan-the-plan-step-of-Setup-first-plan-preselected-plan-facts-folded-community-orders.md"
   - "backlog/tasks/task-17500 - ordercreate-a-new-hero-picked-with-a-community-order-starts-on-that-order-not-the-build-default.md"
-evidence: "go vet and go test -p 1 ./internal/charsel ./internal/watch at nice 19 on the worker"
-result: "POST /api/characters plan accepts an order id (a plan table of the chosen class) next to a build id; RecordPlan locks that table. Wrong-class and unknown ids are a 400 naming the id and class. Setup JS posts o.id (one-line change in card uisetupplan's file). Not verified live."
+evidence: "go vet ./internal/charsel ./internal/watch; go test -p 1 -count=1 -run TestCreateWithPlan ./internal/charsel: PASS (Paladin, Sorceress, Necromancer, order ids and rejections); go test -p 1 -count=1 -run TestCharactersPlanStepWords ./internal/watch: PASS (asserts 'post: o.id,')"
+result: "Verified offline on main 2026-12-17: charsel.Create accepts a build id or an order id (plan table of the chosen class) and locks that table; a wrong-class or unknown id is bad_plan naming id and class; characters.js posts o.id for a community order (pickPost). Not run against a live Setup flow."
 exclusive: []
 contracts: []
 ---

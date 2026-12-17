@@ -667,6 +667,8 @@ internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/mercfield_test.go  credit-runner  andystage
 internal/combat/mercfield_test.go  pro-runner  act2threat
 internal/combat/necro.go  live-agent  palskills
+internal/combat/nestguard.go  credit-runner  nestdepth
+internal/combat/nestguard_test.go  credit-runner  nestdepth
 internal/combat/palprobe_test.go  live-agent  engagefix
 internal/combat/pinfight.go  credit-runner  pinfight
 internal/combat/pinfight_test.go  credit-runner  pinfight

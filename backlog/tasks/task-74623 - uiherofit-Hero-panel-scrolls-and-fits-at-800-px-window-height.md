@@ -1,10 +1,11 @@
 ---
 id: TASK-74623
 title: 'uiherofit: Hero panel scrolls and fits at 800 px window height'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:48:00Z'
+updated_date: '2026-12-17T03:55:00Z'
 labels:
   - watch
   - bug
