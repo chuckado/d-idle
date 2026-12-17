@@ -2172,6 +2172,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - dlownerrows: owner-owned dark rows monthly with default_if_silent keep (TASK-74794, merged 2026-12-17, acceptance 2 of 2): merged; not verified live (offline tests only) <!--sg:agent/dlownerrows-->
 - herostatar: the hero sheet''s Attack Rating as derived (stat 19 + dex share, then the percent bonus stat 119), tagged U against the screen (TASK-74796, merged 2026-12-17, acceptance 2 of 2): merged, not verified live. Owns widened, approved by the coordinator 2026-12-16 (catalog.go: ToHitFactor forward on dataCatalog). The Hero screen's Attack Rating may differ from the game's C screen until the lab comparison (lab-live-boxes list): Hero screen ... <!--sg:agent/herostatar-->
 - dlgradcards: dark-launch part 3 cards (TASK-74801, merged 2026-12-17, acceptance 1 of 1): 2 cards cut (dlgradbot, dlgradship); merged, nothing to verify live <!--sg:agent/dlgradcards-->
+- charboxfix: correct the A y column of the Character screen box doc (TASK-74710, merged 2026-12-17, acceptance 1 of 1): docs only, not verified live; numbers come from the ui lane's measurement (hero_section.dart at d1226a79d) <!--sg:agent/lab-cards-2026-12-17-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
