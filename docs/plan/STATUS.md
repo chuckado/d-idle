@@ -103,6 +103,7 @@
 | necroarena | in-progress | - | `data/seeds/heldout.json`<br>`docs/probes/necromancer-compare-2026-12-05.md`<br>`docs/probes/necromancer-arena-2026-12.md` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
+| monkite | in-progress | - | `internal/env/tuning_combat.go`<br>`internal/combat/fight.go` | - |
 | roadmanasupply | in-progress | - | `docs/research/roadmanasupply.md` | - |
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
@@ -328,14 +329,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8708de799 12-16 23:58 `Merge agent/monkite: Merge branch 'main' into monkite` (monkite)
+- 817502f81 12-16 23:56 `Merge branch 'main' into monkite` (-)
 - 093dea35f 12-16 23:50 `Merge agent/herostatapi: Merge branch 'main' into herostatapi` (herostatapi)
 - e098cfb3c 12-16 23:49 `Merge branch 'main' into herostatapi` (-)
 - f53de6f9d 12-16 23:42 `Merge agent/potpack: Merge branch 'main' into potpack` (potpack)
 - 10b9c2b08 12-16 23:41 `Merge branch 'main' into potpack` (-)
+- 27bb4a8f6 12-16 23:35 `Merge origin/main into monkite` (-)
 - 6d513c1f1 12-16 23:30 `Merge agent/herostatbot: Merge branch 'main' into herostatbot` (herostatbot)
 - c12da64bc 12-16 23:29 `Merge agent/ladderrw: Merge branch 'main' into ladderrw` (ladderrw)
 - b8ebd7449 12-16 23:28 `Merge branch 'main' into herostatbot` (-)
-- 47183043d 12-16 23:28 `Merge branch 'main' into ladderrw` (-)
-- 810e8b5a3 12-16 23:21 `Merge branch 'main' into potpack` (-)
-- a9c9979b2 12-16 23:07 `Merge branch 'main' into herostatbot` (-)
 <!-- statusgen:end -->

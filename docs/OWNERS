@@ -656,6 +656,7 @@ internal/combat/fight.go  credit-runner  navstall
 internal/combat/fight.go  credit-runner  wiredeliv
 internal/combat/fight.go  live-agent  engagefix
 internal/combat/fight.go  live-agent  palskills
+internal/combat/fight.go  pro-runner  monkite
 internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
 internal/combat/fighter.go  live-agent  engagefix
@@ -740,6 +741,7 @@ internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  antidotestack
+internal/env/tuning_combat.go  pro-runner  monkite
 internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  mercplayer
