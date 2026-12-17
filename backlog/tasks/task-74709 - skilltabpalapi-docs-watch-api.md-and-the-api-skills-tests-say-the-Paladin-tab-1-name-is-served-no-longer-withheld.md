@@ -20,14 +20,14 @@ ordinal: 68931000
 card: "skilltabpalapi"
 branch: agent/skilltabpalapi
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/watch-api.md"
   - "internal/watch"
 exclusive: []
 contracts: []
 result: "merged, not verified live. watch-api.md says trees[].name is served for every page the tables or override rows name; TestSkillsTabCarriesOverrideName proves the Paladin page 1 override name (and sor table name) through /api/skills; no wire change."
-evidence: "go test -p 1 ./internal/watch ./internal/skilltree; python3 -I ui/tools/wirecheck.py (14 pinned, 0 unpinned)"
+evidence: "go test -p 1 ./internal/watch ./internal/skilltree; python3 -I ui/tools/wirecheck.py (14 pinned, 0 unpinned) ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
 ---
 
 ## Description

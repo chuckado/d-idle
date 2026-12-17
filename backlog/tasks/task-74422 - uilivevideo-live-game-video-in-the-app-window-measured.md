@@ -1,7 +1,7 @@
 ---
 id: TASK-74422
 title: 'uilivevideo: live game video in the app window, measured'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T00:04:00Z'
