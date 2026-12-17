@@ -331,6 +331,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- edb98c574 12-17 01:14 `Merge agent/dlgradcards: Merge branch 'main' into dlgradcards` (dlgradcards)
+- fbe9231ff 12-17 01:12 `Merge branch 'main' into dlgradcards` (-)
 - 5f562e467 12-17 00:59 `Merge agent/herostatar: Merge branch 'main' into herostatar` (herostatar)
 - 02940c653 12-17 00:58 `Merge agent/dlownerrows: Merge branch 'main' into dlownerrows` (dlownerrows)
 - 352fc4d35 12-17 00:56 `Merge branch 'main' into herostatar` (-)
@@ -339,6 +341,4 @@
 - 327c71661 12-17 00:31 `Merge branch 'main' into packshadow` (-)
 - 7b2e72003 12-17 00:31 `Merge agent/ladderrwnote: Merge branch 'main' into ladderrwnote` (ladderrwnote)
 - c61462660 12-17 00:29 `Merge branch 'main' into ladderrwnote` (-)
-- 06d4c8a4a 12-17 00:23 `Merge agent/dlreviewafter: dlreviewafter: review_after trigger for dark rows that need an earned run` (dlreviewafter)
-- 9081e3926 12-17 00:23 `Merge agent/herostatui: Merge branch 'main' into herostatui` (herostatui)
 <!-- statusgen:end -->
