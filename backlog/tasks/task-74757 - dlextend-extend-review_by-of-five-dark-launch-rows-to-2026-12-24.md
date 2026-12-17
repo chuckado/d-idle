@@ -1,10 +1,11 @@
 ---
 id: TASK-74757
 title: 'dlextend: extend review_by of five dark-launch rows to 2026-12-24'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:21:00Z'
+updated_date: '2026-12-17T03:55:00Z'
 labels:
   - ops
   - chore
