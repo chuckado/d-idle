@@ -1,10 +1,11 @@
 ---
 id: TASK-74710
 title: 'charboxfix: correct the A y column of the Character screen box doc'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T01:08:00Z'
+updated_date: '2026-12-17T08:37:00Z'
 labels:
   - docs
   - research
