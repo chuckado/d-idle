@@ -16,6 +16,7 @@ ordinal: 738000
 card: "monkite"
 no_milestone: "from monfid1 bot findings"
 lane: next
+branch: agent/monkite
 owns:
   - "internal/env/tuning_combat.go"
   - "internal/combat/fight.go"
