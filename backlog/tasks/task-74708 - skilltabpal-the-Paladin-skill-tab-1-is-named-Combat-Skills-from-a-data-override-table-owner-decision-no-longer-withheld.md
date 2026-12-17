@@ -1,7 +1,7 @@
 ---
 id: TASK-74708
 title: 'skilltabpal: the Paladin skill tab 1 is named Combat Skills from a data override table (owner decision), no longer withheld'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-17T00:57:00Z'
@@ -22,6 +22,8 @@ owns:
   - "docs/skilltrees.md"
 exclusive: []
 contracts: []
+result: "Paladin tab 1 = Combat Skills from one data row (tabOverrides, owner decision 2026-12-16); merged, not verified live (in-game wording U)."
+evidence: "go test -p 1 ./internal/skilltree; go test -short ./cmd/d2bot ok (with the one-line d2bot pin patch in the report); tools/preflight-local.sh"
 ---
 
 ## Description
@@ -32,5 +34,5 @@ OWNER DECISION 2026-12-16 (popup, relayed by the coordinator): the Paladin skill
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 skilltree.tabName returns the Paladin page 1 name 'Combat Skills' from ONE data row (class code pal, page 1, name, source) in an override table that replaces the tabWithheld suppression row (the name text lives only in that data row, not in a code branch or a class check; CheckTabs still errors on a row naming an unknown class or a page outside 1 to 3; no silent fallback); pages 2 and 3 of the Paladin and every other class keep reading their names from the tables; unit tests on two classes (the Paladin override and one other class unchanged); docs/skilltrees.md says the Paladin tab 1 name is the owner's decision 2026-12-16 (the in-game wording stays U: docs/probes/skilltabsrc-2026-12-16.md, no live capture) and removes the 'withheld' wording; ships ON by default (no dark knob)
+- [x] #1 skilltree.tabName returns the Paladin page 1 name 'Combat Skills' from ONE data row (class code pal, page 1, name, source) in an override table that replaces the tabWithheld suppression row (the name text lives only in that data row, not in a code branch or a class check; CheckTabs still errors on a row naming an unknown class or a page outside 1 to 3; no silent fallback); pages 2 and 3 of the Paladin and every other class keep reading their names from the tables; unit tests on two classes (the Paladin override and one other class unchanged); docs/skilltrees.md says the Paladin tab 1 name is the owner's decision 2026-12-16 (the in-game wording stays U: docs/probes/skilltabsrc-2026-12-16.md, no live capture) and removes the 'withheld' wording; ships ON by default (no dark knob)
 <!-- AC:END -->
