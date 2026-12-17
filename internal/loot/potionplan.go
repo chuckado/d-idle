@@ -41,5 +41,5 @@ func (n needsOf) packTarget(b *data.ItemBase, k belt.Kind) (have, target int) {
 			}
 		}
 	}
-	return belt.PackCount(db, inv, k), n.l.potionBuffer(b)
+	return belt.PackCount(db, inv, k), n.l.potionBuffer(b, n.s.Player.Class, n.s.Player.Level)
 }
