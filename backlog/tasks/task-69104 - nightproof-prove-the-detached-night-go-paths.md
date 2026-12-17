@@ -1,13 +1,14 @@
 ---
 id: TASK-69104
 title: 'nightproof: prove the detached night --go paths'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:01:00Z'
 labels:
   - ops
   - probe
+  - lane-ops
 milestone: m-23
 dependencies: []
 priority: medium

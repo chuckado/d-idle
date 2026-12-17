@@ -9,16 +9,17 @@ updated_date: '2026-12-15T21:13:00Z'
 labels:
   - watch
   - feature
+  - lane-api
 milestone: m-19
 dependencies: []
 priority: medium
 ordinal: 68714000
 card: "apiresume"
-result: "SSE honours Last-Event-ID or ?since= (replay, resumed or gap flag on hello), contract 1.4; /api/log seq already existed since 1.2 (per-tab space, documented). Offline tests only, not verified live."
+result: "2026-12-17 offline check from main (worktree api-verify-b2): cursor read from Last-Event-ID header or ?since= (eventCursor in http_view.go); TestEventsResume covers in-ring replay (resumed flag), query spelling, at head; TestEventsResumeOlderThanRing the gap flag; TestEventsOldContractClientStillParses the old client; contract section 'Event stream resume (contract 1.4)' in docs/contracts/watch-api/vq.md. Contract constant is 1.7 now. Not verified live."
 branch: agent/apiresume
 lane: next
-verified: U
-evidence: "merged via queue #3045 (commit cea17a3, 2026-12-12); not verified live"
+verified: "offline"
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestEventsResume|TestEventsOld' ./internal/watch: ok"
 owns:
   - "internal/watch/hub.go"
   - "internal/watch/http_view.go"

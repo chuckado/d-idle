@@ -8,38 +8,37 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 
 | Knob | Status | Since | Review by | Enable criteria |
 |---|---|---|---|---|
-| bot.savePointCapMin | by_design | 2026-12-03 | 2026-12-06 | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
-| bot.savePointInPlace | by_design | 2026-12-03 | 2026-12-06 | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
-| bot.savePointRiskPct | by_design | 2026-12-03 | 2026-12-06 | Same arm as bot.savePointCapMin. |
-| items.ladderRunewords | by_design | 2026-11-20 | 2026-12-09 | Owner go (ladder context) |
-| ladder.enabled | by_design | 2026-11-05 | 2026-12-09 | None: permanent mode switch |
-| resource.gearDecisions | by_design | 2026-11-10 | 2026-12-09 | Owner go only; stays 0 by design |
-| resource.pointsDecisions | by_design | 2026-11-19 | 2026-12-09 | Owner go only (product decision, not a defect); stays 0 by design |
-| town.identifyTome | by_design | 2026-11-15 | 2026-12-09 | None: permanent player option |
-| bot.monDmgPct | by_design | 2026-12-08 | 2026-12-11 | Paired earned arms level.fresh-andariel-b-dmgfix and level.fresh-andariel-sorc-b-dmgfix (6 fresh seeds each, expect_label Earned, writes after start 0): no more deaths than the paired -b arm and no cast that the guard would have blocked ending in a death; then retune the two guard knobs with that evidence and flip the default. |
-| town.beltTrigger | by_design | 2026-12-08 | 2026-12-11 | Paired Earned runs (6 seeds per row, 2780 to 2791): no more deaths, chickens or stalls than the control rows, and fewer town/field loops |
-| combat.dangerHitClass | by_design | 2026-12-09 | 2026-12-12 | Paired Earned runs, level.fresh-andariel-b-hitclass and level.fresh-andariel-sorc-b-hitclass against -dangerflat (seeds 4710 to 4717): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
-| combat.packDangerNormal | by_design | 2026-12-09 | 2026-12-12 | Paired Earned runs, level.fresh-andariel-b-packdanger and level.fresh-andariel-sorc-b-packdanger against level.fresh-andariel-b and -sorc-b (seeds 4700 to 4707): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
 | quests.stepExec | enabled | 2026-11-26 | 2026-12-14 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
-| quests.autoAll | by_design | 2026-12-09 | 2026-12-16 | DECIDED 2026-12-08 (user popup 'Yes, both on, re-cut'): ON in the d.idle app preset only (cmd/d2bot/ladder.go dIdleTuning). Lab default stays 0. Live check: Linux soak with the new bundle, clvl above 13 by hour 4 and Blood Raven done. |
-| boss.andarielGateFromPlan | dark | 2026-12-14 | 2026-12-17 | Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions. |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-17 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-17 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-17 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
 | combat.missileDodge | enabled | 2026-10-30 | 2026-12-17 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
-| combat.standOK | enabled | 2026-11-01 | 2026-12-17 | Live drill with a standing Fallen |
-| route.catacombsMinHealing | dark | 2026-12-14 | 2026-12-17 | Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall. |
-| town.tripMaxPerHour | dark | 2026-12-14 | 2026-12-17 | Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths. |
-| loot.rulesEngineLate | dark | 2026-12-08 | 2026-12-18 | Tidy stash/drop decisions replay differential equal to today's tidy table, then a 2 h flip window with value 1; sell stage (value 2) the same afterwards |
-| respec.planSwitch | dark | 2026-12-08 | 2026-12-18 | DECIDED 2026-12-08 (user): ON in the d.idle app preset with the free Akara token only; the gold half shows "not available yet" until the fork lists hero.respecgold. Lab default stays 0. Original criteria: go test ./internal/points ./internal/bot ./internal/watch ./cmd/d2bot green; one lab run on a played-clone hero (not CHEATED): lock plan A, press Switch on plan B, word 41 goes 0x2002 to 0x2001, base skills zero then re-spent per plan B, writes after start 0 |
-| campaign.denNoKitMinLevel | by_design | 2026-12-08 | 2026-12-22 | Phase-2 Earned rows level.fresh-andariel-b-den1 and -den8 (both classes) against the control level.fresh-andariel-b: deaths and time to Andariel not worse than the control |
-| combat.dangerScore | by_design | 2026-12-05 | 2026-12-22 | arena crowd rows (Paladin and Sorceress, clvl 14 and 18, 8 seeds per cell, runner-judged, writes after start 0): deaths or pinned time lower with the score on than off beyond the A/A noise at equal kills |
-| respec.driver | by_design | 2026-12-04 | 2026-12-22 | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
-| route.roadFloorsOff | by_design | 2026-12-08 | 2026-12-22 | Phase-2 Earned rows level.fresh-andariel-b-nofloor (both classes) against the control level.fresh-andariel-b (8 of 8 kills, 0 deaths): no more deaths, and time to Andariel not longer |
+| combat.standOK | enabled | 2026-11-01 | 2026-12-19 | Live drill with a standing Fallen |
 | town.plan | enabled | 2026-11-20 | 2026-12-22 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
-| loot.vaultTidyAuto | by_design | 2026-12-09 | 2026-12-23 | Owner decision 2026-12-09: an earned automation (data/unlocks/automations.json row auto_vault_tidy); the rung 'Kill Baal on Normal' is a TBD placeholder until the unlock ladder grill. Live check: unlock a test hero, add an item that belongs in another tab, see the move line in the vault ledger at the next town visit. |
+| boss.andarielGateFromPlan | dark | 2026-12-14 | 2026-12-23 | Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions. |
+| loot.rulesEngineLate | dark | 2026-12-08 | 2026-12-23 | Tidy stash/drop decisions replay differential equal to today's tidy table, then a 2 h flip window with value 1; sell stage (value 2) the same afterwards |
+| respec.planSwitch | dark | 2026-12-08 | 2026-12-23 | DECIDED 2026-12-08 (user): ON in the d.idle app preset with the free Akara token only; the gold half shows "not available yet" until the fork lists hero.respecgold. Lab default stays 0. Original criteria: go test ./internal/points ./internal/bot ./internal/watch ./cmd/d2bot green; one lab run on a played-clone hero (not CHEATED): lock plan A, press Switch on plan B, word 41 goes 0x2002 to 0x2001, base skills zero then re-spent per plan B, writes after start 0 |
+| route.catacombsMinHealing | dark | 2026-12-14 | 2026-12-23 | Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall. |
+| town.tripMaxPerHour | dark | 2026-12-14 | 2026-12-23 | Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths. |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
-| boss.retreat | by_design | 2026-12-03 | 2026-12-31 | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
+| boss.retreat | by_design | 2026-12-03 |  | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
+| bot.monDmgPct | by_design | 2026-12-08 |  | Paired earned arms level.fresh-andariel-b-dmgfix and level.fresh-andariel-sorc-b-dmgfix (6 fresh seeds each, expect_label Earned, writes after start 0): no more deaths than the paired -b arm and no cast that the guard would have blocked ending in a death; then retune the two guard knobs with that evidence and flip the default. |
+| bot.savePointCapMin | by_design | 2026-12-03 |  | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
+| bot.savePointInPlace | by_design | 2026-12-03 |  | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
+| bot.savePointRiskPct | by_design | 2026-12-03 |  | Same arm as bot.savePointCapMin. |
+| campaign.denNoKitMinLevel | by_design | 2026-12-08 |  | Phase-2 Earned rows level.fresh-andariel-b-den1 and -den8 (both classes) against the control level.fresh-andariel-b: deaths and time to Andariel not worse than the control |
+| combat.dangerHitClass | by_design | 2026-12-09 |  | Paired Earned runs, level.fresh-andariel-b-hitclass and level.fresh-andariel-sorc-b-hitclass against -dangerflat (seeds 4710 to 4717): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
+| combat.dangerScore | by_design | 2026-12-05 |  | arena crowd rows (Paladin and Sorceress, clvl 14 and 18, 8 seeds per cell, runner-judged, writes after start 0): deaths or pinned time lower with the score on than off beyond the A/A noise at equal kills |
+| combat.packDangerNormal | by_design | 2026-12-09 |  | Paired Earned runs, level.fresh-andariel-b-packdanger and level.fresh-andariel-sorc-b-packdanger against level.fresh-andariel-b and -sorc-b (seeds 4700 to 4707): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
+| ladder.enabled | by_design | 2026-11-05 |  | None: permanent mode switch |
+| loot.vaultTidyAuto | by_design | 2026-12-09 |  | Owner decision 2026-12-09: an earned automation (data/unlocks/automations.json row auto_vault_tidy); the rung 'Kill Baal on Normal' is a TBD placeholder until the unlock ladder grill. Live check: unlock a test hero, add an item that belongs in another tab, see the move line in the vault ledger at the next town visit. |
+| quests.autoAll | by_design | 2026-12-09 |  | DECIDED 2026-12-08 (user popup 'Yes, both on, re-cut'): ON in the d.idle app preset only (cmd/d2bot/ladder.go dIdleTuning). Lab default stays 0. Live check: Linux soak with the new bundle, clvl above 13 by hour 4 and Blood Raven done. |
+| resource.gearDecisions | by_design | 2026-11-10 |  | Owner go only; stays 0 by design |
+| resource.pointsDecisions | by_design | 2026-11-19 |  | Owner go only (product decision, not a defect); stays 0 by design |
+| respec.driver | by_design | 2026-12-04 |  | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
+| route.roadFloorsOff | by_design | 2026-12-08 |  | Phase-2 Earned rows level.fresh-andariel-b-nofloor (both classes) against the control level.fresh-andariel-b (8 of 8 kills, 0 deaths): no more deaths, and time to Andariel not longer |
+| town.beltTrigger | by_design | 2026-12-08 |  | Paired Earned runs (6 seeds per row, 2780 to 2791): no more deaths, chickens or stalls than the control rows, and fewer town/field loops |
+| town.identifyTome | by_design | 2026-11-15 |  | None: permanent player option |
 
 ## Milestones
 
@@ -47,22 +46,22 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1071 | 448 | 20 | 1 | 456 | 0 | 146 | 42% | 2026-12-17 | 216 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-1871 durielhp |
-| m-19 Watch screen and UI | 221 | 146 | 2 | 0 | 56 | 0 | 17 | 66% | 2026-12-17 | 20 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74626 uicharsui |
+| (none) no milestone | 1096 | 468 | 24 | 1 | 488 | 0 | 115 | 43% | 2026-12-17 | 211 | TASK-1628 arenagates, TASK-1871 durielhp, TASK-2190 townbuycure |
+| m-19 Watch screen and UI | 231 | 148 | 2 | 0 | 69 | 0 | 12 | 64% | 2026-12-17 | 16 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74626 uicharsui |
 | m-14 Proving Ground and lab | 141 | 121 | 5 | 0 | 9 | 0 | 4 | 86% | 2026-12-16 | 14 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
-| m-16 Quests and navigation | 148 | 114 | 5 | 0 | 18 | 0 | 10 | 77% | 2026-12-16 | 14 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
-| m-23 Lab ops and tooling | 70 | 42 | 2 | 0 | 17 | 0 | 9 | 60% | 2026-12-16 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |
-| m-6 Combat loadout | 64 | 35 | 2 | 0 | 9 | 0 | 18 | 55% | 2026-12-15 | 69 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
+| m-16 Quests and navigation | 148 | 114 | 5 | 0 | 19 | 0 | 9 | 77% | 2026-12-16 | 14 | TASK-2028 shrinewell, TASK-27960 gatelines, TASK-29310 g3prep |
+| m-23 Lab ops and tooling | 70 | 42 | 2 | 0 | 20 | 0 | 6 | 60% | 2026-12-16 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |
+| m-6 Combat loadout | 64 | 35 | 2 | 0 | 9 | 0 | 18 | 55% | 2026-12-15 | 64 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-10 Backlog and merge tooling | 101 | 72 | 3 | 0 | 18 | 0 | 8 | 71% | 2026-12-15 | 18 | TASK-28117 notes017, TASK-28118 notes017c, TASK-74493 areavault-ci |
-| m-15 Town and economy | 70 | 52 | 0 | 0 | 7 | 0 | 7 | 74% | 2026-12-14 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-21 Bot core and arbiter | 169 | 139 | 2 | 0 | 16 | 0 | 9 | 82% | 2026-12-14 | 20 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
+| m-15 Town and economy | 70 | 52 | 0 | 1 | 7 | 0 | 6 | 74% | 2026-12-14 | 18 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
+| m-21 Bot core and arbiter | 169 | 139 | 2 | 0 | 18 | 0 | 7 | 82% | 2026-12-14 | 18 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
 | m-26 Skill proof | 54 | 28 | 0 | 1 | 3 | 0 | 22 | 52% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
-| m-1 Friends build | 59 | 52 | 0 | 0 | 2 | 0 | 1 | 88% | 2026-12-13 | 14 | TASK-120 ghcrpublish |
+| m-1 Friends build | 59 | 52 | 0 | 0 | 2 | 0 | 0 | 88% | 2026-12-13 | 14 | - |
 | m-8 Fork and upstream sync | 18 | 16 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-13 | 0 | TASK-74376 tyraellinux |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 120 | 21 | 0 | 13 | 0 | 5 | 75% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-24 Research and reviews | 94 | 77 | 2 | 0 | 13 | 0 | 1 | 82% | 2026-12-12 | 5 | TASK-50100 brokehero, TASK-45800 g5tool, TASK-1512 didlestatus |
-| m-25 Fidelity gates | 32 | 22 | 0 | 0 | 1 | 0 | 2 | 69% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-53103 rung |
+| m-25 Fidelity gates | 32 | 22 | 0 | 0 | 2 | 0 | 2 | 69% | 2026-12-11 | 9 | TASK-216 ready-audit, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
 | m-5 Vault tabs | 43 | 35 | 1 | 0 | 6 | 0 | 1 | 81% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-1333 fam-vaulttabs |
 | m-17 Combat (legacy) | 89 | 78 | 0 | 0 | 0 | 0 | 10 | 88% | 2026-12-10 | 23 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |

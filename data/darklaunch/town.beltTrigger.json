@@ -5,7 +5,6 @@
  "why_off": "Treatment arm of a paired earned-run test: the prior art's belt-empty trip trigger replaces our potion-count gates (A16, A21, A22, town count trips). Main keeps today's behaviour until the paired rows level.fresh-andariel-b-potion and level.fresh-andariel-sorc-b-potion are judged.",
  "enable_criteria": "Paired Earned runs (6 seeds per row, 2780 to 2791): no more deaths, chickens or stalls than the control rows, and fewer town/field loops",
  "owner": "owner",
- "review_by": "2026-12-11",
  "status": "by_design",
  "note": "Numbers are SoloLeveling's (clvl 3, gold above 500, tome); SoloPlay uses clvl above 2 and gold above 1000. by_design: a treatment arm of the paired earned rows; the owner decides after the runs, no sandbox flip window."
 }

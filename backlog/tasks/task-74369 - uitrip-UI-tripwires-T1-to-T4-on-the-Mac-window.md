@@ -1,7 +1,7 @@
 ---
 id: TASK-74369
 title: 'uitrip: UI tripwires T1 to T4 on the Mac window'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T05:48:00Z'
@@ -10,6 +10,7 @@ labels:
   - docs
   - probe
   - T0
+  - lane-ui
 dependencies: []
 priority: medium
 ordinal: 68738000

@@ -37,6 +37,7 @@
 .stashGold:null
 .state:string
 .stateLabel:string
+.stats.attackRating:number
 .stats.attrs.dex:number
 .stats.attrs.energy:number
 .stats.attrs.str:number
@@ -46,12 +47,14 @@
 .stats.damage.min:number
 .stats.damage:object
 .stats.defense:number
+.stats.maxStamina:number
 .stats.readiness:null
 .stats.resists.cold:number
 .stats.resists.fire:number
 .stats.resists.light:number
 .stats.resists.poison:number
 .stats.resists:object
+.stats.stamina:number
 .stats:null
 .stats:object
 .why.change:string

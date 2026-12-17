@@ -136,9 +136,10 @@ func richHero(t *testing.T, class string) []byte {
 	h.SetHero(HeroInfo{Class: strings.ToUpper(class[:1]) + class[1:], Level: 17, Name: "Wire", Difficulty: "normal", Area: "Cathedral", Activity: "Walking to Cathedral"})
 	h.SetEtherSource(func() string { return "Ether 205" })
 	h.SetPlanSource(func() string { return table })
-	def := 10
+	def, stam, maxStam, ar := 10, 90, 120, 55
 	h.SetHeroStatsSource(func() (HeroStats, bool) {
-		return HeroStats{Attrs: &HeroAttrs{Str: 52, Dex: 21, Vit: 77, Energy: 15}, Defense: &def, Damage: &HeroDamage{Min: 2, Max: 7}}, true
+		return HeroStats{Attrs: &HeroAttrs{Str: 52, Dex: 21, Vit: 77, Energy: 15}, Defense: &def, Damage: &HeroDamage{Min: 2, Max: 7},
+			Stamina: &stam, MaxStamina: &maxStam, AttackRating: &ar}, true
 	})
 	h.Whyline().Observe(goals.Why{Code: "walk", Params: map[string]string{"area": "Cathedral", "level": "17"}}, "", "g1", "")
 	return r.get("/api/hero", nil).Body.Bytes()

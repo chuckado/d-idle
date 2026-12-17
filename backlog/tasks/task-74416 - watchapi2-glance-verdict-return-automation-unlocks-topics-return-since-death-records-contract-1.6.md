@@ -11,6 +11,7 @@ updated_date: '2026-12-15T22:29:00Z'
 labels:
   - watch
   - feature
+  - lane-api
 dependencies: []
 priority: medium
 ordinal: 68750000
@@ -18,9 +19,9 @@ card: "watchapi2"
 no_milestone: "additive watch API follow-up for the UI agents"
 branch: agent/watchapi2
 lane: next
-verified: U
-evidence: "merged via queue #3219 (commit eeec7f5, 2026-12-13); not verified live"
-result: "Contract 1.6, additive: glance verdict+verdictReason, topics return/automation/unlocks, /api/return since=<seconds> (never a look) and deathRecords[]. Offline tests only, not verified live."
+verified: "offline"
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestGlanceVerdict|TestDeathRecords|TestReturnSince|TestAutomationAndReturn|TestAwayLogLen' ./internal/watch: ok"
+result: "2026-12-17 offline check from main (worktree api-verify-b2): TestGlanceVerdict, TestAutomationAndReturnTopics, TestReturnSinceIsNoLook, TestDeathRecords and TestAwayLogLen pass; docs/contracts/watch-api/vq.md has the 'Contract 1.6 (additive)' section. Not verified live."
 owns:
   - "internal/watch/watchapi2.go"
   - "internal/watch/watchapi2_test.go"

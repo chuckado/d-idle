@@ -8,6 +8,7 @@ created_date: '2026-12-05T18:00:00Z'
 labels:
   - bot
   - feature
+  - lane-bot
 milestone: m-6
 dependencies: []
 priority: medium
@@ -16,8 +17,11 @@ card: "kolbotpaladin"
 branch: agent/kolbotpaladin
 lane: next
 ship: on
-evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
+partial: true
+partial_reason: "AC5 Vengeance driver is not built; no live proof of the rows"
+result: "merged, not verified live. Delivered by palskills outside this card's owns paths: skill rows as profile data (internal/combat/skillrows.go, classdata/profiles.json) give Holy Bolt an undead-only filter, Smite noWalk, Blessed Hammer keepFromExploders 4 (doll hold-off); aura rows (aura.go) carry Travel, WhenPoisoned, RestManaPct and MinCorpses conditions (Redemption at life under 50 with 3 corpses). Source tags S/U in the rows. Vengeance driver (AC5) needs a Proving Ground row first and is open. Not run on a live hero."
+evidence: "internal/combat/skillrows_test.go TestHolyBoltUndeadOnly, TestRowKeepAndNoWalk; internal/combat/auraconds_test.go (Travel, MinCorpses on Redemption); commit 66fc68c5c palskills"
 owns:
   - "internal/combat/aura.go"
   - "internal/combat/aura_test.go"
@@ -33,9 +37,9 @@ Paladin rules from Attacks/Paladin.js: dodge point away from dolls for Blessed H
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Travelling aura condition as data (skill review gap 9)
-- [ ] #2 Redemption row gains mana and corpse count conditions
-- [ ] #3 Holy Bolt gets an undead only target filter
-- [ ] #4 Blessed Hammer doll avoidance as a row; Smite no walk flag
+- [x] #1 Travelling aura condition as data (skill review gap 9)
+- [x] #2 Redemption row gains mana and corpse count conditions
+- [x] #3 Holy Bolt gets an undead only target filter
+- [x] #4 Blessed Hammer doll avoidance as a row; Smite no walk flag
 - [ ] #5 Vengeance driver from none after a Proving Ground row
 <!-- AC:END -->

@@ -9,7 +9,9 @@ updated_date: '2026-12-13 22:35'
 labels:
   - bot
   - bot-fix
-dependencies: []
+  - lane-bot
+dependencies:
+  - TASK-1732
 priority: medium
 ordinal: 739000
 card: "act2threat"

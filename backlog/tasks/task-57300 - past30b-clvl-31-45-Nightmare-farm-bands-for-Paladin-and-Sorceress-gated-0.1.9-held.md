@@ -1,14 +1,16 @@
 ---
 id: TASK-57300
 title: 'past30b: clvl 31-45 Nightmare farm bands for Paladin and Sorceress, gated (0.1.9, held)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T05:00:00Z'
 labels:
   - bot
   - feature
-dependencies: []
+  - lane-bot
+dependencies:
+  - TASK-54701
 priority: medium
 ordinal: 36905000
 card: "past30b"

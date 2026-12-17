@@ -5,7 +5,6 @@
  "why_off": "Off: points banked for the player; build lock exists.",
  "enable_criteria": "Owner go; build-lock drill green",
  "owner": "owner",
- "review_by": "2026-12-09",
  "status": "default-on",
  "note": "Graduated 2026-11-29 by card autoallocgrad (user decision): knob deleted; a locked build spends by default and the player pauses or resumes it per hero on the Points page (Auto-spend points, stored in <hero>.points.json)."
 }

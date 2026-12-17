@@ -5,7 +5,6 @@
  "why_off": "Optional player errand: may the bot buy identify scrolls/tomes (permanent option, owner decision 2026-11-28).",
  "enable_criteria": "None: permanent player option",
  "owner": "owner",
- "review_by": "2026-12-09",
  "status": "by_design",
  "note": "2026-12-08 dlapply: KEEP DARK, permanent owner or mode switch, no change (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08)."
 }

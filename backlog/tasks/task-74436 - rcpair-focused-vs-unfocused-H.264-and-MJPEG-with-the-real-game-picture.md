@@ -1,13 +1,14 @@
 ---
 id: TASK-74436
 title: 'rcpair: focused vs unfocused H.264 and MJPEG with the real game picture'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-14T02:40:00Z'
 labels:
   - docs
   - probe
+  - lane-ui
 milestone: m-19
 dependencies: []
 priority: medium
@@ -17,7 +18,7 @@ result: "Pair measured on the release app, verified live: H.264 16.4 % app CPU (
 branch: agent/rcpair
 lane: next
 verify: live
-verified: U
+verified: live
 controls: TODO
 owns:
   - "docs/probes/ui-rc-pair-2026-12-14.md"
@@ -25,6 +26,7 @@ owns:
 exclusive:
   - "instance:i4"
 contracts: []
+evidence: "docs/probes/ui-rc-pair-2026-12-14.md (table H.264 and MJPEG, focused and unfocused) and docs/ui/window-final/pair-h264-live.png, pair-mjpeg-live.png. Measurement probe on i4, live."
 ---
 
 ## Description

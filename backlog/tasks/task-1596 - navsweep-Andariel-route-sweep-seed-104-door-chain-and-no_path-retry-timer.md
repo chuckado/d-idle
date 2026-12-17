@@ -8,6 +8,7 @@ created_date: '2026-12-04T01:48:00Z'
 labels:
   - bot
   - bot-fix
+  - lane-bot
 dependencies: []
 priority: high
 ordinal: 729000

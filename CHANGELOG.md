@@ -46,6 +46,50 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into dlgradcards <!--sg:agent/dlgradcards-->
+- Merge branch 'main' into herostatar <!--sg:agent/herostatar-->
+- Merge branch 'main' into dlownerrows <!--sg:agent/dlownerrows-->
+- Merge branch 'main' into packshadow <!--sg:agent/packshadow-->
+- Merge branch 'main' into ladderrwnote <!--sg:agent/ladderrwnote-->
+- dlreviewafter: review_after trigger for dark rows that need an earned run <!--sg:agent/dlreviewafter-->
+- Merge branch 'main' into herostatui <!--sg:agent/herostatui-->
+- Merge branch 'main' into herostatwire <!--sg:agent/herostatwire-->
+- Merge branch 'main' into dlnodates <!--sg:agent/dlnodates-->
+- Merge branch 'main' into monkite <!--sg:agent/monkite-->
+- Merge branch 'main' into herostatapi <!--sg:agent/herostatapi-->
+- Merge branch 'main' into potpack <!--sg:agent/potpack-->
+- Merge branch 'main' into herostatbot <!--sg:agent/herostatbot-->
+- Merge branch 'main' into ladderrw <!--sg:agent/ladderrw-->
+- Merge branch 'main' into bandhealth <!--sg:agent/bandhealth-->
+- Merge branch 'main' into dlcards <!--sg:agent/dlcards-->
+- Merge branch 'main' into herostatcards <!--sg:agent/herostatcards-->
+- Merge branch 'main' into api-verify-20261217e <!--sg:agent/api-verify-20261217e-->
+- Merge branch 'main' into api-verify-20261217d <!--sg:agent/api-verify-20261217d-->
+- Merge branch 'main' into dlextend <!--sg:agent/dlextend-->
+- Merge branch 'main' into api-verify-20261217c <!--sg:agent/api-verify-20261217c-->
+- Merge branch 'main' into board-ownerdec <!--sg:agent/board-ownerdec-->
+- Merge branch 'main' into calledgraph <!--sg:agent/calledgraph-->
+- Merge branch 'main' into monstand <!--sg:agent/monstand-->
+- Merge branch 'main' into uigatesbuilds <!--sg:agent/uigatesbuilds-->
+- Merge branch 'main' into api-verify-20261217b <!--sg:agent/api-verify-20261217b-->
+- Merge branch 'main' into board-opsdelivered <!--sg:agent/board-opsdelivered-->
+- Merge branch 'main' into board-uidelivered <!--sg:agent/board-uidelivered-->
+- Merge branch 'main' into board-botdelivered <!--sg:agent/board-botdelivered-->
+- Merge branch 'main' into board-botstale <!--sg:agent/board-botstale-->
+- Merge branch 'main' into board-botdeps <!--sg:agent/board-botdeps-->
+- Merge branch 'main' into uireplaychunk <!--sg:agent/uireplaychunk-->
+- Merge branch 'main' into board-statusmoves <!--sg:agent/board-statusmoves-->
+- Merge branch 'main' into board-opsdeps <!--sg:agent/board-opsdeps-->
+- Merge branch 'main' into api-verify-20261217 <!--sg:agent/api-verify-20261217-->
+- Merge branch 'main' into board-uistale <!--sg:agent/board-uistale-->
+- Merge branch 'main' into uiherofit2 <!--sg:agent/uiherofit2-->
+- Merge branch 'main' into portalearly <!--sg:agent/portalearly-->
+- Merge branch 'main' into earnedfixes <!--sg:agent/earnedfixes-->
+- Merge branch 'main' into uicharsui2 <!--sg:agent/uicharsui2-->
+- board: lane labels sweep, core/board/commons ignored; bookkeeping card <!--sg:agent/board-lanelabels-->
+- skilltabpalapi: watch-api says trees[].name is served for the Paladin page; override-name test <!--sg:agent/skilltabpalapi-->
+- skilltabpal: Paladin skills golden carries the override name <!--sg:agent/skilltabpal-->
+- Merge branch 'main' into uiarthero4 <!--sg:agent/uiarthero4-->
 - lane-ui: cards skilltabpal (bot), skilltabpalapi (api) <!--sg:agent/skilltabpalcards-->
 - lane-ui: card uiarthero4 <!--sg:agent/uiarthero4cards-->
 - lanesupstatus: supervise.sh status exit code reflects loop_alive only <!--sg:agent/lanesupstatus-->

@@ -5,7 +5,6 @@
  "why_off": "Needs the fork debug verb; not verified live.",
  "enable_criteria": "Warp drill across 5 areas with the read on",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "default-on",
  "note": "Graduated 2026-11-28 (card warpgrad, ADR 0031 synthetic proof): docs/probes/nav-pair-proof-2026-11-28.md, verdict and nav stuck counts equal to off in 15 area-seed pairs, Countess GREEN 3 of 3 seeds, 72 runs, writes after start 0. Paladin only, no caster arm. nav.barracks-return is RED with the knob off too (TASK-1102)."
 }

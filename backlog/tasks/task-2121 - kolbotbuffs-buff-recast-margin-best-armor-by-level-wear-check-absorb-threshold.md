@@ -8,6 +8,7 @@ created_date: '2026-12-05T18:00:00Z'
 labels:
   - bot
   - feature
+  - lane-bot
 milestone: m-6
 dependencies: []
 priority: medium
@@ -16,8 +17,11 @@ card: "kolbotbuffs"
 branch: agent/kolbotbuffs
 lane: next
 ship: on
-evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
+partial: true
+partial_reason: "AC1 test is one class, AC2 AC4 AC5 not built"
+result: "merged, not verified live (AC3 only). The Holy Shield wear check is a skill row (needsWorn shield, internal/combat/skillrows.go wornOK, profile data), tested for Paladin and a Sorceress row. AC1 has data (marginSec rows on Barbarian buffs, buffLimitM) but its test covers one class; AC2 (armor by skill level), AC4 (Bone Armor absorb stat) and AC5 (dark knob, arena pair) are not delivered."
+evidence: "internal/combat/skillrows_test.go TestWornShieldCheck, TestBuffMarginRow; commit 66fc68c5c palskills"
 owns:
   - "internal/combat/upkeep.go"
   - "internal/combat/upkeep_test.go"
@@ -35,7 +39,7 @@ Kolbot recasts a precast buff when its state is gone or under 25 percent of the 
 <!-- AC:BEGIN -->
 - [ ] #1 Recast margin as profile data per buff with a source tag, default today's behaviour; tests on two classes fail first
 - [ ] #2 Armor and aura groups can pick by skill level, not only list order
-- [ ] #3 Holy Shield wear check as a precondition row
+- [x] #3 Holy Shield wear check as a precondition row
 - [ ] #4 Bone Armor absorb threshold needs a stat read: card says the stat id is verified or leaves it open
 - [ ] #5 Anything that changes uptime ships dark behind a knob with a data/darklaunch row; arena pair before enabling
 <!-- AC:END -->

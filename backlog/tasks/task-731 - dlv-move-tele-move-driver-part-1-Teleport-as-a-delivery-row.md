@@ -8,8 +8,11 @@ created_date: '2026-11-21T04:44:00Z'
 labels:
   - bot
   - feature
+  - lane-bot
 milestone: m-17
-dependencies: []
+dependencies:
+  - TASK-720
+  - TASK-721
 priority: medium
 parent_task_id: TASK-1331
 ordinal: 354000

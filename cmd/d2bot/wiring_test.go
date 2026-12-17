@@ -40,6 +40,7 @@ import (
 var prodTypes = map[string][]any{
 	"Mover":      {moverAdapter{}},
 	"Fighter":    {fighterAdapter{}},
+	"Catalog":    {bot.NewDataCatalog(nil)},
 	"Town":       {townAdapter{}, d2dTown{}, &mercTown{}},
 	"Loot":       {looterAdapter{}},
 	"Leveler":    {&leveler.Leveler{}},

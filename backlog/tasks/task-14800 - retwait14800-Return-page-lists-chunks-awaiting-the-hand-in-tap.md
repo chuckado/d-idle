@@ -10,6 +10,7 @@ labels:
   - watch
   - feature
   - merged-not-verified
+  - lane-api
 dependencies: []
 priority: medium
 ordinal: 739000
@@ -18,7 +19,7 @@ wireframe: n/a
 no_milestone: "follow-up of uiret2wait (TASK-14400)"
 branch: agent/retwait14800
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/watch/funwire.go"
   - "internal/watch/returnscreen_test.go"
@@ -30,8 +31,8 @@ owns:
   - "backlog/tasks/task-14400 - uiret2wait-wire-ReturnConfig-Waiting-from-the-quest-board.md"
 exclusive: []
 contracts: []
-evidence: "go vet + go test -p 1 ./internal/watch at nice 19 on the worker host via labrun; tools/uishots/retcheck.py"
-result: "Stacked on agent/uiret2wait (#2428, itself on #2426): owns lists their files. WaitingFromBoard now lists an awaiting_handin chunk the player started (not RunView.Auto) as 'X is ready to hand in to NPC.' with a hand-in button; failed/blocked and the awaiting_choice link stay. Fixture tests on Paladin and Sorceress. Not run live."
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestWaitingFromBoard|TestReturnWaitingWiredFromBoard|TestReturnSummaryAndWaiting' ./internal/watch: PASS (TestWaitingFromBoardAwaitingHandIn: auto vs non-auto, Paladin and Sorceress)"
+result: "Verified offline on main 2026-12-17 (api-verify-20261217d): WaitingFromBoard lists a non-auto awaiting_handin chunk as 'X is ready to hand in to NPC.' with a handin button, an Auto chunk is not listed, failed/blocked hand-in and the awaiting_choice link stay; tests run Paladin and Sorceress inputs. Not run on a live bot."
 ---
 
 ## Description

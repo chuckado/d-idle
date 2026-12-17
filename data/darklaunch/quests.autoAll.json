@@ -5,7 +5,6 @@
  "why_off": "Lab and Proving Ground runs must not shift: with 0 only quests the player marked start by themselves and the board hands in only while the player is away.",
  "enable_criteria": "DECIDED 2026-12-08 (user popup 'Yes, both on, re-cut'): ON in the d.idle app preset only (cmd/d2bot/ladder.go dIdleTuning). Lab default stays 0. Live check: Linux soak with the new bundle, clvl above 13 by hour 4 and Blood Raven done.",
  "owner": "coordinator",
- "review_by": "2026-12-16",
  "status": "by_design",
  "note": "2026-12-09 appprog: on in the app preset (same route as respec.planSwitch); the quest page still lists, skips and cancels; pause and Idle mode stop it."
 }

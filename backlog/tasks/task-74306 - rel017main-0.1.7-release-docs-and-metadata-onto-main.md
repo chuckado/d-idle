@@ -1,13 +1,14 @@
 ---
 id: TASK-74306
 title: 'rel017main: 0.1.7 release docs and metadata onto main'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T13:54:00Z'
 labels:
   - docs
   - chore
+  - lane-ship
 dependencies: []
 priority: medium
 ordinal: 68719000

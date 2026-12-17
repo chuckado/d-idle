@@ -1,13 +1,14 @@
 ---
 id: TASK-74434
 title: 'act2rerun: Act 2 reruns on merged main'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T01:59:00Z'
 labels:
   - bot
   - probe
+  - lane-bot
 milestone: m-16
 dependencies: []
 priority: medium

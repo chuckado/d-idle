@@ -467,7 +467,7 @@ func TestKillBoss(t *testing.T) {
 }
 
 func TestDeadIsReported(t *testing.T) {
-	h := newHarness(t, func(tu *env.Tuning) { tu.Combat.ChickenPct = 15 })
+	h := newHarness(t, func(tu *env.Tuning) { tu.Combat.ChickenPct = 15; tu.Combat.PortalEarlyPct = 0 })
 	h.s.stock(itHP1, 0, 1)
 	h.s.life = 30
 	h.s.addMon(10, clsFallen, 104, 100, 500, 500, 6)

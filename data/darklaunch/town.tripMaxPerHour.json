@@ -5,12 +5,14 @@
  "why_off": "A cap on routine potion trips can starve a hero of potions when the potion count is the cause; the right N is not known until the new town trip log lines give the baseline rate per hour.",
  "enable_criteria": "Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths.",
  "owner": "owner",
- "review_by": "2026-12-17",
+ "default_if_silent": "keep",
+ "reviewed_on": "2026-12-16",
+ "review_by": "2026-12-23",
  "status": "dark",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "town",
   "window": "2h"
  },
- "note": "Card andfix, proposal P2 of docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md. The brief said per minute; the diagnosis and this knob use per game hour (a per-minute cap is below the existing 60 s emergency and 240 s routine cooldowns). Offline tests only."
+ "note": "Card andfix, proposal P2 of docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md. The brief said per minute; the diagnosis and this knob use per game hour (a per-minute cap is below the existing 60 s emergency and 240 s routine cooldowns). Offline tests only. extended 2026-12-16: waits for the 12-17 night earned runs"
 }

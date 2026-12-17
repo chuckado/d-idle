@@ -11,6 +11,7 @@ type CombatTuning struct {
 	FightRefillN      int // belt holds no healing potion and the pack holds two or more: one panel visit shift-clicks up to this many into the belt (0 = right-click drink of one, the old rule; card potgrade)
 	DrinkRejuvBossPct int // same against a champion/boss pack once the fight is on (0 = off)
 	ChampionEarlyPct  int // extra life percentage points on the drink lines against champions in Normal below clvl 15 (0 = off)
+	PortalEarlyPct    int // in a fight with a town portal scroll, open the portal below this life % before drinking (above the chicken line; 0 = off; card portalearly)
 	ChickenPct        int // leave the game at or below this life % (Normal, Nightmare)
 	ChickenHellPct    int // same in Hell
 	DrinkManaPct      int // drink a mana potion below this mana %
@@ -128,7 +129,7 @@ func (t CombatTuning) AbandonN(quest bool) int {
 
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
-		DrinkLifePct: 55, DrinkRejuvPct: 35, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
+		DrinkLifePct: 55, DrinkRejuvPct: 35, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, PortalEarlyPct: 40, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
 		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerScore: 0, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, DangerDrinkAt: 60, DangerLeaveAt: 100, DangerDrinkMaxPct: 90, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
@@ -151,6 +152,7 @@ func combatKnobs() []Knob {
 		k("packDrinkPct", "Pack potion drink below", "%", "Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md.", float64(d.PackDrinkPct), 0, 80, true),
 		k("drinkRejuvBossPct", "Drink rejuvenation below (boss)", "%", "Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP.", float64(d.DrinkRejuvBossPct), 0, 70, true),
 		k("championEarlyPct", "Champion early extra", "pp", "Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP.", float64(d.ChampionEarlyPct), 0, 25, true),
+		k("portalEarlyPct", "Portal early below", "%", "In a fight (not a staged boss fight) with a town portal scroll, open the town portal below this life percent instead of drinking, down to the leave-game line; an exposed cast still becomes a drink. 0 = off (drink first, the old rule). Card portalearly, docs/probes/deathsum-2026-12-16.md.", float64(d.PortalEarlyPct), 0, 70, true),
 		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 10, 45, true),
 		k("chickenHellPct", "Leave game at (Hell)", "%", "Same as chicken, in Hell.", float64(d.ChickenHellPct), 20, 50, true),
 		k("drinkManaPct", "Drink mana potion below", "%", "Mana percent that triggers a mana potion.", float64(d.DrinkManaPct), 5, 60, true),
@@ -212,7 +214,7 @@ func combatKnobs() []Knob {
 		k("dodgeReactMs", "Dodge reaction budget", "ms", "Poll plus click time the threat model assumes before the character moves; a missile reaching us sooner is not dodged and its owner is fought first (I; combat.threatDodge graduated 2026-11-29).", float64(d.DodgeReactMs), 100, 800, true),
 		k("shooterKillMin", "Kill shooters first from", "pts", "Ranged monsters with an elemental-only attack and a peak hit of at least this are fought first; 0 = off (derived from monstats, U).", float64(d.ShooterKillMin), 0, 200, true),
 		k("runnerGuard", "No retreat from runners", "bool", "1 skips the kite, step-back and curse retreat while a monster that runs at the player (Zombie, Brute, Blood Hawk, Corrupt Rogue) is close; walking away cannot break contact.", float64(d.RunnerGuard), 0, 1, true),
-		k("standOK", "Standing Fallen is fine", "bool", "1 does not drop a Fallen that stands still as never in range (S, off until a live drill).", float64(d.StandOK), 0, 1, true),
+		k("standOK", "Standing Fallen is fine", "bool", "[dark-launch] 1 does not drop a monster whose AI is in combat/classdata/standers.json (the Fallen: it stands until the hero is inside aip2 = 10 or it is hit or rallied) as never in range; the per-unit time and no-progress limits still end the fight. 0 = dropped as never in range (S, off until a live drill, card monstand).", float64(d.StandOK), 0, 1, true),
 		k("curseRetreatPct", "Retreat when cursed below", "%", "With Amplify Damage or Iron Maiden on the player, retreat and drink below this life percent.", float64(d.CurseRetreatPct), 30, 90, true),
 		k("maxApproaches", "Approach steps per target", "count", "Approach steps per target before it is dropped as unreachable.", float64(d.MaxApproaches), 4, 30, true),
 		k("reachSec", "Time to get a shot", "s", "Give up on a target that was not shot at once in this long (unreachable, no line of sight).", float64(d.ReachSec), 6, 40, false),

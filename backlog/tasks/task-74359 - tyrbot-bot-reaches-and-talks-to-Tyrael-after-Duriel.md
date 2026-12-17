@@ -1,13 +1,14 @@
 ---
 id: TASK-74359
 title: 'tyrbot: bot reaches and talks to Tyrael after Duriel'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T03:36:00Z'
 labels:
   - bot
   - bot-fix
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 68734000

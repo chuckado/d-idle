@@ -9,6 +9,7 @@ updated_date: '2026-12-15T20:38:00Z'
 labels:
   - bot
   - feature
+  - lane-ui
 milestone: m-19
 dependencies: []
 priority: medium

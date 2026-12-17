@@ -8,8 +8,10 @@ created_date: '2026-12-04T19:56:00Z'
 labels:
   - bot
   - feature
+  - lane-bot
 milestone: m-6
-dependencies: []
+dependencies:
+  - TASK-1653
 priority: low
 ordinal: 743000
 card: "sorcstatic"

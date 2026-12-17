@@ -106,3 +106,44 @@ func lootKnobs() []Knob {
 		lootK("memCap", "Loot memory: size", "count", "Remembered drops kept at most; the lowest value is evicted.", d.MemCap, 4, 512, true),
 	}...)
 }
+
+// PackStockRow is one row of the pack potion stock table: the extra healing and mana potions carried in the pack beyond
+// the belt for a class code (data.CharClass.Code: "sor", "pal", ...) from MinLevel up. Rows are data; add a build's rows here.
+type PackStockRow struct {
+	Class    string
+	MinLevel int
+	Healing  int
+	Mana     int
+}
+
+// PackStockRows holds the class rows. A row applies to the class when its MinLevel is the highest one at or under the
+// character level. Values are U (no live evidence): a first cut from the SoloPlay ranges, Paladin heal-heavy, Sorceress
+// mana-heavy (docs/probes/potpack-2026-12.md). A class with no row, or a level under the class's first row, gets the
+// explicit default row, the PotionBuffer and PotionBufferMana knobs (4 and 2); nothing falls back to another class.
+var PackStockRows = []PackStockRow{
+	{"pal", 1, 4, 2}, {"pal", 8, 5, 3}, {"pal", 18, 6, 4},
+	{"sor", 1, 4, 3}, {"sor", 8, 4, 5}, {"sor", 18, 5, 6},
+}
+
+// PackStock is the pack potion stock (healing, mana) for a class code and character level: the matching row of
+// PackStockRows, else the default row (the two knobs). An empty class code is the default row.
+func (t LootTuning) PackStock(class string, level int) (healing, mana int) {
+	best := -1
+	for i, r := range PackStockRows {
+		if r.Class == class && class != "" && level >= r.MinLevel && (best < 0 || r.MinLevel > PackStockRows[best].MinLevel) {
+			best = i
+		}
+	}
+	if best < 0 {
+		return t.PotionBuffer, t.PotionBufferMana
+	}
+	// A knob at 0 is the kill switch for that kind (tests, a player's setting): no pack stock whatever the row says.
+	healing, mana = PackStockRows[best].Healing, PackStockRows[best].Mana
+	if t.PotionBuffer == 0 {
+		healing = 0
+	}
+	if t.PotionBufferMana == 0 {
+		mana = 0
+	}
+	return healing, mana
+}

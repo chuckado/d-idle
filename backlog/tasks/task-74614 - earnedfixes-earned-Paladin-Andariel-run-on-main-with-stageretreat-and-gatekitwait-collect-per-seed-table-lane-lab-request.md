@@ -20,6 +20,10 @@ verified: U
 owns:
   - "docs/probes/earned-andariel-fixes-2026-12-17.md"
 exclusive: []
+result: "part 1 merged: docs/probes/earned-andariel-fixes-2026-12-17.md covers the 12-16 drain (only 6108 and 6109 ran on a tip with stageretreat and gatekitwait; all RED, writes after start 0, kind=hold fired in none, so that fix is untested). Part 2 (tonight) fills it. Not verified live beyond the log read."
+evidence: "greps of the per-seed JSON logs under ~/.cache/andyrecert/night-2026-12-16; tools/preflight-local.sh"
+partial: true
+partial_reason: "part 1 (12-16 drain, doc merged); part 2 needs tonight's earned runs (spares 6120-6123, Sorceress 6116-6118)"
 contracts: []
 ---
 

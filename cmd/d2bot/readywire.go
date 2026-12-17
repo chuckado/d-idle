@@ -49,15 +49,7 @@ func heroStats(runner *bot.Runner) watch.HeroStatsSource {
 		}
 		s := watch.HeroStats{Resists: watch.HeroResists{Fire: h.Resist.Fire, Cold: h.Resist.Cold, Light: h.Resist.Lightning, Poison: h.Resist.Poison}}
 		if sh, ok := runner.Sheet(); ok {
-			if sh.HasAttrs {
-				s.Attrs = &watch.HeroAttrs{Str: sh.Str, Dex: sh.Dex, Vit: sh.Vit, Energy: sh.Energy}
-			}
-			if sh.HasDefense {
-				s.Defense = &sh.Defense
-			}
-			if sh.HasDamage {
-				s.Damage = &watch.HeroDamage{Min: sh.DmgMin, Max: sh.DmgMax}
-			}
+			fillSheetStats(&s, sh)
 		}
 		if rep, ok := runner.ReadinessHere(); ok {
 			s.Readiness = &watch.HeroReadiness{Light: rep.Light, Area: here}
@@ -66,5 +58,25 @@ func heroStats(runner *bot.Runner) watch.HeroStatsSource {
 			}
 		}
 		return s, true
+	}
+}
+
+// fillSheetStats copies the hero sheet into the stats block. A stat the sheet did not read stays nil (absent on the wire), never zero.
+// AttackRating follows whatever HeroSheet.AttackRating holds.
+func fillSheetStats(s *watch.HeroStats, sh bot.HeroSheet) {
+	if sh.HasAttrs {
+		s.Attrs = &watch.HeroAttrs{Str: sh.Str, Dex: sh.Dex, Vit: sh.Vit, Energy: sh.Energy}
+	}
+	if sh.HasDefense {
+		s.Defense = &sh.Defense
+	}
+	if sh.HasDamage {
+		s.Damage = &watch.HeroDamage{Min: sh.DmgMin, Max: sh.DmgMax}
+	}
+	if sh.HasStamina {
+		s.Stamina, s.MaxStamina = &sh.Stamina, &sh.MaxStamina
+	}
+	if sh.HasAttackRating {
+		s.AttackRating = &sh.AttackRating
 	}
 }

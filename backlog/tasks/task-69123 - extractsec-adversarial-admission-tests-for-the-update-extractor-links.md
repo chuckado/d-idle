@@ -1,13 +1,14 @@
 ---
 id: TASK-69123
 title: 'extractsec: adversarial admission tests for the update extractor links'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:59:00Z'
 labels:
   - bot
   - chore
+  - lane-ship
 dependencies: []
 priority: medium
 ordinal: 68704000

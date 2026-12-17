@@ -9,8 +9,11 @@ updated_date: '2026-11-27T18:49:00Z'
 labels:
   - bot
   - feature
+  - lane-bot
 milestone: m-17
-dependencies: []
+dependencies:
+  - TASK-722
+  - TASK-721
 priority: medium
 parent_task_id: TASK-1331
 ordinal: 346000

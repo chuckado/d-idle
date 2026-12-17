@@ -9,6 +9,7 @@ labels:
   - watch
   - feature
   - merged-not-verified
+  - lane-api
 dependencies: []
 priority: high
 ordinal: 15003100
@@ -40,7 +41,7 @@ owns:
   - "tools/uishots/policycheck.py"
   - "tools/uishots/policy_page_test.go"
   - "tools/uishots/plancheck.py"
-evidence: "go vet and go test -p 1 ./internal/watch ./tools/uishots (worker host, nice 19); tools/uishots/pagechecks.sh (policycheck 390/1280, Sorceress and Paladin)"
+evidence: "go vet and go test -p 1 ./internal/watch ./tools/uishots (worker host, nice 19); tools/uishots/pagechecks.sh (policycheck 390/1280, Sorceress and Paladin) | Verify batch 3 (api-verify-20261217c, 2026-12-16): offline-proven on main: tools/uishots/policy_page_test.go and policyplancard_test.go word denylists include tally; policycheck.py MAX_H = 1400 and DENY include tally; remaining tally hits on main are code comments, internal ids and the frozen Tally panel title; go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ok. Still needs: pagechecks.sh / policycheck.py at 390 and 1280 px (page height under 1,400, plan band compact) for Sorceress and Paladin."
 result: "Policy page plan band is compact (planband.js option compact: state chip and level meter in one row, no name, next point or reason; Open plan link stays); the Open plan link shares its row, the plan card pointer and card padding are tighter; the Boldness line is shorter; policycheck.py bound back to 1,400 px (page 1,353 px at 390 px, the 1,300 aim not reached). Player-facing 'tally' is now 'points' (Policy locked options and error, zone-map charter, tally panel next line, currency text, pact line); internal ids, the panel title Tally (frozen compat contract) and the Return screen section title are unchanged. 'tally' added to the jargon lists of policycheck.py, policy_page_test.go and plancheck.py. Not verified live."
 exclusive: []
 contracts: []
@@ -54,9 +55,9 @@ Why: uipolicyplan grew the Policy page to 1,547 px at 390 px; tally was never ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 The Policy plan band is compact and policycheck.py passes with MAX_H 1,400 (1,353 measured) at 390 px
+- [ ] #1 The Policy plan band is compact and policycheck.py passes with MAX_H 1,400 (1,353 measured) at 390 px
 - [x] #2 The player-facing word tally is replaced by points and cannot return (denylists)
-- [x] #3 Go tests and goldens updated; policycheck passes at 390 and 1280 px for Sorceress and Paladin
+- [ ] #3 Go tests and goldens updated; policycheck passes at 390 and 1280 px for Sorceress and Paladin
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

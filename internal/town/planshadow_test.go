@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/supply"
 	"d2lod-bot/internal/town"
 )
@@ -58,5 +59,44 @@ func TestPlanStage1ChangesNoBehaviour(t *testing.T) {
 	a, b := run(0), run(1)
 	if a.GoldAfter != b.GoldAfter || a.Spent != b.Spent || len(a.Bought) != len(b.Bought) {
 		t.Fatalf("stage 1 changed the visit: %+v vs %+v", a, b)
+	}
+}
+
+// Card packshadow: the planned kit targets carry the class and level pack stock row. The same rig is planned with the rows
+// and without them (the default row, the two knobs); the targets differ by exactly row minus knobs. Two builds, two levels.
+// Needs the game tables (skips without them).
+func TestPlanShadowUsesPackStockRows(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, level := range []int{3, 20} {
+			r, _ := withdrawRig(t, 3000, 0, level, false)
+			r.W.Player.Class = class
+			r.Env.Tune.Town.Plan = 1
+			cl := r.Env.Data.ClassByName(class.String())
+			if cl == nil {
+				t.Fatalf("%v: no class code in the data tables", class)
+			}
+			lt := r.Env.Tune.Loot
+			wantHP, wantMP := lt.PackStock(cl.Code, level)
+			plan := func() supply.Plan {
+				pl, err := r.T.PlanShadow(town.ChorePlan{Profile: "monastery_road"})
+				if err != nil {
+					t.Fatal(err)
+				}
+				return pl
+			}
+			with := plan()
+			old := env.PackStockRows
+			env.PackStockRows = nil
+			without := plan()
+			env.PackStockRows = old
+			if got, want := with.Need.Lines[supply.Healing].Target-without.Need.Lines[supply.Healing].Target, wantHP-lt.PotionBuffer; got != want {
+				t.Errorf("%v L%d: healing target moved %d, want %d", class, level, got, want)
+			}
+			if with.Need.Lines[supply.Mana].Min > 0 {
+				if got, want := with.Need.Lines[supply.Mana].Target-without.Need.Lines[supply.Mana].Target, wantMP-lt.PotionBufferMana; got != want {
+					t.Errorf("%v L%d: mana target moved %d, want %d", class, level, got, want)
+				}
+			}
+		}
 	}
 }

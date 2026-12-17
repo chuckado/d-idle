@@ -304,42 +304,43 @@ func Build(t Tables, h Hero, iconKey func(s *data.Skill) string) View {
 	return v
 }
 
-// TabWithheld is one (class, page) whose tab title is not shown because its source is unproven.
-type TabWithheld struct {
+// TabOverride is one (class, page) whose tab name is data instead of the table text.
+type TabOverride struct {
 	Class  string // skills.txt class code
 	Page   int    // 1 to 3
-	Reason string
+	Name   string
+	Source string
 }
 
-// tabWithheld is the suppression table (data, no names). U: see docs/skilltrees.md.
-var tabWithheld = []TabWithheld{
-	{"pal", 1, "StrSkillTab text 'Summoning Skills' contradicts the first skill; source unproven, card skilltabsrc"},
+// tabOverrides replaces the name the tables give. U: in-game wording not captured, see docs/skilltrees.md.
+var tabOverrides = []TabOverride{
+	{"pal", 1, "Combat Skills", "owner decision 2026-12-16; table text says 'Summoning Skills', docs/probes/skilltabsrc-2026-12-16.md; in-game wording U (no live capture)"},
 }
 
-// CheckTabs errors when a suppression row names a class that TabKeys does not know (no silent fallback).
-func CheckTabs(keys map[string][3]string) error { return checkWithheld(tabWithheld, keys) }
+// CheckTabs errors when an override row names a class that TabKeys does not know or a page outside 1 to 3 (no silent fallback).
+func CheckTabs(keys map[string][3]string) error { return checkOverrides(tabOverrides, keys) }
 
-func checkWithheld(rows []TabWithheld, keys map[string][3]string) error {
+func checkOverrides(rows []TabOverride, keys map[string][3]string) error {
 	for _, w := range rows {
 		if _, ok := keys[strings.ToLower(w.Class)]; !ok {
-			return fmt.Errorf("skilltree: tab suppression names unknown class %q", w.Class)
+			return fmt.Errorf("skilltree: tab override names unknown class %q", w.Class)
 		}
 		if w.Page < 1 || w.Page > 3 {
-			return fmt.Errorf("skilltree: tab suppression for %q has page %d", w.Class, w.Page)
+			return fmt.Errorf("skilltree: tab override for %q has page %d", w.Class, w.Page)
 		}
 	}
 	return nil
 }
 
-// tabName is the tab's name or "" when the key is missing, unknown, not in the "+%d to X" wording or withheld.
+// tabName is the tab's name: an override row, else the table text; "" when the key is missing, unknown or not in the "+%d to X" wording.
 func tabName(t Tables, class string, page int, text func(string) string) string {
 	keys, ok := t.TabKeys[strings.ToLower(class)]
 	if !ok || page < 1 || page > 3 {
 		return ""
 	}
-	for _, w := range tabWithheld {
+	for _, w := range tabOverrides {
 		if strings.EqualFold(w.Class, class) && w.Page == page {
-			return ""
+			return w.Name
 		}
 	}
 	name, _ := strings.CutPrefix(text(keys[page-1]), tabPrefix)

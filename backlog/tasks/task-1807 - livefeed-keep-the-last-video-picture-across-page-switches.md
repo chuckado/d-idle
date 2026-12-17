@@ -9,6 +9,7 @@ labels:
   - watch
   - bug
   - unverified-live
+  - lane-api
 dependencies: []
 priority: medium
 ordinal: 757000
@@ -17,8 +18,8 @@ no_milestone: "owner bug report"
 branch: agent/livefeed
 lane: next
 verified: U
-evidence: "node internal/watch/testdata/video_poster.js (fails on the old panel, passes now); go test ./internal/watch -run Video; existing 4 video node tests unchanged"
-result: "The video panel saves its newest picture in sessionStorage when the page is left and paints it dimmed at mount until the first live picture (poster.js). Cause read from code: each page is a full page load, so the stream closes on pagehide and restarts cold behind an empty box. NOT measured live in a browser on a lab bundle; before/after in ms not taken (docs/probes/live-feed-resume-2026-12-05.md)."
+evidence: "go test -p 1 -count=1 -run 'TestVideoPanel' ./internal/watch: PASS (TestVideoPanelKeepsLastPicture -> node testdata/video_poster.js); live browser check not run"
+result: "Offline-proven part: poster.js saves the last picture and panel.js paints it dimmed at mount (readPoster at mount, keepPoster); TestVideoPanelKeepsLastPicture runs testdata/video_poster.js and passes on main (2026-12-17). Still needs (AC2): a browser on a lab bundle, Live -> Vault -> Live, see the dimmed last picture at once instead of an empty box (superseded in part by livefeed2 for new tabs and long stays). Cause read from code; before/after ms not taken here (docs/probes/live-feed-resume-2026-12-05.md)."
 controls: "poster is best effort: no storage, a stale (over 5 min) or non-image poster means the old empty box"
 owns:
   - "internal/watch/web/panels/video/poster.js"

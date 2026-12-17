@@ -1,7 +1,7 @@
 ---
 id: TASK-74348
 title: 'act2tests: Act 2 sail drill, town drill, no-auto-hire test'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T00:16:00Z'
@@ -9,6 +9,7 @@ labels:
   - bot
   - drill
   - T2
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 68731000

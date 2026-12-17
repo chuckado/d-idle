@@ -9,6 +9,7 @@ labels:
   - watch
   - feature
   - merged-not-verified
+  - lane-api
 dependencies: []
 priority: medium
 ordinal: 15002000
@@ -27,6 +28,7 @@ owns:
 result: "Plan step of Setup on the planfacts /api/plans: the first vetted plan is preselected and marked Suggested, No plan is the last radio and never preselected; each card shows the short name, one sentence, how it plays, three You will see lines (levels 12, 18, 30), run length and planned re-spends, a proof only when measured (one shared footnote otherwise); community orders are one folded group, named and described, never preselected; a what-is-a-plan line; radio group with aria-labelledby/describedby. Tests: node stub-DOM test, Go words test, setupcheck.py at 390 and 1280 for Sorceress and Paladin (all pass on the fixture viewer). Not verified on a live bot. Gap: POST /api/characters takes a build id, so a community order is sent as its build (the build's default order), not the specific order picked; needs charsel/plan.go to accept an order id."
 exclusive: []
 contracts: []
+evidence: "Verify batch 3 (api-verify-20261217c, 2026-12-16): offline-proven on main: charactersui_test.go TestCharactersPlanStepWords and TestCharactersUIJS (preselect first vetted plan, No plan last, folded community orders, proof only when measured); web/characters.js planSuggested chip; go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ok. Still needs: setupcheck.py at 390 and 1280 px for Sorceress and Paladin (44 px controls)."
 ---
 
 ## Description
@@ -39,7 +41,7 @@ Why: build pages redesign card 3 (docs/research/ui-build-pages-review-2026-12-07
 <!-- AC:BEGIN -->
 - [x] #1 The first vetted plan is preselected and marked, No plan is last and never preselected
 - [x] #2 Cards show a short name, a sentence, three You will see lines and plan facts, with a proof only when measured
-- [x] #3 Community orders are one folded group, each named and described, never preselected; controls are 44 px or more at 390 and 1280
+- [ ] #3 Community orders are one folded group, each named and described, never preselected; controls are 44 px or more at 390 and 1280
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.

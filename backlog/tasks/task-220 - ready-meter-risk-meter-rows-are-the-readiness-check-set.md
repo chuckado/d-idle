@@ -1,7 +1,7 @@
 ---
 id: TASK-220
 title: 'ready-meter: risk meter rows are the readiness check set'
-status: Deferred
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-09T14:27:00Z'
@@ -11,6 +11,7 @@ labels:
   - feature
   - fidelity
   - parked
+  - lane-api
 milestone: m-25
 dependencies:
   - TASK-214

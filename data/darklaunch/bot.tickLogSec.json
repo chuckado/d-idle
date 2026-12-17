@@ -5,7 +5,6 @@
  "why_off": "Log volume: one tick line per second is about 3600 lines an hour. Built and tested offline only; no sandbox night recorded yet.",
  "enable_criteria": "ticks at least twice the minute lines, and no gap longer than the longest action timeout (owner approved 2026-11-28; docs/design/ticklog-t4.md)",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "default-on",
  "note": "2026-11-28 grad1 (TASK-1112): graduated, always on at a 1 s gap, the knob is deleted (key kept in env.RetiredKnobs so a tuning.json naming it loads). Evidence V: on both sandboxes since 2026-11-27 06:01Z; the logs of 2026-11-27 22:59Z to 2026-11-28 05:31Z replay through cmd/d2arbiter and d2arbiter -follow with exit 0, panics=0, no bad time (838 and 902 tick lines); 0 ERROR lines. Volume is about 130 lines an hour, not 3600 (I: the line is written only when the goal chain runs; docs/probes/graduations-2026-11-28.md)."
 }

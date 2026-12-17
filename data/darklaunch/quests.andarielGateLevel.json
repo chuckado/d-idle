@@ -5,7 +5,6 @@
  "why_off": "History: the default was 0 (the actgates.json row, clvl 18, owner decisions 2026-12-04 and 2026-12-05) until the owner moved it to 11 for 0.1.9 (card deathrules); no longer dark.",
  "enable_criteria": "Met by decision, kept for the paired comparison: the paired arms level.fresh-andariel-b-andy11 and level.fresh-andariel-sorc-b-andy11 against their -b controls: kill rate not lower, deaths and vmin to the kill read per docs/research/andy11-arm-2026-12-09.md; the owner then decides the row value.",
  "owner": "coordinator",
- "review_by": "2026-12-12",
  "status": "default-on",
  "note": "Graduated 2026-12-11 (card deathrules): the knob default is 11, owner decision for 0.1.9; 0 restores the actgates.json row (18).",
  "flip_plan": {

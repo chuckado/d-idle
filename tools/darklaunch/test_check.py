@@ -106,6 +106,35 @@ class T(unittest.TestCase):
         self.assertEqual(len(L.counted([bd, item(name="c.d"), item(name="e.f", owner="owner")])), 1)
         self.assertEqual(check.cap_problems([bd, bd, bd], {"cap": 0, "ratchet_by": "2026-12-04"}, None, TODAY), [])
 
+    def test_no_review_statuses_accept_review_by_or_none(self):
+        for st in L.NO_REVIEW:
+            with_old = item(status=st, review_by="2026-01-01")
+            without = item(status=st)
+            del without["review_by"]
+            blank = item(status=st, review_by="")
+            junk = item(status=st, review_by="not-a-date")
+            for row in (with_old, without, blank, junk):
+                self.assertEqual(check.problems([row], KNOBS, TODAY), [], st)
+        # new-style row of a closed status: no 3-day rule on review_by either
+        fp = {"instance": "both", "bundle": "g", "window": "2h"}
+        far = item(status="retired", dark_since="2026-11-29", review_by="2026-12-30", flip_plan=fp)
+        self.assertEqual(check.problems([far], KNOBS, TODAY), [])
+
+    def test_dark_row_still_needs_valid_review_by(self):
+        gone = item()
+        del gone["review_by"]
+        self.assertTrue(any("review_by" in p for p in check.problems([gone], KNOBS, TODAY)))
+        self.assertTrue(any("bad date" in p for p in check.problems([item(review_by="nope")], KNOBS, TODAY)))
+        self.assertTrue(any("past" in p for p in check.problems([item(review_by="2026-11-30")], KNOBS, TODAY)))
+        en = item(status="enabled")
+        del en["review_by"]
+        self.assertTrue(any("review_by" in p for p in check.problems([en], KNOBS, TODAY)))
+
+    def test_report_shows_no_date_for_closed_rows(self):
+        rows = report.rows([item(status="retired", review_by="2026-01-01"), dict(item(status="by_design", name="c.d"), review_by="")],
+                           TODAY, True)
+        self.assertEqual({r[5] for r in rows}, {"-"})
+
     def test_real_cap_file_matches_ledger(self):
         items = L.load_ledger(L.DESIGN_DIR)
         cap = L.load_cap(os.path.join(check.ROOT, "data", "darklaunch-cap.json"))
@@ -256,6 +285,62 @@ class UTCToday(unittest.TestCase):
             self.assertEqual(check.utc_today().isoformat(), "2026-12-12")
 
 
+class ReviewAfter(unittest.TestCase):
+    def noby(self, **kw):
+        r = item(**kw)
+        del r["review_by"]
+        return r
+
+    def test_only_review_after_passes_neither_fails(self):
+        self.assertEqual(check.problems([self.noby(review_after="2026-12-30")], KNOBS, TODAY), [])
+        self.assertEqual(check.problems([self.noby(review_after="earned-night")], KNOBS, TODAY), [])
+        self.assertTrue(any("review_by" in p for p in check.problems([self.noby()], KNOBS, TODAY)))
+
+    def test_iso_past_is_due_future_waits(self):
+        past, fut = self.noby(review_after="2026-11-30"), self.noby(review_after="2026-12-30")
+        self.assertEqual(L.review_after_state(past, TODAY), "due")
+        self.assertEqual(L.review_after_state(fut, TODAY), "waiting")
+        self.assertEqual(check.review_notes([past], TODAY), (["a.b"], []))
+        self.assertEqual(check.review_notes([fut], TODAY), ([], ["a.b"]))
+
+    def test_event_due_only_with_events_file(self):
+        it = self.noby(review_after="earned-night")
+        self.assertEqual(L.review_after_state(it, TODAY), "waiting")
+        self.assertEqual(L.review_after_state(it, TODAY, {}), "waiting")
+        self.assertEqual(L.review_after_state(it, TODAY, {"earned-night": date(2026, 11, 30)}), "due")
+        self.assertEqual(L.review_after_state(it, TODAY, {"earned-night": date(2026, 12, 2)}), "waiting")
+        d = tempfile.mkdtemp()
+        f = os.path.join(d, "ev.json")
+        with open(f, "w") as fh:
+            json.dump({"earned-night": "2026-11-30"}, fh)
+        self.assertEqual(L.load_events(f), {"earned-night": date(2026, 11, 30)})
+        self.assertEqual(L.load_events(os.path.join(d, "none.json")), {})
+        shutil.rmtree(d, ignore_errors=True)
+
+    def test_unknown_event_and_junk_fail(self):
+        for v in ("no-such-event", "2026-13-99"):
+            self.assertTrue(any("review_after" in p for p in check.problems([self.noby(review_after=v)], KNOBS, TODAY)), v)
+
+    def test_closed_rows_ignore_review_after(self):
+        self.assertEqual(check.review_notes([item(status="retired", review_after="2026-01-01")], TODAY), ([], []))
+
+    def test_report_lists_judgeable_rows(self):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "dl"))
+        for name, ra in (("a.b", "earned-night"), ("c.d", "2026-12-30")):
+            with open(os.path.join(d, "dl", name + ".json"), "w") as f:
+                json.dump(dict(self.noby(name=name, review_after=ra)), f)
+        ev = os.path.join(d, "ev.json")
+        with open(ev, "w") as f:
+            json.dump({"earned-night": "2026-11-30"}, f)
+        out = io.StringIO()
+        with mock.patch("sys.stdout", out):
+            report.main(["--ledger", os.path.join(d, "dl"), "--state", "", "--today", "2026-12-01", "--events", ev])
+        shutil.rmtree(d, ignore_errors=True)
+        self.assertIn("judgeable now (review_after happened): a.b", out.getvalue())
+        self.assertIn("waiting on review_after: c.d", out.getvalue())
+
+
 class ReportToday(unittest.TestCase):
     def test_report_uses_the_utc_date_without_today(self):
         # Same rule as check.py: without --today the age is counted from the UTC date (12-12), not the local one.
@@ -270,6 +355,70 @@ class ReportToday(unittest.TestCase):
         shutil.rmtree(d, ignore_errors=True)
         ut.assert_called_once_with()
         self.assertRegex(out.getvalue(), r"\n\s+11  a\.b ")
+
+
+class OwnerBatch(unittest.TestCase):
+    def orow(self, **kw):
+        r = item(owner="owner", **{"default_if_silent": "keep", **kw})
+        r.pop("review_by", None)
+        return r
+
+    def run_report(self, rows_, today, *extra):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "dl"))
+        for r in rows_:
+            with open(os.path.join(d, "dl", r["name"] + ".json"), "w") as f:
+                json.dump(r, f)
+        out = io.StringIO()
+        with mock.patch("sys.stdout", out):
+            report.main(["--ledger", os.path.join(d, "dl"), "--state", "", "--today", today, *extra])
+        shutil.rmtree(d, ignore_errors=True)
+        return out.getvalue()
+
+    def test_keep_is_accepted_and_needs_no_review_by(self):
+        self.assertEqual(check.problems([self.orow()], KNOBS, TODAY), [])
+        with_old = self.orow(review_by="2026-01-01")
+        self.assertEqual(check.problems([with_old], KNOBS, TODAY), [])
+
+    def test_unknown_value_fails(self):
+        ps = check.problems([self.orow(default_if_silent="enable")], KNOBS, TODAY)
+        self.assertTrue(any("default_if_silent" in p for p in ps))
+        ps = check.problems([item(default_if_silent="enable")], KNOBS, TODAY)
+        self.assertTrue(any("default_if_silent" in p for p in ps))
+
+    def test_other_dark_rows_unchanged(self):
+        gone = item(owner="owner")
+        del gone["review_by"]
+        self.assertTrue(any("review_by" in p for p in check.problems([gone], KNOBS, TODAY)))
+        coord = item(default_if_silent="keep")
+        del coord["review_by"]
+        self.assertTrue(any("review_by" in p for p in check.problems([coord], KNOBS, TODAY)))
+
+    def test_excluded_from_overdue_and_lists(self):
+        r = self.orow(review_after="2026-01-01")
+        self.assertEqual(report.rows([r, item(name="c.d", review_by="2026-11-01")], TODAY), [r2 for r2 in report.rows([item(name="c.d", review_by="2026-11-01")], TODAY)])
+        self.assertEqual(check.review_notes([r], TODAY), ([], []))
+        out = self.run_report([self.orow(review_by="2026-01-01")], "2026-12-20")
+        self.assertIn("0 item(s), 0 overdue", out)
+
+    def test_batch_printed_in_first_week_and_with_monthly(self):
+        for today, extra in (("2026-12-03", ()), ("2026-12-20", ("--monthly",))):
+            out = self.run_report([self.orow()], today, *extra)
+            self.assertIn("monthly owner batch (1 row(s))", out)
+            self.assertIn("recommendation: keep dark, ask owner at the monthly batch", out)
+            self.assertIn("a.b", out)
+
+    def test_one_line_otherwise(self):
+        out = self.run_report([self.orow()], "2026-12-20")
+        self.assertIn("1 owner rows in the monthly batch (next: 2027-01-01)", out)
+        self.assertNotIn("recommendation", out)
+        out = self.run_report([self.orow()], "2026-11-20")
+        self.assertIn("(next: 2026-12-01)", out)
+
+    def test_real_owner_dark_rows_carry_keep(self):
+        for it in L.load_design(L.DESIGN_DIR):
+            if it["owner"] == "owner" and it["status"] == "dark":
+                self.assertEqual(it.get("default_if_silent"), "keep", it["name"])
 
 
 if __name__ == "__main__":

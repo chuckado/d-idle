@@ -5,7 +5,6 @@
  "why_off": "WIP; management actions outside the goal loop.",
  "enable_criteria": "Scripted check against a sandbox: headless-browser clicks (screenshots kept) and API calls for equip, drop and stash through the viewer, each acting at once through the item verbs and read back from the item list",
  "owner": "coordinator",
- "review_by": "2026-12-09",
  "status": "default-on",
  "note": "Graduated 2026-11-28 (card mgmtgrad): knob deleted, retired key; fast lane default-on except in a named run; synthetic proof docs/probes/managementfast-synthetic-2026-11-28.md (ADR 0031)."
 }

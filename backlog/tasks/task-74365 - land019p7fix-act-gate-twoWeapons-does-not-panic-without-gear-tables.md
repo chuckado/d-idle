@@ -1,13 +1,14 @@
 ---
 id: TASK-74365
 title: 'land019p7fix: act gate twoWeapons does not panic without gear tables'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T05:13:00Z'
 labels:
   - bot
   - bug
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 68734000

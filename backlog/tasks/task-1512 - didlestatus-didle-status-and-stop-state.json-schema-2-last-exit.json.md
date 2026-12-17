@@ -8,6 +8,7 @@ created_date: '2026-12-02T15:14:00Z'
 labels:
   - bot
   - feature
+  - lane-ship
 milestone: m-24
 dependencies: []
 priority: medium

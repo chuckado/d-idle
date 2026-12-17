@@ -9,6 +9,7 @@ updated_date: '2026-12-15T21:11:00Z'
 labels:
   - watch
   - feature
+  - lane-api
 dependencies: []
 priority: high
 ordinal: 68704000
@@ -16,8 +17,8 @@ card: "apicontract"
 no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, parallel to release work"
 branch: agent/apicontract
 lane: next
-verified: U
-evidence: "merged via queue #3020 (commit 780f1a1, 2026-12-12); not verified live"
+verified: "offline"
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestContract|TestOldConfig|TestDocVaultQueryParams' ./internal/watch: ok"
 owns:
   - "internal/watch/views.go"
   - "internal/watch/views_test.go"
@@ -25,7 +26,7 @@ owns:
   - "internal/watch/testdata/contract/"
   - "docs/contracts/watch-api/"
 exclusive: []
-result: "Offline, not verified live. A1 (contract 1.2, contractMin 1.0 on /api/config), the shape goldens (config, hero, vault tabs on and off, vault item, events) and the vault query table (docs/watch-api.md) were already on main via apiadd2; this card adds TestOldConfigFixtureStillParses and docs/contracts/watch-api/vault-query.md pointing at them. Additive, no code change: ship digest 346502f1cfee before and after, config hash bfaf8094fdc6 (effcfg --app --check ok)."
+result: "2026-12-17 offline check from main (worktree api-verify-b2): Contract and ContractMin are set on /api/config (views.go; Contract is 1.7 now, 1.2 when merged, ContractMin 1.0); contract goldens exist for config, hero, vault tabs on/off, vault item and events (testdata/contract/*.shape); TestContractShapes*, TestOldConfigFixtureStillParses and TestDocVaultQueryParams pass. AC3: the doc was renamed, the parameter table is in docs/watch-api.md and docs/contracts/watch-api/vq.md points at it (no vault-query.md any more); the doc test fails on drift. AC4 is the original result text (ship digest unchanged, additive); not re-run. Not verified live."
 contracts: []
 ---
 

@@ -1,13 +1,14 @@
 ---
 id: TASK-69136
 title: 'tripprobe: Flutter tripwire probes (text input, 2x scaling, glow under load)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:25:00Z'
 labels:
   - docs
   - probe
+  - lane-ui
 dependencies: []
 priority: medium
 ordinal: 68714000

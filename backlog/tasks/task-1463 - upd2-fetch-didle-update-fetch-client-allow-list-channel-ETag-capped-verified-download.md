@@ -9,6 +9,7 @@ labels:
   - bot
   - feature
   - merged-not-verified
+  - lane-ship
 dependencies:
   - TASK-1462
 priority: medium

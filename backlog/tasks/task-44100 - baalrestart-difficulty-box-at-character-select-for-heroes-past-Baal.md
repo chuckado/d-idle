@@ -10,6 +10,7 @@ labels:
   - bot
   - bot-fix
   - merged-not-verified
+  - lane-bot
 dependencies: []
 no_milestone: "decomp76 follow-up fix, held"
 priority: high

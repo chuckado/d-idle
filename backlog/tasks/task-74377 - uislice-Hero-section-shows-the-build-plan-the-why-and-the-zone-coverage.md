@@ -1,13 +1,14 @@
 ---
 id: TASK-74377
 title: 'uislice: Hero section shows the build plan, the why and the zone coverage'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:51:00Z'
 labels:
   - watch
   - feature
+  - lane-ui
 milestone: m-19
 dependencies: []
 priority: medium

@@ -11,6 +11,7 @@ labels:
   - feature
   - parked
   - soak
+  - lane-bot
 milestone: m-15
 dependencies: []
 priority: low

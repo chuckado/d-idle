@@ -690,11 +690,17 @@ func (l *Looter) UseSource(snap func() (*d2.Snapshot, error), stats func(addr ui
 // (primitives-review "what to log" 5). One line per potion code every 30 virtual seconds, so a long walk past the same
 // potion does not flood the log.
 // potionBuffer is the pack buffer of the potion's kind: mana potions have their own knob (loot.potionBufferMana).
-func (l *Looter) potionBuffer(b *data.ItemBase) int {
-	if belt.PotionKind(b) == belt.MP {
-		return l.e.Tune.Loot.PotionBufferMana
+// The stock is a class and level row (env.PackStockRows); the class code comes from the data tables, never a literal here.
+func (l *Looter) potionBuffer(b *data.ItemBase, class d2.Class, level int) int {
+	code := ""
+	if c := l.e.Data.ClassByName(class.String()); c != nil {
+		code = c.Code
 	}
-	return l.e.Tune.Loot.PotionBuffer
+	healing, mana := l.e.Tune.Loot.PackStock(code, level)
+	if belt.PotionKind(b) == belt.MP {
+		return mana
+	}
+	return healing
 }
 
 func (l *Looter) logPotionSkip(b *data.ItemBase, packHave, buffer, beltFree int) {

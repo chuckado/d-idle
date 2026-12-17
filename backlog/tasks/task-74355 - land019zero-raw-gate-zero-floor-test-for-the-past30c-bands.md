@@ -1,13 +1,14 @@
 ---
 id: TASK-74355
 title: 'land019zero: raw gate zero floor test for the past30c bands'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T01:00:00Z'
 labels:
   - bot
   - chore
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 68732000

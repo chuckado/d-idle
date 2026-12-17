@@ -9,6 +9,7 @@ updated_date: '2026-12-10T21:30:00Z'
 labels:
   - docs
   - chore
+  - lane-ship
 dependencies: []
 priority: medium
 ordinal: 49600000

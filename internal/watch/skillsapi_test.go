@@ -1,6 +1,7 @@
 package watch
 
 import (
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -27,7 +28,7 @@ func skillsFixture(class, name string, lvl, unspent int) skilltree.View {
 	tx := func(k string) string {
 		return map[string]string{"s36": "fake short", "l36": "fake long", "tabF": "+%d to Fire Skills", "tabC": "+%d to Cold Skills", "tabO": "+%d to Offensive Auras"}[k]
 	}
-	// The same path as cmd/d2bot: keys from charstats, then the check that the withheld rows name known classes.
+	// The same path as cmd/d2bot: keys from charstats, then the check that the tab override rows name known classes.
 	keys := skilltree.TabKeysOf([]*data.CharClass{
 		{Code: "sor", StrSkillTab: [3]string{"tabF", "", "tabC"}},
 		{Code: "pal", StrSkillTab: [3]string{"tabO", "tabO", ""}},
@@ -104,5 +105,36 @@ func TestSkillsRoutesAndStubs(t *testing.T) {
 	api.Bind(fakeSkills{skillsFixture("pal", "Paladin", 10, 1)})
 	if w := get("/api/skills"); !strings.Contains(w.Body.String(), `"allocate":false`) {
 		t.Errorf("allocate must stay false without an allocator: %s", w.Body)
+	}
+}
+
+// The override row for (pal, page 1) names the tab even though the table text under that key says something else.
+func TestSkillsTabCarriesOverrideName(t *testing.T) {
+	names := func(class, cname string) map[int]string {
+		api := NewSkillsAPI()
+		api.Bind(fakeSkills{skillsFixture(class, cname, 20, 3)})
+		w := httptest.NewRecorder()
+		api.Handler().ServeHTTP(w, httptest.NewRequest("GET", "/api/skills", nil))
+		var body struct {
+			Trees []struct {
+				Tab  int    `json:"tab"`
+				Name string `json:"name"`
+			} `json:"trees"`
+		}
+		if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
+			t.Fatal(err)
+		}
+		out := map[int]string{}
+		for _, tr := range body.Trees {
+			out[tr.Tab] = tr.Name
+		}
+		return out
+	}
+	pal := names("pal", "Paladin")
+	if pal[1] != "Combat Skills" { // fixture table text for pal page 1 is "Offensive Auras"
+		t.Errorf("pal tab names %v, want the override name for page 1", pal)
+	}
+	if sor := names("sor", "Sorceress"); sor[1] != "Fire Skills" {
+		t.Errorf("sor tab names %v, want the table text name", sor)
 	}
 }

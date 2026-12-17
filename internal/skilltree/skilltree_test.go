@@ -210,8 +210,8 @@ func TestTabNames(t *testing.T) {
 		t.Errorf("sor names: %+v", sor.Trees)
 	}
 	pal := Build(tb, Hero{ClassCode: "pal", ClassName: "Paladin", Level: 20}, nil)
-	// Paladin page 1 is in the suppression table: empty although the key resolves; the other pages keep names.
-	if pal.Trees[0].Name != "" {
+	// Paladin page 1 comes from the override row (the key says Summoning); the other pages keep table names.
+	if pal.Trees[0].Name != "Combat Skills" {
 		t.Errorf("pal names: %+v", pal.Trees)
 	}
 	// No keys, an unknown key or text outside the "+%d to X" wording: empty, never the raw key.
@@ -226,7 +226,7 @@ func TestTabNames(t *testing.T) {
 	}
 }
 
-func TestTabWithheld(t *testing.T) {
+func TestTabOverride(t *testing.T) {
 	text := func(k string) string {
 		if k == "x" {
 			return "+%d to Summoning Skills"
@@ -235,10 +235,10 @@ func TestTabWithheld(t *testing.T) {
 	}
 	keys := map[string][3]string{"pal": {"x", "x", "x"}, "nec": {"x", "x", "x"}, "dru": {"x", "x", "x"}}
 	tb := Tables{Text: text, TabKeys: keys}
-	if tabName(tb, "pal", 1, text) != "" {
-		t.Error("pal page 1 must be withheld")
+	if got := tabName(tb, "pal", 1, text); got != "Combat Skills" {
+		t.Errorf("pal page 1 must be the override: %q", got)
 	}
-	for _, c := range [][2]any{{"pal", 2}, {"nec", 3}, {"dru", 1}} {
+	for _, c := range [][2]any{{"pal", 2}, {"pal", 3}, {"nec", 3}, {"dru", 1}} {
 		if got := tabName(tb, c[0].(string), c[1].(int), text); got != "Summoning Skills" {
 			t.Errorf("%v: %q", c, got)
 		}
@@ -249,7 +249,7 @@ func TestTabWithheld(t *testing.T) {
 	if err := CheckTabs(map[string][3]string{"sor": {}}); err == nil || !strings.Contains(err.Error(), "pal") {
 		t.Errorf("unknown class must error naming it: %v", err)
 	}
-	if checkWithheld([]TabWithheld{{"zzz", 1, "r"}}, keys) == nil || checkWithheld([]TabWithheld{{"pal", 4, "r"}}, keys) == nil {
+	if checkOverrides([]TabOverride{{"zzz", 1, "n", "s"}}, keys) == nil || checkOverrides([]TabOverride{{"pal", 4, "n", "s"}}, keys) == nil {
 		t.Error("bad rows must error")
 	}
 }

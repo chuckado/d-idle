@@ -9,6 +9,7 @@ updated_date: '2026-12-15T20:53:00Z'
 labels:
   - watch
   - feature
+  - lane-api
 dependencies: []
 priority: medium
 ordinal: 44201000
@@ -16,15 +17,15 @@ card: "w-tidy1"
 no_milestone: "owner request 0.1.8"
 branch: agent/w-tidy1
 lane: next
-verified: U
-evidence: "merged via queue #2879 (commit 0809e10, 2026-12-11); not verified live"
+verified: offline
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestVaultTidy' ./internal/watch: PASS (TestVaultTidyJS runs testdata/vault_tidy.mjs: one press, 'Tidied 3 items.', partial and empty-plan cases; TestVaultTidyRoute)"
 owns:
   - "internal/watch/web/vault.js"
   - "internal/watch/web/vault.json"
   - "internal/watch/testdata/vault_tidy.mjs"
   - "internal/watch/vaultapi_tidy.go"
   - "docs/automation-unlocks.md"
-result: "Owner decision 2026-12-10 (single press). vault.js openTidy asks POST /api/vault/tidy {} only for the vault version, then confirms at once (server all-or-none batch, stale check, idempotence and never-sell rules unchanged; no server or contract change; no cancel, it is an instant batch). Empty plan toasts Everything is already in place with no confirm. Toast: Tidied N items. User note: Tidy now runs on one press, nothing to confirm; nothing is sold or discarded. Test TestVaultTidyJS (testdata/vault_tidy.mjs): red on old code with message one press: plan then confirm with its version: [[/api/vault/tidy,{}]] (also no preview sheet, result, partial, stale, empty plan); green now. Fakes only (stub DOM, class-agnostic UI). Not verified live."
+result: "Verified offline on main 2026-12-17: vault.js Tidy asks POST /api/vault/tidy {} only for the vault version, then posts {ver, confirm:true} at once, no preview sheet; the toast says 'Tidied N items.'. Not verified on a live vault."
 exclusive: []
 contracts: []
 ---
