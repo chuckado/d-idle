@@ -358,6 +358,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 80e648b74 12-16 21:45 `Merge agent/uiherofit2: Merge branch 'main' into uiherofit2` (uiherofit2)
+- 22dd076b4 12-16 21:43 `Merge branch 'main' into uiherofit2` (-)
 - e8d0b8816 12-16 21:38 `Merge agent/portalearly: Merge branch 'main' into portalearly` (portalearly)
 - 154f76d66 12-16 21:36 `Merge branch 'main' into portalearly` (-)
 - 454b5a6b7 12-16 21:36 `Merge agent/earnedfixes: Merge branch 'main' into earnedfixes` (earnedfixes)
@@ -366,6 +368,4 @@
 - d6258a06c 12-16 21:33 `Merge branch 'main' into uicharsui2` (-)
 - 567a6656e 12-16 21:31 `Merge agent/board-lanelabels: board: lane labels sweep, core/board/commons ignored; bookkeeping card` (board-lanelabels)
 - 524d94268 12-16 21:04 `Merge agent/skilltabpalapi: skilltabpalapi: watch-api says trees[].name is served for the Paladin page; override-name test` (skilltabpalapi)
-- 3f195efae 12-16 20:49 `Merge agent/skilltabpal: skilltabpal: Paladin skills golden carries the override name` (skilltabpal)
-- b4f547ff1 12-16 20:25 `Merge branch 'main' into skilltabpal` (-)
 <!-- statusgen:end -->
