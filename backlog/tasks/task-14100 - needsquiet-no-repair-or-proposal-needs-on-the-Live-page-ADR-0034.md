@@ -20,7 +20,7 @@ wireframe: n/a
 no_milestone: "follows uilive2 (TASK-13800)"
 branch: agent/needsquiet
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "internal/watch/glance_questions.go"
   - "internal/watch/glance_questions_test.go"
@@ -28,8 +28,8 @@ owns:
   - "internal/watch/unlockalerts_test.go"
   - "internal/watch/repairapi_test.go"
   - "data/alerts/rules.json"
-evidence: "go vet ./internal/watch ./cmd/d2bot and go test -p 1 ./internal/watch pass (on the worker host, nice 19); tests on sorceress and paladin"
-result: "Removed need kinds: question for every decision point except t1.quest.imbue and t1.quest.cain (repair t1.repair, restock, retreat, identify, potions, town trips, gamble, mercenary, repeat/failstreak and the rest), confirm (learn-a-rule), and the proposal alert (rule proposal_waiting, 'awaits your word'; the return-screen section stays, ADR 0034 item 2). Alert texts gear_low and gear_broken no longer say 'Press Repair now' (the hero repairs on its own); new free feed statement gear_repaired 'Repaired your X'. Kept: quest choices, hand-in and awaiting_choice rows (questwire), stuck, blocked, respec, points, vault keep, pause. Verified by unit tests only, not live."
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestOpenQuestion|TestQuestionKeeps|TestConfirmNeed|TestChoreAndRepair|TestAlert|Repair' ./internal/watch: ok"
+result: "2026-12-17 offline check from main (worktree api-verify-b2): data/alerts/rules.json has gear_repaired and no proposal_waiting rule and no 'Repair now' text; tests pass for sorceress and paladin: TestOpenQuestionIsANeedsRow (quest.imbue still a need), TestChoreAndRepairThoughtsAreNotNeeds, repairapi tests (gear_broken then gear_repaired feed statements), TestAlertRulesShippedAndErrors, TestAlertsTickPactPauseNotProposal. Not verified live."
 exclusive: []
 contracts: []
 ---

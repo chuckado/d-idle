@@ -17,14 +17,14 @@ card: "routetable"
 no_milestone: "toolkit-independent server card C1 of the native client inventory"
 branch: agent/w-routetable
 lane: next
-verified: U
-evidence: "merged via queue #2890 (commit e7bc3db, 2026-12-11); not verified live"
+verified: "offline"
+evidence: "go vet ./internal/watch; go test -p 1 -count=1 -run 'TestRouteTable' ./internal/watch: ok"
 owns:
   - "internal/watch/routetable_test.go"
   - "internal/watch/testdata/routes.tsv"
 exclusive: []
 contracts: []
-result: "Not verified live (offline test). TestRouteTable walks the package source for every Handle/HandleFunc and *Routes slice (255 rows: view GET 151, answer POST 97, answer PUT 5, public login pages in the view gate) and compares with internal/watch/testdata/routes.tsv; red before: a route added to MercRoutes and one removed from MercPostRoutes each failed it. Server-only, no handler changed: effcfg hash bfaf8094fdc6 unchanged; ship digest moves (internal/watch is a digest root). -update-routes rewrites the table. Scope: internal/watch only; cmd/d2dview and internal/viewport not read."
+result: "2026-12-17 offline check from main (worktree api-verify-b2): TestRouteTable and TestRouteTableShape pass; routes.tsv has 255 rows plus header (listener, methods, path, auth) and the test compares the table with every Handle/HandleFunc and *Routes registration both ways (added or removed route fails). Not verified live (server-only)."
 ---
 
 ## Description
