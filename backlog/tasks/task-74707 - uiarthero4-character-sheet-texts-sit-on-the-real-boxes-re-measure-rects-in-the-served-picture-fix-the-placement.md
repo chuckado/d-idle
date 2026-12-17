@@ -1,10 +1,13 @@
 ---
 id: TASK-74707
-title: 'uiarthero4: character-sheet texts sit on the real boxes (re-measure rects in the served picture, fix the placement)'
-status: Proposed
+title: >-
+  uiarthero4: character-sheet texts sit on the real boxes (re-measure rects in
+  the served picture, fix the placement)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T00:53:00Z'
+updated_date: '2026-12-17T01:17:00Z'
 labels:
   - bot
   - bug
