@@ -17,7 +17,7 @@ ordinal: 68884000
 card: "uishotsbuild"
 branch: agent/uishotsbuild
 lane: next
-verified: U
+verified: offline
 owns:
   - "tools/uishots"
   - "tools/uishots/fixtures_build.go"
@@ -25,7 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "merged, not verified live: the fixture viewer serves GET /api/hero/build and POST /api/hero/build, /api/respec over the real points desk (ok: choose locks, respec stores the order; refuse: 409 locked / not_now); a Referer GET keeps the frozen variants"
-evidence: "go test -p 1 -count=1 ./tools/uishots (TestBuildFixtureOK, TestBuildFixtureRefuse); go vet ./tools/uishots"
+evidence: "go test -p 1 -count=1 ./tools/uishots (TestBuildFixtureOK, TestBuildFixtureRefuse); go vet ./tools/uishots ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
 ---
 
 ## Description

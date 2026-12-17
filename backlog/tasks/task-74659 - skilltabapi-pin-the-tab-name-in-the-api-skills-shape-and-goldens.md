@@ -18,14 +18,14 @@ ordinal: 68890000
 card: "skilltabapi"
 branch: agent/skilltabapi
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/watch/testdata"
   - "internal/watch/skillsapi_test.go"
   - "docs/watch-api.md"
 exclusive: []
 result: "merged, not verified live. Golden and docs carry trees[].name (fake tables; Paladin page 1 withheld, so skills_paladin.json is unchanged). The real wiring in cmd/d2bot/skillswire.go is outside the api lane: patch in the report."
-evidence: "UPDATE=1 go test -p 1 ./internal/watch -run Skills; go test -p 1 ./internal/watch ./internal/skilltree"
+evidence: "UPDATE=1 go test -p 1 ./internal/watch -run Skills; go test -p 1 ./internal/watch ./internal/skilltree ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
 contracts:
   - "docs/watch-api.md"
 ---

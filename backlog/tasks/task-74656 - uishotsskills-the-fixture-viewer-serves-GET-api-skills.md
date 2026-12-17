@@ -17,13 +17,13 @@ ordinal: 68887000
 card: "uishotsskills"
 branch: agent/uishotsskills
 lane: next
-verified: U
+verified: offline
 owns:
   - "tools/uishots"
 exclusive: []
 contracts: []
 result: "merged, not verified live (fixture viewer). The route was already mounted (mountSkills in fixtures_skills.go, serve.go) with the real SkillsRoutes handler over a fake View, class chosen by the viewer class arg; this card adds the missing test."
-evidence: "go vet ./tools/uishots/ && go test -p 1 ./tools/uishots/ (TestSkillsFixture: Paladin, Sorceress, unknown class falls back to Paladin; page route 200)"
+evidence: "go vet ./tools/uishots/ && go test -p 1 ./tools/uishots/ (TestSkillsFixture: Paladin, Sorceress, unknown class falls back to Paladin; page route 200) ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
 ---
 
 ## Description

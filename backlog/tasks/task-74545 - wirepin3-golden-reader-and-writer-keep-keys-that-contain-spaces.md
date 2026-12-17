@@ -17,8 +17,8 @@ ordinal: 68820000
 card: "wirepin3"
 branch: agent/wirepin3
 lane: next
-verified: U
-evidence: "merged via queue #3326 (commit e40019d, 2026-12-15); not verified live"
+verified: offline
+evidence: "merged via queue #3326 (commit e40019d, 2026-12-15); not verified live ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
 owns:
   - "internal/watch/contract_test.go"
   - "internal/watch/testdata/contract/"
