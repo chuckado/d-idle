@@ -24,6 +24,8 @@ owns:
   - "ui/tools/wirecheck.py"
 exclusive: []
 contracts: []
+result: "merged, not verified live (fixture only; the bot fields are not on the wire yet; attackRating is raw stat 19, U against the game screen)"
+evidence: "flutter test (whole ui suite, 563 passed); dart format and flutter analyze clean on hero_section.dart and uiarthero3_test.dart; python3 -I ui/tools/wirecheck.py green"
 ---
 
 ## Description
@@ -34,6 +36,6 @@ Third link: api card herostatapi (74781) is on main (docs/watch-api.md, section 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Stamina (stamina1/stamina2, current and max) and Attack Rating row 1 draw stats.stamina, stats.maxStamina, stats.attackRating from the hero reply and stay empty when a field is absent; Damage row 2 and Attack Rating row 2 stay empty (U, the api does not serve them); fixture ui/test/fixtures/hero.json carries the three fields; widget tests for present and absent
-- [ ] #2 text placed like the other boxes (measured rects in heroSheetBoxes); only 'what the API sends' is shown, nothing invented
+- [x] #1 Stamina (stamina1/stamina2, current and max) and Attack Rating row 1 draw stats.stamina, stats.maxStamina, stats.attackRating from the hero reply and stay empty when a field is absent; Damage row 2 and Attack Rating row 2 stay empty (U, the api does not serve them); fixture ui/test/fixtures/hero.json carries the three fields; widget tests for present and absent
+- [x] #2 text placed like the other boxes (measured rects in heroSheetBoxes); only 'what the API sends' is shown, nothing invented
 <!-- AC:END -->
