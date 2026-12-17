@@ -17,6 +17,10 @@ no_milestone: "bot crash fix"
 lane: next
 fixes: main-red
 verified: U
+branch: agent/lab-cards-2026-12-17b
+result: "card only: the fix is not written yet (lane-bot makes it on its own branch); the crash was seen live on the 2026-12-17 earned drain, not verified fixed"
+partial: true
+partial_reason: "card filed by lane-lab for the bot lane; the box is open until the fix and its race test merge"
 owns:
   - "internal/combat/reach.go"
   - "internal/combat/fight.go"
