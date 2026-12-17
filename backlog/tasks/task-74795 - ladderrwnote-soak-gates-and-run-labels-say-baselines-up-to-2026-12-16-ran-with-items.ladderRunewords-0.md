@@ -17,6 +17,7 @@ no_milestone: "doc line for coordinator"
 branch: agent/ladderrwnote
 lane: next
 ship: on
+result: "merged; doc only (one line in soak-gates.md and run-labels.md); nothing to verify live"
 evidence: docs only; python3 -I tools/ci/docs_hygiene.py clean
 verified: U
 owns:
@@ -34,6 +35,6 @@ Coordinator order 2026-12-16, doc only, after the dark-ledger cards.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one line in each doc: baselines taken up to 2026-12-16 (including the 12-16 earned Andariel drain, deaths 41/37, boss-run 44/36) ran with items.ladderRunewords 0; from the merge of ladderrw on, d2d starts get --ladder-runewords unless a scenario sets the knob to 0; comparisons across that line must say so
-- [ ] #2 tools/preflight-local.sh clean
+- [x] #1 one line in each doc: baselines taken up to 2026-12-16 (including the 12-16 earned Andariel drain, deaths 41/37, boss-run 44/36) ran with items.ladderRunewords 0; from the merge of ladderrw on, d2d starts get --ladder-runewords unless a scenario sets the knob to 0; comparisons across that line must say so
+- [x] #2 tools/preflight-local.sh clean
 <!-- AC:END -->
