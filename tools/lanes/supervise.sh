@@ -238,7 +238,8 @@ cmd_status() {
 	[ ! -s "$LAUNCHES" ] || n=$(launches_recent)
 	if loop_alive; then echo "$NAME: running (loop pid $(cat "$PIDF"), launches in last hour: $n, workspace $(cat "$WSF" 2>/dev/null || echo '?'))"
 	else echo "$NAME: not running (launches in last hour: $n)"; fi
-	[ ! -f "$HANDOFF" ] || { echo "  last handoff line from the supervisor:"; grep ' supervisor(' "$HANDOFF" | tail -1 | sed 's/^/    /'; }
+	if [ -f "$HANDOFF" ]; then echo "  last handoff line from the supervisor:"; { grep ' supervisor(' "$HANDOFF" | tail -1 | sed 's/^/    /'; } || true; fi
+	loop_alive # exit status: 0 running, 1 not (labctl reads it); nothing above may change it
 }
 
 [ $# -ge 1 ] || usage
@@ -249,8 +250,9 @@ case $cmd in
 status) [ ${#targets[@]} -le 1 ] || usage
 	if [ ${#targets[@]} -eq 0 ]; then
 		found=0
-		for f in "$STATE"/*.pid; do [ -e "$f" ] || continue; found=1; n=$(basename "$f" .pid); set_target "$n"; cmd_status; done
+		for f in "$STATE"/*.pid; do [ -e "$f" ] || continue; found=1; n=$(basename "$f" .pid); set_target "$n"; cmd_status || true; done
 		[ "$found" -eq 1 ] || say "no supervised sessions recorded"
+		exit 0
 	else set_target "${targets[0]}"; cmd_status; fi ;;
 start|stop|restart|run|reset)
 	[ ${#targets[@]} -eq 1 ] || usage

@@ -17,6 +17,8 @@ no_milestone: "ops tooling bug"
 branch: agent/lanesupstatus
 lane: next
 verified: U
+result: "status exit code is loop_alive only (0 running, 1 not; all-lanes status 0); merged, not verified live, no live loop touched"
+evidence: "bash tools/lanes/supervise_test.sh -> ok (new cases: no supervisor line, empty and missing handoff, stopped lane, all-lanes)"
 owns:
   - "tools/lanes/supervise.sh"
   - "tools/lanes/supervise_test.sh"
@@ -32,7 +34,7 @@ Coordinator report 2026-12-16: 'status api' prints running but exits 1 because t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 status <lane> exits 0 when running and 1 when not running, even when the handoff file has no supervisor line
-- [ ] #2 supervise_test.sh covers both cases (running with empty handoff, not running)
-- [ ] #3 tools/preflight-local.sh clean
+- [x] #1 status <lane> exits 0 when running and 1 when not running, even when the handoff file has no supervisor line
+- [x] #2 supervise_test.sh covers both cases (running with empty handoff, not running)
+- [x] #3 tools/preflight-local.sh clean
 <!-- AC:END -->

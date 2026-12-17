@@ -81,12 +81,21 @@ cp -r "$T/state" "$T/state.before"
 run status demo; [ "$RC" = 0 ] || fail "status rc $RC"
 echo "$OUT" | grep -q 'running' || fail "status says not running: $OUT"
 diff -r "$T/state" "$T/state.before" >/dev/null || fail "status changed state"
+# rc must not depend on the handoff: running, handoff without any supervisor line -> 0
+cp "$H" "$T/handoff.keep"; echo 'plain line, nothing from the supervisor' >"$H"
+run status demo; [ "$RC" = 0 ] || fail "status rc $RC with no supervisor line"
+: >"$H"; run status demo; [ "$RC" = 0 ] || fail "status rc $RC with empty handoff"
+rm -f "$H"; run status demo; [ "$RC" = 0 ] || fail "status rc $RC with no handoff"
+cp "$T/handoff.keep" "$H"
+run status; [ "$RC" = 0 ] || fail "status (all) rc $RC"
 
 # stop: loop ends, claude group reaped, workspace closed, nothing registered
 run stop demo; [ "$RC" = 0 ] || fail "stop rc $RC: $OUT"
 wait "$lp" 2>/dev/null
 grep -q 'workspace close' "$T/mux.log" || true
 run status demo; echo "$OUT" | grep -q 'not running' || fail "still running after stop: $OUT"
+[ "$RC" = 1 ] || fail "status rc $RC when not running (want 1)"
+run status; [ "$RC" = 0 ] || fail "status (all) rc $RC with a stopped lane"
 [ -z "$(ls "$T/procs/lanesup-demo-claude" 2>/dev/null)" ] || fail "claude record left"
 pgrep -f "$T/bin/claude" >/dev/null 2>&1 && fail "claude child left after stop"
 
