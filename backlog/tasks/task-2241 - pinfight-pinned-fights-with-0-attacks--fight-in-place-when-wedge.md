@@ -18,6 +18,8 @@ no_milestone: "from the trace detector findings (docs/probes/trace-detectors-202
 branch: agent/pinfight
 lane: next
 verified: U
+partial: true
+partial_reason: "AC2 needs a lab replay of a run with the pinned detector (d2why -detect)"
 result: "merged, not verified live. pinFight helper (pinfight.go) is wired into the fight loop in fight.go by card pinwire (commit dbffdc9a0); unit tests incl. TestPinFightWiredIntoClear on Sorceress and Paladin pass offline. AC2 (d2why -detect pinned count on a replayed run) not run: needs a lab replay."
 evidence: "go vet ./internal/combat; go test -count=1 -p 1 -run PinFight ./internal/combat ok on origin/main 9f3ed6eb6"
 owns:
