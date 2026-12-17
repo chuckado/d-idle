@@ -332,6 +332,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d0352a08a 12-17 05:00 `Merge agent/herostatlook: Merge branch 'main' into herostatlook` (herostatlook)
+- da4ec9815 12-17 04:58 `Merge branch 'main' into herostatlook` (-)
 - 47e819bc1 12-17 04:56 `Merge agent/lab-cards-2026-12-17c: nightdoc, failsafestall: cards from the 2026-12-17 earned drain (lane-lab)` (lab-cards-2026-12-17c)
 - d4e580cd1 12-17 04:28 `Merge agent/ignorerace: ignorerace: guard Fighter.ignores with imu RWMutex` (ignorerace)
 - 2e378634d 12-17 04:15 `Merge agent/lab-cards-2026-12-17b: ignorerace: card marked partial (card-only branch)` (lab-cards-2026-12-17b)
@@ -340,6 +342,4 @@
 - edb98c574 12-17 01:14 `Merge agent/dlgradcards: Merge branch 'main' into dlgradcards` (dlgradcards)
 - fbe9231ff 12-17 01:12 `Merge branch 'main' into dlgradcards` (-)
 - 5f562e467 12-17 00:59 `Merge agent/herostatar: Merge branch 'main' into herostatar` (herostatar)
-- 02940c653 12-17 00:58 `Merge agent/dlownerrows: Merge branch 'main' into dlownerrows` (dlownerrows)
-- 352fc4d35 12-17 00:56 `Merge branch 'main' into herostatar` (-)
 <!-- statusgen:end -->
