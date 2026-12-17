@@ -1,6 +1,6 @@
 // uiarthero3: the live Hero sheet lays the stat values on the boxes of the panel-char picture (the game's Character
-// screen). Fake ArtSource with synthetic 320x432 PNG bytes drawn here; no game art anywhere. Rectangles are the A columns
-// of docs/probes/charboxes-2026-12-17.md (inner text areas, relative to the picture).
+// screen). Fake ArtSource with synthetic 320x432 PNG bytes drawn here; no game art anywhere. Rectangles are the inner text
+// areas measured in the served picture (hero_section.dart, uiarthero4), relative to the picture.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -79,25 +79,25 @@ void main() {
   const frame = ValueKey('hero-frame');
   // id -> (A inner rect x, y, w, h, expected text) from the fixture hero.
   const cases = <String, (double, double, double, double, String)>{
-    'name': (11, 20, 171, 14, 'Simmy'),
-    'class': (193, 20, 117, 14, 'Sorceress'),
-    'level': (11, 57, 43, 16, '6'),
-    'xp': (65, 57, 117, 16, '14175'),
-    'xpNext': (193, 57, 117, 16, '22680'),
-    'str': (77, 91, 38, 15, '38'),
-    'dex': (77, 152, 38, 15, '25'),
-    'vit': (77, 237, 38, 14, '30'),
-    'energy': (77, 296, 38, 16, '22'),
-    'damage1': (261, 91, 49, 16, '4-9'),
-    'defense': (272, 199, 38, 15, '214'),
-    'life1': (232, 259, 36, 16, '36'),
-    'life2': (271, 259, 39, 16, '120'),
-    'mana1': (232, 296, 36, 16, '105'),
-    'mana2': (271, 296, 39, 16, '140'),
-    'fire': (272, 335, 38, 15, '12'),
-    'cold': (272, 358, 38, 16, '30'),
-    'light': (272, 381, 38, 16, '-8'),
-    'poison': (272, 404, 38, 17, '5'),
+    'name': (11, 10, 171, 15, 'Simmy'),
+    'class': (193, 10, 117, 15, 'Sorceress'),
+    'level': (11, 48, 43, 17, '6'),
+    'xp': (65, 48, 117, 17, '14175'),
+    'xpNext': (193, 48, 117, 17, '22680'),
+    'str': (77, 84, 38, 15, '38'),
+    'dex': (77, 146, 38, 15, '25'),
+    'vit': (77, 232, 38, 15, '30'),
+    'energy': (77, 293, 38, 16, '22'),
+    'damage1': (261, 83, 49, 16, '4-9'),
+    'defense': (272, 193, 38, 16, '214'),
+    'life1': (232, 255, 38, 16, '36'),
+    'life2': (273, 255, 37, 16, '120'),
+    'mana1': (232, 293, 38, 16, '105'),
+    'mana2': (273, 293, 37, 16, '140'),
+    'fire': (272, 332, 38, 16, '12'),
+    'cold': (272, 356, 38, 16, '30'),
+    'light': (272, 380, 38, 16, '-8'),
+    'poison': (272, 404, 38, 16, '5'),
   };
 
   double glyphOf(String id) =>
