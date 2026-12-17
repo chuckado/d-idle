@@ -17,8 +17,9 @@ ordinal: 2025000
 card: "evademask"
 branch: agent/evademask
 lane: later
-evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
+result: "merged, not verified live. internal/combat/evademask.go marks every evasive walk (kite, dodge, back-off, crowd retreat) with input.WithEvasive so the navigator runs no town portal escape or refill inside it; the safety decision order is unchanged. Offline test, Paladin and Sorceress, bounded and unbounded."
+evidence: "internal/combat/evademask_test.go TestEvasiveStepsRunMasked (walks 1, masked 1, portals 0, refills 0) and TestEvasiveMarkIsOffByDefault; wiring commit 0b3dd4a70 on main"
 owns:
   - "internal/combat/evademask.go"
   - "internal/combat/evademask_test.go"
@@ -34,6 +35,6 @@ SoloPlay switches off precast, pickup and the town worker around every evasive m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 test: mover whose GoTo calls every hook, count interrupts, Paladin and Sorceress
-- [ ] #2 no change to the safety decision order
+- [x] #1 test: mover whose GoTo calls every hook, count interrupts, Paladin and Sorceress
+- [x] #2 no change to the safety decision order
 <!-- AC:END -->
