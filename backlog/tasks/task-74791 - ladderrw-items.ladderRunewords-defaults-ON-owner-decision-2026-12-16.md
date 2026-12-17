@@ -24,6 +24,8 @@ owns:
   - "cmd/d2bot/playertuning_test.go"
 exclusive: []
 contracts: []
+result: "knob default 1 everywhere (all d2d starts), darklaunch row default-on (owner go 2026-12-16); merged, not verified live; earned runs after this merge differ from the 12-16 baseline"
+evidence: "go test -p 1 env advisor effcfg plandata cmd/d2bot; tools/ci/check.sh --hygiene-only"
 ---
 
 ## Description
@@ -39,6 +41,5 @@ Owner decision 2026-12-16 (popup, relayed by the coordinator): items.ladderRunew
 <!-- AC:END -->
 
 ## Result
-result: knob default 1 (struct and table), darklaunch row status default-on, note 'owner go 2026-12-16'; merged, not verified live; not before the 23:30 pin.
 What it changes (V: code read): readers are advisor (cmd/d2bot/funwire.go passes Ladder from the knob: Spirit, Insight advice rows for every class with a plandata row), plandata.LadderRunewords (paladin and sorceress: Spirit, Insight; unknown class errors) used by town Socket via data.DB.LadderRunewords (d2dbackend.go:276), Return screen rule line, and d2dConfig adds d2d --ladder-runewords whenever the knob is 1 (d2dbackend.go:193): now EVERY d2d start, not only the d.idle overlay (effcfg.AppArgv already used DIdleTuning=1). Off for vanilla needs an explicit 0.
 Owns widened (cmd/d2bot/playertuning_test.go, two want values 0 to 1), approved by the coordinator 2026-12-16. Owner decision: default 1 everywhere. Earned runs after this merge differ from the 12-16 baseline (the 23:30 pin predates the change). Measured-run guards that would need vanilla (0): none exist today for this knob (no D2BOT_RUN guard reads it); see the report list.
