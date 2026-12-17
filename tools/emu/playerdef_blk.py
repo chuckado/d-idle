@@ -54,13 +54,11 @@ def d2d_current(frames, speed, fbr, holy):
 
 
 def d2d_fixed(frames, speed, fbr, holy):
-    """Proposed block_rate / block_ticks matching get_hit_rate / get_hit_ticks (combat.cpp:584-610):
-    unsigned 32-bit multiply/divide with 0x7fff clamp, matching FUN_00623f50's block branch."""
+    """Proposed block_rate / block_ticks: unsigned 32-bit multiply/divide clamped
+    to [1, 0x7fff], matching FUN_00623f50's block branch (including speed * factor < 100)."""
     factor = 50 + effective_speed(fbr) + (50 if holy else 0)
     product = ((speed & M32) * (factor & M32)) & M32
-    rate = min(product // 100, 0x7FFF)
-    if rate <= 0:
-        return rate, 1
+    rate = max(1, min(product // 100, 0x7FFF))
     held = (frames * 256 - 1) // rate if frames > 0 else 0
     return rate, max(held, 1) + 1
 
@@ -208,10 +206,25 @@ def main():
             if len(neg_fix_samples) < 5:
                 neg_fix_samples.append((i, (frames, speed, fbr, holy), (g_rate, g_ticks), (f_rate, f_ticks)))
 
+    # Hand-crafted boundary cases where speed * factor < 100 (fbr=-35 -> eff=-49, factor=1, holy=0)
+    hand_rows = [
+        (frames, speed, -35, 0)
+        for frames in (2, 6, 12)
+        for speed in (64, 99, 100)
+    ]
+    hand_cur_diff = hand_fix_diff = 0
+    for frames, speed, fbr, holy in hand_rows:
+        g_rate, g_ticks = run_game_case(e, mu, unit, rec, gamep, stats, state65, events, frame, frames, speed, fbr, holy)
+        if d2d_current(frames, speed, fbr, holy) != (g_rate, g_ticks):
+            hand_cur_diff += 1
+        if d2d_fixed(frames, speed, fbr, holy) != (g_rate, g_ticks):
+            hand_fix_diff += 1
+
     elapsed = time.time() - t0
     print(f"# playerdef_blk.py N={n_total} seed={seed} elapsed={elapsed:.2f}s")
     print(f"standard (fbr>=0) | cases={len(std_rows)} | old_speed_frames_tick_diff={std_old_diff} | cur_d4533c915_rate_diff={std_cur_rate_diff} tick_diff={std_cur_tick_diff}")
     print(f"neg_fbr (-119..-1)| cases={len(neg_rows)} | cur_d4533c915_rate_diff={neg_cur_rate_diff} tick_diff={neg_cur_tick_diff} | fix_rate_diff={neg_fix_rate_diff} tick_diff={neg_fix_tick_diff}")
+    print(f"hand_low (fbr=-35)| cases={len(hand_rows)} | cur_d4533c915_diff={hand_cur_diff} | fix_diff={hand_fix_diff}")
     if std_old_first:
         print(f"# first_diff old: case={std_old_first[0]} in={std_old_first[1]} game={std_old_first[2]} old_ticks={std_old_first[3]}")
     if std_cur_first:
@@ -221,7 +234,7 @@ def main():
     for s in neg_fix_samples:
         print(f"# neg_fix_diff: case={s[0]} in={s[1]} game={s[2]} fix={s[3]}")
 
-    return 1 if (std_cur_rate_diff > 0 or std_cur_tick_diff > 0 or neg_fix_rate_diff > 0 or neg_fix_tick_diff > 0) else 0
+    return 1 if (std_cur_rate_diff > 0 or std_cur_tick_diff > 0 or neg_fix_rate_diff > 0 or neg_fix_tick_diff > 0 or hand_fix_diff > 0) else 0
 
 
 if __name__ == "__main__":

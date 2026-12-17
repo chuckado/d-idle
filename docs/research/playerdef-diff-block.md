@@ -17,7 +17,7 @@
 | Group | `game.exe` 1.14d (`V`) | `d2d` (`V read` + `Port (d2d)`) | Cases (2 seeds) | Diffs vs `d2d_old` (`speed_frames`) | Diffs vs `d2d` `d4533c915` | Diffs after `fix` | Verdict |
 |---|---|---|---:|---:|---:|---:|---|
 | **Standard FBR (`fbr >= 0`, `holy in {0, 1}`)** | `FUN_00623f50` mode 9 (`0x62403d..0x624084`): `rate = speed * (50 + E(fbr) + 50*holy) / 100`, `FUN_005539b0`: `ticks = max((256 * frames - 1) / rate, 1) + 1`. | `d4533c915` `combat/combat.cpp:615-622` (`block_rate` / `block_ticks`), wired in `fight/setup.cpp:809-811`. Replaces the old `speed_frames` formula from `playerdef-trace.md` D2. | 160,000 | **126,733** (`63,448` / `63,285`) | **0** (`0` / `0`) | **0** | **D2 closed in `d4533c915`** (`V` game, `Port` d2d, compiled d2d `U`) |
-| **Negative FBR (`fbr in -119..-1`, `holy in {0, 1}`)** | Unsigned 32-bit multiply/divide + `0x7fff` clamp (same as `get_hit_rate`): when `50 + E(fbr) + 50*holy < 0`, product wraps to `0x7fff` (`32,767`) → **`2` ticks**. | `combat.cpp:614` explicitly marks `Negative FBR: not read (U)`; `combat.cpp:616` does signed `std::max(speed * factor / 100, 1)` → `rate = 1` (`768..3072` ticks). | 40,000 | — | **22,604** (`11,250` / `11,354`) | **0** (`0` / `0`) | **Edge-case deviation (`D2b`)** (`V` game, `Port` d2d; unreachable in vanilla play) |
+| **Negative FBR (`fbr in -119..-1`, `holy in {0, 1}`)** | Unsigned 32-bit multiply/divide clamped to `[1, 0x7fff]`: when `50 + E(fbr) + 50*holy < 0`, product wraps to `0x7fff` (`32,767`) → **`2` ticks**; when `0 <= speed * factor < 100` (e.g. `fbr = -35, holy = 0, speed in 64..99`), rate floors at **`1`**. | `combat.cpp:614` explicitly marks `Negative FBR: not read (U)`; `combat.cpp:616` does signed `std::max(speed * factor / 100, 1)` → `rate = 1` (`768..3072` ticks). | 40,000 + 9 hand | — | **22,604** (`11,250` / `11,354`) | **0** (`0` / `0`) | **Edge-case deviation (`D2b`)** (`V` game, `Port` d2d; unreachable in vanilla play is inferred `I`) |
 
 ---
 
@@ -48,28 +48,30 @@ PYTHONPATH=<d2decomped>/tools/emu D2_MPQ_DIR=<mpq_dir> \
 ```
 
 - **Native calls & stubbed hooks:** Enters `FUN_00623f50` at `0x624020` (after the cast-mode test, same entry as upstream `tools/emu/block_len.py`) with player unit (`type = 0`, `mode = 9`), AnimData record `(frames, speed)`, then calls `FUN_005539b0` (`gamep+0xa8 = 1000`) and reads the type-1 end event tick minus `1000`. Hooks are stubbed: `FUN_00625500` / `FUN_00625480` serve only `stat 102` (`item_fasterblockrate`), `FUN_00639df0` serves only `state 0x65` (`holyshield`), and `FUN_005417d0` records queued mode events.
-- **Case split (100,000 cases per seed):** `80,000` standard cases (`frames in 2..12`, `speed in 64..512`, `fbr in 0..300`, `holy in {0, 1}`) and `20,000` negative-FBR cases (`fbr in -119..-1`, avoiding `-120` which divides by zero in `FUN_00621740`, `holy in {0, 1}`).
-- **Exit code:** Exits `0` when both `standard` (`d4533c915`) and `neg_fbr` (`fix`) have `0` rate and `0` tick mismatches against `game.exe`, and `1` otherwise.
+- **Case split (100,000 random + 9 hand cases per seed):** `80,000` standard cases (`frames in 2..12`, `speed in 64..512`, `fbr in 0..300`, `holy in {0, 1}`), `20,000` negative-FBR cases (`fbr in -119..-1`, excluding `-120` where `game.exe`'s behaviour is untested `U`, `holy in {0, 1}`), plus `9` deterministic hand-crafted boundary cases (`frames in {2, 6, 12}` × `speed in {64, 99, 100}`, `fbr = -35`, `holy = 0`, where `factor = 1` and `speed * factor < 100` for `speed in {64, 99}`) confirming `game.exe` floors `rate` at `1` (`ticks = 512 / 1536 / 3072`), NOT `0` → `1` tick.
+- **Exit code:** Exits `0` when `standard` (`d4533c915`), `neg_fbr` (`fix`), and `hand_low` (`fix`) all have `0` rate and `0` tick mismatches against `game.exe`, and `1` otherwise.
 
-### 3.2 Seed `20261104` (100,000 cases, `11.17s`, `V` game vs `Port (d2d)`)
+### 3.2 Seed `20261104` (100,000 random + 9 hand cases, `12.05s`, `V` game vs `Port (d2d)`)
 
 | Suite | Cases | Old `speed_frames` tick diff | `d4533c915` rate diff | `d4533c915` tick diff | `fix` rate diff | `fix` tick diff |
 |---|---:|---:|---:|---:|---:|---:|
 | `standard` (`fbr >= 0`) | 80,000 | 63,448 | 0 | 0 | 0 | 0 |
 | `neg_fbr` (`-119..-1`) | 20,000 | — | 11,250 | 11,250 | 0 | 0 |
-| **TOTAL** | **100,000** | — | **11,250** | **11,250** | **0** | **0** |
+| `hand_low` (`fbr = -35`, `speed 64/99/100`) | 9 | — | 0 | 0 | 0 | 0 |
+| **TOTAL** | **100,009** | — | **11,250** | **11,250** | **0** | **0** |
 
 First differing cases (seed `20261104`):
 - `old` (`case 0`): `frames=12, speed=240, fbr=0, holy=0` -> `game=(rate=120, ticks=26)`, `old_ticks=12`.
 - `neg_fbr` (`case 1`): `frames=9, speed=345, fbr=-50, holy=0` -> `game=(rate=32767, ticks=2)`, `d4533c915=(rate=1, ticks=2304)`, `fix=(rate=32767, ticks=2)`.
 
-### 3.3 Seed `20261105` (100,000 cases, `11.06s`, `V` game vs `Port (d2d)`)
+### 3.3 Seed `20261105` (100,000 random + 9 hand cases, `12.33s`, `V` game vs `Port (d2d)`)
 
 | Suite | Cases | Old `speed_frames` tick diff | `d4533c915` rate diff | `d4533c915` tick diff | `fix` rate diff | `fix` tick diff |
 |---|---:|---:|---:|---:|---:|---:|
 | `standard` (`fbr >= 0`) | 80,000 | 63,285 | 0 | 0 | 0 | 0 |
 | `neg_fbr` (`-119..-1`) | 20,000 | — | 11,354 | 11,354 | 0 | 0 |
-| **TOTAL** | **100,000** | — | **11,354** | **11,354** | **0** | **0** |
+| `hand_low` (`fbr = -35`, `speed 64/99/100`) | 9 | — | 0 | 0 | 0 | 0 |
+| **TOTAL** | **100,009** | — | **11,354** | **11,354** | **0** | **0** |
 
 First differing cases (seed `20261105`):
 - `old` (`case 0`): `frames=4, speed=467, fbr=13, holy=1` -> `game=(rate=518, ticks=2)`, `old_ticks=4`.
@@ -79,15 +81,15 @@ First differing cases (seed `20261105`):
 
 ## 4. Proposed Upstream `d2d` Fix (Optional Parity Only)
 
-D2 is **already closed** for all reachable `fbr >= 0` in upstream `d4533c915` (`combat.cpp:615-622`, `setup.cpp:809-811`). If upstream wants `block_rate` to match `get_hit_rate` (`combat.cpp:584-588`) on negative FBR (settling the `Negative FBR: not read (U)` comment at `combat.cpp:614`):
+D2 is **already closed** for all `fbr >= 0` in upstream `d4533c915` (`combat.cpp:615-622`, `setup.cpp:809-811`). If upstream wants `block_rate` to match `FUN_00623f50`'s unsigned wrap on negative FBR (settling `Negative FBR: not read (U)` at `combat.cpp:614`) while keeping `game.exe`'s floor of `1` verified by the `hand_low` cases (`fbr = -35`, `speed 64/99`):
 
 ```cpp
 int block_rate(int speed, int fbr, bool holy_shield) {
     const std::uint32_t product = std::uint32_t(speed) * std::uint32_t(50 + effective_speed(fbr) + (holy_shield ? 50 : 0));
-    return int(std::min(product / 100, std::uint32_t{ 0x7fff }));
+    return int(std::clamp(product / 100, std::uint32_t{ 1 }, std::uint32_t{ 0x7fff }));
 }
 ```
-(with `if (rate <= 0) return 1;` in `block_ticks`, matching `get_hit_ticks` at `combat.cpp:607`).
+(`block_ticks` needs no `rate <= 0` guard because `block_rate` is clamped to `[1, 0x7fff]`.)
 
 ---
 
@@ -106,5 +108,5 @@ Unchanged from `docs/research/playerdef-trace.md` section 7 (`R6`; `U`, maintain
 ## 7. Limits (`U`)
 
 1. **Compiled `d2d` probe not run (`U`):** The `d2d` arm in `tools/emu/playerdef_blk.py` is a line-for-line Python port of `d4533c915`, not a compiled C++ `d2d` binary (upstream's `tools/emu/block_len.py` already runs `test_hit_recovery --block-length` on compiled `d2d`).
-2. **Stubbed hooks (`U`):** Only `stat 102` and `state 0x65` are hooked; `fbr == -120` (integer divide-by-zero in `FUN_00621740`) is excluded.
+2. **Stubbed hooks & untested `fbr == -120` (`U`):** Only `stat 102` and `state 0x65` are hooked; `game.exe`'s behaviour at `fbr == -120` is excluded and untested (`U`).
 3. **AnimData table lookup (`U`):** `(frames, speed)` are supplied directly to the record struct rather than loaded from `AnimData.d2`.
