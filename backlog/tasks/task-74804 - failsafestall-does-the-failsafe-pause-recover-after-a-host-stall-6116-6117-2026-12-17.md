@@ -1,10 +1,13 @@
 ---
 id: TASK-74804
-title: 'failsafestall: does the failsafe pause recover after a host stall (6116/6117 2026-12-17)'
-status: Proposed
+title: >-
+  failsafestall: does the failsafe pause recover after a host stall (6116/6117
+  2026-12-17)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T09:51:00Z'
+updated_date: '2026-12-17T10:25:00Z'
 labels:
   - bot
   - research

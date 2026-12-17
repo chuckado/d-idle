@@ -574,7 +574,6 @@ internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/loop.go  credit-runner  beltrefill
 internal/bot/loop.go  credit-runner  brokehero2
-internal/bot/loop.go  credit-runner  failsafestall
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  probes
 internal/bot/loop.go  credit-runner  stage2
@@ -623,7 +622,6 @@ internal/bot/shrinerules.json  credit-runner  shrinewell
 internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
-internal/bot/stall.go  credit-runner  failsafestall
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/waypoints.go  credit-runner  probes
