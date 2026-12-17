@@ -324,6 +324,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 375462e44 12-16 22:07 `Merge agent/pinfight: Merge branch 'main' into pinfight` (pinfight)
+- 8fad1b92e 12-16 22:06 `Merge branch 'main' into pinfight` (-)
 - 6edb2dfaf 12-16 22:02 `Merge agent/board-botstale: Merge branch 'main' into board-botstale` (board-botstale)
 - 89ccdf301 12-16 22:00 `Merge branch 'main' into board-botstale` (-)
 - 7f93e3306 12-16 21:58 `Merge agent/board-botdeps: Merge branch 'main' into board-botdeps` (board-botdeps)
@@ -332,6 +334,4 @@
 - 60a8a36b8 12-16 21:51 `Merge branch 'main' into uireplaychunk` (-)
 - c41e0ba59 12-16 21:51 `Merge agent/board-statusmoves: Merge branch 'main' into board-statusmoves` (board-statusmoves)
 - 5d737a9c4 12-16 21:49 `Merge branch 'main' into board-statusmoves` (-)
-- 616f963d4 12-16 21:48 `Merge agent/board-opsdeps: Merge branch 'main' into board-opsdeps` (board-opsdeps)
-- d9ce92f8e 12-16 21:48 `Merge agent/api-verify-20261217: Merge branch 'main' into api-verify-20261217` (api-verify-20261217)
 <!-- statusgen:end -->
