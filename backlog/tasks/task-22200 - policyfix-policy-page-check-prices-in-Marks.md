@@ -18,12 +18,12 @@ card: "policyfix"
 no_milestone: "follows the Marks rename"
 branch: agent/policyfix
 lane: next
-verified: offline
+verified: "U"
 owns:
   - "tools/uishots/policycheck.py"
   - "backlog/tasks/task-22200 - policyfix-policy-page-check-prices-in-Marks.md"
-evidence: "on origin/main 3e7db36db policycheck failed 'locked option without a price' (page text 'Costs 120 Marks'); after the fix both widths ok"
-result: "policycheck.py price regex now matches 'N Marks' (the page was right, the check still said points after the Marks rename). Verified headless on the worker host, sorceress fixture."
+evidence: "code read; policyplancard_test.go Marks assertions; rendered run not made here"
+result: "Offline-proven part: policycheck.py line 68 matches r'\\b\\d+ Marks' and the page template (policysheet.go) and policyplancard_test.go emit 'Costs N Marks'. Still needs: policycheck.py passing at 390 and 1280 px on the sorceress fixture on the worker host (playwright); the earlier headless run there is the only evidence."
 exclusive: []
 contracts: []
 ---

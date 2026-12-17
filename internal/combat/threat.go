@@ -1,9 +1,11 @@
 package combat
 
 import (
+	"encoding/json"
 	"fmt"
 	"sort"
 	"strings"
+	"sync"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
@@ -213,12 +215,25 @@ func ShooterPeakRecords(missile func(string) *data.Missile, skill func(string) *
 // retreat does not break contact.
 func Runs(m *data.Monster) bool { return m != nil && (m.Run > 0 || m.Flying) }
 
-// standerAIs wait for the player until it comes inside their aware distance (S: docs/research/mon-wake-trace.md),
-// so "does not approach" is normal for them.
-var standerAIs = map[string]bool{"fallen": true}
+// Stands reports whether a monster that does not come to the player is behaving normally: its monstats AI is listed
+// in classdata/standers.json (S: docs/research/mon-wake-trace.md).
+func Stands(m *data.Monster) bool { return m != nil && standerAIs()[strings.ToLower(m.AI)] }
 
-// Stands reports whether a monster that does not come to the player is behaving normally.
-func Stands(m *data.Monster) bool { return m != nil && standerAIs[strings.ToLower(m.AI)] }
+var standerAIs = sync.OnceValue(func() map[string]bool {
+	var f struct{ AI []string }
+	b, err := classFS.ReadFile("classdata/standers.json")
+	if err == nil {
+		err = json.Unmarshal(b, &f)
+	}
+	if err != nil {
+		panic("combat: classdata/standers.json: " + err.Error())
+	}
+	m := map[string]bool{}
+	for _, n := range f.AI {
+		m[strings.ToLower(n)] = true
+	}
+	return m
+})
 
 // anyRunner reports whether a living hostile within d subtiles runs.
 func anyRunner(hs []Target, d float64) bool {

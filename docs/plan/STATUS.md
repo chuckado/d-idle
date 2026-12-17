@@ -115,6 +115,7 @@
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
+| bandhealth | queued | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
@@ -127,7 +128,7 @@
 | ready-policy | deferred | - | `internal/watch/funwire.go` | - |
 | mercwire | proposed | - | `internal/town/mercplan_wire.go` | - |
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
-| nestdepth | queued | - | `internal/combat/nestguard.go`<br>`internal/combat/nestguard_test.go` | - |
+| nestdepth | in-progress | - | `internal/combat/nestguard.go`<br>`internal/combat/nestguard_test.go` | - |
 | pinfight | in-progress | - | `internal/combat/pinfight.go`<br>`internal/combat/pinfight_test.go` | - |
 | kolbotlane2 | in-progress | - | `docs/probes/kolbotlane2-2026-12.md`<br>`data/seeds/heldout.d/kolbotlane2.json` | - |
 | gatekn2 | proposed | - | `internal/env/tuning_resource.go`<br>`internal/env/tuning_route.go`<br>`internal/resource/tuning.go`<br>`internal/resource/gear.go`<br>`internal/resource/gear_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/death.go`<br>`internal/bot/leveling.go`<br>`internal/bot/denshuttle_test.go`<br>`docs/knobs.md`<br>`cmd/d2bot/resource_test.go` | - |
@@ -325,14 +326,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7cfb83445 12-16 22:18 `Merge agent/nestdepth: Merge branch 'main' into nestdepth` (nestdepth)
-- 059336400 12-16 22:16 `Merge branch 'main' into nestdepth` (-)
-- 89e41f28e 12-16 22:13 `Merge agent/board-botdelivered: Merge branch 'main' into board-botdelivered` (board-botdelivered)
-- 32dd44de5 12-16 22:12 `Merge branch 'main' into board-botdelivered` (-)
-- 375462e44 12-16 22:07 `Merge agent/pinfight: Merge branch 'main' into pinfight` (pinfight)
-- 8fad1b92e 12-16 22:06 `Merge branch 'main' into pinfight` (-)
-- 6edb2dfaf 12-16 22:02 `Merge agent/board-botstale: Merge branch 'main' into board-botstale` (board-botstale)
-- 89ccdf301 12-16 22:00 `Merge branch 'main' into board-botstale` (-)
-- 7f93e3306 12-16 21:58 `Merge agent/board-botdeps: Merge branch 'main' into board-botdeps` (board-botdeps)
-- 17c46b103 12-16 21:57 `Merge branch 'main' into board-botdeps` (-)
+- 346896379 12-16 22:30 `Merge agent/calledgraph: Merge branch 'main' into calledgraph` (calledgraph)
+- a6d4f4be8 12-16 22:30 `Merge agent/monstand: Merge branch 'main' into monstand` (monstand)
+- ddc659075 12-16 22:30 `Merge agent/uigatesbuilds: Merge branch 'main' into uigatesbuilds` (uigatesbuilds)
+- 072beb363 12-16 22:27 `Merge branch 'main' into calledgraph` (-)
+- 7d6a9ef9f 12-16 22:27 `Merge branch 'main' into monstand` (-)
+- 3af18fc0a 12-16 22:27 `Merge branch 'main' into uigatesbuilds` (-)
+- d0bd38c1b 12-16 22:25 `Merge agent/api-verify-20261217b: Merge branch 'main' into api-verify-20261217b` (api-verify-20261217b)
+- cc7a4b50b 12-16 22:25 `Merge agent/board-opsdelivered: Merge branch 'main' into board-opsdelivered` (board-opsdelivered)
+- 0d4ec5f73 12-16 22:25 `Merge agent/board-uidelivered: Merge branch 'main' into board-uidelivered` (board-uidelivered)
+- de1b8dd89 12-16 22:22 `Merge branch 'main' into api-verify-20261217b` (-)
 <!-- statusgen:end -->

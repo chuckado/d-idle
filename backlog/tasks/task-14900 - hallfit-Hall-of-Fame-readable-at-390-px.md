@@ -19,15 +19,15 @@ no_milestone: "UI audit follow-up (docs/research/ui-audit-2026-12-07.md, Hall ta
 card: "hallfit"
 branch: agent/hallfit14900
 lane: next
-verified: U
+verified: "U"
 owns:
   - "internal/watch/hall.go"
   - "internal/watch/hall_test.go"
   - "internal/watch/testdata/hall.html"
   - "tools/uishots/hallcheck.py"
   - "tools/uishots/fixtures_nav.go"
-evidence: "tools/uishots/hallcheck.py against uishots serve: ok at 390 and 1280 px (header, no sideways scroll, controls >= 44 px, no '?', six labels per card, no clipped text); hdrcheck.py hall ok"
-result: "Hall page is cards (not a table) in plain words (Time in game, Real time, Best find, How it ended); checked headless at 390 and 1280 px, pictures in ~/.cache/uiaudit/hall. Hall CSS stays an inline Go string (hallCSS), not counted by the asset budget; no ceiling raised. Not verified on a real phone."
+evidence: "go test -p 1 -count=1 -run 'TestHall' ./internal/watch: ok; hallcheck.py not run here (needs playwright)"
+result: "Offline-proven part: TestHallPagePlainWords passes (plain column words in the Hall page) and tools/uishots/hallcheck.py exists with the 390/1280 px, 44 px, no-'?' and six-label assertions. Still needs: a rendered run at 390 and 1280 px (python playwright is not on this box): tools/uishots/hallcheck.py against the uishots fixture server on the worker host, and a real phone look. AC1 (cards, shared header, 44 px) is only asserted by that script."
 exclusive: []
 contracts: []
 ---

@@ -19,14 +19,14 @@ wireframe: n/a
 no_milestone: "UI audit 2026-12-07 verification pass"
 branch: agent/policycheck
 lane: next
-verified: U
+verified: "U"
 owns:
   - "tools/uishots/policycheck.py"
   - "tools/uishots/pagechecks.sh"
   - "tools/uishots/pages.go"
   - "tools/uishots.sh"
-evidence: "tools/uishots/policycheck.py on the fixture server, sorceress and paladin, 390 and 1280 px: 4 of 4 ok (page 1,318 px at 390 px without lock lines)"
-result: "policycheck.py (header, no sideways scroll, 44 px, no questions, denylist, plan card name + style + proof, locked options with price, 390 px height bound 1,400) and tools/uishots/pagechecks.sh (all *check.py on both builds). Real defect fixed in pages.go: the Paladin fixture never mounted the Policy page (no tuner connected); the fixture now has a no-op tuner and two locked repair options. Necromancer: no fixture (serve takes sorceress or paladin). Fixture pictures only, pagechecks.sh itself not run end to end."
+evidence: "file read of policycheck.py, pagechecks.sh; rendered run not made here (no playwright)"
+result: "Offline-proven part: tools/uishots/policycheck.py (Marks price regex, 390 px height bound) and tools/uishots/pagechecks.sh (loops tools/uishots/*check.py, ten scripts) exist on main; the Go policy plan card tests pass in the package. Still needs: python3 tools/uishots/policycheck.py and tools/uishots/pagechecks.sh run end to end on the worker host (playwright, both builds, 390 and 1280 px); the card itself says pagechecks.sh was not run end to end."
 exclusive: []
 contracts: []
 ---
