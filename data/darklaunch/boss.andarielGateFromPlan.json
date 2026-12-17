@@ -5,12 +5,12 @@
  "why_off": "Raises the Andariel wall to the class row of actgates.json (clvl 16 to 18, 6 potions): it can hold every hero out of Andariel longer, and the baseline heroes reached her at clvl 16 to 18 without a kill, so the cost of a held hero is not measured.",
  "enable_criteria": "Owner go after the new boss decision and town trip log lines show the retreat and kit state of a baseline run; an earned Act 1 run with the knob on reaches Andariel at the row level with the row potions.",
  "owner": "owner",
- "review_by": "2026-12-17",
+ "review_by": "2026-12-24",
  "status": "dark",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "boss",
   "window": "2h"
  },
- "note": "Card andfix, proposal P3 of docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md. Offline tests only."
+ "note": "Card andfix, proposal P3 of docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md. Offline tests only. extended 2026-12-16: waits for the 12-17 night earned runs"
 }

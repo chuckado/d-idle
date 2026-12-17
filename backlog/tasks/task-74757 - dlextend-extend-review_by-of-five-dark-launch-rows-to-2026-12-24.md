@@ -19,6 +19,7 @@ lane: next
 ship: on
 evidence: "python3 -I tools/backlog/check.py and tools/ci/check.sh --hygiene-only: darklaunch rows valid, review_by 2026-12-24"
 verified: U
+result: "merged data only, nothing to verify live (five darklaunch rows: review_by 2026-12-24, note extended)"
 owns:
   - "data/darklaunch/boss.andarielGateFromPlan.json"
   - "data/darklaunch/route.catacombsMinHealing.json"
@@ -37,6 +38,6 @@ Coordinator order 2026-12-16: the three owner rows wait for earned Act 1 run dat
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 review_by is 2026-12-24 on the five rows, each note gains 'extended 2026-12-16: waits for the 12-17 night earned runs', no other field changed
-- [ ] #2 tools/preflight-local.sh clean
+- [x] #1 review_by is 2026-12-24 on the five rows, each note gains 'extended 2026-12-16: waits for the 12-17 night earned runs', no other field changed
+- [x] #2 tools/preflight-local.sh clean
 <!-- AC:END -->
