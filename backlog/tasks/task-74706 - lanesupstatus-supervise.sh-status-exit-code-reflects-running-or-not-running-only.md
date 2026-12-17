@@ -1,10 +1,13 @@
 ---
 id: TASK-74706
-title: 'lanesupstatus: supervise.sh status exit code reflects running or not running only'
-status: To Do
+title: >-
+  lanesupstatus: supervise.sh status exit code reflects running or not running
+  only
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T00:41:00Z'
+updated_date: '2026-12-17T01:03:00Z'
 labels:
   - ops
   - bug
