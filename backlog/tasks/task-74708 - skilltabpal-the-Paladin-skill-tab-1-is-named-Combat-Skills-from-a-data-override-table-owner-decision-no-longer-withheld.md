@@ -1,10 +1,13 @@
 ---
 id: TASK-74708
-title: 'skilltabpal: the Paladin skill tab 1 is named Combat Skills from a data override table (owner decision), no longer withheld'
-status: In Progress
+title: >-
+  skilltabpal: the Paladin skill tab 1 is named Combat Skills from a data
+  override table (owner decision), no longer withheld
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T00:57:00Z'
+updated_date: '2026-12-17T02:10:00Z'
 labels:
   - bot
   - bug
