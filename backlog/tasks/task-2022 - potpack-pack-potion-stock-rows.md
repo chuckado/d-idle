@@ -1,7 +1,7 @@
 ---
 id: TASK-2022
 title: 'potpack: class and level rows for the pack potion stock (healing and mana)'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/probes/potpack-2026-12.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-17 04:21'
 ---
 
 ## Description
