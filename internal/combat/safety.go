@@ -251,6 +251,15 @@ func decideBase(in SafetyInput) SafetyAction {
 		}
 		return Chicken
 	}
+	// Portal first (card portalearly, docs/probes/deathsum-2026-12-16.md): the drink line is too late for a pack that takes
+	// 15 to 30 life per s, so with a scroll a fight opens the portal below this line, above the chicken line. A staged
+	// boss fight keeps its own retreat. An exposed cast (castBlocked) is not chosen here: the guard would turn it into
+	// leaving the game above the chicken line when no potion is ready, so the old lines below decide instead.
+	if t.PortalEarlyPct > 0 && in.InFight && !in.Staged && in.HasPortal && lp < t.PortalEarlyPct {
+		if blocked, _ := in.castBlocked(); !blocked {
+			return TownPortal
+		}
+	}
 	if a, ok := dangerDecide(in, lp, heal, rejuv); ok {
 		return a
 	}
