@@ -331,6 +331,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 83317c15f 12-17 05:05 `Merge agent/failsafestall: Merge branch 'main' into failsafestall` (failsafestall)
+- 75859d4e6 12-17 05:03 `Merge branch 'main' into failsafestall` (-)
 - d0352a08a 12-17 05:00 `Merge agent/herostatlook: Merge branch 'main' into herostatlook` (herostatlook)
 - da4ec9815 12-17 04:58 `Merge branch 'main' into herostatlook` (-)
 - 47e819bc1 12-17 04:56 `Merge agent/lab-cards-2026-12-17c: nightdoc, failsafestall: cards from the 2026-12-17 earned drain (lane-lab)` (lab-cards-2026-12-17c)
@@ -339,6 +341,4 @@
 - 572df7b05 12-17 03:31 `Merge agent/lab-cards-2026-12-17: Merge branch 'main' into lab-cards-2026-12-17` (lab-cards-2026-12-17)
 - 3301aae9e 12-17 03:29 `Merge branch 'main' into lab-cards-2026-12-17` (-)
 - edb98c574 12-17 01:14 `Merge agent/dlgradcards: Merge branch 'main' into dlgradcards` (dlgradcards)
-- fbe9231ff 12-17 01:12 `Merge branch 'main' into dlgradcards` (-)
-- 5f562e467 12-17 00:59 `Merge agent/herostatar: Merge branch 'main' into herostatar` (herostatar)
 <!-- statusgen:end -->

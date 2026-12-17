@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into failsafestall <!--sg:agent/failsafestall-->
 - Merge branch 'main' into herostatlook <!--sg:agent/herostatlook-->
 - nightdoc, failsafestall: cards from the 2026-12-17 earned drain (lane-lab) <!--sg:agent/lab-cards-2026-12-17c-->
 - ignorerace: guard Fighter.ignores with imu RWMutex <!--sg:agent/ignorerace-->
