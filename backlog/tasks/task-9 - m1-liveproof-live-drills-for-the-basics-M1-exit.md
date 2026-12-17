@@ -10,6 +10,7 @@ labels:
   - bot
   - drill
   - soak
+  - lane-lab
 milestone: m-21
 dependencies: []
 priority: low

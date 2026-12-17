@@ -8,6 +8,7 @@ created_date: '2026-12-13T19:42:00Z'
 labels:
   - bot
   - drill
+  - lane-bot
 milestone: m-16
 dependencies: []
 priority: medium

@@ -11,6 +11,7 @@ updated_date: '2026-12-05T17:39:00Z'
 labels:
   - ops
   - probe
+  - lane-lab
 dependencies:
   - TASK-1805
 priority: medium

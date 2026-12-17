@@ -10,6 +10,7 @@ labels:
   - bot
   - feature
   - parked
+  - lane-bot
 milestone: m-4
 dependencies:
   - TASK-166

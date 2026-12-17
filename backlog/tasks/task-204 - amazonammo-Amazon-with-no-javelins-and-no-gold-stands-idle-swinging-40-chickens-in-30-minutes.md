@@ -10,6 +10,7 @@ labels:
   - bot
   - bug
   - parked
+  - lane-bot
 milestone: m-4
 dependencies: []
 priority: low
