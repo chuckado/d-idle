@@ -1,7 +1,7 @@
 ---
 id: TASK-74388
 title: 'uireal2: d.idle app against a real running bot, live video at 25 fps'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-13T19:37:00Z'

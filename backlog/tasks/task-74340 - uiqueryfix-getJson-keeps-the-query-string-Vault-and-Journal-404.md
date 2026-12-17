@@ -1,7 +1,7 @@
 ---
 id: TASK-74340
 title: 'uiqueryfix: getJson keeps the query string (Vault and Journal 404)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T22:02:00Z'
