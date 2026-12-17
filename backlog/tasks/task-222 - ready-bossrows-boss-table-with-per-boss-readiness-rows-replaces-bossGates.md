@@ -11,6 +11,7 @@ labels:
   - feature
   - fidelity
   - parked
+  - lane-bot
 milestone: m-25
 dependencies:
   - TASK-214

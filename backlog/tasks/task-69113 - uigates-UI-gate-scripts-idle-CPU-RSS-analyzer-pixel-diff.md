@@ -8,6 +8,7 @@ created_date: '2026-12-12T00:21:00Z'
 labels:
   - ops
   - feature
+  - lane-ui
 dependencies:
   - TASK-69108
 priority: medium
