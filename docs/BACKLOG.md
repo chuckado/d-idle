@@ -2128,6 +2128,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - lanesupstatus: supervise.sh status exit code reflects running or not running only (TASK-74706, merged 2026-12-16, acceptance 3 of 3): status exit code is loop_alive only (0 running, 1 not; all-lanes status 0); merged, not verified live, no live loop touched <!--sg:agent/lanesupstatus-->
 - agent/uiarthero4cards: lane-ui: card uiarthero4 (merged 2026-12-16) <!--sg:agent/uiarthero4cards-->
 - agent/skilltabpalcards: lane-ui: cards skilltabpal (bot), skilltabpalapi (api) (merged 2026-12-16) <!--sg:agent/skilltabpalcards-->
+- uiarthero4: character-sheet texts sit on the real boxes (re-measure rects in the served picture, fix the placement) (TASK-74707, merged 2026-12-16, acceptance 1 of 1): Cause found: the text layer was placed correctly (real-tree test, 1x and 1.25x, within 1.5 px) but on rectangles derived from the 800x600 capture with a guessed picture y offset of 50, so every row was too low by 10 px (name), 8 to 9 (Level/Experience/Next ... <!--sg:agent/uiarthero4-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

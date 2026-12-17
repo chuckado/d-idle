@@ -59,8 +59,15 @@ const heroSheetDrawLabels = <String>{
   'poison',
 };
 
-/// One text on the framed sheet: [rect] is the inner text area in the 320x432 picture (A of the probe doc; V +-1/2, the
-/// y offset in the frame does not matter here), [glyph] the measured glyph height in px, [text] null leaves the box empty
+/// The outer rectangles below are MEASURED in the served 320x432 panel-char picture itself (V, 2026-12-16, card uiarthero4):
+/// the picture was composed from the owner's install with the repo's own art code in a throwaway read-only probe and the
+/// rows and columns of bright border lines (grey 70 or more, runs of 22 px horizontally, 12 px vertically) were read as
+/// numbers, +-1 px. They replace the probe doc's A column, which was derived from an 800x600 screen capture with a guessed
+/// y offset of 50 and is 10 px too low at the name box, 7 at Strength, 5 at Vitality, 3 at Energy, 0 at the Poison resist
+/// (the cause of the "text sits low in the upper boxes" look).
+///
+/// One text on the framed sheet: [rect] is the inner text area in the 320x432 picture (inner = outer inset 2/2/2/3, see
+/// [_in]; V +-1), [glyph] the measured glyph height in px, [text] null leaves the box empty
 /// (no value the API gives). [label]/[labelRect] are the box's game label, drawn only when [id] is in [heroSheetDrawLabels].
 class SheetBox {
   const SheetBox(
@@ -82,6 +89,11 @@ class SheetBox {
 }
 
 Rect _r(double x, double y, double w, double h) => Rect.fromLTWH(x, y, w, h);
+
+/// The inner text area of a box from its OUTER rectangle in the picture: 2 px in on the left, right and top, 3 px on the
+/// bottom (the 1 to 3 px bevel; V +-1, docs/probes/charboxes-2026-12-17.md).
+Rect _in(double x, double y, double w, double h) =>
+    _r(x + 2, y + 2, w - 4, h - 5);
 
 /// The boxes of the Character screen filled from the hero reply (V: internal/watch/hero.go Hero). A box the reply has no
 /// value for stays empty: Stamina, Attack Rating (two rows) and the second Damage row (the bot has none of them), Gold
@@ -126,16 +138,16 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
         labelGlyph: 7,
       );
   return [
-    SheetBox('name', _r(11, 20, 171, 14), 10, str(raw['name'])),
-    SheetBox('class', _r(193, 20, 117, 14), 10, str(raw['class'])),
-    two('level', 'Level', _r(11, 41, 43, 32), 8, v(raw['level'])),
-    two('xp', 'Experience', _r(65, 41, 117, 32), 9, v(raw['xp'])),
-    two('xpNext', 'Next Level', _r(193, 41, 117, 32), 9, v(raw['xpNext'])),
+    SheetBox('name', _in(9, 8, 175, 20), 10, str(raw['name'])),
+    SheetBox('class', _in(191, 8, 121, 20), 10, str(raw['class'])),
+    two('level', 'Level', _in(9, 30, 47, 38), 8, v(raw['level'])),
+    two('xp', 'Experience', _in(63, 30, 121, 38), 9, v(raw['xp'])),
+    two('xpNext', 'Next Level', _in(191, 30, 121, 38), 9, v(raw['xpNext'])),
     stat(
       'str',
       'Strength',
-      _r(11, 91, 63, 15),
-      _r(77, 91, 38, 15),
+      _in(9, 82, 67, 20),
+      _in(75, 82, 42, 20),
       10,
       v(attrs?['str']),
       9,
@@ -143,8 +155,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'dex',
       'Dexterity',
-      _r(11, 152, 63, 15),
-      _r(77, 152, 38, 15),
+      _in(9, 144, 67, 20),
+      _in(75, 144, 42, 20),
       10,
       v(attrs?['dex']),
       9,
@@ -152,8 +164,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'vit',
       'Vitality',
-      _r(11, 237, 63, 14),
-      _r(77, 237, 38, 14),
+      _in(9, 230, 67, 20),
+      _in(75, 230, 42, 20),
       9,
       v(attrs?['vit']),
       8,
@@ -161,8 +173,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'energy',
       'Energy',
-      _r(11, 296, 63, 16),
-      _r(77, 296, 38, 16),
+      _in(9, 291, 67, 21),
+      _in(75, 291, 42, 21),
       10,
       v(attrs?['energy']),
       8,
@@ -170,8 +182,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'damage1',
       'Damage',
-      _r(162, 91, 96, 16),
-      _r(261, 91, 49, 16),
+      _in(160, 81, 100, 21),
+      _in(259, 81, 53, 21),
       10,
       dmg?['min'] is num && dmg?['max'] is num
           ? '${v(dmg!['min'])}-${v(dmg['max'])}'
@@ -181,8 +193,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'damage2',
       'Damage',
-      _r(162, 113, 96, 17),
-      _r(261, 113, 49, 17),
+      _in(160, 105, 100, 21),
+      _in(259, 105, 53, 21),
       10,
       null,
       7,
@@ -190,8 +202,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'attack1',
       'Attack\nRating',
-      _r(162, 152, 107, 15),
-      _r(272, 152, 38, 15),
+      _in(160, 143, 111, 21),
+      _in(270, 143, 42, 21),
       10,
       null,
       7,
@@ -199,8 +211,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'attack2',
       'Attack\nRating',
-      _r(162, 175, 107, 16),
-      _r(272, 175, 38, 16),
+      _in(160, 167, 111, 21),
+      _in(270, 167, 42, 21),
       10,
       null,
       7,
@@ -208,8 +220,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'defense',
       'Defense',
-      _r(162, 199, 107, 15),
-      _r(272, 199, 38, 15),
+      _in(160, 191, 111, 21),
+      _in(270, 191, 42, 21),
       9,
       v(stats?['defense']),
       7,
@@ -217,18 +229,18 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'stamina1',
       'Stamina',
-      _r(162, 236, 67, 15),
-      _r(232, 236, 36, 15),
+      _in(160, 229, 71, 21),
+      _in(230, 229, 42, 21),
       9,
       null,
       6,
     ),
-    stat('stamina2', '', _r(0, 0, 0, 0), _r(271, 236, 39, 15), 9, null, 6),
+    stat('stamina2', '', _r(0, 0, 0, 0), _in(271, 229, 41, 21), 9, null, 6),
     stat(
       'life1',
       'Life',
-      _r(162, 259, 67, 16),
-      _r(232, 259, 36, 16),
+      _in(160, 253, 71, 21),
+      _in(230, 253, 42, 21),
       10,
       v(raw['life']),
       9,
@@ -237,7 +249,7 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
       'life2',
       '',
       _r(0, 0, 0, 0),
-      _r(271, 259, 39, 16),
+      _in(271, 253, 41, 21),
       10,
       v(raw['maxLife']),
       9,
@@ -245,8 +257,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'mana1',
       'Mana',
-      _r(162, 296, 67, 16),
-      _r(232, 296, 36, 16),
+      _in(160, 291, 71, 21),
+      _in(230, 291, 42, 21),
       10,
       v(raw['mana']),
       6,
@@ -255,7 +267,7 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
       'mana2',
       '',
       _r(0, 0, 0, 0),
-      _r(271, 296, 39, 16),
+      _in(271, 291, 41, 21),
       10,
       v(raw['maxMana']),
       6,
@@ -263,8 +275,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'fire',
       'Fire Resist',
-      _r(175, 335, 94, 15),
-      _r(272, 335, 38, 15),
+      _in(173, 330, 99, 21),
+      _in(270, 330, 42, 21),
       10,
       v(res?['fire']),
       7,
@@ -272,8 +284,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'cold',
       'Cold\nResist',
-      _r(175, 358, 94, 16),
-      _r(272, 358, 38, 16),
+      _in(173, 354, 99, 21),
+      _in(270, 354, 42, 21),
       10,
       v(res?['cold']),
       7,
@@ -281,8 +293,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'light',
       'Lightning\nResist',
-      _r(175, 381, 94, 16),
-      _r(272, 381, 38, 16),
+      _in(173, 378, 99, 21),
+      _in(270, 378, 42, 21),
       10,
       v(res?['light']),
       7,
@@ -290,8 +302,8 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
     stat(
       'poison',
       'Poison\nResist',
-      _r(175, 404, 94, 17),
-      _r(272, 404, 38, 17),
+      _in(173, 402, 99, 21),
+      _in(270, 402, 42, 21),
       10,
       v(res?['poison']),
       7,
