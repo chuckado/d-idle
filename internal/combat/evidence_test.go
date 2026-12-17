@@ -198,3 +198,21 @@ func TestMissileDodgeScenarioPatternMatchesBothOrders(t *testing.T) {
 		t.Error("a diagnostic outcome counted as acting")
 	}
 }
+
+// The stander list is data (classdata/standers.json), keyed by the monstats AI name and not by the hero: the same rows
+// decide for the Sorceress and the Paladin, and a row with another AI is dropped as before.
+func TestStandersAreData(t *testing.T) {
+	if len(standerAIs()) == 0 || !standerAIs()["fallen"] {
+		t.Fatalf("classdata/standers.json lost the Fallen AI: %v", standerAIs())
+	}
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		for _, ai := range []string{"fallen", "FALLEN"} {
+			if !standKept(1, &data.Monster{Name: class + " sees", AI: ai}) {
+				t.Errorf("%s: AI %q not kept", class, ai)
+			}
+		}
+		if standKept(1, &data.Monster{AI: "Goatman"}) || standKept(1, &data.Monster{AI: ""}) {
+			t.Errorf("%s: a non-stander was kept", class)
+		}
+	}
+}

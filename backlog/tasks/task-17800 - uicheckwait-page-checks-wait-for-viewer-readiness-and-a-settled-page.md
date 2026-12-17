@@ -18,7 +18,7 @@ card: "uicheckwait"
 no_milestone: "follows policycheck #2436"
 branch: agent/uicheckwait
 lane: next
-verified: U
+verified: "U"
 owns:
   - "tools/uishots/pagechecks.sh"
   - "tools/uishots/uiwait.py"
@@ -33,8 +33,8 @@ owns:
   - "tools/uishots/treecheck.py"
   - "tools/uishots/vaultcheck.py"
   - "backlog/tasks/task-17800 - uicheckwait-page-checks-wait-for-viewer-readiness-and-a-settled-page.md"
-evidence: "pagechecks.sh three runs in a row under load plus one run with the viewer delayed 8 s"
-result: "pagechecks.sh polls the viewer (page + JSON route, 60 s) instead of a fixed wait; tools/uishots/uiwait.py gives every check wait_ready, a goto that retries a refused connection, and a settle (text and DOM unchanged for 500 ms, max 5 s) before assertions. Assertions unchanged, no page body touched. Verified under load on the worker host."
+evidence: "grep uiwait in tools/uishots/*check.py (10 files); pagechecks.sh read; load runs not made here"
+result: "Offline-proven part: tools/uishots/uiwait.py defines wait_ready (60 s), a goto that retries a refused connection and settle (500 ms quiet, 5 s cap); all ten *check.py import it (grep); pagechecks.sh polls /watch/policy and /api/hero for 60 s instead of a fixed wait. Still needs: three runs of tools/uishots/pagechecks.sh under load plus one run with UISHOTS_DELAY=8 on the worker host (AC2)."
 exclusive: []
 contracts: []
 ---
