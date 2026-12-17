@@ -23,6 +23,8 @@ owns:
   - "internal/watch"
 exclusive: []
 contracts: []
+result: "merged, not verified live. watch-api.md says trees[].name is served for every page the tables or override rows name; TestSkillsTabCarriesOverrideName proves the Paladin page 1 override name (and sor table name) through /api/skills; no wire change."
+evidence: "go test -p 1 ./internal/watch ./internal/skilltree; python3 -I ui/tools/wirecheck.py (14 pinned, 0 unpinned)"
 ---
 
 ## Description
@@ -33,5 +35,5 @@ Follows skilltabpal (bot lane): after the Paladin tab 1 name becomes data in int
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/watch-api.md drops the 'Paladin page 1 is withheld by design' sentence and says trees[].name is served for every class page the tables or the override data can name; a test in internal/watch (the existing /api/skills golden test with fake tables, V TestSkillsViewGolden) proves a tab carries the override name when the tables hold an override row for that class and page; no new field, no wire change (additive-only rule); shape goldens stay valid and python3 -I ui/tools/wirecheck.py stays green; ships ON by default
+- [x] #1 docs/watch-api.md drops the 'Paladin page 1 is withheld by design' sentence and says trees[].name is served for every class page the tables or the override data can name; a test in internal/watch (the existing /api/skills golden test with fake tables, V TestSkillsViewGolden) proves a tab carries the override name when the tables hold an override row for that class and page; no new field, no wire change (additive-only rule); shape goldens stay valid and python3 -I ui/tools/wirecheck.py stays green; ships ON by default
 <!-- AC:END -->

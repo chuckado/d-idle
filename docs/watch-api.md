@@ -124,7 +124,7 @@ The id comes from the stored choice (`state.build`), so no bot change is needed.
 
 ## Skill tree tab name (card skilltabapi, additive)
 
-`GET /api/skills` `trees[].name` (string, omitempty) is the game's tab name ("Fire Skills"), read from charstats `StrSkillTab1..3` and the string table (`skilltree.Tree.Name`). It is absent when the name cannot be read, and Paladin page 1 is withheld by design (source unproven, `skilltree` `tabWithheld`), so that tree carries no `name` today. Clients fall back to their own label. Shape goldens: `internal/watch/testdata/skills_*.json` (fake tables, V `TestSkillsViewGolden`). The real bot sets the keys in `cmd/d2bot/skillswire.go` (needs `skilltree.TabKeysOf(db.Classes)` + `skilltree.CheckTabs`; U until that patch is merged).
+`GET /api/skills` `trees[].name` (string, omitempty) is the game's tab name ("Fire Skills"), read from charstats `StrSkillTab1..3` and the string table (`skilltree.Tree.Name`). It is served for every class page the tables or the override data can name: a `skilltree` tab override row (class, page, name; today Paladin page 1, "Combat Skills", owner decision 2026-12-16, in-game wording U) wins over the table text, which gives the other pages. It is absent only when neither names the page. Clients fall back to their own label. Shape goldens: `internal/watch/testdata/skills_*.json` (fake tables, V `TestSkillsViewGolden`). The real bot sets the keys in `cmd/d2bot/skillswire.go` (`skilltree.TabKeysOf(db.Classes)` + `skilltree.CheckTabs`; on a failed check the tab names are left off and the rest is served).
 
 ## Formatting conventions (A11)
 
