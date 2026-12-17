@@ -10,7 +10,8 @@ labels:
   - research
   - lane-ops
 milestone: m-10
-dependencies: []
+dependencies:
+  - TASK-74484
 priority: high
 ordinal: 68801000
 card: "areadec-07"

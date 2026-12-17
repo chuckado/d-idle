@@ -1,7 +1,7 @@
 ---
 id: TASK-74436
 title: 'rcpair: focused vs unfocused H.264 and MJPEG with the real game picture'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-14T02:40:00Z'

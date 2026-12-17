@@ -1,10 +1,13 @@
 ---
 id: TASK-74711
-title: 'portalearly: in a fight with a portal scroll, open the town portal below a knob life line instead of drinking until the chicken line'
-status: In Progress
+title: >-
+  portalearly: in a fight with a portal scroll, open the town portal below a
+  knob life line instead of drinking until the chicken line
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T02:21:00Z'
+updated_date: '2026-12-17T02:56:00Z'
 labels:
   - bot
   - bug

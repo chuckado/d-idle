@@ -1,7 +1,7 @@
 ---
 id: TASK-71919
 title: 'uisignfix: clear CI env in TestMacappUIIsOptional'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:57:00Z'

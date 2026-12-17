@@ -1,7 +1,7 @@
 ---
 id: TASK-69125
 title: 'extractmac: APFS name-folding and codesign probe of the update extractor links'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T01:10:00Z'
