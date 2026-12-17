@@ -43,8 +43,18 @@ func TestPaladinSashHealingOnGroundWanted(t *testing.T) {
 	}
 }
 
+// noPackStockRows switches the class and level pack stock rows (env.PackStockRows, card potpack) off for a test that pins the
+// two knobs themselves; with the real class tables loaded (the gate host) a Paladin or Sorceress would otherwise read its row.
+func noPackStockRows(t *testing.T) {
+	t.Helper()
+	old := env.PackStockRows
+	env.PackStockRows = nil
+	t.Cleanup(func() { env.PackStockRows = old })
+}
+
 // SME advice (docs/lootskip.md): a small pack buffer beyond a full belt; the default is 4 healing and 2 mana (docs/levelplan.md).
 func TestDefaultPackBuffer(t *testing.T) {
+	noPackStockRows(t)
 	if got := env.DefaultLootTuning().PotionBuffer; got != 4 {
 		t.Fatalf("PotionBuffer default = %d, want 4 (SME: 4 healing in the pack)", got)
 	}
@@ -145,6 +155,7 @@ func TestScrollsOnlyUntilTomeFull(t *testing.T) {
 
 // The healing buffer is its own knob: a pack that holds 2 spare potions is full for mana (2) and not for healing (4).
 func TestPackBufferHealingAndManaApart(t *testing.T) {
+	noPackStockRows(t)
 	for _, cls := range []d2.Class{d2.Paladin, d2.Barbarian, d2.Sorceress} {
 		l, w := potionRig(t)
 		w.Player.Class = cls
