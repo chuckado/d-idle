@@ -325,6 +325,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ddc659075 12-16 22:30 `Merge agent/uigatesbuilds: Merge branch 'main' into uigatesbuilds` (uigatesbuilds)
+- 3af18fc0a 12-16 22:27 `Merge branch 'main' into uigatesbuilds` (-)
 - d0bd38c1b 12-16 22:25 `Merge agent/api-verify-20261217b: Merge branch 'main' into api-verify-20261217b` (api-verify-20261217b)
 - cc7a4b50b 12-16 22:25 `Merge agent/board-opsdelivered: Merge branch 'main' into board-opsdelivered` (board-opsdelivered)
 - 0d4ec5f73 12-16 22:25 `Merge agent/board-uidelivered: Merge branch 'main' into board-uidelivered` (board-uidelivered)
@@ -333,6 +335,4 @@
 - c723916a4 12-16 22:22 `Merge branch 'main' into board-uidelivered` (-)
 - 7cfb83445 12-16 22:18 `Merge agent/nestdepth: Merge branch 'main' into nestdepth` (nestdepth)
 - 059336400 12-16 22:16 `Merge branch 'main' into nestdepth` (-)
-- 89e41f28e 12-16 22:13 `Merge agent/board-botdelivered: Merge branch 'main' into board-botdelivered` (board-botdelivered)
-- 32dd44de5 12-16 22:12 `Merge branch 'main' into board-botdelivered` (-)
 <!-- statusgen:end -->

@@ -2147,6 +2147,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - uidelivered: ui delivered-card check (TASK-74750, merged 2026-12-16, acceptance 1 of 1): 10 checked, 0 fully delivered, 2 partial (69111 AC1, 69113 AC1-3 ticked), 8 genuinely open; merged, nothing to verify live <!--sg:agent/board-uidelivered-->
 - opsdelivered: ops delivered-card check (TASK-74751, merged 2026-12-16, acceptance 1 of 1): 1 delivered all-ticked (74560), 4 partial and still open (1454 1512 1804 25748), 4 protected untouched (120 1811 74480 74504), 4 open unstarted (2087 74485 74488 74501); 13 open lane-ops/lane-ship cards checked, Verify-status cards already merged ... <!--sg:agent/board-opsdelivered-->
 - apiverify2: api Verify batch 2 (TASK-74752, merged 2026-12-16, acceptance 1 of 1): 10 api Verify cards checked from main; merged, nothing to verify live <!--sg:agent/api-verify-20261217b-->
+- uigatesbuilds: measured gates cover the Builds section (TASK-74753, merged 2026-12-16, acceptance 1 of 1): gates_lib.py SECTIONS and gates.sh secs now include builds; python3 -I ui/tools/test_gates.py: 17 OK (the sections test failed before); not run on the lab Mac <!--sg:agent/uigatesbuilds-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
