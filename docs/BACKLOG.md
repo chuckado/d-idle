@@ -2140,6 +2140,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - apiverify1: api Verify batch 1 (TASK-74722, merged 2026-12-16, acceptance 1 of 1): 9 api cards proven offline, 1 stays Verify (needs live); merged, nothing to verify live <!--sg:agent/api-verify-20261217-->
 - opsdepsfix: ops and ship board batch (TASK-74721, merged 2026-12-16, acceptance 1 of 1): 2 deps set, 22 stale flagged; merged, nothing to verify live <!--sg:agent/board-opsdeps-->
 - statusmoves: fully ticked ops and ship cards move to Verify (TASK-74730, merged 2026-12-16, acceptance 1 of 1): 15 ops/ship cards plus ready-meter 220 moved to Verify; merged, nothing to verify live <!--sg:agent/board-statusmoves-->
+- uireplaychunk: replay.py decodes chunked POST bodies (TASK-74713, merged 2026-12-16, acceptance 2 of 2): replay.py decodes chunked and Content-Length POST bodies; characters_replay_test.dart drives the app's HttpLiveApi again (ok and refuse green). Verified against replay.py over loopback only, not live. <!--sg:agent/uireplaychunk-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
