@@ -1,7 +1,7 @@
 ---
 id: TASK-74780
 title: 'herostatbot: the hero sheet reads stamina, attack rating and the second damage row'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:19:00Z'
@@ -22,6 +22,7 @@ owns:
   - "internal/bot/heroattrs_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-17 04:21'
 ---
 
 ## Description
