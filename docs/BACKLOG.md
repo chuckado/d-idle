@@ -2129,6 +2129,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/uiarthero4cards: lane-ui: card uiarthero4 (merged 2026-12-16) <!--sg:agent/uiarthero4cards-->
 - agent/skilltabpalcards: lane-ui: cards skilltabpal (bot), skilltabpalapi (api) (merged 2026-12-16) <!--sg:agent/skilltabpalcards-->
 - uiarthero4: character-sheet texts sit on the real boxes (re-measure rects in the served picture, fix the placement) (TASK-74707, merged 2026-12-16, acceptance 1 of 1): Cause found: the text layer was placed correctly (real-tree test, 1x and 1.25x, within 1.5 px) but on rectangles derived from the 800x600 capture with a guessed picture y offset of 50, so every row was too low by 10 px (name), 8 to 9 (Level/Experience/Next ... <!--sg:agent/uiarthero4-->
+- skilltabpal: the Paladin skill tab 1 is named Combat Skills from a data override table (owner decision), no longer withheld (TASK-74708, merged 2026-12-16, acceptance 1 of 1): Paladin tab 1 = Combat Skills from one data row (tabOverrides, owner decision 2026-12-16); merged, not verified live (in-game wording U). Owns widened to cmd/d2bot/skillswire_test.go (one assertion), owns widened, approved by the coordinator 2026-12-16. ... <!--sg:agent/skilltabpal-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

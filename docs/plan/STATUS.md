@@ -300,7 +300,7 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
-| skilltabpal | proposed | - | `internal/skilltree`<br>`docs/skilltrees.md` | - |
+| skilltabpal | in-progress | - | `internal/skilltree`<br>`docs/skilltrees.md`<br>`cmd/d2bot/skillswire_test.go`<br>`internal/watch/testdata/skills_paladin.json` | - |
 | skilltabpalapi | proposed | - | `docs/watch-api.md`<br>`internal/watch` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -359,6 +359,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3f195efae 12-16 20:49 `Merge agent/skilltabpal: skilltabpal: Paladin skills golden carries the override name` (skilltabpal)
+- b4f547ff1 12-16 20:25 `Merge branch 'main' into skilltabpal` (-)
 - 27a4ab85c 12-16 20:10 `Merge agent/uiarthero4: Merge branch 'main' into uiarthero4` (uiarthero4)
 - 3f6f1f3bb 12-16 20:09 `Merge branch 'main' into uiarthero4` (-)
 - 630b3aea8 12-16 20:01 `Merge agent/skilltabpalcards: lane-ui: cards skilltabpal (bot), skilltabpalapi (api)` (skilltabpalcards)
@@ -367,6 +369,4 @@
 - 52464f6ff 12-16 19:30 `Merge agent/uiarthero3: uiarthero3: result records the fourth real-art look` (uiarthero3)
 - 58e0146e7 12-16 18:43 `Merge agent/uiarthero3a: Merge branch 'main' into uiarthero3a` (uiarthero3a)
 - 57f4a0e7b 12-16 18:42 `Merge branch 'main' into uiarthero3a` (-)
-- adbd0baa1 12-16 18:34 `Merge agent/charboxes: Merge branch 'main' into charboxes` (charboxes)
-- ce8af13da 12-16 18:33 `Merge branch 'main' into charboxes` (-)
 <!-- statusgen:end -->

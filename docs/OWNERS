@@ -198,6 +198,7 @@ cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  planrespecgold
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
+cmd/d2bot/skillswire_test.go  credit-runner  skilltabpal
 cmd/d2bot/startrun_test.go  credit-runner  cleanupmed
 cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
@@ -966,6 +967,7 @@ internal/watch/playcapsynth_test.go  credit-runner  parksynth
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/testdata/glance  credit-runner  apiwordsshort
+internal/watch/testdata/skills_paladin.json  credit-runner  skilltabpal
 internal/watch/testdata/whyline-paladin.json  credit-runner  apiwordsshort
 internal/watch/testdata/whyline-sorceress.json  credit-runner  apiwordsshort
 internal/watch/web/points.js  credit-runner  planrespecgold
