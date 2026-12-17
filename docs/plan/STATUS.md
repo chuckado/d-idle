@@ -271,6 +271,7 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | herostatbot | queued | - | `internal/bot/heroattrs.go`<br>`internal/bot/heroattrs_test.go` | - |
+| ladderrw | proposed | - | `internal/env/tuning_items.go`<br>`data/darklaunch/items.ladderRunewords.json`<br>`internal/plandata`<br>`cmd/d2bot/playertuning_test.go` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -329,14 +330,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6d513c1f1 12-16 23:30 `Merge agent/herostatbot: Merge branch 'main' into herostatbot` (herostatbot)
+- c12da64bc 12-16 23:29 `Merge agent/ladderrw: Merge branch 'main' into ladderrw` (ladderrw)
+- b8ebd7449 12-16 23:28 `Merge branch 'main' into herostatbot` (-)
+- 47183043d 12-16 23:28 `Merge branch 'main' into ladderrw` (-)
+- a9c9979b2 12-16 23:07 `Merge branch 'main' into herostatbot` (-)
+- cfa302bbd 12-16 23:07 `Merge branch 'main' into ladderrw` (-)
 - 9b99c7e4f 12-16 23:02 `Merge agent/bandhealth: Merge branch 'main' into bandhealth` (bandhealth)
 - a4ddcfcc1 12-16 23:00 `Merge branch 'main' into bandhealth` (-)
 - 198e924aa 12-16 22:58 `Merge agent/dlcards: Merge branch 'main' into dlcards` (dlcards)
 - dcb848936 12-16 22:58 `Merge agent/herostatcards: Merge branch 'main' into herostatcards` (herostatcards)
-- ac060e52f 12-16 22:58 `Merge agent/api-verify-20261217e: Merge branch 'main' into api-verify-20261217e` (api-verify-20261217e)
-- 7ecaba58a 12-16 22:56 `Merge branch 'main' into dlcards` (-)
-- f7fd1bf38 12-16 22:56 `Merge branch 'main' into herostatcards` (-)
-- 4d181be93 12-16 22:56 `Merge branch 'main' into api-verify-20261217e` (-)
-- 41789a5f9 12-16 22:40 `Merge agent/api-verify-20261217d: Merge branch 'main' into api-verify-20261217d` (api-verify-20261217d)
-- edb6e9efd 12-16 22:40 `Merge agent/dlextend: Merge branch 'main' into dlextend` (dlextend)
 <!-- statusgen:end -->
