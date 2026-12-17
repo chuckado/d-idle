@@ -2149,6 +2149,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - apiverify2: api Verify batch 2 (TASK-74752, merged 2026-12-16, acceptance 1 of 1): 10 api Verify cards checked from main; merged, nothing to verify live <!--sg:agent/api-verify-20261217b-->
 - uigatesbuilds: measured gates cover the Builds section (TASK-74753, merged 2026-12-16, acceptance 1 of 1): gates_lib.py SECTIONS and gates.sh secs now include builds; python3 -I ui/tools/test_gates.py: 17 OK (the sections test failed before); not run on the lab Mac <!--sg:agent/uigatesbuilds-->
 - monstand: decide the standing-Fallen knob StandOK from a live drill (TASK-1733, merged 2026-12-16, acceptance 2 of 2): merged, not verified live. The stander list moved from a Go map to classdata/standers.json (AI name; data.Monster has no aip column); StandOK stays 0, marked [dark-launch], row extended to 2026-12-19. ... <!--sg:agent/monstand-->
+- calledgraph: query tool over `.cpp.map` `calledFunctions` (TASK-2087, merged 2026-12-16, acceptance 1 of 2): tool built; synthetic selftest passes; not verified live, 68-address answer not run (no map data here) <!--sg:agent/calledgraph-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
