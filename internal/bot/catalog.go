@@ -111,6 +111,14 @@ func (c dataCatalog) item(class int) ItemMeta {
 	return m
 }
 
+// ToHitFactor is charstats ToHitFactor of a player class id (ToHitFactorer); ok is false for an id outside the table.
+func (c dataCatalog) ToHitFactor(class int) (int, bool) {
+	if c.db == nil || class < 0 || class >= len(c.db.Classes) {
+		return 0, false
+	}
+	return c.db.Classes[class].ToHitFactor, true
+}
+
 // InvFile is the inventory icon name of an item (data.DB.InvFile); ok is false when the tables do not name one.
 func (c dataCatalog) InvFile(class int, q data.InvQuality, fileIndex int) (string, bool) {
 	return c.db.InvFile(class, q, fileIndex)

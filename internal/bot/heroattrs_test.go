@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 )
 
 func TestSheetOf(t *testing.T) {
@@ -62,5 +63,24 @@ func TestSheetStaminaAR(t *testing.T) {
 	}
 	if h := sheetOf(&d2.Player{}, nil); h.HasStamina || h.HasAttackRating {
 		t.Fatalf("absent stats shown: %+v", h)
+	}
+}
+
+func TestCatalogToHitFactor(t *testing.T) {
+	cat := NewDataCatalog(&data.DB{Classes: []*data.CharClass{{Name: "Amazon", ToHitFactor: 5}, {Name: "Sorceress", ToHitFactor: 2}}})
+	tf, ok := cat.(ToHitFactorer)
+	if !ok {
+		t.Fatal("dataCatalog does not implement ToHitFactorer")
+	}
+	if f, ok := tf.ToHitFactor(int(d2.Sorceress)); !ok || f != 2 {
+		t.Fatalf("sorceress: %d %v", f, ok)
+	}
+	for _, c := range []int{-1, 2, 99} {
+		if _, ok := tf.ToHitFactor(c); ok {
+			t.Fatalf("class %d reported ok", c)
+		}
+	}
+	if _, ok := NewDataCatalog(nil).(ToHitFactorer).ToHitFactor(0); ok {
+		t.Fatal("nil db reported ok")
 	}
 }

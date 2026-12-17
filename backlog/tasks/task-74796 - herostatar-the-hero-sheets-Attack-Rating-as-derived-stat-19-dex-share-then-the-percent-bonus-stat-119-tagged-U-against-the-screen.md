@@ -20,9 +20,10 @@ verified: U
 owns:
   - "internal/bot/heroattrs.go"
   - "internal/bot/heroattrs_test.go"
+  - "internal/bot/catalog.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Derived in sheetOf; the factor comes through the optional bot.ToHitFactorer on the Catalog, which dataCatalog does not implement yet (catalog.go is outside owns), so the live sheet shows AR absent until a 5-line ToHitFactor(class) method forwards data.CharClass.ToHitFactor. Live comparison for the lab list: Hero screen Attack Rating vs HeroSheet.AttackRating for a Paladin and a Sorceress with a dex or to-hit% item."
+result: "merged, not verified live. Owns widened, approved by the coordinator 2026-12-16 (catalog.go: ToHitFactor forward on dataCatalog). The Hero screen's Attack Rating may differ from the game's C screen until the lab comparison (lab-live-boxes list): Hero screen AR vs HeroSheet.AttackRating for a Paladin and a Sorceress with a dex or to-hit% item. Order dex share then percent, dex-7 base and stat 19 content are U."
 evidence: "go test -run TestSheet ./internal/bot; go vet; GOOS=windows go vet ./internal/bot"
 ---
 
