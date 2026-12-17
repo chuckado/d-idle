@@ -55,6 +55,9 @@
             "energy": 22
         },
         "defense": 214,
+        "stamina": 118,
+        "maxStamina": 135,
+        "attackRating": 96,
         "damage": {
             "min": 4,
             "max": 9

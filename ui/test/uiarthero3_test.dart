@@ -90,6 +90,9 @@ void main() {
     'energy': (77, 293, 38, 16, '22'),
     'damage1': (261, 83, 49, 16, '4-9'),
     'defense': (272, 193, 38, 16, '214'),
+    'attack1': (272, 145, 38, 16, '96'),
+    'stamina1': (232, 231, 38, 16, '118'),
+    'stamina2': (273, 231, 37, 16, '135'),
     'life1': (232, 255, 38, 16, '36'),
     'life2': (273, 255, 37, 16, '120'),
     'mana1': (232, 293, 38, 16, '105'),
@@ -146,17 +149,11 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
-  testWidgets('no data, no text: stamina, attack rating, damage 2 stay empty', (
+  testWidgets('no data, no text: attack rating 2 and damage 2 stay empty', (
     t,
   ) async {
     await _show(t, await _src(t), 420);
-    for (final id in [
-      'stamina1',
-      'stamina2',
-      'attack1',
-      'attack2',
-      'damage2',
-    ]) {
+    for (final id in ['attack2', 'damage2']) {
       expect(find.byKey(ValueKey('sheet-$id')), findsNothing, reason: id);
     }
     // Gold stays outside the frame (the classic screen has no box for it).
@@ -166,6 +163,24 @@ void main() {
     expect(find.text('Strength'), findsOneWidget);
     expect(find.text('Stamina'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
+  });
+
+  test('stamina and attack rating: absent field means an empty box', () {
+    final raw = Map<String, dynamic>.from(fixture('hero'));
+    String? text(Map<String, dynamic> r, String id) =>
+        heroSheetBoxes(r).firstWhere((b) => b.id == id).text;
+    expect(text(raw, 'stamina1'), '118');
+    expect(text(raw, 'stamina2'), '135');
+    expect(text(raw, 'attack1'), '96');
+    expect(text(raw, 'attack2'), isNull);
+    final stats = Map<String, dynamic>.from(raw['stats'] as Map)
+      ..remove('stamina')
+      ..remove('maxStamina')
+      ..remove('attackRating');
+    final bare = {...raw, 'stats': stats};
+    for (final id in ['stamina1', 'stamina2', 'attack1']) {
+      expect(text(bare, id), isNull, reason: id);
+    }
   });
 
   testWidgets('wider: one uniform zoom step, never a stretch', (t) async {

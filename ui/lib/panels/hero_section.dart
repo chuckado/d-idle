@@ -96,8 +96,8 @@ Rect _in(double x, double y, double w, double h) =>
     _r(x + 2, y + 2, w - 4, h - 5);
 
 /// The boxes of the Character screen filled from the hero reply (V: internal/watch/hero.go Hero). A box the reply has no
-/// value for stays empty: Stamina, Attack Rating (two rows) and the second Damage row (the bot has none of them), Gold
-/// and Stash (the classic screen has no box for them: drawn below the frame). Damage 1 is the only damage row filled (U:
+/// value for stays empty: the second Damage row and the second Attack Rating row (the API does not serve them, U), Stamina
+/// and Attack Rating row 1 when the field is absent (never zero), Gold and Stash (the classic screen has no box for them: drawn below the frame). Damage 1 is the only damage row filled (U:
 /// which of the two rows is which, the probe says "U").
 List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
   Map<String, dynamic>? m(Object? v) =>
@@ -205,7 +205,7 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
       _in(160, 143, 111, 21),
       _in(270, 143, 42, 21),
       10,
-      null,
+      v(stats?['attackRating']),
       7,
     ),
     stat(
@@ -232,10 +232,18 @@ List<SheetBox> heroSheetBoxes(Map<String, dynamic> raw) {
       _in(160, 229, 71, 21),
       _in(230, 229, 42, 21),
       9,
-      null,
+      v(stats?['stamina']),
       6,
     ),
-    stat('stamina2', '', _r(0, 0, 0, 0), _in(271, 229, 41, 21), 9, null, 6),
+    stat(
+      'stamina2',
+      '',
+      _r(0, 0, 0, 0),
+      _in(271, 229, 41, 21),
+      9,
+      v(stats?['maxStamina']),
+      6,
+    ),
     stat(
       'life1',
       'Life',
