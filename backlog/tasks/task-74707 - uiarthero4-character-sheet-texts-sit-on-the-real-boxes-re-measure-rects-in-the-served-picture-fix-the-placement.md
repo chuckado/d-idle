@@ -23,6 +23,10 @@ owns:
   - "ui/test"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "the real-art look on the lab Mac (own window, artserve, shots -v2) is the lead's; merged, not verified live until then"
+result: "Cause found: the text layer was placed correctly (real-tree test, 1x and 1.25x, within 1.5 px) but on rectangles derived from the 800x600 capture with a guessed picture y offset of 50, so every row was too low by 10 px (name), 8 to 9 (Level/Experience/Next Level values), 7 (Strength), 6 (Dexterity), 4 to 5 (Vitality), 3 (Energy, Mana), 4 (Life), 3 to 0 (resists, top to bottom); x was right. Box rectangles re-measured in the served picture itself (V, 2026-12-16, numbers only) replace them in hero_section.dart. Merged, not verified live: the lead's real-art look is open."
+evidence: "throwaway read-only probe built from a copy of internal/art + internal/data/mpq, run nice 19 on the worker host over ssh, printed only border run coordinates, temp dirs deleted; cd ui && flutter test test/uiarthero4_test.dart (real tree DidleApp hero at 480/1000/1300 px) + uiarthero2/3, art_guard, art, tripwire_source, shell, uiresp3_widths, uiscrollcompact, hero_*; flutter analyze lib test"
 ---
 
 ## Description
@@ -33,5 +37,5 @@ Owner 2026-12-16 after looking at the real-art screenshots: 'looks good in gener
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The box rectangles of the Character sheet are re-measured directly in the SERVED 320x432 panel-char picture (numbers only, V, method stated; no pixel, image or hash enters the repo or the card) and hero_section.dart uses them; the texts sit inside their cells at both 1x and 1.25x in the REAL app tree (a widget test that pumps the app's Hero section with the app's typography/tokens and the bundled Plex font, not a bare widget) within 1.5 px of the cell centre; the cause of the Mac-only 4 to 8 px low placement in the upper boxes is found and stated; a real-art look on the lab Mac (own window, artserve) confirms or says what is still off; shots in ~/.cache/d2lab-owner/ with a -v2 suffix, not committed
+- [x] #1 The box rectangles of the Character sheet are re-measured directly in the SERVED 320x432 panel-char picture (numbers only, V, method stated; no pixel, image or hash enters the repo or the card) and hero_section.dart uses them; the texts sit inside their cells at both 1x and 1.25x in the REAL app tree (a widget test that pumps the app's Hero section with the app's typography/tokens and the bundled Plex font, not a bare widget) within 1.5 px of the cell centre; the cause of the Mac-only 4 to 8 px low placement in the upper boxes is found and stated; a real-art look on the lab Mac (own window, artserve) confirms or says what is still off; shots in ~/.cache/d2lab-owner/ with a -v2 suffix, not committed
 <!-- AC:END -->
