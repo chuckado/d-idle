@@ -57,7 +57,9 @@ const reengageDist = 7
 func (f *Fighter) IsIgnored(id uint32, dist float64) bool { return f.ignoredNow(id, dist) }
 
 func (f *Fighter) ignoredNow(id uint32, dist float64) bool {
+	f.imu.RLock()
 	r, ok := f.ignores[id]
+	f.imu.RUnlock()
 	if !ok {
 		return false
 	}
@@ -73,14 +75,18 @@ func (f *Fighter) ignore(st *fightState, tg Target, why IgnoreReason, detail str
 		return
 	}
 	st.blacklist[tg.Unit.ID] = true
+	f.imu.RLock()
 	rec := f.ignores[tg.Unit.ID]
+	f.imu.RUnlock()
 	rec.Ignored = Ignored{ID: tg.Unit.ID, Class: tg.Unit.Class, Name: tg.Name, Pos: input.Point{X: tg.Unit.X, Y: tg.Unit.Y},
 		Why: why, Detail: detail, Dist: tg.Dist, At: f.now(), Strikes: rec.Strikes + 1}
 	rec.until = f.now().Add(time.Duration(f.tune().IgnoreMemorySec) * time.Second * time.Duration(min(rec.Strikes, 4)))
+	f.imu.Lock()
 	if f.ignores == nil {
 		f.ignores = map[uint32]ignoreRec{}
 	}
 	f.ignores[tg.Unit.ID] = rec
+	f.imu.Unlock()
 	st.ignored = append(st.ignored, rec.Ignored)
 	f.note(Note{Kind: "ignore", Text: "Ignoring " + tg.Name + " (" + string(why) + ")", X: tg.Unit.X, Y: tg.Unit.Y, HasPos: true,
 		Secs: int(rec.until.Sub(f.now()).Seconds())})
@@ -90,9 +96,12 @@ func (f *Fighter) ignore(st *fightState, tg Target, why IgnoreReason, detail str
 
 // IgnoredTargets lists the units currently remembered as ignored (not expired).
 func (f *Fighter) IgnoredTargets() []Ignored {
+	now := f.now()
 	var out []Ignored
+	f.imu.RLock()
+	defer f.imu.RUnlock()
 	for _, r := range f.ignores {
-		if f.now().Before(r.until) {
+		if now.Before(r.until) {
 			out = append(out, r.Ignored)
 		}
 	}
@@ -100,7 +109,12 @@ func (f *Fighter) IgnoredTargets() []Ignored {
 }
 
 // ForgetIgnored clears the memory (the bot calls it when it changes area).
-func (f *Fighter) ForgetIgnored() { f.ignores, f.commit = nil, commitState{} }
+func (f *Fighter) ForgetIgnored() {
+	f.imu.Lock()
+	f.ignores = nil
+	f.imu.Unlock()
+	f.commit = commitState{}
+}
 
 // ---- line of sight and firing positions ---------------------------------------------------------------
 
@@ -231,12 +245,15 @@ func (f *Fighter) inFiringSpot(me, target input.Point, dist float64, reach int) 
 // IgnoreFor keeps unit id out of the fights for d (the bot's guard blames a target that made a fight stall). Call it only while no
 // fight runs: the ignore list belongs to the fight loop.
 func (f *Fighter) IgnoreFor(id uint32, d time.Duration) {
+	now := f.now()
+	f.imu.Lock()
+	defer f.imu.Unlock()
 	if f.ignores == nil {
 		f.ignores = map[uint32]ignoreRec{}
 	}
 	rec := f.ignores[id]
-	rec.Ignored = Ignored{ID: id, Why: IgnoreNoProgress, Detail: "guard: fight stall", At: f.now(), Strikes: rec.Strikes + 1}
-	rec.until = f.now().Add(d)
+	rec.Ignored = Ignored{ID: id, Why: IgnoreNoProgress, Detail: "guard: fight stall", At: now, Strikes: rec.Strikes + 1}
+	rec.until = now.Add(d)
 	f.ignores[id] = rec
 }
 
