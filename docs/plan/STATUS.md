@@ -330,6 +330,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d269e3052 12-17 09:16 `Merge agent/board-decisions: ownerdecmd: nightly decision wording` (board-decisions)
 - e6aafa2d1 12-17 05:10 `Merge agent/brokehero2: Merge branch 'main' into brokehero2` (brokehero2)
 - cd5f79ec5 12-17 05:09 `Merge branch 'main' into brokehero2` (-)
 - 9e22a0421 12-17 05:08 `Merge agent/nightdoc: Merge branch 'main' into nightdoc` (nightdoc)
@@ -339,5 +340,4 @@
 - d0352a08a 12-17 05:00 `Merge agent/herostatlook: Merge branch 'main' into herostatlook` (herostatlook)
 - da4ec9815 12-17 04:58 `Merge branch 'main' into herostatlook` (-)
 - 47e819bc1 12-17 04:56 `Merge agent/lab-cards-2026-12-17c: nightdoc, failsafestall: cards from the 2026-12-17 earned drain (lane-lab)` (lab-cards-2026-12-17c)
-- d4e580cd1 12-17 04:28 `Merge agent/ignorerace: ignorerace: guard Fighter.ignores with imu RWMutex` (ignorerace)
 <!-- statusgen:end -->
