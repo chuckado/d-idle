@@ -21,6 +21,8 @@ owns:
   - "docs/probes/charboxes-2026-12-17.md"
 exclusive: []
 contracts: []
+result: "docs only, not verified live; numbers come from the ui lane's measurement (hero_section.dart at d1226a79d)"
+evidence: "docs/probes/charboxes-2026-12-17.md (banner and Correction section); source: ui lane probe, ui/lib/panels/hero_section.dart"
 ---
 
 ## Description
@@ -31,5 +33,5 @@ Coordinator order 2026-12-16 (owner lane: lab, the measurement was lab's). Sourc
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/probes/charboxes-2026-12-17.md carries a '> status:' banner under its title and a correction table of the A y deltas (name/class 10, Level/Experience/Next Level 9, Strength 7, Damage rows 8 and 6, Dexterity 6, Attack Rating rows 6 and 6, Defense 6, Vitality 5, Stamina 5, Life 4, Energy/Mana 3, resists 3/2/1/0; measured y is higher than the doc's A y), says widths, heights and x are unchanged, names ui/lib/panels/hero_section.dart at d1226a79d as the V constants, and notes that the B column may carry a scale/offset error ('picture y offset 50' was a guess; B minus 50 does not hold uniformly)
+- [x] #1 docs/probes/charboxes-2026-12-17.md carries a '> status:' banner under its title and a correction table of the A y deltas (name/class 10, Level/Experience/Next Level 9, Strength 7, Damage rows 8 and 6, Dexterity 6, Attack Rating rows 6 and 6, Defense 6, Vitality 5, Stamina 5, Life 4, Energy/Mana 3, resists 3/2/1/0; measured y is higher than the doc's A y), says widths, heights and x are unchanged, names ui/lib/panels/hero_section.dart at d1226a79d as the V constants, and notes that the B column may carry a scale/offset error ('picture y offset 50' was a guess; B minus 50 does not hold uniformly)
 <!-- AC:END -->
