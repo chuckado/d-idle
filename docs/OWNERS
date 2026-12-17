@@ -632,6 +632,9 @@ internal/combat/  credit-runner  missilekind
 internal/combat/act2threat_test.go  pro-runner  act2threat
 internal/combat/aura.go  live-agent  palskills
 internal/combat/auraconds_test.go  live-agent  palskills
+internal/combat/bandhealth.go  credit-runner  bandhealth
+internal/combat/bandhealth.json  credit-runner  bandhealth
+internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/blockedswings_test.go  credit-runner  navstall
 internal/combat/classdata.go  live-agent  barbsmelevers
 internal/combat/classdata.go  live-agent  engagefix

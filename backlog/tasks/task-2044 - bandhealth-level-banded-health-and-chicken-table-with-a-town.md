@@ -1,11 +1,11 @@
 ---
 id: TASK-2044
 title: 'bandhealth: level banded health and chicken table with a town line separate from the quit line'
-status: Queued
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-17 03:36'
+updated_date: '2026-12-17 04:21'
 labels:
   - bot
   - feature

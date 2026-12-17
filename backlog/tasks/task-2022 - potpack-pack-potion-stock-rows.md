@@ -1,7 +1,7 @@
 ---
 id: TASK-2022
 title: 'potpack: class and level rows for the pack potion stock (healing and mana)'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -16,11 +16,8 @@ ordinal: 2022000
 card: "potpack"
 branch: agent/potpack
 lane: later
-verified: U
-partial: true
-partial_reason: "AC2 is a lab run (staged tier run, mana trips counted); plan stage 4 kit sizing (internal/town/planshadow.go) still uses the scalar knobs"
-result: "merged, not verified live. Class/level rows (pal, sor; default row 4/2) in env.PackStockRows, read by Looter.potionBuffer. Owns widened, approved by the coordinator 2026-12-16 (internal/loot/loot.go, potionplan.go, internal/env/packstock_test.go)."
 evidence: "reference docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md; go test -p 1 ./internal/env ./internal/loot (TestPackStock: Sorceress and Paladin at three levels, unknown class, knob 0)"
+verified: U
 owns:
   - "internal/env/tuning_loot.go"
   - "docs/probes/potpack-2026-12.md"
@@ -29,6 +26,10 @@ owns:
   - "internal/env/packstock_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-17 04:21'
+partial: true
+partial_reason: "AC2 is a lab run (staged tier run, mana trips counted); plan stage 4 kit sizing (internal/town/planshadow.go) still uses the scalar knobs"
+result: "merged, not verified live. Class/level rows (pal, sor; default row 4/2) in env.PackStockRows, read by Looter.potionBuffer. Owns widened, approved by the coordinator 2026-12-16 (internal/loot/loot.go, potionplan.go, internal/env/packstock_test.go)."
 ---
 
 ## Description
