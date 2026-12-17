@@ -330,6 +330,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 093dea35f 12-16 23:50 `Merge agent/herostatapi: Merge branch 'main' into herostatapi` (herostatapi)
+- e098cfb3c 12-16 23:49 `Merge branch 'main' into herostatapi` (-)
 - f53de6f9d 12-16 23:42 `Merge agent/potpack: Merge branch 'main' into potpack` (potpack)
 - 10b9c2b08 12-16 23:41 `Merge branch 'main' into potpack` (-)
 - 6d513c1f1 12-16 23:30 `Merge agent/herostatbot: Merge branch 'main' into herostatbot` (herostatbot)
@@ -338,6 +340,4 @@
 - 47183043d 12-16 23:28 `Merge branch 'main' into ladderrw` (-)
 - 810e8b5a3 12-16 23:21 `Merge branch 'main' into potpack` (-)
 - a9c9979b2 12-16 23:07 `Merge branch 'main' into herostatbot` (-)
-- cfa302bbd 12-16 23:07 `Merge branch 'main' into ladderrw` (-)
-- 6321a3687 12-16 23:07 `Merge branch 'main' into potpack` (-)
 <!-- statusgen:end -->
