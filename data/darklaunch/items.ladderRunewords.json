@@ -2,9 +2,9 @@
  "name": "items.ladderRunewords",
  "built_by": "q4runes (ADR 0024) (f4a51a386)",
  "dark_since": "2026-11-20",
- "why_off": "Set only on ladder; off in offline play.",
+ "why_off": "Was off in offline play; default 1 since 2026-12-16.",
  "enable_criteria": "Owner go (ladder context)",
  "owner": "owner",
- "status": "by_design",
- "note": "2026-12-08 dlapply: KEEP DARK, permanent owner or mode switch, no change (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08)."
+ "status": "default-on",
+ "note": "owner go 2026-12-16: knob default 0 -> 1 (card ladderrw, TASK-74791)."
 }

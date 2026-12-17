@@ -1,11 +1,11 @@
 ---
 id: TASK-2044
 title: 'bandhealth: level banded health and chicken table with a town line separate from the quit line'
-status: Queued
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-17 03:36'
+updated_date: '2026-12-17 04:21'
 labels:
   - bot
   - feature
@@ -24,6 +24,10 @@ owns:
   - "internal/combat/bandhealth_test.go"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC2 is a lab arena A/B; the table, lookup and tests are in, the fighter wiring is outside owns (see result)"
+result: "merged, not verified live. internal/combat/bandhealth.{go,json} table keyed by clvl band and difficulty, default row changes nothing, lookup errors on unknown clvl or difficulty. NOT wired: SafetyInput.Tune is built in internal/combat/fighter.go (outside owns); patch after the safetyRule line: if r, err := bandHealth.Lookup(p.Level, p.Difficulty); err == nil { in.Tune = r.Apply(in.Tune) } else { log it }. Class-agnostic by construction (level and difficulty only)."
+evidence: "go test -p 1 -run Band ./internal/combat; GOOS=windows go vet ./internal/combat"
 ---
 
 ## Description
@@ -34,7 +38,7 @@ Why: Koolo keys heal, rejuvenation, chicken, a separate town line and merc lines
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Table with default row equal to today's knobs; lookup test with unknown clvl or difficulty as an error
-- [ ] #2 Arena A/B record, two builds
+- [x] #1 Table with default row equal to today's knobs; lookup test with unknown clvl or difficulty as an error
+- [ ] #2 Arena A/B record, two builds (partial: true; partial_reason: lab run, not done offline. Scenario: arena fights at clvl 8 and 16, Sorceress and Paladin, default row vs a banded row; signals: deaths per 100 fights, potions used)
 - [ ] #3 Result says what was verified live (nothing before the owner opens it)
 <!-- AC:END -->

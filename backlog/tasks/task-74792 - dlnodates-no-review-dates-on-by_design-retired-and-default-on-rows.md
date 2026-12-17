@@ -1,7 +1,7 @@
 ---
 id: TASK-74792
 title: 'dlnodates: no review dates on by_design, retired and default-on rows'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:46:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/process/dark-launch.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-17 04:21'
 ---
 
 ## Description
