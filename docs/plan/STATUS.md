@@ -42,6 +42,7 @@
 | missilekind | proposed | - | `internal/combat/`<br>`internal/d2/`<br>`tools/provingground/scenarios/evidence.json` | - |
 | amazonbow | proposed | - | `internal/plandata/`<br>`internal/bot/`<br>`tools/provingground/scenarios/amazon-assassin.json` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
+| ghcrpublish | deferred | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
@@ -102,7 +103,6 @@
 | necroarena | in-progress | - | `data/seeds/heldout.json`<br>`docs/probes/necromancer-compare-2026-12-05.md`<br>`docs/probes/necromancer-arena-2026-12.md` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
-| dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
 | roadmanasupply | in-progress | - | `docs/research/roadmanasupply.md` | - |
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
@@ -115,6 +115,7 @@
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
+| bandhealth | queued | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
@@ -127,7 +128,8 @@
 | ready-policy | deferred | - | `internal/watch/funwire.go` | - |
 | mercwire | proposed | - | `internal/town/mercplan_wire.go` | - |
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
-| pinfight | queued | - | `internal/combat/pinfight.go`<br>`internal/combat/pinfight_test.go` | - |
+| nestdepth | in-progress | - | `internal/combat/nestguard.go`<br>`internal/combat/nestguard_test.go` | - |
+| pinfight | in-progress | - | `internal/combat/pinfight.go`<br>`internal/combat/pinfight_test.go` | - |
 | kolbotlane2 | in-progress | - | `docs/probes/kolbotlane2-2026-12.md`<br>`data/seeds/heldout.d/kolbotlane2.json` | - |
 | gatekn2 | proposed | - | `internal/env/tuning_resource.go`<br>`internal/env/tuning_route.go`<br>`internal/resource/tuning.go`<br>`internal/resource/gear.go`<br>`internal/resource/gear_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/death.go`<br>`internal/bot/leveling.go`<br>`internal/bot/denshuttle_test.go`<br>`docs/knobs.md`<br>`cmd/d2bot/resource_test.go` | - |
 | planrespecgold | proposed | - | `internal/d2dctl/respecgold.go`<br>`internal/d2dctl/respecgold_test.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/switchwire.go`<br>`cmd/d2bot/switchwire_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respecswitch_test.go`<br>`docs/respec-driver.md`<br>`internal/points/autoalloc.go`<br>`internal/points/desk.go`<br>`internal/points/respecstate.go`<br>`internal/points/road.go`<br>`internal/points/switch.go`<br>`internal/points/switch_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/pointsapi.go`<br>`internal/watch/pointsswitch_test.go`<br>`internal/watch/web/points.js`<br>`tools/uishots/fixtures_builds.go`<br>`tools/uishots/plancheck.py`<br>`cmd/d2bot/respecwire.go`<br>`data/darklaunch/respec.planSwitch.json`<br>`docs/knobs.md`<br>`internal/bot/respec_test.go`<br>`internal/env/tuning_respec.go`<br>`backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md` | - |
@@ -324,14 +326,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 375462e44 12-16 22:07 `Merge agent/pinfight: Merge branch 'main' into pinfight` (pinfight)
-- 8fad1b92e 12-16 22:06 `Merge branch 'main' into pinfight` (-)
-- 6edb2dfaf 12-16 22:02 `Merge agent/board-botstale: Merge branch 'main' into board-botstale` (board-botstale)
-- 89ccdf301 12-16 22:00 `Merge branch 'main' into board-botstale` (-)
-- 7f93e3306 12-16 21:58 `Merge agent/board-botdeps: Merge branch 'main' into board-botdeps` (board-botdeps)
-- 17c46b103 12-16 21:57 `Merge branch 'main' into board-botdeps` (-)
-- 5f7c1f488 12-16 21:52 `Merge agent/uireplaychunk: Merge branch 'main' into uireplaychunk` (uireplaychunk)
-- 60a8a36b8 12-16 21:51 `Merge branch 'main' into uireplaychunk` (-)
-- c41e0ba59 12-16 21:51 `Merge agent/board-statusmoves: Merge branch 'main' into board-statusmoves` (board-statusmoves)
-- 5d737a9c4 12-16 21:49 `Merge branch 'main' into board-statusmoves` (-)
+- 9b99c7e4f 12-16 23:02 `Merge agent/bandhealth: Merge branch 'main' into bandhealth` (bandhealth)
+- a4ddcfcc1 12-16 23:00 `Merge branch 'main' into bandhealth` (-)
+- 198e924aa 12-16 22:58 `Merge agent/dlcards: Merge branch 'main' into dlcards` (dlcards)
+- dcb848936 12-16 22:58 `Merge agent/herostatcards: Merge branch 'main' into herostatcards` (herostatcards)
+- ac060e52f 12-16 22:58 `Merge agent/api-verify-20261217e: Merge branch 'main' into api-verify-20261217e` (api-verify-20261217e)
+- 7ecaba58a 12-16 22:56 `Merge branch 'main' into dlcards` (-)
+- f7fd1bf38 12-16 22:56 `Merge branch 'main' into herostatcards` (-)
+- 4d181be93 12-16 22:56 `Merge branch 'main' into api-verify-20261217e` (-)
+- 41789a5f9 12-16 22:40 `Merge agent/api-verify-20261217d: Merge branch 'main' into api-verify-20261217d` (api-verify-20261217d)
+- edb6e9efd 12-16 22:40 `Merge agent/dlextend: Merge branch 'main' into dlextend` (dlextend)
 <!-- statusgen:end -->

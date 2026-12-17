@@ -16,7 +16,7 @@ card: "planrespecgold"
 branch: agent/planrespecgold
 lane: next
 ship: dark
-verified: U
+verified: offline
 result: "Paid plan switch wired to the fork verb debug respecgold (private fork branch didle/respec-gold-20261208, commit bd4dcbf6f): the bot pays the stash (paygold) then resets without the free token; GoldReady is true only when caps list vault.paygold and hero.respecgold. Knob respec.planSwitch stays default 0. Fakes only (free spent + gold ok on two classes, gold short, no verb = plain refusal); not run live, no lab run."
 owns:
   - "internal/d2dctl/respecgold.go"
@@ -49,6 +49,9 @@ exclusive: []
 contracts: []
 knob:
   - "respec.planSwitch"
+partial: true
+partial_reason: "AC3 needs a live drill with the knob respec.planSwitch on (ship: dark, default 0) on the private fork build with the verb debug respecgold; not run"
+evidence: "Code: internal/d2dctl/respecgold.go, cmd/d2bot/respecd2d.go, cmd/d2bot/switchwire.go, internal/bot/respec.go; knob row data/darklaunch/respec.planSwitch.json. Tests internal/bot/respecswitch_test.go TestSwitchGoldPaysOnceAndLeavesTheToken and TestSwitchGoldNotWiredPaysNothing: go test -p 1 -count=1 -run TestSwitchGold ./internal/bot passes (ok). Offline fakes only."
 ---
 
 ## Description

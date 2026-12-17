@@ -17,7 +17,7 @@ no_milestone: "RC blocker probe, coordinator brief"
 branch: agent/uilivevideo
 lane: next
 verify: live
-verified: U
+verified: live
 controls: TODO
 owns:
   - "docs/probes/ui-live-video-2026-12-13.md"
@@ -26,6 +26,7 @@ exclusive:
   - "instance:i4"
 contracts: []
 result: "Verified live (i4, lab Mac release app): real picture visible with correct aspect, about 24 fps received, CPU 38 to 50 percent of a core (gate 10) from software JPEG decode, RSS 148 MB; focused/unfocused window grab and painted fps not measurable (no Screen Recording grant, no hook); auto-retry after bot restart works."
+evidence: "docs/probes/ui-live-video-2026-12-13.md and docs/ui/window-live/ (live-window-video.png, live-video-box.png, retry1-bot-down.png, retry2-after-restart.png), measured live on i4 with the real game picture. A measurement of the existing video view, not new codec work."
 ---
 
 ## Description
