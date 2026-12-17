@@ -4,6 +4,8 @@ import (
 	"context"
 	"testing"
 	"time"
+
+	"d2lod-bot/internal/env"
 )
 
 func TestNoteFightEndSkipsQuickUnhurtAndNamesHowItEnded(t *testing.T) {
@@ -23,7 +25,7 @@ func TestNoteFightEndSkipsQuickUnhurtAndNamesHowItEnded(t *testing.T) {
 }
 
 func TestRealFightCallsOnFightOnce(t *testing.T) {
-	h := newHarness(t)
+	h := newHarness(t, func(tu *env.Tuning) { tu.Combat.PortalEarlyPct = 0 }) // the fight itself is under test, not the early portal
 	var got []FightEnd
 	h.f.OnFight = func(e FightEnd) { got = append(got, e) }
 	h.s.stock(itHP1, 0, 2)
