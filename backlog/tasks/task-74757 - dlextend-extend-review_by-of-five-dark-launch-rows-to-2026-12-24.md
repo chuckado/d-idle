@@ -19,7 +19,7 @@ lane: next
 ship: on
 evidence: "python3 -I tools/backlog/check.py and tools/ci/check.sh --hygiene-only: darklaunch rows valid, review_by 2026-12-24"
 verified: U
-result: "merged data only, nothing to verify live (five darklaunch rows: review_by 2026-12-24, note extended)"
+result: "merged data only, nothing to verify live (five darklaunch rows: reviewed_on 2026-12-16, review_by 2026-12-23, note extended)"
 owns:
   - "data/darklaunch/boss.andarielGateFromPlan.json"
   - "data/darklaunch/route.catacombsMinHealing.json"

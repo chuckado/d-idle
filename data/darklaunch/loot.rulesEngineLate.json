@@ -5,13 +5,13 @@
  "why_off": "Stages 2 (tidy stash and drop) and 3 (sell) of the loot rules engine are not proven; stage 1 is the default of loot.rulesEngine. Weekly dark-launch review 2026-12-11: still dark; the tidy replay differential has not been run yet and the enable decision waits for the owner; review extended one week.",
  "enable_criteria": "Tidy stash/drop decisions replay differential equal to today's tidy table, then a 2 h flip window with value 1; sell stage (value 2) the same afterwards",
  "owner": "coordinator",
- "review_by": "2026-12-24",
+ "review_by": "2026-12-23",
  "status": "dark",
  "flip_plan": {
   "instance": "both",
   "bundle": "loot.rulesEngineLate",
   "window": "2h"
  },
- "reviewed_on": "2026-12-11",
+ "reviewed_on": "2026-12-16",
  "note": "2026-12-12 tidy019: owner decision (popup 2026-12-11) ships stage 2 (tidy stash and drop) ON in the 0.1.9 stack: code default is now 1 (replay 0 mismatches in 264,600 decisions). Value 2 (sell) stays dark, so the knob and this row stay open. extended 2026-12-16: waits for the 12-17 night earned runs"
 }

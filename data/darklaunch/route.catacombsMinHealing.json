@@ -5,7 +5,8 @@
  "why_off": "Refuses the Cathedral and Catacombs (areas 33 to 37) below N healing potions with no kit relax, which reverses part of the 2026-12-11 owner rule that a floor the hero cannot hold costs more than the potion; it can leave a poor hero farming lower areas longer.",
  "enable_criteria": "Owner go after the boss decision and town trip log lines of one baseline run show the potion counts at Catacombs entry; an earned Act 1 run with N 3 shows fewer deaths in area 33 without a stall.",
  "owner": "owner",
- "review_by": "2026-12-24",
+ "reviewed_on": "2026-12-16",
+ "review_by": "2026-12-23",
  "status": "dark",
  "flip_plan": {
   "instance": "doofer",
