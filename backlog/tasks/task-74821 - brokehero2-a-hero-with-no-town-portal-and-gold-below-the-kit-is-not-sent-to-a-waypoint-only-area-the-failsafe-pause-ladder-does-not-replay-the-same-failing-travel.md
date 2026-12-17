@@ -19,6 +19,9 @@ no_milestone: "bot fix from the 2026-12-17 drain, held with dlgradbot"
 branch: agent/brokehero2
 lane: next
 verified: U
+result: "card only: the fix is not written yet; held with dlgradbot until the next drain pin; not verified live"
+partial: true
+partial_reason: "card filed by lane-bot from TASK-74804; the boxes stay open until the fix and its tests merge"
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/loop.go"
