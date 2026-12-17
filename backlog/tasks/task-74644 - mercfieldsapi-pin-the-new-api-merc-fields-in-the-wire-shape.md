@@ -18,7 +18,7 @@ ordinal: 68879000
 card: "mercfieldsapi"
 branch: agent/mercfieldsapi
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/watch/testdata/contract"
   - "internal/watch/mercapi.go"
@@ -30,7 +30,7 @@ exclusive: []
 contracts:
   - "docs/watch-api.md"
 result: "merged, not verified live: GET /api/merc sends name, level, lifePct, kind (additive, omitted for state none); only additions in the existing merc goldens"
-evidence: "go test -p 1 ./internal/watch ./internal/merc; python3 -I ui/tools/wirecheck.py (14 pinned, 0 unpinned)"
+evidence: "go test -p 1 ./internal/watch ./internal/merc; python3 -I ui/tools/wirecheck.py (14 pinned, 0 unpinned) ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
 ---
 
 ## Description

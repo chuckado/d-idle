@@ -17,8 +17,8 @@ card: "land019docs"
 no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
 branch: agent/land019-p2
 lane: next
-verified: U
-evidence: "merged via queue #3152 (commit 2785bcf, 2026-12-13); not verified live"
+verified: offline
+evidence: "merged via queue #3152 (commit 2785bcf, 2026-12-13); not verified live ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
 owns:
   - "docs/watch-api.md"
 exclusive: []
